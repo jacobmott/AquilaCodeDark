@@ -1,0 +1,86 @@
+{
+  "round": 243,
+  "local_date": "2026-11-28",
+  "owner_direction": "Jake requested an inspection of his existing Glacier Tripo export, then explicitly requested the new-session wrap.",
+  "git": {
+    "branch": "main",
+    "upstream": "origin/main",
+    "parent": "fdf96865c61ca0c6a128cfd8232adbf71d9c7eeb",
+    "commit": "6467b15375a8be9026e22aa57d2d3f8d171bbdbd",
+    "remote_tip_at_verification": "6467b15375a8be9026e22aa57d2d3f8d171bbdbd",
+    "verified_at_utc": "2026-11-28T22:45:26.525435+00:00",
+    "published_paths": 11
+  },
+  "content_paths": [
+    "Docs/History/game-direction/20261128T215604Z.json",
+    "Docs/History/game-direction/20261128T215604Z.md",
+    "Docs/Testing/research-battleship-manual-tripo-glacier.json",
+    "LESSONS.md",
+    "knowledge/game-direction.md",
+    "reports/game-direction/DECISIONS.md",
+    "reports/game-direction/build_page.py",
+    "reports/game-direction/hull-review-viewer.mjs",
+    "reports/game-direction/hull-review.html",
+    "reports/game-direction/site/hull-review.html",
+    "reports/game-direction/site/index.html"
+  ],
+  "staged_guard": {
+    "indexed_files": 914,
+    "failures": 0
+  },
+  "hook": "passed",
+  "whitespace": "passed",
+  "shared_staging_after_study_push": [],
+  "validation": {
+    "recorded_file_hashes": 31,
+    "original_and_served_copy_sha256": "5821d1e7fbc1ac435688cfd3b8f2a09bb0784bb04807a3cb96793c4b99a4fc76",
+    "browser_on_published_source": {
+      "boards": [
+        [
+          "media/r242-glacier-arch.webp",
+          1536,
+          892
+        ],
+        [
+          "media/r242-glacier-stern.webp",
+          1536,
+          905
+        ],
+        [
+          "media/r242-glacier-blade.webp",
+          1536,
+          838
+        ],
+        [
+          "media/r242-glacier-bow-bay.webp",
+          1536,
+          844
+        ],
+        [
+          "media/r242-glacier-whole.webp",
+          1536,
+          795
+        ]
+      ],
+      "original_drag": true,
+      "stern_changed_view": true,
+      "neutral_changed_surface": true,
+      "editable_216": true,
+      "delta_240": true,
+      "page_errors": []
+    },
+    "local_http": {
+      "report": 200,
+      "research_console": 200
+    },
+    "previous_scan": "Seven camera views, original art and both saved formats of editable Glacier 216. No Blender edit, new provider job or gameplay check.",
+    "archive_sha256": "1c855be27db7aea5dcfed9110cfd87fc2cd007f91d0a28557cb147d421076c98"
+  },
+  "main_finding": "Tripo’s arch is 36.22–37.62 degrees from the hull axis. Both model formats of editable Glacier were within 0.02 degrees of lengthwise. The artwork shows clear sky from port and stern.",
+  "local_work": "Earlier rounds 203–238 stay in the local report. Both editable ships, supplied GLB, media, journals and Windows build stay local. There were 159 other pre-existing changed paths.",
+  "restart_prompt": "Docs/Handoffs/PROMPT_2026-11-28_glacier-tripo-wrap.txt",
+  "prior_checkpoint": "Docs/History/game-direction/20261128T224633Z.md",
+  "last_real_inbox": "reports/game-direction/inbox/20261126T015539Z.json",
+  "later_direction": "chat",
+  "publication_scope": "Glacier study and session handoff only. The following wrap commit records this verified study push."
+}

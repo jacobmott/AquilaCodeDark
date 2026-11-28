@@ -1,5 +1,9 @@
 # Ship exterior review decisions
 
+## Round 243 saved the Glacier study
+
+Jake requested the new-session wrap after the scan. The study and viewer source reached the main branch. A local Blender trial of the diagonal arch awaits his choice. The supplied model and editable hull stay on the workstation. [Verified study push](../../Docs/Testing/research-battleship-glacier-review-publication.json).
+
 ## Round 242 studied the supplied Glacier Tongue export
 
 Jake requested inspection only. The survey arch and seven stern collars are the strongest candidates for a later detail pass. Port, stern and overhead views distinguish useful shapes from conflicting placement. The two editable models and playable hulls keep their existing status. [Source, comparisons and limits](../../Docs/Testing/research-battleship-manual-tripo-glacier.json).

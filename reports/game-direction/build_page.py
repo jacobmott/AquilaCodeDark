@@ -2863,6 +2863,38 @@ def ship_glacier_manual_tripo(out, proof):
     return page.entry(proof["round"], "What Glacier Tongue’s Tripo model reveals", section, when=proof["local_date"])
 
 
+def ship_glacier_review_wrap(out, study, receipt):
+    section = decide.recap(
+        "Glacier’s seven-view study reached the main branch. The survey arch is the first candidate for a Blender edit.",
+        [("Survey arch", "The drawings and Tripo show sky through the arch from port and stern."),
+         ("Editable hull", "Glacier’s current arch turns edge-on from the stern. The two saved model formats agree."),
+         ("Other details", "Seven stern collars, the stepped port doorway and lower bow fittings give usable shapes."),
+         ("Blade", "The drawings place its two crossings farther apart than the Tripo model does."),
+         ("Game", "Windows still uses round 172 and awaits your review.")],
+        dict(did="Saved the study, viewer source and restart prompt.",
+             why="The next session can use the measurements before changing Glacier.",
+             working="All five comparisons opened. Drag, stern view and plain gray worked on the supplied model.",
+             not_working="Blade spacing and bow fitting positions still miss the artwork.",
+             next="Blender work is paused until you choose a study."))
+    commit = receipt["git"]["commit"]
+    body = ('<p><a class="look" href="glacier-review-restart.txt">Copy the restart prompt</a> · '
+            f'<a href="https://github.com/jacobmott/AquilaCodeDark/commit/{commit}">View the verified study commit</a> · '
+            '<a href="#h242">See all five comparisons</a></p>')
+    if (out / study["rotator"]["cached_name"]).is_file():
+        body += ('<p><a class="look" href="hull-review.html?ship=glacier-tongue&amp;round=216&amp;reference=manual-tripo">'
+                 'Rotate the original Glacier Tongue</a></p>')
+    arch = available_media(out, ROOT / study["boards"]["arch"]["path"], "r242-glacier-arch.webp")
+    if arch:
+        body += page.figure(arch, "Survey arch from port and stern", " · The editable arch loses its opening from behind.", look=True)
+    section += decide.info_thread(
+        "aquila-direction-r243-wrap", "All 31 recorded files matched their hashes. The viewer copy also matched your original.",
+        body, short="Saved Glacier review", follows="aquila-direction-r242-glacier")
+    section += decide.whats_next(
+        "aquila-direction-r243-next", "A separate local study could turn the arch and check it against both drawings. That awaits your choice.",
+        short="Survey arch study", follows="aquila-direction-r242-next")
+    return page.entry(receipt["round"], "Glacier Tongue review saved", section, when=receipt["local_date"])
+
+
 def ship_reference_workflow(proof):
     section = decide.recap(
         "Asset Pipeline now teaches future sessions how to find missing shapes and check their fixes against the artwork.",
@@ -8947,7 +8979,13 @@ def main(output):
             rounds = ship_foredeck_wrap(out, foredeck, receipt) + rounds
     glacier_manual = ROOT / "Docs/Testing/research-battleship-manual-tripo-glacier.json"
     if glacier_manual.is_file():
-        rounds = ship_glacier_manual_tripo(out, json.loads(glacier_manual.read_bytes())) + rounds
+        glacier_study = json.loads(glacier_manual.read_bytes())
+        rounds = ship_glacier_manual_tripo(out, glacier_study) + rounds
+        glacier_wrap = ROOT / "Docs/Testing/research-battleship-glacier-review-publication.json"
+        if glacier_wrap.is_file():
+            receipt = json.loads(glacier_wrap.read_bytes())
+            (out / "glacier-review-restart.txt").write_bytes((ROOT / receipt["restart_prompt"]).read_bytes())
+            rounds = ship_glacier_review_wrap(out, glacier_study, receipt) + rounds
     (out / "live-fitting-checks.json").write_bytes((ROOT / "Docs/Testing/native-live-fitting.json").read_bytes())
     (out / "clear-fitting-checks.json").write_bytes((ROOT / "Docs/Testing/native-clear-fitting.json").read_bytes())
     (out / "round-model-checks.json").write_bytes((ROOT / "Docs/Testing/native-round-models.json").read_bytes())
