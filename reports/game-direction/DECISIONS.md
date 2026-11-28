@@ -1,5 +1,9 @@
 # Ship exterior review decisions
 
+## Round 241 closed the foredeck session
+
+After rotating study 240, Jake said it was “looking good” and requested the session wrap, commit and push. The study remains separate from editable Delta 223 and playable Windows 172. The next art comparison concerns the port fitting, cabin and nearby painted roof. [Verified study push](../../Docs/Testing/research-battleship-delta-foredeck-publication.json).
+
 ## Round 240 carried out the Blender pass
 
 Jake approved proceeding with the comparison in chat. The new local Delta study builds on 235. It adjusts the upper bow housings, the lower ring of the first port platform and its adjacent walkway. The cabin ribs, doorway and six outer collars were checked individually. The port fitting’s fore-aft placement remains open. [Measurements](../../Docs/Testing/research-battleship-delta-tripo-foredeck.json) · [Rotate study 240](http://127.0.0.1:8953/hull-review.html?ship=delta-tree&round=223&reference=tripo-foredeck).

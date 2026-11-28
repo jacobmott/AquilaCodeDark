@@ -1,0 +1,13 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Ship-art review wrapped at round 241.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=5a4d11a1-2193-4304-acee-023f81a47600 (reports/game-direction/).
+Last real inbox read was reports/game-direction/inbox/20261126T015539Z.json. Later direction came through chat.
+Jake liked Delta study 240. Its measurements and rotatable viewer source reached origin/main in dc6a17e0c7.
+Local Blender and glTF agreed. The published viewer loaded, rotated and opened parent 235. Windows still uses 172.
+Choices for later:
+1. Compare the port fitting against the cabin and nearest painted roof. Check the opposite roof and last hidden walkway column.
+2. Revisit an older feature across views on editable Delta 223 or Glacier 216. Keep studies 232, 234, 235 and 240 separate.
+3. Review Windows 172. The earlier expedition ended in defeat, helm Hold, revision 151681. Recheck the save before launch.
+Keep all ten deck contacts and six overhead marks. Preserve both journals. Launch without injected input. D&B stays paused.
+Report 8953 and Research Console 8776 answered. The game was closed. Sheet, Tripo and session Git approvals are spent.
+Do not start any of this. Read, say where things stand, then wait.

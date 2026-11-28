@@ -1,0 +1,70 @@
+{
+  "round": 241,
+  "local_date": "2026-11-28",
+  "owner_direction": "After seeing the rotatable foredeck, Jake said it was looking good and requested a session wrap, commit and push.",
+  "git": {
+    "branch": "main",
+    "upstream": "origin/main",
+    "parent": "f9f4b3bc1aab23f57a380680ef53f5b5c58c7b7f",
+    "commit": "dc6a17e0c7c6f4445781573251c9a626115262b3",
+    "remote_tip_at_verification": "dc6a17e0c7c6f4445781573251c9a626115262b3",
+    "verified_at_utc": "2026-11-28T21:37:50.797985+00:00",
+    "published_paths": 11
+  },
+  "content_paths": [
+    "Docs/Handoffs/PROMPT_2026-11-28_delta-foredeck-study.txt",
+    "Docs/History/game-direction/20261128T211518Z.json",
+    "Docs/History/game-direction/20261128T211518Z.md",
+    "Docs/Plans/ShipHulls/delta-first-platform-edge.json",
+    "Docs/Testing/research-battleship-delta-tripo-foredeck.json",
+    "LESSONS.md",
+    "knowledge/game-direction.md",
+    "reports/game-direction/DECISIONS.md",
+    "reports/game-direction/build_page.py",
+    "reports/game-direction/hull-review-viewer.mjs",
+    "reports/game-direction/site/index.html"
+  ],
+  "staged_guard": {
+    "indexed_files": 906,
+    "failures": 0
+  },
+  "commit_hook": "passed",
+  "whitespace_check": "passed",
+  "shared_staging_after_study_push": [],
+  "source_review": "Published report rebuilt over the last published history. A separate local build retained rounds 203–238. Both contain the session rounds.",
+  "validation": {
+    "recorded_file_hashes_checked": 37,
+    "chrome_on_published_source": "Loaded the exported study, dragged to rotate, checked the canvas changed and opened parent 235. No page errors.",
+    "previous_blender_check": [
+      "Reopened native Blender scene",
+      "Fresh Blender import of exported glTF"
+    ],
+    "local_http": {
+      "report": 200,
+      "research_console": 200
+    },
+    "game": "Aquila closed; previous Windows checks and save were not rerun during this wrap."
+  },
+  "local_art": {
+    "native": {
+      "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/delta-tree-foredeck.blend",
+      "bytes": 79940162,
+      "sha256": "c8866ca0a9c5a1df2ad1e2313aac27b9d76e603bff1334d152ae5e28d2ce727d"
+    },
+    "exchange": {
+      "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/delta-tree-foredeck.glb",
+      "bytes": 40654632,
+      "sha256": "067eb1f8d68e4e6e084655859017bb49bb4a35be33c07e6003b82da2681f480d"
+    }
+  },
+  "next_comparison": "Resolve the near port fitting’s fore-aft relationship to the cabin and first visible painted roof. Check the remaining blocked tiles and the opposite first roof.",
+  "restart_prompt": "Docs/Handoffs/PROMPT_2026-11-28_delta-foredeck-wrap.txt",
+  "prior_checkpoint": {
+    "path": "Docs/History/game-direction/20261128T213348Z.md",
+    "sha256": "a4b83ff2f27ec97fc59aab48a60fc21c1b52c01a04a04b5371cc19c35be450ce"
+  },
+  "last_real_inbox": "reports/game-direction/inbox/20261126T015539Z.json",
+  "later_direction": "chat",
+  "scope": "Rounds 239–241 in Aquila. Earlier edits, local model binaries, source art, rendered comparisons, journals and builds stay on the workstation. No new provider job or asset transfer.",
+  "tip_note": "The named commit is the verified study push. This receipt is saved in the subsequent wrap commit."
+}

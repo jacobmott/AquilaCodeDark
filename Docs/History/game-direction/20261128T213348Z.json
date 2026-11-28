@@ -1,0 +1,8 @@
+{
+  "source": "Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md",
+  "archive": "Docs/History/game-direction/20261128T213348Z.md",
+  "saved_at_utc": "2026-11-28T21:33:48Z",
+  "bytes": 7258,
+  "sha256": "a4b83ff2f27ec97fc59aab48a60fc21c1b52c01a04a04b5371cc19c35be450ce",
+  "reason": "Exact round 240 checkpoint before the owner requested the session wrap and Git publication."
+}

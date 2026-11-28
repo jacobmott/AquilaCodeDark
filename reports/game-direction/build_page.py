@@ -2775,6 +2775,41 @@ def ship_delta_tripo_foredeck(out, proof):
     return page.entry(proof["round"], "Delta Tree’s revised foredeck", section, when=proof["local_date"])
 
 
+def ship_foredeck_wrap(out, study, receipt):
+    section = decide.recap(
+        "You liked Delta’s revised foredeck. The measurements and viewer source reached Aquila’s main branch. The 3D files stay here.",
+        [("Study 240", "Both bow fittings moved outward above their original feet."),
+         ("Port platform", "Its wider lower rim and revised walkway expose five more painted tile pixels."),
+         ("Viewer", "A drag rotated the ship, and the earlier courtyard study opened from the same viewer."),
+         ("Open comparison", "The port fitting still misses its painted position relative to the nearest roof."),
+         ("Windows", "The game still uses round 172 and awaits your review.")],
+        dict(did="Saved your feedback, the ship measurements and a restart prompt.",
+             why="The next session can resume from the exact ship you reviewed.",
+             working="The Blender scene and its exported model agree on bow spacing and deck contact.",
+             not_working="The opposite roof stays hidden head-on. No floor tiles show at the last marked column.",
+             next="The next session reads the checkpoint and waits for your choice."))
+    commit = receipt["git"]["commit"]
+    body = ('<p><a class="look" href="delta-foredeck-restart.txt">Copy the restart prompt</a> · '
+            f'<a href="https://github.com/jacobmott/AquilaCodeDark/commit/{commit}">View the verified study commit</a></p>')
+    if (out / "media/r240-delta-foredeck.glb").is_file():
+        body += ('<p><a class="look" href="hull-review.html?ship=delta-tree&amp;round=223&amp;reference=tripo-foredeck">'
+                 'Rotate Delta study 240</a></p>')
+    else:
+        body += "<p>The 3D file is on the review workstation.</p>"
+    image = available_media(out, ROOT / study["boards"]["fittings"]["path"], "r240-delta-fittings.webp")
+    if image:
+        body += page.figure(image, "Bow fittings across three views", " · All ten mounting points still touch deck.", look=True)
+    else:
+        body += "<p>The bow comparison is on the review workstation.</p>"
+    section += decide.info_thread(
+        "aquila-direction-r241-wrap", "All 37 recorded file hashes matched at wrap.",
+        body, short="Saved foredeck review", follows="aquila-direction-r240-foredeck")
+    section += decide.whats_next(
+        "aquila-direction-r241-next", "Ship art is paused. The next comparison would trace the port fitting against the cabin and nearest roof.",
+        short="Port fitting and cabin", follows="aquila-direction-r240-next")
+    return page.entry(receipt["round"], "Delta foredeck review saved", section, when=receipt["local_date"])
+
+
 def ship_reference_workflow(proof):
     section = decide.recap(
         "Asset Pipeline now teaches future sessions how to find missing shapes and check their fixes against the artwork.",
@@ -8852,6 +8887,11 @@ def main(output):
         foredeck = json.loads(foredeck_study.read_bytes())
         rounds = ship_tripo_edit_status(out, foredeck, "aquila-direction-r238-checkpoint" in rounds) + rounds
         rounds = ship_delta_tripo_foredeck(out, foredeck) + rounds
+        wrap_receipt = ROOT / "Docs/Testing/research-battleship-delta-foredeck-publication.json"
+        if wrap_receipt.is_file():
+            receipt = json.loads(wrap_receipt.read_bytes())
+            (out / "delta-foredeck-restart.txt").write_bytes((ROOT / receipt["restart_prompt"]).read_bytes())
+            rounds = ship_foredeck_wrap(out, foredeck, receipt) + rounds
     (out / "live-fitting-checks.json").write_bytes((ROOT / "Docs/Testing/native-live-fitting.json").read_bytes())
     (out / "clear-fitting-checks.json").write_bytes((ROOT / "Docs/Testing/native-clear-fitting.json").read_bytes())
     (out / "round-model-checks.json").write_bytes((ROOT / "Docs/Testing/native-round-models.json").read_bytes())
