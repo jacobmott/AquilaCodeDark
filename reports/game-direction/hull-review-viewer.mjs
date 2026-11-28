@@ -15,6 +15,7 @@ const element = id => document.getElementById(id);
 const stage = element('stage');
 const requestedRound = params.get('round');
 const revisions = ['174','175','176','177','178','179','184','185','186','187','192','193','194','195','196','197','198','200'];
+if (key === 'delta-tree') revisions.push('223');
 const comparing = revisions.includes(requestedRound);
 const round = comparing ? Number(requestedRound) : 174;
 const requestedPair = params.get('compare');
@@ -25,19 +26,35 @@ const earlier = Number(revisions[revisions.indexOf(String(latest))-1]);
 const previous = comparing && round < latest;
 const matchedFrame = latest >= 193;
 function revisionUrl(shipKey, version) {
+  if (shipKey === 'glacier-tongue' && version === 223) version = 200;
   const selection = new URLSearchParams({ship: shipKey, round: String(version)});
   if (version >= 175 && version < latest) selection.set('compare',String(latest));
   return '?' + selection;
 }
 const prefix = 'media/r' + round + '-' + key;
-const glb = prefix + '.glb';
-const modelLabel = previous ? 'Previous model' : 'Revised model';
+const studies = {
+  'courtyard-rim': { label: 'First courtyard floor study', model: 'r235-delta-courtyard-rim.glb', gallery: 'r235-delta-study-gallery.webp',
+    parent: '', parentLabel: 'Show saved Delta' },
+  'tripo-foredeck': { label: 'Foredeck study 240', model: 'r240-delta-foredeck.glb', gallery: 'r240-delta-gallery.webp',
+    parent: 'courtyard-rim', parentLabel: 'Show earlier courtyard study' },
+};
+const reference = params.get('reference');
+const study = key === 'delta-tree' && round === 223 && Object.hasOwn(studies,reference) ? studies[reference] : null;
+const glb = study ? 'media/' + study.model : prefix + '.glb';
+const modelLabel = study ? study.label : previous ? 'Previous model' : 'Revised model';
 element('model-label').textContent = modelLabel;
 if (comparing) {
   for (const link of document.querySelectorAll('[data-ship]')) link.href = revisionUrl(link.dataset.ship,round);
   const other = element('revision');
   other.href = revisionUrl(key,previous ? latest : earlier);
   other.textContent = previous ? 'Show revised model' : 'Show previous model';
+  if (study) {
+    const saved = new URL(location.href);
+    if (study.parent) saved.searchParams.set('reference',study.parent);
+    else saved.searchParams.delete('reference');
+    other.href = saved;
+    other.textContent = study.parentLabel;
+  }
   other.hidden = false;
 }
 element('title').textContent = ship.name;
@@ -45,7 +62,7 @@ document.title = ship.name + ' · Hull review';
 document.querySelector('[data-ship="' + key + '"]').setAttribute('aria-current', 'page');
 element('original').src = 'media/r173-' + ship.image + '.png';
 element('original').alt = ship.name + ' in the original concept';
-element('fallback').src = matchedFrame && previous ? 'media/r' + latest + '-' + key + '-earlier-gallery.png' : prefix + '-gallery.png';
+element('fallback').src = study ? 'media/' + study.gallery : matchedFrame && previous ? 'media/r' + latest + '-' + key + '-earlier-gallery.png' : prefix + '-gallery.png';
 element('fallback').alt = ship.name + ' · ' + modelLabel + ' at the gallery angle';
 element('download').href = glb;
 
@@ -70,7 +87,7 @@ async function startViewer() {
     light.position.set(...position);
     scene.add(light);
   }
-  const fittedLens = latest === 200 && key === 'delta-tree';
+  const fittedLens = latest >= 200 && key === 'delta-tree';
   const camera = fittedLens ? new THREE.PerspectiveCamera(28,1,1,14000) : new THREE.OrthographicCamera(-1,1,1,-1,1,14000);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.minZoom = .36;

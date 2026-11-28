@@ -1,0 +1,13 @@
+{
+  "subject": "Delta Tree, visible near-side round platform rim ahead of the docking frame",
+  "source": "Assets/ShipConcepts/sunburst-r144/58-delta-tree.png",
+  "painting": {
+    "left": 394,
+    "right": 454,
+    "lip": [[405,573,579],[411,574,580],[435,573,578],[445,570,575]],
+    "fit_columns": [405,435],
+    "withheld_columns": [411,445],
+    "uncertainty_px": 2,
+    "meaning": "At each column, trace the lower edge of the pale roof lip and the bottom of the dark lit band. Exclude the offset supporting foot, shadow and antenna. Endpoints define the apparent outer diameter. Use this roof only as a local rim-profile reference; the numbered plan-to-painting correspondence is unresolved."
+  }
+}

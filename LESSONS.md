@@ -1,5 +1,9 @@
 # Lessons
 
+## 2026-11-28 [M] Check the footing before widening a housing pair
+
+Sliding Delta’s whole bow fittings outward 31.7 m matched the frontal span and lost all ten deck contacts. Keeping the feet fixed and shifting each top to its own overhead mark preserved both seats. Frontal spacing improved to 34.55%. The port fitting’s error relative to the nearby painted roof still grew. Keep absolute and neighboring-feature errors separate when judging the move. [Reopened native and exchange measurements](Docs/Testing/research-battleship-delta-tripo-foredeck.json).
+
 ## 2026-11-26 [M] Measure a curved armor edge in each source view
 
 Glacier’s first fit brought the bay lip within half a pixel of the original painting but raised it above the side drawing. Folding the edge along the gallery sightline reduced the side discrepancy. The new face angle also darkened the finish under the same studio lights. Check the outline and color again after a depth correction. [Measured views and finishes](Docs/Testing/research-battleship-bay-armor-and-drives.json).

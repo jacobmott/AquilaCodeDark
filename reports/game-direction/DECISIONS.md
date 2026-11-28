@@ -1,5 +1,9 @@
 # Ship exterior review decisions
 
+## Round 240 carried out the Blender pass
+
+Jake approved proceeding with the comparison in chat. The new local Delta study builds on 235. It adjusts the upper bow housings, the lower ring of the first port platform and its adjacent walkway. The cabin ribs, doorway and six outer collars were checked individually. The port fitting’s fore-aft placement remains open. [Measurements](../../Docs/Testing/research-battleship-delta-tripo-foredeck.json) · [Rotate study 240](http://127.0.0.1:8953/hull-review.html?ship=delta-tree&round=223&reference=tripo-foredeck).
+
 ## Round 202 wrap request from chat
 
 Jake requested a session wrap, commit and push before compaction. It covered the Aquila ship-art work and its reusable Asset Pipeline tools through round 201. Art files and saves stay in their project folders. Further ship changes await direction. [Verified pushes and saved checks](../../Docs/Testing/research-battleship-reference-publication.json).

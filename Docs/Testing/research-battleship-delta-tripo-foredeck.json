@@ -1,0 +1,1037 @@
+{
+  "round": 240,
+  "local_date": "2026-11-28",
+  "subject": "Delta Tree bow housings, first port platform lower edge and outer walkway",
+  "status": "Separate local foredeck study based on 235. Editable review Delta 223, Glacier 216 and Windows 172 retain their earlier scope.",
+  "parents": {
+    "native": {
+      "path": "Assets/ShipConcepts/courtyard-rim-r235/delta-tree/delta-tree-courtyard-rim.blend",
+      "bytes": 79928416,
+      "sha256": "237628ece90cfc99cbaf82e5f896f45cc4089ef9e39da65f806ffb82647fdafc"
+    },
+    "exchange": {
+      "path": "Assets/ShipConcepts/courtyard-rim-r235/delta-tree/delta-tree-courtyard-rim.glb",
+      "bytes": 40625848,
+      "sha256": "50a99d60dc48318e7fad4347f1dd55d033d9236cd74a29eaf6e72988e648908d"
+    }
+  },
+  "study": {
+    "native": {
+      "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/delta-tree-foredeck.blend",
+      "bytes": 79940162,
+      "sha256": "c8866ca0a9c5a1df2ad1e2313aac27b9d76e603bff1334d152ae5e28d2ce727d"
+    },
+    "exchange": {
+      "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/delta-tree-foredeck.glb",
+      "bytes": 40654632,
+      "sha256": "067eb1f8d68e4e6e084655859017bb49bb4a35be33c07e6003b82da2681f480d"
+    }
+  },
+  "gallery": {
+    "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/gallery.webp",
+    "sha256": "6fab28d7a33b7be2961ae3af9eb6faee525a49265c6ed6716557fa8accfdb6b2",
+    "bytes": 45638,
+    "size_px": [
+      691,
+      691
+    ]
+  },
+  "boards": {
+    "fittings": {
+      "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/fittings.webp",
+      "sha256": "e5b1c619d9acfd9b15a89349fac439989226fc66c9e22eedd801a56c689eb93e",
+      "bytes": 351750,
+      "size_px": [
+        1536,
+        1090
+      ]
+    },
+    "walkway": {
+      "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/walkway.webp",
+      "sha256": "34d17721ac5d03f4ddf80fc89b23d77e5e3de2a4551dd3b2669e96c7f1d1fee5",
+      "bytes": 168500,
+      "size_px": [
+        1536,
+        1020
+      ]
+    },
+    "details": {
+      "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/details.webp",
+      "sha256": "5950efaea9ff08a006c88fc6e8ad9f6f80c301edeb845ef324316f4656b77e44",
+      "bytes": 282668,
+      "size_px": [
+        1536,
+        1115
+      ]
+    },
+    "whole": {
+      "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/whole.webp",
+      "sha256": "ced4471431f6a21d608d1ab655902b36ae177a9496575e909a82f95887b06b5f",
+      "bytes": 242942,
+      "size_px": [
+        1536,
+        1032
+      ]
+    }
+  },
+  "marks": {
+    "path": "Docs/Plans/ShipHulls/delta-first-platform-edge.json",
+    "sha256": "22cd9bb9b77575cd1bdd00ae9d39b54a279c06462fca3b8d39ad285aba5fb80a",
+    "bytes": 705
+  },
+  "sources": [
+    {
+      "path": "Docs/Testing/research-battleship-delta-fore-fittings.json",
+      "sha256": "ae9f920b414dac73686667f84c1a106bb3597285b33dbdd82543e27feaa86b9f",
+      "bytes": 44068
+    },
+    {
+      "path": "Docs/Testing/research-battleship-delta-bow-width.json",
+      "sha256": "48b2a9ae9cfa8389533b48759447b6ba43cd61d4cabd6ef8d54977a36ae093f7",
+      "bytes": 1245
+    },
+    {
+      "path": "Docs/Testing/research-battleship-delta-first-courtyard.json",
+      "sha256": "2d00f2226f544c6ddd79f7df5690e91987cd7e0c491e44ff5303757dc2884665",
+      "bytes": 42013
+    },
+    {
+      "path": "Docs/Testing/research-battleship-manual-tripo-delta.json",
+      "sha256": "d1fc2fc251fccce89264c168a5a38b5a3411eb7ed3c03e8b79a629c111abcc0c",
+      "bytes": 22045
+    },
+    {
+      "path": "Docs/Testing/research-battleship-delta-floor-height.json",
+      "sha256": "4acf5b9f07d4447bca9867300a0f19e6ab920836c3e950ed8bee97165d98d66e",
+      "bytes": 39841
+    },
+    {
+      "path": "Docs/Testing/research-battleship-delta-port-arrival.json",
+      "sha256": "dea1161e7eeb8b640f1e49672d38af43ece68f7ec707db6a684054155a67e5c5",
+      "bytes": 37795
+    },
+    {
+      "path": "Docs/Testing/research-battleship-nozzle-rims.json",
+      "sha256": "125484b77402a780d15c294abd153dc86779ce931802ca0a94e5364884d84b4f",
+      "bytes": 36992
+    },
+    {
+      "path": "Assets/ShipConcepts/sunburst-r144/58-delta-tree.png",
+      "sha256": "6628ed15b22fbf2990729eb8417b9babcb66cc8ebcb5635dad57c8776efeeac3",
+      "bytes": 1647935
+    }
+  ],
+  "reference_beam_percent_of_length": {
+    "source": "Round 237 manual comparison, identified under sources",
+    "manual": 68.61793398857117,
+    "drawing": 40.53,
+    "editable": 39.32
+  },
+  "method": [
+    "Use the unmarked original and the saved bow, overhead and painting cameras. Keep the reference disks unnumbered.",
+    "The fitting centers are the prior 3D housing anchors plus the observed mesh translation. Parent bounding boxes are rounded to 0.01 m.",
+    "The straight bow uses the recorded unclipped 894.8-pixel width. The outer outline and keel were outside the edit.",
+    "Trial moving both whole mounts. For the retained fit, interpolate the pedestal neck above its fixed foot and keep each upper housing rigid.",
+    "Fit each housing to its own plan center. Recheck six reserved plan pixels and a separate painting camera.",
+    "Compare the pale lip edge and dark lower band at equal apparent disk width. The painted near roof is a profile reference only.",
+    "Adjust only the port skirt's lower ring. Trace two painting columns and reserve two. Reference edge uncertainty is about two pixels.",
+    "Move the upper outboard courtyard lip along and below the deck. Blend its return into the walkway. Hold floor vertices fixed.",
+    "Count each marked tile pixel by first visible surface. Raycast the deck alone to locate the walk despite the intervening platform.",
+    "The 18 inset lights follow the visible rim treatment. Repetition behind the visible arc is inferred.",
+    "Render source-matched material views from the native studies. Reopen both native and exchange scenes independently for geometry."
+  ],
+  "bow": {
+    "start_percent": 32.96,
+    "study_percent": 34.55,
+    "drawing_percent": 45.56,
+    "manual_percent": 44.79,
+    "whole_mount_trials": [
+      {
+        "outward_m": 0,
+        "bow_percent": 32.956,
+        "supported_of_10": 10
+      },
+      {
+        "outward_m": 1,
+        "bow_percent": 33.354,
+        "supported_of_10": 8
+      },
+      {
+        "outward_m": 4,
+        "bow_percent": 34.547,
+        "supported_of_10": 2
+      },
+      {
+        "outward_m": 8,
+        "bow_percent": 36.139,
+        "supported_of_10": 0
+      },
+      {
+        "outward_m": 16,
+        "bow_percent": 39.321,
+        "supported_of_10": 0
+      },
+      {
+        "outward_m": 24,
+        "bow_percent": 42.504,
+        "supported_of_10": 0
+      },
+      {
+        "outward_m": 31.7,
+        "bow_percent": 45.567,
+        "supported_of_10": 0
+      },
+      {
+        "outward_m": 32,
+        "bow_percent": 45.686,
+        "supported_of_10": 0
+      }
+    ],
+    "sides": {
+      "Starboard": {
+        "upper_shift_m": -2.863,
+        "centers": {
+          "bow": [
+            731.537,
+            401.807
+          ],
+          "overhead": [
+            175.83,
+            244.803
+          ],
+          "painting": [
+            104.017,
+            584.172
+          ]
+        },
+        "plan_error_px": 0.053,
+        "guide_and_reserved_hits": [
+          "Starboard bow fitting · roof fittings",
+          "Starboard bow fitting · plated pedestal",
+          "Starboard bow fitting · plated pedestal",
+          "Starboard bow fitting · ivory cheeks",
+          "Starboard bow fitting · roof fittings",
+          "Starboard bow fitting · ivory cheeks"
+        ],
+        "reserved_hits": 3,
+        "root_to_housing": true
+      },
+      "Port": {
+        "upper_shift_m": 5.136,
+        "centers": {
+          "bow": [
+            1040.666,
+            401.97
+          ],
+          "overhead": [
+            174.121,
+            467.453
+          ],
+          "painting": [
+            204.784,
+            645.47
+          ]
+        },
+        "plan_error_px": 0.048,
+        "guide_and_reserved_hits": [
+          "Port bow fitting · roof fittings",
+          "Port bow fitting · ivory cheeks",
+          "Port bow fitting · plated pedestal",
+          "Port bow fitting · ivory cheeks",
+          "Port bow fitting · roof fittings",
+          "Port bow fitting · ivory cheeks"
+        ],
+        "reserved_hits": 3,
+        "root_to_housing": true
+      }
+    },
+    "old_plan_error_px": {
+      "Starboard": 3.67,
+      "Port": 6.586
+    },
+    "foot_contacts": 10,
+    "lower_foot_checks": {
+      "native": {
+        "Starboard": {
+          "fixed_lower_vertices": 49,
+          "equal_to_mm": true,
+          "deck_intersection_before": true,
+          "deck_intersection_after": true
+        },
+        "Port": {
+          "fixed_lower_vertices": 49,
+          "equal_to_mm": true,
+          "deck_intersection_before": true,
+          "deck_intersection_after": true
+        }
+      },
+      "exchange": {
+        "Starboard": {
+          "fixed_lower_vertices": 49,
+          "equal_to_mm": true,
+          "deck_intersection_before": true,
+          "deck_intersection_after": true
+        },
+        "Port": {
+          "fixed_lower_vertices": 49,
+          "equal_to_mm": true,
+          "deck_intersection_before": true,
+          "deck_intersection_after": true
+        }
+      }
+    },
+    "painting_error": {
+      "before": {
+        "global_px": 138.03,
+        "relative_to_first_model_roof_px": 15.35
+      },
+      "study": {
+        "global_px": 135.5,
+        "relative_to_first_model_roof_px": 18.99
+      }
+    },
+    "first_and_second_roof_first_hits": {
+      "parent": {
+        "bow": {
+          "Port 1": "Port bow fitting · paired spars",
+          "Port 2": "Port station 2",
+          "Starboard 1": "Starboard bow fitting · paired spars",
+          "Starboard 2": "Starboard station 2"
+        },
+        "overhead": {
+          "Port 1": "Port station antenna 1",
+          "Port 2": "Port station antenna 2",
+          "Starboard 1": "Starboard station antenna 1",
+          "Starboard 2": "Starboard station antenna 2"
+        },
+        "painting": {
+          "Port 1": "Port station antenna 1",
+          "Port 2": "Port station antenna 2",
+          "Starboard 1": "Starboard station antenna 1",
+          "Starboard 2": "Starboard station antenna 2"
+        }
+      },
+      "native": {
+        "bow": {
+          "Port 1": "Port station 1",
+          "Port 2": "Port station 2",
+          "Starboard 1": "Starboard bow fitting · paired spars",
+          "Starboard 2": "Starboard station 2"
+        },
+        "overhead": {
+          "Port 1": "Port station antenna 1",
+          "Port 2": "Port station antenna 2",
+          "Starboard 1": "Starboard station antenna 1",
+          "Starboard 2": "Starboard station antenna 2"
+        },
+        "painting": {
+          "Port 1": "Port station antenna 1",
+          "Port 2": "Port station antenna 2",
+          "Starboard 1": "Starboard station antenna 1",
+          "Starboard 2": "Starboard station antenna 2"
+        }
+      },
+      "exchange": {
+        "bow": {
+          "Port 1": "Port station 1",
+          "Port 2": "Port station 2",
+          "Starboard 1": "Starboard bow fitting · paired spars",
+          "Starboard 2": "Starboard station 2"
+        },
+        "overhead": {
+          "Port 1": "Port station antenna 1",
+          "Port 2": "Port station antenna 2",
+          "Starboard 1": "Starboard station antenna 1",
+          "Starboard 2": "Starboard station antenna 2"
+        },
+        "painting": {
+          "Port 1": "Port station antenna 1",
+          "Port 2": "Port station antenna 2",
+          "Starboard 1": "Starboard station antenna 1",
+          "Starboard 2": "Starboard station antenna 2"
+        }
+      }
+    }
+  },
+  "platform": {
+    "radius_factor": 1.08,
+    "lights": 18,
+    "source_width_px": 60,
+    "plan_roof_width_px": 58.436,
+    "before": [
+      {
+        "x": 405,
+        "drawn_px": 6,
+        "equivalent_px": 3.699,
+        "error_px": -2.301
+      },
+      {
+        "x": 411,
+        "drawn_px": 6,
+        "equivalent_px": 4.307,
+        "error_px": -1.693
+      },
+      {
+        "x": 435,
+        "drawn_px": 5,
+        "equivalent_px": 4.629,
+        "error_px": -0.371
+      },
+      {
+        "x": 445,
+        "drawn_px": 5,
+        "equivalent_px": 3.999,
+        "error_px": -1.001
+      }
+    ],
+    "after": [
+      {
+        "x": 405,
+        "drawn_px": 6,
+        "equivalent_px": 5.185,
+        "error_px": -0.815
+      },
+      {
+        "x": 411,
+        "drawn_px": 6,
+        "equivalent_px": 5.481,
+        "error_px": -0.519
+      },
+      {
+        "x": 435,
+        "drawn_px": 5,
+        "equivalent_px": 5.736,
+        "error_px": 0.736
+      },
+      {
+        "x": 445,
+        "drawn_px": 5,
+        "equivalent_px": 5.55,
+        "error_px": 0.55
+      }
+    ],
+    "withheld_before_px": 1.35,
+    "withheld_after_px": 0.53,
+    "lamp_samples": {
+      "native": [
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.005
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.048
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.048
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.005
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.048
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.048
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.005
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.048
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.048
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.005
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.048
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.048
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.005
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.048
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.048
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.005
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.048
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.048
+        }
+      ],
+      "exchange": [
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.005
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.048
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.048
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.005
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.048
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.048
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.005
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.048
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.048
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.005
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.048
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.048
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.005
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.048
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.048
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.005
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.048
+        },
+        {
+          "face": "cabin_amber",
+          "proud_m": 0.048
+        }
+      ]
+    },
+    "contacts": {
+      "Port branch 1": true,
+      "Port station antenna 1": true,
+      "Port station outrigger 1": true,
+      "branch to deck": true
+    }
+  },
+  "walkway": {
+    "outward_m": 3,
+    "down_m": 0.5,
+    "areas": {
+      "flipped": 0,
+      "least_signed_area_ratio": 0.531920861426695,
+      "affected_triangles": 216,
+      "moved_vertices": 82
+    },
+    "slope": {
+      "mean_p95_before_deg": [
+        8.18,
+        10.61
+      ],
+      "mean_p95_trial_deg": [
+        8.08,
+        11.19
+      ]
+    },
+    "painting_columns": [
+      235,
+      245,
+      255,
+      265,
+      275
+    ],
+    "before": [
+      11,
+      15,
+      11,
+      1,
+      0
+    ],
+    "study": [
+      12,
+      17,
+      12,
+      2,
+      0
+    ],
+    "drawn": [
+      32,
+      40,
+      46,
+      49,
+      51
+    ],
+    "overhead_counts": [
+      49,
+      48,
+      45,
+      41,
+      33,
+      21
+    ],
+    "overhead_equal": true,
+    "mean_walk_edge_error_before_px": 8.6,
+    "mean_walk_edge_error_after_px": 6.8,
+    "limit": "Across five original painting columns, the final study exposes 43 of 218 marked tile pixels. At the last column zero remain visible."
+  },
+  "details": {
+    "cabin_material_scans": {
+      "bow": {
+        "y": 422,
+        "spans": [
+          [
+            "other",
+            812,
+            816
+          ],
+          [
+            "machined",
+            817,
+            818
+          ],
+          [
+            "observation_glass",
+            819,
+            826
+          ],
+          [
+            "machined",
+            827,
+            828
+          ],
+          [
+            "observation_glass",
+            829,
+            832
+          ],
+          [
+            "bronze_drive",
+            833,
+            843
+          ],
+          [
+            "observation_glass",
+            844,
+            845
+          ],
+          [
+            "machined",
+            846,
+            847
+          ],
+          [
+            "observation_glass",
+            848,
+            869
+          ],
+          [
+            "machined",
+            870,
+            870
+          ],
+          [
+            "observation_glass",
+            871,
+            894
+          ],
+          [
+            "machined",
+            895,
+            896
+          ],
+          [
+            "observation_glass",
+            897,
+            908
+          ],
+          [
+            "bronze_drive",
+            909,
+            918
+          ],
+          [
+            "machined",
+            919,
+            920
+          ],
+          [
+            "bronze_drive",
+            921,
+            927
+          ],
+          [
+            "observation_glass",
+            928,
+            937
+          ],
+          [
+            "machined",
+            938,
+            939
+          ],
+          [
+            "observation_glass",
+            940,
+            948
+          ],
+          [
+            "machined",
+            949,
+            950
+          ],
+          [
+            "other",
+            951,
+            958
+          ]
+        ]
+      },
+      "port": {
+        "y": 388,
+        "spans": [
+          [
+            "other",
+            69,
+            88
+          ],
+          [
+            "machined",
+            89,
+            90
+          ],
+          [
+            "observation_glass",
+            91,
+            97
+          ],
+          [
+            "machined",
+            98,
+            99
+          ],
+          [
+            "observation_glass",
+            100,
+            116
+          ],
+          [
+            "machined",
+            117,
+            119
+          ],
+          [
+            "observation_glass",
+            120,
+            145
+          ],
+          [
+            "machined",
+            146,
+            147
+          ],
+          [
+            "observation_glass",
+            148,
+            152
+          ],
+          [
+            "other",
+            153,
+            181
+          ]
+        ]
+      }
+    },
+    "port_door_first_hits": {
+      "port": [
+        [
+          "Port arrival · recessed service chamber",
+          "arrival_liner"
+        ],
+        [
+          "Port arrival · recessed service chamber",
+          "arrival_bulkhead"
+        ],
+        [
+          "Port arrival · recessed service chamber",
+          "arrival_liner"
+        ],
+        [
+          "Port arrival · recessed service chamber",
+          "arrival_floor"
+        ]
+      ],
+      "painting": [
+        [
+          "Port arrival · recessed service chamber",
+          "arrival_liner"
+        ],
+        [
+          "Port arrival · recessed service chamber",
+          "arrival_liner"
+        ],
+        [
+          "Port arrival · recessed service chamber",
+          "arrival_floor"
+        ],
+        [
+          "Port arrival · recessed service chamber",
+          "arrival_liner"
+        ]
+      ]
+    },
+    "outer_engine_mouth_rings": {
+      "1.1": [
+        [
+          52,
+          32.76
+        ],
+        [
+          52,
+          28.8
+        ]
+      ],
+      "1.4": [
+        [
+          52,
+          32.76
+        ],
+        [
+          52,
+          28.8
+        ]
+      ],
+      "2.1": [
+        [
+          52,
+          32.76
+        ],
+        [
+          52,
+          28.8
+        ]
+      ],
+      "2.4": [
+        [
+          52,
+          32.76
+        ],
+        [
+          52,
+          28.8
+        ]
+      ],
+      "3.1": [
+        [
+          52,
+          31.85
+        ],
+        [
+          52,
+          28.0
+        ]
+      ],
+      "3.4": [
+        [
+          52,
+          31.85
+        ],
+        [
+          52,
+          28.0
+        ]
+      ]
+    },
+    "editable_outlets": 12,
+    "manual_and_stern_outlets": 6,
+    "visual": "The side fitting covers part of the glazed cabin in the port render. The stepped port entrance remains open onto the lined room. The six outer collars carry concentric modeled rings; the editable ship has four columns across three tiers."
+  },
+  "verified": {
+    "formats": [
+      "Reopened native Blender scene",
+      "Fresh Blender import of exported glTF"
+    ],
+    "length_m": 1280.0,
+    "changed_meshes": [
+      "Port bow fitting · ivory cheeks",
+      "Port bow fitting · paired spars",
+      "Port bow fitting · plated pedestal",
+      "Port bow fitting · roof fittings",
+      "Port station 1",
+      "Recessed deck between branches",
+      "Starboard bow fitting · ivory cheeks",
+      "Starboard bow fitting · paired spars",
+      "Starboard bow fitting · plated pedestal",
+      "Starboard bow fitting · roof fittings"
+    ],
+    "added_mesh": "Port station 1 · amber rim insets",
+    "prior_meshes": 141,
+    "study_meshes": 142,
+    "raw": [
+      {
+        "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/verified.json",
+        "sha256": "e8ed14bf0b3357abee5348c38aaa9a6a51516c30e3167204fe32e473524d66eb",
+        "bytes": 53585
+      },
+      {
+        "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/visible-marks.json",
+        "sha256": "223c1b0869aca6533e561bb3a0fd2a9fb55309a116aa6ab3ef7bf00502fee3a3",
+        "bytes": 8079
+      },
+      {
+        "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/seats.json",
+        "sha256": "0dc3f5351de1f143bdd0cc0e8ea8b9bcfdab0c978816b9c0440ef181e9f01b20",
+        "bytes": 721
+      },
+      {
+        "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/trials.json",
+        "sha256": "4a89b79a23a0b150780023154996a79eab2dd1a6bcb37e4e90c69e10187d2419",
+        "bytes": 38608
+      },
+      {
+        "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/placement.json",
+        "sha256": "e43f777346eb369089bee1efaa1a049b80e9a60fdd01375ad2ba7be7493e917c",
+        "bytes": 93748
+      },
+      {
+        "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/chosen.json",
+        "sha256": "4bd41d95e1b38d356c6a0591ef64e9a162016edd2579607723e60a0695cce794",
+        "bytes": 479
+      }
+    ]
+  },
+  "local_replay": [
+    {
+      "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/inspect_parent.py",
+      "sha256": "4852fa64a2b1e5c1e86f176329298f2c28d65783a849c002d41f994ef358a3b6",
+      "bytes": 1426
+    },
+    {
+      "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/study.py",
+      "sha256": "531368e2108e12fcc77bde948caf1ee2b3bad2f28a15ec35cdc31cd338eed469",
+      "bytes": 7785
+    },
+    {
+      "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/finish.py",
+      "sha256": "bd074a88279964d1723aa38e180db5468bb5b291b3a16ef49bce2b37bcc6b3a9",
+      "bytes": 7158
+    },
+    {
+      "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/save_check.py",
+      "sha256": "75ad39c7135ec65333363ead7b7049be47c11a37fd4bfaf7fb3309c373554b6c",
+      "bytes": 9040
+    },
+    {
+      "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/visible_marks.py",
+      "sha256": "a78003418e0154a755f21c12f89217d1ad5d25b7c1120d152ff1d6abe47d6bdd",
+      "bytes": 2917
+    },
+    {
+      "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/verify_feet.py",
+      "sha256": "763ef12040c8483e2625798453140d752b896fa3a8b530000f2de853798db2f2",
+      "bytes": 1171
+    },
+    {
+      "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/render_study.py",
+      "sha256": "addb91eb7926d7f9be03253ab2f4b05c4357a5359f20bc85b0690118563684d1",
+      "bytes": 2134
+    },
+    {
+      "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/boards.py",
+      "sha256": "1e07b0da9f341da1876bfccb56e7e3602c6b966f61e606caefb33386d9246e05",
+      "bytes": 7215
+    },
+    {
+      "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/evidence.py",
+      "sha256": "d5715f82d1c6a4eea7836a9ad605c913d4b44081ad0d33dc7b212432d57e23ab",
+      "bytes": 9155
+    }
+  ],
+  "ledger": [
+    {
+      "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/boards.ledger-record.json",
+      "sha256": "8ac89a5887c31cac81b687e1a98c99384507774c26c25a6f3f5c350228793d7c",
+      "bytes": 2361
+    },
+    {
+      "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/renders-parent.ledger-record.json",
+      "sha256": "4638af6d3aed0c27fee5b98e8e073203cc676d5e00a0adb3f61495d7c3a50479",
+      "bytes": 911
+    },
+    {
+      "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/renders-study.ledger-record.json",
+      "sha256": "fdef9016ff738232c813d0ef9fcf7630ce4db1267741c472d45d975aafd4fa39",
+      "bytes": 947
+    },
+    {
+      "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/study.ledger-record.json",
+      "sha256": "641540fa4a74fdc2ed6a2c1e2d25c9055acdb65ee60b70b29c29ceff56b39324",
+      "bytes": 982
+    }
+  ],
+  "knowledge_search": {
+    "provider": "openai",
+    "queries": [
+      "\"bow fittings\"",
+      "\"platform edge\""
+    ],
+    "gap": "Both searches were empty within their permitted catalog scope. Shape decisions use the supplied artwork and local models."
+  },
+  "next": "Resolve the near port fitting’s fore-aft relationship to the cabin and first visible painted roof. Check the remaining blocked tiles and the opposite first roof.",
+  "scope": "Local Blender and glTF study, local render and report. No provider job, gameplay test or replacement of playable models."
+}

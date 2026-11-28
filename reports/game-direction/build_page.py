@@ -2671,6 +2671,110 @@ def ship_upper_works(out, proof):
     return page.entry(200,"The shapes above both ships",section,when=proof["local_date"])
 
 
+def ship_tripo_edit_status(out, proof, has_manual_wrap):
+    fitting = proof["bow"]
+    beam = proof["reference_beam_percent_of_length"]
+    section = decide.recap(
+        "We studied your Tripo model. Editable Delta’s bow fittings look too close together head-on. No Blender edit has been selected.",
+        [("First comparison", "Check both fittings alongside the first port platform’s lower edge and outer walkway."),
+         ("Front view", "The drawing gives us a target for the distance between the fitting centers."),
+         ("Overhead view", "Tripo puts the fittings about 20% back from the nose. The drawing puts them about 10% back."),
+         ("Later details", "Compare the cabin window ribs, stepped port doorway and six engine collars individually."),
+         ("Your part", "No ship-art question needs your answer.")],
+        dict(did="Collected the earlier bow measurements and courtyard comparison here.",
+             why="Moving a fitting changes what it hides from the front.",
+             working="The editable hull already comes close to the drawing’s overall width.",
+             not_working="The first port platform and walkway hide more courtyard floor than the painting shows.",
+             next="Use the saved bow, overhead and original painting views to test the fit."))
+    body = table(["Measurement", "Drawing", "Your Tripo model", "Editable Delta"], [
+        ("Fitting center spacing as a share of visible bow width", f'{fitting["drawing_percent"]:.1f}%',
+         f'About {fitting["manual_percent"]:.0f}%', f'{fitting["start_percent"]:.1f}%'),
+        ("Width across platforms as a share of ship length", f'{beam["drawing"]:.1f}%',
+         f'{beam["manual"]:.1f}%', f'{beam["editable"]:.1f}%')])
+    # The earlier rounds copy these comparison boards into the same report.
+    for filename, title, caption in (
+        ("r237-delta-fittings.webp", "Bow fittings from two angles",
+         " · Circles mark the same housings in the drawing and your Tripo model."),
+        ("r229-delta-bow-widths.webp", "Editable Delta against the bow drawing",
+         " · Gold rings mark fitting centers. The perspective trial also widened the cabin."),
+        ("r235-delta-painted-floor.webp", "What the first port platform hides",
+         " · Study 235 shows 7.6 pixels of tile on average. The painting shows 43.6."),
+        ("r237-delta-surfaces.webp", "Cabin ribs, port doorway and six engine collars",
+         " · The right column shows which shapes remain with textures off.")):
+        if (out / "media" / filename).is_file():
+            body += page.figure(f"media/{filename}", title, caption, look=filename == "r237-delta-fittings.webp")
+        else:
+            body += f"<p>{title} unavailable locally.</p>"
+    if (out / "media/r223-delta-tree.glb").is_file():
+        body += ('<p><a class="look" href="hull-review.html?ship=delta-tree&amp;round=223&amp;view=fore&amp;angle=bow">'
+                 'Rotate editable Delta from the bow</a></p>')
+    body += ('<p>Delta 223, Glacier 216 and Delta studies 232, 234 and 235 remain local. '
+             'Windows 172 awaits owner review.</p>')
+    section += decide.info_thread(
+        "aquila-direction-r239-status", "The Tripo model closely matches the drawn bow spacing. Its overhead outline is too wide.",
+        body, short="See what guides the first edit", follows="aquila-direction-r238-checkpoint" if has_manual_wrap else None)
+    section += decide.whats_next(
+        "aquila-direction-r239-next",
+        "When modeling resumes, check both fittings, platform edge and walkway across three views. Revisit an older fix across angles.",
+        short="Bow and first port platform", follows="aquila-direction-r238-next" if has_manual_wrap else None)
+    return page.entry(239, "Delta Tree after the Tripo review", section, when="2026-11-28")
+
+
+def ship_delta_tripo_foredeck(out, proof):
+    bow = proof["bow"]
+    walk = proof["walkway"]
+    platform = proof["platform"]
+    section = decide.recap(
+        "Delta’s bow fittings now sit farther apart above their original feet. The first port platform shows more of its lit rim.",
+        [("Bow", f'Spacing grew from {bow["start_percent"]:.2f}% to {bow["study_percent"]:.2f}% of ship width. The drawing shows {bow["drawing_percent"]:.2f}%.'),
+         ("Overhead", "Both upper housings reach their drawn centers within one tenth of a pixel."),
+         ("Walkway", "Its inner edge moved outward up to three meters and down half a meter."),
+         ("Platform", "The lower rim widened. Eighteen amber insets follow it around the disk. The hidden spacing is inferred."),
+         ("Other details", "The cabin ribs, stepped port doorway and six outer engine collars were checked in both saved formats.")],
+        dict(did="Saved a separate Blender study and exported its 3D model.",
+             why="Sliding the complete fittings outward to match the bow drawing cost all ten deck contacts.",
+             working="All six reserved overhead marks still land on the fittings. The first port roof center now shows head-on.",
+             not_working="The forward port fitting still sits too far forward in the painting view.",
+             next="Compare the port fitting with the cabin and the nearest visible roof from the side."))
+    body = ""
+    model = available_media(out, ROOT / proof["study"]["exchange"]["path"], "r240-delta-foredeck.glb")
+    gallery = available_media(out, ROOT / proof["gallery"]["path"], "r240-delta-gallery.webp")
+    if model and gallery:
+        body += ('<p><a class="look" href="hull-review.html?ship=delta-tree&amp;round=223&amp;reference=tripo-foredeck">'
+                 'Rotate the revised foredeck</a></p>')
+        parent = ROOT / proof["parents"]["exchange"]["path"]
+        prior_model = available_media(out, parent, "r235-delta-courtyard-rim.glb")
+        prior_gallery = available_media(out, parent.with_name("study-gallery.webp"), "r235-delta-study-gallery.webp")
+        if prior_model and prior_gallery:
+            body += ('<p><a href="hull-review.html?ship=delta-tree&amp;round=223&amp;reference=courtyard-rim">'
+                     'Rotate the earlier study</a></p>')
+    error = bow["painting_error"]
+    body += table(["Measurement", "Earlier study", "Revised study"], [
+        ("Head-on fitting spacing", f'{bow["start_percent"]:.2f}%', f'{bow["study_percent"]:.2f}%'),
+        ("Port fitting distance from its painted mark", f'{error["before"]["global_px"]:.1f} px', f'{error["study"]["global_px"]:.1f} px'),
+        ("Port fitting error measured from the nearby roof", f'{error["before"]["relative_to_first_model_roof_px"]:.1f} px',
+         f'{error["study"]["relative_to_first_model_roof_px"]:.1f} px'),
+        ("Mean rim thickness error at two unused marks", f'{platform["withheld_before_px"]:.2f} px', f'{platform["withheld_after_px"]:.2f} px'),
+        ("Visible tiles across five painting columns", f'{sum(walk["before"])} of 218 pixels', f'{sum(walk["study"])} of 218 pixels')])
+    for key, title, caption in (
+        ("fittings", "The bow fittings in three views", " · The roofs moved outward while their bases stayed seated."),
+        ("walkway", "The port rim and visible courtyard floor", " · No tiles show at the last painted column."),
+        ("details", "Cabin, doorway and stern", " · The editable ship has twelve outlets. Tripo and the stern drawing show six."),
+        ("whole", "Delta at whole-ship scale", " · The two Blender studies use the same lighting and camera.")):
+        src = available_media(out, ROOT / proof["boards"][key]["path"], f"r240-delta-{key}.webp")
+        body += page.figure(src, title, caption, look=key == "fittings") if src else f"<p>{title} unavailable locally.</p>"
+    body += ("<p>The port fitting still covers part of the cabin in the side view. "
+             "Eight marks through the doorway reach the recessed room across two views. "
+             "Both rings remain present on each of the six outer collars.</p>")
+    section += decide.info_thread(
+        "aquila-direction-r240-foredeck", "Both saved formats agree on the bow spacing, visible tiles and rim profile.",
+        body, short="Inspect the revised foredeck", follows="aquila-direction-r239-status")
+    section += decide.whats_next(
+        "aquila-direction-r240-next", "Trace where the port fitting overlaps the cabin. Keep the six overhead marks as a placement check.",
+        short="Port fitting and cabin", follows="aquila-direction-r239-next")
+    return page.entry(proof["round"], "Delta Tree’s revised foredeck", section, when=proof["local_date"])
+
+
 def ship_reference_workflow(proof):
     section = decide.recap(
         "Asset Pipeline now teaches future sessions how to find missing shapes and check their fixes against the artwork.",
@@ -8743,6 +8847,11 @@ def main(output):
         (out / "ship-art-publication.json").write_bytes(ship_wrap.read_bytes())
         (out / "ship-art-restart.txt").write_bytes((ROOT / proof["handoff"]["saved_prompt"]).read_bytes())
         rounds = ship_art_session_wrap(proof) + rounds
+    foredeck_study = ROOT / "Docs/Testing/research-battleship-delta-tripo-foredeck.json"
+    if foredeck_study.is_file():
+        foredeck = json.loads(foredeck_study.read_bytes())
+        rounds = ship_tripo_edit_status(out, foredeck, "aquila-direction-r238-checkpoint" in rounds) + rounds
+        rounds = ship_delta_tripo_foredeck(out, foredeck) + rounds
     (out / "live-fitting-checks.json").write_bytes((ROOT / "Docs/Testing/native-live-fitting.json").read_bytes())
     (out / "clear-fitting-checks.json").write_bytes((ROOT / "Docs/Testing/native-clear-fitting.json").read_bytes())
     (out / "round-model-checks.json").write_bytes((ROOT / "Docs/Testing/native-round-models.json").read_bytes())

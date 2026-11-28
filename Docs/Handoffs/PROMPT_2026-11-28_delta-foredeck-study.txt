@@ -1,0 +1,10 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Ship-art review, round 240.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=5a4d11a1-2193-4304-acee-023f81a47600 (reports/game-direction/).
+Last real inbox read was reports/game-direction/inbox/20261126T015539Z.json. Later direction came through chat.
+
+Study 240 sits beside parent 235. Bow fitting spacing rose from 32.96% to 34.55% of width. The drawing shows 45.56%. All ten foot samples retain deck contact. The first port rim and walkway reveal 43 of 218 painted tile pixels. Port fitting position still misses the painting. Its offset relative to the nearest roof grew. Check its overlap with the cabin, the opposite roof and the last hidden tile column. The existing cabin ribs, port doorway and six outer collars were checked in both saved formats.
+
+Editable Delta 223, Glacier 216 and Delta studies 232, 234, 235 and 240 remain local. Sheet, Tripo and Git approvals are spent. Windows 172 awaits owner review. Earlier game checks passed. Last verified expedition ended in defeat, helm Hold, revision 151681. Recheck the save before launch, preserve both journals and launch without injected input. D&B stays paused.
+
+Do not start any of this. Read, say where things stand, then wait.
