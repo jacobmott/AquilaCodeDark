@@ -1,0 +1,908 @@
+{
+  "round": 242,
+  "local_date": "2026-11-28",
+  "ship": "Glacier Tongue",
+  "source": {
+    "origin": "Manual Tripo export supplied by Jake in Downloads.",
+    "package": {
+      "filename": "glacier-tongue.glb",
+      "generator": "Tripo",
+      "gltf_version": "2.0",
+      "bytes": 161527436,
+      "sha256": "5821d1e7fbc1ac435688cfd3b8f2a09bb0784bb04807a3cb96793c4b99a4fc76",
+      "meshes": 1,
+      "nodes": 1,
+      "materials": 1,
+      "primitives": 1,
+      "vertices": 2517319,
+      "triangles": 4822852,
+      "maps": {
+        "color": {
+          "width": 8192,
+          "height": 8192,
+          "format": "JPEG",
+          "bytes": 12505096,
+          "sha256": "ba60c3b55aedc645837f8da79b59b97c3d8761b591bba4e162c52463e4c92163"
+        },
+        "roughness_metallic": {
+          "width": 4096,
+          "height": 4096,
+          "format": "JPEG",
+          "bytes": 2471954,
+          "sha256": "f8ddeabc98df41e2cf306eac50608cdc8b163d7e5b306f5ac9f5a068ae592896"
+        },
+        "normal": {
+          "width": 4096,
+          "height": 4096,
+          "format": "PNG",
+          "bytes": 8119970,
+          "sha256": "e43f877a173987f08e40531fb27e8301904eefed8b9099d0437392f31348506f"
+        }
+      },
+      "raw_min": [
+        -0.20183607935905457,
+        0.0,
+        -0.5
+      ],
+      "raw_max": [
+        0.20183607935905457,
+        0.34496748447418213,
+        0.5
+      ],
+      "skins": 0,
+      "animations": 0,
+      "emissive_texture": false,
+      "emissive_factor": [
+        0,
+        0,
+        0
+      ]
+    },
+    "provider_model_version": null,
+    "original_prompt": null,
+    "provider_inputs": null,
+    "provider_cost": null
+  },
+  "scope": "Read-only study of the supplied GLB against Glacier’s artwork and editable version 216. No model edits, provider work, game launch or publication.",
+  "editable": {
+    "blend": {
+      "path": "Assets/ShipConcepts/glacier-arrival-profile-r216/glacier-tongue/glacier-tongue.blend",
+      "bytes": 77984972,
+      "sha256": "ef8065f48e996e8cc0dc068b529b1bd3a83f12b7eb504dce6d924ffd38508de4",
+      "mesh_count": 48,
+      "min_m": [
+        -640.0,
+        -186.1469268798828,
+        -141.74267578125
+      ],
+      "max_m": [
+        640.0,
+        234.120849609375,
+        269.6119079589844
+      ]
+    },
+    "glb": {
+      "path": "Assets/ShipConcepts/glacier-arrival-profile-r216/glacier-tongue/glacier-tongue.glb",
+      "bytes": 33733012,
+      "sha256": "53681fee8ba3d7e8d121a8e0f5a81731999fba27df233c378cb320971f2ff3fc",
+      "mesh_count": 48,
+      "min_m": [
+        -640.0,
+        -186.1469268798828,
+        -141.74267578125
+      ],
+      "max_m": [
+        640.0,
+        234.120849609375,
+        269.6119079589844
+      ]
+    }
+  },
+  "registration": {
+    "axis_signs": [
+      1,
+      1,
+      1
+    ],
+    "translation_m": [
+      0.0,
+      27.714107513427734,
+      -158.639892578125
+    ],
+    "native_length_m": 1280,
+    "manual_dome_cap_m": [
+      -90.40515899658203,
+      -28.108549118041992,
+      352.6507568359375
+    ],
+    "manual_dome_peak_m": 353.2427673339844,
+    "cap_samples": 184,
+    "editable_main_dome": {
+      "name": "Tiled survey dome 1",
+      "min": [
+        -130.2957000732422,
+        -45.712440490722656,
+        141.40066528320312
+      ],
+      "max": [
+        -39.65970230102539,
+        44.92355728149414,
+        194.60287475585938
+      ],
+      "triangles": 1268
+    },
+    "description": "Raw glTF +Z is bow, +X is port and +Y is up. Bow is opposite the seven stern outlets. The blade is on port. Scale uniformly to 1,280 m, center bow and stern in X, move only laterally and vertically to the largest dome. The center of the upper 1.2 m of the traced dome sets its lateral position. No shear, mirror or per-view refit."
+  },
+  "measurements": {
+    "beam_pct": {
+      "drawing": 33.271719038817004,
+      "manual": 40.36721587181091,
+      "editable": 32.83342003822327
+    },
+    "plan_blade": {
+      "drawing": {
+        "tip_x": [
+          543,
+          1578
+        ],
+        "span_pct_length": 63.7708,
+        "crossings": [
+          {
+            "row": 534,
+            "intervals": [
+              [
+                710,
+                766
+              ],
+              [
+                1191,
+                1235
+              ]
+            ],
+            "center_separation_pct_length": 29.27
+          },
+          {
+            "row": 536,
+            "intervals": [
+              [
+                709,
+                767
+              ],
+              [
+                1191,
+                1235
+              ]
+            ],
+            "center_separation_pct_length": 29.27
+          },
+          {
+            "row": 538,
+            "intervals": [
+              [
+                710,
+                767
+              ],
+              [
+                1189,
+                1235
+              ]
+            ],
+            "center_separation_pct_length": 29.17
+          }
+        ]
+      },
+      "manual": {
+        "tip_x": [
+          800,
+          1530
+        ],
+        "span_pct_length": 44.9784,
+        "crossings": [
+          {
+            "row": 625,
+            "intervals": [
+              [
+                1031,
+                1104
+              ],
+              [
+                1125,
+                1237
+              ]
+            ],
+            "center_separation_pct_length": 6.99
+          },
+          {
+            "row": 630,
+            "intervals": [
+              [
+                1033,
+                1106
+              ],
+              [
+                1129,
+                1241
+              ]
+            ],
+            "center_separation_pct_length": 7.12
+          },
+          {
+            "row": 635,
+            "intervals": [
+              [
+                1035,
+                1109
+              ],
+              [
+                1133,
+                1246
+              ]
+            ],
+            "center_separation_pct_length": 7.24
+          }
+        ]
+      },
+      "blend": {
+        "tip_x": [
+          991.65,
+          1515.08
+        ],
+        "span_pct_length": 32.2507,
+        "crossings": [
+          {
+            "row": 568,
+            "intervals": [
+              [
+                1090,
+                1134
+              ],
+              [
+                1244,
+                1284
+              ]
+            ],
+            "center_separation_pct_length": 9.37
+          },
+          {
+            "row": 572,
+            "intervals": [
+              [
+                1092,
+                1136
+              ],
+              [
+                1245,
+                1286
+              ]
+            ],
+            "center_separation_pct_length": 9.33
+          },
+          {
+            "row": 576,
+            "intervals": [
+              [
+                1094,
+                1138
+              ],
+              [
+                1247,
+                1287
+              ]
+            ],
+            "center_separation_pct_length": 9.3
+          }
+        ]
+      },
+      "glb": {
+        "tip_x": [
+          991.65,
+          1515.08
+        ],
+        "span_pct_length": 32.2507,
+        "crossings": [
+          {
+            "row": 568,
+            "intervals": [
+              [
+                1090,
+                1134
+              ],
+              [
+                1244,
+                1284
+              ]
+            ],
+            "center_separation_pct_length": 9.37
+          },
+          {
+            "row": 572,
+            "intervals": [
+              [
+                1092,
+                1136
+              ],
+              [
+                1245,
+                1286
+              ]
+            ],
+            "center_separation_pct_length": 9.33
+          },
+          {
+            "row": 576,
+            "intervals": [
+              [
+                1094,
+                1138
+              ],
+              [
+                1247,
+                1287
+              ]
+            ],
+            "center_separation_pct_length": 9.3
+          }
+        ]
+      }
+    },
+    "arch": {
+      "manual": {
+        "angle_from_bow_stern_axis": [
+          {
+            "min_height_m": 205,
+            "points": 8825,
+            "angle_deg": 37.62
+          },
+          {
+            "min_height_m": 215,
+            "points": 8190,
+            "angle_deg": 37.4
+          },
+          {
+            "min_height_m": 225,
+            "points": 7230,
+            "angle_deg": 36.22
+          }
+        ],
+        "stern_open_run_px": {
+          "row": 202,
+          "first": 656,
+          "last": 737,
+          "width": 82
+        },
+        "port_open_run_px": {
+          "row": 125,
+          "first": 1164,
+          "last": 1223,
+          "width": 60
+        }
+      },
+      "blend": {
+        "angle_from_bow_stern_axis": [
+          {
+            "min_height_m": 205,
+            "points": 3304,
+            "angle_deg": 0.01
+          },
+          {
+            "min_height_m": 215,
+            "points": 2580,
+            "angle_deg": 0.01
+          },
+          {
+            "min_height_m": 225,
+            "points": 885,
+            "angle_deg": 0.02
+          }
+        ],
+        "largest_interior_horizontal_gap_stern_px": 0
+      },
+      "glb": {
+        "angle_from_bow_stern_axis": [
+          {
+            "min_height_m": 205,
+            "points": 3304,
+            "angle_deg": 0.01
+          },
+          {
+            "min_height_m": 215,
+            "points": 2580,
+            "angle_deg": 0.01
+          },
+          {
+            "min_height_m": 225,
+            "points": 885,
+            "angle_deg": 0.02
+          }
+        ],
+        "largest_interior_horizontal_gap_stern_px": 0
+      },
+      "drawing": {
+        "port_clear_sky": {
+          "row": 125,
+          "first": 1177,
+          "last": 1254
+        },
+        "stern_clear_sky": {
+          "row": 125,
+          "first": 891,
+          "last": 982
+        }
+      }
+    },
+    "lower_bow": {
+      "painting": {
+        "x": 218,
+        "drawing_y": 706,
+        "reference_tolerance_px": 2,
+        "manual_y": 648,
+        "blend_y": 668,
+        "glb_y": 668
+      },
+      "port": {
+        "x": 266,
+        "drawing_y": 585,
+        "reference_tolerance_px": 2,
+        "manual_y": 563,
+        "blend_y": 571,
+        "glb_y": 571
+      },
+      "starboard": {
+        "x": 1453,
+        "drawing_y": 586,
+        "reference_tolerance_px": 2,
+        "manual_y": 571,
+        "blend_y": 571,
+        "glb_y": 571
+      }
+    },
+    "stern": {
+      "manual": {
+        "center_px": [
+          608,
+          503
+        ],
+        "guide_radius_px": 92,
+        "rings": [
+          {
+            "radius_fraction": 0.25,
+            "samples": 144,
+            "median_front_m": 598.17
+          },
+          {
+            "radius_fraction": 0.35,
+            "samples": 144,
+            "median_front_m": 620.05
+          },
+          {
+            "radius_fraction": 0.45,
+            "samples": 144,
+            "median_front_m": 599.7
+          },
+          {
+            "radius_fraction": 0.55,
+            "samples": 144,
+            "median_front_m": 621.08
+          },
+          {
+            "radius_fraction": 0.65,
+            "samples": 144,
+            "median_front_m": 605.18
+          },
+          {
+            "radius_fraction": 0.8,
+            "samples": 144,
+            "median_front_m": 628.7
+          }
+        ]
+      },
+      "blend": {
+        "center_px": [
+          603,
+          470
+        ],
+        "guide_radius_px": 58,
+        "rings": [
+          {
+            "radius_fraction": 0.25,
+            "samples": 144,
+            "median_front_m": 633.96
+          },
+          {
+            "radius_fraction": 0.35,
+            "samples": 144,
+            "median_front_m": 633.96
+          },
+          {
+            "radius_fraction": 0.45,
+            "samples": 144,
+            "median_front_m": 634.09
+          },
+          {
+            "radius_fraction": 0.55,
+            "samples": 144,
+            "median_front_m": 635.61
+          },
+          {
+            "radius_fraction": 0.65,
+            "samples": 144,
+            "median_front_m": 640.0
+          },
+          {
+            "radius_fraction": 0.8,
+            "samples": 144,
+            "median_front_m": 640.0
+          }
+        ],
+        "outlet_housings": 7
+      },
+      "glb": {
+        "center_px": [
+          603,
+          470
+        ],
+        "guide_radius_px": 58,
+        "rings": [
+          {
+            "radius_fraction": 0.25,
+            "samples": 144,
+            "median_front_m": 633.96
+          },
+          {
+            "radius_fraction": 0.35,
+            "samples": 144,
+            "median_front_m": 633.96
+          },
+          {
+            "radius_fraction": 0.45,
+            "samples": 144,
+            "median_front_m": 634.09
+          },
+          {
+            "radius_fraction": 0.55,
+            "samples": 144,
+            "median_front_m": 635.61
+          },
+          {
+            "radius_fraction": 0.65,
+            "samples": 144,
+            "median_front_m": 640.0
+          },
+          {
+            "radius_fraction": 0.8,
+            "samples": 144,
+            "median_front_m": 640.0
+          }
+        ],
+        "outlet_housings": 7
+      },
+      "layout": {
+        "manual_centers_px": [
+          [
+            484,
+            386
+          ],
+          [
+            735,
+            386
+          ],
+          [
+            431,
+            503
+          ],
+          [
+            608,
+            503
+          ],
+          [
+            789,
+            503
+          ],
+          [
+            498,
+            613
+          ],
+          [
+            720,
+            613
+          ]
+        ],
+        "drawing_centers_px": [
+          [
+            731,
+            296
+          ],
+          [
+            987,
+            296
+          ],
+          [
+            675,
+            413
+          ],
+          [
+            860,
+            413
+          ],
+          [
+            1043,
+            413
+          ],
+          [
+            749,
+            531
+          ],
+          [
+            970,
+            531
+          ]
+        ],
+        "rows": [
+          2,
+          3,
+          2
+        ]
+      }
+    }
+  },
+  "method": [
+    "The source contains one embedded indexed triangle primitive. Read its original positions, indices, smoothed normals, UVs and three embedded maps.",
+    "Used seven fixed views. Rendered the material, the same triangles with invariant gray shading, and triangle-face normals. No remeshing or regeneration.",
+    "Reopened editable 216 in a clean Blender 5.2 process and independently imported its export. Read transformed evaluated triangles from both. Neither file was saved.",
+    "Reused the saved painting, port and starboard cameras. Full plan projections place bow left at the marked 1,280 m length. The original stern drawing has its own scale.",
+    "Measured the principal horizontal direction of the isolated upper arch footprint at three heights. One straight stern ray row checks open sky in the full model. The editable arch was also projected alone.",
+    "Traced both blade tips in plan. Each crossing center is halfway between its edges at the specified row. Neighboring rows test changes from sweep and edge uncertainty.",
+    "On the central stern outlet, took median forward-facing surface depth over 144 angles at each image radius. The center and guide radius are marked independently per model.",
+    "Repeated the three recorded lower-bow silhouette checks without fitting to those marks. Color and metalness cannot establish emission or an interior layout."
+  ],
+  "facts": [
+    "The supplied arch reads open from both port and stern, like the drawings. Editable Glacier has a readable side arch that turns edge-on from the stern.",
+    "Seven modeled outlets follow the drawn 2–3–2 arrangement. Center hub, ridged collars and recessed bands persist without texture maps. Editable Glacier already has seven housings.",
+    "The port doorway has beveled upper corners, a stepped surround and projecting sill in Tripo. It is a surface reference. The editable hall retains its separate interior evidence.",
+    "The thin lower-bow pin and neighboring fitting are modeled. At the old painted mark the Tripo edge is 58 px high. The editable edge is 38 px high.",
+    "The Tripo blade is longer than the editable blade, shorter than the plan, and its two crossings stand much closer together than drawn. The drawing controls their positions."
+  ],
+  "next": "First compare a diagonal survey arch against port, stern and painting. Then compare stepped stern collars and lower-bow fittings. No edit selected.",
+  "limitations": [
+    "The normalized length is for comparison. The manual export has no documented real-world scale.",
+    "Drawing blade tip traces have about two pixels of edge uncertainty. The panel is a design drawing, not an engineering plan.",
+    "The registered Tripo stern reaches past the right edge of the fixed painting frame. Full dimensions come from the mesh and unclipped plan.",
+    "The Tripo model version, original prompt, submitted views and cost are unknown. Hidden interiors and lighting behavior are unverified."
+  ],
+  "drawings": [
+    {
+      "path": "Assets/ShipConcepts/sunburst-r144/41-glacier-tongue.png",
+      "bytes": 1410461,
+      "sha256": "827baa1d6127c91fd36b21e0998ad7b013ddd7c8e7b109059bad03c61e86f0d1"
+    },
+    {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/port.png",
+      "bytes": 1469610,
+      "sha256": "215c5a63cdda1f6b3f12f91abb81f535376065b01f0de3561fe4f5aa6154b502"
+    },
+    {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/stern.png",
+      "bytes": 1443962,
+      "sha256": "bfe31640ba69c2ffdd040f39dbbe2b6673244da4e405714e3672b2dac8f70e8e"
+    },
+    {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/top.png",
+      "bytes": 1610901,
+      "sha256": "3052ced66dc2cba9d1a3a2a4b80579ce3443fe7bc6beb74e7466e64e3424294a"
+    },
+    {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/starboard.png",
+      "bytes": 1419348,
+      "sha256": "61f9cecdd92db47b83beccecf65d95bfdaf99721e1b763a7435de5f40a62ab6b"
+    },
+    {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/panels.json",
+      "bytes": 1853,
+      "sha256": "5aee452c0cbc23b55abcf16b9837023ef2a1770da938c1c96d32a669ebd0cec6"
+    },
+    {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue.png",
+      "bytes": 11075015,
+      "sha256": "4baacb3211d8eaa38ca8b4dc687d5e6e4b812aea14b696f92fed7e7d3e10075b"
+    }
+  ],
+  "earlier_checks": [
+    {
+      "path": "Docs/Testing/research-battleship-glacier-arrival-profile.json",
+      "bytes": 23423,
+      "sha256": "ab55c77a5b66928a1813b06dcadb2a67461eda62b30cef23577aa514098b5eba"
+    },
+    {
+      "path": "Docs/Testing/research-battleship-glacier-aperture.json",
+      "bytes": 31660,
+      "sha256": "2d5ece52b333c0878516b047ea8169c9d8d2fc8b129e232438c01fc0888c655a"
+    },
+    {
+      "path": "Docs/Testing/research-battleship-whole-hull-rereview.json",
+      "bytes": 45745,
+      "sha256": "fbf9db482d9cca23dfe16edf60a868499209ace118be0e64cec4d590eaf1120d"
+    }
+  ],
+  "review_files": [
+    {
+      "path": ".runtime/glacier-tripo-r242/scan.py",
+      "bytes": 6625,
+      "sha256": "13c21c185a4b005a8ebb85f05d62a4b2620d529dd71d0771d267ffee809ea4f7"
+    },
+    {
+      "path": ".runtime/glacier-tripo-r242/depth.py",
+      "bytes": 1944,
+      "sha256": "bcfb6e20427004a564058ab33897277e58bf30fb376e8d3764ceb7544bbcf8b1"
+    },
+    {
+      "path": ".runtime/glacier-tripo-r242/register.py",
+      "bytes": 1126,
+      "sha256": "2877812c76eb4cc6c2124e51529cb5e277e3497bbc9a7dbc940b9759ee48c244"
+    },
+    {
+      "path": ".runtime/glacier-tripo-r242/read_editable.py",
+      "bytes": 2086,
+      "sha256": "259e99b20743655b698e33aa573abfe14830feb21fd450c28bf563a444661805"
+    },
+    {
+      "path": ".runtime/glacier-tripo-r242/measure.py",
+      "bytes": 6163,
+      "sha256": "e34da0a87e5456fdb9180a45144eea898fa2756fda315c77fb95205e67c53051"
+    },
+    {
+      "path": ".runtime/glacier-tripo-r242/explore.py",
+      "bytes": 1486,
+      "sha256": "a015253a1f06328f50106fa4027343fa99661d0c96249068a866c6b5706ba68b"
+    },
+    {
+      "path": ".runtime/glacier-tripo-r242/boards.py",
+      "bytes": 6677,
+      "sha256": "ecd0362e19efe043ec91d1c2d27a1f26639911dc0a7abefae8bfe9c4ef5be6ce"
+    },
+    {
+      "path": ".runtime/glacier-tripo-r242/registration.json",
+      "bytes": 988,
+      "sha256": "8f3946987c5e7a2d18d9be25cc35c141f2e554f380e50339decaf26f1430e8f8"
+    },
+    {
+      "path": ".runtime/glacier-tripo-r242/projected-bounds.json",
+      "bytes": 1574,
+      "sha256": "0c2041906ad391210e0e961683f34ebe4fc72c7315473a7ef9db065e6c49b30e"
+    },
+    {
+      "path": ".runtime/glacier-tripo-r242/measurements.json",
+      "bytes": 10029,
+      "sha256": "62ee018989c32a1b002fd87e712b994bdf91eb169a7b3690bca3b07f4ee8baf9"
+    }
+  ],
+  "renderer": {
+    "path": ".runtime/manual-tripo-r237/inspect_model.py",
+    "bytes": 11380,
+    "sha256": "b6b6bc7f8747774296a8404ab0c37c6de90e5d3694efced2a75d65de0ec77c82"
+  },
+  "receipts": [
+    {
+      "path": "Assets/ShipConcepts/manual-tripo-r242/glacier-tongue/shape-inspection.ledger-record.json",
+      "bytes": 3439,
+      "sha256": "aead9e33ec4072c9e47ec905407b20d8704e44b8e605d422a5b6b49f113a4511"
+    },
+    {
+      "path": "Assets/ShipConcepts/manual-tripo-r242/glacier-tongue/comparison-boards.ledger-record.json",
+      "bytes": 4230,
+      "sha256": "7b3a6643457877095f79802998a99e4cd007cfc25f2993b198f010e21bf6e1dd"
+    }
+  ],
+  "boards": {
+    "arch": {
+      "path": "Assets/ShipConcepts/manual-tripo-r242/glacier-tongue/arch.webp",
+      "bytes": 120578,
+      "sha256": "fbb0f31344c270892be0e1ecae66dce60a63b3c98f4eeb1b5184a4378607a284",
+      "size_px": [
+        1536,
+        892
+      ]
+    },
+    "stern": {
+      "path": "Assets/ShipConcepts/manual-tripo-r242/glacier-tongue/stern.webp",
+      "bytes": 187612,
+      "sha256": "677bf207a54f434eb744d79f4354b1c053c1bfe74d04ba48007642513c5c1e13",
+      "size_px": [
+        1536,
+        905
+      ]
+    },
+    "blade": {
+      "path": "Assets/ShipConcepts/manual-tripo-r242/glacier-tongue/blade.webp",
+      "bytes": 104228,
+      "sha256": "ce53e9e63f77e47fb72653ea53605c47e110991a1adbaf30c95d145ed2ce47c4",
+      "size_px": [
+        1536,
+        838
+      ]
+    },
+    "bow-bay": {
+      "path": "Assets/ShipConcepts/manual-tripo-r242/glacier-tongue/bow-bay.webp",
+      "bytes": 112582,
+      "sha256": "d15015442cd21b61616c13bb77494b41a848c31064a8becfd8028b3d5d96707f",
+      "size_px": [
+        1536,
+        844
+      ]
+    },
+    "whole": {
+      "path": "Assets/ShipConcepts/manual-tripo-r242/glacier-tongue/whole.webp",
+      "bytes": 162040,
+      "sha256": "f94684f05918bc81f5ceed1065c4af3cc5d8cbd728250224022cc8cf49894ef8",
+      "size_px": [
+        1536,
+        795
+      ]
+    },
+    "viewer-preview": {
+      "path": "Assets/ShipConcepts/manual-tripo-r242/glacier-tongue/viewer-preview.webp",
+      "bytes": 121142,
+      "sha256": "634bddc51f74f19a25fd99196bef9e016cef214475ef80cb8a34f919def1dfa2",
+      "size_px": [
+        1280,
+        470
+      ]
+    }
+  },
+  "rotator": {
+    "cached_name": "media/r242-glacier-manual.glb",
+    "sha256": "5821d1e7fbc1ac435688cfd3b8f2a09bb0784bb04807a3cb96793c4b99a4fc76",
+    "bytes": 161527436,
+    "page": "hull-review.html?ship=glacier-tongue&round=216&reference=manual-tripo",
+    "local_only": true
+  },
+  "knowledge_search": {
+    "provider": "openai",
+    "queries": [
+      "\"Glacier Tongue\"",
+      "\"blade passage\""
+    ],
+    "matched": 0,
+    "basis": "Owner-supplied file, Aquila artwork and current editable geometry."
+  },
+  "verification": {
+    "browser": {
+      "report_heading": "What Glacier Tongue’s Tripo model reveals",
+      "figures": [
+        {
+          "file": "media/r242-glacier-arch.webp",
+          "width": 1536,
+          "height": 892
+        },
+        {
+          "file": "media/r242-glacier-stern.webp",
+          "width": 1536,
+          "height": 905
+        },
+        {
+          "file": "media/r242-glacier-blade.webp",
+          "width": 1536,
+          "height": 838
+        },
+        {
+          "file": "media/r242-glacier-bow-bay.webp",
+          "width": 1536,
+          "height": 844
+        },
+        {
+          "file": "media/r242-glacier-whole.webp",
+          "width": 1536,
+          "height": 795
+        }
+      ],
+      "source": "hull-review.html?ship=glacier-tongue&round=216&reference=manual-tripo",
+      "rotates": true,
+      "stern_control": true,
+      "plain_gray": true,
+      "page_errors": [],
+      "method": "Isolated local Chrome with WebGL"
+    },
+    "artifacts": "All 31 recorded drawing, model, receipt and study files matched their hashes.",
+    "served_source": "The complete GLB returned from loopback matched the Downloads SHA-256.",
+    "paseo": "No connected browser host during this check. The report and original model passed in isolated local Chrome."
+  }
+}

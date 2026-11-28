@@ -1,5 +1,9 @@
 # Ship exterior review decisions
 
+## Round 242 studied the supplied Glacier Tongue export
+
+Jake requested inspection only. The survey arch and seven stern collars are the strongest candidates for a later detail pass. Port, stern and overhead views distinguish useful shapes from conflicting placement. The two editable models and playable hulls keep their existing status. [Source, comparisons and limits](../../Docs/Testing/research-battleship-manual-tripo-glacier.json).
+
 ## Round 241 closed the foredeck session
 
 After rotating study 240, Jake said it was “looking good” and requested the session wrap, commit and push. The study remains separate from editable Delta 223 and playable Windows 172. The next art comparison concerns the port fitting, cabin and nearby painted roof. [Verified study push](../../Docs/Testing/research-battleship-delta-foredeck-publication.json).

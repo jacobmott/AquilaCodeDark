@@ -1,5 +1,9 @@
 # Lessons
 
+## 2026-11-28 [M] Check the survey arch from the stern
+
+A side view alone hid Glacier’s arch orientation error. The drawings show sky under the arch from port and stern. Tripo preserved both openings. In both editable formats the arch alone had no horizontal opening from the stern. Check an opening end-on as well as broadside before choosing its orientation. [Two drawings, three height samples and mesh projections](Docs/Testing/research-battleship-manual-tripo-glacier.json).
+
 ## 2026-11-28 [M] Check the footing before widening a housing pair
 
 Sliding Delta’s whole bow fittings outward 31.7 m matched the frontal span and lost all ten deck contacts. Keeping the feet fixed and shifting each top to its own overhead mark preserved both seats. Frontal spacing improved to 34.55%. The port fitting’s error relative to the nearby painted roof still grew. Keep absolute and neighboring-feature errors separate when judging the move. [Reopened native and exchange measurements](Docs/Testing/research-battleship-delta-tripo-foredeck.json).

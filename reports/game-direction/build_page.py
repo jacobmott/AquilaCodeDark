@@ -2810,6 +2810,59 @@ def ship_foredeck_wrap(out, study, receipt):
     return page.entry(receipt["round"], "Delta foredeck review saved", section, when=receipt["local_date"])
 
 
+def ship_glacier_manual_tripo(out, proof):
+    section = decide.recap(
+        "The survey arch is the clearest detail to borrow. In Tripo and both drawings, sky shows through from behind.",
+        [("Survey arch", "Editable Glacier shows the opening from port. The same arch turns edge-on from the stern."),
+         ("Stern", "All seven outlets have raised rings. The large center outlet has several recessed bands and a projecting hub."),
+         ("Port bay", "The stepped doorway surround and sill remain visible with the textures off."),
+         ("Lower bow", "The thin pin and neighboring housing are modeled. Their positions miss the painting."),
+         ("Outer blade", "The drawing puts its two crossings much farther apart than Tripo does.")],
+        dict(did="Scanned your original model from seven angles and compared it with both saved versions of editable Glacier.",
+             why="The artwork can confirm which details belong on the ship and where they fit.",
+             working="Tripo’s diagonal arch stays open from port and stern. Its engine rings have measurable depth.",
+             not_working="Tripo is too wide overall and places its blade too far aft.",
+             next="The arch would be the first Blender study. Ship editing is paused."))
+    model = out / proof["rotator"]["cached_name"]
+    preview = available_media(out, ROOT / proof["boards"]["viewer-preview"]["path"], "r242-glacier-viewer-preview.webp")
+    editable_path = ROOT / proof["editable"]["glb"]["path"]
+    editable = available_media(out, editable_path, "r216-glacier-tongue.glb")
+    if editable:
+        available_media(out, editable_path.with_name("gallery.png"), "r216-glacier-tongue-gallery.png")
+    body = ""
+    if model.is_file() and model.stat().st_size == proof["rotator"]["bytes"] and preview:
+        body += ('<p><a class="look" href="hull-review.html?ship=glacier-tongue&amp;round=216&amp;reference=manual-tripo">'
+                 'Rotate your original Glacier Tongue model</a></p>')
+    else:
+        body += "<p>The rotatable export is available on the review workstation.</p>"
+    if editable:
+        body += '<p><a href="hull-review.html?ship=glacier-tongue&amp;round=216">Rotate editable Glacier 216</a></p>'
+    for key, title, note in [
+        ("arch", "Survey arch", " · The drawings show the opening from both sides shown here."),
+        ("stern", "Stern outlets", " · The center hub and successive ridges survive with all texture maps off."),
+        ("blade", "Port blade and crossings", " · Gold bars locate each crossing between hull and blade."),
+        ("bow-bay", "Lower bow and port doorway", " · The stepped surround and under-bow fittings supply shapes for a later pass."),
+        ("whole", "Whole ship", " · Hull length sets a common scale. The largest dome sets lateral position and height.")]:
+        src = available_media(out, ROOT / proof["boards"][key]["path"], f"r242-glacier-{key}.webp")
+        body += page.figure(src, title, note, look=key == "arch") if src else f"<p>{title} unavailable locally.</p>"
+    measurements = proof["measurements"]
+    widths = measurements["beam_pct"]
+    blade = measurements["plan_blade"]
+    body += table(["Share of ship length", "Drawing", "Manual Tripo", "Editable Glacier 216"], [
+        ("Width including blade", *(f'{widths[k]:.1f}%' for k in ("drawing","manual","editable"))),
+        ("Blade length", *(f'{blade[k]["span_pct_length"]:.1f}%' for k in ("drawing","manual","blend"))),
+        ("Distance between crossing centers", *(f'{blade[k]["crossings"][1]["center_separation_pct_length"]:.1f}%' for k in ("drawing","manual","blend")))])
+    body += ("<p>The export contains one mesh with 4,822,852 triangles. Its color texture is 8K. Two 4K maps describe its surfaces.</p>"
+             "<p>The original generation settings and cost are unknown. The local scan used the supplied file.</p>")
+    section += decide.info_thread(
+        "aquila-direction-r242-glacier", "The arch opening, stern rings and lower bow fittings survive without textures.",
+        body, short="See the five comparisons", follows="aquila-direction-r241-wrap")
+    section += decide.whats_next(
+        "aquila-direction-r242-next", "The next possible study turns the arch across the deck and checks its opening from both ends and port.",
+        short="Survey arch placement", follows="aquila-direction-r241-next")
+    return page.entry(proof["round"], "What Glacier Tongue’s Tripo model reveals", section, when=proof["local_date"])
+
+
 def ship_reference_workflow(proof):
     section = decide.recap(
         "Asset Pipeline now teaches future sessions how to find missing shapes and check their fixes against the artwork.",
@@ -8892,6 +8945,9 @@ def main(output):
             receipt = json.loads(wrap_receipt.read_bytes())
             (out / "delta-foredeck-restart.txt").write_bytes((ROOT / receipt["restart_prompt"]).read_bytes())
             rounds = ship_foredeck_wrap(out, foredeck, receipt) + rounds
+    glacier_manual = ROOT / "Docs/Testing/research-battleship-manual-tripo-glacier.json"
+    if glacier_manual.is_file():
+        rounds = ship_glacier_manual_tripo(out, json.loads(glacier_manual.read_bytes())) + rounds
     (out / "live-fitting-checks.json").write_bytes((ROOT / "Docs/Testing/native-live-fitting.json").read_bytes())
     (out / "clear-fitting-checks.json").write_bytes((ROOT / "Docs/Testing/native-clear-fitting.json").read_bytes())
     (out / "round-model-checks.json").write_bytes((ROOT / "Docs/Testing/native-round-models.json").read_bytes())

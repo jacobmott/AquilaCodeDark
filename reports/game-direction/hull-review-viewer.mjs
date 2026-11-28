@@ -15,7 +15,7 @@ const element = id => document.getElementById(id);
 const stage = element('stage');
 const requestedRound = params.get('round');
 const revisions = ['174','175','176','177','178','179','184','185','186','187','192','193','194','195','196','197','198','200'];
-if (key === 'delta-tree') revisions.push('223');
+revisions.push(key === 'delta-tree' ? '223' : '216');
 const comparing = revisions.includes(requestedRound);
 const round = comparing ? Number(requestedRound) : 174;
 const requestedPair = params.get('compare');
@@ -26,7 +26,8 @@ const earlier = Number(revisions[revisions.indexOf(String(latest))-1]);
 const previous = comparing && round < latest;
 const matchedFrame = latest >= 193;
 function revisionUrl(shipKey, version) {
-  if (shipKey === 'glacier-tongue' && version === 223) version = 200;
+  if (shipKey === 'glacier-tongue' && version === 223) version = 216;
+  if (shipKey === 'delta-tree' && version === 216) version = 223;
   const selection = new URLSearchParams({ship: shipKey, round: String(version)});
   if (version >= 175 && version < latest) selection.set('compare',String(latest));
   return '?' + selection;
@@ -40,8 +41,14 @@ const studies = {
 };
 const reference = params.get('reference');
 const study = key === 'delta-tree' && round === 223 && Object.hasOwn(studies,reference) ? studies[reference] : null;
-const glb = study ? 'media/' + study.model : prefix + '.glb';
-const modelLabel = study ? study.label : previous ? 'Previous model' : 'Revised model';
+const manualGlacier = key === 'glacier-tongue' && round === 216 && reference === 'manual-tripo';
+const glb = manualGlacier ? 'media/r242-glacier-manual.glb' : study ? 'media/' + study.model : prefix + '.glb';
+const modelLabel = manualGlacier ? 'Tripo reference' : study ? study.label : previous ? 'Previous model' : 'Revised model';
+if (manualGlacier) {
+  document.body.classList.add('manual-glacier');
+  element('reset').textContent = 'Reset view';
+  element('download').textContent = 'Download original model';
+}
 element('model-label').textContent = modelLabel;
 if (comparing) {
   for (const link of document.querySelectorAll('[data-ship]')) link.href = revisionUrl(link.dataset.ship,round);
@@ -58,11 +65,12 @@ if (comparing) {
   other.hidden = false;
 }
 element('title').textContent = ship.name;
-document.title = ship.name + ' · Hull review';
+document.title = ship.name + (manualGlacier ? ' · Original Tripo model' : ' · Hull review');
 document.querySelector('[data-ship="' + key + '"]').setAttribute('aria-current', 'page');
-element('original').src = 'media/r173-' + ship.image + '.png';
+if (!manualGlacier) element('original').src = 'media/r173-' + ship.image + '.png';
 element('original').alt = ship.name + ' in the original concept';
-element('fallback').src = study ? 'media/' + study.gallery : matchedFrame && previous ? 'media/r' + latest + '-' + key + '-earlier-gallery.png' : prefix + '-gallery.png';
+element('fallback').src = manualGlacier ? 'media/r242-glacier-viewer-preview.webp' :
+  study ? 'media/' + study.gallery : matchedFrame && previous ? 'media/r' + latest + '-' + key + '-earlier-gallery.png' : prefix + '-gallery.png';
 element('fallback').alt = ship.name + ' · ' + modelLabel + ' at the gallery angle';
 element('download').href = glb;
 
@@ -96,7 +104,7 @@ async function startViewer() {
   controls.zoomSpeed = .9;
   const [asset, savedView] = await Promise.all([
     new GLTFLoader().loadAsync(glb),
-    comparing ? fetch(fittedLens ? 'media/r200-perspective.json' : matchedFrame ? 'media/r193-gallery-views.json' : 'media/r175-gallery-views.json').then(response => {
+    comparing && !manualGlacier ? fetch(fittedLens ? 'media/r200-perspective.json' : matchedFrame ? 'media/r193-gallery-views.json' : 'media/r175-gallery-views.json').then(response => {
       if (!response.ok) throw new Error('Gallery camera unavailable');
       return response.json();
     }).then(views => views[key]) : null,
@@ -104,6 +112,15 @@ async function startViewer() {
   const model = asset.scene;
   scene.add(model);
   model.updateMatrixWorld(true);
+  // Frame the provider file in its native units. Its mesh and materials stay as delivered.
+  let orthoDistance = 2400;
+  if (manualGlacier) {
+    const bounds = new THREE.Box3().setFromObject(model);
+    const radius = bounds.getBoundingSphere(new THREE.Sphere()).radius;
+    orthoDistance = 4 * radius;
+    camera.near = radius / 100;
+    camera.far = 12 * radius;
+  }
   const meshes = [];
   const points = [];
   const clay = new THREE.MeshStandardMaterial({ color: 0xa8adb0, roughness: .76, metalness: .02, side: THREE.DoubleSide });
@@ -169,7 +186,9 @@ async function startViewer() {
       resize();
       return;
     }
-    const dir = new THREE.Vector3(...(stern ? [-1,.60,.68] : ship.eye)).normalize();
+    const bowDirection = manualGlacier ? [.7206,.1477,.6774] : ship.eye;
+    const sternDirection = manualGlacier ? [0,0,-1] : [-1,.60,.68];
+    const dir = new THREE.Vector3(...(stern ? sternDirection : bowDirection)).normalize();
     camera.up.set(0,1,0).applyAxisAngle(dir, THREE.MathUtils.degToRad(stern ? 0 : ship.roll));
     const right = new THREE.Vector3().crossVectors(camera.up,dir).normalize();
     const up = new THREE.Vector3().crossVectors(dir,right).normalize();
@@ -180,12 +199,14 @@ async function startViewer() {
       minZ=Math.min(minZ,z);maxZ=Math.max(maxZ,z);
     }
     const aspect = stage.clientWidth/Math.max(1,stage.clientHeight);
-    verticalSpan = Math.max((maxX-minX)/aspect,maxY-minY)/.94;
+    const frameFill = manualGlacier ? .85 : .94;
+    verticalSpan = Math.max((maxX-minX)/aspect,maxY-minY)/frameFill;
+    const lift = stern || manualGlacier ? 0 : ship.lift*verticalSpan;
     const center = right.multiplyScalar((maxX+minX)/2)
-      .addScaledVector(up,(maxY+minY)/2-(stern?0:ship.lift*verticalSpan)).addScaledVector(dir,(maxZ+minZ)/2);
+      .addScaledVector(up,(maxY+minY)/2-lift).addScaledVector(dir,(maxZ+minZ)/2);
     controls.target.copy(center);
     paintedCenter=false;
-    const distance = fittedLens ? verticalSpan/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov)/2))+(maxZ-minZ)/2 : 2400;
+    const distance = fittedLens ? verticalSpan/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov)/2))+(maxZ-minZ)/2 : orthoDistance;
     camera.position.copy(center).addScaledVector(dir,distance);
     camera.zoom=1;
     camera.lookAt(center);
