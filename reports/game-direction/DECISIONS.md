@@ -1,5 +1,9 @@
 # Ship exterior review decisions
 
+## Round 287 closed the carrier session
+
+Jake requested this wrap, commit and push. The carrier source, art recipes and review history reached the main branch in `ad676b134b`. The next game launch awaits his direction. [Publication record](../../Docs/Testing/native-carrier-session-publication.json).
+
 ## Round 286 adds a detached spectator camera and 3 km orbits
 
 Jake requested a 3 km zoom range and a spectator camera he could fly with WASD. He wants to reattach by clicking a ship or pressing a key. G detaches at the current eye, Home follows Peregrine and Tab follows the current carrier. A click selects the visible shuttle, carrier hull or parked craft. The rider's location and the survey schedule stay independent of those choices. [Packaged controls and measurements](../../Docs/Testing/native-carrier-spectator-camera.json).

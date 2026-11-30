@@ -2,6 +2,8 @@
 
 Discussion began 2026-11-15 UTC (2026-11-14 local). The owner subsequently approved the shared world and glass interface build.
 
+The carrier review can rebuild its closed Glacier choices from the decision log. The bow trial records the earlier edge positions. The whole-ship review records the doorway offset. Together they preserve the comparison when the private submission files are absent. [Stern choice](../reports/game-direction/DECISIONS.md#round-250-adopted-glaciers-larger-outlet-faces) · [Bow measurements](../Docs/Testing/research-battleship-glacier-bow-fitting.json) · [Doorway measurement](../Docs/Testing/research-battleship-glacier-whole-review.json).
+
 In the initial game, players watch or ride along. Spacecraft depart, return through the side doors, land and park automatically. Keep manual controls hidden and testable. Exposing them later remains optional. Jake accepted Delta’s hangar size and Glacier’s layout. [Flight direction](../reports/game-direction/DECISIONS.md#round-278-accepted-deltas-hangar-size-and-set-the-passenger-flight-direction) · [Hangar approval](../reports/game-direction/DECISIONS.md#round-279-accepted-the-carrier-hangars).
 
 Jake set a minimum of about 20% for each internal carrier hangar. Use gross floor area at hangar height. Also report the share of the whole underside so the denominator stays clear. Delta’s longer forward bay clears its stern engines. Glacier’s set-back wall follows the recessed port service bay. [Carrier direction](../reports/game-direction/DECISIONS.md#round-277-set-a-minimum-internal-hangar-area) · [Current plans and measurements](../Docs/Testing/native-carrier-hangars.json).

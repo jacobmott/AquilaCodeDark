@@ -3528,6 +3528,37 @@ def ship_glacier_stern_view(out, proof):
     return page.entry(proof["round"], "Glacier’s stern angle and crossing", section, when=proof["local_date"])
 
 
+def carrier_session_publication(out, receipt):
+    prompt = ROOT / receipt["restart_prompt"]
+    (out / "carrier-session-restart.txt").write_bytes(prompt.read_bytes())
+    section = decide.recap(
+        "Both carriers reached the main branch. The restart prompt picks up with the game closed.",
+        [("Ships", "Glacier Tongue and Delta Tree keep their accepted clean finishes and internal hangars."),
+         ("Ride", "Peregrine leaves, surveys and returns to its berth automatically."),
+         ("Cameras", "Both ship orbits reach 3 km. You can detach, fly around and follow a ship again."),
+         ("Checks", "Three Windows suites passed on both carriers. Both campaign journals matched."),
+         ("Workstation", "The models and Windows package stay local. Earlier edits remain with their owners.")],
+        dict(did="Pushed the carrier source and review records, then saved the handoff.",
+             why="Your next session can start with the accepted ships and the tested camera controls.",
+             working="Both finished ships rotated in the rebuilt viewer. Switching ships and returning worked.",
+             not_working="Rebuilding the earliest report rounds still needs their local answer history.",
+             next="The next session reads the handoff and waits for your direction."))
+    commit = receipt["git"]["commit"]
+    viewers = receipt["accepted_art"]["local_viewers"]
+    body = ('<p><a class="look" href="carrier-session-restart.txt">Copy the restart prompt</a> · '
+            f'<a href="https://github.com/jacobmott/AquilaCodeDark/commit/{commit}">Open the carrier commit</a></p>'
+            '<nav aria-label="Rotating ship models">'
+            f'<a href="{escape(viewers["Delta"], quote=True)}">Rotate Delta Tree</a> · '
+            f'<a href="{escape(viewers["Glacier"], quote=True)}">Rotate Glacier Tongue</a></nav>')
+    section += decide.info_thread(
+        "aquila-direction-r287-wrap", "The source commit contains 276 files. All 159 earlier changes stayed local.",
+        body, short="Handoff and ships", follows="aquila-direction-r286-spectator")
+    section += decide.whats_next(
+        "aquila-direction-r287-next", "A future playtest can cover the spectator controls or the regular Windows expedition when you choose.",
+        short="Resume when ready", follows="aquila-direction-r286-next")
+    return page.entry(receipt["round"], "Carrier session saved", section, when=receipt["local_date"])
+
+
 def spectator_camera(out, proof):
     section = decide.recap(
         "Pull back 3 km, or press G to leave the ship and fly the camera yourself.",
@@ -10721,6 +10752,9 @@ def main(output):
     spectator = ROOT / "Docs/Testing/native-carrier-spectator-camera.json"
     if spectator.is_file():
         rounds = spectator_camera(out, json.loads(spectator.read_bytes())) + rounds
+    publication = ROOT / "Docs/Testing/native-carrier-session-publication.json"
+    if publication.is_file():
+        rounds = carrier_session_publication(out, json.loads(publication.read_bytes())) + rounds
     (out / "live-fitting-checks.json").write_bytes((ROOT / "Docs/Testing/native-live-fitting.json").read_bytes())
     (out / "clear-fitting-checks.json").write_bytes((ROOT / "Docs/Testing/native-clear-fitting.json").read_bytes())
     (out / "round-model-checks.json").write_bytes((ROOT / "Docs/Testing/native-round-models.json").read_bytes())

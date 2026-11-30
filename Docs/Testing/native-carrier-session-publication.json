@@ -1,0 +1,91 @@
+{
+  "round": 287,
+  "local_date": "2026-11-30",
+  "owner_direction": "Jake requested a session wrap, commit and push for this carrier session.",
+  "git": {
+    "branch": "main",
+    "upstream": "origin/main",
+    "parent": "6a963a6c357405ebe6f604bfc493ae8c6399f23a",
+    "commit": "ad676b134bff0ce68db339fd7609cfe07312795e",
+    "remote_tip_at_verification": "ad676b134bff0ce68db339fd7609cfe07312795e",
+    "verified_at_utc": "2026-11-30T08:17:40.959136+00:00",
+    "published_paths": 276
+  },
+  "work": {
+    "review_rounds": [
+      244,
+      286
+    ],
+    "measurement_records": 31,
+    "hull_recipes_and_review_tools": 88,
+    "native_project_paths": 20,
+    "prior_checkpoints_verified": 42,
+    "mixed_paths_partially_staged": 8,
+    "preexisting_changed_paths": 159,
+    "earlier_local_rounds": [
+      203,
+      238
+    ]
+  },
+  "git_checks": {
+    "whitespace": "passed",
+    "hook": "passed",
+    "staged_guard": {
+      "indexed_files": 1175,
+      "failures": 0
+    },
+    "shared_staging_after_push": []
+  },
+  "verification": {
+    "packaged_suites_and_frame_counts": {
+      "camera": 34,
+      "passenger": 12,
+      "manual": 16
+    },
+    "native_source_files_matching_the_test_project": 18,
+    "review_models_matching_saved_hashes": 4,
+    "projected_viewer": {
+      "paired_links": [
+        "Delta 270",
+        "Glacier 269",
+        "Delta 270"
+      ],
+      "glacier_drawings": [
+        "port",
+        "stern",
+        "gallery"
+      ],
+      "older_references": [
+        240,
+        242
+      ],
+      "checked_camera_and_exports": true,
+      "page_errors": []
+    },
+    "ports": {
+      "8953": 200,
+      "8776": 200
+    },
+    "game_processes": 0,
+    "real_journals_matched": true,
+    "journal_revision": 151681,
+    "journal_parent": 151680,
+    "checked_utc": "2026-11-30T08:13:03.606681+00:00",
+    "paseo_report_snapshot_round": 287,
+    "startup_check": "Handoff links passed. The shared route check still flags the missing historical concept guide in Downloads.",
+    "private_input_check": "The complete report rebuilt with both historical Glacier submissions withheld. With all private submissions absent, rounds 244–287 assembled but an older round 172 history link failed the shared page check."
+  },
+  "accepted_art": {
+    "glacier": 269,
+    "delta": 270,
+    "local_viewers": {
+      "Delta": "hull-review.html?ship=delta-tree&round=223&reference=clean-finish",
+      "Glacier": "hull-review.html?ship=glacier-tongue&round=216&reference=smooth-deck"
+    }
+  },
+  "restart_prompt": "Docs/Handoffs/PROMPT_2026-11-30_carrier-session-wrap.txt",
+  "prior_checkpoint": "Docs/History/game-direction/20261130T081751Z.md",
+  "prior_checkpoint_sha256": "4935a31efa5e6471228c5cf0e2cfaeae26dbdc1d9c6f1ab65e7aa3f34d16ef85",
+  "last_real_inbox": "reports/game-direction/inbox/20261129T041449Z.json",
+  "scope": "The follow-up commit records this verified source push and the handoff. Models, media, journals and the Windows package stay local."
+}

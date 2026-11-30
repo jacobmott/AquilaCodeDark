@@ -1,41 +1,43 @@
-# Detached spectator and 3 km ship cameras
+# Carrier art, hangars and spectator camera
 
-2026-11-29. Round 286. Jake requested a longer orbit and a free spectator he can fly, then attach to a ship by click or key. [Owner direction](../../reports/game-direction/DECISIONS.md#round-286-adds-a-detached-spectator-camera-and-3-km-orbits) · [Local report](http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc) · [Previous checkpoint](../History/game-direction/20261130T052459Z.md).
+Round 287, 2026-11-30. Jake requested a session wrap, commit and push. Carrier source, recipes, measurements and rounds 244–286 reached `origin/main` in `ad676b134b`. This checkpoint accompanies the follow-up wrap commit. [Session publication record](../Testing/native-carrier-session-publication.json) · [Game direction report](http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc).
 
-## Current Windows review
+## Accepted ships
 
-Press V from the seat. Scroll down to orbit Peregrine at 3 km in open space. The ride view starts at 100 m and can close to 48 m. The corner readout gives actual distance. Hulls and ceilings can shorten the orbit. Tab shows the carrier, also out to 3 km. C restores the starting orbit and V returns to your place. Horizontal turns continue past a full revolution and vertical tilt stops at 85°.
+Glacier Tongue 269 keeps the clean mast deck, two arch sockets, 23 arch sections and three survey domes. Delta Tree 270 keeps its clean finish, recessed courtyards and ten bow contacts. The center Glacier dome reads high from port. Delta’s stern reads narrower than its separate stern drawing. Combat mounts and bridge registration await validation. [Rotate Glacier](http://127.0.0.1:8953/hull-review.html?ship=glacier-tongue&round=216&reference=smooth-deck) · [Rotate Delta](http://127.0.0.1:8953/hull-review.html?ship=delta-tree&round=223&reference=clean-finish).
 
-G detaches the camera without moving the passenger. WASD flies relative to the view. R rises, F descends. Hold the right mouse button and drag, or use the arrow keys to look. The wheel sets speed between 2 and 1,000 m/s, starting at 60 m/s. Shift gives four times the selected speed. G restores the prior view. Click any visible ship to orbit it. Home attaches to Peregrine from anywhere. Tab attaches to the carrier. N switches hulls and R restarts boarding while attached.
+Jake accepted both internal hangars. Their floors cover 21.1% of Delta’s projected underside and 22.2% of Glacier’s. At floor height, they occupy 28.1% and 32.1% of the hull sections. Whole-vessel usable volume remains unmeasured. Each side gate measures 84 × 32 m. Peregrine fits both gates and parks inside. [Hangar plans and measured clearance](../Testing/native-carrier-hangars.json).
 
-On both carriers, packaged checks measured 3,000 m from each moving Peregrine and each carrier hull. The detached eye stayed fixed in space during the rider’s return flight. Each free eye flew 3,840 m in the packaged test. Off-center viewport clicks selected both moving shuttles, both carrier hulls and all ten stored craft. An empty-sky click kept the eye free. Returning to a parked target restored its framing. The Windows tests also checked wall clearance, the seven upright views, passive round trips and hidden manual flight. [Packaged measurements and captures](../Testing/native-carrier-spectator-camera.json).
+## Ride and camera
 
-The isolated **Aquila - Spectator Camera** Windows game opened on Delta. Its first normal-speed flight completed without injected input. Both journals retained their hashes and all disposable campaign folders stayed empty. All 46 other packaged files matched the prior build. Four displayed views matched their source captures. Paseo reported no connected browser host when opening the workspace tab. The shared startup checker still lists the pre-existing missing concept guide in Downloads.
+Players observe by default. Peregrine departs, surveys, returns through the side gate and parks automatically. Manual flight stays hidden and testable. V enters shuttle orbit. The wheel reaches 3 km in open space. Tab shows the carrier. Heading wraps continuously. Pitch stops at 85° and the horizon stays level.
 
-## Accepted layouts and art
+G detaches or returns to the prior view. WASD flies, R rises, F descends. Right-drag or arrow keys look around. The wheel sets speed and Shift boosts. Click a visible ship to follow it. Home follows Peregrine. Tab follows the carrier. N switches carriers while attached. [Windows controls](../../native/Aquila/README.md#peregrines-automatic-carrier-survey).
 
-Jake accepted Delta’s hangar size and Glacier’s layout. Keep returning spacecraft inside plausible lower-hull cross-sections. The internal floor areas measure 28.1% on Delta and 32.1% on Glacier. They cover 21.1% and 22.2% of the full projected undersides. These figures measure area. Whole-vessel usable volume remains unmeasured. Peregrine measures 64 × 68 × 16 m. Each gate measures 84 × 32 m. The room clears the reviewed hull triangles and 16 cm lining. All 437 imported exterior files matched the accepted layout. [Hangar approval](../../reports/game-direction/DECISIONS.md#round-279-accepted-the-carrier-hangars) · [Plans and sections](../Testing/native-carrier-hangars.json).
+Three packaged Windows suites passed on both carriers. The camera, passenger and manual suites captured 34, 12 and 16 frames. The camera checks measured 3,000 m around each carrier and shuttle. Detached flight covered 3,840 m per carrier. Clicks selected both shuttles, both carriers and ten stored craft. The first visible survey returned at normal speed without injected input. The wrap rechecked the tested source, package and records. Both live journals matched. The game was closed. [Packaged evidence](../Testing/native-carrier-spectator-camera.json) · [Exact round 286 checkpoint](../History/game-direction/20261130T081751Z.md) · [Archive hash](../History/game-direction/20261130T081751Z.json).
 
-Glacier 269 keeps the clean mast deck, two arch sockets, 23 arch sections, shorter working blade and three survey domes. The center dome reads high from port. Delta 270 keeps its clean ivory, bronze and slate finish, recessed courtyards and ten bow contacts. Its stern reads narrower than the separate stern drawing. The rotating viewer shows the clean exterior art. Hangar cutaways belong to the Windows build. Combat mounts and bridge registration on these exteriors await validation. [Glacier finish](../Testing/research-battleship-glacier-smooth-deck.json) · [Delta finish](../Testing/research-battleship-delta-clean-finish.json).
+## Resume boundary
 
-## Scope and authority
+The regular Windows 172 expedition awaits separate review. Its last verified state was defeat, helm Hold, revision 151681, parent 151680. Preserve both journals. Recheck before an authorized launch. Launch without injected input. Report 8953 and Research Console 8776 answered at wrap. Round 287 opened in the Paseo workspace. The startup checker still reports the older missing concept guide in Downloads. Rebuilding all older report rounds still needs their local submission history. The saved report opens directly.
 
-The regular Windows 172 expedition awaits separate review. Last verified defeat, helm Hold, revision 151681, parent 151680. Recheck both journals before any authorized launch. Launch without injected input.
+Models, media and the Windows package remain on this workstation. Earlier rounds 203–238 and 159 pre-existing changed paths remain local. This session’s Git approval is spent. Sheet and Tripo approvals are spent. D&B remains paused. Keep all 60 gallery names. Starter and individual unlocks remain undecided. Preserve the private business address.
 
-Session-owned work covers the survey camera and picking, star field, packaged control checks, isolated runner, local report, verification record and checkpoint. No Git publication or spend. [Last genuine report submission](../../reports/game-direction/inbox/20261129T041449Z.json). Later direction came through chat. Editable Glacier 216 and Delta 223 stay local. Glacier’s seven-view Tripo study reached origin/main in `6467b15375`. Sheet, Tripo and session Git approvals are spent. D&B paused. Keep all 60 names. Starter and per-ship unlocks remain undecided. Preserve the private business address.
+The last genuine [report submission](../../reports/game-direction/inbox/20261129T041449Z.json) chose Glacier’s bow fitting. Later instructions came through chat. Future work waits for Jake’s choice. The spectator playtest and the separate regular expedition review remain available. [Owner decisions](../../reports/game-direction/DECISIONS.md).
 
 ## Restart
 
-[Copy the restart prompt](PROMPT_2026-11-29_spectator-camera.txt).
+[Copy the restart prompt](PROMPT_2026-11-30_carrier-session-wrap.txt).
 
 ```text
-Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Detached spectator and 3 km camera, round 286.
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Carrier session wrap, round 287.
 Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
 Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/).
-Last genuine inbox read was reports/game-direction/inbox/20261129T041449Z.json. The camera request came through chat.
-The isolated Windows carrier review opens in Delta Tree’s Peregrine window seat. V selects the shuttle orbit; the wheel reaches 3 km in open space. Tab shows the carrier. G detaches from any view. Fly with WASD, R/F up/down, Shift boost, wheel speed, right-drag or arrows to look. A click follows a visible ship. Home follows Peregrine. G restores the previous view. N switches carriers.
-Both carriers passed detached travel, moving-rider independence, hangar wall clearance, real off-center pointer picks on each of seven ships, and three-kilometre orbits. Four passive trips and both manual flight routes passed. The interactive window opened without injected input. Recheck live process state before reporting it.
-Both real journals matched, revision 151681 and parent 151680. Last verified regular expedition ended in defeat on helm Hold. Recheck before a separately authorized expedition launch.
-Delta and Glacier hangars, clean exteriors and observation-first flight are accepted. Both models and receipts stay local. Sheet, Tripo and session Git approvals are spent. D&B paused.
+Last genuine inbox read was reports/game-direction/inbox/20261129T041449Z.json. Later direction came through chat.
+Glacier Tongue 269 and Delta Tree 270 are the accepted clean exteriors. Their internal hangars cover 22.2% and 21.1% of the projected undersides, respectively.
+Both carriers have automatic survey flights, upright 3 km orbits and a detached spectator. G detaches or returns. Fly with WASD. Click a ship, press Home for Peregrine or Tab for the carrier.
+Three packaged Windows suites passed. The first visible survey returned without injected input. Both journals matched. Regular Windows 172 last ended in defeat, helm Hold, revision 151681, parent 151680.
+Carrier source and review history reached origin/main in ad676b134b. The wrap follows that commit. Models, media and the Windows package are local. The game was closed. Report 8953 and Research Console 8776 answered.
+Possible next reviews, only if Jake chooses one: try the spectator on either carrier, or check the regular Windows expedition. Recheck the journals before launch. Launch without injected input.
+Prior sheet, Tripo and Git approvals are spent. D&B remains paused.
 Do not start any of this. Read, say where things stand, then wait.
 ```

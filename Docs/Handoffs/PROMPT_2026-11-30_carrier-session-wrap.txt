@@ -1,0 +1,11 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Carrier session wrap, round 287.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/).
+Last genuine inbox read was reports/game-direction/inbox/20261129T041449Z.json. Later direction came through chat.
+Glacier Tongue 269 and Delta Tree 270 are the accepted clean exteriors. Their internal hangars cover 22.2% and 21.1% of the projected undersides, respectively.
+Both carriers have automatic survey flights, upright 3 km orbits and a detached spectator. G detaches or returns. Fly with WASD. Click a ship, press Home for Peregrine or Tab for the carrier.
+Three packaged Windows suites passed. The first visible survey returned without injected input. Both journals matched. Regular Windows 172 last ended in defeat, helm Hold, revision 151681, parent 151680.
+Carrier source and review history reached origin/main in ad676b134b. The wrap follows that commit. Models, media and the Windows package are local. The game was closed. Report 8953 and Research Console 8776 answered.
+Possible next reviews, only if Jake chooses one: try the spectator on either carrier, or check the regular Windows expedition. Recheck the journals before launch. Launch without injected input.
+Prior sheet, Tripo and Git approvals are spent. D&B remains paused.
+Do not start any of this. Read, say where things stand, then wait.
