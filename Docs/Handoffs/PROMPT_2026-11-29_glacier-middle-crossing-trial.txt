@@ -1,0 +1,13 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Ship-art review, round 256.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/).
+Last real inbox read was reports/game-direction/inbox/20261129T041449Z.json. Jake later approved the whole-ship comparison and middle-crossing trial in chat.
+Round 256 tested a raised middle crossing on a local copy. Sky shows at 58 of 59 painted gap marks, up from 13.
+Both ends stay attached. From port, the blade still covers all 69 gap marks. From stern, the span drops about 50° near the blade.
+The working Glacier is 252 with the straight crossing, selected bow, seven larger outlets, 27° arch and original port blade.
+Jake’s next choice is whether to use the raised crossing or keep the straight crossing. Both models rotate in the report.
+No render is active. Local art and report work remains unpublished. Sheet, Tripo and session Git approvals are spent.
+Delta 240 keeps all ten mounting contacts. Windows 172 last ended in defeat, helm Hold, revision 151681. D&B paused.
+Before any approved game launch, recheck the save, preserve both journals and launch without injected input.
+Report on 8953. Research Console 8776 answered at the earlier check. Game last seen closed.
+Do not start any of this. Read, say where things stand, then wait.

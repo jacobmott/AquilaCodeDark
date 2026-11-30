@@ -1,0 +1,673 @@
+{
+  "round": 252,
+  "local_date": "2026-11-28",
+  "ship": "glacier-tongue",
+  "blender": "5.3.0",
+  "authority": "Jake authorized round 251’s local bow trial in chat: Sounds good. Proceed. Adoption remains a separate choice.",
+  "native": {
+    "path": "Assets/ShipConcepts/glacier-bow-fitting-r252/glacier-tongue/glacier-bow-saddle.blend",
+    "bytes": 79658127,
+    "sha256": "4fad7e701e787df36717be0ef6ac714bada3d20d81da26cca3f93676fa8ef1ea"
+  },
+  "exchange": {
+    "path": "Assets/ShipConcepts/glacier-bow-fitting-r252/glacier-tongue/glacier-bow-saddle.glb",
+    "bytes": 56445584,
+    "sha256": "a3cf2fb12b5ed754d0144d35270d097df8e65e1ee61c542ccd72cca68b0e7120"
+  },
+  "exchange_package": {
+    "meshes": 49,
+    "embedded_images": 51,
+    "triangles": 196824,
+    "outlet_materials": [
+      "Glacier stern · blue steel shell",
+      "Glacier stern · graphite gasket",
+      "Glacier stern · machined titanium edge",
+      "Glacier stern · drawn steel rim",
+      "Glacier stern · drawn radial vanes",
+      "Glacier stern · burnished retaining rings",
+      "Glacier stern · warm recessed hub"
+    ]
+  },
+  "boards": {
+    "views": {
+      "path": "Assets/ShipConcepts/glacier-bow-fitting-r252/glacier-tongue/bow-three-views.webp",
+      "bytes": 95280,
+      "sha256": "beeb841a13af86573d134d35ebd361b0ca1f838b480f06e4134ae11096481b0f"
+    },
+    "whole": {
+      "path": "Assets/ShipConcepts/glacier-bow-fitting-r252/glacier-tongue/whole-and-shoulder.webp",
+      "bytes": 120650,
+      "sha256": "44c1f105f8fc46838bdfa84d7260ff3f3e879e17333e1cdf0bd325210251ed81"
+    },
+    "gallery": {
+      "path": "Assets/ShipConcepts/glacier-bow-fitting-r252/glacier-tongue/bow-gallery.webp",
+      "bytes": 67664,
+      "sha256": "1bbaf1e1f0d3f4127202da9173a1d27cf886e2dbc741c7449e635ac021ae48c9"
+    }
+  },
+  "parent": {
+    "native": {
+      "path": "Assets/ShipConcepts/glacier-stern-size-r249/glacier-tongue/glacier-stern-115.blend",
+      "bytes": 79654722,
+      "sha256": "6528d60885ef7b8ad982e6d1460b3f30eb2f0ba5f778c8a24f400933fbf4ee64"
+    },
+    "exchange": {
+      "path": "Assets/ShipConcepts/glacier-stern-size-r249/glacier-tongue/glacier-stern-115.glb",
+      "bytes": 54949836,
+      "sha256": "99bfe09a3b7923b44c08baa092cc0ab098edfbef49c3d2536575e16afd3b55a2"
+    }
+  },
+  "sources": {
+    "drawings": {
+      "painting": {
+        "path": "Assets/ShipConcepts/sunburst-r144/41-glacier-tongue.png",
+        "bytes": 1410461,
+        "sha256": "827baa1d6127c91fd36b21e0998ad7b013ddd7c8e7b109059bad03c61e86f0d1"
+      },
+      "port": {
+        "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/port.png",
+        "bytes": 1469610,
+        "sha256": "215c5a63cdda1f6b3f12f91abb81f535376065b01f0de3561fe4f5aa6154b502"
+      },
+      "starboard": {
+        "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/starboard.png",
+        "bytes": 1419348,
+        "sha256": "61f9cecdd92db47b83beccecf65d95bfdaf99721e1b763a7435de5f40a62ab6b"
+      }
+    },
+    "registered_cameras": {
+      "path": "Docs/Testing/research-battleship-whole-hull-rereview.json",
+      "bytes": 45745,
+      "sha256": "fbf9db482d9cca23dfe16edf60a868499209ace118be0e64cec4d590eaf1120d"
+    },
+    "approved_stern": {
+      "path": "Docs/Testing/research-battleship-glacier-stern-size.json",
+      "bytes": 28417,
+      "sha256": "262393d0e40be77c6c966d470da2dd3659235ebd498dc990fa27de824b4c9e58"
+    }
+  },
+  "fit": {
+    "extra_port_px": 7,
+    "offsets_px": {
+      "painting": -8,
+      "port": 7
+    }
+  },
+  "marked_edges": {
+    "painting": {
+      "drawing_y": 706,
+      "approved": {
+        "x": 218,
+        "drawing_y": 706,
+        "mesh_y": 668,
+        "offset_px": -38,
+        "object": "Layered shell and recessed port wall"
+      },
+      "trial": {
+        "x": 218,
+        "drawing_y": 706,
+        "mesh_y": 698,
+        "offset_px": -8,
+        "object": "Forward underbody · stepped equipment housing"
+      }
+    },
+    "port": {
+      "drawing_y": 585,
+      "approved": {
+        "x": 266,
+        "drawing_y": 585,
+        "mesh_y": 571,
+        "offset_px": -14,
+        "object": "Layered shell and recessed port wall"
+      },
+      "trial": {
+        "x": 266,
+        "drawing_y": 585,
+        "mesh_y": 592,
+        "offset_px": 7,
+        "object": "Forward underbody · stepped equipment housing"
+      }
+    },
+    "starboard": {
+      "drawing_y": 586,
+      "approved": {
+        "x": 1453,
+        "drawing_y": 586,
+        "mesh_y": 571,
+        "offset_px": -15,
+        "object": "Layered shell and recessed port wall"
+      },
+      "trial": {
+        "x": 1453,
+        "drawing_y": 586,
+        "mesh_y": 592,
+        "offset_px": 6,
+        "object": "Forward underbody · stepped equipment housing"
+      }
+    }
+  },
+  "mean_absolute_outline_errors_px": {
+    "painting": {
+      "approved": 36.29,
+      "trial": 7.86
+    },
+    "port": {
+      "approved": 15.17,
+      "trial": 6.17
+    },
+    "starboard": {
+      "approved": 14.67,
+      "trial": 6.5
+    }
+  },
+  "rendered_edge_y_px": {
+    "painting": {
+      "approved": 669,
+      "trial": 698
+    },
+    "port": {
+      "approved": 571,
+      "trial": 593
+    },
+    "starboard": {
+      "approved": 571,
+      "trial": 592
+    }
+  },
+  "sampled_outlines": {
+    "approved": {
+      "painting": [
+        {
+          "x": 203,
+          "drawing_y": 706,
+          "mesh_y": 670,
+          "offset_px": -36,
+          "object": "Layered shell and recessed port wall"
+        },
+        {
+          "x": 210,
+          "drawing_y": 706,
+          "mesh_y": 669,
+          "offset_px": -37,
+          "object": "Layered shell and recessed port wall"
+        },
+        {
+          "x": 214,
+          "drawing_y": 705,
+          "mesh_y": 669,
+          "offset_px": -36,
+          "object": "Layered shell and recessed port wall"
+        },
+        {
+          "x": 218,
+          "drawing_y": 706,
+          "mesh_y": 668,
+          "offset_px": -38,
+          "object": "Layered shell and recessed port wall"
+        },
+        {
+          "x": 222,
+          "drawing_y": 704,
+          "mesh_y": 668,
+          "offset_px": -36,
+          "object": "Layered shell and recessed port wall"
+        },
+        {
+          "x": 226,
+          "drawing_y": 703,
+          "mesh_y": 667,
+          "offset_px": -36,
+          "object": "Layered shell and recessed port wall"
+        },
+        {
+          "x": 230,
+          "drawing_y": 702,
+          "mesh_y": 667,
+          "offset_px": -35,
+          "object": "Layered shell and recessed port wall"
+        }
+      ],
+      "port": [
+        {
+          "x": 251,
+          "drawing_y": 587,
+          "mesh_y": 569,
+          "offset_px": -18,
+          "object": "Layered shell and recessed port wall"
+        },
+        {
+          "x": 258,
+          "drawing_y": 587,
+          "mesh_y": 570,
+          "offset_px": -17,
+          "object": "Layered shell and recessed port wall"
+        },
+        {
+          "x": 262,
+          "drawing_y": 586,
+          "mesh_y": 571,
+          "offset_px": -15,
+          "object": "Layered shell and recessed port wall"
+        },
+        {
+          "x": 266,
+          "drawing_y": 585,
+          "mesh_y": 571,
+          "offset_px": -14,
+          "object": "Layered shell and recessed port wall"
+        },
+        {
+          "x": 270,
+          "drawing_y": 585,
+          "mesh_y": 571,
+          "offset_px": -14,
+          "object": "Layered shell and recessed port wall"
+        },
+        {
+          "x": 274,
+          "drawing_y": 585,
+          "mesh_y": 572,
+          "offset_px": -13,
+          "object": "Layered shell and recessed port wall"
+        }
+      ],
+      "starboard": [
+        {
+          "x": 1441,
+          "drawing_y": 585,
+          "mesh_y": 572,
+          "offset_px": -13,
+          "object": "Layered shell and recessed port wall"
+        },
+        {
+          "x": 1445,
+          "drawing_y": 586,
+          "mesh_y": 572,
+          "offset_px": -14,
+          "object": "Layered shell and recessed port wall"
+        },
+        {
+          "x": 1449,
+          "drawing_y": 586,
+          "mesh_y": 571,
+          "offset_px": -15,
+          "object": "Layered shell and recessed port wall"
+        },
+        {
+          "x": 1453,
+          "drawing_y": 586,
+          "mesh_y": 571,
+          "offset_px": -15,
+          "object": "Layered shell and recessed port wall"
+        },
+        {
+          "x": 1457,
+          "drawing_y": 585,
+          "mesh_y": 570,
+          "offset_px": -15,
+          "object": "Layered shell and recessed port wall"
+        },
+        {
+          "x": 1461,
+          "drawing_y": 585,
+          "mesh_y": 569,
+          "offset_px": -16,
+          "object": "Layered shell and recessed port wall"
+        }
+      ]
+    },
+    "trial": {
+      "painting": [
+        {
+          "x": 203,
+          "drawing_y": 706,
+          "mesh_y": 695,
+          "offset_px": -11,
+          "object": "Forward underbody · stepped equipment housing"
+        },
+        {
+          "x": 210,
+          "drawing_y": 706,
+          "mesh_y": 697,
+          "offset_px": -9,
+          "object": "Forward underbody · stepped equipment housing"
+        },
+        {
+          "x": 214,
+          "drawing_y": 705,
+          "mesh_y": 697,
+          "offset_px": -8,
+          "object": "Forward underbody · stepped equipment housing"
+        },
+        {
+          "x": 218,
+          "drawing_y": 706,
+          "mesh_y": 698,
+          "offset_px": -8,
+          "object": "Forward underbody · stepped equipment housing"
+        },
+        {
+          "x": 222,
+          "drawing_y": 704,
+          "mesh_y": 697,
+          "offset_px": -7,
+          "object": "Forward underbody · stepped equipment housing"
+        },
+        {
+          "x": 226,
+          "drawing_y": 703,
+          "mesh_y": 697,
+          "offset_px": -6,
+          "object": "Forward underbody · stepped equipment housing"
+        },
+        {
+          "x": 230,
+          "drawing_y": 702,
+          "mesh_y": 696,
+          "offset_px": -6,
+          "object": "Forward underbody · stepped equipment housing"
+        }
+      ],
+      "port": [
+        {
+          "x": 251,
+          "drawing_y": 587,
+          "mesh_y": 592,
+          "offset_px": 5,
+          "object": "Forward underbody · stepped equipment housing"
+        },
+        {
+          "x": 258,
+          "drawing_y": 587,
+          "mesh_y": 592,
+          "offset_px": 5,
+          "object": "Forward underbody · stepped equipment housing"
+        },
+        {
+          "x": 262,
+          "drawing_y": 586,
+          "mesh_y": 592,
+          "offset_px": 6,
+          "object": "Forward underbody · stepped equipment housing"
+        },
+        {
+          "x": 266,
+          "drawing_y": 585,
+          "mesh_y": 592,
+          "offset_px": 7,
+          "object": "Forward underbody · stepped equipment housing"
+        },
+        {
+          "x": 270,
+          "drawing_y": 585,
+          "mesh_y": 592,
+          "offset_px": 7,
+          "object": "Forward underbody · stepped equipment housing"
+        },
+        {
+          "x": 274,
+          "drawing_y": 585,
+          "mesh_y": 592,
+          "offset_px": 7,
+          "object": "Forward underbody · stepped equipment housing"
+        }
+      ],
+      "starboard": [
+        {
+          "x": 1441,
+          "drawing_y": 585,
+          "mesh_y": 592,
+          "offset_px": 7,
+          "object": "Forward underbody · stepped equipment housing"
+        },
+        {
+          "x": 1445,
+          "drawing_y": 586,
+          "mesh_y": 592,
+          "offset_px": 6,
+          "object": "Forward underbody · stepped equipment housing"
+        },
+        {
+          "x": 1449,
+          "drawing_y": 586,
+          "mesh_y": 592,
+          "offset_px": 6,
+          "object": "Forward underbody · stepped equipment housing"
+        },
+        {
+          "x": 1453,
+          "drawing_y": 586,
+          "mesh_y": 592,
+          "offset_px": 6,
+          "object": "Forward underbody · stepped equipment housing"
+        },
+        {
+          "x": 1457,
+          "drawing_y": 585,
+          "mesh_y": 592,
+          "offset_px": 7,
+          "object": "Forward underbody · stepped equipment housing"
+        },
+        {
+          "x": 1461,
+          "drawing_y": 585,
+          "mesh_y": 592,
+          "offset_px": 7,
+          "object": "Forward underbody · stepped equipment housing"
+        }
+      ]
+    }
+  },
+  "attachment": {
+    "hull_crossing_pairs": 235,
+    "stations": [
+      {
+        "xy_m": [
+          448,
+          66
+        ],
+        "hull_underneath_z_m": -131.962,
+        "fitting_below_hull_m": 10.339,
+        "fitting_above_skin_m": 37.058
+      },
+      {
+        "xy_m": [
+          448,
+          76
+        ],
+        "hull_underneath_z_m": -130.968,
+        "fitting_below_hull_m": 11.329,
+        "fitting_above_skin_m": 36.068
+      },
+      {
+        "xy_m": [
+          469,
+          66
+        ],
+        "hull_underneath_z_m": -132.366,
+        "fitting_below_hull_m": 15.588,
+        "fitting_above_skin_m": 37.461
+      },
+      {
+        "xy_m": [
+          469,
+          76
+        ],
+        "hull_underneath_z_m": -131.366,
+        "fitting_below_hull_m": 26.189,
+        "fitting_above_skin_m": 36.466
+      }
+    ],
+    "closed_connected_mesh": true,
+    "fitting_size_xyz_m": [
+      72.149,
+      209.25,
+      62.659
+    ]
+  },
+  "stern": {
+    "1.1": {
+      "hull_intersection": true,
+      "rear_quarter_hub_visible": true
+    },
+    "1.2": {
+      "hull_intersection": true,
+      "rear_quarter_hub_visible": true
+    },
+    "2.1": {
+      "hull_intersection": true,
+      "rear_quarter_hub_visible": true
+    },
+    "2.2": {
+      "hull_intersection": true,
+      "rear_quarter_hub_visible": true
+    },
+    "2.3": {
+      "hull_intersection": true,
+      "rear_quarter_hub_visible": true
+    },
+    "3.1": {
+      "hull_intersection": true,
+      "rear_quarter_hub_visible": true
+    },
+    "3.2": {
+      "hull_intersection": true,
+      "rear_quarter_hub_visible": true
+    }
+  },
+  "shoulder_rays": {
+    "painting": {
+      "xy": [
+        223,
+        662
+      ],
+      "object": "Forward underbody · stepped equipment housing"
+    },
+    "port": {
+      "xy": [
+        263,
+        543
+      ],
+      "object": "Forward underbody · stepped equipment housing"
+    },
+    "starboard": {
+      "xy": [
+        1453,
+        546
+      ],
+      "object": "Forward underbody · stepped equipment housing"
+    }
+  },
+  "max_contact_difference_m": 0.0,
+  "inherited_meshes": 48,
+  "dimensions_m": {
+    "approved": [
+      1280.0,
+      420.268,
+      411.355
+    ],
+    "trial": [
+      1280.0,
+      420.268,
+      427.17
+    ]
+  },
+  "earlier_trial": {
+    "native": {
+      "path": "Assets/ShipConcepts/glacier-bow-fitting-r252/glacier-tongue/glacier-bow-fitting.blend",
+      "bytes": 79658840,
+      "sha256": "697e68fdc246748b338463a6d01ce3adee05298cfbd6f4191498b26aaa9b508d"
+    },
+    "starboard": {
+      "path": "Assets/ShipConcepts/glacier-bow-fitting-r252/glacier-tongue/trial-starboard.png",
+      "bytes": 270241,
+      "sha256": "fa9666398f38fd168ba7f253b38f647b05d5a6c180c3e6f39fd890109dd214b3"
+    }
+  },
+  "method": [
+    "Fit the foot depth to the original painting and port marks by minimizing the larger error across 17 depths.",
+    "Check starboard. The hull hid the first shoulder. Extend its collar to the opposite skin using measured hull width and port stand-off.",
+    "Transverse depth is an artist’s choice. Port artwork supplies the cheek texture on both sides.",
+    "Reopen both native scenes and import both exchange files. Compare three marked columns, neighboring contours, and rendered alpha edges.",
+    "Check a closed connected fitting, hull intersections, and four stations through the join. Verify the seven stern contacts and rear-quarter hubs.",
+    "Compare every inherited mesh’s world-space triangles at millimetre precision within its own format. Replay the arch, blade, crossings and doorway."
+  ],
+  "detail": {
+    "path": "Assets/ShipConcepts/glacier-bow-fitting-r252/glacier-tongue/measurements.json",
+    "bytes": 35625,
+    "sha256": "d345b4bfa79dce57478178e251278374886b130426b8db9e06c6773a15ce6e19"
+  },
+  "depth_options": {
+    "path": "Assets/ShipConcepts/glacier-bow-fitting-r252/glacier-tongue/saddle-depth-fit.json",
+    "bytes": 4109,
+    "sha256": "82b5fef239e4f94f82f0a46f34e26ac5858b623b9f9946cd6864c70df0fb2629"
+  },
+  "viewer": "hull-review.html?ship=glacier-tongue&round=216&reference=bow-fitting",
+  "receipts": [
+    {
+      "path": "Assets/ShipConcepts/glacier-bow-fitting-r252/glacier-tongue/approved-renders.ledger-record.json",
+      "bytes": 1367,
+      "sha256": "2dfebe5bf437487641c7568934e6accbab94e2a00009464c8a766bc6ee3d0c83"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-bow-fitting-r252/glacier-tongue/boards.ledger-record.json",
+      "bytes": 1634,
+      "sha256": "efaaad26ffac55e5a84de3b05d1e569f689d9f1e251ac6aa38067581679e824e"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-bow-fitting-r252/glacier-tongue/bow-fitting.ledger-record.json",
+      "bytes": 1236,
+      "sha256": "e07e32340b7146f8f5c61cb77518ce89dd9ccc8c1f660b358ed60ceeb02be9f3"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-bow-fitting-r252/glacier-tongue/bow-saddle.ledger-record.json",
+      "bytes": 1250,
+      "sha256": "25bd4fdf238e44797e0c7ecdd95ac36d21d50c3a5a41bd311264358092404544"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-bow-fitting-r252/glacier-tongue/saddle-renders.ledger-record.json",
+      "bytes": 1532,
+      "sha256": "47c84961c30a76e6b4047059fe5435e95199221491593ba3a1065ebd8acd98d5"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-bow-fitting-r252/glacier-tongue/trial-renders.ledger-record.json",
+      "bytes": 1528,
+      "sha256": "4bb6f9f8bf616573cc250ca31b077029f99e139e7fd18d789a3823b3751ef382"
+    }
+  ],
+  "local_credits": 0,
+  "browser_check": {
+    "method": "Local HTTP GET and headless Chrome with WebGL",
+    "decoded_boards": {
+      "views": [
+        1536,
+        1190
+      ],
+      "whole": [
+        1536,
+        892
+      ]
+    },
+    "models": [
+      {
+        "model": "trial",
+        "sha256": "a3cf2fb12b5ed754d0144d35270d097df8e65e1ee61c542ccd72cca68b0e7120",
+        "gallery": "3aa2b5e400ec5fd2d1a70ca906418ec3ea9285d775856a0dae2889b7031df1d0",
+        "port": "83fc7c5a128fe6250fab184186c7a300a959525081de72b6280e36e18738ffe2",
+        "stern": "c674ad74fde15a31b1817c35a0ac990768cb00e9d8d9ad7659aeb36749b6a814",
+        "clay": "ea9ae48fac9141dd5fe7ebc6a215b1f09ea9a2bf260430eeb864fd861c25b4d5",
+        "orbit": "f6df55340ebe0b88856fea50ccf0ff03054eee8a17532c649860c04588fd3560"
+      },
+      {
+        "model": "approved",
+        "sha256": "99bfe09a3b7923b44c08baa092cc0ab098edfbef49c3d2536575e16afd3b55a2",
+        "gallery": "943850d76f0840596a66dd30b23bfc52c9a371adefd26686c806de8e269950dc",
+        "port": "71b29aefcdb3c70c5f46b078567746dcfd3622a06c5f17d19b15260798be0576",
+        "stern": "6fe82449399e04057854323b413d51603618460d75729455523321aa41beb656",
+        "clay": "9284cce46490cb174157c6a38133abd68cccd0409ca8e013cd583be2195b8fad",
+        "orbit": "38c77a567e8b6448243ca2de4c3a6b2d5d7aa76697f1146f2c7025fe5f1ee09e"
+      }
+    ],
+    "page_errors": []
+  }
+}

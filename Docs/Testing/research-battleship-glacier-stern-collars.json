@@ -1,0 +1,1117 @@
+{
+  "round": 246,
+  "local_date": "2026-11-28",
+  "ship": "glacier-tongue",
+  "blender": "5.3.0",
+  "authority": "Jake authorized the next Glacier pass in chat. The stern outlets were the artist's choice. Local candidate.",
+  "parent": {
+    "native": {
+      "path": "Assets/ShipConcepts/glacier-arch-r244/glacier-tongue/glacier-arch-only.blend",
+      "bytes": 77983548,
+      "sha256": "1a6a61de422ffd07a09c0c1f56e10c18058b75e4f00774d52b987454cdb1f5cb"
+    },
+    "exchange": {
+      "path": "Assets/ShipConcepts/glacier-arch-r244/glacier-tongue/glacier-arch-only.glb",
+      "bytes": 49445440,
+      "sha256": "1b530bb11cd3cdb73d42dc598c0828ff000c07d635df4752ba4269bfb7f27f64"
+    },
+    "selected": "27° arch with original Glacier 216 blade"
+  },
+  "sources": {
+    "stern_drawing": {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/stern.png",
+      "bytes": 1443962,
+      "sha256": "bfe31640ba69c2ffdd040f39dbbe2b6673244da4e405714e3672b2dac8f70e8e"
+    },
+    "original_painting": {
+      "path": "Assets/ShipConcepts/sunburst-r144/41-glacier-tongue.png",
+      "bytes": 1410461,
+      "sha256": "827baa1d6127c91fd36b21e0998ad7b013ddd7c8e7b109059bad03c61e86f0d1"
+    },
+    "prior_study": {
+      "path": "Docs/Testing/research-battleship-manual-tripo-glacier.json",
+      "bytes": 25263,
+      "sha256": "595d3a719e9e663603ef7762505e6f5bbb4b174cc404e23000b9e49d558b7a62"
+    },
+    "manual_tripo_sha256": "5821d1e7fbc1ac435688cfd3b8f2a09bb0784bb04807a3cb96793c4b99a4fc76",
+    "manual_comparison": {
+      "path": "Assets/ShipConcepts/manual-tripo-r242/glacier-tongue/stern.webp",
+      "bytes": 187612,
+      "sha256": "677bf207a54f434eb744d79f4354b1c053c1bfe74d04ba48007642513c5c1e13"
+    }
+  },
+  "native": {
+    "path": "Assets/ShipConcepts/glacier-stern-r246/glacier-tongue/glacier-stern.blend",
+    "bytes": 79651585,
+    "sha256": "b548a1bd2bac441c08cbcf2a986aa5c270fec07ef162c32f3b5bb6663158595e"
+  },
+  "exchange": {
+    "path": "Assets/ShipConcepts/glacier-stern-r246/glacier-tongue/glacier-stern.glb",
+    "bytes": 54949832,
+    "sha256": "5a9c55dc152f39f29613caa108909d157557aaea4dbf9d354bd63d5a7a9d414d"
+  },
+  "exchange_package": {
+    "meshes": 48,
+    "embedded_images": 50,
+    "triangles": 196604,
+    "outlet_materials": [
+      "Glacier stern · blue steel shell",
+      "Glacier stern · graphite gasket",
+      "Glacier stern · machined titanium edge",
+      "Glacier stern · drawn steel rim",
+      "Glacier stern · drawn radial vanes",
+      "Glacier stern · burnished retaining rings",
+      "Glacier stern · warm recessed hub"
+    ]
+  },
+  "boards": {
+    "outlets": {
+      "path": "Assets/ShipConcepts/glacier-stern-r246/glacier-tongue/outlet-comparison.webp",
+      "bytes": 183410,
+      "sha256": "ad43526710359f8fa15abaf26dac3c41c4d63fa606a134fd4d570b20e5a356f6"
+    },
+    "whole": {
+      "path": "Assets/ShipConcepts/glacier-stern-r246/glacier-tongue/whole-comparison.webp",
+      "bytes": 172802,
+      "sha256": "ac84e4038fe36cd8b4a48a780458f7f45c70f6e4bbc4b787c7fe288ecbc48d3c"
+    },
+    "gallery": {
+      "path": "Assets/ShipConcepts/glacier-stern-r246/glacier-tongue/glacier-stern-gallery.webp",
+      "bytes": 66826,
+      "sha256": "6e0672480f5acaccede6c78b046ebee49b442eae9783b7a76a3396d7f071d56c"
+    }
+  },
+  "proof": {
+    "samples_per_radius": 144,
+    "fractions": [
+      0.25,
+      0.35,
+      0.45,
+      0.55,
+      0.65,
+      0.8
+    ],
+    "parent": {
+      "1.1": {
+        "center_yz_m": [
+          -49.895,
+          96.241
+        ],
+        "guide_radius_m": 26.3808,
+        "measured_crest_radius_m": 19.78,
+        "base_vertex_count": 168,
+        "base_sha256": "e0d175400dc85c3a3ffdc1f2c7dde657f1fb61b36d9beddbb9cf572e0907079c",
+        "visible_of_144": [
+          144,
+          144,
+          144,
+          144,
+          144,
+          144
+        ],
+        "six_depths_m": [
+          631.35,
+          631.35,
+          631.47,
+          632.95,
+          637.26,
+          637.26
+        ],
+        "ridge_height_over_adjacent_troughs_m": [
+          -0.06,
+          -1.41
+        ]
+      },
+      "1.2": {
+        "center_yz_m": [
+          46.057,
+          96.241
+        ],
+        "guide_radius_m": 26.3808,
+        "measured_crest_radius_m": 19.78,
+        "base_vertex_count": 168,
+        "base_sha256": "1708baad898ed5a3ed4a16938b885cff21fa998bb3c775394c97a0a1266f9e88",
+        "visible_of_144": [
+          144,
+          144,
+          144,
+          144,
+          144,
+          144
+        ],
+        "six_depths_m": [
+          631.55,
+          631.55,
+          631.67,
+          633.15,
+          637.47,
+          637.47
+        ],
+        "ridge_height_over_adjacent_troughs_m": [
+          -0.06,
+          -1.42
+        ]
+      },
+      "2.1": {
+        "center_yz_m": [
+          -92.114,
+          48.12
+        ],
+        "guide_radius_m": 35.8025,
+        "measured_crest_radius_m": 26.844,
+        "base_vertex_count": 168,
+        "base_sha256": "c6b8c15691b7dbc72ae59a704477594f55b317826b2c0b545897253d842c97f2",
+        "visible_of_144": [
+          144,
+          144,
+          144,
+          144,
+          144,
+          144
+        ],
+        "six_depths_m": [
+          629.14,
+          629.14,
+          629.26,
+          630.71,
+          634.93,
+          634.93
+        ],
+        "ridge_height_over_adjacent_troughs_m": [
+          -0.06,
+          -1.38
+        ]
+      },
+      "2.2": {
+        "center_yz_m": [
+          0.0,
+          48.12
+        ],
+        "guide_radius_m": 35.8025,
+        "measured_crest_radius_m": 26.844,
+        "base_vertex_count": 168,
+        "base_sha256": "7ddae9808d30a6d9953221d88cec603ac0aeddfd400408daee94181a70f7091b",
+        "visible_of_144": [
+          144,
+          144,
+          144,
+          144,
+          144,
+          144
+        ],
+        "six_depths_m": [
+          633.96,
+          633.96,
+          634.08,
+          635.59,
+          640.0,
+          640.0
+        ],
+        "ridge_height_over_adjacent_troughs_m": [
+          -0.06,
+          -1.45
+        ]
+      },
+      "2.3": {
+        "center_yz_m": [
+          90.195,
+          48.12
+        ],
+        "guide_radius_m": 35.8025,
+        "measured_crest_radius_m": 26.844,
+        "base_vertex_count": 168,
+        "base_sha256": "cdceb53bbded3cf3dece98e00f8119f26ff87f13e8f3410552a0d288df06fab4",
+        "visible_of_144": [
+          144,
+          144,
+          144,
+          144,
+          144,
+          144
+        ],
+        "six_depths_m": [
+          629.24,
+          629.24,
+          629.36,
+          630.81,
+          635.04,
+          635.04
+        ],
+        "ridge_height_over_adjacent_troughs_m": [
+          -0.06,
+          -1.39
+        ]
+      },
+      "3.1": {
+        "center_yz_m": [
+          -49.895,
+          0.0
+        ],
+        "guide_radius_m": 26.3808,
+        "measured_crest_radius_m": 19.78,
+        "base_vertex_count": 168,
+        "base_sha256": "4c8fb376826d61f2701bea0caf0009c25a6e9b94affd755301209b19c95e924d",
+        "visible_of_144": [
+          144,
+          144,
+          144,
+          144,
+          144,
+          144
+        ],
+        "six_depths_m": [
+          631.35,
+          631.35,
+          631.47,
+          632.95,
+          637.26,
+          637.26
+        ],
+        "ridge_height_over_adjacent_troughs_m": [
+          -0.06,
+          -1.41
+        ]
+      },
+      "3.2": {
+        "center_yz_m": [
+          46.057,
+          0.0
+        ],
+        "guide_radius_m": 26.3808,
+        "measured_crest_radius_m": 19.78,
+        "base_vertex_count": 168,
+        "base_sha256": "8823e4bfab13dee2bf8bf12cc26ae35cb250b6836add1b2dfe6577f4f8f2dd07",
+        "visible_of_144": [
+          144,
+          144,
+          144,
+          144,
+          144,
+          144
+        ],
+        "six_depths_m": [
+          631.55,
+          631.55,
+          631.67,
+          633.15,
+          637.47,
+          637.47
+        ],
+        "ridge_height_over_adjacent_troughs_m": [
+          -0.06,
+          -1.42
+        ]
+      }
+    },
+    "candidate": {
+      "blend": {
+        "1.1": {
+          "center_yz_m": [
+            -49.895,
+            96.241
+          ],
+          "guide_radius_m": 16.9785,
+          "measured_crest_radius_m": 14.007,
+          "base_vertex_count": 168,
+          "base_sha256": "e0d175400dc85c3a3ffdc1f2c7dde657f1fb61b36d9beddbb9cf572e0907079c",
+          "visible_of_144": [
+            144,
+            144,
+            144,
+            144,
+            144,
+            144
+          ],
+          "six_depths_m": [
+            627.94,
+            634.51,
+            628.51,
+            634.64,
+            630.1,
+            636.99
+          ],
+          "ridge_height_over_adjacent_troughs_m": [
+            6.28,
+            5.33
+          ]
+        },
+        "1.2": {
+          "center_yz_m": [
+            46.057,
+            96.241
+          ],
+          "guide_radius_m": 16.9785,
+          "measured_crest_radius_m": 14.007,
+          "base_vertex_count": 168,
+          "base_sha256": "1708baad898ed5a3ed4a16938b885cff21fa998bb3c775394c97a0a1266f9e88",
+          "visible_of_144": [
+            144,
+            144,
+            144,
+            144,
+            144,
+            144
+          ],
+          "six_depths_m": [
+            628.15,
+            634.72,
+            628.72,
+            634.85,
+            630.31,
+            637.2
+          ],
+          "ridge_height_over_adjacent_troughs_m": [
+            6.29,
+            5.34
+          ]
+        },
+        "2.1": {
+          "center_yz_m": [
+            -92.114,
+            48.12
+          ],
+          "guide_radius_m": 31.0042,
+          "measured_crest_radius_m": 25.578,
+          "base_vertex_count": 168,
+          "base_sha256": "c6b8c15691b7dbc72ae59a704477594f55b317826b2c0b545897253d842c97f2",
+          "visible_of_144": [
+            144,
+            144,
+            144,
+            144,
+            144,
+            144
+          ],
+          "six_depths_m": [
+            617.92,
+            629.91,
+            618.95,
+            630.15,
+            621.87,
+            634.45
+          ],
+          "ridge_height_over_adjacent_troughs_m": [
+            11.48,
+            9.74
+          ]
+        },
+        "2.2": {
+          "center_yz_m": [
+            0.0,
+            48.12
+          ],
+          "guide_radius_m": 35.8025,
+          "measured_crest_radius_m": 29.537,
+          "base_vertex_count": 168,
+          "base_sha256": "7ddae9808d30a6d9953221d88cec603ac0aeddfd400408daee94181a70f7091b",
+          "visible_of_144": [
+            144,
+            144,
+            144,
+            144,
+            144,
+            144
+          ],
+          "six_depths_m": [
+            620.35,
+            634.2,
+            621.55,
+            634.48,
+            624.91,
+            639.45
+          ],
+          "ridge_height_over_adjacent_troughs_m": [
+            13.25,
+            11.25
+          ]
+        },
+        "2.3": {
+          "center_yz_m": [
+            90.195,
+            48.12
+          ],
+          "guide_radius_m": 31.0042,
+          "measured_crest_radius_m": 25.578,
+          "base_vertex_count": 168,
+          "base_sha256": "cdceb53bbded3cf3dece98e00f8119f26ff87f13e8f3410552a0d288df06fab4",
+          "visible_of_144": [
+            144,
+            144,
+            144,
+            144,
+            144,
+            144
+          ],
+          "six_depths_m": [
+            618.03,
+            630.02,
+            619.06,
+            630.26,
+            621.97,
+            634.56
+          ],
+          "ridge_height_over_adjacent_troughs_m": [
+            11.48,
+            9.75
+          ]
+        },
+        "3.1": {
+          "center_yz_m": [
+            -49.895,
+            0.0
+          ],
+          "guide_radius_m": 18.824,
+          "measured_crest_radius_m": 15.53,
+          "base_vertex_count": 168,
+          "base_sha256": "4c8fb376826d61f2701bea0caf0009c25a6e9b94affd755301209b19c95e924d",
+          "visible_of_144": [
+            144,
+            144,
+            144,
+            144,
+            144,
+            144
+          ],
+          "six_depths_m": [
+            626.93,
+            634.21,
+            627.55,
+            634.35,
+            629.32,
+            636.96
+          ],
+          "ridge_height_over_adjacent_troughs_m": [
+            6.97,
+            5.92
+          ]
+        },
+        "3.2": {
+          "center_yz_m": [
+            46.057,
+            0.0
+          ],
+          "guide_radius_m": 18.824,
+          "measured_crest_radius_m": 15.53,
+          "base_vertex_count": 168,
+          "base_sha256": "8823e4bfab13dee2bf8bf12cc26ae35cb250b6836add1b2dfe6577f4f8f2dd07",
+          "visible_of_144": [
+            144,
+            144,
+            144,
+            144,
+            144,
+            144
+          ],
+          "six_depths_m": [
+            627.14,
+            634.42,
+            627.77,
+            634.56,
+            629.53,
+            637.18
+          ],
+          "ridge_height_over_adjacent_troughs_m": [
+            6.97,
+            5.91
+          ]
+        }
+      },
+      "glb": {
+        "1.1": {
+          "center_yz_m": [
+            -49.895,
+            96.241
+          ],
+          "guide_radius_m": 16.9785,
+          "measured_crest_radius_m": 14.007,
+          "base_vertex_count": 168,
+          "base_sha256": "e0d175400dc85c3a3ffdc1f2c7dde657f1fb61b36d9beddbb9cf572e0907079c",
+          "visible_of_144": [
+            144,
+            144,
+            144,
+            144,
+            144,
+            144
+          ],
+          "six_depths_m": [
+            627.94,
+            634.51,
+            628.51,
+            634.64,
+            630.1,
+            636.99
+          ],
+          "ridge_height_over_adjacent_troughs_m": [
+            6.28,
+            5.33
+          ]
+        },
+        "1.2": {
+          "center_yz_m": [
+            46.057,
+            96.241
+          ],
+          "guide_radius_m": 16.9785,
+          "measured_crest_radius_m": 14.007,
+          "base_vertex_count": 168,
+          "base_sha256": "1708baad898ed5a3ed4a16938b885cff21fa998bb3c775394c97a0a1266f9e88",
+          "visible_of_144": [
+            144,
+            144,
+            144,
+            144,
+            144,
+            144
+          ],
+          "six_depths_m": [
+            628.15,
+            634.72,
+            628.72,
+            634.85,
+            630.31,
+            637.2
+          ],
+          "ridge_height_over_adjacent_troughs_m": [
+            6.29,
+            5.34
+          ]
+        },
+        "2.1": {
+          "center_yz_m": [
+            -92.114,
+            48.12
+          ],
+          "guide_radius_m": 31.0042,
+          "measured_crest_radius_m": 25.578,
+          "base_vertex_count": 168,
+          "base_sha256": "c6b8c15691b7dbc72ae59a704477594f55b317826b2c0b545897253d842c97f2",
+          "visible_of_144": [
+            144,
+            144,
+            144,
+            144,
+            144,
+            144
+          ],
+          "six_depths_m": [
+            617.92,
+            629.91,
+            618.95,
+            630.15,
+            621.87,
+            634.45
+          ],
+          "ridge_height_over_adjacent_troughs_m": [
+            11.48,
+            9.74
+          ]
+        },
+        "2.2": {
+          "center_yz_m": [
+            0.0,
+            48.12
+          ],
+          "guide_radius_m": 35.8025,
+          "measured_crest_radius_m": 29.537,
+          "base_vertex_count": 168,
+          "base_sha256": "7ddae9808d30a6d9953221d88cec603ac0aeddfd400408daee94181a70f7091b",
+          "visible_of_144": [
+            144,
+            144,
+            144,
+            144,
+            144,
+            144
+          ],
+          "six_depths_m": [
+            620.35,
+            634.2,
+            621.55,
+            634.48,
+            624.91,
+            639.45
+          ],
+          "ridge_height_over_adjacent_troughs_m": [
+            13.25,
+            11.25
+          ]
+        },
+        "2.3": {
+          "center_yz_m": [
+            90.195,
+            48.12
+          ],
+          "guide_radius_m": 31.0042,
+          "measured_crest_radius_m": 25.578,
+          "base_vertex_count": 168,
+          "base_sha256": "cdceb53bbded3cf3dece98e00f8119f26ff87f13e8f3410552a0d288df06fab4",
+          "visible_of_144": [
+            144,
+            144,
+            144,
+            144,
+            144,
+            144
+          ],
+          "six_depths_m": [
+            618.03,
+            630.02,
+            619.06,
+            630.26,
+            621.97,
+            634.56
+          ],
+          "ridge_height_over_adjacent_troughs_m": [
+            11.48,
+            9.75
+          ]
+        },
+        "3.1": {
+          "center_yz_m": [
+            -49.895,
+            0.0
+          ],
+          "guide_radius_m": 18.824,
+          "measured_crest_radius_m": 15.53,
+          "base_vertex_count": 168,
+          "base_sha256": "4c8fb376826d61f2701bea0caf0009c25a6e9b94affd755301209b19c95e924d",
+          "visible_of_144": [
+            144,
+            144,
+            144,
+            144,
+            144,
+            144
+          ],
+          "six_depths_m": [
+            626.93,
+            634.21,
+            627.55,
+            634.35,
+            629.32,
+            636.96
+          ],
+          "ridge_height_over_adjacent_troughs_m": [
+            6.97,
+            5.92
+          ]
+        },
+        "3.2": {
+          "center_yz_m": [
+            46.057,
+            0.0
+          ],
+          "guide_radius_m": 18.824,
+          "measured_crest_radius_m": 15.53,
+          "base_vertex_count": 168,
+          "base_sha256": "8823e4bfab13dee2bf8bf12cc26ae35cb250b6836add1b2dfe6577f4f8f2dd07",
+          "visible_of_144": [
+            144,
+            144,
+            144,
+            144,
+            144,
+            144
+          ],
+          "six_depths_m": [
+            627.14,
+            634.42,
+            627.77,
+            634.56,
+            629.53,
+            637.18
+          ],
+          "ridge_height_over_adjacent_troughs_m": [
+            6.97,
+            5.91
+          ]
+        }
+      }
+    },
+    "retained_arch_and_hull": {
+      "openings": {
+        "port": [
+          {
+            "row": 121,
+            "clear_px": 62,
+            "interval": [
+              1185,
+              1246
+            ]
+          },
+          {
+            "row": 125,
+            "clear_px": 73,
+            "interval": [
+              1179,
+              1251
+            ]
+          },
+          {
+            "row": 129,
+            "clear_px": 80,
+            "interval": [
+              1176,
+              1255
+            ]
+          }
+        ],
+        "stern": [
+          {
+            "row": 198,
+            "clear_px": 26,
+            "interval": [
+              689,
+              714
+            ]
+          },
+          {
+            "row": 202,
+            "clear_px": 31,
+            "interval": [
+              686,
+              716
+            ]
+          },
+          {
+            "row": 206,
+            "clear_px": 35,
+            "interval": [
+              684,
+              718
+            ]
+          }
+        ],
+        "painting": [
+          {
+            "row": 270,
+            "clear_px": 16,
+            "interval": [
+              666,
+              681
+            ]
+          },
+          {
+            "row": 275,
+            "clear_px": 19,
+            "interval": [
+              664,
+              682
+            ]
+          },
+          {
+            "row": 280,
+            "clear_px": 20,
+            "interval": [
+              663,
+              682
+            ]
+          }
+        ]
+      },
+      "plan": {
+        "tips_px": [
+          991.65,
+          1515.08
+        ],
+        "span_pct": 32.251,
+        "crossings": [
+          {
+            "row": 534,
+            "centers_px": [
+              1128.6,
+              1275.0
+            ],
+            "visible": [
+              "Midship crossing",
+              "Aft crossing"
+            ],
+            "spacing_pct": 9.02
+          },
+          {
+            "row": 536,
+            "centers_px": [
+              1129.71,
+              1275.71
+            ],
+            "visible": [
+              "Midship crossing",
+              "Aft crossing"
+            ],
+            "spacing_pct": 8.996
+          },
+          {
+            "row": 538,
+            "centers_px": [
+              1130.82,
+              1276.42
+            ],
+            "visible": [
+              "Midship crossing",
+              "Separate port blade"
+            ],
+            "spacing_pct": 8.971
+          }
+        ]
+      },
+      "contacts": {
+        "Midship crossing": {
+          "blade": true,
+          "hull": true
+        },
+        "Aft crossing": {
+          "blade": true,
+          "hull": true
+        },
+        "glass_to_aft_crossing": true,
+        "glass_to_collar": true,
+        "arch_feet": {
+          "forward": true,
+          "aft": true
+        }
+      },
+      "doorway": [
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · bulkhead lights and approach lamps",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall"
+      ],
+      "mesh_count": 48,
+      "dimensions_m": [
+        1280.0,
+        420.268,
+        411.355
+      ],
+      "painting_blade_tip_px": [
+        714.0,
+        613.93
+      ]
+    },
+    "source_center": {
+      "center_px": [
+        608,
+        503
+      ],
+      "guide_radius_px": 92,
+      "rings": [
+        {
+          "radius_fraction": 0.25,
+          "samples": 144,
+          "median_front_m": 598.17
+        },
+        {
+          "radius_fraction": 0.35,
+          "samples": 144,
+          "median_front_m": 620.05
+        },
+        {
+          "radius_fraction": 0.45,
+          "samples": 144,
+          "median_front_m": 599.7
+        },
+        {
+          "radius_fraction": 0.55,
+          "samples": 144,
+          "median_front_m": 621.08
+        },
+        {
+          "radius_fraction": 0.65,
+          "samples": 144,
+          "median_front_m": 605.18
+        },
+        {
+          "radius_fraction": 0.8,
+          "samples": 144,
+          "median_front_m": 628.7
+        }
+      ]
+    },
+    "fixed_pixel_camera": {
+      "parent": {
+        "0.25": 633.96,
+        "0.35": 633.96,
+        "0.45": 634.09,
+        "0.55": 635.61,
+        "0.65": 640.0,
+        "0.8": 640.0,
+        "0.075": 633.96,
+        "0.1": 633.96,
+        "0.275": 633.96,
+        "0.425": 633.96,
+        "0.6": 637.75,
+        "0.75": 640.0
+      },
+      "blend": {
+        "0.25": 620.4,
+        "0.35": 634.21,
+        "0.45": 621.5,
+        "0.55": 634.51,
+        "0.65": 625.1,
+        "0.8": 639.37,
+        "0.075": 628.57,
+        "0.1": 627.79,
+        "0.275": 620.37,
+        "0.425": 621.29,
+        "0.6": 624.02,
+        "0.75": 634.85
+      },
+      "glb": {
+        "0.25": 620.4,
+        "0.35": 634.21,
+        "0.45": 621.5,
+        "0.55": 634.51,
+        "0.65": 625.1,
+        "0.8": 639.37,
+        "0.075": 628.57,
+        "0.1": 627.79,
+        "0.275": 620.37,
+        "0.425": 621.29,
+        "0.6": 624.02,
+        "0.75": 634.85
+      }
+    },
+    "extra_tripo_depths_m": {
+      "0.075": 611.22,
+      "0.1": 609.9,
+      "0.275": 598.25,
+      "0.425": 599.39,
+      "0.6": 603.73,
+      "0.75": 621.19
+    },
+    "extra_differences_m": {
+      "parent": {
+        "0.075": 4.98,
+        "0.1": 5.81,
+        "0.275": 13.16,
+        "0.425": 12.44,
+        "0.6": 13.49,
+        "0.75": 4.73
+      },
+      "blend": {
+        "0.075": 0.22,
+        "0.1": 0.27,
+        "0.275": 0.2,
+        "0.425": 0.4,
+        "0.6": 0.39,
+        "0.75": 0.21
+      },
+      "glb": {
+        "0.075": 0.22,
+        "0.1": 0.27,
+        "0.275": 0.2,
+        "0.425": 0.4,
+        "0.6": 0.39,
+        "0.75": 0.21
+      }
+    }
+  },
+  "detailed_measurements": {
+    "path": "Assets/ShipConcepts/glacier-stern-r246/glacier-tongue/measurements.json",
+    "bytes": 20345,
+    "sha256": "41e513be7830509546556eaa4ebfbdb38b88b732b24ea1c2c98b005efa22349a"
+  },
+  "proportions": {
+    "drawn_radius_guides_px": {
+      "top": 46,
+      "middle_side": 84,
+      "center": 97,
+      "bottom": 51
+    },
+    "drawn_outer_middle_span_px": 368,
+    "model_outer_middle_span_m": 182.309,
+    "model_center_guide_diameter_m": 71.605,
+    "drawing_span_in_center_diameters": 1.9,
+    "model_span_in_center_diameters": 2.55
+  },
+  "method": [
+    "Retained the first seven original rings and mounting cap on each housing. Closed manifold checks passed before export.",
+    "Fitted the central Tripo depth profile to each drawn outlet diameter. Added four radial ties, swept ribs and a segmented lip.",
+    "Each collar uses its own portion of the rear drawing for color. Amber emission strength and six scaled profiles are art choices.",
+    "Cast 144 whole-scene rays per radius from the stern at six radii per outlet. Results count first-hit surfaces.",
+    "Also replayed the round 242 rounded pixel fan, plus six intermediate radii relative to the outer reference ring.",
+    "Reopened both files and repeated the earlier arch, blade, crossings, doorway and overall dimensions checks."
+  ],
+  "limits": [
+    "Side outlet depths are inferred from the central Tripo profile. Their original mounting centers and spacing were retained.",
+    "The middle row spans more center-outlet diameters than the drawing. Only the outer faces were resized.",
+    "The local report uses the exported model. No game integration, paid generation or Git publication."
+  ],
+  "decisions": {
+    "approved_baseline": "Glacier 244 arch only",
+    "study": "For Jake's visual review"
+  },
+  "viewer": "hull-review.html?ship=glacier-tongue&round=216&reference=stern-collars&view=stern",
+  "render_receipts": [
+    {
+      "path": "Assets/ShipConcepts/glacier-stern-r246/glacier-tongue/collar-model.ledger-record.json",
+      "bytes": 1029,
+      "sha256": "3afcac711c3de1764240c3dcc41275f188615a83626b05cea79fd45daf63f348"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-stern-r246/glacier-tongue/comparisons.ledger-record.json",
+      "bytes": 1667,
+      "sha256": "8f3a37ae1cfc9d031d0694800270738f383b4631c5763c72ca9d52afddc87aff"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-stern-r246/glacier-tongue/parent-renders.ledger-record.json",
+      "bytes": 1797,
+      "sha256": "e043e79986df512d6e021628bb9e26c982cddb7c9233371e85fd6d2b4ca02ab9"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-stern-r246/glacier-tongue/study-renders.ledger-record.json",
+      "bytes": 1747,
+      "sha256": "54bcda0aaeeec626fa9f1716e8892039f57afe8f24fc6cf217c1e6a0291e4db2"
+    }
+  ],
+  "browser_check": {
+    "method": "Local HTTP GET and headless Chrome with WebGL",
+    "decoded_boards": [
+      [
+        "r246-glacier-outlets.webp",
+        1536,
+        908
+      ],
+      [
+        "r246-glacier-whole.webp",
+        1536,
+        926
+      ]
+    ],
+    "models": [
+      {
+        "url": "http://127.0.0.1:8953/hull-review.html?ship=glacier-tongue&round=216&reference=stern-collars&view=stern",
+        "file": "media/r246-glacier-stern.glb",
+        "sha256": "5a9c55dc152f39f29613caa108909d157557aaea4dbf9d354bd63d5a7a9d414d",
+        "stern": "d33deebb61c5bb722259f003c3a9f2364d63a031db0654240e477c6a837951c3",
+        "clay": "569b09767ee157870a82f9463cbdce65a5639b5f8452b5c3832b8e80b8c03202",
+        "port": "7d4692d88abca10cdb2eaedb88faeb67d8d26f22939a4e925b27e300a3cdee30",
+        "orbit": "fd9272da27b801204a13e36a53d6789dca86e6aea2bd8c6b48d53cf9b6e90809",
+        "gallery": "2566cf16b4f97cfb90752db2d7a45cf144e21c3dc153dde8470e4197ee265acb"
+      },
+      {
+        "url": "http://127.0.0.1:8953/hull-review.html?ship=glacier-tongue&round=216&reference=diagonal-arch&view=stern",
+        "file": "media/r244-glacier-arch.glb",
+        "sha256": "1b530bb11cd3cdb73d42dc598c0828ff000c07d635df4752ba4269bfb7f27f64",
+        "stern": "e91e6596213c1f209129a8b18afafba79c5b63709a221f7a5c078e275cde9d71",
+        "clay": "f45dafbbe4525746f707b2c429729261c545e5ae2ff36e1c0a14ffc439349276",
+        "port": "37e7272b443dc5559e86979cb7fda3c85ab722629ec49a9bfdf3a9668733f177",
+        "orbit": "4b235e1937c263a09c05642af536dc5dc18e514a75fd1f3de2b50adfef63f270",
+        "gallery": "9ca3dc86368f4fd7df23c42c694fe893c2489d389ebf4d274fd58e4f43522bb6"
+      }
+    ],
+    "page_errors": []
+  }
+}

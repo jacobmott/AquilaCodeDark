@@ -1,0 +1,447 @@
+{
+  "round": 273,
+  "local_date": "2026-11-29",
+  "authority": "Jake approved the separate local Windows boarding build and test in chat after round 272.",
+  "engine": 58902052,
+  "engine_version": "5.8.4",
+  "entry_map": "/Engine/Maps/Entry",
+  "launcher": "scripts/play-reviewed-boarding.cmd",
+  "package": {
+    "bootstrap": {
+      "path": ".runtime/boarding-review-r273/package/Windows/Aquila.exe",
+      "bytes": 171520,
+      "sha256": "b4ff849eeca265764669f570a56d9f64907a26a48319e6dbf72e2856427aade9"
+    },
+    "binary": {
+      "path": ".runtime/boarding-review-r273/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "bytes": 332754432,
+      "sha256": "107519bd1a33db6ede5f136d8ad31aa8722969322380c8198f56b3cbe200cfc0"
+    },
+    "files": [
+      {
+        "path": ".runtime/boarding-review-r273/package/Windows/Aquila/Content/Paks/Aquila-Windows.pak",
+        "bytes": 10663880,
+        "sha256": "fcebf50addd3cbab68d9471f9a190c67bffde1b5092a172327df8f8247aec6e5"
+      },
+      {
+        "path": ".runtime/boarding-review-r273/package/Windows/Aquila/Content/Paks/Aquila-Windows.ucas",
+        "bytes": 235005728,
+        "sha256": "28593ab5e720bfb75e1c32871ca5f5e100820003dba8197a32251a2ff3679713"
+      },
+      {
+        "path": ".runtime/boarding-review-r273/package/Windows/Aquila/Content/Paks/Aquila-Windows.utoc",
+        "bytes": 280225,
+        "sha256": "f279b04a93c4288f5e3f7bd34a65cfa8a2482d46ac0918b698fe2e66a9aba614"
+      },
+      {
+        "path": ".runtime/boarding-review-r273/package/Windows/Aquila/Content/Paks/global.ucas",
+        "bytes": 3208480,
+        "sha256": "2882be2beba91906d62c632e04c9a6574a81a76061f86e90c984e9099a577aa0"
+      },
+      {
+        "path": ".runtime/boarding-review-r273/package/Windows/Aquila/Content/Paks/global.utoc",
+        "bytes": 782,
+        "sha256": "767f6a76bf0d0d05468592ceb3e41131fab88da59a3ecbeeeb96e051458d30a2"
+      }
+    ]
+  },
+  "test": {
+    "name": "Aquila.Boarding.ReviewedFit.DeltaThenGlacier",
+    "state": "Success",
+    "errors": 0,
+    "warnings": 0,
+    "duration_seconds": 55.731483459472656,
+    "report": {
+      "path": ".runtime/boarding-review-r273/verify-20261130T000922Z/report/index.json",
+      "bytes": 5067,
+      "sha256": "ce0a4e111b28bb4922caaa9e307330e7d047f4786e7fa621ffb27b2c9164f7b8"
+    },
+    "game_log": {
+      "path": ".runtime/boarding-review-r273/verify-20261130T000922Z/game.log",
+      "bytes": 89897,
+      "sha256": "36beda27f0c158e271ff8afd58f22b326bdad46e02047cdfe424a76dc469c628"
+    },
+    "render": "Offscreen native Windows game viewport.",
+    "input": "No keyboard, mouse, controller or window events were sent. Unreal path following moved the actual character with normal game collision. Camera and ship selection used their existing methods.",
+    "limits": "Boarding through Delta Junction 01 and both Glacier lift doors. Combat mounts, combat, working Glacier lift cars and the remainder of the interiors were outside this run."
+  },
+  "geometry": {
+    "delta-tree": {
+      "source": "Assets/ShipConcepts/delta-clean-finish-r270/final/delta-tree.glb",
+      "source_sha256": "8139942c8a112ead46deef1dae9dfdc9ab54f7e6c3fefa29f4462689ff82b432",
+      "import_input_sha256": "99af0dc05fdd9a908581962d57b071ff03d4b747f202409c0c3e4b31be32ab1e",
+      "nodes": 213,
+      "triangles": 358758,
+      "materials": 103,
+      "embedded_images": 65,
+      "positions_indices_uv_materials_normals_and_source_image_bytes_equal": true
+    },
+    "glacier-tongue": {
+      "source": "Assets/ShipConcepts/glacier-smooth-r269/final/glacier-tongue.glb",
+      "source_sha256": "bf88062dec82b4d940b9d31bb1d0a66e8fbb9a083e671818b944ae675956172c",
+      "import_input_sha256": "35e38cd2c4658de13475fcf19139e4e1a52126c382aad3718cee34a22272a9f7",
+      "nodes": 96,
+      "triangles": 344048,
+      "materials": 95,
+      "embedded_images": 63,
+      "positions_indices_uv_materials_normals_and_source_image_bytes_equal": true
+    }
+  },
+  "unreal_assets": {
+    "Delta": {
+      "mesh": "/Game/Foundation/BoardingReview/Delta/SM_DeltaReview/StaticMeshes/SM_DeltaReview.SM_DeltaReview",
+      "min_cm": [
+        -63970.0,
+        -25471.65625,
+        -8053.46533203125
+      ],
+      "max_cm": [
+        64000.0,
+        26486.794921875,
+        33672.18359375
+      ],
+      "slots": 103,
+      "assigned_materials": 103,
+      "textures": 128,
+      "material_instances": 103,
+      "collision": "<CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE: 3>",
+      "portal_art_m": [
+        -220,
+        199,
+        -22.5
+      ]
+    },
+    "Glacier": {
+      "mesh": "/Game/Foundation/BoardingReview/Glacier/SM_GlacierReview/StaticMeshes/SM_GlacierReview.SM_GlacierReview",
+      "min_cm": [
+        -64000.0,
+        -23412.0859375,
+        -15755.7841796875
+      ],
+      "max_cm": [
+        64000.0,
+        18614.693359375,
+        26961.19140625
+      ],
+      "slots": 95,
+      "assigned_materials": 95,
+      "textures": 109,
+      "material_instances": 95,
+      "collision": "<CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE: 3>",
+      "portal_art_m": [
+        -137,
+        130,
+        -23.5
+      ]
+    }
+  },
+  "walks": {
+    "delta": {
+      "wing_margins_m": [
+        13.17,
+        13.17
+      ],
+      "outbound_m": 99.3,
+      "destination": "First branch junction",
+      "outbound_and_return_updates": 10616,
+      "apertures_y_width_height_m": [
+        [
+          -39.4,
+          2.8,
+          3.0
+        ],
+        [
+          -45.4,
+          2.8,
+          3.0
+        ]
+      ],
+      "approach_and_departure_center_x_m": [
+        -1,
+        0,
+        1
+      ],
+      "approach_center_y_m": [
+        240,
+        61
+      ],
+      "shuttle_full_box_width_length_height_m": [
+        64,
+        68,
+        16
+      ],
+      "landed_on_apron": true,
+      "walker_radius_height_m": [
+        0.34,
+        1.8
+      ],
+      "standing_capsule_center_x_m": [
+        -0.85,
+        0,
+        0.85
+      ],
+      "supported_return_to_shuttle": true
+    },
+    "glacier": {
+      "wing_margins_m": [
+        39.0,
+        39.0
+      ],
+      "outbound_m": 45.01,
+      "destination": "Lift lobby",
+      "outbound_and_return_updates": 4908,
+      "apertures_y_width_height_m": [
+        [
+          2.6,
+          2.8,
+          3.0
+        ],
+        [
+          -4.9,
+          2.8,
+          3.0
+        ]
+      ],
+      "approach_and_departure_center_x_m": [
+        -1,
+        0,
+        1
+      ],
+      "approach_center_y_m": [
+        240,
+        61
+      ],
+      "shuttle_full_box_width_length_height_m": [
+        64,
+        68,
+        16
+      ],
+      "landed_on_apron": true,
+      "walker_radius_height_m": [
+        0.34,
+        1.8
+      ],
+      "standing_capsule_center_x_m": [
+        -0.85,
+        0,
+        0.85
+      ],
+      "supported_return_to_shuttle": true
+    }
+  },
+  "frames": {
+    "delta-airlock.png": {
+      "path": ".runtime/boarding-review-r273/verify-20261130T000922Z/frames/delta-airlock.png",
+      "bytes": 1027808,
+      "sha256": "e31858a2ab19c439194336b8b148bce725c311f9ea05f89c4b2914f03070cfbe",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "delta-berth.png": {
+      "path": ".runtime/boarding-review-r273/verify-20261130T000922Z/frames/delta-berth.png",
+      "bytes": 988761,
+      "sha256": "9bbea6dc0d2f6472de74de67779acd2fdda5b87321b8042514c8197569307f45",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "delta-destination.png": {
+      "path": ".runtime/boarding-review-r273/verify-20261130T000922Z/frames/delta-destination.png",
+      "bytes": 1429395,
+      "sha256": "d92e8a3458cf9f96a0145f7dc0f8178fbdf30381502b601432200c1ded3dfac9",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "delta-exterior.png": {
+      "path": ".runtime/boarding-review-r273/verify-20261130T000922Z/frames/delta-exterior.png",
+      "bytes": 479073,
+      "sha256": "63a855e8fd1e2fb0ecc18112c6ea060b37d63567c36ccb1d0a15f374ad8afde2",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "delta-ramp.png": {
+      "path": ".runtime/boarding-review-r273/verify-20261130T000922Z/frames/delta-ramp.png",
+      "bytes": 1332660,
+      "sha256": "4e9c44601ce76726f49859982ca3d53f1c972e944274fc4a913338d377246e07",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "glacier-airlock.png": {
+      "path": ".runtime/boarding-review-r273/verify-20261130T000922Z/frames/glacier-airlock.png",
+      "bytes": 1555338,
+      "sha256": "6a90d64bea4358e928142386baf35cb33216a9f0d95741182a1cd5755ac7811b",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "glacier-berth.png": {
+      "path": ".runtime/boarding-review-r273/verify-20261130T000922Z/frames/glacier-berth.png",
+      "bytes": 1336597,
+      "sha256": "71bcfc0438f5f89925108686c41064bd7a810a658f9241929243603b506c14ae",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "glacier-destination.png": {
+      "path": ".runtime/boarding-review-r273/verify-20261130T000922Z/frames/glacier-destination.png",
+      "bytes": 1327447,
+      "sha256": "b6b24b49451df989c4e86756d45cd5d036675e87b99a67441db864789c970a0c",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "glacier-exterior.png": {
+      "path": ".runtime/boarding-review-r273/verify-20261130T000922Z/frames/glacier-exterior.png",
+      "bytes": 431351,
+      "sha256": "de197595e678b80db90855b9990d500212efed882c686a71e2a9a1e27d7501b3",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "glacier-ramp.png": {
+      "path": ".runtime/boarding-review-r273/verify-20261130T000922Z/frames/glacier-ramp.png",
+      "bytes": 1536939,
+      "sha256": "3f5f33775913df0e43239d033d0ddefadb214db89e63fa6f0d3b291e90d966e8",
+      "dimensions": [
+        1440,
+        810
+      ]
+    }
+  },
+  "whole_room_intersections": {
+    "delta": {
+      "room_min_max_m": [
+        [
+          -20.4,
+          -78.8,
+          0.01
+        ],
+        [
+          20.4,
+          -65.2,
+          6.1
+        ]
+      ],
+      "first_fit": {
+        "review_triangles_entering_room": 91,
+        "parts": [
+          "Port arrival · interior lamps",
+          "Port arrival · recessed service chamber"
+        ]
+      },
+      "final": {
+        "review_triangles_entering_room": 0,
+        "parts": []
+      }
+    },
+    "glacier": {
+      "room_min_max_m": [
+        [
+          -4.8,
+          -19.4,
+          0.01
+        ],
+        [
+          4.8,
+          -5.4,
+          4.75
+        ]
+      ],
+      "first_fit": {
+        "review_triangles_entering_room": 0,
+        "parts": []
+      },
+      "final": {
+        "review_triangles_entering_room": 0,
+        "parts": []
+      }
+    }
+  },
+  "windows172_release_hashes_verified": {
+    "Binaries/Win64/Aquila.exe": "6ce6072bf3452dace6fe83618c776ae209952b65ed24f8332d8e59a8117ef5ca",
+    "Content/Paks/Aquila-Windows.pak": "7a557c883faa487f24a7a311e15dc70152b68c589c0eb9152c89c9ed6fa5b41c",
+    "Content/Paks/Aquila-Windows.ucas": "87c7b77ab230f5107c1f12a8dbeac3de2ed4d03edd4de202b63f991e9cd5fcd2",
+    "Content/Paks/Aquila-Windows.utoc": "98a72d524b68f48bd8eaf21e11107e294a8ea9a477c11dbf4abf956d6eb81ba6"
+  },
+  "package_build_log": {
+    "path": ".runtime/boarding-review-r273/package-4.log",
+    "bytes": 70507,
+    "sha256": "2a27df81bf9e730f902de652635a77c3842dd8b77bb199f91f49c384fed09ba6"
+  },
+  "approach_probe": "A swept solid box moved through the game collision scene. This is shuttle envelope clearance, not a piloted flight.",
+  "visual_followup": "Shifted Delta’s boarding assembly six metres outboard to clear the junction floor and wall. Extended the Glacier foundation under both airlock wings. Reviewed ship geometry was not cut.",
+  "automation_evidence": "The packaged engine wrote the machine-readable automation report. Its optional HTML report template is absent. The project report displays the captured Windows frames.",
+  "support_contacts_world_m": [
+    [
+      -12.0,
+      -70.0,
+      -6.14
+    ],
+    [
+      -3.0,
+      -54.0,
+      -12.84
+    ],
+    [
+      12.0,
+      -70.0,
+      -6.14
+    ],
+    [
+      3.0,
+      -54.0,
+      -12.84
+    ],
+    [
+      -4.0,
+      -15.0,
+      -3.31
+    ],
+    [
+      -17.7,
+      -6.0,
+      -3.46
+    ],
+    [
+      4.0,
+      -15.0,
+      -3.21
+    ],
+    [
+      17.7,
+      -6.0,
+      -2.96
+    ]
+  ],
+  "journals": {
+    "before_and_after_identical": true,
+    "disposable_campaign_file_count": 0,
+    "live_count": 151681,
+    "live_inventory": "1ac8f2ed95baab6e94035c163d63a423fb7ff197d0a8a9fda8d8baa6cb4eca6d",
+    "revision": 151681,
+    "parent": 151680,
+    "linked": true,
+    "tip_sha256": "f52f3ea0d9bfa957aced3415d6ce677b495ef598fa7d1020f39c4414882e303b",
+    "parent_sha256": "8dc85d4ba7e4d4adc0a19fd2e11c2d22a8ada62a42d7d6cdae5258490e9bf43f",
+    "phase": 6,
+    "helm": 0,
+    "desktop": {
+      "5369BBDE-4C9D-A499-0D35-51AFD0E018CA.json": "a1bb38ddd7e8948b47986afcb015173507c38ffa5873bcd79e8d934ea9d88086",
+      "8001696F-4678-2C18-B686-7FA40DEAA7D3.json": "039adf91378defa8403c722ffd2260b3d82351448a26c2314557e83d52fa872b",
+      "AC55FDEC-47AC-AEB5-78F6-8B998E45A5C3.json": "a9ba65631bc184c83269f33c41bd4e84562158e87e7b2bff0a40fbf8b06d16cc"
+    }
+  }
+}

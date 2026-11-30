@@ -1,0 +1,129 @@
+{
+  "round": 272,
+  "local_date": "2026-11-29",
+  "inspection": "Read-only comparison of the named runtime sockets and surface markers in the verified playable input files against node names in the current art exports.",
+  "ships": {
+    "delta-tree": {
+      "art_revision": 270,
+      "playable_input": {
+        "path": "native/Aquila/Saved/Boarding/delta.obj",
+        "sha256": "2206f9a9b96da5f0877153d851225943de3ae5d715a3f3b1a74a33106b3c3b52"
+      },
+      "review_export": {
+        "path": "Assets/ShipConcepts/delta-clean-finish-r270/final/delta-tree.glb",
+        "bytes": 35291552,
+        "sha256": "8139942c8a112ead46deef1dae9dfdc9ab54f7e6c3fefa29f4462689ff82b432"
+      },
+      "viewer": "hull-review.html?ship=delta-tree&round=223&reference=clean-finish",
+      "playable_markers": {
+        "socket": [
+          "BoardingDock"
+        ],
+        "surface": [
+          "Gun01",
+          "Gun02",
+          "Gun03",
+          "Gun04",
+          "Gun05",
+          "Gun06",
+          "Gun07",
+          "Gun08",
+          "Gun09",
+          "Gun10",
+          "Gun11",
+          "Gun12",
+          "Gun13",
+          "Gun14",
+          "Gun15",
+          "Gun16",
+          "Gun17",
+          "Gun18",
+          "Gun19",
+          "Gun20",
+          "Gun21",
+          "Gun22",
+          "Gun23",
+          "Gun24",
+          "Gun25",
+          "Gun26",
+          "Gun27",
+          "Gun28",
+          "Gun29",
+          "Gun30",
+          "Armor",
+          "Shield",
+          "Reserve"
+        ]
+      },
+      "named_points_in_playable": 34,
+      "art_nodes": 213,
+      "matching_named_art_nodes": []
+    },
+    "glacier-tongue": {
+      "art_revision": 269,
+      "playable_input": {
+        "path": "native/Aquila/Saved/Boarding/glacier.obj",
+        "sha256": "9958876e08481ab6bf2ebf365bd44bbeba862e8daa2fe97676e583ecd1ad7887"
+      },
+      "review_export": {
+        "path": "Assets/ShipConcepts/glacier-smooth-r269/final/glacier-tongue.glb",
+        "bytes": 58089736,
+        "sha256": "bf88062dec82b4d940b9d31bb1d0a66e8fbb9a083e671818b944ae675956172c"
+      },
+      "viewer": "hull-review.html?ship=glacier-tongue&round=216&reference=smooth-deck",
+      "playable_markers": {
+        "socket": [
+          "CommandBridge"
+        ],
+        "surface": [
+          "Gun01",
+          "Gun02",
+          "Gun03",
+          "Gun04",
+          "Gun05",
+          "Gun06",
+          "Gun07",
+          "Gun08",
+          "Gun09",
+          "Gun10",
+          "Gun11",
+          "Gun12",
+          "Gun13",
+          "Gun14",
+          "Gun15",
+          "Gun16",
+          "Gun17",
+          "Gun18",
+          "Gun19",
+          "Gun20",
+          "Gun21",
+          "Gun22",
+          "Gun23",
+          "Gun24",
+          "Gun25",
+          "Gun26",
+          "Gun27",
+          "Gun28",
+          "Gun29",
+          "Gun30",
+          "Armor",
+          "Shield",
+          "Reserve"
+        ]
+      },
+      "named_points_in_playable": 34,
+      "art_nodes": 96,
+      "matching_named_art_nodes": []
+    }
+  },
+  "runtime_sources": [
+    "native/Aquila/Source/Aquila/AquilaHullLayout.cpp",
+    "native/Aquila/Source/AquilaTools/AquilaBoardingMesh.cpp",
+    "native/Aquila/Source/Aquila/AquilaBoardingBay.cpp"
+  ],
+  "limit": "Matching names establish the export contract only. Ramp alignment, collisions and walking either route with the new exteriors require a separate playable test.",
+  "proposed_order": [
+    "Delta's docking platform and route from the shuttle through the branch airlock to Junction 01.",
+    "Glacier's port berth and route through Airlock 01 to its lifts."
+  ]
+}

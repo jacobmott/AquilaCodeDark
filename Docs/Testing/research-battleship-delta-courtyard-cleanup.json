@@ -1,0 +1,158 @@
+{
+  "round": 267,
+  "local_date": "2026-11-29",
+  "ship": "delta-tree",
+  "local_credits": 0,
+  "blender": "5.3.0",
+  "viewer": "hull-review.html?ship=delta-tree&round=223&reference=courtyard-floors",
+  "close_up": "hull-review.html?ship=delta-tree&round=223&reference=courtyard-floors&view=working",
+  "parent_focus": "hull-review.html?ship=delta-tree&round=223&reference=surface-finish&view=working&focusRound=267",
+  "parent": {
+    "native": {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/delta-tree.blend",
+      "bytes": 84407288,
+      "sha256": "ee4693886c126beeb8ef8e01dd3466c000d14e97ae23e73dc1927be503e4d278"
+    },
+    "exchange": {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/delta-tree.glb",
+      "bytes": 56767428,
+      "sha256": "59de98cd3dcc69e55fc264fe55cafd99f76a8afe5d311b45a572e6dda3ba9b58"
+    }
+  },
+  "glacier": {
+    "native": {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/glacier-tongue.blend",
+      "bytes": 88140731,
+      "sha256": "809d6433c744507273f19e581f8c9b8d45a8e2d453a0693f17f970b26bc4b5eb"
+    },
+    "exchange": {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/glacier-tongue.glb",
+      "bytes": 57251052,
+      "sha256": "21eea4ff404c0ddfa4edd2e48af8605b6ac93d65b096e3be13674db246ed9b93"
+    }
+  },
+  "source_detail": {
+    "path": "Assets/ShipConcepts/courtyard-review-r267/owner-courtyard.png",
+    "bytes": 511863,
+    "sha256": "9c25e5bbb412331f624cf54453f6ef4526dc61fb251c11f4abf6c1e5a439ccd5"
+  },
+  "drawing": {
+    "painting": {
+      "path": "Assets/ShipConcepts/sunburst-r144/58-delta-tree.png",
+      "bytes": 1647935,
+      "sha256": "6628ed15b22fbf2990729eb8417b9babcb66cc8ebcb5635dad57c8776efeeac3"
+    },
+    "top": {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/delta-tree/top.png",
+      "bytes": 2021451,
+      "sha256": "fdc7c53c0c0588a4e72a48f27a8c0172f87fffb432de215372bfd421e9dbc666"
+    }
+  },
+  "detail_camera": {
+    "path": "Assets/ShipConcepts/courtyard-review-r267/detail-view.json",
+    "bytes": 986,
+    "sha256": "e1f833362751316398632d7f3df5bb50a155973e5286b43d5e2c3e50ec15d9e1"
+  },
+  "pose": {
+    "path": "Assets/ShipConcepts/courtyard-review-r267/owner-view.json",
+    "bytes": 1903,
+    "sha256": "70cebfadd52cdc3e60cb1b85435913cec27e22db5f492de4311d32d91c135231"
+  },
+  "model": {
+    "native": {
+      "path": "Assets/ShipConcepts/courtyard-review-r267/delta-tree.blend",
+      "bytes": 84344232,
+      "sha256": "e090f081f2c23cebb16647c231c0d1c4eb87c53188351efd11779aa44919c02a"
+    },
+    "exchange": {
+      "path": "Assets/ShipConcepts/courtyard-review-r267/delta-tree.glb",
+      "bytes": 55890260,
+      "sha256": "4d489659c258f12fd09540bada3ef96253878978b0c3902f523a41547b291585"
+    }
+  },
+  "layout": {
+    "path": "Assets/ShipConcepts/courtyard-review-r267/layout.json",
+    "bytes": 678,
+    "sha256": "5962f46f947e46dcd60eacbbecdaa9421a15ba50e05800b72744162562b81e0b"
+  },
+  "reopened": {
+    "path": "Assets/ShipConcepts/courtyard-review-r267/reopened.json",
+    "bytes": 2100,
+    "sha256": "1764bba38ba956eb734d8a78a2429613a7efb7c43b753bb68758248ed6b6ea97"
+  },
+  "pixels": {
+    "path": "Assets/ShipConcepts/courtyard-review-r267/pixels.json",
+    "bytes": 1994,
+    "sha256": "2c54375560d183de0b33044b4b5feaa02b48540fcc0abf5a776a4bfaca5b01a8"
+  },
+  "visible_strip_pixels": 40264,
+  "board": {
+    "path": "Assets/ShipConcepts/courtyard-review-r267/owner-comparison.webp",
+    "bytes": 173968,
+    "sha256": "47cbef5c2a66da3a6de2e93ca3c3ea9245d4db17ec6dc519deed9835fbead107"
+  },
+  "sides": {
+    "path": "Assets/ShipConcepts/courtyard-review-r267/courtyard-views.webp",
+    "bytes": 300472,
+    "sha256": "cfe64b5a47e251f721c411cf18b79b28eb1e6b337a24271b48a1f0375923205e"
+  },
+  "gallery": {
+    "path": "Assets/ShipConcepts/courtyard-review-r267/delta-gallery.webp",
+    "bytes": 95798,
+    "sha256": "bdb8ba357c809ba69e6959d2e6bb10adb8772e959e9010c47f9797bad08768d8"
+  },
+  "receipts": [
+    {
+      "path": "Assets/ShipConcepts/courtyard-review-r267/before/views-before.ledger-record.json",
+      "bytes": 1027,
+      "sha256": "1c03b6410028f4f3b9240aa3ad378b527ea88fc7e0595d9ccca4e085417334ee"
+    },
+    {
+      "path": "Assets/ShipConcepts/courtyard-review-r267/boards.ledger-record.json",
+      "bytes": 1255,
+      "sha256": "6450ff7b2f6002c877a3719560e19b394b209dbcfb4bd1acbc48191350ccbc10"
+    },
+    {
+      "path": "Assets/ShipConcepts/courtyard-review-r267/clear/courtyard-clear.ledger-record.json",
+      "bytes": 1001,
+      "sha256": "85b50a4d75f08adc9eb970b96c3f9b983279012d6fec895e9fa9d9b3a4dd6692"
+    },
+    {
+      "path": "Assets/ShipConcepts/courtyard-review-r267/clear/views-clear.ledger-record.json",
+      "bytes": 978,
+      "sha256": "7500891630df1811735b42862f2c8ded02588aced551cf1107d35978ae3b1890"
+    },
+    {
+      "path": "Assets/ShipConcepts/courtyard-review-r267/courtyard-final.ledger-record.json",
+      "bytes": 1013,
+      "sha256": "471fb45947af7d612a947ce1fb83f415351fd2dca3730c50df41d4371639078d"
+    },
+    {
+      "path": "Assets/ShipConcepts/courtyard-review-r267/final/views-final.ledger-record.json",
+      "bytes": 981,
+      "sha256": "515f8c4a7f80460909ec252d7fea1c3598e1a5780acc60ad6d1a67b9253fa859"
+    }
+  ],
+  "recipes": [
+    {
+      "path": "scripts/ship-art-review/delta_courtyard_review.py",
+      "bytes": 6870,
+      "sha256": "ebb4a1ee9ff09d7e49f57bd22a24899de8d755cd577f24c6f3b5ed7016797bca"
+    },
+    {
+      "path": "scripts/ship-art-review/verify_delta_courtyard.py",
+      "bytes": 2448,
+      "sha256": "faf34d50ab8d42374665d549a7876eccb14b09d642d5ae8ee313629b20f0b61e"
+    },
+    {
+      "path": "scripts/ship-art-review/delta_courtyard_evidence.py",
+      "bytes": 9071,
+      "sha256": "4a6a9064592f3e2746628fc5aa999107443999e000e96a261d9aadf5e951d0f2"
+    }
+  ],
+  "viewer_check": {
+    "path": "Assets/ShipConcepts/courtyard-review-r267/viewer-check.json",
+    "bytes": 1215,
+    "sha256": "4f0ea54b6b030f16534fcb8a317c3cf5ac618ab0ae57311cfd5ab9a6d04e429c"
+  }
+}

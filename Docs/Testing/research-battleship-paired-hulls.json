@@ -1,0 +1,355 @@
+{
+  "round": 261,
+  "local_date": "2026-11-29",
+  "authority": "Jake delegated routine local art decisions on both ships until they read convincingly against the paintings and independent views.",
+  "provider_generation": false,
+  "credits": 0,
+  "blender": "5.3.0",
+  "ships": {
+    "delta-tree": {
+      "parent": {
+        "native": {
+          "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/delta-port-roof.blend",
+          "bytes": 79938759,
+          "sha256": "874f3f23fda2ef6cd058a058e2bfb2792391b54ce3d16402578cbe4534c52579"
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/delta-port-roof-viewer.glb",
+          "bytes": 40707988,
+          "sha256": "acb70da4b65e648796121f0ab4aa23dc6617b089e39556f9661516355b1abb19"
+        }
+      },
+      "model": {
+        "native": {
+          "path": "Assets/ShipConcepts/paired-hull-finish-r261/delta-tree/delta-tree.blend",
+          "bytes": 82732409,
+          "sha256": "3b2a22075a41a2f2a21646838c43153aa00348414dd1327acda79e1397a207f1"
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/paired-hull-finish-r261/delta-tree/delta-tree.glb",
+          "bytes": 43919928,
+          "sha256": "8b96b1b00176727ec609bfaf586ff5750af308c42789863a7026e3b65f0c56b5"
+        }
+      },
+      "source_art": {
+        "painting": {
+          "path": "Assets/ShipConcepts/sunburst-r144/58-delta-tree.png",
+          "bytes": 1647935,
+          "sha256": "6628ed15b22fbf2990729eb8417b9babcb66cc8ebcb5635dad57c8776efeeac3"
+        },
+        "top": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/delta-tree/top.png",
+          "bytes": 2021451,
+          "sha256": "fdc7c53c0c0588a4e72a48f27a8c0172f87fffb432de215372bfd421e9dbc666"
+        },
+        "port": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/delta-tree/port.png",
+          "bytes": 1532866,
+          "sha256": "f248553771bb69b4305d19d01a46667ef3433aaad6fc8cf02184e1dea9cfff1e"
+        },
+        "stern": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/delta-tree/stern.png",
+          "bytes": 1519467,
+          "sha256": "2b6e089446258ea2889ad8ea0145150922f8f6dd5c545ff4ce3c9bbda474937e"
+        }
+      },
+      "gallery": {
+        "path": "Assets/ShipConcepts/paired-hull-finish-r261/delta-tree/gallery.webp",
+        "bytes": 110948,
+        "sha256": "7378cff95956c6565d624eea2bc722172a24536b02c48e133e2d8b8c553d7df4"
+      },
+      "boards": {
+        "painting": {
+          "path": "Assets/ShipConcepts/paired-hull-finish-r261/delta-tree/painting-comparison.webp",
+          "bytes": 229518,
+          "sha256": "5140275b1fce66062b07d92c2f69706fbe090b673ab191f76ee6b0b54ca7207d"
+        },
+        "drawings": {
+          "path": "Assets/ShipConcepts/paired-hull-finish-r261/delta-tree/drawing-comparison.webp",
+          "bytes": 514324,
+          "sha256": "39eb2e242e85b161d6261a5910f78d5afb08df917f84b7e4fde0d192d5fb605b"
+        }
+      },
+      "viewer": "hull-review.html?ship=delta-tree&round=223&reference=hull-finish",
+      "parent_viewer": "hull-review.html?ship=delta-tree&round=223&reference=port-roof",
+      "package": {
+        "meshes": 169,
+        "embedded_images": 31,
+        "size_bytes": 43919928
+      },
+      "compared_on_reopen": {
+        "feet": true,
+        "twelve_roof_inserts": true,
+        "four_dorsal_casings": true,
+        "exhausts": true,
+        "overhead_shoulder_rows_at_990px": true
+      },
+      "geometric_checks": {
+        "path": "Assets/ShipConcepts/paired-hull-finish-r261/delta-tree/reopened.json",
+        "bytes": 84014,
+        "sha256": "806deb3c380e2865295caa200169d413831bc32307fdbeb244dc18fcf75b38b6"
+      },
+      "independent_painting_marks": {
+        "path": "Assets/ShipConcepts/paired-hull-finish-r261/delta-tree/painting-witnesses.json",
+        "bytes": 2590,
+        "sha256": "1c0cb43175bcc491371d1ef421dda03db7fbb9779e3a81d2936ea614da9f4861"
+      },
+      "receipts": [
+        {
+          "path": "Assets/ShipConcepts/paired-hull-finish-r261/delta-tree/after-views.ledger-record.json",
+          "bytes": 1007,
+          "sha256": "c99ec025a087e7e46eaa733aea8437800dea7f7c4a7ea1cba60bd61876fe60e7"
+        },
+        {
+          "path": "Assets/ShipConcepts/paired-hull-finish-r261/delta-tree/before-views.ledger-record.json",
+          "bytes": 1050,
+          "sha256": "a4ec42132b055d747baa5c70b8a04c5095d120b5cfb4ad782309c658475d3c4e"
+        },
+        {
+          "path": "Assets/ShipConcepts/paired-hull-finish-r261/delta-tree/first-six-port.ledger-record.json",
+          "bytes": 855,
+          "sha256": "9ab057a5b346f8f6f0c149203376358f1793246e34621e922bda52564f8ab492"
+        },
+        {
+          "path": "Assets/ShipConcepts/paired-hull-finish-r261/delta-tree/models.ledger-record.json",
+          "bytes": 1070,
+          "sha256": "ac13f411f3b55f751c23f2abd56b18c657c0868fbeaa7a6632174c2ce463bb9b"
+        }
+      ]
+    },
+    "glacier-tongue": {
+      "parent": {
+        "native": {
+          "path": "Assets/ShipConcepts/glacier-middle-crossing-r256/glacier-tongue/glacier-middle-crossing.blend",
+          "bytes": 79669159,
+          "sha256": "ce0469691643bd59c8669eb3d9e4fdf91bd25d2c0a36e59cb0586b124cb0e1c3"
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/glacier-middle-crossing-r256/glacier-tongue/glacier-middle-crossing.glb",
+          "bytes": 56489772,
+          "sha256": "9657e060e337b7879a527a2e8c12395e797f76f38a1297ecf554705967773d18"
+        }
+      },
+      "model": {
+        "native": {
+          "path": "Assets/ShipConcepts/paired-hull-finish-r261/glacier-tongue/glacier-tongue.blend",
+          "bytes": 82851775,
+          "sha256": "e8aee1adcea3386880452c76aedd1b13caa7d2edbbb9aefb66200f44e97de417"
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/paired-hull-finish-r261/glacier-tongue/glacier-tongue.glb",
+          "bytes": 46889908,
+          "sha256": "ca7acd32319b879315653dfcae560d295142dd6a1aec8f490663e66dc43ad36d"
+        }
+      },
+      "source_art": {
+        "painting": {
+          "path": "Assets/ShipConcepts/sunburst-r144/41-glacier-tongue.png",
+          "bytes": 1410461,
+          "sha256": "827baa1d6127c91fd36b21e0998ad7b013ddd7c8e7b109059bad03c61e86f0d1"
+        },
+        "top": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/top.png",
+          "bytes": 1610901,
+          "sha256": "3052ced66dc2cba9d1a3a2a4b80579ce3443fe7bc6beb74e7466e64e3424294a"
+        },
+        "port": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/port.png",
+          "bytes": 1469610,
+          "sha256": "215c5a63cdda1f6b3f12f91abb81f535376065b01f0de3561fe4f5aa6154b502"
+        },
+        "stern": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/stern.png",
+          "bytes": 1443962,
+          "sha256": "bfe31640ba69c2ffdd040f39dbbe2b6673244da4e405714e3672b2dac8f70e8e"
+        }
+      },
+      "gallery": {
+        "path": "Assets/ShipConcepts/paired-hull-finish-r261/glacier-tongue/gallery.webp",
+        "bytes": 69930,
+        "sha256": "0a6611c1fac9023d8843eb0a8ccd956760864b6c6ae34f3a4e48e4e7ac1a9ada"
+      },
+      "boards": {
+        "painting": {
+          "path": "Assets/ShipConcepts/paired-hull-finish-r261/glacier-tongue/painting-comparison.webp",
+          "bytes": 156770,
+          "sha256": "654b1c7d9a71b5f7a0fd64177f71c825853ac16502958f10ff8b7c3e0aeb90d8"
+        },
+        "drawings": {
+          "path": "Assets/ShipConcepts/paired-hull-finish-r261/glacier-tongue/drawing-comparison.webp",
+          "bytes": 412696,
+          "sha256": "97b18cfc08197dd86c0dd56f571e4df771f2dfee5e782419d491e798d73c469a"
+        }
+      },
+      "viewer": "hull-review.html?ship=glacier-tongue&round=216&reference=hull-finish",
+      "parent_viewer": "hull-review.html?ship=glacier-tongue&round=216&reference=middle-crossing",
+      "package": {
+        "meshes": 58,
+        "embedded_images": 48,
+        "size_bytes": 46889908
+      },
+      "compared_on_reopen": {
+        "crossings_and_arch": true,
+        "bow_attachment": true,
+        "seven_hubs": true,
+        "sky": true,
+        "arch_sky": true,
+        "physical_galleries": true,
+        "instrument_collars": true
+      },
+      "geometric_checks": {
+        "path": "Assets/ShipConcepts/paired-hull-finish-r261/glacier-tongue/reopened.json",
+        "bytes": 27351,
+        "sha256": "c0cc04e339a3f706e83a5136f321f3001d7c981a2fc304e02d20282e9c38148f"
+      },
+      "independent_painting_marks": {
+        "path": "Assets/ShipConcepts/paired-hull-finish-r261/glacier-tongue/painting-witnesses.json",
+        "bytes": 3904,
+        "sha256": "37472fa4bf98f7a87c6d49d16a61564ea4eae7c207ca1ecdffdf944cdbae127a"
+      },
+      "receipts": [
+        {
+          "path": "Assets/ShipConcepts/paired-hull-finish-r261/glacier-tongue/after-views.ledger-record.json",
+          "bytes": 1015,
+          "sha256": "7e4f4039227556611000518c6c437447f4137b444b6248d83acc3760e66bdea0"
+        },
+        {
+          "path": "Assets/ShipConcepts/paired-hull-finish-r261/glacier-tongue/before-views.ledger-record.json",
+          "bytes": 1080,
+          "sha256": "c387116350c8704c8ee92d78f38a885cb51d994a0551df586abec0a0777d762d"
+        },
+        {
+          "path": "Assets/ShipConcepts/paired-hull-finish-r261/glacier-tongue/models.ledger-record.json",
+          "bytes": 1104,
+          "sha256": "654364bc5b9440023c0e02be7ccfc48a23f2981c1ee1b6b900a4b03f66837fa5"
+        }
+      ]
+    }
+  },
+  "rear_quarter": {
+    "path": "Assets/ShipConcepts/paired-hull-finish-r261/rear-quarter.webp",
+    "bytes": 195276,
+    "sha256": "715df63a4401da3f28c32d029b512a875e2a39bd499379399b42096893c80a04"
+  },
+  "delta_terminal_profile": {
+    "path": "Assets/ShipConcepts/paired-hull-finish-r261/delta-tree/terminal-profile.json",
+    "bytes": 6641,
+    "sha256": "e210ccaba1c8810e780891c5e5dec4b7e5eda1c19794b32e773405a5c17ef9bc"
+  },
+  "delta_checks": {
+    "overhead": {
+      "drawn_beam_px": 672,
+      "model_beam_px": 645.1,
+      "drawn_length_px": 1652,
+      "model_length_px": 1653.7,
+      "beam_percent": 96.0,
+      "length_percent": 100.1
+    },
+    "independently_measured_stern_beam": {
+      "source_span_on_990px_thumbnail": [
+        114,
+        880
+      ],
+      "drawn_native_px": 1323.9,
+      "model_native_px": 790.2,
+      "model_percent_of_drawing": 59.7
+    },
+    "mean_edge_error_px": {
+      "first": {
+        "all": 26.21,
+        "additional": 26.67
+      },
+      "current": {
+        "all": 1.4,
+        "additional": 1.39
+      }
+    }
+  },
+  "methods": [
+    "Each candidate reopens the hashed parent. The protected features and physical attachments are checked in both saved formats.",
+    "Matched camera, lighting, exposure and crop between earlier and current Cycles frames. No render is projected over an original painting.",
+    "Plan and port plating use trimmed surface regions from the owned drawings. Background, major fixtures and domes are excluded from those atlases.",
+    "The open-ended local goal included multiple thickness, color and instrument-support passes. The rear quarter was used to check revised forms."
+  ],
+  "deliberate_compromises": {
+    "delta-tree": "Four plan casings feed two outlets per tier. Matching the stern drawing’s tier spacing leaves the foredeck narrower than drawn. The near roof row also follows the plan.",
+    "glacier-tongue": "The 27-degree arch, original blade and raised crossing keep the painted doorway open. The rear bridge gap remains tighter than drawn."
+  },
+  "authored_materials": {
+    "path": "Assets/ShipConcepts/paired-hull-finish-r261/finishes/finishes.ledger-record.json",
+    "bytes": 1413,
+    "sha256": "04aa6f7be23432d84d74b7cde29a1a1c0962b9ff8e610bd3b958725374376e77"
+  },
+  "board_receipt": {
+    "path": "Assets/ShipConcepts/paired-hull-finish-r261/boards.ledger-record.json",
+    "bytes": 3149,
+    "sha256": "b39dd24709315deef54b79ea438f5444bc01dd1a668595d94aff85a82e706f85"
+  },
+  "recipes": [
+    {
+      "path": "scripts/ship-art-review/build_paired_hulls.py",
+      "bytes": 1869,
+      "sha256": "5b40d40c05c741a226f1d4a83939be38935adb22d78dcadc8191a2b75eed4c72"
+    },
+    {
+      "path": "scripts/ship-art-review/delta_foredeck_and_exhausts.py",
+      "bytes": 14908,
+      "sha256": "5aed77cfae6dd7f47eb6cb516085edb5a0485ee6d746e98c4223d9678c88a5d5"
+    },
+    {
+      "path": "scripts/ship-art-review/glacier_swept_galleries.py",
+      "bytes": 13890,
+      "sha256": "ce15700ad252a9edb10cfa805f1a4b5945ba08f94795f2c3cd07f6af802debbb"
+    },
+    {
+      "path": "scripts/ship-art-review/paired_hull_mesh.py",
+      "bytes": 5342,
+      "sha256": "946f45aeb6fa4540cb9ef0eea1948302133477079bb1926657c5c4e6fc91b5d0"
+    },
+    {
+      "path": "scripts/ship-art-review/paired_plate_textures.py",
+      "bytes": 7173,
+      "sha256": "93acb176435e69501ee8c552c63a3113f88b8f98b83c882841afcde4e048d29c"
+    },
+    {
+      "path": "scripts/ship-art-review/paired_hull_review.py",
+      "bytes": 5854,
+      "sha256": "1fe0b7d3ca5759143c3246ed9923cb5c58293214c21780ac07a824c89cda656d"
+    },
+    {
+      "path": "scripts/ship-art-review/verify_paired_hulls.py",
+      "bytes": 7991,
+      "sha256": "5a6d7221cff42812bffb7f6bdc489dd415000884b7336fa4b1ea9705e20b400b"
+    },
+    {
+      "path": "scripts/ship-art-review/paired_painting_marks.py",
+      "bytes": 2316,
+      "sha256": "3ce2c587febc7d37b9e236c2a476e61d178a05f7eed45a465c1409ca2a11e70a"
+    },
+    {
+      "path": "scripts/ship-art-review/delta_terminal_evidence.py",
+      "bytes": 4954,
+      "sha256": "cb3a3c54e83bf379867a2ecc052118e78a61a5c1a72f5af8ea157268e278df8a"
+    },
+    {
+      "path": "scripts/ship-art-review/paired_hull_evidence.py",
+      "bytes": 10369,
+      "sha256": "1aaed14f5f161a880231982a18d2fe26e822ec917b2deabd00c9723cfbf6a481"
+    }
+  ],
+  "browser_check": {
+    "method": "Local HTTP, headless Chrome with WebGL, and live Paseo report snapshot.",
+    "files": {
+      "path": "Assets/ShipConcepts/paired-hull-finish-r261/viewer-check.json",
+      "bytes": 2342,
+      "sha256": "13765af99d9fc2f6e8f408f6298c2e573160d7e0565a7b257cb8272fb1bf9e1b"
+    },
+    "decoded_boards": 5,
+    "rotated_models": [
+      "delta-tree",
+      "glacier-tongue"
+    ],
+    "images_and_model_downloads_verified": true,
+    "page_errors": []
+  }
+}

@@ -38,9 +38,75 @@ const studies = {
     parent: '', parentLabel: 'Show saved Delta' },
   'tripo-foredeck': { label: 'Foredeck study 240', model: 'r240-delta-foredeck.glb', gallery: 'r240-delta-gallery.webp',
     parent: 'courtyard-rim', parentLabel: 'Show earlier courtyard study' },
+  'port-roof': { label: 'Delta 260 · port roof', model: 'r260-delta-roof.glb', gallery: 'r260-delta-gallery.webp',
+    parent: 'tripo-foredeck', parentLabel: 'Compare Delta 240' },
+  'hull-finish': { label: 'Delta 261 · foredeck and six outlets', model: 'r261-delta-tree.glb', gallery: 'r261-delta-tree-gallery.webp',
+    parent: 'port-roof', parentLabel: 'Compare Delta 260' },
+  'stern-detail': { label: 'Delta 262 · station rim spars', model: 'r262-delta-tree.glb', gallery: 'r262-delta-tree-gallery.webp',
+    parent: 'hull-finish', parentLabel: 'Compare Delta 261' },
+  'lower-hull': { label: 'Delta 263 · outer deck supports', model: 'r263-delta-tree.glb', gallery: 'r263-delta-tree-gallery.webp',
+    parent: 'stern-detail', parentLabel: 'Compare Delta 262' },
+  'stern-outlets': { label: 'Delta 264 · paired exhausts', model: 'r264-delta-tree.glb', gallery: 'r264-delta-tree-gallery.webp',
+    parent: 'lower-hull', parentLabel: 'Compare Delta 263' },
+  'survey-decks': { label: 'Delta 265 · command terraces', model: 'r265-delta-tree.glb', gallery: 'r265-delta-tree-gallery.webp',
+    parent: 'stern-outlets', parentLabel: 'Compare Delta 264' },
+  'surface-finish': { label: 'Delta 266 · lower hull plating', model: 'r266-delta-tree.glb', gallery: 'r266-delta-tree-gallery.webp',
+    parent: 'survey-decks', parentLabel: 'Compare Delta 265' },
+  'courtyard-floors': { label: 'Delta 267 · recessed courtyards', model: 'r267-delta-tree.glb', gallery: 'r267-delta-tree-gallery.webp',
+    parent: 'surface-finish', parentLabel: 'Compare Delta 266' },
+  'clean-finish': { label: 'Delta 270 · clean exterior', model: 'r270-delta-tree.glb', gallery: 'r270-delta-tree-gallery.webp',
+    parent: 'courtyard-floors', parentLabel: 'Compare Delta 267' },
 };
 const reference = params.get('reference');
-const study = key === 'delta-tree' && round === 223 && Object.hasOwn(studies,reference) ? studies[reference] : null;
+const glacierStudies = {
+  'diagonal-arch': {label: 'Glacier 244 · arch only', model: 'r244-glacier-arch.glb',
+    gallery: 'r244-glacier-arch-gallery.webp', parentLabel: 'Show editable Glacier 216'},
+  'arch-blade-plan': {label: 'Glacier 244 · blade and crossings from plan', model: 'r244-glacier-blade.glb',
+    gallery: 'r244-glacier-blade-gallery.webp', parent: 'diagonal-arch', parentLabel: 'Show arch only'},
+  'stern-collars': {label: 'Glacier 246 · original outlet size', model: 'r246-glacier-stern.glb',
+    gallery: 'r246-glacier-stern-gallery.webp', parent: 'diagonal-arch', parentLabel: 'Compare the arch-only Glacier'},
+  'stern-115': {label: 'Glacier 249 · before the bow fitting', model: 'r249-glacier-stern.glb',
+    gallery: 'r249-glacier-stern-gallery.webp', parent: 'stern-collars', parentLabel: 'Compare the original outlet size'},
+  'bow-fitting': {label: 'Glacier 252 · straight middle crossing', model: 'r252-glacier-bow.glb',
+    gallery: 'r252-glacier-bow-gallery.webp', parent: 'stern-115', parentLabel: 'Compare the earlier bow'},
+  'middle-crossing': {label: 'Working Glacier · raised middle crossing', model: 'r256-glacier-crossing.glb',
+    gallery: 'r256-glacier-crossing-gallery.webp', parent: 'bow-fitting', parentLabel: 'Compare the straight crossing'},
+  'hull-finish': {label: 'Glacier 261 · swept galleries', model: 'r261-glacier-tongue.glb',
+    gallery: 'r261-glacier-tongue-gallery.webp', parent: 'middle-crossing', parentLabel: 'Compare Glacier 256'},
+  'stern-detail': {label: 'Glacier 262 · bridge gap and glazing', model: 'r262-glacier-tongue.glb',
+    gallery: 'r262-glacier-tongue-gallery.webp', parent: 'hull-finish', parentLabel: 'Compare Glacier 261'},
+  'lower-hull': {label: 'Glacier 263 · lower stern and keel', model: 'r263-glacier-tongue.glb',
+    gallery: 'r263-glacier-tongue-gallery.webp', parent: 'stern-detail', parentLabel: 'Compare Glacier 262'},
+  'stern-outlets': {label: 'Glacier 264 · outlet armor', model: 'r264-glacier-tongue.glb',
+    gallery: 'r264-glacier-tongue-gallery.webp', parent: 'lower-hull', parentLabel: 'Compare Glacier 263'},
+  'survey-decks': {label: 'Glacier 265 · survey domes', model: 'r265-glacier-tongue.glb',
+    gallery: 'r265-glacier-tongue-gallery.webp', parent: 'stern-outlets', parentLabel: 'Compare Glacier 264'},
+  'surface-finish': {label: 'Glacier 266 · starboard armor', model: 'r266-glacier-tongue.glb',
+    gallery: 'r266-glacier-tongue-gallery.webp', parent: 'survey-decks', parentLabel: 'Compare Glacier 265'},
+  'smooth-deck': {label: 'Glacier 269 · smooth upper deck', model: 'r269-glacier-tongue.glb',
+    gallery: 'r269-glacier-tongue-gallery.webp', parent: 'surface-finish', parentLabel: 'Compare Glacier 266'},
+  'port-profile': {label: 'Glacier 258 · lowered port blade', model: 'r258-glacier-profile.glb',
+    gallery: 'r258-glacier-profile-gallery.webp', parent: 'middle-crossing', parentLabel: 'Compare the working blade'},
+  'inset-blade': {label: 'Glacier 258 · inset port blade', model: 'r258-glacier-inset.glb',
+    gallery: 'r258-glacier-inset-gallery.webp', parent: 'middle-crossing', parentLabel: 'Compare the working blade'},
+};
+const archStudy = key === 'glacier-tongue' && round === 216 && Object.hasOwn(glacierStudies,reference);
+const deltaStudy = key === 'delta-tree' && round === 223 && Object.hasOwn(studies,reference) ? studies[reference] : null;
+const study = archStudy ? glacierStudies[reference] : deltaStudy;
+const pairedRounds = new Map([['hull-finish',261],['stern-detail',262],['lower-hull',263],['stern-outlets',264],
+  ['survey-decks',265],['surface-finish',266],['courtyard-floors',267],['smooth-deck',269],['clean-finish',270]]);
+const studyRounds = shipKey => [...pairedRounds].filter(([name]) =>
+  Object.hasOwn(shipKey === 'delta-tree' ? studies : glacierStudies, name));
+const pairedRound = study ? pairedRounds.get(reference) : undefined;
+// A one-ship revision can still be the return destination after visiting its companion.
+const requestedPairRound = Number(params.get('pairRound'));
+const localRounds = studyRounds(key);
+const pairRound = pairedRound === localRounds.findLast(([,n]) => n <= requestedPairRound)?.[1] && requestedPairRound > pairedRound
+  && [...pairedRounds.values()].includes(requestedPairRound) ? requestedPairRound : pairedRound;
+const requestedFocus = Number(params.get('focusRound'));
+const newerStudy = localRounds.find(([,n]) => n === requestedFocus)?.[0];
+const parentWithNewerCamera = Boolean(study && newerStudy && (archStudy ? glacierStudies : studies)[newerStudy].parent === reference);
+const focusRound = parentWithNewerCamera ? requestedFocus : Math.max(262,pairedRound || 0);
 const manualGlacier = key === 'glacier-tongue' && round === 216 && reference === 'manual-tripo';
 const glb = manualGlacier ? 'media/r242-glacier-manual.glb' : study ? 'media/' + study.model : prefix + '.glb';
 const modelLabel = manualGlacier ? 'Tripo reference' : study ? study.label : previous ? 'Previous model' : 'Revised model';
@@ -50,25 +116,48 @@ if (manualGlacier) {
   element('download').textContent = 'Download original model';
 }
 element('model-label').textContent = modelLabel;
-if (comparing) {
-  for (const link of document.querySelectorAll('[data-ship]')) link.href = revisionUrl(link.dataset.ship,round);
-  const other = element('revision');
-  other.href = revisionUrl(key,previous ? latest : earlier);
-  other.textContent = previous ? 'Show revised model' : 'Show previous model';
-  if (study) {
-    const saved = new URL(location.href);
-    if (study.parent) saved.searchParams.set('reference',study.parent);
-    else saved.searchParams.delete('reference');
-    other.href = saved;
-    other.textContent = study.parentLabel;
+function updateLinks() {
+  if (comparing) {
+    for (const link of document.querySelectorAll('[data-ship]')) {
+      const target = link.dataset.ship;
+      if (pairedRound) {
+        const paired = new URL('hull-review.html', location.href);
+        const available = studyRounds(target);
+        const [targetReference, targetRound] = available.findLast(([,number]) => number <= pairRound);
+        paired.search = new URLSearchParams({ship: target, round: target === 'delta-tree' ? '223' : '216', reference: targetReference});
+        if (targetRound < pairRound) paired.searchParams.set('pairRound',String(pairRound));
+        if (params.get('view') === 'working' && targetRound === pairedRound && focusRound >= 263 && available.some(([,number]) => number === focusRound)) {
+          paired.searchParams.set('view','working');
+          if (parentWithNewerCamera) paired.searchParams.set('focusRound',String(focusRound));
+        }
+        link.href = paired;
+      } else {
+        link.href = revisionUrl(target, round);
+      }
+    }
+    const other = element('revision');
+    other.href = revisionUrl(key,previous ? latest : earlier);
+    other.textContent = previous ? 'Show revised model' : 'Show previous model';
+    if (study) {
+      const saved = new URL(location.href);
+      saved.searchParams.delete('pairRound');
+      if (study.parent) saved.searchParams.set('reference',study.parent);
+      else saved.searchParams.delete('reference');
+      if (pairedRound >= 263 && saved.searchParams.get('view') === 'working') saved.searchParams.set('focusRound',String(pairedRound));
+      else saved.searchParams.delete('focusRound');
+      other.href = saved;
+      other.textContent = study.parentLabel;
+    }
+    other.hidden = false;
   }
-  other.hidden = false;
 }
+updateLinks();
 element('title').textContent = ship.name;
 document.title = ship.name + (manualGlacier ? ' · Original Tripo model' : ' · Hull review');
 document.querySelector('[data-ship="' + key + '"]').setAttribute('aria-current', 'page');
 if (!manualGlacier) element('original').src = 'media/r173-' + ship.image + '.png';
 element('original').alt = ship.name + ' in the original concept';
+if (study) element('original').classList.add('registered-art');
 element('fallback').src = manualGlacier ? 'media/r242-glacier-viewer-preview.webp' :
   study ? 'media/' + study.gallery : matchedFrame && previous ? 'media/r' + latest + '-' + key + '-earlier-gallery.png' : prefix + '-gallery.png';
 element('fallback').alt = ship.name + ' · ' + modelLabel + ' at the gallery angle';
@@ -96,18 +185,22 @@ async function startViewer() {
     scene.add(light);
   }
   const fittedLens = latest >= 200 && key === 'delta-tree';
-  const camera = fittedLens ? new THREE.PerspectiveCamera(28,1,1,14000) : new THREE.OrthographicCamera(-1,1,1,-1,1,14000);
+  const galleryCamera = fittedLens ? new THREE.PerspectiveCamera(28,1,1,14000) : new THREE.OrthographicCamera(-1,1,1,-1,1,14000);
+  let camera = galleryCamera;
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.minZoom = .36;
   controls.maxZoom = 20;
   controls.rotateSpeed = .78;
   controls.zoomSpeed = .9;
-  const [asset, savedView] = await Promise.all([
+  const pairedFocus = pairedRound >= 262 || (pairedRound === 261 && params.get('view') === 'working');
+  const [asset, savedView, working] = await Promise.all([
     new GLTFLoader().loadAsync(glb),
     comparing && !manualGlacier ? fetch(fittedLens ? 'media/r200-perspective.json' : matchedFrame ? 'media/r193-gallery-views.json' : 'media/r175-gallery-views.json').then(response => {
       if (!response.ok) throw new Error('Gallery camera unavailable');
       return response.json();
     }).then(views => views[key]) : null,
+    pairedFocus ? fetch('media/r' + focusRound + '-' + key + '-detail.json')
+      .then(response => response.ok ? response.json() : null).catch(() => null) : null,
   ]);
   const model = asset.scene;
   scene.add(model);
@@ -134,13 +227,44 @@ async function startViewer() {
   let framing = null;
   let verticalSpan = 1440;
   let paintedCenter = false;
+  const sideCamera = working ? new THREE.OrthographicCamera(-1,1,1,-1,1,14000) : null;
+  let detailActive = false;
+  function showDetailArt(enabled) {
+    detailActive = Boolean(enabled && working);
+    camera = detailActive ? sideCamera : galleryCamera;
+    controls.object = camera;
+    const original = element('original');
+    const label = detailActive ? (working.reference_label || 'Original artwork') + ' · ' + working.label : 'Original artwork';
+    if (!manualGlacier) original.src = detailActive ? working.image : 'media/r173-' + ship.image + '.png';
+    original.alt = detailActive ? label + ' · ' + ship.name : ship.name + ' in the original concept';
+    original.classList.toggle('registered-art', Boolean(!detailActive && study));
+    element('art-label').textContent = label;
+    element('study-detail').setAttribute('aria-pressed',String(detailActive));
+    const url = new URL(location.href);
+    if (detailActive) params.set('view','working'); else params.delete('view');
+    url.search = params;
+    if (url.href !== location.href) history.replaceState(null,'',url);
+    updateLinks();
+  }
   const draw = () => renderer.render(scene,camera);
   controls.addEventListener('change',draw);
-  controls.addEventListener('start',() => { framing = null; });
+  controls.addEventListener('start',() => {
+    framing = null;
+    renderer.domElement.style.clipPath = '';
+  });
   function resize() {
     const w = Math.max(1,stage.clientWidth), h = Math.max(1,stage.clientHeight);
     renderer.setSize(w,h,false);
-    if (fittedLens) {
+    // Match the artwork's letterboxing at the fixed angle. Free orbit uses the full stage.
+    if (detailActive && framing === 'detail') {
+      const [l,t,r,b] = working.crop;
+      const scale = Math.min(w/(r-l),h/(b-t));
+      const marginX = Math.max(0,(w-(r-l)*scale)/2), marginY = Math.max(0,(h-(b-t)*scale)/2);
+      renderer.domElement.style.clipPath = 'inset(' + marginY + 'px ' + marginX + 'px)';
+    } else {
+      renderer.domElement.style.clipPath = '';
+    }
+    if (!detailActive && fittedLens) {
       const span = Math.max(1152,1152*h/w);
       camera.aspect = w/h;
       camera.fov = THREE.MathUtils.radToDeg(2*Math.atan(span/(2*savedView.focal_px)));
@@ -156,8 +280,15 @@ async function startViewer() {
     camera.updateProjectionMatrix();
     draw();
   }
-  function frame(stern = false) {
-    if (!stern && savedView) {
+  function frame(view = 'gallery') {
+    const straightView = view !== 'gallery';
+    if (archStudy && straightView) {
+      element('original').src = 'media/r244-glacier-' + view + '.png';
+      element('original').classList.remove('registered-art');
+      element('original').alt = 'Glacier Tongue ' + view + ' drawing';
+      element('art-label').textContent = view === 'port' ? 'Port drawing' : 'Stern drawing';
+    }
+    if (!straightView && savedView) {
       const m = savedView.camera_to_world;
       const column = i => new THREE.Vector3(m[0][i],m[2][i],-m[1][i]);
       const dir = column(2).normalize();
@@ -169,7 +300,7 @@ async function startViewer() {
         camera.zoom=1;
         camera.lookAt(controls.target);
         controls.update();
-        framing=false;
+        framing='gallery';
         resize();
         return;
       }
@@ -182,14 +313,16 @@ async function startViewer() {
       camera.zoom=1;
       camera.lookAt(controls.target);
       controls.update();
-      framing=false;
+      framing='gallery';
       resize();
       return;
     }
     const bowDirection = manualGlacier ? [.7206,.1477,.6774] : ship.eye;
-    const sternDirection = manualGlacier ? [0,0,-1] : [-1,.60,.68];
-    const dir = new THREE.Vector3(...(stern ? sternDirection : bowDirection)).normalize();
-    camera.up.set(0,1,0).applyAxisAngle(dir, THREE.MathUtils.degToRad(stern ? 0 : ship.roll));
+    let direction = bowDirection;
+    if (view === 'stern') direction = archStudy ? [-1,0,0] : manualGlacier ? [0,0,-1] : [-1,.60,.68];
+    if (view === 'port') direction = [0,0,-1];
+    const dir = new THREE.Vector3(...direction).normalize();
+    camera.up.set(0,1,0).applyAxisAngle(dir, THREE.MathUtils.degToRad(straightView ? 0 : ship.roll));
     const right = new THREE.Vector3().crossVectors(camera.up,dir).normalize();
     const up = new THREE.Vector3().crossVectors(dir,right).normalize();
     let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity,minZ=Infinity,maxZ=-Infinity;
@@ -201,21 +334,54 @@ async function startViewer() {
     const aspect = stage.clientWidth/Math.max(1,stage.clientHeight);
     const frameFill = manualGlacier ? .85 : .94;
     verticalSpan = Math.max((maxX-minX)/aspect,maxY-minY)/frameFill;
-    const lift = stern || manualGlacier ? 0 : ship.lift*verticalSpan;
+    const lift = straightView || manualGlacier ? 0 : ship.lift*verticalSpan;
     const center = right.multiplyScalar((maxX+minX)/2)
       .addScaledVector(up,(maxY+minY)/2-lift).addScaledVector(dir,(maxZ+minZ)/2);
     controls.target.copy(center);
     paintedCenter=false;
+    if (fittedLens) resize();
     const distance = fittedLens ? verticalSpan/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov)/2))+(maxZ-minZ)/2 : orthoDistance;
     camera.position.copy(center).addScaledVector(dir,distance);
     camera.zoom=1;
     camera.lookAt(center);
     controls.update();
-    framing=stern;
+    framing=view;
     resize();
   }
-  element('reset').addEventListener('click',() => frame(false));
-  element('stern').addEventListener('click',() => frame(true));
+  function frameDetail() {
+    const source = working.camera;
+    const m = source.camera_to_world;
+    const column = i => new THREE.Vector3(m[0][i],m[2][i],-m[1][i]);
+    const right = column(0), up = column(1), back = column(2), eye = column(3);
+    const [x,y,z] = working.focus;
+    const depth = eye.clone().sub(new THREE.Vector3(x,z,-y)).dot(back);
+    const [l,t,r,b] = working.crop;
+    const [cx,cy] = source.image_size.map(value => value/2);
+    const units = (source.frame[1]-source.frame[0])/source.image_size[0];
+    controls.target.copy(eye).addScaledVector(back,-depth)
+      .addScaledVector(right,((l+r)/2-cx)*units).addScaledVector(up,(cy-(t+b)/2)*units);
+    verticalSpan = Math.max(b-t,(r-l)*stage.clientHeight/Math.max(1,stage.clientWidth))*units;
+    paintedCenter = false;
+    camera.up.copy(up);
+    camera.zoom = 1;
+    camera.position.copy(controls.target).addScaledVector(back,depth);
+    camera.lookAt(controls.target);
+    controls.update();
+    framing = 'detail';
+    resize();
+  }
+  if (working) {
+    const button = element('study-detail');
+    button.textContent = working.label;
+    button.hidden = false;
+    button.addEventListener('click',() => { showDetailArt(true); frameDetail(); });
+  }
+  element('reset').addEventListener('click',() => { showDetailArt(false); frame(); });
+  element('stern').addEventListener('click',() => { showDetailArt(false); frame('stern'); });
+  if (archStudy) {
+    element('port').hidden=false;
+    element('port').addEventListener('click',() => { showDetailArt(false); frame('port'); });
+  }
   element('clay').addEventListener('click',() => {
     const enabled=element('clay').getAttribute('aria-pressed')!=='true';
     element('clay').setAttribute('aria-pressed',String(enabled));
@@ -224,8 +390,10 @@ async function startViewer() {
     draw();
   });
   stage.append(renderer.domElement);
-  frame();
-  new ResizeObserver(()=>{ if(framing===null) resize(); else frame(framing); }).observe(stage);
+  if (working && params.get('view') === 'working') { showDetailArt(true); frameDetail(); }
+  else if (archStudy && ['port','stern'].includes(params.get('view'))) frame(params.get('view'));
+  else frame();
+  new ResizeObserver(()=>{ if(framing === 'detail') frameDetail(); else if(framing===null) resize(); else frame(framing); }).observe(stage);
   element('fallback').hidden=true;
   element('help').textContent='Drag to rotate. Scroll or pinch to zoom.';
 }

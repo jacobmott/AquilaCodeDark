@@ -1,0 +1,976 @@
+{
+  "round": 265,
+  "local_date": "2026-11-29",
+  "authority": "Jake delegated local ship iteration through a satisfactory stopping point.",
+  "ships": {
+    "delta-tree": {
+      "viewer": "hull-review.html?ship=delta-tree&round=223&reference=survey-decks",
+      "close_up": "hull-review.html?ship=delta-tree&round=223&reference=survey-decks&view=working",
+      "parent_viewer": "hull-review.html?ship=delta-tree&round=223&reference=stern-outlets",
+      "parent_focus": "hull-review.html?ship=delta-tree&round=223&reference=stern-outlets&view=working&focusRound=265",
+      "parent": {
+        "native": {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/delta-tree/delta-tree.blend",
+          "bytes": 82619610,
+          "sha256": "60640f982f7fd7db29af4ec1d5e40fa7020ffdf0ba67b91c8cbada3bb922ad51"
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/delta-tree/delta-tree.glb",
+          "bytes": 51811824,
+          "sha256": "25f677dbda0da7ae8a7b43516042591bd67f14db1f5cd563a07678be76bd218e"
+        }
+      },
+      "model": {
+        "native": {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/delta-tree/delta-tree.blend",
+          "bytes": 83596428,
+          "sha256": "f9747067726dd489c5ad687c83d87c34d9ff4e7f88240b88c77ebabf5df5ea98"
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/delta-tree/delta-tree.glb",
+          "bytes": 54342168,
+          "sha256": "157b9ed9a026aa2357a128b4c3d377f97df1394d538bd5877031fecb2c6e141e"
+        }
+      },
+      "board": {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/delta-tree/comparison.webp",
+        "bytes": 672320,
+        "sha256": "d6fb0d0e24aaf70ebee4cacbfbd941937ac067b952d5d84251e90fb744cb720f"
+      },
+      "gallery": {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/delta-tree/gallery.webp",
+        "bytes": 117078,
+        "sha256": "7f8816a2793c94c5aff84fade8d22b0943d661a17ad585e844c8c80db24e2841"
+      },
+      "source_detail": {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/delta-tree/detail-source.webp",
+        "bytes": 96586,
+        "sha256": "9129dea8ac49edb738c1ab9ffb24d4a66b58a5037d83d265848dd239e2ed6f18"
+      },
+      "detail_camera": {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/delta-tree/detail-view.json",
+        "bytes": 978,
+        "sha256": "727e233e71afaea75569c2bae69c558536949536493b0716563176c49ec42655"
+      },
+      "package": {
+        "meshes": 229,
+        "embedded_images": 40,
+        "size_bytes": 54342168
+      },
+      "checks": {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/delta-tree/reopened.json",
+        "bytes": 17968,
+        "sha256": "341e68941ed7e5dd104d018774d2271efc08d59e80d8d1af0717a41c9e1568a3"
+      },
+      "layout": {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/delta-tree/layout.json",
+        "bytes": 1142,
+        "sha256": "3b0ed20b5f61a01d3345a7e42de2fc7ebd663b679f7afc517754f1d1818beb32"
+      },
+      "trials": {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/delta-tree/shape-trials.json",
+        "bytes": 6996,
+        "sha256": "3d0e4da83f13c9da0f05cf99956eac81b169e8bab62db71bf5ec1ef65a10a0cc"
+      },
+      "original_art": {
+        "port": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/delta-tree/port.png",
+          "bytes": 1532866,
+          "sha256": "f248553771bb69b4305d19d01a46667ef3433aaad6fc8cf02184e1dea9cfff1e"
+        },
+        "top": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/delta-tree/top.png",
+          "bytes": 2021451,
+          "sha256": "fdc7c53c0c0588a4e72a48f27a8c0172f87fffb432de215372bfd421e9dbc666"
+        },
+        "painting": {
+          "path": "Assets/ShipConcepts/sunburst-r144/58-delta-tree.png",
+          "bytes": 1647935,
+          "sha256": "6628ed15b22fbf2990729eb8417b9babcb66cc8ebcb5635dad57c8776efeeac3"
+        },
+        "stern": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/delta-tree/stern.png",
+          "bytes": 1519467,
+          "sha256": "2b6e089446258ea2889ad8ea0145150922f8f6dd5c545ff4ce3c9bbda474937e"
+        }
+      },
+      "views": {
+        "after-detail": {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/delta-tree/after-detail.png",
+          "bytes": 969788,
+          "sha256": "0a962e33ab86973bd2b04109af7c33cee4c3116f419732e091914affefa4ff55"
+        },
+        "after-painting": {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/delta-tree/after-painting.png",
+          "bytes": 917741,
+          "sha256": "73084c55e09ee628ac0df1a5e7354ab730f734287bc46b1fa6bf57e71fd5a8d4"
+        },
+        "after-plan-detail": {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/delta-tree/after-plan-detail.png",
+          "bytes": 1232950,
+          "sha256": "993438f9bfb5c171a1a01dab161f0b6cdbeec53646facebe687bcc73e8ad4dc5"
+        },
+        "after-port": {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/delta-tree/after-port.png",
+          "bytes": 781974,
+          "sha256": "8be1bc71172f14b6b41e16c31c648cf22bd55e7b8ee49fc27a43ec2d4ce1edd8"
+        },
+        "after-quarter": {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/delta-tree/after-quarter.png",
+          "bytes": 619967,
+          "sha256": "ad7904b637c5855b78c76bf0f2c8f22822a76d1a132d2e413d2574c3f92bc86b"
+        },
+        "after-stern": {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/delta-tree/after-stern.png",
+          "bytes": 672022,
+          "sha256": "7ca8e1b0ba66134e9425afcbe9f86294b86a72068d0deb6189baec2bb61ac021"
+        },
+        "after-top": {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/delta-tree/after-top.png",
+          "bytes": 1196669,
+          "sha256": "6c3058515f71cba59aae6708fbe5f38ef9864270e982905049b2f6a1a0dc8ef6"
+        },
+        "before-detail": {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/delta-tree/before-detail.png",
+          "bytes": 925547,
+          "sha256": "e4a8f1ea5e4efa0028a54027956e89168db663f5007ad715c8202ff9309ef6cd"
+        },
+        "before-plan-detail": {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/delta-tree/before-plan-detail.png",
+          "bytes": 1103643,
+          "sha256": "39c8765221b811cc2ec26be8b321abd9682571c5c28a47be07f6ec28060a0c5b"
+        }
+      },
+      "ledger": [
+        {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/delta-tree/before-views.ledger-record.json",
+          "bytes": 840,
+          "sha256": "09f2dfd51dbabe65d7932255c3f98212fd086238760d21610d2ab52870c7bd13"
+        },
+        {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/delta-tree/final-views.ledger-record.json",
+          "bytes": 1042,
+          "sha256": "f7e74df99c6ce28b3fb704a3e5f2cfe0ca5e7e8aeed4ef764616ca0cf08eafda"
+        },
+        {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/delta-tree/models.ledger-record.json",
+          "bytes": 1542,
+          "sha256": "2cf416efc3b22cc5a98fa574733d6e3d62ffc1c7d26a2a278b521581543e262c"
+        }
+      ]
+    },
+    "glacier-tongue": {
+      "viewer": "hull-review.html?ship=glacier-tongue&round=216&reference=survey-decks",
+      "close_up": "hull-review.html?ship=glacier-tongue&round=216&reference=survey-decks&view=working",
+      "parent_viewer": "hull-review.html?ship=glacier-tongue&round=216&reference=stern-outlets",
+      "parent_focus": "hull-review.html?ship=glacier-tongue&round=216&reference=stern-outlets&view=working&focusRound=265",
+      "parent": {
+        "native": {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/glacier-tongue/glacier-tongue.blend",
+          "bytes": 85647543,
+          "sha256": "cef218dda7204e71650fb11d5aa6bf21117a7e18ba86535d04cb160de3e3eb65"
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/glacier-tongue/glacier-tongue.glb",
+          "bytes": 52986764,
+          "sha256": "35d55f0408c7041083171c2ee9bdaad5356db1dbb0b0143c33bde5817625b6e0"
+        }
+      },
+      "model": {
+        "native": {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/glacier-tongue/glacier-tongue.blend",
+          "bytes": 86361315,
+          "sha256": "c9417f9928c611088d98a7056c46edbd9fb2110923b6cf6222bb79c5fb3b0223"
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/glacier-tongue/glacier-tongue.glb",
+          "bytes": 55492852,
+          "sha256": "a634357bea9692d746973f8ad7c8c1fd8a6a23883b6cb273a261af5b7ae82b5e"
+        }
+      },
+      "board": {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/glacier-tongue/comparison.webp",
+        "bytes": 361870,
+        "sha256": "aafb3ef112320114cb984bbfe49814c99abdca5d238a822a671f4998e9bbc638"
+      },
+      "gallery": {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/glacier-tongue/gallery.webp",
+        "bytes": 72092,
+        "sha256": "c977c09b59aa47ccc1450ff1c5676bb318abfe6dfba0ce3c6deea40f73ebc2e9"
+      },
+      "source_detail": {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/glacier-tongue/detail-source.webp",
+        "bytes": 52152,
+        "sha256": "9dd75dc61c136d9783e3b6956bfb0c1ccb21e7e46a3cb12772e732a4ee6f4fa7"
+      },
+      "detail_camera": {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/glacier-tongue/detail-view.json",
+        "bytes": 973,
+        "sha256": "3f765e48282a045eb5170eda4d32ce60c1ca179bc055b6f07bb54dc87339488f"
+      },
+      "package": {
+        "meshes": 95,
+        "embedded_images": 54,
+        "size_bytes": 55492852
+      },
+      "checks": {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/glacier-tongue/reopened.json",
+        "bytes": 26645,
+        "sha256": "84e35f9b2fe35321701202c008fd258000f9db10fd333c6565aad3be398c9208"
+      },
+      "layout": {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/glacier-tongue/layout.json",
+        "bytes": 2220,
+        "sha256": "6b40119462ed25360d1e8341387029d18f307ee17474a54b2ff6f9d1a0c10db2"
+      },
+      "trials": {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/glacier-tongue/shape-trials.json",
+        "bytes": 18989,
+        "sha256": "50304153ef34c4ec7ae3935a7971188916096bd02518068d81f315613e00b595"
+      },
+      "original_art": {
+        "port": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/port.png",
+          "bytes": 1469610,
+          "sha256": "215c5a63cdda1f6b3f12f91abb81f535376065b01f0de3561fe4f5aa6154b502"
+        },
+        "top": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/top.png",
+          "bytes": 1610901,
+          "sha256": "3052ced66dc2cba9d1a3a2a4b80579ce3443fe7bc6beb74e7466e64e3424294a"
+        },
+        "painting": {
+          "path": "Assets/ShipConcepts/sunburst-r144/41-glacier-tongue.png",
+          "bytes": 1410461,
+          "sha256": "827baa1d6127c91fd36b21e0998ad7b013ddd7c8e7b109059bad03c61e86f0d1"
+        },
+        "stern": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/stern.png",
+          "bytes": 1443962,
+          "sha256": "bfe31640ba69c2ffdd040f39dbbe2b6673244da4e405714e3672b2dac8f70e8e"
+        }
+      },
+      "views": {
+        "after-detail": {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/glacier-tongue/after-detail.png",
+          "bytes": 478378,
+          "sha256": "b411a5279319176182f752f9bc7fcd30219e924a699ff0fbc6683cf2711209f2"
+        },
+        "after-painting": {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/glacier-tongue/after-painting.png",
+          "bytes": 746091,
+          "sha256": "1188d7d7ad6a25af0b4671f0659c77b01dd7dacc10436047980939ed50e530d8"
+        },
+        "after-plan-detail": {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/glacier-tongue/after-plan-detail.png",
+          "bytes": 872901,
+          "sha256": "043fe18a9f34a398f1012d7f79d6f84e0cebbf9c0b1829d230c2ecfdaffd7e95"
+        },
+        "after-port": {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/glacier-tongue/after-port.png",
+          "bytes": 791121,
+          "sha256": "812517a5ff8ebee17f8e0e64fda25df4fecabd331ce3394558a44a8100ade28b"
+        },
+        "after-quarter": {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/glacier-tongue/after-quarter.png",
+          "bytes": 551621,
+          "sha256": "f603f8abc254d52ebc1076f74a58060148af3902fb6ca6f4dd4baf7107c8ef00"
+        },
+        "after-stern": {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/glacier-tongue/after-stern.png",
+          "bytes": 769453,
+          "sha256": "fed5c6a2edbef91ab15ab499bcc3a1fcf12d6feb8cb8bd73292ab6fd6a55695a"
+        },
+        "after-top": {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/glacier-tongue/after-top.png",
+          "bytes": 871839,
+          "sha256": "1b2b7f3494d8eb44e8d0291273663dcd3b6716bf3c1aa3297ffb60f79cef35af"
+        },
+        "before-detail": {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/glacier-tongue/before-detail.png",
+          "bytes": 458401,
+          "sha256": "290899954e2e8d73d34baf0fdf2451986636167d6f423335ed5d282e6a8da895"
+        },
+        "before-plan-detail": {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/glacier-tongue/before-plan-detail.png",
+          "bytes": 880006,
+          "sha256": "b4e0df136bd98c63f6ca33ea4d24e990197970e63ca1b314ab3cc70986576f7d"
+        }
+      },
+      "ledger": [
+        {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/glacier-tongue/before-views.ledger-record.json",
+          "bytes": 848,
+          "sha256": "8eb55c2ab39f7e5d315e2a7f9cc4aa410286bf410ba95f4cf8681a225a7fbe45"
+        },
+        {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/glacier-tongue/final-views.ledger-record.json",
+          "bytes": 1046,
+          "sha256": "44a7b836d131f8658f68e163ca2efc5c0fc18e5e22de1fc2e5e9aa8701542dc6"
+        },
+        {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/glacier-tongue/models.ledger-record.json",
+          "bytes": 1698,
+          "sha256": "31825355d319cde359e3c254b6326ea81db74ad1e283d64dc6703ce6fe2dca3f"
+        }
+      ]
+    }
+  },
+  "delta_bands": {
+    "before": {
+      "mean_px": 3.945,
+      "visible": [
+        4,
+        4,
+        3,
+        3
+      ]
+    },
+    "after": {
+      "mean_px": 1.571,
+      "visible": [
+        2,
+        2,
+        2,
+        2
+      ]
+    }
+  },
+  "glacier_dome": {
+    "before": {
+      "port": 19.0,
+      "painting": 2.111,
+      "overhead": 8.844
+    },
+    "after": {
+      "port": 14.333,
+      "painting": 2.0,
+      "overhead": 2.156
+    }
+  },
+  "glacier_gallery": {
+    "plate_bays_per_side": 17,
+    "original_window_faces_framed": 140
+  },
+  "glacier_missed_port_columns": 1,
+  "delta_width": {
+    "stern_percent": 61.6,
+    "plan_percent": 96.0
+  },
+  "previous_outlet_check": {
+    "delta-tree": 1.335,
+    "glacier-tongue": 2.01
+  },
+  "drawing_marks": {
+    "path": "Assets/ShipConcepts/dorsal-instruments-r265/art-marks.json",
+    "bytes": 2591,
+    "sha256": "67682cb7bb1a9468412a4d8e9ae57484a1f6d69b12c7b69bfdd98caaa454846a"
+  },
+  "selection": {
+    "path": "Assets/ShipConcepts/dorsal-instruments-r265/selection.json",
+    "bytes": 321,
+    "sha256": "993e5b3aea64d43cb87784aea69340eb766b306281a1e05f881d37b03342c56e"
+  },
+  "cap_projections": {
+    "path": "Assets/ShipConcepts/dorsal-instruments-r265/cap-projections.json",
+    "bytes": 807,
+    "sha256": "ddedca103d68f1205e1f0e7ffd027bb688638ebf4d9088d569d63be52f60ac1e"
+  },
+  "ceramic": {
+    "check": {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-check.json",
+      "bytes": 2348,
+      "sha256": "21c0f871d66209edc3712f2e85e0cde4824a695f6de5ecf78a4ca7dbc34f4a18"
+    },
+    "choice": {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-choice.json",
+      "bytes": 99,
+      "sha256": "4e9a8ee5c6213d56e1809bc79aa1bac69962dce56da0b1dac3e815a3e26f6315"
+    },
+    "patches": {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/patches.json",
+      "bytes": 259,
+      "sha256": "d3023d792a60efe278d33612a834e01b9d18641323171eadec19447a696ca1e1"
+    },
+    "initial": {
+      "port": 11.386,
+      "painting": 30.672,
+      "top": 19.335
+    },
+    "final": {
+      "top": 0.185,
+      "port": 7.876,
+      "painting": 13.266
+    },
+    "trials": [
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.22/ceramic.ledger-record.json",
+        "bytes": 851,
+        "sha256": "ec277040348631250a005c03cb1204c8c0c0e6de7fd1a40d95ae7c23dbd712da"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.22/ceramic.png",
+        "bytes": 8518,
+        "sha256": "274c6b8089ed21fe79a8c3580d3c45be742e0490ea6e2aa3f32aa99d6bf6fe45"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.22/painting.png",
+        "bytes": 71735,
+        "sha256": "a8b7fc4189f6c01ddf11dc304d48141016d9209dcba3c20cac5343756e6ea462"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.22/port.png",
+        "bytes": 130901,
+        "sha256": "b49760bf5c61346fac0b5a0e95d0890565ecd4f736069ac85670d94cc2c7b365"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.22/top.png",
+        "bytes": 307954,
+        "sha256": "292174c3766b17db4ebf5a0eff4c11836ead55e9c7c4538d5388270b13e3cfff"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.28/ceramic.ledger-record.json",
+        "bytes": 851,
+        "sha256": "d4713ac33a14a90e0cf46aa96396300ceefa8629107678fbaa89883534791224"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.28/ceramic.png",
+        "bytes": 8808,
+        "sha256": "0b5543f4780d7c5d3817059ed6834d01abb4a415b6fb8d5c6187529f3add6a56"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.28/painting.png",
+        "bytes": 71641,
+        "sha256": "8834ffd7e5a367b8e33284ae4f33829beece7f91e756040857a2388612e690fa"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.28/port.png",
+        "bytes": 131386,
+        "sha256": "9d9701a1b4ba91de2ec50b324fc5aaad1942071b708a3959b4fef1e5144781c9"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.28/top.png",
+        "bytes": 308720,
+        "sha256": "457b08013c602eaf81db10aac8e9138bd946fbff83efd675e8415f877cbf02d4"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.31/ceramic.ledger-record.json",
+        "bytes": 851,
+        "sha256": "d6a2e1cf414d1c661b41cf3d69124688198a96cb3f572ac259a30f688fa93744"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.31/ceramic.png",
+        "bytes": 8965,
+        "sha256": "7635ce9ddfe6045cca55bc29a3c646537128aee0b8c006cb97e3202cead081eb"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.31/painting.png",
+        "bytes": 71854,
+        "sha256": "110cbb24e22c841338be7e804a3faa58aea21fc3fcf61b7486ebb286124088b2"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.31/port.png",
+        "bytes": 131095,
+        "sha256": "84076a5a463a31d77513c93e9397dfc2e24f6a08e51f6d4e7c0134eddcdc7979"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.31/top.png",
+        "bytes": 309082,
+        "sha256": "baaf81b104ee8e06d91b0c801705071ffa29b0426660c3041f1dfee9648c5c09"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.38/ceramic.ledger-record.json",
+        "bytes": 851,
+        "sha256": "f418725b8288b068facb72a3a528fecd072bc996bdeea151add780445364c409"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.38/ceramic.png",
+        "bytes": 8720,
+        "sha256": "55575feaecce61c5aaddf092542ef45bcf43e6d9318e767f2a61a35a61914e84"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.38/painting.png",
+        "bytes": 72040,
+        "sha256": "61d64f57d87273b2d4a6b77710f5df155a3125d01119359dc4d991d4e53a753a"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.38/port.png",
+        "bytes": 131451,
+        "sha256": "52eb42ef9c45922459d32317da4cf73dcab262f934f446adf69a82bf452a9c71"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.38/top.png",
+        "bytes": 309819,
+        "sha256": "05cb1e22fee5c30329a17abf0b842f8b1c21fbf5f4a62ee58fe742e499971d20"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.55/ceramic.ledger-record.json",
+        "bytes": 851,
+        "sha256": "f84f2469c35218aaae218151d95e1c2166bf9d991cfc3eea4051feeca5636c0b"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.55/ceramic.png",
+        "bytes": 9011,
+        "sha256": "006bab5eac1b7517c9fd4c83055bb665b5cd36853318cd39d225b97ef97d8d1c"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.55/painting.png",
+        "bytes": 71945,
+        "sha256": "e32494b2f1f7c85b909dd545a0bd55f3e2dbcf8332128953a36887ff0550f27d"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.55/port.png",
+        "bytes": 131755,
+        "sha256": "9f9fc3119bf3cf780b7b368ad569ae066ce531a4f9ffec9a96db9abd2acb2749"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.55/top.png",
+        "bytes": 310169,
+        "sha256": "ff0a9cea30ba43d75b38d6679636947ba19bab3cd6cba6c5a581aa13aec0efc4"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.75/ceramic.ledger-record.json",
+        "bytes": 851,
+        "sha256": "f4dd65438de7532509808761ebabfd7161dda2bdc1b1bbe5216f624511279d90"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.75/ceramic.png",
+        "bytes": 8291,
+        "sha256": "1bb28b22fbef8f40d3190682cfacd90f9d0db719afcf4eee133b15db260e38a1"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.75/painting.png",
+        "bytes": 71656,
+        "sha256": "9edacc75b4bc4584cc04e71fe0a533ddca0b3307e0b92021a6f7e7a635423fe2"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.75/port.png",
+        "bytes": 131260,
+        "sha256": "57bdf04819a564912dc40b45b4143224c262693c982fae9a1e02141cc6664746"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/0.75/top.png",
+        "bytes": 310087,
+        "sha256": "8c6a362d802d1392d7130f282339312ffd271211f82f8c78bdeae65850f9fdc4"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/1.00/ceramic.ledger-record.json",
+        "bytes": 850,
+        "sha256": "27f1c3aabe2b6be5ccca7785d6ec53aa38a2c60926b37560ef487cd46442a2f2"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/1.00/ceramic.png",
+        "bytes": 6704,
+        "sha256": "a52463269246238f74867afe0408b8137c54a608408f683f0ba3ba2c5c119c3f"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/1.00/painting.png",
+        "bytes": 71159,
+        "sha256": "33fbb9719c974def3e3a04e55d42c9c2bb4bb6eecb0555a17b948924625e5a0c"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/1.00/port.png",
+        "bytes": 131420,
+        "sha256": "e9ea63cc177d67542ee8b7718ee61e6db213a14fe412bb00ef019136f4330981"
+      },
+      {
+        "path": "Assets/ShipConcepts/dorsal-instruments-r265/ceramic-trials/1.00/top.png",
+        "bytes": 308148,
+        "sha256": "3c36c6d7f06db7f1c0b90648c773fe71ad2f6ee424cee9cc90e9aeb97e30729b"
+      }
+    ],
+    "swatches_receipt": {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/swatches.ledger-record.json",
+      "bytes": 945,
+      "sha256": "a02c67341ff6c2a14225726e2c325ac2da1cf5a79742cd261cd4e3df1244e864"
+    }
+  },
+  "dish_poses": {
+    "path": "Assets/ShipConcepts/dorsal-instruments-r265/dish-poses.json",
+    "bytes": 1681,
+    "sha256": "24028d2171df3f4094f811e7649f66e8b32c84f6e54bd961fc8a21d5b85892ec"
+  },
+  "local_credits": 0,
+  "blender": "5.3.0",
+  "recipes": [
+    {
+      "path": "scripts/ship-art-review/dorsal_instrument_art.py",
+      "bytes": 5575,
+      "sha256": "c1a8e741f9168857648a62b901f121cc701d2ed112f3e4ef37ad7a26933854f5"
+    },
+    {
+      "path": "scripts/ship-art-review/dorsal_instrument_study.py",
+      "bytes": 8066,
+      "sha256": "707b8ac9bca4ed1eeb893c402fa530e3ba432bee3e28eb52985df9d5eb2136ec"
+    },
+    {
+      "path": "scripts/ship-art-review/delta_command_terraces.py",
+      "bytes": 9566,
+      "sha256": "df0de780d30f8a03b03390ed2d831074f43e890faa678f33e06ee0b270b6bac5"
+    },
+    {
+      "path": "scripts/ship-art-review/glacier_survey_domes.py",
+      "bytes": 9319,
+      "sha256": "59df68d8ed051ed94b1a92d0454c731a30bb46af612b74da0c46544e87582b55"
+    },
+    {
+      "path": "scripts/ship-art-review/glacier_instrument_deck.py",
+      "bytes": 4502,
+      "sha256": "9b5d483f7f2ccad31b0f1db25449a2acba534cc57c5f2397cf5b4ae01b36afe8"
+    },
+    {
+      "path": "scripts/ship-art-review/dorsal_cap_fit.py",
+      "bytes": 3630,
+      "sha256": "f383202a116efe4c1f87d29d960a01b99349a32393efab81a2ff0f8f813b100a"
+    },
+    {
+      "path": "scripts/ship-art-review/dorsal_dish_check.py",
+      "bytes": 3658,
+      "sha256": "60fc586b828bc03b9ec5b98994e5ad83b21727080b867c7f207d140cbb4107a3"
+    },
+    {
+      "path": "scripts/ship-art-review/glacier_ceramic_review.py",
+      "bytes": 6111,
+      "sha256": "4e3ec9a66f7ea79a60d73840a4faf355a50c08b793181a320fd8cb25c8e3f6c8"
+    },
+    {
+      "path": "scripts/ship-art-review/verify_dorsal_instruments.py",
+      "bytes": 9136,
+      "sha256": "aecdc056867ba45e12e7d4c1879fed11ccf354964c89de87cd241f33ed26d5f1"
+    },
+    {
+      "path": "scripts/ship-art-review/dorsal_instrument_evidence.py",
+      "bytes": 9429,
+      "sha256": "df89c2aa53f3a459001cc7e09c3d58c4ad4e8cd617c9868550c1e350ffaf1ac2"
+    }
+  ],
+  "surface_samples": [
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/delta-lower-plates.png",
+      "bytes": 97722,
+      "sha256": "74549a4520fc14230843c0ad09cbb595ec9ebe43695b1665ab74d0777429d5b1"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/delta-pewter.png",
+      "bytes": 8942,
+      "sha256": "9445a97a860f03f1554dd1c745396c2e247374cec3b3cb2781262b242901509b"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/delta-slate.png",
+      "bytes": 8510,
+      "sha256": "2dcc76b21f0db00993fee90ed77fc3000c1056b5d9218d017652c4aba5d51c11"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/delta-upper-plates.png",
+      "bytes": 93824,
+      "sha256": "eb17027f9eaebb71349bfce60b84d75683578a77b49195cccab5353d357d8ec0"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/glacier-ceramic.png",
+      "bytes": 6704,
+      "sha256": "a52463269246238f74867afe0408b8137c54a608408f683f0ba3ba2c5c119c3f"
+    }
+  ],
+  "drawing_receipt": {
+    "path": "Assets/ShipConcepts/dorsal-instruments-r265/drawing.ledger-record.json",
+    "bytes": 1280,
+    "sha256": "02840d18216a3d8b0c8a2db0b06018825b0f2b964694918f270fc2dc28caa296"
+  },
+  "boards_receipt": {
+    "path": "Assets/ShipConcepts/dorsal-instruments-r265/boards.ledger-record.json",
+    "bytes": 2466,
+    "sha256": "43359db9d808d6ae4dd14dcd5d71ac86198813b964c2cbacc739f63165d91ae7"
+  },
+  "trial_files": [
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/delta-tree/broad/broad-views.ledger-record.json",
+      "bytes": 824,
+      "sha256": "d89164c7d0cad19e65b26b986ad630b31ba67b7b10dfd19174d629c3cf41c399"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/delta-tree/broad/delta-tree.blend",
+      "bytes": 83030994,
+      "sha256": "577ebe8f9c4f4f39b89a2f443856b5a8401e484883a820213597898da60194b8"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/delta-tree/broad/detail.png",
+      "bytes": 926332,
+      "sha256": "1245d58aca2473afbb70b5e7d2d852acbf9e3af348a4bfb6260a91fd9cd7f365"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/delta-tree/broad/layout.json",
+      "bytes": 1138,
+      "sha256": "7035215a55247c1e1edf27145fc5fbd7f393cc5fdba9201011f031d73f2544c7"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/delta-tree/broad/models.ledger-record.json",
+      "bytes": 1364,
+      "sha256": "f07b9245ffdfa9753b13c67c5bc83441d4cf5be56bfee00ce009b21f4c895b73"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/delta-tree/broad/painting.png",
+      "bytes": 910821,
+      "sha256": "68b3ba5353763dfdcb70aef7ead31be56d55ebf28c9550d890ea9a1c65a603e8"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/delta-tree/broad/top.png",
+      "bytes": 1186154,
+      "sha256": "397aecd09dbd5d90388b38a48f91d59b02380a443cab560c4515d5445281575e"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/delta-tree/divided/delta-tree.blend",
+      "bytes": 83291661,
+      "sha256": "0062c7b4ecae70e4bfc05760e10e88d12ba3c53fd83973631d2401850031bb2a"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/delta-tree/divided/detail.png",
+      "bytes": 950616,
+      "sha256": "a01744bef79a0c336253dcba44eefae6a7b3878ac39a8315e4991a6496e33ef6"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/delta-tree/divided/divided-views.ledger-record.json",
+      "bytes": 826,
+      "sha256": "27611e2ffd4fa93912f796d80ae685c179387e4fcd860d92ec40c6b743f85acb"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/delta-tree/divided/layout.json",
+      "bytes": 1141,
+      "sha256": "aaa4e8f8671ad7138ed78633b31a61d0ab2d32eb4a0f29fec2e50c99638bf3c2"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/delta-tree/divided/models.ledger-record.json",
+      "bytes": 1366,
+      "sha256": "22a15c191b2f8a2cd987256ad5ec83211d33df4a449f0aecaa0fcc2cca752936"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/delta-tree/divided/painting.png",
+      "bytes": 912048,
+      "sha256": "9e4699ed5333816a5d4bf5df05861bcb985199c76c86decbdc5d1d240798d034"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/delta-tree/divided/top.png",
+      "bytes": 1187905,
+      "sha256": "12777bf8ecac4fea4f583fedda11e4f2cf84f3fde46cba5ed28e80fa969d96d0"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/delta-tree/machined/delta-tree.blend",
+      "bytes": 83596270,
+      "sha256": "359adf7a4e88c799446e5c58fabd52fd3321fe3e302cdab606a5435971310da2"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/delta-tree/machined/detail.png",
+      "bytes": 973611,
+      "sha256": "af6d13b0c182b38289f77bf641b090d3e5ebd692fd723a61cbb90178897b826f"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/delta-tree/machined/layout.json",
+      "bytes": 1142,
+      "sha256": "3b0ed20b5f61a01d3345a7e42de2fc7ebd663b679f7afc517754f1d1818beb32"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/delta-tree/machined/machined-views.ledger-record.json",
+      "bytes": 827,
+      "sha256": "d59e93e5ee2a46106d43c809856ba41ed5131f361d65cb0f52ea651d40111328"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/delta-tree/machined/models.ledger-record.json",
+      "bytes": 1519,
+      "sha256": "e086073d2d39a9b35fb8ac3f48a1e981a7534c20df36c9470c4b9992ab915c39"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/delta-tree/machined/painting.png",
+      "bytes": 914876,
+      "sha256": "eae106a04e2def567fd179bb77f7f4b3c004336c3c7b34d212522795170f7c34"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/delta-tree/machined/top.png",
+      "bytes": 1197915,
+      "sha256": "6d813dd7293a3a57997d5cde78399a2672788b96d91a71ba3108d60a95ce76fd"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/balanced/balanced-views.ledger-record.json",
+      "bytes": 831,
+      "sha256": "0f800354ad8416b80c3edad3b21ef73ac2084d81c7e8377c4de813e609bfaf53"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/balanced/detail.png",
+      "bytes": 468945,
+      "sha256": "b749fe91d494ad9880ad9aa345b82f288be707371bf9dba41e53b028e7a5f984"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/balanced/glacier-tongue.blend",
+      "bytes": 86039368,
+      "sha256": "af710ad5343e24fc9121a3ff078d653820c2c2274be6f9fbf04d68978ce50a15"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/balanced/layout.json",
+      "bytes": 1925,
+      "sha256": "a85e72699c260b9c82d80b9f1b94d72418d3a4c30533742c004bb4b68f15bff1"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/balanced/models.ledger-record.json",
+      "bytes": 1323,
+      "sha256": "f97c9d19387aeed9e3b9c75e1216d0a7825415bdfd27b5301edd75930506ea52"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/balanced/painting.png",
+      "bytes": 743520,
+      "sha256": "4b387c66b9b4361e9e69a8f3c120d8ed00e621d6bae8ef393fd8a3c1f26936d5"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/balanced/top.png",
+      "bytes": 869612,
+      "sha256": "89feadc71db86c21531f49fb4c5e5e75db939af12d4fb8867f74bc6ebef27c74"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/balanced-plated/balanced-plated-views.ledger-record.json",
+      "bytes": 838,
+      "sha256": "ce51f9a7663ed444babebe1d3f56f788dc3c7e6f47c9b5d14c66d71e4ebe1b21"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/balanced-plated/detail.png",
+      "bytes": 482166,
+      "sha256": "611883a56e0f3076d719c8504910dc51a3aaa23ddc96bdbe81206c6d64e91ddc"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/balanced-plated/glacier-tongue.blend",
+      "bytes": 86355301,
+      "sha256": "e05c6e662b7f6c8b6b298354d107e704c3132dd467da2d6cdbd08d07090ddeb0"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/balanced-plated/layout.json",
+      "bytes": 2206,
+      "sha256": "2bc1bb491a047541ba306f1d857d734c5488d29db38dc0a462a054db9e6b6e62"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/balanced-plated/models.ledger-record.json",
+      "bytes": 1443,
+      "sha256": "cee039e575b9b5795fbc4c4777a1c2a40b59bef4814f1c11c3b80585c45fac2f"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/balanced-plated/painting.png",
+      "bytes": 744472,
+      "sha256": "80bb3148db9c3fc13e69a2bda72ef227f970c9cb1a4f8ede56c5e836d3cb0b4c"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/balanced-plated/top.png",
+      "bytes": 868222,
+      "sha256": "2d184e238bcaf1f8e0cd43d6c15c2e0748e90eac25b469ddff2f1b96859ef5f3"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/drawn/detail.png",
+      "bytes": 477418,
+      "sha256": "fa7dd77c3ec78b3b0163f0d652f73a7f2120c3ff4e02af6a31bb4dd626044b13"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/drawn/drawn-views.ledger-record.json",
+      "bytes": 828,
+      "sha256": "79a807286160a98d05fd866e47e4db2bf036361cfe4d7fb2e1aca8204d6634f8"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/drawn/glacier-tongue.blend",
+      "bytes": 86041785,
+      "sha256": "60bb5c8c3a72fbcb3c1590d2205b0b769f0f39b3bdfd16faa4c6b2ee464ac11b"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/drawn/layout.json",
+      "bytes": 1922,
+      "sha256": "e1387a676ed7bce39b4945f4ab2211aa5e671fdd5533af82126a409280199dd5"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/drawn/models.ledger-record.json",
+      "bytes": 1320,
+      "sha256": "071a984b356384d794c057e2cd4d3b97d9ea20e43552f4ebdcda1c2bc868600e"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/drawn/painting.png",
+      "bytes": 743580,
+      "sha256": "641f9d0ec6a1692789f484ef10eb18926521d1bb74301b314467a28763b51670"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/drawn/top.png",
+      "bytes": 869380,
+      "sha256": "d860115045974d4c83a341560e133c2a01fec1d0b31ca3afda7fb6db16325e42"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/registered-plated/detail.png",
+      "bytes": 484769,
+      "sha256": "99da3362b757c6bc254322918b1d238f66bfbdd2f9087962160e913fb0659df5"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/registered-plated/glacier-tongue.blend",
+      "bytes": 86356533,
+      "sha256": "323c7c44b9aa397e1f8eeb33da49e1f88d41d43d8c14c5ae12a0035dbaf0013d"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/registered-plated/layout.json",
+      "bytes": 2195,
+      "sha256": "36e5616574f57524a4ee8831e1d0240dd446f991923d8f52ceb7cbb210bd0ffd"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/registered-plated/models.ledger-record.json",
+      "bytes": 1519,
+      "sha256": "b24e75d8d89c75b4cebb8038afc5b852f8e1897ad3ff2e01d3bdbedef7ce7e05"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/registered-plated/painting.png",
+      "bytes": 744819,
+      "sha256": "5086529d8a59d95b817d3e197af15576c0be81610397a9cf0c1577d9173d89ff"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/registered-plated/registered-plated-views.ledger-record.json",
+      "bytes": 840,
+      "sha256": "c44fdbc537970a21412fd7ec95c42235e0324d2430b66b9e864d0a1db1e92e3f"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/registered-plated/top.png",
+      "bytes": 868460,
+      "sha256": "703928ceffe6b8b5746c22e2eae3766bf37ee96b6659c181ba373af797fa8d6c"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/seated/detail.png",
+      "bytes": 462606,
+      "sha256": "5a4315e0c12de159d9da92e0b76281239f3a384cf5a6cfa06654c90a4b4b5cd8"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/seated/glacier-tongue.blend",
+      "bytes": 86031108,
+      "sha256": "af993f3d6a21cec9311c19348b372c71f8b0a97fdd0ba495422d42e5bbe69bea"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/seated/layout.json",
+      "bytes": 1920,
+      "sha256": "88a6926899bc11d0498e9df1fa0d450e81f2138f072054496bb2d4afb19a304c"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/seated/models.ledger-record.json",
+      "bytes": 1321,
+      "sha256": "4b4ea215235ff2d43d56045d30811a2ba1b9a4b7ec7e168d8d78118cc1b8fe96"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/seated/painting.png",
+      "bytes": 743115,
+      "sha256": "2a0290daf1b1f47309c7172b4a9e3283c33d8a969aa3e75bb5d0df8c3e6074b3"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/seated/seated-views.ledger-record.json",
+      "bytes": 829,
+      "sha256": "2585f169ca37df2b3a456e277783cee4ad07fe3ff8e1d32283749b94f19a8745"
+    },
+    {
+      "path": "Assets/ShipConcepts/dorsal-instruments-r265/trials/glacier-tongue/seated/top.png",
+      "bytes": 871122,
+      "sha256": "b79f1780c4133762e7b0a2e452dd0d9f6fedc3ac256d0af265ee6ef333a82c65"
+    }
+  ],
+  "browser_check": {
+    "path": "Assets/ShipConcepts/dorsal-instruments-r265/viewer-check.json",
+    "bytes": 2152,
+    "sha256": "5f1e6c0152d85fffa66917ea01a05682bd1a8cab9343dbf4756c2496035e4a56"
+  },
+  "workspace_browser": {
+    "path": "Assets/ShipConcepts/dorsal-instruments-r265/workspace-browser.json",
+    "bytes": 754,
+    "sha256": "fd17038781fcfb601de0314fec2d7849bc7c5793c300f2ae88717be11d7b79f1"
+  }
+}

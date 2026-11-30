@@ -6,6 +6,8 @@
 #include "Components/TextRenderComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Materials/MaterialInstanceDynamic.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 
 AAquilaBoardingBay::AAquilaBoardingBay()
 {
@@ -28,18 +30,23 @@ void AAquilaBoardingBay::BeginPlay()
     Sphere = LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Sphere.Sphere"));
     Cylinder = LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
     auto* Glow = LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Foundation/M_Glow.M_Glow"));
+    bHangar = !bDuelDeck && FParse::Param(FCommandLine::Get(),TEXT("AquilaHangar"));
+    bAutomaticFlight = bHangar && !FParse::Param(FCommandLine::Get(),TEXT("AquilaManualHangar"));
+    auto* Paint = bHangar ? LoadObject<UMaterialInterface>(nullptr,TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial")) : nullptr;
     const FLinearColor Colors[] = {{.40f,.53f,.62f},{.14f,.23f,.29f},{.075f,.13f,.17f},{.09f,.135f,.155f},{.028f,.046f,.059f},
         {.50f,.59f,.59f},{.69f,.58f,.405f},{.53f,.285f,.125f},{.125f,.105f,.086f},
-        {1,.43f,.09f},{.28f,.81f,1},{.014f,.058f,.095f},{.58f,.77f,.91f},{.96f,.51f,.185f},{.008f,.03f,.045f}};
+        {1,.43f,.09f},{.28f,.81f,1},{.014f,.058f,.095f},{.58f,.77f,.91f},{.96f,.51f,.185f},{.008f,.03f,.045f},
+        {.115f,.17f,.20f}, bDeltaTree ? FLinearColor(.57f,.50f,.38f) : FLinearColor(.50f,.61f,.69f),
+        {.16f,.24f,.29f},{.79f,.76f,.61f},bDeltaTree ? FLinearColor(.32f,.27f,.20f) : FLinearColor(.27f,.37f,.45f)};
     const FName RoomSurfaces[]={TEXT("Armor"),TEXT("Trim"),TEXT("Spine"),TEXT("Hardware"),TEXT("Spine"),
         TEXT("Island"),TEXT("Island"),TEXT("Trim"),TEXT("Hardware")};
     static_assert(UE_ARRAY_COUNT(RoomSurfaces)==Amber);
-    for (int I = 0; I < FinishCount; ++I)
+    for (int I = 0; I < (bHangar ? FinishCount : FlightDeck); ++I)
     {
-        auto* Base=I>=Amber ? Glow : AquilaHulls::Surface(!bDeltaTree,RoomSurfaces[I]);
+        auto* Base=I>=FlightDeck ? Paint : I>=Amber ? Glow : AquilaHulls::Surface(!bDeltaTree,RoomSurfaces[I]);
         auto* M = UMaterialInstanceDynamic::Create(Base, this);
         M->SetVectorParameterValue(TEXT("Color"), I>=Amber ? Colors[I] : FMath::Lerp(Colors[I],FLinearColor::White,.45f));
-        if (I >= Amber) M->SetScalarParameterValue(TEXT("Glow"), I == Window ? .65f : 2.f);
+        if (I >= Amber && I < FlightDeck) M->SetScalarParameterValue(TEXT("Glow"), I == Window ? .65f : 2.f);
         Materials.Add(M);
     }
     if (bDuelDeck)
@@ -61,6 +68,14 @@ void AAquilaBoardingBay::BeginPlay()
     }
     Exterior();
     Shuttle();
+    if (bHangar)
+    {
+        BuildHangar();
+        if (bAutomaticFlight) BuildSurveyFittings();
+        if (bDeltaTree) { DeltaPassage(); DeltaBridge(); }
+        else Arrivals();
+        return;
+    }
     if (bDeltaTree)
     {
         DeltaTerminal();
@@ -73,6 +88,7 @@ void AAquilaBoardingBay::BeginPlay()
         Arrivals();
         FitHullToBerth();
     }
+    if (bReviewedExterior) SeatReviewedDock();
 }
 
 // Layout lengths are metres. Unreal static shapes have one-metre source bounds.
@@ -91,7 +107,7 @@ void AAquilaBoardingBay::Part(FVector Center, FVector Size, EFinish Finish, bool
         Batch->SetMaterial(0,Materials[Finish]);
         Batch->SetCollisionProfileName(bSolid ? TEXT("BlockAll") : TEXT("NoCollision"));
         Batch->SetGenerateOverlapEvents(false);
-        Batch->SetCastShadow(Finish < Amber);
+        Batch->SetCastShadow(Finish < Amber || Finish >= FlightDeck);
         if (Finish < Amber && Shape == BoxShape) Batch->SetNumCustomDataFloats(3);
         Batch->RegisterComponent();
     }
@@ -120,6 +136,7 @@ void AAquilaBoardingBay::Lamp(FVector Position, FColor Color, float Lumens, floa
     Light->SetLightColor(FLinearColor(Color));
     Light->SetIntensityUnits(ELightUnits::Lumens);
     Light->SetIntensity(Lumens);
+    if (bHangar) Light->SetSpecularScale(.18f);
     Light->SetAttenuationRadius(Reach*100);
     Light->SetCastShadows(false);
     Light->RegisterComponent();
@@ -148,23 +165,41 @@ void AAquilaBoardingBay::Exterior()
     ExteriorMesh = Hull;
     Hull->SetupAttachment(HullFrame);
     Hull->SetMobility(EComponentMobility::Movable);
-    Hull->SetStaticMesh(AquilaHulls::LoadMesh(!bDeltaTree));
-    Hull->SetCollisionProfileName(TEXT("BlockAll"));
-    if (bDeltaTree)
+    UStaticMesh* Mesh = nullptr;
+    if (bHangar || FParse::Param(FCommandLine::Get(),TEXT("AquilaReviewedBoarding")))
     {
-        // The Blender socket gives the island centre and the branch direction. The shuttle's common boarding datum stays fixed.
+        const FString Name = bDeltaTree ? TEXT("Delta") : TEXT("Glacier");
+        const FString Asset = FString::Printf(TEXT("/Game/Foundation/BoardingReview/%s/SM_%sReview/StaticMeshes/SM_%sReview.SM_%sReview"),
+            *Name,*Name,*Name,*Name);
+        Mesh = LoadObject<UStaticMesh>(nullptr,*Asset);
+        bReviewedExterior = Mesh && Mesh->FindSocket(TEXT("BoardingDock"));
+        if (!bReviewedExterior)
+            UE_LOG(LogTemp,Error,TEXT("Reviewed boarding asset or port socket missing: %s"),*Asset);
+    }
+    Hull->SetStaticMesh(bReviewedExterior ? Mesh : AquilaHulls::LoadMesh(!bDeltaTree));
+    Hull->SetCollisionProfileName(TEXT("BlockAll"));
+    if (bReviewedExterior || bDeltaTree)
+    {
+        // The older Delta socket marks its island centre. The reviewed sockets mark the port opening.
         const FTransform Dock = Hull->GetSocketTransform(TEXT("BoardingDock"),RTS_Component);
-        Hull->SetRelativeTransform(Dock.Inverse()*FTransform(FVector(0,-1700,0)));
+        // Keep the occupied junction beyond the raised service fittings inside Delta's port.
+        const double Y = bHangar ? HangarDoorY()*100. : bReviewedExterior ? (bDeltaTree ? -5000. : 0.) : -1700.;
+        Hull->SetRelativeTransform(Dock.Inverse()*FTransform(FVector(0,Y,0)));
     }
     Hull->RegisterComponent();
-    if (!bDeltaTree) GlacierExteriorLights();
+    if (!bDeltaTree && !bReviewedExterior) GlacierExteriorLights();
+    if (bAutomaticFlight)
+    {
+        SurveyStars=BridgeFrame(RootComponent,FVector::ZeroVector);
+        SetActorTickEnabled(true);
+    }
     FRandomStream Stars(41152);
     for (int I=0; I<2400; ++I)
     {
         const FVector Direction = Stars.VRand();
         const double Radius = Stars.FRandRange(1450,2100);
         const double Diameter = Stars.FRandRange(1.1,3.5);
-        Part(Direction*Radius,FVector(Diameter),Star,false,FRotator::ZeroRotator,OvalShape);
+        Part(Direction*Radius,FVector(Diameter),Star,false,FRotator::ZeroRotator,OvalShape,SurveyStars);
     }
 }
 
@@ -173,7 +208,7 @@ FVector AAquilaBoardingBay::HullViewCenter() const
     const FBox Bounds=ExteriorMesh->GetStaticMesh()->GetBoundingBox();
     FVector Focus=Bounds.GetCenter();
     // In the rear three-quarter view the nearby drive bank fills more of the frame than the distant bow.
-    if (bDeltaTree) Focus.X-=Bounds.GetSize().X*.125;
+    if (bDeltaTree && !bReviewedExterior) Focus.X-=Bounds.GetSize().X*.125;
     return ExteriorMesh->GetComponentTransform().TransformPosition(Focus);
 }
 
@@ -213,15 +248,22 @@ void AAquilaBoardingBay::GlacierExteriorLights()
     }
 }
 
-void AAquilaBoardingBay::Shuttle()
+void AAquilaBoardingBay::Shuttle(USceneComponent* Frame, const TCHAR* Name)
 {
-    auto ShuttlePart = [this](FVector Center,FVector Size,EFinish Finish,bool bSolid=true,FRotator Rot=FRotator::ZeroRotator,EShape Shape=BoxShape)
+    if (!Frame) Frame=ShuttleFrame;
+    auto ShuttlePart = [this,&Frame](FVector Center,FVector Size,EFinish Finish,bool bSolid=true,FRotator Rot=FRotator::ZeroRotator,EShape Shape=BoxShape)
     {
-        Part(Center,Size,Finish,bSolid,Rot,Shape,ShuttleFrame);
+        if (bHangar && Shape==OvalShape)
+        {
+            if (Finish==Pale) Finish=Bulkhead;
+            else if (Finish==Armor) Finish=GatePlate;
+            else if (Finish==Trim) Finish=Rib;
+        }
+        Part(Center,Size,Finish,bSolid,Rot,Shape,Frame);
     };
-    auto ShuttleBeam = [this](FVector A,FVector B,double Width,double Height,EFinish Finish,bool bSolid=true)
+    auto ShuttleBeam = [this,&Frame](FVector A,FVector B,double Width,double Height,EFinish Finish,bool bSolid=true)
     {
-        Beam(A,B,Width,Height,Finish,bSolid,ShuttleFrame);
+        Beam(A,B,Width,Height,Finish,bSolid,Frame);
     };
     // Parked nose-out. Wing tips span 64 m. Nose and aft sill are 68 m apart.
     ShuttlePart({0,65,8.4},{20,60,13},Pale,true,FRotator::ZeroRotator,OvalShape);
@@ -243,7 +285,12 @@ void AAquilaBoardingBay::Shuttle()
     ShuttlePart({0,31,5.68},{4.8,8,.38},Pale);
     ShuttlePart({0,31,1.80},{4.8,10,.40},Deck);
     ShuttlePart({0,35.7,3.65},{4.5,.45,3.7},Spine);
-    Sign(TEXT("PEREGRINE"),{0,26.96,5.56},.45,FColor::White,-90);
+    Sign(Name,{0,26.96,5.56},.45,FColor::White,-90,Frame);
+    if (bHangar && Frame==ShuttleFrame)
+    {
+        ShuttleRamp=BridgeFrame(Frame,FVector::ZeroVector);
+        Frame=ShuttleRamp;
+    }
     // Deck end is at Y=15 m. The top surface meets the 2 m shuttle sill at Y=26 m.
     const FVector Rise(0,11,2);
     const FRotator Tilt = FRotationMatrix::MakeFromYZ(Rise,FVector::UpVector).Rotator();
@@ -279,10 +326,11 @@ FBox2D AAquilaBoardingBay::LandingPadMetres() const
 
 void AAquilaBoardingBay::FitHullToBerth()
 {
-    HullFrame->SetRelativeScale3D(FVector(ScaleFactor));
+    HullFrame->SetRelativeScale3D(FVector(bReviewedExterior ? 1 : ScaleFactor));
     for (USceneComponent* Child : BerthStructure->GetAttachChildren())
         CastChecked<UInstancedStaticMeshComponent>(Child)->ClearInstances();
     BuildLandingPad();
+    if (bReviewedExterior) return;
 
     const double Front = -20.3, Back = -30.7*ScaleFactor, Base = -.5, Top = 30.5*ScaleFactor;
     Part({0,(Front+Back)/2,(Top+Base)/2},{13.6,Front-Back,Top-Base},Spine,true,FRotator::ZeroRotator,BoxShape,BerthStructure);
@@ -292,6 +340,36 @@ void AAquilaBoardingBay::FitHullToBerth()
         const FVector PierFoot(Side*19*ScaleFactor,InnerEdge+5*ScaleFactor,-2.4*ScaleFactor);
         Beam(PierFoot,FVector(Side*19,-42,26)*ScaleFactor,2.5*ScaleFactor,3.4*ScaleFactor,Spine,true,BerthStructure);
         Beam(PierFoot,FVector(Side*19,-36,5.4)*ScaleFactor,2.1*ScaleFactor,2.2*ScaleFactor,Trim,true,BerthStructure);
+    }
+}
+
+void AAquilaBoardingBay::SeatReviewedDock()
+{
+    // Carry the outboard apron back to the actual floor under the occupied deck.
+    // Trace the imported hull alone so the landing pad cannot become its own support.
+    for (double Side : {-1.,1.})
+    {
+        if (!bDeltaTree)
+        {
+            // The existing crew walkway supports the middle. Carry both airlock wings to the apron too.
+            Part({Side*17.7,.25,-.75},{15.4,13.6,1.5},Deck);
+        }
+        for (double Y : {bDeltaTree ? -70. : -15., bDeltaTree ? -54. : -6.})
+        {
+            const double SideOffset = bDeltaTree ? (Y < -60. ? 12. : 3.) : (Y < -10. ? 4. : 17.7);
+            const FVector Top(Side*SideOffset,Y,(!bDeltaTree && Y > -10.) ? -1.3 : -.5);
+            FHitResult Hit;
+            if (!ExteriorMesh->LineTraceComponent(Hit,Top*100.,(Top-FVector(0,0,45))*100.,FCollisionQueryParams(NAME_None,true)))
+            {
+                UE_LOG(LogTemp,Error,TEXT("Reviewed dock support missed the hull at %s m"),*Top.ToString());
+                continue;
+            }
+            const FVector Foot = Hit.ImpactPoint/100.;
+            Beam(Foot-FVector(0,0,.18),Top,1.1,1.1,Spine);
+            Beam(Foot,FVector(Side*SideOffset,bDeltaTree ? -18. : 18.,-1.4),.9,1.2,Trim);
+            Part(Foot,{2.4,2.4,.46},Spine);
+            UE_LOG(LogTemp,Display,TEXT("Reviewed dock support seated at %.2f %.2f %.2f m."),Foot.X,Foot.Y,Foot.Z);
+        }
     }
 }
 

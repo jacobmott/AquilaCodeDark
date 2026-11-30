@@ -1,0 +1,14 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Ship-art review, round 260.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/).
+Last real inbox read was reports/game-direction/inbox/20261129T041449Z.json. Later approvals and the switch to Delta came through chat.
+Delta 260 is the current local foredeck study. Delta 240 is its parent. Editable Delta 223 remains separate.
+The port fitting keeps its overhead position and all ten original mounting contacts. Its spacing to the painted hatch still differs.
+The first port roof carries twelve brushed brass inserts traced from overhead. Painted disk A's identity remains uncertain.
+The far roof center is hidden head-on, with 627 of 1,955 disk pixels still visible. The last courtyard strip remains covered.
+Round 260 shows the artwork, both rotating models and the checked views. Both saved formats passed. No render is active.
+Glacier 256 keeps the selected raised crossing and original blade. Its seven-view Tripo study reached origin/main in 6467b15375.
+All new work is local. Sheet, Tripo and session Git approvals are spent. No new provider work or game launch is authorized.
+Windows 172 last ended in defeat, helm Hold, revision 151681. Recheck the save, preserve both journals and launch without injected input.
+Game last seen closed. Research Console 8776 answered earlier. D&B paused.
+Do not start any of this. Read, say where things stand, then wait.

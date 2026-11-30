@@ -1,0 +1,12 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Ship-art review, round 246.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/).
+Last real inbox read was reports/game-direction/inbox/20261126T015539Z.json. Later direction came through chat.
+Glacier’s approved local working model is the 27° arch with Glacier 216’s original blade. The longer blade is a comparison.
+Round 246 tested seven stern collars on a copy. Two inner ridges and all seven original mounts passed in both saved formats.
+The artist scaled the center depth to the six flanking outlets. Middle row spacing still exceeds the drawing relative to outlet size.
+Jake’s open choice is whether to adopt the collars. Round 246 has the drawing, before and after views, and rotating models.
+Delta 240 keeps all ten mounting contacts. Windows 172 last ended in defeat, helm Hold, revision 151681.
+Before any approved launch, recheck the save, preserve both journals and launch without injected input. D&B paused.
+Local report on 8953. No ongoing render or game launch in this pass. Sheet, Tripo and session Git approvals are spent.
+Do not start any of this. Read, say where things stand, then wait.

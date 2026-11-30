@@ -1,0 +1,15 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Reviewed ships in Windows boarding, round 274.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/).
+Last genuine inbox read was reports/game-direction/inbox/20261129T041449Z.json. Later direction came through chat.
+Jake approved an isolated local boarding build with Delta 270 and Glacier 269. Both round trips passed in the packaged game.
+Jake saw the launcher as script text and requested a direct launch. The visible game opened at Delta’s ramp. N switches ships.
+Peregrine cleared both approaches. Each wing has 13.17 m of apron on Delta and 39.00 m on Glacier.
+Delta’s dock moved six metres outward to clear its junction. Four supports on each dock meet the corresponding reviewed hull.
+Both airlock frames on each ship measure 2.8 by 3.0 m. Glacier’s route ends at the two lift doors.
+The clean exterior models remain the approved art references. Combat attachment work on them awaits a separate scope.
+The regular Windows 172 expedition still awaits its own review. Defeat, helm Hold, revision 151681, parent 151680.
+Both real journals matched before and after the boarding tests. Recheck them before any approved launch. Launch without injected input.
+Editable Delta 223 and Glacier 216 stay local. Glacier’s seven-view Tripo study reached origin/main in 6467b15375.
+The game was left open for Jake. Check its state before any future launch. Report 8953 and Research Console 8776 answered. D&B paused. Sheet, Tripo and session Git approvals are spent.
+Do not start any of this. Read, say where things stand, then wait.

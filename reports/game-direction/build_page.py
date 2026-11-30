@@ -2863,6 +2863,1624 @@ def ship_glacier_manual_tripo(out, proof):
     return page.entry(proof["round"], "What Glacier Tongue’s Tripo model reveals", section, when=proof["local_date"])
 
 
+def ship_glacier_arch_trial(out, proof):
+    section = decide.recap(
+        "Glacier’s 27° arch shows sky from port and stern. It looks narrower in the painting. I’d keep Glacier 216’s blade.",
+        [("Port", "The open span measures 73 pixels against 78 marked in the drawing."),
+         ("Stern", "The same camera sees 31 clear pixels where Glacier 216 had none."),
+         ("Painting", "The opening narrows from 57 to 19 pixels on the measured row."),
+         ("Blade", "Matching its overhead length puts the tip 260 pixels too far forward in the painting."),
+         ("Doorway", "All 16 original marks still see the lit entrance.")],
+        dict(did="Turned the arch and tested the blade from the overhead drawing on a separate copy.",
+             why="Glacier 216’s arch looked closed from behind.",
+             working="Both feet meet the deck. Both saved formats show sky from all three angles.",
+             not_working="The painting shows a broader opening. Its blade also starts much farther aft.",
+             next="Choose whether the 27° arch should guide the next pass."))
+    body = ""
+    for key, name in (("arch","diagonal-arch"),("blade","arch-blade-plan")):
+        product = proof["studies"][key]
+        available_media(out, ROOT/proof["previews"][key]["path"], f"r244-glacier-{key}-gallery.webp")
+        model = available_media(out, ROOT/product["exchange"]["path"], f"r244-glacier-{key}.glb")
+        if model:
+            label = "Rotate the arch with Glacier 216’s blade" if key=="arch" else "Rotate the longer blade study"
+            body += f'<p><a class="look" href="hull-review.html?ship=glacier-tongue&amp;round=216&amp;reference={name}">{label}</a></p>'
+    panel = ROOT/"Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue"
+    for view in ("port","stern"):
+        available_media(out, panel/f"{view}.png", f"r244-glacier-{view}.png")
+    captions = [
+        ("arch","Compare the arch from three angles","The 37.4° turn closes the measured opening in the painting camera."),
+        ("painting","Check the original silhouette","The longer blade reaches 71 pixels below its painted tip."),
+        ("blade","Find both crossings from above","Both centers meet their drawn stations. Both crossings touch the hull and blade.")]
+    for key, label, caption in captions:
+        source = available_media(out, ROOT/proof["boards"][key]["path"], f"r244-glacier-{key}.webp")
+        if source:
+            body += page.figure(source,label," · "+caption,look=key=="arch")
+        else:
+            body += f"<p>{label} unavailable in this checkout.</p>"
+    body += ("<p>The arch moved 18 metres aft and 22 metres toward starboard. Both mounting feet intersect the deck.</p>"
+             "<p>The two models keep the original beam and both glass passage joints.</p>")
+    section += decide.info_thread(
+        "aquila-direction-r244-arch","The 27° arch opened the stern view and kept daylight in the painting.",
+        body,short="See arch and blade comparisons",follows="aquila-direction-r243-wrap")
+    section += decide.question(
+        "aquila-direction-r244-arch-review","Should we keep the 27° arch with Glacier 216’s blade as the working study?",
+        [("keep","Keep this arch"),("revise","Revise the arch")],short="Glacier’s arch",
+        why="I’d keep this version because its stern opens and its blade still follows the painting.",
+        anchors_html='<p><a href="#i-aquila-direction-r244-arch">See both rotating models and the three comparisons</a></p>')
+    section += decide.whats_next(
+        "aquila-direction-r244-next","Glacier 216 stays the baseline pending your visual review.",
+        short="Glacier baseline",follows="aquila-direction-r243-next")
+    return page.entry(proof["round"],"Glacier’s diagonal survey arch",section,when=proof["local_date"])
+
+
+def ship_glacier_arch_choice(out, proof):
+    section = decide.recap(
+        "You chose the 27° arch with Glacier 216’s blade. This is the working model for the next Glacier art pass.",
+        [("Arch", "The opening shows from port and stern."),
+         ("Blade", "The selected model keeps the painted tip position."),
+         ("Doorway", "All 16 interior marks remained visible in the study."),
+         ("Files", "The local Blender scene and exchange model match the pair you reviewed."),
+         ("Next pass", "The handoff points to the selected scene.")],
+        dict(did="Recorded your choice from chat.",
+             why="The two studies use different blades.",
+             working="Both arch feet meet the deck.",
+             not_working="The arch opening appears narrower from the painting angle.",
+             next="Use the selected scene when Glacier modeling resumes."))
+    preview = available_media(out, ROOT / proof["previews"]["arch"]["path"], "r244-glacier-arch-gallery.webp")
+    body = page.figure(preview, "Selected Glacier model", " · The blade keeps its earlier length.", look=True) if preview else ""
+    if (out / "media/r244-glacier-arch.glb").is_file():
+        body += ('<p><a class="look" href="hull-review.html?ship=glacier-tongue&amp;round=216&amp;reference=diagonal-arch">'
+                 'Rotate the selected Glacier</a></p>')
+    body += '<p><a href="#h244">See the original comparison</a></p>'
+    section += decide.info_thread(
+        "aquila-direction-r245-selection", "The 27° arch with Glacier 216’s blade is the working study.",
+        body, short="Selected Glacier", follows="aquila-direction-r244-arch")
+    section += decide.whats_next(
+        "aquila-direction-r245-next", "Use the selected scene when Glacier art resumes.",
+        short="Glacier art", follows="aquila-direction-r244-next")
+    return page.entry(245, "Glacier’s working model", section, when="2026-11-28")
+
+
+def ship_glacier_stern_collars(out, proof):
+    section = decide.recap(
+        "Glacier’s seven stern outlets now have raised rings and warm centers. I’d keep the new collars.",
+        [("Shape", "Two raised rings remain visible on every outlet in plain gray."),
+         ("Drawing", "The central outlet is largest. The top pair is smallest."),
+         ("Depth", "The center dish came within 0.40 metres of the scaled Tripo depth at six extra radii."),
+         ("Mounts", "All seven outlets keep their original mounts. The approved arch and blade passed their earlier checks."),
+         ("Spacing", "The outer centers in the middle row span 2.55 center diameters against 1.90 drawn.")],
+        dict(did="Reshaped the outlet faces and fitted each one to its own part of the stern drawing.",
+             why="The old outlets looked like shallow cups from behind.",
+             working="Blender and the rotating model agree on both ridges in all seven outlets.",
+             not_working="The fixed mounts leave wider gaps than the drawing shows.",
+             next="Choose which stern belongs on the working Glacier."))
+    body = ""
+    gallery = available_media(out, ROOT / proof["boards"]["gallery"]["path"], "r246-glacier-stern-gallery.webp")
+    model = available_media(out, ROOT / proof["exchange"]["path"], "r246-glacier-stern.glb")
+    if model and gallery:
+        body += ('<p><a class="look" href="hull-review.html?ship=glacier-tongue&amp;round=216&amp;reference=stern-collars&amp;view=stern">'
+                 'Rotate the new stern</a> · <a href="hull-review.html?ship=glacier-tongue&amp;round=216&amp;reference=diagonal-arch&amp;view=stern">'
+                 'Rotate the approved Glacier</a></p>')
+    for key, label, caption in (
+            ("outlets", "Seven stern outlets", " · The plain gray center reveals the two new ridges."),
+            ("whole", "Whole Glacier and rear quarter", " · The approved arch still shows daylight from behind.")):
+        media = available_media(out, ROOT / proof["boards"][key]["path"], f"r246-glacier-{key}.webp")
+        if media:
+            body += page.figure(media, label, caption, look=True)
+    body += ("<p>I scaled the center outlet’s Tripo profile to the other six. The rear drawing supplied their face sizes and colors.</p>"
+             "<p>The two center ridges rise 13.25 and 11.25 metres above their neighboring grooves.</p>")
+    section += decide.info_thread(
+        "aquila-direction-r246-stern", "The new collars remain visible with all color removed.",
+        body, short="Compare stern outlets", follows="aquila-direction-r245-selection")
+    section += decide.question(
+        "aquila-direction-r246-keep", "Should the new stern collars become part of the working Glacier?",
+        [("keep", "Use the new collars"), ("prior", "Keep Glacier 244’s stern")], short="Glacier’s stern",
+        why="I’d keep the new collars because their profiles and sizes bring the stern closer to the drawing.",
+        anchors_html='<p><a href="#i-aquila-direction-r246-stern">Compare both models and the drawing</a></p>')
+    section += decide.whats_next(
+        "aquila-direction-r246-next", "The approved arch model stays current until you choose a stern.",
+        short="Working Glacier", follows="aquila-direction-r245-next")
+    return page.entry(proof["round"], "Glacier’s seven stern outlets", section, when=proof["local_date"])
+
+
+def ship_glacier_stern_choice(out, proof):
+    section = decide.recap(
+        "You chose the seven stern collars for the working Glacier. This version also carries the 27° arch and original blade.",
+        [("Stern", "All seven outlets have raised rings around warm centers."),
+         ("Mounts", "Each outlet uses its original mounting point."),
+         ("Arch", "The port and stern views show daylight through the survey arch."),
+         ("Blade", "The port blade keeps its original length."),
+         ("Files", "The Blender scene and rotating model match the files reviewed in round 246.")],
+        dict(did="Recorded your choice and updated the working model link.",
+             why="The arch study and the collar study have different sterns.",
+             working="The raised rings show up in plain gray.",
+             not_working="The middle outlets sit farther apart than the drawing shows.",
+             next="Start the next Glacier art pass from the version with seven collars."))
+    quarter = (ROOT / proof["native"]["path"]).with_name("study-quarter.png")
+    preview = available_media(out, quarter, "r247-glacier-working-stern.png")
+    body = (page.figure(preview, "Glacier’s approved stern", " · Seven outlets seen from the rear quarter.", look=True)
+            if preview else "<p>The stern preview is unavailable in this checkout.</p>")
+    if (out / "media/r246-glacier-stern.glb").is_file():
+        body += f'<p><a class="look" href="{escape(proof["viewer"], quote=True)}">Rotate the working Glacier</a></p>'
+    body += '<p><a href="#i-aquila-direction-r246-stern">See the round 246 comparison</a></p>'
+    section += decide.info_thread(
+        "aquila-direction-r247-selection", "The stern collars are part of Glacier’s working model.",
+        body, short="Selected stern", follows="aquila-direction-r246-keep")
+    section += decide.whats_next(
+        "aquila-direction-r247-next", "Use this model when Glacier art resumes.",
+        short="Glacier art", follows="aquila-direction-r246-next")
+    return page.entry(247, "Glacier’s approved stern", section, when="2026-11-28")
+
+
+def ship_glacier_stern_size_proposal(out, proof):
+    section = decide.recap(
+        "I’d test 15% larger outlet faces on a copy of Glacier, using the same seven mounts.",
+        [("Center", "The center outlet spans 17% of the ship’s width from behind. The drawing shows 24%."),
+         ("Spacing", "The outer centers in the middle row span 43% of the ship’s width, close to the drawn 46%."),
+         ("Fit", "At 15% larger, circular outlines leave about 3.8 metres between the closest pair."),
+         ("Views", "Compare the stern and rear quarter to see the gaps between rims."),
+         ("Cost", "This comparison uses local Blender and costs zero credits.")],
+        dict(did="Compared the approved outlet diameters and mounting positions against the width of the whole stern.",
+             why="The face sizes differ more from the drawing than the mounting positions do.",
+             working="The seven approved collars give us a starting point for a direct comparison.",
+             not_working="The flat outlines cannot establish clearance between the full housings.",
+             next="Test the larger faces on a local copy if you approve."))
+    body = table(["Share of stern width", "Working Glacier", "Stern drawing"], [
+        ("Center outlet diameter", "17.0%", "24.0%"),
+        ("Distance between the outer centers in the middle row", "43.4%", "45.5%")])
+    whole = available_media(out, ROOT / proof["boards"]["whole"]["path"], "r246-glacier-whole.webp")
+    if whole:
+        body += page.figure(whole, "Drawing and approved Glacier", " · The lower row shows the stern.", look=True)
+    else:
+        body += "<p>The stern comparison is unavailable in this checkout.</p>"
+    body += ("<p>The center outlet and one lower outlet would come closest. The estimate uses all 21 pairs of circular outlines.</p>"
+             "<p>The trial would check the actual rims and their connections from behind and at an angle.</p>")
+    section += decide.info_thread(
+        "aquila-direction-r248-size", "The middle mounts already span nearly the drawn share of the stern.",
+        body, short="Compare size and spacing", follows="aquila-direction-r247-selection")
+    section += decide.question(
+        "aquila-direction-r248-size-test", "Should I test 15% larger outlet faces on a local copy of Glacier?",
+        [("test", "Run the size test"), ("hold", "Hold here")], short="Glacier outlet size",
+        why="I’d test the larger faces because they could narrow the gaps while keeping every mount in place.",
+        anchors_html='<p><a href="#i-aquila-direction-r248-size">See the stern comparison</a></p>')
+    section += decide.whats_next(
+        "aquila-direction-r248-next", "With your approval, compare the larger collars with the working stern and check all seven mounts.",
+        short="Local Blender comparison", follows="aquila-direction-r247-next")
+    return page.entry(248, "Glacier’s next stern test", section, when="2026-11-28")
+
+
+def ship_glacier_stern_size_result(out, proof):
+    gaps = proof["closest"]
+    visible = gaps["stern_rim"]["trial"]["gap_m"]
+    physical = gaps["rim"]["trial"]["gap_m"]
+    housing = gaps["housing"]["trial"]["gap_m"]
+    section = decide.recap(
+        f"All seven larger faces fit. The closest rims show a {visible:.2f} metre gap from behind. I’d keep this size.",
+        [("Size", "Each face grew 15% in width and height. Dish depth stayed the same."),
+         ("Mounts", "All seven housings still meet the hull at their original mounts."),
+         ("Closest rims", f"The center and lower-left rims clear each other by {physical:.2f} metres in three dimensions."),
+         ("Housings", f"The tightest gap between complete housings stays at {housing:.2f} metres."),
+         ("Appearance", "All seven warm centers show from the rear quarter.")],
+        dict(did="Widened the seven outlet faces on a separate local copy and measured all 21 pairs.",
+             why="The approved outlet faces looked small against the whole stern.",
+             working="Both saved formats give the same clearances. The larger outlets sit closer to the drawing.",
+             not_working="The lower bow still sits higher than its painted and port outlines.",
+             next="Choose whether to use the larger faces on the working Glacier."))
+    preview = available_media(out, ROOT / proof["boards"]["gallery"]["path"], "r249-glacier-stern-gallery.webp")
+    model = available_media(out, ROOT / proof["exchange"]["path"], "r249-glacier-stern.glb")
+    body = ""
+    if model and preview:
+        body += (f'<p><a class="look" href="{escape(proof["viewer"], quote=True)}">Rotate the larger outlets</a> · '
+                 '<a href="hull-review.html?ship=glacier-tongue&amp;round=216&amp;reference=stern-collars&amp;view=stern">'
+                 'Rotate the approved stern</a></p>')
+    for key, label, caption in (
+            ("rims", "Stern and rear-quarter comparison", " · The gold line marks the closest visible rims."),
+            ("whole", "Whole ship and lower bow", " · Port and painting checks reproduced the earlier bow shortfall.")):
+        pic = available_media(out, ROOT / proof["boards"][key]["path"], f"r249-glacier-{key}.webp")
+        if pic:
+            body += page.figure(pic, label, caption, look=True)
+        else:
+            body += f"<p>{label} unavailable in this checkout.</p>"
+    body += table(["Closest measured gap", "Approved stern", "Larger faces"], [
+        (label, f"{gaps[key]['approved']['gap_m']:.2f} m", f"{gaps[key]['trial']['gap_m']:.2f} m")
+        for key, label in (("stern_rim", "Rims viewed from behind"), ("rim", "Rim surfaces in 3D"), ("housing", "Complete housings in 3D"))])
+    body += ("<p>The earlier 3.79 metre estimate used circles. The modeled lips are oval and sit at different depths.</p>"
+             "<p>The center face spans 19.7% of the stern width. The drawing shows about 24%.</p>")
+    section += decide.info_thread(
+        "aquila-direction-r249-clearance", "The larger rims bring the stern closer to the drawing and keep every mount in place.",
+        body, short="Compare the two sizes", follows="aquila-direction-r248-size")
+    section += decide.question(
+        "aquila-direction-r249-working-stern", "Should the 15% larger outlet faces become Glacier’s working stern?",
+        [("larger", "Use the larger faces"), ("approved", "Keep the approved size")], short="Glacier outlet size",
+        why="I’d use the larger faces because they narrow the visible gaps and all housings still clear each other.",
+        anchors_html='<p><a href="#i-aquila-direction-r249-clearance">See both sterns and the measured gap</a></p>')
+    section += decide.whats_next(
+        "aquila-direction-r249-next", "The approved Glacier remains the working model until you choose a size.",
+        short="Working stern", follows="aquila-direction-r248-next")
+    return page.entry(proof["round"], "Glacier’s larger stern outlets", section, when=proof["local_date"])
+
+
+def ship_glacier_stern_size_choice(out, proof):
+    gaps = proof["closest"]
+    rim = gaps["stern_rim"]["trial"]["gap_m"]
+    housing = gaps["housing"]["trial"]["gap_m"]
+    section = decide.recap(
+        "You selected the 15% larger outlet faces for Glacier’s working stern.",
+        [("Size", "All seven outlets use the larger faces."),
+         ("Mounts", "Each housing meets the hull at its original mount."),
+         ("Closest rims", f"The center and lower-left rims show a {rim:.2f} metre gap from directly behind."),
+         ("Housings", f"The closest complete housings clear each other by {housing:.2f} metres."),
+         ("Files", "The working Blender scene and rotating model are the pair you reviewed.")],
+        dict(did="Recorded your outlet choice and updated the working model link.",
+             why="The two versions of Glacier have different outlet sizes.",
+             working="The 27° arch and original port blade passed their checks.",
+             not_working="The lower bow still sits high in the painting and port views.",
+             next="Start any future Glacier art pass from the model with larger outlets."))
+    quarter = (ROOT / proof["native"]["path"]).with_name("study-quarter.png")
+    preview = available_media(out, quarter, "r250-glacier-working-stern.png")
+    body = (page.figure(preview, "Glacier from the rear quarter", " · All seven outlet centers are visible.", look=True)
+            if preview else "<p>The rear-quarter preview is unavailable in this checkout.</p>")
+    if (out / "media/r249-glacier-stern.glb").is_file():
+        body += f'<p><a class="look" href="{escape(proof["viewer"], quote=True)}">Rotate the working Glacier</a></p>'
+    body += '<p><a href="#i-aquila-direction-r249-clearance">Compare both sizes and their measured gaps</a></p>'
+    section += decide.info_thread(
+        "aquila-direction-r250-selection", "You chose “Use the larger faces” in the report.",
+        body, short="Selected outlet size", follows="aquila-direction-r249-working-stern")
+    section += decide.whats_next(
+        "aquila-direction-r250-next", "The stern review is closed. Further ship work waits for your direction.",
+        short="Glacier art", follows="aquila-direction-r249-next")
+    return page.entry(250, "Glacier’s working stern", section, when="2026-11-28")
+
+
+def ship_glacier_lower_bow_proposal(out, working, bow):
+    marks = bow["marked_edges"]
+    gaps = {}
+    for view, edge in working["lower_bow"].items():
+        column = marks[view]["approved"]["x"]
+        gaps[view] = edge["drawing_y_px"] - dict(edge["model_edges_px"])[column]
+    starboard_gap = -marks["starboard"]["approved"]["offset_px"]
+    section = decide.recap(
+        "I’d test the missing box-shaped fitting under Glacier’s bow on a local copy.",
+        [("Painting", f"The model ends {gaps['painting']} pixels above the bottom of the painted fitting at the marked spot."),
+         ("Port", f"The same edge sits {gaps['port']} pixels high in the side drawing."),
+         ("Starboard", f"The earlier check found a {starboard_gap} pixel gap on the other side."),
+         ("Shape", "The fitting has a broad shoulder and a narrower foot."),
+         ("Trial", "Use the painting and port drawing to fit the block. Check the result from starboard.")],
+        dict(did="Compared the working bow with the painted fitting and the side drawings.",
+             why="The hanging fitting breaks the outline below the blue hull in all three views.",
+             working="The approved stern has seven larger outlets on their original mounts.",
+             not_working="The current hull curves past the place where the box should hang.",
+             next="With your approval, build one local trial and show the original and trial from matching angles."))
+    body = ""
+    for source, name, label, caption in (
+        (working["boards"]["whole"], "r249-glacier-whole.webp", "Working Glacier from the painting angle and port",
+         " · The right column shows the model you chose."),
+        ({"path": "Assets/ShipConcepts/whole-hull-review-r221/glacier-keel.webp"}, "r221-glacier-keel.webp", "The hanging bow fitting in three views",
+         " · Gold marks the foot of the fitting. Teal marks the edge of the earlier model."),
+    ):
+        pic = available_media(out, ROOT / source["path"], name)
+        body += page.figure(pic, label, caption, look=True) if pic else f"<p>{label} unavailable in this checkout.</p>"
+    body += ("<p>The trial would check the outline beside each mark and where the fitting joins the hull.</p>"
+             "<p>The stern outlets would provide a separate check against the approved ship.</p>")
+    section += decide.info_thread(
+        "aquila-direction-r251-bow", "Both side drawings show the same fitting hanging below the bow.",
+        body, short="See the missing fitting")
+    section += decide.question(
+        "aquila-direction-r251-bow-test", "Should I test the hanging bow fitting on a local copy of Glacier?",
+        [("test", "Test the bow fitting"), ("hold", "Hold here")], short="Glacier bow trial",
+        why="I recommend the trial because the painting and both side drawings agree on the missing shape.",
+        anchors_html='<p><a href="#i-aquila-direction-r251-bow">See the marked bow views</a></p>')
+    section += decide.whats_next(
+        "aquila-direction-r251-next", "With your approval, compare the trial against the working ship in all three views.",
+        short="Bow comparison", follows="aquila-direction-r250-next")
+    return page.entry(251, "Glacier’s missing bow fitting", section, when="2026-11-28")
+
+
+def ship_glacier_bow_trial(out, proof):
+    marks = proof["marked_edges"]
+    section = decide.recap(
+        "The hanging bow fitting sits closer to all three reference marks. I’d keep it.",
+        [("Painting", "The model ends 8 pixels above the painted foot. The approved bow stopped 38 pixels high."),
+         ("Port", "The trial foot sits 7 pixels below its mark. The approved bow stopped 14 pixels above."),
+         ("Starboard", "The foot now sits 6 pixels low. The wider collar shows its shoulder from this side."),
+         ("Join", "The fitting meets the hull at all four checked positions."),
+         ("Stern", "All seven larger outlets still meet the hull. All seven centers show from the rear quarter.")],
+        dict(did="Built a stepped bow fitting on a local copy and reopened both saved formats.",
+             why="The painted bow and both side drawings have a block beneath the blue hull.",
+             working="The shoulder shows from both sides. The nearby outline also fits better in all three views.",
+             not_working="The foot sits high in the painting and low in both side drawings.",
+             next="Choose whether the trial becomes the working Glacier."))
+    body = ""
+    for key, filename, label, caption in (
+        ("views", "r252-glacier-bow-views.webp", "Compare the bow in three views",
+         " · Gold marks the drawing. Teal marks the model."),
+        ("whole", "r252-glacier-bow-whole.webp", "Whole ship and starboard shoulder",
+         " · The hull hid the first shoulder. The wider collar exposes it."),
+    ):
+        pic = available_media(out, ROOT / proof["boards"][key]["path"], filename)
+        body += page.figure(pic, label, caption, look=True) if pic else f"<p>{label} unavailable in this checkout.</p>"
+    def distance(stage):
+        offset = stage["offset_px"]
+        return f"{abs(offset)} pixels {'above' if offset < 0 else 'below'}" if offset else "At the mark"
+    body += table(["Foot position", "Approved Glacier", "Bow trial"], [
+        (name.title(), distance(data["approved"]), distance(data["trial"])) for name, data in marks.items()])
+    body += ("<p>I set the collar width from the hull and used the port drawing for its finish.</p>"
+             "<p>The fitting increases the ship’s height by 15.8 metres. Length and width match the approved ship.</p>")
+    section += decide.info_thread(
+        "aquila-direction-r252-fitting", "The stepped fitting is visible beneath the bow from all three angles.",
+        body, short="Compare the bows", follows="aquila-direction-r251-bow")
+    qid = "aquila-direction-r252-working-bow"
+    model = available_media(out, ROOT / proof["exchange"]["path"], "r252-glacier-bow.glb")
+    gallery = available_media(out, ROOT / proof["boards"]["gallery"]["path"], "r252-glacier-bow-gallery.webp")
+    trial_link = (f'<a class="look" href="{escape(proof["viewer"], quote=True)}">Rotate the bow trial</a>'
+                  if model and gallery else "Available on the review workstation")
+    parent_link = ('<a href="hull-review.html?ship=glacier-tongue&amp;round=216&amp;reference=stern-115">Rotate the approved Glacier</a>'
+                   if (out / "media/r249-glacier-stern.glb").is_file() else "Available on the review workstation")
+    choices = table(["Model", "Your choice"], [
+        (trial_link, decide.pick(qid, "fitting", "Use the bow fitting", mode="single", mine=True)),
+        (parent_link, decide.pick(qid, "approved", "Keep the approved bow", mode="single"))])
+    section += decide.question(
+        qid, "Should the hanging fitting become part of Glacier’s working bow?", [], short="Working bow",
+        why="I recommend the fitting because it restores the drawn shape and improves all three outlines.",
+        anchors_html='<p><a href="#i-aquila-direction-r252-fitting">See the matched views</a></p>' + choices)
+    section += decide.whats_next(
+        "aquila-direction-r252-next", "Your choice sets the starting model for future Glacier art.",
+        short="Working Glacier", follows="aquila-direction-r251-next")
+    return page.entry(proof["round"], "Glacier’s bow fitting trial", section, when=proof["local_date"])
+
+
+def ship_glacier_bow_choice(out, proof):
+    section = decide.recap(
+        "You chose the hanging bow fitting for Glacier’s working model.",
+        [("Bow", "The wider collar shows its shoulder from port and starboard."),
+         ("Join", "The fitting meets the hull at all four checked positions."),
+         ("Stern", "All seven larger outlets sit on their original mounts."),
+         ("Height", "The working ship measures 427.17 metres tall."),
+         ("Files", "The working Blender scene and rotating model match the pair you reviewed.")],
+        dict(did="Recorded your choice and updated the working model link.",
+             why="The two versions of Glacier have different bows.",
+             working="The outline is closer to the reference in all three views.",
+             not_working="The foot sits 8 pixels high in the painting, 7 low from port and 6 low from starboard.",
+             next="Start any future Glacier art pass from the version with the bow fitting."))
+    close = (ROOT / proof["native"]["path"]).with_name("saddle-painting.png")
+    preview = available_media(out, close, "r253-glacier-working-bow.png")
+    body = (page.figure(preview, "Glacier’s selected bow", " · The stepped fitting seen from the painting angle.", look=True)
+            if preview else "<p>The bow close-up is unavailable in this checkout.</p>")
+    if (out / "media/r252-glacier-bow.glb").is_file():
+        body += f'<p><a class="look" href="{escape(proof["viewer"], quote=True)}">Rotate the working Glacier</a></p>'
+    body += '<p><a href="#h252">Revisit the round 252 bow trial</a></p>'
+    section += decide.info_thread(
+        "aquila-direction-r253-selection", "You chose “Use the bow fitting” in the report.",
+        body, short="Selected bow", follows="aquila-direction-r252-working-bow")
+    section += decide.whats_next(
+        "aquila-direction-r253-next", "The bow review is closed. Further ship work waits for your direction.",
+        short="Glacier art", follows="aquila-direction-r252-next")
+    return page.entry(253, "Glacier’s approved bow fitting", section, when="2026-11-28")
+
+
+def ship_glacier_whole_review_proposal(out, bow, whole):
+    dx, dy = whole["bay"]["port"]["offset_px"]
+    section = decide.recap(
+        "I’d compare the whole Glacier with the original painting, starting at the lit port doorway.",
+        [("Working ship", "The approved model brings the turned arch, seven larger stern outlets and hanging bow fitting together."),
+         ("Earlier ship", "Glacier 216 shows the hull before those changes."),
+         ("Doorway", "Its center matched the painted mark in the earlier check."),
+         ("Port drawing", f"That same center sat about {dx:.0f} pixels right and {-dy:.0f} pixels high against the port drawing."),
+         ("Result", "Show the biggest remaining difference at ship scale and whether it warrants an edit.")],
+        dict(did="Checked the latest whole-ship picture and the earlier doorway comparison.",
+             why="The arch, stern and bow were approved in separate reviews.",
+             working="Both models and the original artwork are available locally.",
+             not_working="The two reference views disagree about the doorway center.",
+             next="With your approval, compare both ships from the painting angle, port and stern."))
+    body = ""
+    for source, filename, label, caption in (
+        (bow["boards"]["whole"], "r252-glacier-bow-whole.webp", "Glacier at ship scale",
+         " · The painting is at upper left. The model you chose is at upper right."),
+        ({"path": "Assets/ShipConcepts/glacier-arrival-profile-r216/glacier-tongue/doorway-comparison.webp"}, "r216-glacier-tongue-doorway.webp", "Earlier port doorway check",
+         " · Gold marks the drawn center. The lower right shows Glacier 216 from port."),
+    ):
+        pic = available_media(out, ROOT / source["path"], filename)
+        body += page.figure(pic, label, caption, look=True) if pic else f"<p>{label} unavailable in this checkout.</p>"
+    body += ("<p>Use the same camera for both hulls in each view.</p>"
+             "<p>Check the door against the nearby crossing and outer blade to see how the whole bay lines up.</p>")
+    section += decide.info_thread(
+        "aquila-direction-r254-glacier", "The port doorway gives the whole-ship comparison a clear place to start.",
+        body, short="Ship and doorway")
+    section += decide.question(
+        "aquila-direction-r254-whole-review", "Should I run the whole-ship Glacier comparison?",
+        [("compare", "Compare the whole ship"), ("hold", "Hold here")], short="Glacier comparison",
+        why="I’d check how the approved details fit together before choosing another edit.",
+        anchors_html='<p><a href="#i-aquila-direction-r254-glacier">See the ship and doorway</a></p>')
+    section += decide.whats_next(
+        "aquila-direction-r254-next", "If approved, return matched views and a recommendation on whether another edit would improve the ship.",
+        short="Matched views", follows="aquila-direction-r253-next")
+    return page.entry(254, "Glacier at ship scale", section, when="2026-11-28")
+
+
+def ship_glacier_whole_review(out, proof):
+    bay = proof["bay"]
+    painting = bay["painting"]["surfaces"]
+    blocked = painting["Midship crossing"]
+    samples = sum(painting.values())
+    newly_clear = bay["painting"]["behind"]["counts"]["sky"] - painting["sky"]
+    port = bay["port"]["surfaces"]["Separate port blade"]
+    rear = bay["stern"]["surfaces"]
+    section = decide.recap(
+        "The middle crossing fills the painted gap beneath Glacier’s lit doorway. I’d test its shape on a local copy.",
+        [("Painting", f"The middle crossing covers {blocked} of {samples} marked sky pixels beneath the lit passage."),
+         ("Port", f"The outer blade covers all {port} marked sky pixels from the side."),
+         ("Stern", f"The rear crossing and blade cover {sum(rear.values())-rear['sky']} of {sum(rear.values())} sky marks between the bridges."),
+         ("Doorway", "Its center still matches the painting. From port it sits about 45 pixels right and 45 high."),
+         ("Working ship", "Sky shows through the arch from behind. All seven outlets show. Both crossings meet the hull and blade.")],
+        dict(did="Compared Glacier 216 and the working ship with the painting and two drawings.",
+             why="The arch, stern outlets and bow fitting were approved separately.",
+             working="The lit room and its glazed passage still show from the painting angle.",
+             not_working="The middle crossing cuts across the opening below the lit passage on both models.",
+             next="Test the middle crossing on a copy, keeping the doorway, blade and both crossing ends in place."))
+    body = ""
+    for key, filename, title, caption in (
+        ("whole", "r255-glacier-whole.webp", "Matched whole ships",
+         " · The artwork, earlier Glacier and working Glacier share one scale in each row."),
+        ("bay", "r255-glacier-bay.webp", "What blocks the open bay",
+         " · Gold marks drawn sky. Coral marks the ship. Teal marks open sky.")):
+        pic = available_media(out, ROOT / proof["boards"][key]["path"], filename)
+        body += page.figure(pic, title, caption, look=True) if pic else f"<p>{title} unavailable in this checkout.</p>"
+    bow = proof["rendered_alpha"]["painting"]
+    body += (f"<p>The bow fitting ends {abs(bow['working']['bow']['offset_px'])} pixels above its painted mark. "
+             f"The earlier bow ended {abs(bow['earlier']['bow']['offset_px'])} pixels high.</p>"
+             f"<p>Behind the middle crossing, {newly_clear} of its {blocked} blocked painting marks have clear sky.</p>"
+             "<p>Both saved formats agree. The rendered views differ from the mesh checks at one stern edge pixel.</p>")
+    section += decide.info_thread("aquila-direction-r255-glacier", "Both models show the same obstruction under the doorway.",
+                                  body, short="Matched views", follows="aquila-direction-r254-glacier")
+    section += decide.question(
+        "aquila-direction-r255-middle-crossing", "Should I test a reshaped middle crossing on a local copy of Glacier?",
+        [("trial", "Test the middle crossing"), ("hold", "Keep the current ship")], short="Middle crossing",
+        why="A trial would show how much of the painted gap can open while both ends stay attached.",
+        anchors_html='<p><a href="#i-aquila-direction-r255-glacier">See the marked gap</a></p>')
+    section += decide.whats_next(
+        "aquila-direction-r255-next", "If approved, compare the trial from all three views and recheck both crossing ends.",
+        short="Crossing trial", follows="aquila-direction-r254-next")
+    return page.entry(255, "The gap beneath Glacier’s doorway", section, when=proof["local_date"])
+
+
+def ship_glacier_crossing_trial(out, proof):
+    samples = proof["samples"]
+    gap = samples["painting"]
+    reserve = samples["held_out_painting"]
+    stern = samples["stern_below_lower_bridge"]
+    section = decide.recap(
+        "I’d use the raised crossing. It opens the gap beneath the lit doorway and keeps both ends attached.",
+        [("Painting", f"Sky shows at {gap['trial']['sky']} of {gap['marks']} marks. The straight crossing left {gap['working']['sky']} clear."),
+         ("Doorway", "The passage windows, lamps and recessed hall stay visible."),
+         ("Port", "The outer blade still covers all 69 marks beside the passage."),
+         ("Stern", "More sky shows below the lower bridge. The span drops about 50 degrees near the blade."),
+         ("Mounts", "The reshaped span meets the original straight ends at the hull and blade.")],
+        dict(did="Raised, narrowed and bent the middle span on a copy of the working ship.",
+             why="The straight crossing hid sky beneath the doorway in the painting.",
+             working="The arch, seven stern outlets and hanging bow fitting keep their shapes.",
+             not_working="The bent span still covers one marked spot beneath the painted doorway.",
+             next="Choose which crossing to keep for future Glacier art."))
+    body = ""
+    for key, name, label, caption in (
+        ("close", "r256-glacier-crossing-close.webp", "Doorway and crossings from three angles",
+         " · Compare the drawing, the straight crossing and the raised span across each row."),
+        ("whole", "r256-glacier-crossing-whole.webp", "The crossing at ship scale",
+         " · The stern row shows where the span turns down toward the blade."),
+    ):
+        pic = available_media(out, ROOT / proof["boards"][key]["path"], name)
+        body += page.figure(pic, label, caption, look=True) if pic else f"<p>{label} unavailable in this checkout.</p>"
+    body += table(["Sky marks held back from fitting", "Straight crossing", "Raised crossing"], [
+        (label, f"{data['working']['sky']} of {data['marks']}", f"{data['trial']['sky']} of {data['marks']}")
+        for label, data in (("Around the painted doorway", reserve), ("Below the lower bridge from stern", stern))])
+    body += (f"<p>Around the doorway, the raised span uncovered {reserve['newly_clear']} marks "
+             f"and covered {reserve['newly_covered']} previously clear marks.</p>"
+             "<p>The Blender scene and exported model put the bend 0.61 metres from the doorway frame.</p>")
+    section += decide.info_thread(
+        "aquila-direction-r256-crossing", "The wider sky check also favors the raised crossing.",
+        body, short="Compare the three views", follows="aquila-direction-r255-glacier")
+    qid = "aquila-direction-r256-working-crossing"
+    model = available_media(out, ROOT / proof["exchange"]["path"], "r256-glacier-crossing.glb")
+    gallery = available_media(out, ROOT / proof["boards"]["gallery"]["path"], "r256-glacier-crossing-gallery.webp")
+    trial_link = (f'<a class="look" href="{escape(proof["viewer"], quote=True)}">Rotate the raised crossing</a>'
+                  if model and gallery else "Available on the review workstation")
+    parent_link = ('<a href="hull-review.html?ship=glacier-tongue&amp;round=216&amp;reference=bow-fitting">Rotate the working Glacier</a>'
+                   if (out / "media/r252-glacier-bow.glb").is_file() else "Available on the review workstation")
+    choices = table(["Model", "Your choice"], [
+        (trial_link, decide.pick(qid, "raised", "Use the raised crossing", mode="single", mine=True)),
+        (parent_link, decide.pick(qid, "straight", "Keep the straight crossing", mode="single"))])
+    section += decide.question(
+        qid, "Should the raised crossing become part of the working Glacier?", [], short="Working crossing",
+        why="I recommend the raised span because the doorway reads closer to the painting.",
+        anchors_html='<p><a href="#i-aquila-direction-r256-crossing">See the matched views</a></p>' + choices)
+    section += decide.whats_next(
+        "aquila-direction-r256-next", "Glacier 252 keeps its straight crossing until you choose.",
+        short="Working Glacier", follows="aquila-direction-r255-next")
+    return page.entry(proof["round"], "Glacier’s raised middle crossing", section, when=proof["local_date"])
+
+
+def ship_glacier_crossing_choice(out, proof):
+    gap = proof["samples"]["painting"]
+    section = decide.recap(
+        "You chose the raised middle crossing for the working Glacier.",
+        [("Doorway", f"Sky shows at {gap['trial']['sky']} of {gap['marks']} painted marks, up from {gap['working']['sky']}."),
+         ("Mounts", "Both straight ends meet their original sockets."),
+         ("Port", "The outer blade still hides the marked gap from this side."),
+         ("Stern", "The span drops about 50 degrees near the blade."),
+         ("Hull", "This Glacier carries the turned arch, seven larger stern outlets and the hanging bow fitting.")],
+        dict(did="Recorded your chat approval and updated the working model link.",
+             why="Future art passes need to start from the crossing you selected.",
+             working="The lifted span leaves clear sky beneath the lit doorway.",
+             not_working="One marked spot beneath the painted doorway still falls on the crossing.",
+             next="Use the raised crossing when Glacier art resumes."))
+    views = available_media(out, ROOT / proof["boards"]["close"]["path"], "r256-glacier-crossing-close.webp")
+    body = (page.figure(views, "The crossing from three angles", " · Your selected span is in the right column.", look=True)
+            if views else "<p>The three views are unavailable in this checkout.</p>")
+    if (out / "media/r256-glacier-crossing.glb").is_file():
+        body += f'<p><a class="look" href="{escape(proof["viewer"], quote=True)}">Rotate the working Glacier</a></p>'
+    section += decide.info_thread(
+        "aquila-direction-r257-selection", "The Blender scene and rotating model match the files you reviewed in round 256.",
+        body, short="Selected crossing", follows="aquila-direction-r256-working-crossing")
+    section += decide.whats_next(
+        "aquila-direction-r257-next", "The crossing review is closed. Further Glacier work waits for your direction.",
+        short="Working Glacier", follows="aquila-direction-r256-next")
+    return page.entry(257, "Glacier’s approved middle crossing", section, when="2026-11-29")
+
+
+def ship_glacier_port_blade(out, proof):
+    rendered = proof["rendered"]
+    stern = proof["registration"]["lower_stern"]
+    section = decide.recap(
+        "I’d keep Glacier’s current blade. Both trial shapes lose part of its outline in another view.",
+        [("Port", "Lowering the blade opens all 69 marked spots beneath the doorway."),
+         ("Painting", "The lowered blade hooks downward and covers 60 previously clear spots."),
+         ("Overhead", "Moving the blade inward leaves a deep notch along its outer edge."),
+         ("Camera", "Aligning the port doorway still leaves the gap blocked and moves the bow fitting farther from its mark."),
+         ("Stern", "The main hull fills all 105 marked spots below the outlets.")],
+        dict(did="Tested a camera shift and two blade shapes on local copies.",
+             why="The blade fills a gap that shows open sky in the port drawing.",
+             working="Both trials kept the blade tip and both crossing mounts in place.",
+             not_working="The lowered shape misses the painting. The inward bend misses the overhead drawing.",
+             next="I’d test the underside around midships, where the hull blocks sky beneath the stern outlets."))
+    body = ""
+    for key, title, caption in (
+        ("profile", "Lowered blade from port and the painting angle", " · The hook shows most clearly in the lower right."),
+        ("inset", "Inward bend from port and overhead", " · The lower crosses mark the blade’s outer edge in each view."),
+        ("registration", "Aligning the doorway", " · The crosses track the same bow fitting as the view moves."),
+        ("stern", "Where the stern view meets the underside", " · Teal dots on the side view locate those surfaces along the hull."),
+    ):
+        image = available_media(out, ROOT / proof["boards"][key]["path"], f"r258-glacier-{key}.webp")
+        body += page.figure(image, title, caption, look=True) if image else f"<p>{title} unavailable in this checkout.</p>"
+    body += table(["Blade", "Open port marks out of 69", "Open painting marks below blade out of 75"], [
+        (label, str(rendered[key]["port"]["clear_rendered"]), str(rendered[key]["under_blade"]["clear_rendered"]))
+        for key, label in (("working","Working"), ("profile","Lowered"), ("inset","Inset"))])
+    body += ("<p>At the last overhead mark, the working edge sits 15 pixels inside the drawing. The inset edge sits 89 pixels inside.</p>"
+             "<p>Both trials still show sky at 58 of 59 marks beneath the painted doorway.</p>")
+    low, high = stern["distance_from_stern_m"]
+    body += (f"<p>The marked hull surfaces sit {low:,.0f} to {high:,.0f} metres forward of the stern.</p>"
+             "<p>Looking past the main hull reveals sky at 103 spots. The forward bay wall covers the other two.</p>")
+    links = []
+    if (out / "media/r256-glacier-crossing.glb").is_file():
+        links.append(f'<a href="{escape(proof["parent"]["viewer"],quote=True)}">Rotate the working ship</a>')
+    for key, label in (("profile","lowered blade"), ("inset","inset blade")):
+        files = proof["models"][key]
+        model = available_media(out, ROOT / files["exchange"]["path"], f"r258-glacier-{key}.glb")
+        gallery = available_media(out, ROOT / files["gallery"]["path"], f"r258-glacier-{key}-gallery.webp")
+        if model and gallery:
+            links.append(f'<a href="{escape(files["viewer"],quote=True)}">Rotate the {label}</a>')
+    if links:
+        body += "<p>" + " · ".join(links) + "</p>"
+    section += decide.info_thread("aquila-direction-r258-blade", "The port drawing favors a lower blade than the painting does.",
+                                  body, short="Blade and hull comparisons", follows="aquila-direction-r257-selection")
+    section += decide.question(
+        "aquila-direction-r258-underside", "Should I test a shallower midship underside on a copy of Glacier?",
+        [("trial","Test the shallower underside"), ("keep","Keep the current underside")], short="Lower hull",
+        why="I’d test the shell beneath the ship while keeping the bow fitting and seven stern outlets fixed.",
+        anchors_html='<p><a href="#i-aquila-direction-r258-blade">See the marked hull and stern</a></p>')
+    section += decide.whats_next(
+        "aquila-direction-r258-next", "If approved, compare the underside from the painting angle, port and stern.",
+        short="Underside trial", follows="aquila-direction-r257-next")
+    return page.entry(proof["round"], "Glacier’s port blade and lower hull", section, when=proof["local_date"])
+
+
+def ship_glacier_stern_view(out, proof):
+    current = proof["models_compared"]["working"]
+    level, raised = current["level"], current["tilted"]
+    screen = proof["crossing_screen"]
+    section = decide.recap(
+        "Keep Glacier’s hull and raised crossing. A higher view explains the broad stern. I’d move on to Delta.",
+        [("Angle", f"From {raised['angle']}° above level, all {raised['lower_sky']['sky']} sky marks below the outlets clear the hull."),
+         ("Outline", f"Six separate checks put the lower edge about {raised['outlines']['held']['mean_error_px']:.0f} pixels from the drawing, down from {level['outlines']['held']['mean_error_px']:.0f}."),
+         ("Outlets", "All seven hubs stay visible. The center keel tip still sits 59 pixels high."),
+         ("Crossing", "The raised span keeps the painted doorway open. The earlier straight span leaves more sky between the stern bridges."),
+         ("Blade", "The lowered blade misses the painted edge. The inward bend leaves a notch overhead.")],
+        dict(did="Compared 29 stern angles while holding the ship’s scale and center outlet fixed.",
+             why="From directly astern, the hull hid sky that shows beneath the outlets in the drawing.",
+             working="The raised view matches the lower outline more closely across the ship.",
+             not_working="The painter’s exact camera angle remains unknown.",
+             next="With your approval, resume Delta’s port fitting and nearby roof, keeping all ten mounting contacts."))
+    body = ""
+    for key, title, caption in (
+        ("angle", "Glacier’s lower hull from two heights", " · Crosses in the lower row mark the six points saved for checking."),
+        ("crossing", "One crossing from the stern and the painting angle", " · Compare the gaps in the middle and right columns."),
+    ):
+        image = available_media(out, ROOT / proof["boards"][key]["path"], f"r259-glacier-{key}.webp")
+        body += page.figure(image, title, caption, look=True) if image else f"<p>{title} unavailable in this checkout.</p>"
+    pair = proof["rendered"]
+    body += table(["Open sky in the matched renders", "Straight crossing", "Raised crossing"], [
+        ("Under the painted doorway", f"{pair['straight']['painted_doorway_sky']} of 59", f"{pair['raised']['painted_doorway_sky']} of 59"),
+        ("Between bridges from 3.5° above level", f"{pair['straight']['bridge_sky']} of 84", f"{pair['raised']['bridge_sky']} of 84")])
+    body += ("<p>From directly astern, all 105 sightlines pass through hull even beyond the bow fitting.</p>"
+             "<p>Shaving the underside around midships would still leave hull in their way.</p>"
+             f"<p>I checked the higher view against {screen['considered']} earlier crossing shapes that fit their mounts.</p>"
+             f"<p>Keeping 58 painted marks open left at most {screen['limits']['58']['most_stern_sky']} stern marks open.</p>"
+             f"<p>Keeping at least 55 painted marks open allowed up to {screen['limits']['55']['most_stern_sky']} open stern marks.</p>"
+             "<p>The working Blender scene and export agree on hull edges, outlets and both stern gaps.</p>")
+    section += decide.info_thread(
+        "aquila-direction-r259-stern", "The same hull fits the drawn lower outline when viewed from slightly above.",
+        body, short="Stern angle and crossing", follows="aquila-direction-r258-underside")
+    section += decide.question(
+        "aquila-direction-r259-next-ship", "Should I move on to Delta’s port fitting and the roof beside it?",
+        [("delta", "Resume Delta 240"), ("glacier", "Revisit Glacier’s stern crossing")], short="Next ship",
+        why="I recommend Delta. Glacier’s approved crossing preserves the painted doorway, and the higher stern angle is an estimate.")
+    section += decide.whats_next(
+        "aquila-direction-r259-next", "Delta’s local study is ready for a fitting and roof check on its ten existing mounts.",
+        short="Delta fitting and roof", follows="aquila-direction-r258-next")
+    return page.entry(proof["round"], "Glacier’s stern angle and crossing", section, when=proof["local_date"])
+
+
+def spectator_camera(out, proof):
+    section = decide.recap(
+        "Pull back 3 km, or press G to leave the ship and fly the camera yourself.",
+        [("Watch from outside", "Press V from your seat. Scroll down to pull away, or up to move closer."),
+         ("Fly", "Press G, then use WASD. R rises and F descends."),
+         ("Look around", "Hold the right mouse button and drag, or use the arrow keys."),
+         ("Change speed", "Hold Shift to fly four times faster. Scroll the wheel to set your cruising speed."),
+         ("Attach again", "Click a visible ship to follow it. Home follows Peregrine. Tab follows the carrier. G restores your previous view.")],
+        dict(did="Added a detached camera to both carriers.",
+             why="You wanted to leave the flight, look around and pick a ship again.",
+             working="The camera held still while Peregrine carried its passenger home.",
+             not_working="Inside the hangar, walls and ceilings shorten the attached orbit.",
+             next="The Spectator Camera game window starts aboard Delta Tree."))
+    body = "<p>Ship selection worked on the moving shuttle, each carrier hull and all five parked craft aboard each carrier.</p>"
+    for key, title, caption in (
+        ("delta-ride-3000m", "Delta Tree at 3 km", "Distance measured from Peregrine during its survey."),
+        ("glacier-ride-3000m", "Glacier Tongue at 3 km", "The rider stays aboard at full zoom."),
+        ("delta-spectator-free", "Flying beside Peregrine", "The camera can move while the shuttle follows its course."),
+        ("glacier-spectator-berth", "Following a parked research craft", "The observer stays at their station aboard Glacier Tongue."),
+    ):
+        src = available_media(out, ROOT / proof["camera"]["frames"][key + ".png"]["path"], f"r286-{key}.png")
+        body += page.figure(src, title, " · " + caption, look=True) if src else f"<p>{title} unavailable in this checkout.</p>"
+    section += decide.info_thread("aquila-direction-r286-spectator", "Both carriers passed the zoom, free flight and ship selection checks.",
+                                  body, short="Camera views", follows="aquila-direction-r285-zoom")
+    section += decide.whats_next("aquila-direction-r286-next", "Press G at any point during the ride to try free flight.",
+                                 short="Try the controls", follows="aquila-direction-r285-next")
+    return page.entry(proof["round"], "Fly the camera and rejoin a ship", section, when=proof["local_date"])
+
+
+def shuttle_camera_zoom(out, proof):
+    section = decide.recap(
+        "Press V while riding Peregrine, then scroll down. You can now pull back to 1.2 km.",
+        [("Go outside", "Press V from your window seat while the shuttle flies."),
+         ("Zoom out", "Scroll down to pull back from 100 m to 1.2 km."),
+         ("See the difference", "The previous limit was 240 m. The new limit is five times farther."),
+         ("Come closer", "Scroll up for a closer look. C restores the starting distance and angle."),
+         ("Return to your seat", "Press V again to look through the shuttle window.")],
+        dict(did="Extended the range of the camera that follows Peregrine.",
+             why="You wanted to see more around the shuttle during flight.",
+             working="The camera tracked Peregrine at the full distance during flights from both carriers.",
+             not_working="Inside the hangar, the walls and roof limit how far the camera can move.",
+             next="The Wide Shuttle View game window is open on Delta Tree."))
+    body = "<p>Distances are measured from Peregrine. Each pair uses the same shuttle position, camera angle and lens.</p>"
+    for key, title, caption in (
+        ("delta-ride-240m", "Delta Tree flight, 240 m", " · The nearer view recreates the previous limit."),
+        ("delta-ride-1200m", "Delta Tree flight, 1.2 km", " · More of Delta’s hull fits beside Peregrine and the buoy."),
+        ("glacier-ride-240m", "Glacier Tongue flight, 240 m", " · The passenger stays aboard during the comparison."),
+        ("glacier-ride-1200m", "Glacier Tongue flight, 1.2 km", " · Peregrine stays in the middle of the view."),
+    ):
+        src = available_media(out, ROOT / proof["camera"]["frames"][key + ".png"]["path"], f"r285-{key}.png")
+        body += page.figure(src, title, caption, look=True) if src else f"<p>{title} unavailable in this checkout.</p>"
+    section += decide.info_thread("aquila-direction-r285-zoom", "The shuttle camera reached 1.2 km on both flights.",
+                                  body, short="Compare both distances", follows="aquila-direction-r284-upright")
+    section += decide.whats_next("aquila-direction-r285-next", "The longer zoom is ready in the open game.",
+                                 short="Ready to fly", follows="aquila-direction-r284-next")
+    return page.entry(proof["round"], "Five times farther from the shuttle", section, when=proof["local_date"])
+
+
+def upright_observer_camera(out, proof):
+    section = decide.recap(
+        "Turn left or right as far as you like. The horizon stays level, even when you look up.",
+        [("Look around", "Move the mouse or hold an arrow key. You can keep turning past the back of your seat."),
+         ("Look up or down", "Tilt reaches 85° in either direction. You can still turn sideways there."),
+         ("Stop", "Release the arrow or stop moving the mouse. Your turn stops immediately."),
+         ("Face forward", "Press C in the window seat to face forward again."),
+         ("Watch from outside", "Press V from your seat to follow Peregrine. Tab shows the whole carrier.")],
+        dict(did="Kept horizontal turns continuous and removed camera roll.",
+             why="You wanted to look around while keeping your bearings.",
+             working="All seven views stayed upright through repeated turns on Delta Tree and Glacier Tongue.",
+             not_working="The previous camera banked when you turned after looking up.",
+             next="The updated Windows game is open on Delta Tree."))
+    body = "<p>The first pair shows the same mouse movement and right turn from Delta’s window seat.</p>"
+    frames = proof["camera"]["frames"]
+    for source, filename, title, caption in (
+        (proof["comparison"]["previous_side_view"], "before-delta-seat-side", "Before", " · The window frame leans after the turn."),
+        (frames["delta-seat-side.png"], "delta-seat-side", "With the upright camera", " · You can see the roof while the camera stays upright."),
+        (frames["delta-seat-past-aft.png"], "delta-seat-past-aft", "225° around the seat", " · Keep turning left past the seatback to see the other side."),
+        (frames["glacier-carrier-below.png"], "glacier-carrier-below", "Under Glacier Tongue", " · The carrier stays in view during a steep upward look."),
+    ):
+        src = available_media(out, ROOT / source["path"], f"r284-{filename}.png")
+        body += page.figure(src, title, caption, look=True) if src else f"<p>{title} unavailable in this checkout.</p>"
+    section += decide.info_thread("aquila-direction-r284-upright", "A tilted view used to bank as you turned sideways.",
+                                  body, short="Before and after", follows="aquila-direction-r283-rotation")
+    section += decide.whats_next("aquila-direction-r284-next", "The camera is ready in the open game. No decision needed.",
+                                 short="Ready to play", follows="aquila-direction-r283-next")
+    return page.entry(proof["round"], "Turn all the way around and stay upright", section, when=proof["local_date"])
+
+
+def full_observer_rotation(out, proof):
+    section = decide.recap(
+        "From your window seat, you can look straight behind you and keep turning.",
+        [("Turn", "Move the mouse or hold an arrow key. You can also turn straight through the top or bottom."),
+         ("Roll", "Hold Q or E to roll the horizon in either direction."),
+         ("Get level", "Press C to restore the starting angle and zoom."),
+         ("Follow Peregrine", "Press V in your seat to orbit the shuttle as it flies."),
+         ("See the carrier", "Press Tab to orbit the whole ship. Press it again to return.")],
+        dict(did="Removed the turning limits from all seven observer views on each ship.",
+             why="You wanted to see what happens behind, above and below you while the ship flies itself.",
+             working="Both ships passed two full turns each way in every view. Peregrine returned to both carriers.",
+             not_working="The seat frame and canopy are visible when you look aft.",
+             next="The Windows game is open on Delta Tree."))
+    body = "<p>The first two views share one seat. Look past the frame to see the opposite hangar wall.</p>"
+    for key, title, caption in (
+        ("delta-seat-forward", "Facing the berth sign", " · Delta Tree, before turning."),
+        ("delta-seat-aft", "Looking directly behind the seat", " · A half turn brings the seatback and rear hangar wall into view."),
+        ("glacier-follow-wide", "Watching Peregrine outside", " · The observer stayed on Glacier’s deck while the shuttle reached the buoy."),
+        ("glacier-carrier-below", "Looking up at Glacier Tongue", " · The underside comes into view as you orbit beneath the carrier."),
+    ):
+        src = available_media(out, ROOT / proof["camera"]["frames"][key + ".png"]["path"], f"r283-{key}.png")
+        body += page.figure(src, title, caption, look=True) if src else f"<p>{title} unavailable in this checkout.</p>"
+    section += decide.info_thread("aquila-direction-r283-rotation", "The camera passes through a full circle without snapping back.",
+                                 body, short="Aft and underside views", follows="aquila-direction-r282-cameras")
+    section += decide.whats_next("aquila-direction-r283-next", "No decision needed. Press N in the game to try Glacier Tongue.",
+                                 short="Try the other carrier", follows="aquila-direction-r282-next")
+    return page.entry(proof["round"], "Full rotation from the observer seat", section, when=proof["local_date"])
+
+
+def carrier_observer_cameras(out, proof):
+    section = decide.recap(
+        "You can turn in your seat, orbit Peregrine in flight, or follow it while standing aboard either carrier.",
+        [("Look", "Move the mouse or hold the arrow keys to turn and tilt."),
+         ("Zoom", "Scroll to see more detail. In orbit, scrolling moves the camera closer or farther away."),
+         ("Change view", "Press V in your seat to orbit Peregrine. From the hangar floor, V first opens the overlook."),
+         ("Find your bearings", "Press C to recenter. On the hangar floor, it faces berth 01."),
+         ("See the carrier", "Press Tab to orbit the carrier. Press it again to return to your previous view.")],
+        dict(did="Added observer controls to the passenger seat, hangar overlook and moving shuttle camera.",
+             why="Watching a flight should give you a choice of angles.",
+             working="Both carriers completed the survey while the camera moved. Manual flight passed separately.",
+             not_working="This Windows playtest follows Peregrine. The five other craft on each deck stay parked.",
+             next="The Observer Cameras window is open for an optional flight."))
+    body = ("<p>From the hangar overlook, press V again to follow Peregrine outside. Another press returns to your feet.</p>"
+            "<p>You can also follow from Delta’s command bridge or Glacier’s lift lobby. Your character stays there.</p>")
+    for key, title, caption in (
+        ("delta-seat-side", "Turning from Delta’s window seat", " · The passenger looks sideways across the hangar."),
+        ("delta-follow-wide", "Following from Delta’s deck", " · The camera has travelled outside with Peregrine."),
+        ("delta-follow-close", "Closing in on Peregrine", " · The same observer zooms closer from the same deck position."),
+        ("glacier-ride-orbit", "Riding away from Glacier Tongue", " · The passenger looks back toward the carrier from outside the shuttle."),
+        ("glacier-deck-overlook", "Glacier’s hangar overlook", " · The camera turns and zooms from its perch inside the bay."),
+    ):
+        src = available_media(out, ROOT / proof["camera"]["frames"][key + ".png"]["path"], f"r282-{key}.png")
+        body += page.figure(src, title, caption, look=True) if src else f"<p>{title} unavailable in this checkout.</p>"
+    section += decide.info_thread("aquila-direction-r282-cameras", "The shuttle kept flying while I changed views on both carriers.",
+                                 body, short="Views from both carriers", follows="aquila-direction-r281-survey")
+    section += decide.whats_next("aquila-direction-r282-next", "When a second craft flies, I’d let you choose which one to follow.",
+                                 short="Choosing a craft", follows="aquila-direction-r281-next")
+    return page.entry(proof["round"], "Observer cameras on both carriers", section, when=proof["local_date"])
+
+
+def passenger_survey_review(out, proof):
+    section = decide.recap(
+        "Peregrine now flies its survey and parks itself on both carriers. You can ride along or watch from the deck.",
+        [("Boarding", "You start at a window seat on Delta Tree. Boarding lasts 12 seconds."),
+         ("Survey", "The shuttle stops 480 metres beyond the side doors and measures its distance to a buoy."),
+         ("Return", "Peregrine comes back through the same doors, parks at berth 01 and lowers the ramp."),
+         ("Deck view", "Press F while parked to step onto the marked spot. Press F there to board again."),
+         ("Other carrier", "Press N to start aboard Glacier Tongue. Press R to replay boarding on your current ship.")],
+        dict(did="Flew one trip from the window and one from the deck on each carrier.",
+             why="You wanted returning spacecraft to land while the player watches.",
+             working="All four trips finished without flight input. The separate manual flight and crew checks also passed.",
+             not_working="The other five craft on each carrier stay parked.",
+             next="The Windows game is open for an optional ride."))
+    body = "<p>Both gates opened fully before the shuttle crossed and closed while it sampled the buoy.</p>"
+    for key, title, caption in (
+        ("delta-seat-survey", "Delta Tree · At the buoy", " · The window faces the instrument during the range reading."),
+        ("delta-deck-return", "Delta Tree · Return from the deck", " · Peregrine comes through the open side doors."),
+        ("glacier-seat-return", "Glacier Tongue · Coming home", " · The passenger faces the opening gate in Glacier’s recessed bay."),
+        ("glacier-deck-parked", "Glacier Tongue · Back at berth 01", " · The shuttle rests across from the marked boarding spot."),
+    ):
+        frame = proof["passenger"]["frames"][key + ".png"]
+        image = available_media(out, ROOT / frame["path"], f"r281-{key}.png")
+        body += page.figure(image, title, caption, look=True) if image else f"<p>{title} unavailable in this checkout.</p>"
+    section += decide.info_thread("aquila-direction-r281-survey", "Four flights reached the buoy and returned to the same berth.",
+                                 body, short="Passenger and deck views", follows="aquila-direction-r280-build")
+    section += decide.whats_next("aquila-direction-r281-next", "No controls needed to ride. Use the mouse to look around from your seat.",
+                                 short="Try the flight", follows="aquila-direction-r280-next")
+    return page.entry(proof["round"], "Ride Peregrine or watch it return", section, when=proof["local_date"])
+
+
+def passenger_flight_proposal():
+    section = decide.recap(
+        "Next, send Peregrine on a short survey flight that you can watch or ride.",
+        [("Departure", "Peregrine leaves its berth and flies through the side doors."),
+         ("Return", "It comes back through the same opening and lands inside."),
+         ("Parking", "The shuttle parks at berth 01 and lowers its ramp."),
+         ("Passenger", "You can ride the whole trip without steering or pressing the landing button."),
+         ("Observer", "The same trip should run when you stay on the hangar deck.")],
+        dict(did="Checked which parts of the trip already work.",
+             why="Both hangar layouts are approved. The next question is how the trip feels as a passenger.",
+             working="The doors respond to an approaching shuttle, and the landing sequence lowers the ramp.",
+             not_working="The current shuttle still needs a pilot to steer and request landing.",
+             next="Start with Delta Tree, then verify the same route on Glacier Tongue."))
+    section += decide.info_thread("aquila-direction-r280-baseline", "The previous flight check supplied the pilot commands.",
+                                 "<p>Keep that check for the hidden manual controls. Test the passenger trip separately with no flight input.</p>",
+                                 short="What the current build proves", follows="aquila-direction-r278-ride")
+    section += decide.question("aquila-direction-r280-build", "Should I build this automatic flight and test it on both carriers?",
+                              [("build", "Build the ride-along (my recommendation)"), ("hold", "Hold here")],
+                              short="Start the passenger flight",
+                              why="One shuttle and one berth give us a complete trip to judge before adding more traffic.")
+    section += decide.whats_next("aquila-direction-r280-next", "A go-ahead covers both carrier checks and the hidden manual controls.",
+                                 short="Scope of the flight test", follows="aquila-direction-r279-next")
+    return page.entry(280, "Peregrine’s first automatic survey flight", section, when="2026-11-29")
+
+
+def carrier_hangar_approval():
+    section = decide.recap(
+        "Glacier Tongue looks good to you. Both hangar layouts are accepted.",
+        [("Delta Tree", "Your flight settled the hangar size."),
+         ("Glacier Tongue", "The storage wing follows the recessed side bay."),
+         ("Entry", "Spacecraft land and park inside each hull."),
+         ("Player role", "Players will watch or ride along by default."),
+         ("Flight controls", "Manual flight stays available for testing.")],
+        dict(did="Recorded your feedback on Glacier.",
+             why="You saw the other hangar after trying Delta.",
+             working="Both carriers passed the earlier flight and crew checks.",
+             not_working="Automatic passenger flights are still future work.",
+             next="The hangar review is complete."))
+    section += decide.info_thread("aquila-direction-r279-approval", "Glacier’s current hangar is the accepted layout.",
+                                 "<p>You said <q>Okay, I think that looks good.</q></p>", short="Glacier feedback")
+    section += decide.whats_next("aquila-direction-r279-next", "No further hangar test needed.",
+                                 short="Review complete", follows="aquila-direction-r278-next")
+    return page.entry(279, "Both carrier hangars accepted", section, when="2026-11-29")
+
+
+def glacier_hangar_playtest(proof):
+    section = decide.recap(
+        "Glacier Tongue is open at its side doors. Your Delta test settled the hangar size.",
+        [("Window", "Select Aquila - Glacier Tongue to return to this flight."),
+         ("Approach", "Hold W along the centerline until berth 01 offers to land."),
+         ("Land", "Release W and tap F once."),
+         ("Walk", "When the ramp lowers, hold W to walk onto the deck."),
+         ("Glacier’s layout", "The storage wing bends around the recessed port bay.")],
+        dict(did="Opened Glacier in its own game window.",
+             why="You asked to try the other carrier after testing Delta.",
+             working="Both ships passed the earlier flight and crew checks.",
+             not_working="Passenger flights still need automatic return and parking.",
+             next="Glacier is ready for an optional comparison."))
+    body = "<p>Craft leave on missions, return through the side doors, land and park themselves.</p>"
+    body += "<p>Keep manual controls hidden and testable. Showing them to players later stays optional.</p>"
+    section += decide.info_thread("aquila-direction-r278-ride", "Players watch or ride along by default.", body,
+                                 short="First-release flight direction", follows="aquila-direction-r277-storage")
+    section += decide.whats_next("aquila-direction-r278-next", "This playtest uses manual flight so you can inspect Glacier at your own pace.",
+                                 short="Glacier hands-on", follows="aquila-direction-r277-next")
+    return page.entry(proof["round"], "Glacier Tongue is ready to try", section, when=proof["local_date"])
+
+
+def carrier_hangar_review(out, proof):
+    ships = proof["ships"]
+    section = decide.recap(
+        "Both hangars now cover more than one fifth of the whole ship seen from below.",
+        [("Storage", "Five survey, escort and support craft share each deck with Peregrine’s landing berth."),
+         ("Delta Tree", "The hall widens toward the bow, clear of the stern engines."),
+         ("Glacier Tongue", "The outboard wall steps around the recessed service bay."),
+         ("Side entrance", "Both doors open 84 metres wide and 32 metres high."),
+         ("Ceilings", "Headroom varies from 23 to 35 metres on Delta and 22 to 34 metres on Glacier.")],
+        dict(did="Shaped each hangar to its own lower hull.",
+             why="Spacecraft enter through the side and need room to park and turn inside.",
+             working="The full shuttle flew in, taxied 280 metres along each deck, landed and flew out.",
+             not_working="The five parked craft remain scenery in this playtest.",
+             next="The Windows game opens at Delta’s side doors."))
+    rows = [(s["name"], f'{s["hangar_m2"]:,.1f} m²', f'{s["section_share_pct"]:.1f}%',
+             f'{s["whole_underside_share_pct"]:.1f}%') for s in ships.values()]
+    fit = table(["Ship", "Hangar floor", "Hull at floor height", "Whole underside"], rows)
+    fit += "<p>Gold marks the flight deck. The two cuts cross the storage wing and the side entrance.</p>"
+    for key, ship in ships.items():
+        name = key.lower()
+        drawing = available_media(out, ROOT / ship["figure"]["path"], f"r277-{name}-sections.png")
+        if drawing:
+            fit += page.figure(drawing, ship["name"], " · Deck plan and hull cross-sections", look=True)
+    section += decide.info_thread("aquila-direction-r277-fit", "Both decks fit inside the existing exterior.",
+                                 fit, short="Plans and cross-sections", follows="aquila-direction-r276-area")
+    inside = "<p>The rear airlock reaches Delta’s branch junction and Glacier’s lift lobby.</p>"
+    for key, ship in ships.items():
+        name = key.lower()
+        photo = available_media(out, ROOT / proof["frames"][f"{name}-storage.png"]["path"],
+                                f"r277-{name}-storage.png")
+        if photo:
+            inside += page.figure(photo, ship["name"], " · Looking down the hangar from the forward end", look=True)
+    section += decide.info_thread("aquila-direction-r277-storage", "The inboard row leaves room for spacecraft to taxi.",
+                                 inside, short="Inside both carriers")
+    section += decide.whats_next("aquila-direction-r277-next",
+                                 "Hold W to enter. Press F at berth 01 to land. V shows the deck on foot. N changes ships.",
+                                 short="Explore either hangar", follows="aquila-direction-r276-next")
+    return page.entry(277, "Carrier hangars inside both hulls", section, when=proof["local_date"])
+
+
+def lower_hangar_area(out, proof):
+    ships = proof["ships"]
+    delta, glacier = ships["Delta"], ships["Glacier"]
+    floor = f'{proof["hangar_floor_m2"]:,.0f}'
+    section = decide.recap(
+        f'At hangar height, the bay covers about {delta["section_share_pct"]:.0f}% of Delta Tree and {glacier["section_share_pct"]:.0f}% of Glacier Tongue.',
+        [("Floor", f"Each ship has {floor} square metres of hangar floor."),
+         ("Entrance", "That area includes the narrow entrance lane and the wider parking floor."),
+         ("Delta Tree", "The hull covers about 341,000 square metres at hangar height."),
+         ("Glacier Tongue", "The hull covers about 255,000 square metres at hangar height."),
+         ("From below", "Against each ship’s full outline, the hangars cover 7.4% and 9.1%, respectively.")],
+        dict(did="Measured both ships at the height where Peregrine lands.",
+             why="Both ships share one hangar layout, but their lower hulls have different shapes.",
+             working="The plan shows where the hangar sits inside each ship.",
+             not_working="A complete floor plan for every lower compartment would be needed to measure usable room space.",
+             next="The current measurement answers the size question."))
+    rows = []
+    for ship in (delta, glacier):
+        sample = ship["samples"][-1]
+        rows.append((ship["label"],f'{sample["section_area_m2"]:,.0f} m²',f'About {ship["section_share_pct"]:.0f}%',
+                     f'{ship["whole_underside_share_pct"]:.1f}%'))
+    body = table(["Ship","Hull area at hangar height","Hangar share at that height","Hangar share of whole underside"],rows)
+    source = available_media(out,ROOT/proof["figure"],"r276-lower-hangar-area.png")
+    if source:
+        body += page.figure(source,"Hangar floor in gold"," · Both ships at the same scale",look=True)
+    else:
+        body += "<p>The local deck plan is unavailable.</p>"
+    section += decide.info_thread("aquila-direction-r276-area","Glacier’s narrower lower hull gives the same hangar a larger share.",
+                                  body,short="Hangar footprint")
+    section += decide.whats_next("aquila-direction-r276-next","No decision needed for this measurement.",
+                                 short="Current layout",follows="aquila-direction-r275-next")
+    return page.entry(276,"How much of each lower hull is hangar?",section,when=proof["local_date"])
+
+
+def lower_hangar_flight(out, proof):
+    section = decide.recap(
+        "Peregrine flies through the side doors and lands inside. Two parked ships flank its berth on the lower deck.",
+        [("Approach", "Hold W to fly toward the side doors. They open on approach."),
+         ("Land", "Follow the centerline to berth 01. Press F when the landing prompt appears."),
+         ("Explore", "Walk down the ramp. The rear airlock leads to Delta’s junction or Glacier’s lift lobby."),
+         ("Depart", "Return to the ramp and press F. Once Peregrine turns, hold W to fly out."),
+         ("Other ship", "Press N to try the same flight on the other ship.")],
+        dict(did="Moved landing and storage inside both hulls.",
+             why="You described a side opening into a wide lower hangar.",
+             working="Both ships passed the flight, landing, crew walk and departure checks in the Windows game.",
+             not_working="How the doors and hangar feel from the pilot’s seat still needs your eye.",
+             next="The game starts outside Delta Tree, lined up with the hangar doors."))
+    body = ("<p>The side opening measures 84 metres across. Peregrine spans 64 metres.</p>"
+            "<p>The doors stayed open while the shuttle crossed. They closed once its tail cleared.</p>")
+    for ship, title in (("delta", "Delta Tree"), ("glacier", "Glacier Tongue")):
+        for view, caption in (("open", "Flying toward the open doors"), ("storage", "Parked ships inside the lower hangar")):
+            filename = f"{ship}-{view}.png"
+            src = available_media(out, ROOT / proof["frames"][filename]["path"], "r275-" + filename)
+            if src:
+                body += page.figure(src, title, " · " + caption, look=True)
+            else:
+                body += f"<p>{title} · {caption}. Local capture unavailable.</p>"
+    section += decide.info_thread("aquila-direction-r275-flight", "Peregrine landed 137 metres inside each hull.",
+                                  body, short="Lower hangar and side doors")
+    section += decide.whats_next("aquila-direction-r275-next", "In the game, hold W until the landing prompt appears.",
+                                 info="<p>In flight, V switches cameras. On foot, V shows all three berths.</p>",
+                                 short="Fly into the hangar", follows="aquila-direction-r274-next")
+    return page.entry(275, "Fly into the lower hangar", section, when=proof["local_date"])
+
+
+def reviewed_boarding_playtest(proof):
+    section = decide.recap(
+        "Delta Tree opened at Peregrine’s ramp. You’re testing how boarding feels and whether the pieces meet cleanly.",
+        [("Move", "Use WASD to walk and the mouse to look around."),
+         ("Delta Tree", "Go through Arrivals 06 and the branch airlock to Junction 01. Walk back to the shuttle."),
+         ("Glacier Tongue", "Press N to switch ships. Follow Airlock 01 to the two lift doors, then return."),
+         ("Inspect the dock", "Press Tab for the exterior, then V for the berth. Press Tab again to walk."),
+         ("What to flag", "Look for a blocked step, a gap under the ramp or metal sticking through the floor.")],
+        dict(did="Started the separate Windows game directly.",
+             why="The chat link showed the launcher script when you clicked it.",
+             working="Delta loaded and its game window responded.",
+             not_working="Your own walk on each ship is the remaining check.",
+             next="Start down the shuttle ramp on Delta Tree."))
+    section += decide.info_thread("aquila-direction-r274-open", "The boarding game opened in its own window.",
+                                  "<p>Both saved journals matched at startup. The controls are yours.</p>",
+                                  short="Game launch")
+    section += decide.request("aquila-direction-r274-walk", "Try boarding both ships from the shuttle ramp.",
+                              info="<p>If something looks wrong or stops you, tell me which ship and where it happened.</p>",
+                              short="Try the boarding routes")
+    section += decide.whats_next("aquila-direction-r274-next", "Your walk will show how the ramp and doorway feel at player height.",
+                                 short="Check the walk", follows="aquila-direction-r273-next")
+    return page.entry(274, "Try boarding both ships", section, when=proof["local_date"])
+
+
+def reviewed_boarding_walk(out, proof):
+    section = decide.recap(
+        "Peregrine cleared both docks. The crew reached Delta’s junction and Glacier’s lifts, then walked back aboard.",
+        [("Delta Tree", "The round arrivals hall meets the port opening at the branch airlock."),
+         ("Glacier Tongue", "Airlock 01 leads from the port landing to both lift doors."),
+         ("Shuttle", "Its full wingspan cleared arrival and departure at three positions across each approach."),
+         ("Openings", "Each ship has two airlock frames. All four measured 2.8 metres wide and 3 metres high."),
+         ("Expedition", "Both saved journals matched after the test.")],
+        dict(did="Built and ran both reviewed exteriors in a separate Windows boarding test.",
+             why="The clean ships needed a real landing and a walk through their doors.",
+             working="The game registered both arrivals. The walker returned to Peregrine on both ships.",
+             not_working="Combat mounts on the new exteriors still need a separate fitting pass.",
+             next="The boarding test is ready to play."))
+    body = '<p>Your approval came through chat. The game moved its walker using floor collision and path following.</p>'
+    section += ('<nav aria-label="Rotating ship models"><p>'
+                '<a class="look" href="hull-review.html?ship=delta-tree&amp;round=223&amp;reference=clean-finish">Rotate Delta Tree</a> · '
+                '<a class="look" href="hull-review.html?ship=glacier-tongue&amp;round=216&amp;reference=smooth-deck&amp;pairRound=270">'
+                'Rotate Glacier Tongue</a></p></nav>')
+    body += '<table><thead><tr><th>Ship</th><th>Ramp to destination</th><th>Deck beyond each wingtip</th></tr></thead><tbody>'
+    for ship, title in (("delta", "Delta Tree"), ("glacier", "Glacier Tongue")):
+        row = proof["walks"][ship]
+        margins = row["wing_margins_m"]
+        body += (f'<tr><td>{title}</td><td>{row["outbound_m"]:.1f} m</td>'
+                 f'<td>{margins[0]:.1f} m and {margins[1]:.1f} m</td></tr>')
+    body += '</tbody></table>'
+    body += ('<p>Moving Delta’s dock six metres outward cleared two fittings from the junction. '
+             'Glacier’s landing now supports both sides of the airlock.</p>')
+    for ship, title, destination in (("delta", "Delta Tree", "Junction 01"), ("glacier", "Glacier Tongue", "Lift lobby")):
+        for view, caption in (("berth", "Peregrine at its dock"), ("airlock", "Approaching the airlock"),
+                              ("destination", destination)):
+            filename = f"{ship}-{view}.png"
+            src = available_media(out, ROOT / proof["frames"][filename]["path"], "r273-" + filename)
+            if src:
+                body += page.figure(src, title, " · " + caption, look=view=="berth")
+            else:
+                body += f"<p>{title} · {caption}. This local capture is unavailable.</p>"
+    section += decide.info_thread("aquila-direction-r273-walks", "Both crew routes passed in the packaged Windows game.",
+                                  body, short="Docks and crew routes")
+    launch = page.copy_block("Windows launcher", str(ROOT / proof["launcher"]), "r273-play-boarding")
+    launch += '<p>Press <kbd>Win + R</kbd>, paste the path and press <kbd>Enter</kbd>.</p>'
+    launch += '<p>Use <kbd>WASD</kbd> to walk, <kbd>N</kbd> to switch ships and <kbd>Tab</kbd> to view the exterior.</p>'
+    section += decide.whats_next("aquila-direction-r273-next", "Delta Tree opens first at Peregrine’s ramp.",
+                                 info=launch, short="Play the boarding test", follows="aquila-direction-r272-next")
+    return page.entry(273, "Boarding Delta Tree and Glacier Tongue", section, when=proof["local_date"])
+
+
+def ship_boarding_recommendation(check):
+    delta = check["ships"]["delta-tree"]
+    glacier = check["ships"]["glacier-tongue"]
+    section = decide.recap(
+        "I recommend a separate local boarding test with the reviewed exteriors, starting with Delta Tree.",
+        [("Delta first", "Line up Peregrine’s ramp with the docking platform and check the walk through the branch airlock."),
+         ("Glacier second", "Check shuttle clearance in the port bay and walk from the ramp to the lifts."),
+         ("Playable hulls", "The Windows build uses the earlier ship models."),
+         ("Attachment points", "Each playable hull has 34 named points. Neither art export includes those names."),
+         ("Finish", "Use the exterior textures you reviewed.")],
+        dict(did="Compared the two reviewed models with the hull files used to build the playable ships.",
+             why="Good-looking entrances still need a walkable connection to the shuttle.",
+             working="Both clean exteriors rotate in the viewer.",
+             not_working="Boarding with these exteriors has yet to be tested.",
+             next="With your approval, fit and test Delta first, then Glacier."))
+    links = [("Rotate Delta Tree", delta["viewer"]), ("Rotate Glacier Tongue", glacier["viewer"] + "&pairRound=270")]
+    anchors = [f'<a class="look" href="{escape(url, quote=True)}">{label}</a>' for label, url in links]
+    section += '<nav aria-label="Rotating ship models"><p>' + ' &nbsp; · &nbsp; '.join(anchors) + '</p></nav>'
+    section += decide.info_thread(
+        "aquila-direction-r272-markers", "The game reads named positions from each playable hull.",
+        "<p>Delta supplies a docking point. Glacier supplies a bridge point. Both supply thirty mount points and three fitting points.</p>",
+        short="What the file check found")
+    section += decide.question(
+        "aquila-direction-r272-boarding", "May I build and run a separate local boarding test with both reviewed exteriors?",
+        [("test", "Build and run the boarding test"), ("hold", "Hold at the exterior review")],
+        short="Playable boarding test",
+        why="A test copy lets us check both boarding routes before changing the main game.")
+    section += decide.whats_next(
+        "aquila-direction-r272-next", "The first walk would take Peregrine’s crew through Delta’s branch airlock to the junction.",
+        short="Walk the boarding route", follows="aquila-direction-r271-next")
+    return page.entry(272, "Test boarding with the reviewed ships", section, when=check["local_date"])
+
+
+def delta_texture_approval(proof):
+    section = decide.recap(
+        "Delta Tree’s clean exterior textures are approved.",
+        [("Plating", "Warm ivory covers the branching foredeck."),
+         ("Courtyards", "Fine bronze lines sit flush with the slate floors."),
+         ("Engines", "Satin collars frame the amber outlets."),
+         ("Earlier finish", "The previous Delta opens at the same courtyard angle."),
+         ("Review", "The texture review is complete.")],
+        dict(did="Recorded your approval of Delta’s new textures.",
+             why="You liked the cleaner finish on the rotating model.",
+             working="Both ships are available in the viewer.",
+             not_working="No texture issue is open.",
+             next="Keep this finish as Delta’s reference."))
+    links = [("Rotate Delta Tree", proof["viewer"]), ("Rotate Glacier Tongue", proof["glacier_viewer"]),
+             ("Compare the earlier Delta", proof["parent_focus"])]
+    anchors = [f'<a class="look" href="{escape(url, quote=True)}">{label}</a>' for label, url in links]
+    section += '<nav aria-label="Rotating ship models"><p>' + ' &nbsp; · &nbsp; '.join(anchors) + '</p></nav>'
+    section += decide.info_thread("aquila-direction-r271-finish", "Delta’s working finish is the one you reviewed.",
+                                  "<p>Your note in chat ended with <q>those textures look good.</q></p>",
+                                  short="Texture approval")
+    section += decide.whats_next("aquila-direction-r271-next", "This texture pass is complete.",
+                                 short="Review complete", follows="aquila-direction-r270-next")
+    return page.entry(271, "Delta Tree’s texture approval", section, when="2026-11-29")
+
+
+def delta_clean_exterior_review(out, proof):
+    section = decide.recap(
+        "Delta Tree has fresh ivory plating, clean slate courtyards and satin engine collars.",
+        [("Foredeck", "The silver branches keep their bronze edges. Fine seams sit flush with the slate floor."),
+         ("Station covers", "Each of the twelve antenna stations has its own fitted service ring."),
+         ("Stern", "The engine collars have a clean finish around the six amber outlets."),
+         ("Lights", "The passenger windows and engine lights keep their original materials."),
+         ("Earlier Delta", "Both finishes open at the same courtyard angle.")],
+        dict(did="Refinished the branches, courtyard floors, station covers, engine housings and lower plating.",
+             why="The old finish repeated dirt and scratches across large metal panels.",
+             working="Delta and Glacier both rotate beside their original paintings.",
+             not_working="Delta’s stern remains narrower than its separate rear drawing.",
+             next="Open the whole ship or compare the two courtyard finishes."))
+    for record, suffix in ((proof["model"]["exchange"], ".glb"), (proof["gallery"], "-gallery.webp"),
+                           (proof["source_detail"], "-source.webp"), (proof["detail_camera"], "-detail.json")):
+        available_media(out, ROOT / record["path"], "r270-delta-tree" + suffix)
+
+    def link(key, title):
+        return f'<a class="look" href="{escape(proof[key], quote=True)}">{title}</a>'
+
+    section += ('<nav aria-label="Rotating ship models"><p>' + link("viewer", "Rotate Delta Tree")
+                + ' &nbsp; · &nbsp; ' + link("close_up", "Inspect Delta’s foredeck") + ' &nbsp; · &nbsp; '
+                + link("glacier_viewer", "Rotate Glacier Tongue") + '</p></nav>')
+    body = '<p>' + link("parent_focus", "Compare the earlier Delta at the same angle") + '</p>'
+    for key, title, caption in (
+        ("whole", "Original painting and both finishes", "Compare the warm hull plating and the dark wells between the branches."),
+        ("details", "Courtyard and stern", "Follow the bronze trim to each station. Compare the collars around the six outlets."),
+        ("lighting", "Station covers and lighting", "The bottom pair shows the same courtyard after the lights turn.")):
+        src = available_media(out, ROOT / proof[key]["path"], "r270-delta-" + key + ".webp")
+        if src:
+            body += page.figure(src, title, " · " + caption, look=True)
+    section += decide.info_thread("aquila-direction-r270-clean", "Inspect the new finish from both sides.", body,
+                                  short="Clean Delta exterior")
+    section += decide.whats_next("aquila-direction-r270-next", "The whole ship opens beside the original painting.",
+                                 short="Review both ships", follows="aquila-direction-r269-next")
+    return page.entry(270, "Delta Tree’s clean finish", section, when=proof["local_date"])
+
+
+def glacier_upper_deck_review(out, proof):
+    section = decide.recap(
+        "Glacier’s mast deck now has a smooth satin finish. The two blocky marks beside the domes are gone.",
+        [("Mast deck", "A weathered metal texture put the dark speckles under the arch."),
+         ("Two shoulder patches", "Part of an older deck poked up through the port armor."),
+         ("Silver and blue", "The upper shoulders follow the broad bands in the overhead drawing."),
+         ("Lighting", "The marked deck stays smooth when the lights turn."),
+         ("Nearby fittings", "The three survey domes and both arch sockets keep their mounts.")],
+        dict(did="Refinished the mast deck, tucked the exposed lining under the hull and smoothed the shoulder plates.",
+             why="The arrows picked out two different faults on the same upper surface.",
+             working="Both versions open at the marked angle for comparison.",
+             not_working="The camera angle is estimated from the masts, dome pedestals and arch feet.",
+             next="Rotate the upper deck to inspect the finish."))
+    for record, suffix in ((proof["model"]["exchange"], ".glb"), (proof["gallery"], "-gallery.webp"),
+                           (proof["source_detail"], "-source.png"), (proof["detail_camera"], "-detail.json")):
+        available_media(out, ROOT / record["path"], "r269-glacier-tongue" + suffix)
+    def link(key, title):
+        return f'<a class="look" href="{escape(proof[key], quote=True)}">{title}</a>'
+    section += ('<nav aria-label="Rotating ship models"><p>' + link("close_up", "Rotate Glacier’s upper deck")
+                + ' &nbsp; · &nbsp; ' + link("viewer", "Rotate whole Glacier") + ' &nbsp; · &nbsp; '
+                + link("delta_viewer", "Rotate Delta Tree") + '</p></nav>')
+    body = '<p>' + link("parent_focus", "Compare the earlier Glacier at this angle") + '</p>'
+    for key, title, caption in (
+        ("board", "Your marked view and both models", "Follow the shoulder beside the domes and the silver deck below the arch."),
+        ("angles", "Overhead drawing, opposite quarter and turned lights", "The last two panels use the same lighting and camera.")):
+        src = available_media(out, ROOT / proof[key]["path"], "r269-glacier-" + key + ".webp")
+        if src:
+            body += page.figure(src, title, " · " + caption, look=True)
+    section += decide.info_thread("aquila-direction-r269-finish", "Inspect the reported spots from both sides.", body,
+                                  short="Deck finish and shoulder armor")
+    section += decide.whats_next("aquila-direction-r269-next", "The viewer opens above the three marked spots.",
+                                 short="Rotating upper deck", follows="aquila-direction-r268-next")
+    return page.entry(269, "Glacier Tongue’s upper deck", section, when=proof["local_date"])
+
+
+def whole_ship_viewers(delta, glacier):
+    section = decide.recap(
+        "Choose either ship to rotate it beside its original painting.",
+        [("Delta Tree", "The foredeck includes the courtyard fix you approved."),
+         ("Glacier Tongue", "The latest exterior includes its silver arch and blue starboard armor."),
+         ("Switch ships", "Select a ship’s name above the model."),
+         ("Orbit", "Drag the model to see the far side. Scroll or pinch to zoom."),
+         ("Reset", "Gallery angle returns you to the painted viewpoint.")],
+        dict(did="Linked both whole ships from the same viewer.",
+             why="The earlier link opened inside Delta’s courtyard.",
+             working="Each ship opens beside its own painting.",
+             not_working="The painting shows one angle per ship.",
+             next="Compare the outlines, then rotate to inspect anything that catches your eye."))
+    links = [('Rotate Delta Tree', delta["viewer"]),
+             ('Rotate Glacier Tongue', glacier["viewer"] + f'&pairRound={delta["round"]}')]
+    anchors = [f'<a class="look" href="{escape(url, quote=True)}">{title}</a>' for title, url in links]
+    section += '<nav aria-label="Rotating ship models"><p>' + ' &nbsp; · &nbsp; '.join(anchors) + '</p></nav>'
+    section += decide.info_thread("aquila-direction-r268-viewers", "Compare the two working hulls.",
+                                  "<p>Plain gray makes the hull edges easier to see as you turn each ship.</p>",
+                                  short="View controls")
+    section += decide.whats_next("aquila-direction-r268-next", "Both hulls are ready for your visual review.",
+                                 short="Whole-ship comparison", follows="aquila-direction-r267-next")
+    return page.entry(268, "Rotate Delta Tree and Glacier Tongue", section, when="2026-11-29")
+
+
+def ship_delta_courtyard_review(out, proof):
+    section = decide.recap(
+        "The bronze strips that crossed Delta’s silver frame are gone.",
+        [("Your screenshot", "The two antenna tips locate this courtyard between the second and third starboard stations."),
+         ("Both sides", "Nine strips ran across each bank. Some ended in midair. Others cut through a wall."),
+         ("The floor", "Removing the strips exposed the slate plating and fine bronze seams already beneath them."),
+         ("The frame", "All twelve silver branches and the station spars keep their shapes."),
+         ("Earlier check", "The previous review checked the ship’s outline and missed these ends inside the courtyards.")],
+        dict(did="Removed all eighteen strips and the three feet under one port strip.",
+             why="The overhead drawing shows shallow seams inside a continuous branching frame.",
+             working="The same courtyard stays clear when viewed from the opposite direction.",
+             not_working="Jake’s original camera was estimated from visible landmarks.",
+             next="Keep this Delta for exterior review."))
+    for record, suffix in ((proof["model"]["exchange"], ".glb"), (proof["gallery"], "-gallery.webp"),
+                           (proof["source_detail"], "-source.png"), (proof["detail_camera"], "-detail.json")):
+        available_media(out, ROOT / record["path"], "r267-delta-tree" + suffix)
+    def link(field, title):
+        return f'<a class="look" href="{escape(proof[field], quote=True)}">{title}</a>'
+    section += ('<nav aria-label="Rotating ship models"><p>' + link("close_up", "Rotate the repaired courtyard")
+                + ' &nbsp; · &nbsp; ' + link("viewer", "Rotate the whole ship") + '</p></nav>')
+    body = '<p>' + link("parent_focus", "Rotate the earlier Delta at this angle") + '</p>'
+    for field, caption, detail in (
+        ("board", "Your view, before and after", "Follow the silver wall between the two round stations."),
+        ("sides", "Overhead drawing and three model views", "The port and starboard wells retain their plated floors.")):
+        src = available_media(out, ROOT / proof[field]["path"], "r267-delta-" + field + ".webp")
+        if src:
+            body += page.figure(src, caption, " · " + detail, look=True)
+    body += "<p>Both model files retain the other 213 meshes. All ten bow mounts and 44 station spar tips passed their checks.</p>"
+    section += decide.info_thread("aquila-direction-r267-courtyards", "Inspect the foredeck from both sides.", body,
+                                  short="Courtyard comparison")
+    section += decide.whats_next("aquila-direction-r267-next", "Delta’s viewer opens at the reported spot.",
+                                 short="Working Delta", follows="aquila-direction-r266-next")
+    return page.entry(267, "Delta Tree’s foredeck courtyards", section, when=proof["local_date"])
+
+
+def ship_surface_review(out, proof):
+    section = decide.recap(
+        "Delta’s lower plates now follow the belly. Glacier’s silver and blue armor follows the starboard drawing.",
+        [("Delta’s hull", "The old belly plates poked through the passenger decks. All 28 plates now sit below them."),
+         ("Delta’s finish", "Graphite panels and brushed returns replace the mottled metal around the cabin windows."),
+         ("Glacier’s finish", "Curved silver bands replace the stretched streaks on the far side."),
+         ("Glacier’s arch", "An inner frame joins all 23 armor sections to both sockets."),
+         ("Rotation", "Both ships passed 38 views, including straight underneath.")],
+        dict(did="Refitted Delta’s lower armor, anchored loose fittings and rebuilt both hull finishes.",
+             why="Side views exposed metal crossing Delta’s windows and stretched paint on Glacier’s starboard flank.",
+             working="Both hulls rotate with their new finishes. Both retain their earlier bridge, dome and exhaust fits.",
+             not_working="Fine aerials can disappear edge-on at low resolution. Some recessed trim remains separate inside both models.",
+             next="Keep this pair for exterior review."))
+    links = []
+    body = ""
+    for ship, name in (("delta-tree", "Delta Tree"), ("glacier-tongue", "Glacier Tongue")):
+        data = proof["ships"][ship]
+        for record, suffix in ((data["model"]["exchange"], ".glb"), (data["gallery"], "-gallery.webp"),
+                               (data["source_detail"], "-source.webp"), (data["detail_camera"], "-detail.json")):
+            available_media(out, ROOT / record["path"], f"r266-{ship}{suffix}")
+        links.append(f'<a class="look" href="{escape(data["viewer"], quote=True)}">Rotate {name}</a>')
+        title = "Delta’s lower hull" if ship == "delta-tree" else "Glacier’s starboard armor"
+        body += f'<p><a href="{escape(data["close_up"], quote=True)}">{title}</a> · '
+        body += f'<a href="{escape(data["parent_focus"], quote=True)}">Earlier {name} at this angle</a></p>'
+        figures = (("board", "comparison", "Drawing and surface close-ups",
+                    "Follow the lower edge of the lit windows." if ship == "delta-tree" else "Follow the silver bands under both lights."),
+                   ("whole", "whole", "Painting and low quarter view", "The earlier and current hulls share the same camera."),
+                   ("clay", "orbit", "Hull from 38 directions", "Angles show bearing and elevation in degrees. Plain light reveals the edges."))
+        for field, key, label_, caption in figures:
+            src = available_media(out, ROOT / data[field]["path"], f"r266-{ship}-{key}.webp")
+            if src:
+                body += page.figure(src, name + " · " + label_, " · " + caption, look=field == "board")
+    section += '<nav aria-label="Rotating ship models"><p>' + " &nbsp; · &nbsp; ".join(links) + "</p></nav>"
+    blocked = proof["window_totals"]
+    body += table(["What passed", "Result"], [
+        ("Delta’s plates against cabin panes and sills", f'{blocked["before"]:,} covered pixels before. {blocked["after"]} after. Six views.'),
+        ("Delta’s loose courtyard rib and three aerials", "Deck saddles and root collars meet the original fittings."),
+        ("Glacier’s closed side", "The painted bands matched better under both lights and from the low quarter."),
+        ("Glacier’s earlier doorway", "58 of 59 painted sky marks remain clear."),
+        ("Outer edges", "Four apparent breaks on Delta’s mast vanished at four times the resolution. Glacier showed no detached outline pieces.")])
+    body += "<p>The samples cover the exterior. Small lamps and recessed trim can still sit apart from the pressure hull.</p>"
+    section += decide.info_thread("aquila-direction-r266-surfaces", "Inspect both finishes and hull edges.", body,
+                                  short="Drawings, surfaces and rotation checks")
+    section += decide.whats_next("aquila-direction-r266-next", "Both working exteriors are ready to rotate.",
+                                short="Keep the current ships", follows="aquila-direction-r265-next")
+    return page.entry(266, "Hull textures and stray edges", section, when=proof["local_date"])
+
+
+def ship_dorsal_instruments(out, proof):
+    section = decide.recap(
+        "Delta now has two occupied bridge terraces. Glacier’s three survey domes have triangular panels and lit bases.",
+        [("Delta", "Two window bands show at every checked column in the port drawing."),
+         ("Decks", "Radial plates cover Delta’s roofs. Separate pedestals seat its dish mount and both nearby instruments."),
+         ("Glacier", "The main dome is broader. Segmented service plates and divided windows run beneath all three instruments."),
+         ("Earlier work", "Both ships retain their stern outlet spacing. Glacier keeps its painted doorway opening."),
+         ("Stopping point", "Turning Delta’s dish toward port costs part of its match to the painting.")],
+        dict(did="Rebuilt both instrument decks and compared their shapes from port, overhead and the original painting.",
+             why="Delta showed extra occupied tiers. Glacier’s domes lost their triangular seams and glowing bases at ship scale.",
+             working="The revised models rotate. The close-ups open the preceding model at the same angle.",
+             not_working="Glacier’s main dome sits higher than drawn from port. Delta’s dish shows its back from that view.",
+             next="Keep this pair as the working exterior models."))
+    links = []
+    body = ""
+    for ship, name in (("delta-tree", "Delta Tree"), ("glacier-tongue", "Glacier Tongue")):
+        data = proof["ships"][ship]
+        for record, suffix in ((data["model"]["exchange"], ".glb"), (data["gallery"], "-gallery.webp"),
+                               (data["source_detail"], "-source.webp"), (data["detail_camera"], "-detail.json")):
+            available_media(out, ROOT / record["path"], f"r265-{ship}{suffix}")
+        links.append(f'<a class="look" href="{escape(data["viewer"], quote=True)}">Rotate {name}</a>')
+        label = "Delta’s command terraces" if ship == "delta-tree" else "Glacier’s survey domes"
+        body += f'<p><a href="{escape(data["close_up"], quote=True)}">{label}</a> · '
+        body += f'<a href="{escape(data["parent_focus"], quote=True)}">Earlier {name} at this angle</a></p>'
+        src = available_media(out, ROOT / data["board"]["path"], f"r265-{ship}-comparison.webp")
+        if src:
+            caption = " · Follow the two window bands beneath the dish." if ship == "delta-tree" else " · Compare the dome edges and their seats."
+            body += page.figure(src, name + " across three views", caption, look=True)
+    section += '<nav aria-label="Rotating ship models"><p>' + " &nbsp; · &nbsp; ".join(links) + "</p></nav>"
+    delta = proof["delta_bands"]
+    glacier = proof["glacier_dome"]
+    rows = [("Delta’s bridge windows from port", *[f'{delta[s]["mean_px"]:.1f} pixels' for s in ("before", "after")])]
+    for key, label in (("overhead", "Glacier’s dome edge overhead"), ("port", "Glacier’s dome edge from port"),
+                       ("painting", "Glacier’s dome edge in the painting")):
+        rows.append((label, *[f'{glacier[s][key]:.1f} pixels' for s in ("before", "after")]))
+    body += table(["Average distance from the drawing", "Study 264", "Study 265"], rows)
+    body += "<p>One column set Delta’s window heights. Four other columns checked both bands.</p>"
+    body += "<p>Glacier’s port check counts missing outlines as misses. One marked column still falls beyond the dome.</p>"
+    body += "<p>The overhead drawing set Glacier’s ceramic shade. The painting and port drawing both confirmed it.</p>"
+    body += "<p>Delta’s best port-facing trial raised the painted rim error from 1.9 to 6.0 pixels at separate marks.</p>"
+    section += decide.info_thread("aquila-direction-r265-ships", "Compare the instrument decks with the drawings.",
+                                  body, short="Drawings and revised models")
+    section += decide.whats_next("aquila-direction-r265-next", "Both whole ships are ready to rotate.",
+                                 short="Working ship models", follows="aquila-direction-r264-next")
+    return page.entry(265, "Delta’s bridge and Glacier’s survey domes", section, when=proof["local_date"])
+
+
+def ship_stern_outlets(out, proof):
+    section = decide.recap(
+        "Both sterns match their drawings more closely. The existing artwork supplied the measurements.",
+        [("Delta", "Six exhausts now sit farther apart in fitted jackets, with recessed slots around each light."),
+         ("Glacier", "Seven outlets sit in a curved armor plate. The outer outlets fan around the fixed center."),
+         ("Mounts", "The outlet faces kept their shapes. Their inner mounting points stayed fixed."),
+         ("Light", "Three port lamps set Glacier’s vane brightness. The three opposite lamps confirmed the change."),
+         ("Research", "A rear drawing at the overhead drawing’s scale would help settle Delta’s overall width.")],
+        dict(did="Moved the outlet ends, shaped their armor and matched the lights to the original stern drawings.",
+             why="Changing camera angle and distance barely moved the outlet centers in either ship.",
+             working="Both ships rotate. Delta retains ten bow contacts. Glacier keeps the opening beneath its doorway.",
+             not_working="Delta still looks narrow from astern. Glacier’s forward belly shows around the outer stern steps.",
+             next="Keep these local versions for review. More general research can wait."))
+    links = []
+    body = ""
+    for ship, name in (("delta-tree", "Delta Tree"), ("glacier-tongue", "Glacier Tongue")):
+        data = proof["ships"][ship]
+        for record, suffix in ((data["model"]["exchange"], ".glb"), (data["gallery"], "-gallery.webp"),
+                               (data["source_detail"], "-source.webp"), (data["detail_camera"], "-detail.json")):
+            available_media(out, ROOT / record["path"], f"r264-{ship}{suffix}")
+        links.append(f'<a class="look" href="{escape(data["viewer"], quote=True)}">Rotate {name}</a>')
+        short = "Delta’s exhaust bank" if ship == "delta-tree" else "Glacier’s outlet armor"
+        body += f'<p><a href="{escape(data["close_up"], quote=True)}">{short}</a> · '
+        body += f'<a href="{escape(data["parent_focus"], quote=True)}">Earlier {name} at this angle</a></p>'
+        board = available_media(out, ROOT / data["board"]["path"], f"r264-{ship}-comparison.webp")
+        if board:
+            caption = " · Compare the jackets and recessed lights." if ship == "delta-tree" else " · Follow the silver armor around the amber outlets."
+            body += page.figure(board, name + " in three matched views", caption, look=True)
+    section += '<nav aria-label="Rotating ship models"><p>' + " &nbsp; · &nbsp; ".join(links) + "</p></nav>"
+    body += "<p>Four Delta outlets and three Glacier outlets were set aside to check the fit.</p>"
+    rows = []
+    for ship, name in (("delta-tree", "Delta Tree"), ("glacier-tongue", "Glacier Tongue")):
+        fit = proof["outlet_fit"][ship]
+        rows.append((name, f'{fit["mean_error"]["before"]["held_mean_px"]:.1f} pixels',
+                     f'{fit["best_camera_only"]:.1f} pixels', f'{fit["mean_error"]["after"]["held_mean_px"]:.1f} pixels'))
+    body += table(["Average distance from drawn centers", "Earlier model", "Best of fifteen cameras", "Revised model"], rows)
+    lights = proof["glacier_lamps"]
+    body += (f'<p>On Glacier’s three check lamps, vane brightness error fell from {100 * lights["before"]:.1f} '
+             f'to {100 * lights["after"]:.1f} percentage points relative to the core.</p>')
+    width = proof["delta_width"]["after"]
+    body += (f'<p>Delta spans {width["plan_percent"]:.1f}% of its overhead drawing. '
+             f'It spans {width["stern_percent"]:.1f}% of its stern drawing at matched vertical outlet spacing.</p>')
+    section += decide.info_thread("aquila-direction-r264-ships", "Inspect both revised sterns against the artwork.",
+                                  body, short="Outlet fit and original artwork")
+    section += decide.whats_next("aquila-direction-r264-next", "Both local ships are ready to rotate and compare.",
+                                 short="Working ship models", follows="aquila-direction-r263-next")
+    return page.entry(264, "The stern outlets on Delta and Glacier", section, when=proof["local_date"])
+
+
+def ship_lower_hulls(out, proof):
+    section = decide.recap(
+        "Delta’s round stations now sit on stepped decks. Glacier’s stern steps down to a narrow keel beneath its seven outlets.",
+        [("Delta", "Each of twelve flared supports meets its station roof and the deck below."),
+         ("Cabins", "Three stepped rows carry the warm window bands from Delta’s port drawing."),
+         ("Glacier", "Sixteen housings form the steps on either side of the keel."),
+         ("Doorway", "Moving the keel aft kept the opening visible from the painting’s angle."),
+         ("Rotate", "Both viewers open the finished hull. Their close-ups also show the earlier ship at the same angle.")],
+        dict(did="Built the station supports, side decks, lower stern housings and belly plates.",
+             why="The drawings show how the station roofs meet the hull and how the stern narrows below the outlets.",
+             working="Both local ships rotate. All ten Delta bow contacts and seven Glacier outlet mounts passed.",
+             not_working="Delta’s stern remains narrower than drawn. Glacier’s forward belly still shows behind the outer stern steps.",
+             next="Keep this pair as the working exterior studies."))
+    body = ""
+    links = []
+    for ship, name in (("delta-tree", "Delta Tree"), ("glacier-tongue", "Glacier Tongue")):
+        data = proof["ships"][ship]
+        for key, suffix in (("gallery", "-gallery.webp"), ("source_detail", "-source.webp"), ("detail_camera", "-detail.json")):
+            available_media(out, ROOT / data[key]["path"], "r263-" + ship + suffix)
+        available_media(out, ROOT / data["model"]["exchange"]["path"], "r263-" + ship + ".glb")
+        links.append(f'<a class="look" href="{escape(data["viewer"], quote=True)}">Rotate {name}</a>')
+        label = "Delta’s outer deck supports" if ship == "delta-tree" else "Glacier’s lower stern"
+        body += f'<p><a href="{escape(data["close_up"], quote=True)}">{label}</a> · '
+        body += f'<a href="{escape(data["parent_focus"], quote=True)}">Earlier {name} at this angle</a></p>'
+        src = available_media(out, ROOT / data["board"]["path"], f"r263-{ship}-comparison.webp")
+        if src:
+            caption = (" · Compare the rims, lit decks and underside." if ship == "delta-tree" else
+                       " · Follow the steps beneath the outlets to the keel tip.")
+            body += page.figure(src, name + " from port and below" if ship == "delta-tree" else name + " from astern and below",
+                                caption, look=True)
+    section += '<nav aria-label="Rotating ship models"><p>' + " &nbsp; · &nbsp; ".join(links) + "</p></nav>"
+    outline = proof["glacier_outline"]
+    width = proof["delta_width"]
+    lower = width["sampled_rows"][-1]
+    body += table(["Drawing comparison", "Study 262", "Study 263"], [
+        ("Delta stern width at matched engine spacing", f'{width["before"]["stern_percent"]:.1f}%', f'{width["after"]["stern_percent"]:.1f}%'),
+        ("Delta overhead width", f'{width["before"]["plan_percent"]:.1f}%', f'{width["after"]["plan_percent"]:.1f}%'),
+        ("Delta lower hull at the lowest measured row", *[f'{100 * lower[s] / lower["drawing_width"]:.1f}%' for s in ("before","after")]),
+        ("Average miss at three Glacier keel marks", *[f'{outline[s]["center"]["mean_error_px"]:.1f} pixels' for s in ("before","after")]),
+        ("Average miss at six separate stern marks", *[f'{outline[s]["held"]["mean_error_px"]:.1f} pixels' for s in ("before","after")]),
+        ("Average miss at four original stern guides", *[f'{outline[s]["fit"]["mean_error_px"]:.1f} pixels' for s in ("before","after")]),
+        ("Clear marks under Glacier’s doorway", "58 of 59", "58 of 59")])
+    body += "<p>Delta’s close-up uses the tilt of the drawn station rims. Both models use that same angle.</p>"
+    section += decide.info_thread("aquila-direction-r263-ships", "Compare the drawings with both models from the same viewpoints.",
+                                  body, short="Drawings and matched models")
+    section += decide.whats_next("aquila-direction-r263-next", "Exterior review complete. Both local models are ready to rotate.",
+                                 short="Working ship models", follows="aquila-direction-r262-next")
+    return page.entry(263, "Delta’s outer decks and Glacier’s lower stern", section, when=proof["local_date"])
+
+
+def ship_station_and_bridge_detail(out, proof):
+    fields = proof["glacier_fit"]["fields"]
+    width = proof["delta_width"]
+    section = decide.recap(
+        "Delta gained the paired spars on its station rims. More sky shows between Glacier’s bridges.",
+        [("Delta", "All 44 spar tips show from above across twelve round stations."),
+         ("Glacier", "The outer bridge span narrows before it reaches the blade."),
+         ("Windows", "Both bridges carry framed windows drawn from Glacier’s original stern view."),
+         ("Mounts", "Delta keeps all ten bow contacts. Glacier keeps its bridge sockets and seven outlet mounts."),
+         ("Compare", "Each rotating model has a close-up and a link to its previous version.")],
+        dict(did="Traced Delta’s spar tips and reshaped the outer part of Glacier’s middle bridge.",
+             why="The station rims missed their paired tips. The bridge hid part of the gap beside the blade.",
+             working="Both local models rotate. Their new close-ups share a camera with the corresponding drawing.",
+             not_working="Delta still looks narrow from behind. Glacier’s bridges still cross at a steeper angle than drawn.",
+             next="Delta’s outer deck supports and Glacier’s plating below the outlets have the most room for another pass."))
+    links = []
+    body = ""
+    for ship, name in (("delta-tree", "Delta Tree"), ("glacier-tongue", "Glacier Tongue")):
+        data = proof["ships"][ship]
+        for record, filename in ((data["model"]["exchange"], ".glb"), (data["gallery"], "-gallery.webp"),
+                                 (data["source_detail"], "-source.webp"), (data["detail_camera"], "-detail.json")):
+            available_media(out, ROOT / record["path"], "r262-" + ship + filename)
+        url = escape(data["viewer"], quote=True)
+        links.append(f'<a class="look" href="{url}">Rotate {name}</a>')
+        body += f'<p><a href="{url}&amp;view=working">Inspect {name} up close</a> · '
+        body += f'<a href="{escape(data["parent_viewer"], quote=True)}&amp;view=working">Compare study 261</a></p>'
+        src = available_media(out, ROOT / data["board"]["path"], f"r262-{ship}-comparison.webp")
+        if src:
+            caption = (" · The overhead drawing shows the paired tips. The stern still looks narrower."
+                       if ship == "delta-tree" else " · The drawing shows two flatter spans. The model keeps its doorway clear.")
+            body += page.figure(src, name + " from the drawing and both studies", caption, look=True)
+    section += '<nav aria-label="Rotating ship models"><p>' + " &nbsp; · &nbsp; ".join(links) + "</p></nav>"
+    body += table(["Comparison", "Study 261", "Study 262"], [
+        ("Delta stern width against the drawing", f'{width["before"]["stern_percent"]:.1f}%', f'{width["after"]["stern_percent"]:.1f}%'),
+        ("Sky between Glacier’s bridges", f'{fields["stern"]["before"]} of 84', f'{fields["stern"]["after"]} of 84'),
+        ("Separate rear samples with sky", f'{fields["reserve_stern"]["before"]} of 198', f'{fields["reserve_stern"]["after"]} of 198'),
+        ("Sky beneath the painted doorway", "58 of 59", "58 of 59")])
+    section += decide.info_thread("aquila-direction-r262-ships",
+        "The drawings and both model versions share the same close-up framing.",body,short="Drawings and both models")
+    section += decide.whats_next("aquila-direction-r262-next",
+        "Keep these local exterior studies for review. No decision is waiting.",
+        short="Local exterior review", follows="aquila-direction-r261-next")
+    return page.entry(262,"Delta’s station rims and Glacier’s bridges",section,when=proof["local_date"])
+
+
+def ship_paired_hull_finish(out, proof):
+    section = decide.recap(
+        "Delta’s branching deck now sweeps into six rear outlets. Glacier’s two windowed galleries follow its silver hull.",
+        [("Delta", "A curved shoulder joins the foredeck to the port entrance and the drive bank."),
+         ("Glacier", "Two low observation galleries frame the foredeck and survey domes."),
+         ("Stern", "Four long drive casings feed two circular outlets on each of Delta’s three tiers."),
+         ("Mounts", "Delta keeps ten bow contacts. Glacier keeps four bow contacts, both crossings and seven outlet mounts."),
+         ("Painting", "Glacier’s raised crossing leaves sky at 58 of 59 marks beneath the painted door.")],
+        dict(did="Refined both local studies through several passes against their paintings and drawings.",
+             why="Delta lacked a continuous deck shoulder. Glacier lacked the layered windows that give its bow depth.",
+             working="Both ships rotate. Each viewer links to its earlier study.",
+             not_working="Delta’s stern drawing shows a wider foredeck. Glacier’s rear bridge gap stays tighter than drawn.",
+             next="Keep these as the local art studies. No decision is waiting."))
+    body = ""
+    for ship, name, previous in (("delta-tree", "Delta Tree", 260), ("glacier-tongue", "Glacier Tongue", 256)):
+        data = proof["ships"][ship]
+        glb = available_media(out, ROOT / data["model"]["exchange"]["path"], f"r261-{ship}.glb")
+        gallery = available_media(out, ROOT / data["gallery"]["path"], f"r261-{ship}-gallery.webp")
+        if glb and gallery:
+            body += (f'<p><a class="look" href="{escape(data["viewer"], quote=True)}">Rotate {name}</a> · '
+                     f'<a href="{escape(data["parent_viewer"], quote=True)}">Compare study {previous}</a></p>')
+        captions = (("The shoulder now meets the rim above the port entrance.", "Four upper casings merge into six rear outlets.")
+                    if ship == "delta-tree" else
+                    ("The low window bands follow the bow and the dome deck.", "The original blade and both crossing mounts keep their places."))
+        for key, heading, caption in zip(("painting", "drawings"), ("Painting and both studies", "Overhead, port and stern"), captions):
+            title = name + " · " + heading
+            src = available_media(out, ROOT / data["boards"][key]["path"], f"r261-{ship}-{key}.webp")
+            body += page.figure(src, title, " · " + caption, look=True) if src else f"<p>{title} unavailable on this workstation.</p>"
+    quarter = available_media(out, ROOT / proof["rear_quarter"]["path"], "r261-rear-quarter.webp")
+    if quarter:
+        body += page.figure(quarter, "Both ships from the rear quarter", " · The same camera shows the old and new sterns.", look=True)
+    body += ("<p>Eight of ten painted marks land on Delta’s shoulder or Glacier’s galleries.</p>"
+             "<p>At 700 pixels wide, the other marks fall about four and six pixels from those parts.</p>")
+    checks = proof["delta_checks"]
+    errors = checks["mean_edge_error_px"]
+    body += (f"<p>Raising Delta’s outlets cut average side-view edge error from {errors['first']['all']:.1f} "
+             f"to {errors['current']['all']:.1f} pixels across eight columns.</p>"
+             f"<p>Delta spans {checks['overhead']['beam_percent']:.0f}% of the overhead width and "
+             f"{checks['independently_measured_stern_beam']['model_percent_of_drawing']:.0f}% of the stern width when the engine tiers align.</p>")
+    body += table(["Ship", "Deliberate compromise"], [
+        ("Delta Tree", "Matching the stern tiers leaves the foredeck narrower than drawn. The roofs keep their overhead positions."),
+        ("Glacier Tongue", "Keeping the painted doorway open leaves sky at 20 of 84 marks between the stern bridges.")])
+    section += decide.info_thread("aquila-direction-r261-ships",
+        "Both ships now carry their main painted shapes around to the stern.", body, short="Two rotatable ship studies")
+    section += decide.whats_next("aquila-direction-r261-next",
+        "Use these local studies as the exterior art references for Delta Tree and Glacier Tongue.",
+        short="Local ship art ready", follows="aquila-direction-r260-next")
+    return page.entry(proof["round"], "Delta Tree and Glacier Tongue at ship scale", section, when=proof["local_date"])
+
+
+def ship_delta_port_roof(out, proof):
+    checks = proof["two_format_checks"]
+    trials = {r["forward_m"]: r for r in proof["fitting_options"]}
+    positions = {move: row["views"] for move, row in trials.items()}
+    plates = len(checks["face_height_m"])
+    contacts = sum(checks["seated_points"].values())
+    opposite = proof["adjacent"]["bow_roofs"]["Starboard"]
+    section = decide.recap(
+        f"Delta’s first port roof now has {plates} brass inserts. I kept the fitting in place after testing its position.",
+        [("Roof", "The overhead drawing gives each insert its position. The painting shows a similar warm finish."),
+         ("Fitting", "Moving forward improved the spacing in the painting and worsened the match from port."),
+         ("Mounts", f"Both original feet keep all {contacts} deck contacts."),
+         ("Opposite roof", "Its center hides behind the far fitting from the bow. Part of its disk still shows."),
+         ("Walkway", "At the last marked strip, the near roof and its post cover 41 of 51 painted tile positions.")],
+        dict(did="Compared eleven fore-and-aft positions and modeled the roof detail on a copy of Delta 240.",
+             why="The port fitting overlaps the cabin, and the roof lacked the warm marks in the drawing.",
+             working="Both saved model formats show the new plates at all twelve traced positions.",
+             not_working="The fitting still sits too close to the cabin in the painting view.",
+             next="Use Delta 260 as the local starting point for further foredeck art."))
+    exchange = available_media(out, ROOT / proof["model"]["exchange"]["path"], "r260-delta-roof.glb")
+    gallery = available_media(out, ROOT / proof["gallery"]["path"], "r260-delta-gallery.webp")
+    body = ""
+    if exchange and gallery:
+        body += f'<p><a class="look" href="{escape(proof["viewer"], quote=True)}">Rotate Delta 260</a>'
+        if (out / "media/r240-delta-foredeck.glb").is_file():
+            body += f' · <a href="{escape(proof["parent_viewer"], quote=True)}">Compare Delta 240</a>'
+        body += "</p>"
+    for key, title, caption in (
+        ("roof", "The first port roof before and after", " · The plan identifies the roof. Its match to the painted disk is uncertain."),
+        ("placement", "The fitting against the hatch and roof", " · The roof aligns closely from port when measured from the fitting."),
+        ("whole", "Whole ship and forward roof visibility", " · The near and far fittings cover different portions of their roofs."),
+    ):
+        src = available_media(out, ROOT / proof["boards"][key]["path"], f"r260-delta-{key}.webp")
+        body += page.figure(src, title, caption, look=True) if src else f"<p>{title} unavailable on this workstation.</p>"
+    body += table(["Fitting position", "Painted roof spacing error", "Painted hatch spacing error", "Port roof spacing error", "Overhead center error"], [
+        (label, f"{positions[dx]['painting']['relative_error']['roof']:.2f} px",
+         f"{positions[dx]['painting']['relative_error']['hatch']:.2f} px",
+         f"{positions[dx]['port']['relative_error']['roof']:.2f} px", f"{positions[dx]['overhead']['absolute_error']:.2f} px")
+        for dx, label in ((0, "Original seat and housing"), (12, "Upper housing 12 metres forward"), (-24, "Upper housing 24 metres aft"))])
+    body += (f"<p>At the original position, the fitting covers {len(trials[0]['overlap_x_at_side_row_388'])} pixels across one marked cabin row from port.</p>"
+             "<p>Both feet keep their original 49 lower vertices. The roof retains its branch, post and outrigger connections.</p>"
+             "<p>I used brushed brass for the warm marks. The drawing leaves their material open.</p>"
+             f"<p>From the bow, {opposite['own_surfaces']} of {opposite['silhouette']:,} pixels of the far disk show around its fitting.</p>"
+             "<p>Looking past the near roof and post reveals floor tile at only 15 of the final 51 painting marks.</p>")
+    section += decide.info_thread(
+        "aquila-direction-r260-delta", "Delta 260 adds the roof detail and keeps the fitting’s overhead alignment.",
+        body, short="Delta roof and fitting", follows="aquila-direction-r259-next-ship")
+    section += decide.whats_next(
+        "aquila-direction-r260-next", "Use the revised roof for local art. The covered courtyard strip remains open for a broader foredeck pass.",
+        short="Working Delta study", follows="aquila-direction-r259-next")
+    return page.entry(proof["round"], "Delta’s port fitting and roof", section, when=proof["local_date"])
+
+
 def ship_glacier_review_wrap(out, study, receipt):
     section = decide.recap(
         "Glacier’s seven-view study reached the main branch. The survey arch is the first candidate for a Blender edit.",
@@ -8986,6 +10604,123 @@ def main(output):
             receipt = json.loads(glacier_wrap.read_bytes())
             (out / "glacier-review-restart.txt").write_bytes((ROOT / receipt["restart_prompt"]).read_bytes())
             rounds = ship_glacier_review_wrap(out, glacier_study, receipt) + rounds
+    arch_trial = ROOT / "Docs/Testing/research-battleship-glacier-diagonal-arch.json"
+    if arch_trial.is_file():
+        arch_study = json.loads(arch_trial.read_bytes())
+        rounds = ship_glacier_arch_trial(out, arch_study) + rounds
+        rounds = ship_glacier_arch_choice(out, arch_study) + rounds
+    stern_study = ROOT / "Docs/Testing/research-battleship-glacier-stern-collars.json"
+    if stern_study.is_file():
+        stern = json.loads(stern_study.read_bytes())
+        rounds = ship_glacier_stern_collars(out, stern) + rounds
+        rounds = ship_glacier_stern_choice(out, stern) + rounds
+        rounds = ship_glacier_stern_size_proposal(out, stern) + rounds
+    size_study = ROOT / "Docs/Testing/research-battleship-glacier-stern-size.json"
+    if size_study.is_file():
+        size = json.loads(size_study.read_bytes())
+        rounds = ship_glacier_stern_size_result(out, size) + rounds
+    # These review choices are closed. Their signed-off decisions survive private inbox retention.
+    decisions = (HERE / "DECISIONS.md").read_text(encoding="utf-8")
+    bow_study = ROOT / "Docs/Testing/research-battleship-glacier-bow-fitting.json"
+    bow = json.loads(bow_study.read_bytes()) if bow_study.is_file() else None
+    if size_study.is_file() and "## Round 250 adopted Glacier’s larger outlet faces" in decisions:
+        rounds = ship_glacier_stern_size_choice(out, size) + rounds
+        if bow:
+            rounds = ship_glacier_lower_bow_proposal(out, size, bow) + rounds
+    if bow:
+        rounds = ship_glacier_bow_trial(out, bow) + rounds
+        if "## Round 253 adopted Glacier’s hanging bow fitting" in decisions:
+            rounds = ship_glacier_bow_choice(out, bow) + rounds
+            whole_ship = ROOT / "Docs/Testing/research-battleship-glacier-whole-review.json"
+            if whole_ship.is_file():
+                whole = json.loads(whole_ship.read_bytes())
+                rounds = ship_glacier_whole_review_proposal(out, bow, whole) + rounds
+                rounds = ship_glacier_whole_review(out, whole) + rounds
+                crossing_trial = ROOT / "Docs/Testing/research-battleship-glacier-middle-crossing.json"
+                if crossing_trial.is_file():
+                    crossing = json.loads(crossing_trial.read_bytes())
+                    rounds = ship_glacier_crossing_trial(out, crossing) + rounds
+                    rounds = ship_glacier_crossing_choice(out, crossing) + rounds
+                    port_blade = ROOT / "Docs/Testing/research-battleship-glacier-port-blade.json"
+                    if port_blade.is_file():
+                        rounds = ship_glacier_port_blade(out, json.loads(port_blade.read_bytes())) + rounds
+                        stern_view = ROOT / "Docs/Testing/research-battleship-glacier-stern-view.json"
+                        if stern_view.is_file():
+                            rounds = ship_glacier_stern_view(out, json.loads(stern_view.read_bytes())) + rounds
+    delta_roof = ROOT / "Docs/Testing/research-battleship-delta-port-roof.json"
+    if delta_roof.is_file():
+        rounds = ship_delta_port_roof(out, json.loads(delta_roof.read_bytes())) + rounds
+    paired_hulls = ROOT / "Docs/Testing/research-battleship-paired-hulls.json"
+    if paired_hulls.is_file():
+        rounds = ship_paired_hull_finish(out, json.loads(paired_hulls.read_bytes())) + rounds
+    stern_detail = ROOT / "Docs/Testing/research-battleship-stern-detail.json"
+    if stern_detail.is_file():
+        rounds = ship_station_and_bridge_detail(out, json.loads(stern_detail.read_bytes())) + rounds
+    lower_hulls = ROOT / "Docs/Testing/research-battleship-lower-hulls.json"
+    if lower_hulls.is_file():
+        rounds = ship_lower_hulls(out, json.loads(lower_hulls.read_bytes())) + rounds
+    stern_outlets = ROOT / "Docs/Testing/research-battleship-stern-outlets.json"
+    if stern_outlets.is_file():
+        rounds = ship_stern_outlets(out, json.loads(stern_outlets.read_bytes())) + rounds
+    dorsal_instruments = ROOT / "Docs/Testing/research-battleship-dorsal-instruments.json"
+    if dorsal_instruments.is_file():
+        rounds = ship_dorsal_instruments(out, json.loads(dorsal_instruments.read_bytes())) + rounds
+    hull_surfaces = ROOT / "Docs/Testing/research-battleship-hull-surface-review.json"
+    if hull_surfaces.is_file():
+        rounds = ship_surface_review(out, json.loads(hull_surfaces.read_bytes())) + rounds
+    delta_courtyard = ROOT / "Docs/Testing/research-battleship-delta-courtyard-cleanup.json"
+    if delta_courtyard.is_file():
+        delta = json.loads(delta_courtyard.read_bytes())
+        rounds = ship_delta_courtyard_review(out, delta) + rounds
+        if hull_surfaces.is_file():
+            glacier = json.loads(hull_surfaces.read_bytes())["ships"]["glacier-tongue"]
+            rounds = whole_ship_viewers(delta, glacier) + rounds
+    glacier_smooth = ROOT / "Docs/Testing/research-battleship-glacier-smooth-deck.json"
+    if glacier_smooth.is_file():
+        rounds = glacier_upper_deck_review(out, json.loads(glacier_smooth.read_bytes())) + rounds
+    delta_clean = ROOT / "Docs/Testing/research-battleship-delta-clean-finish.json"
+    if delta_clean.is_file():
+        delta = json.loads(delta_clean.read_bytes())
+        rounds = delta_texture_approval(delta) + delta_clean_exterior_review(out, delta) + rounds
+    boarding_review = ROOT / "Docs/Testing/research-battleship-playable-fit-review.json"
+    if boarding_review.is_file():
+        rounds = ship_boarding_recommendation(json.loads(boarding_review.read_bytes())) + rounds
+    boarding_walk = ROOT / "Docs/Testing/native-reviewed-boarding.json"
+    if boarding_walk.is_file():
+        rounds = reviewed_boarding_walk(out, json.loads(boarding_walk.read_bytes())) + rounds
+    boarding_playtest = ROOT / "Docs/Testing/native-reviewed-boarding-playtest.json"
+    if boarding_playtest.is_file():
+        rounds = reviewed_boarding_playtest(json.loads(boarding_playtest.read_bytes())) + rounds
+    hangar_flight = ROOT / "Docs/Testing/native-lower-hangar.json"
+    if hangar_flight.is_file():
+        rounds = lower_hangar_flight(out, json.loads(hangar_flight.read_bytes())) + rounds
+    hangar_area = ROOT / "Docs/Testing/native-lower-hangar-area.json"
+    if hangar_area.is_file():
+        rounds = lower_hangar_area(out, json.loads(hangar_area.read_bytes())) + rounds
+    carrier_hangars = ROOT / "Docs/Testing/native-carrier-hangars.json"
+    if carrier_hangars.is_file():
+        rounds = carrier_hangar_review(out, json.loads(carrier_hangars.read_bytes())) + rounds
+    glacier_flight = ROOT / "Docs/Testing/native-glacier-hangar-playtest.json"
+    if glacier_flight.is_file():
+        rounds = passenger_flight_proposal() + carrier_hangar_approval() + glacier_hangar_playtest(json.loads(glacier_flight.read_bytes())) + rounds
+    passenger_survey = ROOT / "Docs/Testing/native-passenger-survey.json"
+    if passenger_survey.is_file():
+        rounds = passenger_survey_review(out, json.loads(passenger_survey.read_bytes())) + rounds
+    observer_cameras = ROOT / "Docs/Testing/native-carrier-observer-cameras.json"
+    if observer_cameras.is_file():
+        rounds = carrier_observer_cameras(out, json.loads(observer_cameras.read_bytes())) + rounds
+    full_rotation = ROOT / "Docs/Testing/native-carrier-full-rotation.json"
+    if full_rotation.is_file():
+        rounds = full_observer_rotation(out, json.loads(full_rotation.read_bytes())) + rounds
+    upright_camera = ROOT / "Docs/Testing/native-carrier-upright-camera.json"
+    if upright_camera.is_file():
+        rounds = upright_observer_camera(out, json.loads(upright_camera.read_bytes())) + rounds
+    shuttle_zoom = ROOT / "Docs/Testing/native-shuttle-camera-zoom.json"
+    if shuttle_zoom.is_file():
+        rounds = shuttle_camera_zoom(out, json.loads(shuttle_zoom.read_bytes())) + rounds
+    spectator = ROOT / "Docs/Testing/native-carrier-spectator-camera.json"
+    if spectator.is_file():
+        rounds = spectator_camera(out, json.loads(spectator.read_bytes())) + rounds
     (out / "live-fitting-checks.json").write_bytes((ROOT / "Docs/Testing/native-live-fitting.json").read_bytes())
     (out / "clear-fitting-checks.json").write_bytes((ROOT / "Docs/Testing/native-clear-fitting.json").read_bytes())
     (out / "round-model-checks.json").write_bytes((ROOT / "Docs/Testing/native-round-models.json").read_bytes())

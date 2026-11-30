@@ -1,0 +1,28 @@
+{
+  "round": 274,
+  "local_date": "2026-11-29",
+  "launched_utc": "2026-11-30T00:18:37.0588501Z",
+  "package_evidence": "Docs/Testing/native-reviewed-boarding.json",
+  "mode": "Boarding",
+  "first_ship": "Delta Tree",
+  "start": "Peregrine ramp",
+  "window_at_startup": {
+    "checked_utc": "2026-11-30T00:19:16.669773+00:00",
+    "pid": 44832,
+    "window_title": "Aquila (64-bit Development PCD3D_SM5)",
+    "responding": true,
+    "visible": true,
+    "minimized": false,
+    "foreground": true,
+    "delta_ready": true,
+    "four_delta_supports": true,
+    "real_journals_matched_at_startup": true,
+    "campaign_files_after_startup": 0
+  },
+  "live_revision": 151681,
+  "parent": 151680,
+  "desktop_journal_files": 3,
+  "input_sent": false,
+  "observation_log": ".runtime/boarding-review-r273/play/launch-20261130T001836Z/game.log",
+  "player_feedback": "Pending at launch."
+}

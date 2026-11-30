@@ -1,0 +1,15 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Automatic Peregrine survey, round 281.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/).
+Last genuine inbox read was reports/game-direction/inbox/20261129T041449Z.json. Later direction and the round 280 approval came through chat.
+Delta Tree and Glacier Tongue both passed one passenger and one deck-observer survey, without steering or landing input.
+Peregrine starts at berth 01, samples the buoy 480 m beyond the port sill, returns through the gate, parks and lowers the ramp.
+F switches between seat and marked deck spot while parked. N switches ships. R restarts boarding.
+Hidden manual flight and crew walks passed separately on both ships. Five other craft stay parked on each deck.
+The isolated Windows game opened on Delta Tree. Its first full passenger flight finished without injected input. Recheck the live process before describing its current state.
+Jake approved both hangar layouts. Floor-height areas are 28.1% on Delta and 32.1% on Glacier. Whole undersides are 21.1% and 22.2%.
+Both real journals matched across build, tests and the visible flight. The regular Windows 172 expedition is separate. Last verified defeat, helm Hold, revision 151681, parent 151680.
+Before any new launch, recheck both journals. Launch without injected input. No additional mission or fleet change is approved.
+Delta 270 and Glacier 269 are the reviewed exteriors. Editable Delta 223 and Glacier 216 stay local.
+Glacier’s seven-view Tripo study reached origin/main in 6467b15375. D&B paused. Sheet, Tripo and session Git approvals are spent.
+Do not start any of this. Read, say where things stand, then wait.

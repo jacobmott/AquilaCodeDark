@@ -1,0 +1,14 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Fivefold shuttle camera range, round 285.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/).
+Last genuine inbox read was reports/game-direction/inbox/20261129T041449Z.json. Jake requested five times more third-person shuttle zoom in chat.
+Press V during a passenger flight. Scroll down from 100 m to 1,200 m, scroll up as close as 48 m, or press C to restore the starting view.
+The open-space limit was 240 m. Both carriers passed matched 240 m and 1,200 m views, tracking at maximum distance, upright rotation, automatic flights and hidden manual flight.
+Horizontal turns remain continuous. The horizon stays level and vertical tilt stops at 85° each way. Inside the hangar the walls and roof shorten the actual camera distance.
+Peregrine samples the buoy 480 m beyond the port sill and parks at berth 01. Five other craft remain parked on each carrier.
+The isolated Aquila - Wide Shuttle View game opened on Delta. Its first normal-speed flight returned without injected input. Recheck live windows before reporting them.
+Both real journals matched. The separate Windows 172 expedition ended in defeat, helm Hold, revision 151681, parent 151680. Recheck before any authorized launch.
+Both hangars and clean exteriors are accepted. Whole underside shares measure 21.1% on Delta and 22.2% on Glacier. Editable Delta 223 and Glacier 216 stay local.
+Glacier’s seven-view Tripo study reached origin/main in 6467b15375. Sheet, Tripo and session Git approvals are spent. D&B paused.
+No new mission, spend, Git publication or deployment was approved.
+Do not start any of this. Read, say where things stand, then wait.

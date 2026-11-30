@@ -1,0 +1,8 @@
+{
+  "source": "Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md",
+  "archive": "Docs/History/game-direction/20261130T033732Z.md",
+  "saved_at_utc": "2026-11-30T03:37:32.069908+00:00",
+  "bytes": 6536,
+  "sha256": "60d273b790a68b933931ff06b5ecef78031fe1ec0ba9b180d2d28841aabaa7cb",
+  "reason": "Retain the measured passenger flight checkpoint before the observer camera pass."
+}

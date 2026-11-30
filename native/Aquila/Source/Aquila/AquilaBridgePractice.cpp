@@ -112,6 +112,20 @@ void AAquilaBoardingBay::Tick(float Seconds)
 {
     using namespace AquilaBridge;
     Super::Tick(Seconds);
+    if (SurveyStars)
+    {
+        if (const auto* PC=GetWorld()->GetFirstPlayerController())
+        {
+            FVector Eye;
+            FRotator Direction;
+            PC->GetPlayerViewPoint(Eye,Direction);
+            // Keep the star field behind the ships, including after long spectator flights.
+            const FVector HullCenter=HullViewCenter();
+            const double Reach=FVector::Dist(Eye,HullCenter)+FVector::Dist(FlightPosition(),HullCenter)+HullLengthMetres()*100.;
+            const double Scale=FMath::Max(4.,Reach/145000.);
+            SurveyStars->SetWorldTransform(FTransform(FQuat::Identity,Eye,FVector(Scale)));
+        }
+    }
     if (!DroneShell) return;
     const int32 Previous=DroneShield();
     if (!bManualBridge || bLocked) Training.Advance(Seconds);

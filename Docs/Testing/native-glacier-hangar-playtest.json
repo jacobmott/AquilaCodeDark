@@ -1,0 +1,55 @@
+{
+  "round": 278,
+  "local_date": "2026-11-29",
+  "owner_review": {
+    "tested": "Delta Tree",
+    "size": "Jake considers the hangar big enough.",
+    "glacier_hands_on": "Optional comparison, not yet confirmed."
+  },
+  "design": "First release defaults to observation or riding along. Craft depart, return through the side doors, land and park automatically. Keep manual flight hidden for testing. Exposing it to players later is optional.",
+  "current_review": "Manually piloted boarding prototype; no automatic passenger flights in this build.",
+  "tested_package": "Docs/Testing/native-carrier-hangars.json",
+  "launch": {
+    "boot_pid": 20720,
+    "utc": "20261130T022807Z",
+    "starting_ship": "Glacier Tongue",
+    "input_sent": false,
+    "package_sha256": "5346a44359576687198fe6b95118375f92bab784800a51887bda908d95d82474"
+  },
+  "window": {
+    "utc": "2026-11-30T02:29:26.1401143Z",
+    "pid": 27396,
+    "parent_pid": 20720,
+    "title": "Aquila - Glacier Tongue",
+    "visible": true,
+    "minimized": false,
+    "foreground": true,
+    "responding": true,
+    "ship": "Glacier Tongue",
+    "ready": true,
+    "injected_input": false
+  },
+  "expected_start": "Peregrine at Glacier Tongue’s port approach",
+  "log_markers": [
+    "Glacier Tongue carrier hangar ready: 84 m gate, 5 stored craft.",
+    "Glacier Tongue boarding test ready. Hull 1280 m."
+  ],
+  "log": ".runtime/glacier-hangar-r278/20261130T022807Z/game.log",
+  "previous_delta_window_pid": 36320,
+  "window_check": "Read the launched child's command line, port readiness markers and native window state. Labelled and focused the Glacier window without sending any game input.",
+  "journals": {
+    "identical_before_and_after": true,
+    "revision": 151681,
+    "parent": 151680,
+    "live_count": 151681,
+    "live_inventory": "1ac8f2ed95baab6e94035c163d63a423fb7ff197d0a8a9fda8d8baa6cb4eca6d",
+    "tip_sha256": "f52f3ea0d9bfa957aced3415d6ce677b495ef598fa7d1020f39c4414882e303b",
+    "parent_sha256": "8dc85d4ba7e4d4adc0a19fd2e11c2d22a8ada62a42d7d6cdae5258490e9bf43f",
+    "desktop": {
+      "5369BBDE-4C9D-A499-0D35-51AFD0E018CA.json": "a1bb38ddd7e8948b47986afcb015173507c38ffa5873bcd79e8d934ea9d88086",
+      "8001696F-4678-2C18-B686-7FA40DEAA7D3.json": "039adf91378defa8403c722ffd2260b3d82351448a26c2314557e83d52fa872b",
+      "AC55FDEC-47AC-AEB5-78F6-8B998E45A5C3.json": "a9ba65631bc184c83269f33c41bd4e84562158e87e7b2bff0a40fbf8b06d16cc"
+    },
+    "new_disposable_campaign_files": 0
+  }
+}

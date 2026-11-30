@@ -1,0 +1,15 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Fly-in lower hangars, round 276.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/).
+Last genuine inbox read was reports/game-direction/inbox/20261129T041449Z.json. Later direction came through chat.
+Each hangar has 33,456 m² of floor. At that height its share is about 10% on Delta and 13% on Glacier.
+Jake rejected the outside platforms. Both ships now receive Peregrine through opening side doors. Landing and storage happen inside.
+In the packaged Windows test, Peregrine flew through both gates, landed inboard, disembarked, reboarded and departed.
+Delta’s crew walk reaches the branch junction. Glacier’s reaches the lift lobby. Two smaller ships occupy each hangar.
+The separate game window opened at Delta’s port approach. W flies in, F lands, V shows the whole deck on foot, N switches ships.
+Leave the hands-on test with Jake. Recheck active processes and both real journals before any future approved launch. Never inject input.
+The reviewed clean art remains Delta 270 and Glacier 269. The two adapted game copies have real cut-through ports.
+The regular Windows 172 expedition still awaits separate review. Last verified defeat, helm Hold, revision 151681, parent 151680.
+Editable Delta 223 and Glacier 216 stay local. Glacier’s seven-view Tripo study reached origin/main in 6467b15375.
+D&B paused. Sheet, Tripo and session Git approvals are spent. No paid generation or publication is pending.
+Do not start any of this. Read, say where things stand, then wait.

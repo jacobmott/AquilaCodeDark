@@ -1,0 +1,12 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Ship-art review, round 244.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/).
+Last real inbox read was reports/game-direction/inbox/20261126T015539Z.json. Later direction came through chat.
+Jake approved one local Glacier study. The 27° arch opens from port and stern but narrows the painted opening.
+The separate longer blade matches the overhead drawing but reaches 260 pixels too far forward in the painting.
+Two native and exchange pairs reopened. Editable Glacier 216 and Delta 223 remain the baselines. No replacement approved.
+Review question: Should the 27° arch with Glacier 216’s blade guide the next pass?
+Delta 240, Windows 172 and D&B stay paused. Preserve both journals. Recheck the save before any approved launch; use no injected input.
+No provider job, transfer, game run or Git publication in round 244. Sheet, Tripo and session Git approvals are spent.
+The local report is served on 8953. No ongoing render.
+Do not start any of this. Read, say where things stand, then wait.

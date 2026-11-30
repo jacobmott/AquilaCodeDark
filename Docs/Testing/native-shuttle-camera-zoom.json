@@ -1,0 +1,737 @@
+{
+  "round": 285,
+  "local_date": "2026-11-29",
+  "engine": "Unreal Engine 5.8.4, packaged Windows Development",
+  "authority": "Jake requested five times the current zoom-out distance for the third-person camera selected with V while aboard Peregrine.",
+  "controls": {
+    "look": "Mouse motion or left/right/up/down arrows",
+    "horizontal": "Unlimited heading",
+    "vertical_limit_degrees": 85,
+    "horizon": "Upright, no roll control",
+    "zoom": "Mouse wheel",
+    "cycle": "V",
+    "center": "C",
+    "carrier": "Tab",
+    "switch_ship": "N",
+    "board": "F when parked",
+    "restart": "R"
+  },
+  "comparison": {
+    "previous_round": 284,
+    "previous_limit_m": 240,
+    "previous_camera_source": {
+      "path": ".runtime/observer-upright-r284/Aquila/Source/Aquila/AquilaBoardingCamera.cpp",
+      "bytes": 6515,
+      "sha256": "62fd4f328dd379699b9422f9a79e348972e88638ca5540eb21708df32bd42e6e"
+    },
+    "method": "Within each final packaged run, the first frame recreates the old limit at the survey buoy. Native wheel input produces the second frame at the same shuttle pose, heading and 70-degree field of view."
+  },
+  "staging": {
+    "prior_round": 284,
+    "unchanged_package_files": 46,
+    "unchanged_package_tree": "61b7574da5da526bba59af8b810a777e1b496d59238506343504185922c6ee59",
+    "cooked_files": {
+      "Aquila/Content/Paks/Aquila-Windows.pak": "56dfdc1dda1174792dfe4180ad8d2819dffdb5629eaeba77ff59845801ece878",
+      "Aquila/Content/Paks/Aquila-Windows.ucas": "ff6dd8ba1aa148201fc747551cf9b2efa206d9e86ddfdaa06bbb8079d356de8b",
+      "Aquila/Content/Paks/Aquila-Windows.utoc": "b1b34963b95769ec2b4a4b16ecea58dfc1d6f2289dce94efc3a4c76edfdd0c44",
+      "Aquila/Content/Paks/global.ucas": "2882be2beba91906d62c632e04c9a6574a81a76061f86e90c984e9099a577aa0",
+      "Aquila/Content/Paks/global.utoc": "767f6a76bf0d0d05468592ceb3e41131fab88da59a3ecbeeeb96e051458d30a2"
+    },
+    "compiled": {
+      "Aquila.exe": "18622e63f5c621e9658fb447b036ecdbe65398e7d7b147fe036c83e860436060",
+      "Aquila.pdb": "fd460436edd727450947a6276c6791d937dd6fe83a21d3ad2f082c3613b568d0"
+    },
+    "previous_game_exe": "3b65a72577059d1d0c5898e066353649c30c192e7f2eb506e72bfcbd8e020dba"
+  },
+  "camera": {
+    "test": "Aquila.Boarding.SurveyCameras.BothCarriers",
+    "state": "Success",
+    "warnings": 0,
+    "errors": 0,
+    "seconds": 91.1600570678711,
+    "staged_game_sha256": "18622e63f5c621e9658fb447b036ecdbe65398e7d7b147fe036c83e860436060",
+    "report": {
+      "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/report/index.json",
+      "bytes": 11107,
+      "sha256": "08b70a9396bc83edd4bcd73f08de5874ca5ecf90a534daa66d4eae1d93f1fd5f"
+    },
+    "log": {
+      "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/game.log",
+      "bytes": 95892,
+      "sha256": "d5c58426f729f708efe12e95fa0bfbb7a27aa7d636aed67845d95d6f07d628fb"
+    },
+    "frame_checks": {
+      "delta-back-on-deck.png": {
+        "bright_fraction": 0.986625548245614,
+        "contrast": 42.95568167537468
+      },
+      "delta-carrier-below.png": {
+        "bright_fraction": 0.07715323464912281,
+        "contrast": 24.077264464764607
+      },
+      "delta-carrier.png": {
+        "bright_fraction": 0.23335389254385966,
+        "contrast": 48.149301212536315
+      },
+      "delta-crew-station.png": {
+        "bright_fraction": 0.2817955043859649,
+        "contrast": 41.5544415265327
+      },
+      "delta-deck-overlook.png": {
+        "bright_fraction": 0.9450973135964912,
+        "contrast": 53.30581960176819
+      },
+      "delta-follow-close.png": {
+        "bright_fraction": 0.22537143640350876,
+        "contrast": 54.994281543384076
+      },
+      "delta-follow-wide.png": {
+        "bright_fraction": 0.13667626096491228,
+        "contrast": 47.801734856268574
+      },
+      "delta-hangar-clearance.png": {
+        "bright_fraction": 0.9904893092105264,
+        "contrast": 40.650937850189685
+      },
+      "delta-ride-1200m.png": {
+        "bright_fraction": 0.09852933114035088,
+        "contrast": 31.2455950255553
+      },
+      "delta-ride-240m.png": {
+        "bright_fraction": 0.11880071271929825,
+        "contrast": 46.15905460390964
+      },
+      "delta-ride-orbit.png": {
+        "bright_fraction": 0.26152275219298243,
+        "contrast": 64.01821005604803
+      },
+      "delta-seat-aft.png": {
+        "bright_fraction": 0.9621381578947369,
+        "contrast": 65.15380429041683
+      },
+      "delta-seat-forward.png": {
+        "bright_fraction": 0.9978714364035087,
+        "contrast": 32.24349008678169
+      },
+      "delta-seat-past-aft.png": {
+        "bright_fraction": 0.9473506030701755,
+        "contrast": 60.428940469191566
+      },
+      "delta-seat-side.png": {
+        "bright_fraction": 0.5973930921052631,
+        "contrast": 70.46137353618022
+      },
+      "glacier-back-on-deck.png": {
+        "bright_fraction": 0.9893818530701755,
+        "contrast": 46.21014096944864
+      },
+      "glacier-carrier-below.png": {
+        "bright_fraction": 0.048817160087719295,
+        "contrast": 27.157177303583474
+      },
+      "glacier-carrier.png": {
+        "bright_fraction": 0.21718475877192983,
+        "contrast": 45.28110549754713
+      },
+      "glacier-crew-station.png": {
+        "bright_fraction": 0.4971395285087719,
+        "contrast": 35.993423060567906
+      },
+      "glacier-deck-overlook.png": {
+        "bright_fraction": 0.9960046600877193,
+        "contrast": 52.697814642172
+      },
+      "glacier-follow-close.png": {
+        "bright_fraction": 0.25321546052631577,
+        "contrast": 54.44745310001427
+      },
+      "glacier-follow-wide.png": {
+        "bright_fraction": 0.15106496710526315,
+        "contrast": 41.10946333094237
+      },
+      "glacier-hangar-clearance.png": {
+        "bright_fraction": 0.9910896381578947,
+        "contrast": 42.966592435979
+      },
+      "glacier-ride-1200m.png": {
+        "bright_fraction": 0.11926398026315789,
+        "contrast": 36.525363940246784
+      },
+      "glacier-ride-240m.png": {
+        "bright_fraction": 0.12725191885964912,
+        "contrast": 36.23416588581581
+      },
+      "glacier-ride-orbit.png": {
+        "bright_fraction": 0.3222094298245614,
+        "contrast": 63.863878846974984
+      },
+      "glacier-seat-aft.png": {
+        "bright_fraction": 0.9885279605263158,
+        "contrast": 61.686722562068766
+      },
+      "glacier-seat-forward.png": {
+        "bright_fraction": 1.0,
+        "contrast": 45.824039174826105
+      },
+      "glacier-seat-past-aft.png": {
+        "bright_fraction": 0.9918654057017544,
+        "contrast": 56.85852399721529
+      },
+      "glacier-seat-side.png": {
+        "bright_fraction": 0.8901466557017544,
+        "contrast": 66.26411309248542
+      }
+    },
+    "frames": {
+      "delta-back-on-deck.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/delta-back-on-deck.png",
+        "bytes": 1044421,
+        "sha256": "69526c6d93b2ff3ff3d4a91e0b2736fe9bc2c99b99843c8b4a7d2bb70d93d755"
+      },
+      "delta-carrier-below.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/delta-carrier-below.png",
+        "bytes": 474839,
+        "sha256": "da55ded2766f46906b4498e771c72880501a8c801273e0698f53999a76095fe2"
+      },
+      "delta-carrier.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/delta-carrier.png",
+        "bytes": 463959,
+        "sha256": "5e6873352fc3629ea8b6e23fbf37c05caa77b3150b42204783ba85c6c96fa623"
+      },
+      "delta-crew-station.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/delta-crew-station.png",
+        "bytes": 811095,
+        "sha256": "d30f80ca7ce11604e23e07add15ce4b653a1c3265672d6d5e0c6addd13b00066"
+      },
+      "delta-deck-overlook.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/delta-deck-overlook.png",
+        "bytes": 945072,
+        "sha256": "913c66ee4fe48a21a43fda94c5979c9405338085aca5171c4c76a3b017ff77bf"
+      },
+      "delta-follow-close.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/delta-follow-close.png",
+        "bytes": 485089,
+        "sha256": "faba602217de137ad19feaf4cb4dccf9557c302d2a32249ef669ba694f545d4f"
+      },
+      "delta-follow-wide.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/delta-follow-wide.png",
+        "bytes": 422767,
+        "sha256": "a1b0a9185255c2a66e7df25e899ac2796c066a441a2e58b31a91d7454acc68fa"
+      },
+      "delta-hangar-clearance.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/delta-hangar-clearance.png",
+        "bytes": 1042894,
+        "sha256": "e15470688769fcf0ece1bbbf86aff0c0581f110f84d0c1d865c1d8ffe2abe453"
+      },
+      "delta-ride-1200m.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/delta-ride-1200m.png",
+        "bytes": 306525,
+        "sha256": "4df51b26f943df9d3cb6ccee4a3b7dde793454a34aa77fc14078c1d735e355a8"
+      },
+      "delta-ride-240m.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/delta-ride-240m.png",
+        "bytes": 374956,
+        "sha256": "17907e28e836da6182a0e62f1b948b2c020615cb105e8313fdee6113011cba3c"
+      },
+      "delta-ride-orbit.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/delta-ride-orbit.png",
+        "bytes": 634410,
+        "sha256": "fc22b697fecac1fce466bd9318eb56229ac8e6114ba22a4215a23c862cd61116"
+      },
+      "delta-seat-aft.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/delta-seat-aft.png",
+        "bytes": 803979,
+        "sha256": "0a6fde4b6fcd4d08099ebe71b0a2407a15afe7c4c402a35a55e5d1cca9df74f3"
+      },
+      "delta-seat-forward.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/delta-seat-forward.png",
+        "bytes": 876217,
+        "sha256": "65bc31995ce7f6327cb19aef34860011874dbe14ac968e91d95f2baa840455b8"
+      },
+      "delta-seat-past-aft.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/delta-seat-past-aft.png",
+        "bytes": 922242,
+        "sha256": "3f2303f25585fbd2e17d5ed1ee1ef128017404cb79647410a1d8727097b1b48b"
+      },
+      "delta-seat-side.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/delta-seat-side.png",
+        "bytes": 821881,
+        "sha256": "98cea9981dc8264e86932cff71d29e28c4cbff77cfb5d4ba91ddef0bf4d70cfb"
+      },
+      "glacier-back-on-deck.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/glacier-back-on-deck.png",
+        "bytes": 1045745,
+        "sha256": "49c9a7de276be50a17d8ccc54c6da9c491e9a651ca8632e173d11743044101b7"
+      },
+      "glacier-carrier-below.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/glacier-carrier-below.png",
+        "bytes": 428015,
+        "sha256": "1877b0d098b5a1167abfd7b6231992a7fdf23c208d077c405b5a187c26e8afea"
+      },
+      "glacier-carrier.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/glacier-carrier.png",
+        "bytes": 427154,
+        "sha256": "b19425e715344bd385aef3dee08084dbbd7cf1405bb8fb484b795598ac0e318b"
+      },
+      "glacier-crew-station.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/glacier-crew-station.png",
+        "bytes": 870459,
+        "sha256": "00e7be303c9e4f6a38cbce1100a7ace5156b1d6e485ae9a8532bbffed353fe4d"
+      },
+      "glacier-deck-overlook.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/glacier-deck-overlook.png",
+        "bytes": 901923,
+        "sha256": "29e07848749ba6a61acfec84be7e74faf8f626a91b3910e76305972c80a72cc0"
+      },
+      "glacier-follow-close.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/glacier-follow-close.png",
+        "bytes": 597288,
+        "sha256": "144977c8ab1a3f4d63bba85335848696c4c3933d106fa7fb3c444ecfd8ea3471"
+      },
+      "glacier-follow-wide.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/glacier-follow-wide.png",
+        "bytes": 510276,
+        "sha256": "3d7a69e08a892a951c45730b20fb5081e171d0c471aef86124a440ae1423ccb6"
+      },
+      "glacier-hangar-clearance.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/glacier-hangar-clearance.png",
+        "bytes": 1062566,
+        "sha256": "4ff521c0aefe9514153d7b2bd1de996f3d5c2e262dfb4a28486a68876de4f85b"
+      },
+      "glacier-ride-1200m.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/glacier-ride-1200m.png",
+        "bytes": 323288,
+        "sha256": "1f2b948f218f1bc0d089e0139c5471e5c6d07e71e92189e924f9d0a120a30cfc"
+      },
+      "glacier-ride-240m.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/glacier-ride-240m.png",
+        "bytes": 450351,
+        "sha256": "0535c754a30ee3ad9e873f517d9daf43360c6d08f4ba098890b73ed27649dc06"
+      },
+      "glacier-ride-orbit.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/glacier-ride-orbit.png",
+        "bytes": 759830,
+        "sha256": "786913b8a18e4fb37588081b192ec968ca2333217619af085c790ed15a7885d9"
+      },
+      "glacier-seat-aft.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/glacier-seat-aft.png",
+        "bytes": 810374,
+        "sha256": "f9bdfefe49d418c1f9e14b0dca42c769ba8c8de108907991ba515988d21bf3bb"
+      },
+      "glacier-seat-forward.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/glacier-seat-forward.png",
+        "bytes": 760075,
+        "sha256": "590830ea0564392f02235c0f3f9f8a69fb0291b9550ef67d2f43676c51a07069"
+      },
+      "glacier-seat-past-aft.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/glacier-seat-past-aft.png",
+        "bytes": 951147,
+        "sha256": "c2785742bfeb91421d0e5d3f13efbcf17665650ff1453d149fb87b6fe36dfd1e"
+      },
+      "glacier-seat-side.png": {
+        "path": ".runtime/shuttle-zoom-r285/verify-camera/20261130T050350164619Z/frames/glacier-seat-side.png",
+        "bytes": 888504,
+        "sha256": "9b8f722e48e7154f0e825e60b72c5c3d184f5a88e88a531fe21a9f2eb8d70662"
+      }
+    },
+    "measurements": [
+      {
+        "carrier": "Delta Tree",
+        "seat_turn_deg": 102.3,
+        "overlook_pan_deg": 5.6,
+        "ceiling_limited_orbit_m": 88.3,
+        "wide_orbit_m": 149.6,
+        "close_orbit_m": 73.4,
+        "deck_displacement_cm": 0.0,
+        "completed_trips": 2
+      },
+      {
+        "carrier": "Glacier Tongue",
+        "seat_turn_deg": 102.3,
+        "overlook_pan_deg": 5.6,
+        "ceiling_limited_orbit_m": 88.3,
+        "wide_orbit_m": 149.6,
+        "close_orbit_m": 73.4,
+        "deck_displacement_cm": 0.0,
+        "completed_trips": 2
+      }
+    ],
+    "crew_stations": [
+      "Delta Tree command bridge",
+      "Glacier Tongue lift lobby"
+    ],
+    "rotation": {
+      "horizontal_degrees_each_way": 720,
+      "sample_interval_degrees": 15,
+      "samples_per_view": 288,
+      "elevations": [
+        "starting view",
+        85,
+        -85
+      ],
+      "samples_total": 4032,
+      "views": [
+        {
+          "carrier": "Delta Tree",
+          "view": "Window seat",
+          "max_yaw_step_error_deg": 0.0,
+          "max_pitch_error_deg": 0.0,
+          "max_roll_deg": 0.0,
+          "eye_drift_cm": 0.0
+        },
+        {
+          "carrier": "Delta Tree",
+          "view": "Hangar deck",
+          "max_yaw_step_error_deg": 0.0,
+          "max_pitch_error_deg": 0.0,
+          "max_roll_deg": 0.0,
+          "eye_drift_cm": 0.0
+        },
+        {
+          "carrier": "Delta Tree",
+          "view": "Hangar overlook",
+          "max_yaw_step_error_deg": 0.0,
+          "max_pitch_error_deg": 0.0,
+          "max_roll_deg": 0.0,
+          "eye_drift_cm": 0.0
+        },
+        {
+          "carrier": "Delta Tree",
+          "view": "Carrier exterior",
+          "max_yaw_step_error_deg": 0.0,
+          "max_pitch_error_deg": 0.0,
+          "max_roll_deg": 0.0,
+          "eye_drift_cm": 0.0
+        },
+        {
+          "carrier": "Delta Tree",
+          "view": "Side doors",
+          "max_yaw_step_error_deg": 0.0,
+          "max_pitch_error_deg": 0.0,
+          "max_roll_deg": 0.0,
+          "eye_drift_cm": 0.0
+        },
+        {
+          "carrier": "Delta Tree",
+          "view": "Shuttle orbit",
+          "max_yaw_step_error_deg": 0.0,
+          "max_pitch_error_deg": 0.0,
+          "max_roll_deg": 0.0,
+          "eye_drift_cm": 0.0
+        },
+        {
+          "carrier": "Delta Tree",
+          "view": "Crew station",
+          "max_yaw_step_error_deg": 0.0,
+          "max_pitch_error_deg": 0.0,
+          "max_roll_deg": 0.0,
+          "eye_drift_cm": 0.0
+        },
+        {
+          "carrier": "Glacier Tongue",
+          "view": "Window seat",
+          "max_yaw_step_error_deg": 0.0,
+          "max_pitch_error_deg": 0.0,
+          "max_roll_deg": 0.0,
+          "eye_drift_cm": 0.0
+        },
+        {
+          "carrier": "Glacier Tongue",
+          "view": "Hangar deck",
+          "max_yaw_step_error_deg": 0.0,
+          "max_pitch_error_deg": 0.0,
+          "max_roll_deg": 0.0,
+          "eye_drift_cm": 0.0
+        },
+        {
+          "carrier": "Glacier Tongue",
+          "view": "Hangar overlook",
+          "max_yaw_step_error_deg": 0.0,
+          "max_pitch_error_deg": 0.0,
+          "max_roll_deg": 0.0,
+          "eye_drift_cm": 0.0
+        },
+        {
+          "carrier": "Glacier Tongue",
+          "view": "Carrier exterior",
+          "max_yaw_step_error_deg": 0.0,
+          "max_pitch_error_deg": 0.0,
+          "max_roll_deg": 0.0,
+          "eye_drift_cm": 0.0
+        },
+        {
+          "carrier": "Glacier Tongue",
+          "view": "Side doors",
+          "max_yaw_step_error_deg": 0.0,
+          "max_pitch_error_deg": 0.0,
+          "max_roll_deg": 0.0,
+          "eye_drift_cm": 0.0
+        },
+        {
+          "carrier": "Glacier Tongue",
+          "view": "Shuttle orbit",
+          "max_yaw_step_error_deg": 0.0,
+          "max_pitch_error_deg": 0.0,
+          "max_roll_deg": 0.0,
+          "eye_drift_cm": 0.0
+        },
+        {
+          "carrier": "Glacier Tongue",
+          "view": "Crew station",
+          "max_yaw_step_error_deg": 0.0,
+          "max_pitch_error_deg": 0.0,
+          "max_roll_deg": 0.0,
+          "eye_drift_cm": 0.0
+        }
+      ]
+    },
+    "mouse_full_turns": [
+      {
+        "carrier": "Delta Tree",
+        "least_travel_deg": 388.23,
+        "max_error_deg": 0.0
+      },
+      {
+        "carrier": "Glacier Tongue",
+        "least_travel_deg": 388.23,
+        "max_error_deg": 0.0
+      }
+    ],
+    "shuttle_zoom": {
+      "Delta Tree": {
+        "start_m": 100.0,
+        "maximum_m": 1200.0,
+        "first_inward_m": 1043.48,
+        "minimum_m": 48.0,
+        "center_m": 100.0,
+        "outward_notches": 18,
+        "previous_m": 240.0,
+        "distance_ratio": 5.0,
+        "tracked_flight_m": 276.44,
+        "moving_samples": 502,
+        "field_of_view_degrees": 70.0
+      },
+      "Glacier Tongue": {
+        "start_m": 100.0,
+        "maximum_m": 1200.0,
+        "first_inward_m": 1043.48,
+        "minimum_m": 48.0,
+        "center_m": 100.0,
+        "outward_notches": 18,
+        "previous_m": 240.0,
+        "distance_ratio": 5.0,
+        "tracked_flight_m": 275.95,
+        "moving_samples": 517,
+        "field_of_view_degrees": 70.0
+      }
+    },
+    "coverage": [
+      "Sampled the delivered player camera throughout continuous left and right turns at three elevations, including both 85-degree stops.",
+      "Checked elevation and roll on every step, immediate reversal from held vertical stops, and stationary framing after release and the former roll keys.",
+      "Diagonal drags went beyond 360 degrees in both directions through the normal pawn tick and Unreal mouse input, including at the vertical stops.",
+      "At the passenger eye, the view passed directly aft through 225 degrees and came back to the starting direction. Saved images at each marked angle.",
+      "On both carriers, the moving shuttle stayed framed while the rider or deck observer watched. Indoor collision, zoom and restored footing also passed."
+    ]
+  },
+  "passenger": {
+    "test": "Aquila.Boarding.PassengerSurvey.BothCarriers",
+    "state": "Success",
+    "warnings": 0,
+    "errors": 0,
+    "seconds": 91.00308990478516,
+    "staged_game_sha256": "18622e63f5c621e9658fb447b036ecdbe65398e7d7b147fe036c83e860436060",
+    "report": {
+      "path": ".runtime/shuttle-zoom-r285/verify-passenger/20261130T050532262119Z/report/index.json",
+      "bytes": 2959,
+      "sha256": "edc35d82478da6407c1be0c741480be3bc573f465dfbfcd83cef5714b5eaa675"
+    },
+    "log": {
+      "path": ".runtime/shuttle-zoom-r285/verify-passenger/20261130T050532262119Z/game.log",
+      "bytes": 89793,
+      "sha256": "4ab553e8a07767644a05b9bf7c1e24835c0002a497f996a3fd115814eb44bc6f"
+    },
+    "frame_checks": {
+      "delta-deck-departure.png": {
+        "bright_fraction": 0.9901781798245614,
+        "contrast": 49.55691011475659
+      },
+      "delta-deck-parked.png": {
+        "bright_fraction": 0.9859717653508772,
+        "contrast": 51.84145499506467
+      },
+      "delta-deck-return.png": {
+        "bright_fraction": 0.9633936403508772,
+        "contrast": 56.72110728906154
+      },
+      "delta-seat-departure.png": {
+        "bright_fraction": 0.2268983004385965,
+        "contrast": 67.9989128510118
+      },
+      "delta-seat-return.png": {
+        "bright_fraction": 0.7623793859649123,
+        "contrast": 73.78652710767622
+      },
+      "delta-seat-survey.png": {
+        "bright_fraction": 0.21998629385964913,
+        "contrast": 60.82016988829188
+      },
+      "glacier-deck-departure.png": {
+        "bright_fraction": 0.9834388706140351,
+        "contrast": 52.537209406712385
+      },
+      "glacier-deck-parked.png": {
+        "bright_fraction": 0.9869010416666667,
+        "contrast": 54.0558207583826
+      },
+      "glacier-deck-return.png": {
+        "bright_fraction": 0.9644668311403509,
+        "contrast": 58.84155092280303
+      },
+      "glacier-seat-departure.png": {
+        "bright_fraction": 0.23486293859649124,
+        "contrast": 70.21623114078555
+      },
+      "glacier-seat-return.png": {
+        "bright_fraction": 0.7973985745614035,
+        "contrast": 76.54138350165606
+      },
+      "glacier-seat-survey.png": {
+        "bright_fraction": 0.22375,
+        "contrast": 62.26650283202914
+      }
+    },
+    "frame_count": 12,
+    "results": [
+      "Survey proof | Delta Tree | window passenger | range 480.00 m | buoy reading 36.09 m | altitude 35.50 m | gate minimum 1.0000 | position error 0.00 cm | camera error 0.00 cm | berth 01 | no flight commands",
+      "Survey proof | Delta Tree | deck observer | range 480.00 m | buoy reading 36.08 m | altitude 35.50 m | gate minimum 1.0000 | position error 0.00 cm | camera error 0.00 cm | berth 01 | no flight commands",
+      "Survey proof | Glacier Tongue | window passenger | range 480.00 m | buoy reading 36.09 m | altitude 35.50 m | gate minimum 1.0000 | position error 0.00 cm | camera error 0.00 cm | berth 01 | no flight commands",
+      "Survey proof | Glacier Tongue | deck observer | range 480.00 m | buoy reading 36.08 m | altitude 35.50 m | gate minimum 1.0000 | position error 0.00 cm | camera error 0.00 cm | berth 01 | no flight commands"
+    ]
+  },
+  "manual": {
+    "test": "Aquila.Boarding.LowerHangar.BothShips",
+    "state": "Success",
+    "warnings": 0,
+    "errors": 0,
+    "seconds": 93.88343811035156,
+    "staged_game_sha256": "18622e63f5c621e9658fb447b036ecdbe65398e7d7b147fe036c83e860436060",
+    "report": {
+      "path": ".runtime/shuttle-zoom-r285/verify-manual/20261130T050713530685Z/report/index.json",
+      "bytes": 5102,
+      "sha256": "7c351c0d186464f979e2e97d9b2defbfd3b18eea3d1385a46365e4f9ba5d7a92"
+    },
+    "log": {
+      "path": ".runtime/shuttle-zoom-r285/verify-manual/20261130T050713530685Z/game.log",
+      "bytes": 89220,
+      "sha256": "c4bea5f24f7fd7e5d54e05d85e5a899b0e2b6255a7b57dbf49ef5db4084cd0f3"
+    },
+    "frame_checks": {
+      "delta": {
+        "visible_skin_fraction": 0.7953365384615385,
+        "mean_deck_brightness": 63.14438127974616
+      },
+      "glacier": {
+        "visible_skin_fraction": 0.27634615384615385,
+        "mean_deck_brightness": 100.47377049180328
+      }
+    },
+    "frame_count": 16,
+    "results": [
+      "Delta entered First branch junction through the rear airlock.",
+      "Delta cleared both ways, landed at 137.0 m inside, 5 stored ships.",
+      "Glacier entered Lift lobby through the rear airlock.",
+      "Glacier cleared both ways, landed at 137.0 m inside, 5 stored ships."
+    ]
+  },
+  "package": {
+    "path": ".runtime/shuttle-zoom-r285/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "bytes": 332882432,
+    "sha256": "18622e63f5c621e9658fb447b036ecdbe65398e7d7b147fe036c83e860436060"
+  },
+  "sources": [
+    {
+      "path": "native/Aquila/Source/Aquila/AquilaBoarding.cpp",
+      "bytes": 25896,
+      "sha256": "a9c58207dcaec3fb7579a2b72d2b0a7278748c1e9f320db38b6041e8dfbb8882"
+    },
+    {
+      "path": "native/Aquila/Source/Aquila/AquilaBoarding.h",
+      "bytes": 3334,
+      "sha256": "db20e505dd39fd31d93c99e2c4395097811505b1888f57f73fdeb77f95443061"
+    },
+    {
+      "path": "native/Aquila/Source/Aquila/AquilaBoardingBay.h",
+      "bytes": 6972,
+      "sha256": "49beece144a00cef0c16a134ab3d42db6efd9265443e17f9e3816879b00995bf"
+    },
+    {
+      "path": "native/Aquila/Source/Aquila/AquilaBoardingCamera.cpp",
+      "bytes": 6605,
+      "sha256": "9fb0f0b3615d96a1ee48a122bf62dff60ffbef61dc1891f4383802d3e1a8a342"
+    },
+    {
+      "path": "native/Aquila/Source/Aquila/AquilaSurveyCameraTests.cpp",
+      "bytes": 28213,
+      "sha256": "94f395202695fac2fa60a21c43e63ea9f2256679456c2125b6a50651ad8c74ee"
+    },
+    {
+      "path": "native/Aquila/Source/Aquila/AquilaSurveyFlight.cpp",
+      "bytes": 8433,
+      "sha256": "8284f3dc4d86df156a18d3ade93ad61002b2475df26219e565228b003ceab26b"
+    }
+  ],
+  "exterior": {
+    "registered_assets": 437,
+    "tree_sha256": "00c5460d40fcac603567561dc0405f9b85d6913df9f46e3318b49a9d1989e641"
+  },
+  "journals": {
+    "baseline": {
+      "live_count": 151681,
+      "live_inventory": "1ac8f2ed95baab6e94035c163d63a423fb7ff197d0a8a9fda8d8baa6cb4eca6d",
+      "revision": 151681,
+      "parent": 151680,
+      "linked": true,
+      "tip_sha256": "f52f3ea0d9bfa957aced3415d6ce677b495ef598fa7d1020f39c4414882e303b",
+      "parent_sha256": "8dc85d4ba7e4d4adc0a19fd2e11c2d22a8ada62a42d7d6cdae5258490e9bf43f",
+      "phase": 6,
+      "helm": 0,
+      "desktop": {
+        "5369BBDE-4C9D-A499-0D35-51AFD0E018CA.json": "a1bb38ddd7e8948b47986afcb015173507c38ffa5873bcd79e8d934ea9d88086",
+        "8001696F-4678-2C18-B686-7FA40DEAA7D3.json": "039adf91378defa8403c722ffd2260b3d82351448a26c2314557e83d52fa872b",
+        "AC55FDEC-47AC-AEB5-78F6-8B998E45A5C3.json": "a9ba65631bc184c83269f33c41bd4e84562158e87e7b2bff0a40fbf8b06d16cc"
+      }
+    },
+    "matched_before_tests_and_after_visible_first_flight": true,
+    "disposable_campaign_files": 0
+  },
+  "interactive": {
+    "start": "Delta Tree window seat",
+    "window": {
+      "utc": "2026-11-30T05:05:43.3203079Z",
+      "pid": 41496,
+      "parent": 23484,
+      "title": "Aquila - Wide Shuttle View",
+      "command_line": "\"D:\\OtherProjects\\AquilaCodeDark\\.runtime\\shuttle-zoom-r285\\package\\Windows\\Aquila\\Binaries\\Win64\\Aquila.exe\" Aquila -AquilaMode=Boarding -AquilaBoardingShip=DeltaTree -AquilaHangar -windowed -NoSplash -UserDir=D:\\OtherProjects\\AquilaCodeDark\\.runtime\\shuttle-zoom-r285\\play\\20261130T050536605153Z\\User -AquilaSaveDir=D:\\OtherProjects\\AquilaCodeDark\\.runtime\\shuttle-zoom-r285\\play\\20261130T050536605153Z\\Campaign -ABSLOG=D:\\OtherProjects\\AquilaCodeDark\\.runtime\\shuttle-zoom-r285\\play\\20261130T050536605153Z\\game.log -ResX=1440 -ResY=810",
+      "ready": true,
+      "visible": true,
+      "minimized": false,
+      "responding": true,
+      "foreground": false,
+      "injected_input": false
+    },
+    "launch": {
+      "boot_pid": 23484,
+      "utc": "20261130T050536605153Z",
+      "starting_ship": "DeltaTree",
+      "passenger": true,
+      "input_sent": false
+    },
+    "events": [
+      "Delta Tree survey 1 dispatched from berth 01; passenger aboard.",
+      "Delta Tree survey 1 on station, 480 m beyond the port sill.",
+      "Delta Tree survey 1 parked at berth 01; ramp down."
+    ],
+    "log": ".runtime/shuttle-zoom-r285/play/20261130T050536605153Z/game.log"
+  },
+  "scope": "Local Windows carrier study. The test routes simulated camera controls only inside dedicated Unreal test processes. The separate interactive launch received no injected input. Five other craft remain parked on each carrier."
+}

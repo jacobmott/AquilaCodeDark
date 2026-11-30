@@ -1,0 +1,876 @@
+{
+  "round": 244,
+  "local_date": "2026-11-28",
+  "ship": "Glacier Tongue",
+  "scope": "One local Glacier study approved in chat. No provider job, purchase, Git publication, game launch or baseline replacement.",
+  "owner_direction": "Go ahead with Glacier.",
+  "software": "Blender 5.3.0 / Cycles",
+  "samples": 18,
+  "prior": {
+    "path": "Docs/Testing/research-battleship-manual-tripo-glacier.json",
+    "bytes": 25263,
+    "sha256": "595d3a719e9e663603ef7762505e6f5bbb4b174cc404e23000b9e49d558b7a62"
+  },
+  "baseline": {
+    "blend": {
+      "path": "Assets/ShipConcepts/glacier-arrival-profile-r216/glacier-tongue/glacier-tongue.blend",
+      "bytes": 77984972,
+      "sha256": "ef8065f48e996e8cc0dc068b529b1bd3a83f12b7eb504dce6d924ffd38508de4",
+      "mesh_count": 48,
+      "min_m": [
+        -640.0,
+        -186.1469268798828,
+        -141.74267578125
+      ],
+      "max_m": [
+        640.0,
+        234.120849609375,
+        269.6119079589844
+      ]
+    },
+    "glb": {
+      "path": "Assets/ShipConcepts/glacier-arrival-profile-r216/glacier-tongue/glacier-tongue.glb",
+      "bytes": 33733012,
+      "sha256": "53681fee8ba3d7e8d121a8e0f5a81731999fba27df233c378cb320971f2ff3fc",
+      "mesh_count": 48,
+      "min_m": [
+        -640.0,
+        -186.1469268798828,
+        -141.74267578125
+      ],
+      "max_m": [
+        640.0,
+        234.120849609375,
+        269.6119079589844
+      ]
+    }
+  },
+  "drawings": [
+    {
+      "path": "Assets/ShipConcepts/sunburst-r144/41-glacier-tongue.png",
+      "bytes": 1410461,
+      "sha256": "827baa1d6127c91fd36b21e0998ad7b013ddd7c8e7b109059bad03c61e86f0d1"
+    },
+    {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/port.png",
+      "bytes": 1469610,
+      "sha256": "215c5a63cdda1f6b3f12f91abb81f535376065b01f0de3561fe4f5aa6154b502"
+    },
+    {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/stern.png",
+      "bytes": 1443962,
+      "sha256": "bfe31640ba69c2ffdd040f39dbbe2b6673244da4e405714e3672b2dac8f70e8e"
+    },
+    {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/top.png",
+      "bytes": 1610901,
+      "sha256": "3052ced66dc2cba9d1a3a2a4b80579ce3443fe7bc6beb74e7466e64e3424294a"
+    },
+    {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/starboard.png",
+      "bytes": 1419348,
+      "sha256": "61f9cecdd92db47b83beccecf65d95bfdaf99721e1b763a7435de5f40a62ab6b"
+    },
+    {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/panels.json",
+      "bytes": 1853,
+      "sha256": "5aee452c0cbc23b55abcf16b9837023ef2a1770da938c1c96d32a669ebd0cec6"
+    },
+    {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue.png",
+      "bytes": 11075015,
+      "sha256": "4baacb3211d8eaa38ca8b4dc687d5e6e4b812aea14b696f92fed7e7d3e10075b"
+    }
+  ],
+  "studies": {
+    "arch": {
+      "native": {
+        "path": "Assets/ShipConcepts/glacier-arch-r244/glacier-tongue/glacier-arch-only.blend",
+        "bytes": 77983548,
+        "sha256": "1a6a61de422ffd07a09c0c1f56e10c18058b75e4f00774d52b987454cdb1f5cb"
+      },
+      "exchange": {
+        "path": "Assets/ShipConcepts/glacier-arch-r244/glacier-tongue/glacier-arch-only.glb",
+        "bytes": 49445440,
+        "sha256": "1b530bb11cd3cdb73d42dc598c0828ff000c07d635df4752ba4269bfb7f27f64"
+      },
+      "measurements": {
+        "path": "Assets/ShipConcepts/glacier-arch-r244/glacier-tongue/arch-only-measurements.json",
+        "bytes": 7391,
+        "sha256": "b5d9c1bfb28e966a435e421bfad7e82a739934e13a0af140c922a7f95a9cb7fd"
+      },
+      "exchange_package": {
+        "meshes": 48,
+        "materials": 56,
+        "embedded_images": 49
+      }
+    },
+    "blade": {
+      "native": {
+        "path": "Assets/ShipConcepts/glacier-arch-r244/glacier-tongue/glacier-tongue.blend",
+        "bytes": 77982939,
+        "sha256": "c243506e1c85f4438eeac0e6a34256283f128cf249cdf447dfb19b81524a49d1"
+      },
+      "exchange": {
+        "path": "Assets/ShipConcepts/glacier-arch-r244/glacier-tongue/glacier-tongue.glb",
+        "bytes": 49445940,
+        "sha256": "70abadf3cc5bb59ad3359688a2c7534935a0d7cf5fcb0f52fcbb2eaed5f56d77"
+      },
+      "measurements": {
+        "path": "Assets/ShipConcepts/glacier-arch-r244/glacier-tongue/measurements.json",
+        "bytes": 7369,
+        "sha256": "32bee6def7aa29540a2833223a3be6b7fb2d1221c6e05c2daed20d8682b856f8"
+      },
+      "exchange_package": {
+        "meshes": 48,
+        "materials": 56,
+        "embedded_images": 49
+      }
+    }
+  },
+  "angle_trials": {
+    "path": "Assets/ShipConcepts/glacier-arch-r244/glacier-tongue/angle-trials.json",
+    "bytes": 14511,
+    "sha256": "949cfbdbe4039bf520f09d080a3aae53504bb6ef9b982247f0a5a16623a1215b"
+  },
+  "boards": {
+    "arch": {
+      "path": "Assets/ShipConcepts/glacier-arch-r244/glacier-tongue/arch-comparison.webp",
+      "bytes": 189054,
+      "sha256": "69f425eee5a3bdf82eef7dc43ed9037e6b74dd9cf1442b0c2fe8d24cef8f7a73"
+    },
+    "blade": {
+      "path": "Assets/ShipConcepts/glacier-arch-r244/glacier-tongue/blade-comparison.webp",
+      "bytes": 88482,
+      "sha256": "c80a6bb2a355f218599e8d064cbcddb77ce2f993dfc2bbb2b302d39c66d0fce1"
+    },
+    "painting": {
+      "path": "Assets/ShipConcepts/glacier-arch-r244/glacier-tongue/painting-comparison.webp",
+      "bytes": 139482,
+      "sha256": "57ecd65d51ca640b7254f70ab6e608a34ce010fcf51e3edc892c6742dd6c1be2"
+    }
+  },
+  "previews": {
+    "arch": {
+      "path": "Assets/ShipConcepts/glacier-arch-r244/glacier-tongue/arch-only-viewer.webp",
+      "bytes": 49258,
+      "sha256": "d9a5e96c44587fec1627329033229d4ebc06c507b5cfb1a52157026eeced056a"
+    },
+    "blade": {
+      "path": "Assets/ShipConcepts/glacier-arch-r244/glacier-tongue/study-viewer.webp",
+      "bytes": 52226,
+      "sha256": "a54f2000b79ce12f18805bf4ff1e52ee9599dc8334532ba4485d662b3a710364"
+    }
+  },
+  "recipe": [
+    {
+      "path": "scripts/ship-art-review/glacier_arch_study.py",
+      "bytes": 21277,
+      "sha256": "a542eb2c5f238c02a28ecfc0701b7c7ec82c1027fae46b19df0022aec51d807c"
+    },
+    {
+      "path": "scripts/ship-art-review/glacier_arch_boards.py",
+      "bytes": 7224,
+      "sha256": "d122c29241a0a452db0ace894045dca94e617bfbd7f389c9b2a9d019a1d7cb3c"
+    }
+  ],
+  "ledger": [
+    {
+      "path": "Assets/ShipConcepts/glacier-arch-r244/glacier-tongue/arch-only-model.ledger-record.json",
+      "bytes": 1096,
+      "sha256": "2399803f081d099b6a24db4e5949d16ea05748c8deff8e87f2aaac2cc090e9dc"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-arch-r244/glacier-tongue/arch-only-views.ledger-record.json",
+      "bytes": 1188,
+      "sha256": "298c5d7d04c58895e95fb06127a3cc39fb73d2fce261bcee0f01f4653d23adb7"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-arch-r244/glacier-tongue/arch-only-whole.ledger-record.json",
+      "bytes": 762,
+      "sha256": "db4f7b3df53df52c5fca192e8e7338767229e443653a191396bbfb52a416c7b6"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-arch-r244/glacier-tongue/baseline-views.ledger-record.json",
+      "bytes": 1357,
+      "sha256": "4bad8f5f7d6a56bfbb801321382cf898972661638b2260d815ddf71dac855052"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-arch-r244/glacier-tongue/baseline-whole.ledger-record.json",
+      "bytes": 807,
+      "sha256": "495b545960d9ef5bb8022f1a0034ab24ba150bc10834427cfb283605a744d854"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-arch-r244/glacier-tongue/boards.ledger-record.json",
+      "bytes": 1935,
+      "sha256": "6ad775eef06908d1d65d80a783e9306ce9dbbbee15d0ba3790211267895a169d"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-arch-r244/glacier-tongue/model.ledger-record.json",
+      "bytes": 1176,
+      "sha256": "3e38fc2657913234897033b59e17e189f09ce3f3aa453440df2a9773a35c2b9d"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-arch-r244/glacier-tongue/study-views.ledger-record.json",
+      "bytes": 1289,
+      "sha256": "740c888195f2a98808cd0cfb7280ce34ff7d4be4763d3240acc89045f7f55982"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-arch-r244/glacier-tongue/study-whole.ledger-record.json",
+      "bytes": 751,
+      "sha256": "a676a948254071b76dd7b3f2fcfb8dd65192ce6702aef236ff5387b6d89359da"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-arch-r244/glacier-tongue/tripo-turn-views.ledger-record.json",
+      "bytes": 1303,
+      "sha256": "929377f57111d50b33e979d00ac6627355240ee7bcc23571bd3dc6f60bf81bd0"
+    }
+  ],
+  "cameras": "Round 221 registered port and painting cameras. Straight stern uses round 242 orthographic registration. Identical frames per model.",
+  "method": "Bound each row by actual rays through both sides of the isolated arch. Count the longest consecutive run missing the complete ship.",
+  "placements": {
+    "positive_direction": "Forward foot toward port, as in the supplied model and overhead drawing.",
+    "arch_center_shift_m": {
+      "aft": 18,
+      "starboard": 22
+    },
+    "why": "The side opening and the rear opening relative to the mast set the center. Both mounting drums follow the crown underneath.",
+    "arch_deg": 27,
+    "tripo_deg": 37.4,
+    "reverse_test": "Reversing the turn exposes 93 painting pixels but reverses the overhead lean.",
+    "blade": "Overhead tips and bridge centers set longitudinal placement. Two port tip heights and the overhead inner edge set the seating.",
+    "aft_bridge": "The inner portion stays attached to the glazed passage. The outboard portion changes course to the drawn station."
+  },
+  "drawing_sky": {
+    "port_clear_sky": {
+      "row": 125,
+      "first": 1177,
+      "last": 1254
+    },
+    "stern_clear_sky": {
+      "row": 125,
+      "first": 891,
+      "last": 982
+    }
+  },
+  "openings": {
+    "0": {
+      "port": [
+        {
+          "row": 121,
+          "clear_px": 76,
+          "interval": [
+            1155,
+            1230
+          ]
+        },
+        {
+          "row": 125,
+          "clear_px": 88,
+          "interval": [
+            1149,
+            1236
+          ]
+        },
+        {
+          "row": 129,
+          "clear_px": 97,
+          "interval": [
+            1145,
+            1241
+          ]
+        }
+      ],
+      "stern": [
+        {
+          "row": 198,
+          "clear_px": 0,
+          "interval": null
+        },
+        {
+          "row": 202,
+          "clear_px": 0,
+          "interval": null
+        },
+        {
+          "row": 206,
+          "clear_px": 0,
+          "interval": null
+        }
+      ],
+      "painting": [
+        {
+          "row": 270,
+          "clear_px": 51,
+          "interval": [
+            651,
+            701
+          ]
+        },
+        {
+          "row": 275,
+          "clear_px": 57,
+          "interval": [
+            648,
+            704
+          ]
+        },
+        {
+          "row": 280,
+          "clear_px": 62,
+          "interval": [
+            645,
+            706
+          ]
+        }
+      ]
+    },
+    "37.4": {
+      "port": [
+        {
+          "row": 121,
+          "clear_px": 53,
+          "interval": [
+            1189,
+            1241
+          ]
+        },
+        {
+          "row": 125,
+          "clear_px": 62,
+          "interval": [
+            1185,
+            1246
+          ]
+        },
+        {
+          "row": 129,
+          "clear_px": 70,
+          "interval": [
+            1181,
+            1250
+          ]
+        }
+      ],
+      "stern": [
+        {
+          "row": 198,
+          "clear_px": 45,
+          "interval": [
+            679,
+            723
+          ]
+        },
+        {
+          "row": 202,
+          "clear_px": 52,
+          "interval": [
+            676,
+            727
+          ]
+        },
+        {
+          "row": 206,
+          "clear_px": 57,
+          "interval": [
+            673,
+            729
+          ]
+        }
+      ],
+      "painting": [
+        {
+          "row": 270,
+          "clear_px": 0,
+          "interval": null
+        },
+        {
+          "row": 275,
+          "clear_px": 0,
+          "interval": null
+        },
+        {
+          "row": 280,
+          "clear_px": 1,
+          "interval": [
+            672,
+            672
+          ]
+        }
+      ]
+    },
+    "-37.4": {
+      "port": [
+        {
+          "row": 121,
+          "clear_px": 53,
+          "interval": [
+            1189,
+            1241
+          ]
+        },
+        {
+          "row": 125,
+          "clear_px": 62,
+          "interval": [
+            1185,
+            1246
+          ]
+        },
+        {
+          "row": 129,
+          "clear_px": 69,
+          "interval": [
+            1181,
+            1249
+          ]
+        }
+      ],
+      "stern": [
+        {
+          "row": 198,
+          "clear_px": 45,
+          "interval": [
+            679,
+            723
+          ]
+        },
+        {
+          "row": 202,
+          "clear_px": 52,
+          "interval": [
+            676,
+            727
+          ]
+        },
+        {
+          "row": 206,
+          "clear_px": 57,
+          "interval": [
+            673,
+            729
+          ]
+        }
+      ],
+      "painting": [
+        {
+          "row": 270,
+          "clear_px": 86,
+          "interval": [
+            629,
+            714
+          ]
+        },
+        {
+          "row": 275,
+          "clear_px": 93,
+          "interval": [
+            625,
+            717
+          ]
+        },
+        {
+          "row": 280,
+          "clear_px": 99,
+          "interval": [
+            622,
+            720
+          ]
+        }
+      ]
+    },
+    "27.0": {
+      "port": [
+        {
+          "row": 121,
+          "clear_px": 62,
+          "interval": [
+            1185,
+            1246
+          ]
+        },
+        {
+          "row": 125,
+          "clear_px": 73,
+          "interval": [
+            1179,
+            1251
+          ]
+        },
+        {
+          "row": 129,
+          "clear_px": 80,
+          "interval": [
+            1176,
+            1255
+          ]
+        }
+      ],
+      "stern": [
+        {
+          "row": 198,
+          "clear_px": 26,
+          "interval": [
+            689,
+            714
+          ]
+        },
+        {
+          "row": 202,
+          "clear_px": 31,
+          "interval": [
+            686,
+            716
+          ]
+        },
+        {
+          "row": 206,
+          "clear_px": 35,
+          "interval": [
+            684,
+            718
+          ]
+        }
+      ],
+      "painting": [
+        {
+          "row": 270,
+          "clear_px": 16,
+          "interval": [
+            666,
+            681
+          ]
+        },
+        {
+          "row": 275,
+          "clear_px": 19,
+          "interval": [
+            664,
+            682
+          ]
+        },
+        {
+          "row": 280,
+          "clear_px": 20,
+          "interval": [
+            663,
+            682
+          ]
+        }
+      ]
+    }
+  },
+  "plan": {
+    "drawing": {
+      "tip_x": [
+        543,
+        1578
+      ],
+      "span_pct_length": 63.7708,
+      "crossings": [
+        {
+          "row": 534,
+          "intervals": [
+            [
+              710,
+              766
+            ],
+            [
+              1191,
+              1235
+            ]
+          ],
+          "center_separation_pct_length": 29.27
+        },
+        {
+          "row": 536,
+          "intervals": [
+            [
+              709,
+              767
+            ],
+            [
+              1191,
+              1235
+            ]
+          ],
+          "center_separation_pct_length": 29.27
+        },
+        {
+          "row": 538,
+          "intervals": [
+            [
+              710,
+              767
+            ],
+            [
+              1189,
+              1235
+            ]
+          ],
+          "center_separation_pct_length": 29.17
+        }
+      ]
+    },
+    "baseline": {
+      "tips_px": [
+        991.65,
+        1515.08
+      ],
+      "span_pct": 32.251,
+      "crossings": [
+        {
+          "row": 534,
+          "centers_px": [
+            1128.6,
+            1275.0
+          ],
+          "visible": [
+            "Midship crossing",
+            "Aft crossing"
+          ],
+          "spacing_pct": 9.02
+        },
+        {
+          "row": 536,
+          "centers_px": [
+            1129.71,
+            1275.71
+          ],
+          "visible": [
+            "Midship crossing",
+            "Aft crossing"
+          ],
+          "spacing_pct": 8.996
+        },
+        {
+          "row": 538,
+          "centers_px": [
+            1130.82,
+            1276.42
+          ],
+          "visible": [
+            "Midship crossing",
+            "Separate port blade"
+          ],
+          "spacing_pct": 8.971
+        }
+      ]
+    },
+    "study": {
+      "tips_px": [
+        543.0,
+        1578.0
+      ],
+      "span_pct": 63.771,
+      "crossings": [
+        {
+          "row": 534,
+          "centers_px": [
+            737.6,
+            1213.87
+          ],
+          "visible": [
+            "Midship crossing",
+            "Aft crossing"
+          ],
+          "spacing_pct": 29.345
+        },
+        {
+          "row": 536,
+          "centers_px": [
+            738.0,
+            1213.0
+          ],
+          "visible": [
+            "Midship crossing",
+            "Aft crossing"
+          ],
+          "spacing_pct": 29.267
+        },
+        {
+          "row": 538,
+          "centers_px": [
+            738.4,
+            1212.13
+          ],
+          "visible": [
+            "Midship crossing",
+            "Aft crossing"
+          ],
+          "spacing_pct": 29.189
+        }
+      ]
+    }
+  },
+  "gallery_tip": {
+    "drawing_px": [
+      714,
+      614
+    ],
+    "baseline_px": [
+      714.0,
+      613.93
+    ],
+    "blade_study_px": [
+      453.88,
+      684.7
+    ]
+  },
+  "preserved": {
+    "length_m": 1280,
+    "beam_m": 420.268,
+    "baseline_hashes_rechecked": true,
+    "doorway_marks_on_the_same_surfaces": 16,
+    "native_mesh_and_image_audit": {
+      "baseline": {
+        "mesh_count": 48,
+        "changed_from_216": [],
+        "packed_images_matching_216": 73
+      },
+      "arch_only": {
+        "mesh_count": 48,
+        "changed_from_216": [
+          "Segmented survey arch"
+        ],
+        "packed_images_matching_216": 73
+      },
+      "plan": {
+        "mesh_count": 48,
+        "changed_from_216": [
+          "Aft crossing",
+          "Midship crossing",
+          "Segmented survey arch",
+          "Separate port blade"
+        ],
+        "packed_images_matching_216": 73
+      }
+    },
+    "study_contacts": {
+      "Midship crossing": {
+        "blade": true,
+        "hull": true
+      },
+      "Aft crossing": {
+        "blade": true,
+        "hull": true
+      },
+      "glass_to_aft_crossing": true,
+      "glass_to_collar": true,
+      "arch_feet": {
+        "forward": true,
+        "aft": true
+      }
+    },
+    "arch_only_contacts": {
+      "Midship crossing": {
+        "blade": true,
+        "hull": true
+      },
+      "Aft crossing": {
+        "blade": true,
+        "hull": true
+      },
+      "glass_to_aft_crossing": true,
+      "glass_to_collar": true,
+      "arch_feet": {
+        "forward": true,
+        "aft": true
+      }
+    }
+  },
+  "verification": {
+    "native_and_exchange_match_in_both_studies": true,
+    "rendered_alpha": {
+      "port": {
+        "source_pixels_in_ray_interval": 73,
+        "render_samples_alpha_at_most_20": 72,
+        "method": "Single center-adjacent render pixel per source pixel, in a 2x antialiased Cycles crop."
+      },
+      "stern": {
+        "source_pixels_in_ray_interval": 31,
+        "render_samples_alpha_at_most_20": 31,
+        "method": "Single center-adjacent render pixel per source pixel, in a 2x antialiased Cycles crop."
+      },
+      "painting": {
+        "source_pixels_in_ray_interval": 19,
+        "render_samples_alpha_at_most_20": 18,
+        "method": "Single center-adjacent render pixel per source pixel, in a 2x antialiased Cycles crop."
+      }
+    },
+    "source_tip_from": "Round 193 Glacier painting trace: (714, 614).",
+    "limitations": [
+      "Pixel lengths are frame-specific. The stern drawing has a different scale.",
+      "The 27 degree study narrows the painting opening. Its feet and bridge joints are mesh contact checks.",
+      "The separate long blade fits the plan but misses the painted tip. It is not a replacement for 216."
+    ],
+    "local_browser": {
+      "figures": [
+        [
+          "r244-glacier-arch.webp",
+          1744,
+          1044
+        ],
+        [
+          "r244-glacier-painting.webp",
+          1704,
+          726
+        ],
+        [
+          "r244-glacier-blade.webp",
+          1584,
+          638
+        ]
+      ],
+      "variants": [
+        {
+          "link": "http://127.0.0.1:8953/hull-review.html?ship=glacier-tongue&round=216&reference=diagonal-arch",
+          "file": "r244-glacier-arch.glb",
+          "port": true,
+          "stern": true,
+          "gray": true,
+          "orbit": true,
+          "gallery_reset": true
+        },
+        {
+          "link": "http://127.0.0.1:8953/hull-review.html?ship=glacier-tongue&round=216&reference=arch-blade-plan",
+          "file": "r244-glacier-blade.glb",
+          "port": true,
+          "stern": true,
+          "gray": true,
+          "orbit": true,
+          "gallery_reset": true
+        }
+      ],
+      "errors": [],
+      "report": "Round 244",
+      "paseo": "Workspace browser snapshot showed the round 244 title and decision.",
+      "controls": "Isolated local Chrome / WebGL, distinct canvas images and artwork label checks."
+    },
+    "served_models_match_verified_exports": true,
+    "http_get": {
+      "status": [
+        200,
+        200
+      ],
+      "both_response_bodies_sha256_match_exports": true
+    }
+  },
+  "knowledge_lookup": {
+    "provider": "openai",
+    "repo": "aquila-code-dark",
+    "queries": [
+      "Glacier Tongue",
+      "orthographic silhouette"
+    ],
+    "conclusion": "No shared Glacier-specific fit. One course passage illustrates checking a silhouette orthographically. Project drawings and reopened meshes determine the result.",
+    "citation": {
+      "kind": "source",
+      "record_id": "s_1ce9d6dc5c19ea5c57b9dbdc0a4eada04a2184ae7f0aa3a6a3396fb6fa5fe36a",
+      "version_id": "sha256:813102080efc8996a9e4cac9f49d96183487f64154f2cca4dca1003276ebfcb8",
+      "byte_start": 3535,
+      "byte_end": 5528,
+      "passage_sha256": "4720a0bc207dd367b3a02082104f99010cf3ec9c94db1c5dc23888d55a0a797e"
+    }
+  }
+}

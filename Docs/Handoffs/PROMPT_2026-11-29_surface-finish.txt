@@ -1,0 +1,15 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Ship-art review, round 266.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/).
+Last genuine inbox read was reports/game-direction/inbox/20261129T041449Z.json. Later direction came through chat.
+Both working viewers use surface-finish and compare round 265 at the same angle. Local browser checks confirmed free rotation.
+Delta’s 28 belly plates now rest underneath. Three deck saddles seat the loose rib. All three forward aerials have root collars.
+Glacier’s starboard silver and blue plating follows its own drawing. All 23 arch sections meet one frame and both sockets.
+Both ships passed 38 sampled directions. Delta’s four apparent mast breaks disappeared at higher resolution.
+Both native and exchange models reopened. Delta’s ten bow contacts, Glacier’s seven exhaust mounts and earlier checks survive.
+Delta remains narrower than the separate stern drawing. Glacier’s central dome still sits high from port.
+Editable Delta 223 and Glacier 216 remain separate. Glacier’s seven-view Tripo study reached origin/main in 6467b15375.
+Both journals stay intact. Windows 172 last ended in defeat, helm Hold, revision 151681, parent 151680.
+Recheck the live save before any approved launch. Launch without injected input. Game last observed closed. D&B remains paused.
+Paid sheet, Tripo and session Git approvals are spent. No new research submission, generation spend, publication or transfer was authorized.
+Do not start any of this. Read, say where things stand, then wait.

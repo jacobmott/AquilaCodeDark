@@ -1,0 +1,1174 @@
+{
+  "round": 249,
+  "local_date": "2026-11-28",
+  "ship": "glacier-tongue",
+  "blender": "5.3.0",
+  "authority": "Jake approved the round 248 local comparison in chat. Adopting the enlarged faces awaits his choice.",
+  "parent": {
+    "native": {
+      "path": "Assets/ShipConcepts/glacier-stern-r246/glacier-tongue/glacier-stern.blend",
+      "bytes": 79651585,
+      "sha256": "b548a1bd2bac441c08cbcf2a986aa5c270fec07ef162c32f3b5bb6663158595e"
+    },
+    "exchange": {
+      "path": "Assets/ShipConcepts/glacier-stern-r246/glacier-tongue/glacier-stern.glb",
+      "bytes": 54949832,
+      "sha256": "5a9c55dc152f39f29613caa108909d157557aaea4dbf9d354bd63d5a7a9d414d"
+    }
+  },
+  "native": {
+    "path": "Assets/ShipConcepts/glacier-stern-size-r249/glacier-tongue/glacier-stern-115.blend",
+    "bytes": 79654722,
+    "sha256": "6528d60885ef7b8ad982e6d1460b3f30eb2f0ba5f778c8a24f400933fbf4ee64"
+  },
+  "exchange": {
+    "path": "Assets/ShipConcepts/glacier-stern-size-r249/glacier-tongue/glacier-stern-115.glb",
+    "bytes": 54949836,
+    "sha256": "99bfe09a3b7923b44c08baa092cc0ab098edfbef49c3d2536575e16afd3b55a2"
+  },
+  "exchange_package": {
+    "meshes": 48,
+    "embedded_images": 50,
+    "triangles": 196604,
+    "outlet_materials": [
+      "Glacier stern · blue steel shell",
+      "Glacier stern · graphite gasket",
+      "Glacier stern · machined titanium edge",
+      "Glacier stern · drawn steel rim",
+      "Glacier stern · drawn radial vanes",
+      "Glacier stern · burnished retaining rings",
+      "Glacier stern · warm recessed hub"
+    ]
+  },
+  "boards": {
+    "rims": {
+      "path": "Assets/ShipConcepts/glacier-stern-size-r249/glacier-tongue/stern-size-comparison.webp",
+      "bytes": 236404,
+      "sha256": "18a5432418e7dcda1188b80e0d9d39e942c22d2f1c6b9aa6cc545053e8947ca5"
+    },
+    "whole": {
+      "path": "Assets/ShipConcepts/glacier-stern-size-r249/glacier-tongue/whole-and-bow.webp",
+      "bytes": 130680,
+      "sha256": "85b74551c9f654e5cd495498d6087ba3e088850cc556bdef74efd099cdcbb47f"
+    },
+    "gallery": {
+      "path": "Assets/ShipConcepts/glacier-stern-size-r249/glacier-tongue/glacier-stern-size-gallery.webp",
+      "bytes": 67078,
+      "sha256": "49cb77746ab426da06aff0973c689a0fa47b380435a7ed4dcfbf5e3dd35a1d00"
+    }
+  },
+  "sources": {
+    "approved_study": {
+      "path": "Docs/Testing/research-battleship-glacier-stern-collars.json",
+      "bytes": 30246,
+      "sha256": "dfcbe9a6fe343ec3529bbe618057961c86fb476b4bc59bd7f23f5f8d247f299e"
+    },
+    "stern_drawing": {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/stern.png",
+      "bytes": 1443962,
+      "sha256": "bfe31640ba69c2ffdd040f39dbbe2b6673244da4e405714e3672b2dac8f70e8e"
+    },
+    "original_painting": {
+      "path": "Assets/ShipConcepts/sunburst-r144/41-glacier-tongue.png",
+      "bytes": 1410461,
+      "sha256": "827baa1d6127c91fd36b21e0998ad7b013ddd7c8e7b109059bad03c61e86f0d1"
+    },
+    "port_drawing": {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/port.png",
+      "bytes": 1469610,
+      "sha256": "215c5a63cdda1f6b3f12f91abb81f535376065b01f0de3561fe4f5aa6154b502"
+    },
+    "stern_bounds": {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/panels.json",
+      "bytes": 1853,
+      "sha256": "5aee452c0cbc23b55abcf16b9837023ef2a1770da938c1c96d32a669ebd0cec6"
+    }
+  },
+  "fit": "Scale the drawn faces in local transverse and vertical directions by 1.15. Keep axial depth and UVs. Ease the sleeve into the fixed original roots.",
+  "span_factors_xyz": {
+    "1.1": [
+      1.0,
+      1.15,
+      1.15
+    ],
+    "1.2": [
+      1.0,
+      1.15,
+      1.15
+    ],
+    "2.1": [
+      1.0,
+      1.15,
+      1.15
+    ],
+    "2.2": [
+      1.0,
+      1.15,
+      1.15
+    ],
+    "2.3": [
+      1.0,
+      1.15,
+      1.15
+    ],
+    "3.1": [
+      1.0,
+      1.15,
+      1.15
+    ],
+    "3.2": [
+      1.0,
+      1.15,
+      1.15
+    ]
+  },
+  "mounts": {
+    "1.1": {
+      "hull_intersection": true,
+      "center_yz_m": [
+        -49.895,
+        96.241
+      ],
+      "face_span_xyz_m": [
+        9.35773,
+        39.25263,
+        35.43362
+      ],
+      "hub_visible_at_quarter": true,
+      "crest_hits_of_192": {
+        "stern": 192,
+        "quarter": 192
+      },
+      "front_intersects_main_shell": false,
+      "fixed_vertices": 168,
+      "base_sha256": "e0d175400dc85c3a3ffdc1f2c7dde657f1fb61b36d9beddbb9cf572e0907079c"
+    },
+    "1.2": {
+      "hull_intersection": true,
+      "center_yz_m": [
+        46.057,
+        96.241
+      ],
+      "face_span_xyz_m": [
+        9.35773,
+        39.25263,
+        35.43362
+      ],
+      "hub_visible_at_quarter": true,
+      "crest_hits_of_192": {
+        "stern": 192,
+        "quarter": 192
+      },
+      "front_intersects_main_shell": false,
+      "fixed_vertices": 168,
+      "base_sha256": "1708baad898ed5a3ed4a16938b885cff21fa998bb3c775394c97a0a1266f9e88"
+    },
+    "2.1": {
+      "hull_intersection": true,
+      "center_yz_m": [
+        -92.114,
+        48.12
+      ],
+      "face_span_xyz_m": [
+        17.08801,
+        71.67873,
+        64.70487
+      ],
+      "hub_visible_at_quarter": true,
+      "crest_hits_of_192": {
+        "stern": 192,
+        "quarter": 192
+      },
+      "front_intersects_main_shell": false,
+      "fixed_vertices": 168,
+      "base_sha256": "c6b8c15691b7dbc72ae59a704477594f55b317826b2c0b545897253d842c97f2"
+    },
+    "2.2": {
+      "hull_intersection": true,
+      "center_yz_m": [
+        0.0,
+        48.12
+      ],
+      "face_span_xyz_m": [
+        19.7326,
+        82.77187,
+        74.71872
+      ],
+      "hub_visible_at_quarter": true,
+      "crest_hits_of_192": {
+        "stern": 192,
+        "quarter": 192
+      },
+      "front_intersects_main_shell": false,
+      "fixed_vertices": 168,
+      "base_sha256": "7ddae9808d30a6d9953221d88cec603ac0aeddfd400408daee94181a70f7091b"
+    },
+    "2.3": {
+      "hull_intersection": true,
+      "center_yz_m": [
+        90.195,
+        48.12
+      ],
+      "face_span_xyz_m": [
+        17.08801,
+        71.67872,
+        64.70488
+      ],
+      "hub_visible_at_quarter": true,
+      "crest_hits_of_192": {
+        "stern": 192,
+        "quarter": 192
+      },
+      "front_intersects_main_shell": false,
+      "fixed_vertices": 168,
+      "base_sha256": "cdceb53bbded3cf3dece98e00f8119f26ff87f13e8f3410552a0d288df06fab4"
+    },
+    "3.1": {
+      "hull_intersection": true,
+      "center_yz_m": [
+        -49.895,
+        0.0
+      ],
+      "face_span_xyz_m": [
+        10.37488,
+        43.51922,
+        39.2851
+      ],
+      "hub_visible_at_quarter": true,
+      "crest_hits_of_192": {
+        "stern": 192,
+        "quarter": 192
+      },
+      "front_intersects_main_shell": false,
+      "fixed_vertices": 168,
+      "base_sha256": "4c8fb376826d61f2701bea0caf0009c25a6e9b94affd755301209b19c95e924d"
+    },
+    "3.2": {
+      "hull_intersection": true,
+      "center_yz_m": [
+        46.057,
+        0.0
+      ],
+      "face_span_xyz_m": [
+        10.37488,
+        43.51922,
+        39.2851
+      ],
+      "hub_visible_at_quarter": true,
+      "crest_hits_of_192": {
+        "stern": 192,
+        "quarter": 192
+      },
+      "front_intersects_main_shell": false,
+      "fixed_vertices": 168,
+      "base_sha256": "8823e4bfab13dee2bf8bf12cc26ae35cb250b6836add1b2dfe6577f4f8f2dd07"
+    }
+  },
+  "profiles": {
+    "1.1": {
+      "center_yz_m": [
+        -49.895,
+        96.241
+      ],
+      "guide_radius_m": 19.5253,
+      "measured_crest_radius_m": 16.108,
+      "base_vertex_count": 168,
+      "base_sha256": "e0d175400dc85c3a3ffdc1f2c7dde657f1fb61b36d9beddbb9cf572e0907079c",
+      "visible_of_144": [
+        144,
+        144,
+        144,
+        144,
+        144,
+        144
+      ],
+      "six_depths_m": [
+        627.94,
+        634.51,
+        628.51,
+        634.64,
+        630.1,
+        636.99
+      ],
+      "ridge_height_over_adjacent_troughs_m": [
+        6.28,
+        5.33
+      ]
+    },
+    "1.2": {
+      "center_yz_m": [
+        46.057,
+        96.241
+      ],
+      "guide_radius_m": 19.5253,
+      "measured_crest_radius_m": 16.108,
+      "base_vertex_count": 168,
+      "base_sha256": "1708baad898ed5a3ed4a16938b885cff21fa998bb3c775394c97a0a1266f9e88",
+      "visible_of_144": [
+        144,
+        144,
+        144,
+        144,
+        144,
+        144
+      ],
+      "six_depths_m": [
+        628.15,
+        634.72,
+        628.72,
+        634.85,
+        630.31,
+        637.2
+      ],
+      "ridge_height_over_adjacent_troughs_m": [
+        6.29,
+        5.34
+      ]
+    },
+    "2.1": {
+      "center_yz_m": [
+        -92.114,
+        48.12
+      ],
+      "guide_radius_m": 35.6548,
+      "measured_crest_radius_m": 29.415,
+      "base_vertex_count": 168,
+      "base_sha256": "c6b8c15691b7dbc72ae59a704477594f55b317826b2c0b545897253d842c97f2",
+      "visible_of_144": [
+        144,
+        144,
+        144,
+        144,
+        144,
+        144
+      ],
+      "six_depths_m": [
+        617.92,
+        629.91,
+        618.95,
+        630.15,
+        621.87,
+        634.45
+      ],
+      "ridge_height_over_adjacent_troughs_m": [
+        11.48,
+        9.74
+      ]
+    },
+    "2.2": {
+      "center_yz_m": [
+        0.0,
+        48.12
+      ],
+      "guide_radius_m": 41.1729,
+      "measured_crest_radius_m": 33.968,
+      "base_vertex_count": 168,
+      "base_sha256": "7ddae9808d30a6d9953221d88cec603ac0aeddfd400408daee94181a70f7091b",
+      "visible_of_144": [
+        144,
+        144,
+        144,
+        144,
+        144,
+        144
+      ],
+      "six_depths_m": [
+        620.35,
+        634.2,
+        621.55,
+        634.48,
+        624.91,
+        639.45
+      ],
+      "ridge_height_over_adjacent_troughs_m": [
+        13.25,
+        11.25
+      ]
+    },
+    "2.3": {
+      "center_yz_m": [
+        90.195,
+        48.12
+      ],
+      "guide_radius_m": 35.6548,
+      "measured_crest_radius_m": 29.415,
+      "base_vertex_count": 168,
+      "base_sha256": "cdceb53bbded3cf3dece98e00f8119f26ff87f13e8f3410552a0d288df06fab4",
+      "visible_of_144": [
+        144,
+        144,
+        144,
+        144,
+        144,
+        144
+      ],
+      "six_depths_m": [
+        618.03,
+        630.02,
+        619.06,
+        630.26,
+        621.97,
+        634.56
+      ],
+      "ridge_height_over_adjacent_troughs_m": [
+        11.48,
+        9.75
+      ]
+    },
+    "3.1": {
+      "center_yz_m": [
+        -49.895,
+        0.0
+      ],
+      "guide_radius_m": 21.6476,
+      "measured_crest_radius_m": 17.859,
+      "base_vertex_count": 168,
+      "base_sha256": "4c8fb376826d61f2701bea0caf0009c25a6e9b94affd755301209b19c95e924d",
+      "visible_of_144": [
+        144,
+        144,
+        144,
+        144,
+        144,
+        144
+      ],
+      "six_depths_m": [
+        626.93,
+        634.21,
+        627.55,
+        634.35,
+        629.32,
+        636.96
+      ],
+      "ridge_height_over_adjacent_troughs_m": [
+        6.97,
+        5.92
+      ]
+    },
+    "3.2": {
+      "center_yz_m": [
+        46.057,
+        0.0
+      ],
+      "guide_radius_m": 21.6476,
+      "measured_crest_radius_m": 17.859,
+      "base_vertex_count": 168,
+      "base_sha256": "8823e4bfab13dee2bf8bf12cc26ae35cb250b6836add1b2dfe6577f4f8f2dd07",
+      "visible_of_144": [
+        144,
+        144,
+        144,
+        144,
+        144,
+        144
+      ],
+      "six_depths_m": [
+        627.14,
+        634.42,
+        627.77,
+        634.56,
+        629.53,
+        637.18
+      ],
+      "ridge_height_over_adjacent_troughs_m": [
+        6.97,
+        5.91
+      ]
+    }
+  },
+  "measured_face_width_pct_of_beam": {
+    "approved": 17.126,
+    "trial": 19.695
+  },
+  "round248_guide_gap_m": 3.79,
+  "closest": {
+    "housing": {
+      "trial_pair": "1.1/2.1",
+      "trial": {
+        "gap_m": 4.869,
+        "nearest_points_m": [
+          [
+            -573.542,
+            -68.893,
+            79.091
+          ],
+          [
+            -573.542,
+            -71.665,
+            75.089
+          ]
+        ]
+      },
+      "approved_pair": "1.1/2.1",
+      "approved": {
+        "gap_m": 4.869,
+        "nearest_points_m": [
+          [
+            -573.542,
+            -68.893,
+            79.091
+          ],
+          [
+            -573.542,
+            -71.665,
+            75.089
+          ]
+        ]
+      }
+    },
+    "rim": {
+      "trial_pair": "2.2/3.2",
+      "trial": {
+        "gap_m": 8.116,
+        "nearest_points_m": [
+          [
+            -623.609,
+            27.26,
+            20.061
+          ],
+          [
+            -627.859,
+            31.638,
+            14.709
+          ]
+        ]
+      },
+      "approved_pair": "2.2/3.2",
+      "approved": {
+        "gap_m": 15.277,
+        "nearest_points_m": [
+          [
+            -623.609,
+            24.289,
+            24.199
+          ],
+          [
+            -627.859,
+            33.581,
+            12.842
+          ]
+        ]
+      }
+    },
+    "stern_rim": {
+      "trial_pair": "2.2/3.2",
+      "trial": {
+        "gap_m": 6.874,
+        "nearest_points_m": [
+          [
+            27.288,
+            20.032
+          ],
+          [
+            31.641,
+            14.712
+          ]
+        ]
+      },
+      "approved_pair": "2.2/3.2",
+      "approved": {
+        "gap_m": 14.64,
+        "nearest_points_m": [
+          [
+            24.311,
+            24.172
+          ],
+          [
+            33.581,
+            12.842
+          ]
+        ]
+      }
+    }
+  },
+  "largest_reopened_gap_difference_m": {
+    "approved": 0.0,
+    "native": 0.0
+  },
+  "pair_gaps_m": {
+    "1.1/1.2": {
+      "housing": {
+        "approved": 42.219,
+        "trial": 42.219
+      },
+      "rim": {
+        "approved": 61.82,
+        "trial": 56.7
+      },
+      "stern_rim": {
+        "approved": 61.819,
+        "trial": 56.699
+      }
+    },
+    "1.1/2.1": {
+      "housing": {
+        "approved": 4.869,
+        "trial": 4.869
+      },
+      "rim": {
+        "approved": 19.847,
+        "trial": 13.243
+      },
+      "stern_rim": {
+        "approved": 18.55,
+        "trial": 11.752
+      }
+    },
+    "1.1/2.2": {
+      "housing": {
+        "approved": 9.24,
+        "trial": 9.24
+      },
+      "rim": {
+        "approved": 19.526,
+        "trial": 12.38
+      },
+      "stern_rim": {
+        "approved": 18.881,
+        "trial": 11.353
+      }
+    },
+    "1.1/2.3": {
+      "housing": {
+        "approved": 85.667,
+        "trial": 85.667
+      },
+      "rim": {
+        "approved": 100.715,
+        "trial": 93.586
+      },
+      "stern_rim": {
+        "approved": 100.396,
+        "trial": 93.241
+      }
+    },
+    "1.1/3.1": {
+      "housing": {
+        "approved": 47.735,
+        "trial": 47.735
+      },
+      "rim": {
+        "approved": 63.759,
+        "trial": 58.887
+      },
+      "stern_rim": {
+        "approved": 63.754,
+        "trial": 58.881
+      }
+    },
+    "1.1/3.2": {
+      "housing": {
+        "approved": 84.828,
+        "trial": 84.828
+      },
+      "rim": {
+        "approved": 101.673,
+        "trial": 96.549
+      },
+      "stern_rim": {
+        "approved": 101.671,
+        "trial": 96.547
+      }
+    },
+    "1.2/2.1": {
+      "housing": {
+        "approved": 83.902,
+        "trial": 83.902
+      },
+      "rim": {
+        "approved": 98.943,
+        "trial": 91.819
+      },
+      "stern_rim": {
+        "approved": 98.594,
+        "trial": 91.441
+      }
+    },
+    "1.2/2.2": {
+      "housing": {
+        "approved": 7.055,
+        "trial": 7.055
+      },
+      "rim": {
+        "approved": 17.183,
+        "trial": 10.256
+      },
+      "stern_rim": {
+        "approved": 16.389,
+        "trial": 8.886
+      }
+    },
+    "1.2/2.3": {
+      "housing": {
+        "approved": 5.962,
+        "trial": 5.962
+      },
+      "rim": {
+        "approved": 21.061,
+        "trial": 14.453
+      },
+      "stern_rim": {
+        "approved": 19.722,
+        "trial": 12.918
+      }
+    },
+    "1.2/3.1": {
+      "housing": {
+        "approved": 84.828,
+        "trial": 84.828
+      },
+      "rim": {
+        "approved": 101.676,
+        "trial": 96.552
+      },
+      "stern_rim": {
+        "approved": 101.671,
+        "trial": 96.547
+      }
+    },
+    "1.2/3.2": {
+      "housing": {
+        "approved": 47.735,
+        "trial": 47.735
+      },
+      "rim": {
+        "approved": 63.759,
+        "trial": 58.887
+      },
+      "stern_rim": {
+        "approved": 63.754,
+        "trial": 58.881
+      }
+    },
+    "2.1/2.2": {
+      "housing": {
+        "approved": 19.19,
+        "trial": 15.092
+      },
+      "rim": {
+        "approved": 25.093,
+        "trial": 15.092
+      },
+      "stern_rim": {
+        "approved": 24.962,
+        "trial": 14.889
+      }
+    },
+    "2.1/2.3": {
+      "housing": {
+        "approved": 109.385,
+        "trial": 109.385
+      },
+      "rim": {
+        "approved": 119.98,
+        "trial": 110.63
+      },
+      "stern_rim": {
+        "approved": 119.98,
+        "trial": 110.63
+      }
+    },
+    "2.1/3.1": {
+      "housing": {
+        "approved": 4.869,
+        "trial": 4.869
+      },
+      "rim": {
+        "approved": 18.048,
+        "trial": 11.181
+      },
+      "stern_rim": {
+        "approved": 16.807,
+        "trial": 9.752
+      }
+    },
+    "2.1/3.2": {
+      "housing": {
+        "approved": 83.902,
+        "trial": 83.902
+      },
+      "rim": {
+        "approved": 97.052,
+        "trial": 89.651
+      },
+      "stern_rim": {
+        "approved": 96.759,
+        "trial": 89.332
+      }
+    },
+    "2.2/2.3": {
+      "housing": {
+        "approved": 17.271,
+        "trial": 13.18
+      },
+      "rim": {
+        "approved": 23.172,
+        "trial": 13.18
+      },
+      "stern_rim": {
+        "approved": 23.042,
+        "trial": 12.97
+      }
+    },
+    "2.2/3.1": {
+      "housing": {
+        "approved": 9.24,
+        "trial": 9.24
+      },
+      "rim": {
+        "approved": 17.63,
+        "trial": 10.209
+      },
+      "stern_rim": {
+        "approved": 17.126,
+        "trial": 9.335
+      }
+    },
+    "2.2/3.2": {
+      "housing": {
+        "approved": 7.055,
+        "trial": 7.055
+      },
+      "rim": {
+        "approved": 15.277,
+        "trial": 8.116
+      },
+      "stern_rim": {
+        "approved": 14.64,
+        "trial": 6.874
+      }
+    },
+    "2.3/3.1": {
+      "housing": {
+        "approved": 85.667,
+        "trial": 85.667
+      },
+      "rim": {
+        "approved": 98.827,
+        "trial": 91.42
+      },
+      "stern_rim": {
+        "approved": 98.561,
+        "trial": 91.131
+      }
+    },
+    "2.3/3.2": {
+      "housing": {
+        "approved": 5.962,
+        "trial": 5.962
+      },
+      "rim": {
+        "approved": 19.26,
+        "trial": 12.384
+      },
+      "stern_rim": {
+        "approved": 17.975,
+        "trial": 10.913
+      }
+    },
+    "3.1/3.2": {
+      "housing": {
+        "approved": 42.219,
+        "trial": 42.219
+      },
+      "rim": {
+        "approved": 58.11,
+        "trial": 52.433
+      },
+      "stern_rim": {
+        "approved": 58.109,
+        "trial": 52.433
+      }
+    }
+  },
+  "method": [
+    "Use the actual triangles reopened in Blender and reimported from both glTF files. Check all 21 pairs.",
+    "A positive separating interval rules out intersection. Triangle distances check vertices against opposite faces in both directions and interior edge pairs.",
+    "The straight stern test flattens just the outlet faces into their camera plane. Verify the closest points lie on the measured surfaces.",
+    "The guide circles omit the oval outer lips and axial offsets. Full housings also include sleeves and inboard mounting geometry.",
+    "All seven complete housings intersect the main hull. Compare 168 original root vertex positions per housing against round 246.",
+    "Probe six radii with 144 rays each. Test 192 rim positions per outlet from stern and rear quarter, plus each actual hub in the rear quarter."
+  ],
+  "lower_bow": {
+    "painting": {
+      "model_edges_px": [
+        [
+          214,
+          669
+        ],
+        [
+          218,
+          668
+        ],
+        [
+          222,
+          668
+        ]
+      ],
+      "drawing_y_px": 706
+    },
+    "port": {
+      "model_edges_px": [
+        [
+          262,
+          571
+        ],
+        [
+          266,
+          571
+        ],
+        [
+          270,
+          571
+        ]
+      ],
+      "drawing_y_px": 585
+    }
+  },
+  "retained_arch_and_hull": {
+    "openings": {
+      "port": [
+        {
+          "row": 121,
+          "clear_px": 62,
+          "interval": [
+            1185,
+            1246
+          ]
+        },
+        {
+          "row": 125,
+          "clear_px": 73,
+          "interval": [
+            1179,
+            1251
+          ]
+        },
+        {
+          "row": 129,
+          "clear_px": 80,
+          "interval": [
+            1176,
+            1255
+          ]
+        }
+      ],
+      "stern": [
+        {
+          "row": 198,
+          "clear_px": 26,
+          "interval": [
+            689,
+            714
+          ]
+        },
+        {
+          "row": 202,
+          "clear_px": 31,
+          "interval": [
+            686,
+            716
+          ]
+        },
+        {
+          "row": 206,
+          "clear_px": 35,
+          "interval": [
+            684,
+            718
+          ]
+        }
+      ],
+      "painting": [
+        {
+          "row": 270,
+          "clear_px": 16,
+          "interval": [
+            666,
+            681
+          ]
+        },
+        {
+          "row": 275,
+          "clear_px": 19,
+          "interval": [
+            664,
+            682
+          ]
+        },
+        {
+          "row": 280,
+          "clear_px": 20,
+          "interval": [
+            663,
+            682
+          ]
+        }
+      ]
+    },
+    "plan": {
+      "tips_px": [
+        991.65,
+        1515.08
+      ],
+      "span_pct": 32.251,
+      "crossings": [
+        {
+          "row": 534,
+          "centers_px": [
+            1128.6,
+            1275.0
+          ],
+          "visible": [
+            "Midship crossing",
+            "Aft crossing"
+          ],
+          "spacing_pct": 9.02
+        },
+        {
+          "row": 536,
+          "centers_px": [
+            1129.71,
+            1275.71
+          ],
+          "visible": [
+            "Midship crossing",
+            "Aft crossing"
+          ],
+          "spacing_pct": 8.996
+        },
+        {
+          "row": 538,
+          "centers_px": [
+            1130.82,
+            1276.42
+          ],
+          "visible": [
+            "Midship crossing",
+            "Separate port blade"
+          ],
+          "spacing_pct": 8.971
+        }
+      ]
+    },
+    "contacts": {
+      "Midship crossing": {
+        "blade": true,
+        "hull": true
+      },
+      "Aft crossing": {
+        "blade": true,
+        "hull": true
+      },
+      "glass_to_aft_crossing": true,
+      "glass_to_collar": true,
+      "arch_feet": {
+        "forward": true,
+        "aft": true
+      }
+    },
+    "doorway": [
+      "Port arrival · recessed service hall",
+      "Port arrival · recessed service hall",
+      "Port arrival · bulkhead lights and approach lamps",
+      "Port arrival · recessed service hall",
+      "Port arrival · recessed service hall",
+      "Port arrival · recessed service hall",
+      "Port arrival · recessed service hall",
+      "Port arrival · recessed service hall",
+      "Port arrival · recessed service hall",
+      "Port arrival · recessed service hall",
+      "Port arrival · recessed service hall",
+      "Port arrival · recessed service hall",
+      "Port arrival · recessed service hall",
+      "Port arrival · recessed service hall",
+      "Port arrival · recessed service hall",
+      "Port arrival · recessed service hall"
+    ],
+    "mesh_count": 48,
+    "dimensions_m": [
+      1280.0,
+      420.268,
+      411.355
+    ],
+    "painting_blade_tip_px": [
+      714.0,
+      613.93
+    ]
+  },
+  "detailed_measurements": {
+    "path": "Assets/ShipConcepts/glacier-stern-size-r249/glacier-tongue/measurements.json",
+    "bytes": 128102,
+    "sha256": "80a33487cac305e6de13edbab90fb5d232326248738cafb8aa755e22890e1512"
+  },
+  "viewer": "hull-review.html?ship=glacier-tongue&round=216&reference=stern-115&view=stern",
+  "renders": {
+    "source": "Local Cycles matched to the round 246 cameras",
+    "credits": 0,
+    "receipts": [
+      {
+        "path": "Assets/ShipConcepts/glacier-stern-size-r249/glacier-tongue/approved-bow-review.ledger-record.json",
+        "bytes": 917,
+        "sha256": "869ef7dd8475dad2957efadfc320d931a361e001a73004961569d63dee48f1da"
+      },
+      {
+        "path": "Assets/ShipConcepts/glacier-stern-size-r249/glacier-tongue/comparisons.ledger-record.json",
+        "bytes": 1634,
+        "sha256": "d1491e128d7cd88f0a80a594064d4288f7a71576823991a90bf8e50fad2f4b4d"
+      },
+      {
+        "path": "Assets/ShipConcepts/glacier-stern-size-r249/glacier-tongue/size-test.ledger-record.json",
+        "bytes": 776,
+        "sha256": "20d03dc840269e5ad5912bcb7d430daef84736baa3048f633096a5874641aead"
+      },
+      {
+        "path": "Assets/ShipConcepts/glacier-stern-size-r249/glacier-tongue/study-bow-review.ledger-record.json",
+        "bytes": 875,
+        "sha256": "cf0cb716bb5b4af8d91f0570e976015ab3769e82b63fe4347f28ba3f944d8f80"
+      },
+      {
+        "path": "Assets/ShipConcepts/glacier-stern-size-r249/glacier-tongue/study-renders.ledger-record.json",
+        "bytes": 1751,
+        "sha256": "4644d6d7c336efc7ab58c4688276ceecad85196bbbeb80332ed0b22fc85a38bb"
+      }
+    ]
+  },
+  "browser_check": {
+    "method": "Local HTTP GET and headless Chrome with WebGL",
+    "decoded_boards": [
+      [
+        "r249-glacier-rims.webp",
+        1536,
+        910
+      ],
+      [
+        "r249-glacier-whole.webp",
+        1536,
+        886
+      ]
+    ],
+    "models": [
+      {
+        "url": "http://127.0.0.1:8953/hull-review.html?ship=glacier-tongue&round=216&reference=stern-115&view=stern",
+        "file": "media/r249-glacier-stern.glb",
+        "sha256": "99bfe09a3b7923b44c08baa092cc0ab098edfbef49c3d2536575e16afd3b55a2",
+        "stern": "cdf0a1d63b57b26b54f427722a4ea42e32a3b57490537fcfd7fc36a6a967d75b",
+        "clay": "76fb67dd467996daab1161ed22f1825e4df3d73743d8a4f4a2abfd9c344886f6",
+        "port": "2396252ea1d1518a2e1ef4de17b4b92da37df671cff151d1db994c87152c7b62",
+        "orbit": "2cb1369cc45bb9bfb221032480f9977bae40d837a99032774d7707e48af17c1d",
+        "gallery": "5958e6f2529a197b12901821507bee7966601b17260c4740e487a157bd935f48"
+      },
+      {
+        "url": "http://127.0.0.1:8953/hull-review.html?ship=glacier-tongue&round=216&reference=stern-collars&view=stern",
+        "file": "media/r246-glacier-stern.glb",
+        "sha256": "5a9c55dc152f39f29613caa108909d157557aaea4dbf9d354bd63d5a7a9d414d",
+        "stern": "d33deebb61c5bb722259f003c3a9f2364d63a031db0654240e477c6a837951c3",
+        "clay": "569b09767ee157870a82f9463cbdce65a5639b5f8452b5c3832b8e80b8c03202",
+        "port": "7d4692d88abca10cdb2eaedb88faeb67d8d26f22939a4e925b27e300a3cdee30",
+        "orbit": "fd9272da27b801204a13e36a53d6789dca86e6aea2bd8c6b48d53cf9b6e90809",
+        "gallery": "c070d53191a349b5471d0f1f51513978fa54bb33b00b30639e7224041c9306a8"
+      }
+    ],
+    "page_errors": []
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "round": 276,
+  "local_date": "2026-11-29",
+  "sections_width_start_end_m": [
+    [
+      84.0,
+      0.0,
+      36.0
+    ],
+    [
+      84.0,
+      36.0,
+      58.0
+    ],
+    [
+      146.0,
+      58.0,
+      82.0
+    ],
+    [
+      228.0,
+      82.0,
+      192.0
+    ]
+  ],
+  "hangar_floor_m2": 33456.0,
+  "ships": {
+    "Delta": {
+      "label": "Delta Tree",
+      "port_xyz_m": [
+        -220.0,
+        198.5,
+        -34.0
+      ],
+      "section_share_pct": 9.79862960939914,
+      "whole_underside_share_pct": 7.37243512263703,
+      "section_sensitivity_pct": [
+        9.683154260872962,
+        10.08710438959089
+      ],
+      "source_sha256": "8139942c8a112ead46deef1dae9dfdc9ab54f7e6c3fefa29f4462689ff82b432",
+      "game_mesh_sha256": "9c7e263472b578127117eb57e3eae534b9366044262bf97301371c7b2f0c7da4",
+      "samples": [
+        {
+          "step_m": 1.0,
+          "section_area_m2": 341342.0,
+          "closed_components_and_floor_m2": 331636.0,
+          "vertical_envelope_and_floor_m2": 345446.0,
+          "open_objects": 9,
+          "whole_projection_m2": 453839.0,
+          "sampled_floor_m2": 33456.0
+        },
+        {
+          "step_m": 0.5,
+          "section_area_m2": 341435.5,
+          "closed_components_and_floor_m2": 331671.0,
+          "vertical_envelope_and_floor_m2": 345507.25,
+          "open_objects": 9,
+          "whole_projection_m2": 453798.5,
+          "sampled_floor_m2": 33456.0
+        }
+      ]
+    },
+    "Glacier": {
+      "label": "Glacier Tongue",
+      "port_xyz_m": [
+        -137.0,
+        123.0,
+        -25.8
+      ],
+      "section_share_pct": 13.119639853023642,
+      "whole_underside_share_pct": 9.068436117616445,
+      "section_sensitivity_pct": [
+        11.8455364145088,
+        13.44633733402328
+      ],
+      "source_sha256": "bf88062dec82b4d940b9d31bb1d0a66e8fbb9a083e671818b944ae675956172c",
+      "game_mesh_sha256": "e0ecd15451c854e237ae45d4e580159b8d7e8a753963be4c3e77b0254b49394e",
+      "samples": [
+        {
+          "step_m": 1.0,
+          "section_area_m2": 255095.0,
+          "closed_components_and_floor_m2": 248882.0,
+          "vertical_envelope_and_floor_m2": 282473.0,
+          "open_objects": 3,
+          "whole_projection_m2": 368860.0,
+          "sampled_floor_m2": 33456.0
+        },
+        {
+          "step_m": 0.5,
+          "section_area_m2": 255007.0,
+          "closed_components_and_floor_m2": 248811.25,
+          "vertical_envelope_and_floor_m2": 282435.5,
+          "open_objects": 3,
+          "whole_projection_m2": 368928.0,
+          "sampled_floor_m2": 33456.0
+        }
+      ]
+    }
+  },
+  "figure": ".runtime/hangar-area-r276/lower-hangar-area.png",
+  "floor_layout": "native/Aquila/Source/Aquila/AquilaHangarDeck.cpp",
+  "method": "Gross plan area at the sill. Combine closed section contours of the reviewed hull components with the built floor. Estimate the contribution of open trim using skin above and below within each individual object. Count overlaps once. For the whole underside, project the adapted game mesh and floor vertically.",
+  "scope": "Ratios compare horizontal areas. Usable internal floors and enclosed volumes are not established by these models."
+}

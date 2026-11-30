@@ -1,5 +1,93 @@
 # Lessons
 
+## 2026-11-29 [M] Check a detached camera while its ship moves
+
+Record the player camera’s world position, rotation and lens at release. Let the shuttle travel while the rider stays aboard. A stationary ship cannot expose a camera still following its old parent. To check reattachment, route an off-center click through the painted viewport onto a visible piece of hull. Glacier’s overall center can fall in the gap under its arch. [Packaged free flight and selection checks](Docs/Testing/native-carrier-spectator-camera.json).
+
+## 2026-11-29 [M] Measure shuttle zoom from the point the camera follows
+
+Peregrine’s collision sweep starts 9.5 m above its camera target. Use the distance from the rendered camera to that target when checking zoom. Test a moving flight in open space and a separate obstructed view. Keep clearance from a hit in world units so requesting a longer orbit does not increase the gap at a wall. [Measured fivefold change](Docs/Testing/native-shuttle-camera-zoom.json).
+
+## 2026-11-29 [M] Test turning sideways while looking up
+
+The same mouse tilt and right turn banked the old seat camera and kept the new one upright. For a level observer camera, measure heading, elevation and roll while turning at both vertical limits. Keep pressing into the stop, then reverse briefly to catch stored input that would delay recovery. Use a diagonal mouse drag as well as independent arrow keys. [Paired views and packaged checks](Docs/Testing/native-carrier-upright-camera.json).
+
+## 2026-11-29 [M] Sample the view throughout a camera turn
+
+A camera stopped at its starting angle and a camera that completed a full turn have the same final heading. Compare the player camera’s orientation at intermediate angles. Include its up vector when crossing vertical. On these carriers, 15° samples resolved two revolutions each way on all three axes. The shuttle orbit’s eye and point of aim have different heights, so its actual sightline varies slightly over a turn. Check that the shuttle stays framed as well. [Packaged rotation checks](Docs/Testing/native-carrier-full-rotation.json).
+
+## 2026-11-29 [M] Check the camera path and the observer’s feet separately
+
+Peregrine’s roof sits close to the carrier ceiling during takeoff. Check headroom above the shuttle before sweeping sideways toward the requested orbit. Test a steep indoor view and two distances outside. When a crew member follows the shuttle remotely, compare their final footing with their starting spot. For mouse sensitivity, compare the camera turn with the relative delta Unreal delivered after applying device sensitivity. [Windows camera checks](Docs/Testing/native-carrier-observer-cameras.json).
+
+## 2026-11-29 [J] Test the passenger trip and manual controls separately
+
+Jake wants the initial player to watch or ride along. Keep the manual flight checks for the hidden controls. To validate the passenger experience, let a craft depart, return, land and park while the rider gives no flight input. Check the rider and camera against the moving seat, then repeat from a fixed deck position through takeoff and landing. Both carrier runs now check those positions separately. [Passenger flight direction](reports/game-direction/DECISIONS.md#round-278-accepted-deltas-hangar-size-and-set-the-passenger-flight-direction) · [Packaged passenger checks](Docs/Testing/native-passenger-survey.json).
+
+## 2026-11-29 [M] Check the whole room against recessed hull geometry
+
+Glacier’s first carrier layout fit the lower outline in plan. Its upper wall still crossed an existing service bay. Moving that wall inboard cleared the original game mesh. For internal decks, check the full floor-to-roof envelope, then sweep the visiting spacecraft through the turns between parked berths. [Section and flight checks](Docs/Testing/native-carrier-hangars.json).
+
+## 2026-11-29 [M] Separate stamped features from weathering before refinishing
+
+Delta’s old color maps carried grime across the openings of its stamped vents. The two slope channels in the normal maps retained the access covers, vents and fasteners independently. Recovering this shallow relief preserved those features under a fresh coat. On the twelve antenna covers, replacing the whole overhead projection removed the original service rings too. Fitting a local circular texture to each physical station restored the rings without painting a second set on the branches below. [Delta’s matched views and embedded material checks](Docs/Testing/research-battleship-delta-clean-finish.json).
+
+## 2026-11-29 [M] Trace a texture blemish to the first surface under it
+
+Glacier’s mast-deck speckles came from a weathered finish. Two nearby blocky marks came from a folded deck lining breaking through the shoulder. At Jake’s angle, the old underside covered 11,185 pixels in the inspected strip. Seating the lining and straightening the shoulder removed those hits. A further 43 brushed-rim samples were visible from below the lip, at least 20.638 m beneath the upper skin. Check the height beneath the same position before treating a visible bevel as a protrusion. [Registered views, materials and reopened geometry](Docs/Testing/research-battleship-glacier-smooth-deck.json).
+
+## 2026-11-29 [M] Inspect the spaces inside a branching hull
+
+Delta’s previous 38-view silhouette and attachment checks missed cut ends inside recessed wells. Two station tips and four visible strip ends recovered Jake’s camera. A separate end landed 2.256 pixels from its marked position in the 636-pixel-wide screenshot. Removing the strips from a copy exposed the original plated deck at every pixel they occupied. Inspect the spaces between branches from above and from the opposite bank before adding supports. [Matched views and surface checks](Docs/Testing/research-battleship-delta-courtyard-cleanup.json).
+
+## 2026-11-29 [M] Trace which surface an underside ray actually meets
+
+On Delta, the outermost ray beneath the ship sometimes hit an overhanging side wall. Using that width lifted a belly plate by up to 115.907 m. Follow the continuous downward-facing skin out from the keel before fitting the plate. Check its outline in clay, then render with and without those plates to see which cabin panes and sills they cover. Recheck mounting contacts after export. One backing stud met its native plate but missed the triangulated exchange surface by 0.020 m. On Glacier, 20 arch sections shared a mesh name while lacking a physical path to either foot. Test connected pieces within named assemblies. [Models, orbit checks and measured contacts](Docs/Testing/research-battleship-hull-surface-review.json).
+
+## 2026-11-29 [M] Count the visible decks before scoring their window heights
+
+Two of Delta’s bridge bands landed near the drawn heights while additional illuminated levels remained visible. The first two-deck rebuild exposed part of the old internal wall at one unused port column. Recessing that wall and closing the underside left two visible levels at all four check columns. Their eight heights average 1.571 pixels from the drawing, previously 3.945. On a curved light-colored dome, compare the same fraction of the visible cap in each view. Fixed screen pixels can cover different parts of a shifted dome. [Reopened mesh checks, separate window columns and ceramic trials](Docs/Testing/research-battleship-dorsal-instruments.json).
+
+## 2026-11-29 [M] Hold separate outlet centers back when fitting a stern
+
+Anchor the camera at the middle of the outlet bank before fitting distal parts. Fifteen camera settings per ship left at least 13.323 pixels of average error on Delta’s four unused centers and 25.428 on Glacier’s three. Moving the outlet ends on their fixed joints reduced those misses to 1.335 and 2.010 pixels. For Glacier’s lamps, three port vanes set the material strength. Three separate starboard vanes confirmed the change under the same light. Their mean brightness error relative to the core fell from 6.56 to 0.62 percentage points. [Original marks, models, camera trials and light checks](Docs/Testing/research-battleship-stern-outlets.json).
+
+## 2026-11-29 [M] Fit the stern depth from the second view
+
+Three trial keels improved Glacier’s rear silhouette but left only 34, 38 or 41 of the original 58 painted doorway marks clear. Moving the new parts aft along the registered stern camera’s sightline protected the same 58 marks. Drawing-guided relief on the retracted assembly brought the mean error at three keel marks from 39.67 to 4.00 pixels. Check both the near face and the forward edge of a deep casing when measuring its silhouette. [Saved models, alternate shapes and sightlines](Docs/Testing/research-battleship-lower-hulls.json).
+
+## 2026-11-29 [M] Count the visible disk around a blocked center
+
+The far bow fitting hides the center of Delta’s first starboard roof. In the same bow view, 627 of the disk’s 1,955 projected pixels still show. Cast against the isolated roof to find its outline, then identify the frontmost part at each pixel in the complete ship. [Both reopened models and bow views](Docs/Testing/research-battleship-delta-port-roof.json).
+
+## 2026-11-29 [M] Check the far end of a sightline before trimming a hull
+
+From directly astern, 105 marked pixels of drawn sky met Glacier’s main shell 619 to 845 m forward of the stern. All 105 sightlines still crossed the shell ahead of the bow fitting. Holding the center outlet and scale fixed, a 3.5° elevation opened all 105 marks. Mean error at six independent lower-edge points fell from 134 to 15.17 pixels. Trace each sightline through the hull and check the view against separate drawing marks before reshaping it. [Matched renders and camera checks](Docs/Testing/research-battleship-glacier-stern-view.json).
+
+## 2026-11-29 [M] Check the full socket when bending an attached span
+
+Glacier’s raised crossing retained 28.668 m of straight span at the hull and 14.334 m at the blade. Several bends preserved both ends but cut into the doorway frame. Check nearby surfaces separately. When checking the wider outline, remove pixels shared with the fitting grid. Of 170 marks held back, the selected span opened 70 and covered 15 previously clear marks. [Socket clearances, sky counts and matching views](Docs/Testing/research-battleship-glacier-middle-crossing.json).
+
+## 2026-11-28 [M] Identify what fills a drawn gap in each view
+
+Glacier’s lit doorway kept its painted position while a crossing hid the sky below it. The port view put the outer blade over that drawn gap. Trace short spans wholly inside the artwork’s open space, identify the first mesh hit, then query the remaining meshes along the same rays. Clear sky behind 45 of the crossing’s 46 hits isolated a possible painting-angle fix. Check nearby columns and rendered transparency before choosing a part to move. [Marked views and both reopened models](Docs/Testing/research-battleship-glacier-whole-review.json).
+
+## 2026-11-28 [M] Check the shoulder above a hanging fitting
+
+Glacier’s first bow fitting exposed its foot from starboard while the hull hid the broad shoulder. Extending the collar to the opposite hull skin exposed that plate. The foot stayed at the same depth. Check the first visible surface on the shoulder as well as the lowest silhouette pixel. [Both starboard trials and the attachment checks](Docs/Testing/research-battleship-glacier-bow-fitting.json).
+
+## 2026-11-28 [M] Measure visible rims and complete housings separately
+
+Glacier’s 15% outlet trial put its circular guides 3.79 m apart. Its oval mesh rims left 6.87 m in the stern projection and 8.12 m in 3D. A different pair of housings came closest at 4.87 m farther inboard. Checking all 21 pairs caught that distinction. [Closest points on the four reopened model files](Docs/Testing/research-battleship-glacier-stern-size.json).
+
+## 2026-11-28 [M] Check outlet depth and size separately from position
+
+Glacier’s approved stern had seven housings in the drawn row order. The two inner rings of its center outlet had no rise above their neighboring grooves. In the collar study they rise 13.25 m and 11.25 m. All seven rim sizes follow the drawing after scaling. The fixed mounting positions still leave the middle row wider relative to its central diameter. Compare a plain gray close-up with a whole-stern view before accepting a local fit. [Reopened native and exchange measurements](Docs/Testing/research-battleship-glacier-stern-collars.json).
+
+## 2026-11-28 [M] Keep the painting camera in a two-view arch fit
+
+Glacier’s 37.4° turn opened a 52-pixel stern gap but closed the sampled painting row. The 27° trial left sky on all nine sampled rows across port, stern and painting. Applying the drawn blade length and crossing positions separately exposed a 260-pixel forward shift against the original painted tip. Keeping a copy with only the arch changed made both decisions visible. [Reopened models, fixed rays and rendered comparisons](Docs/Testing/research-battleship-glacier-diagonal-arch.json).
+
 ## 2026-11-28 [M] Check the survey arch from the stern
 
 A side view alone hid Glacier’s arch orientation error. The drawings show sky under the arch from port and stern. Tripo preserved both openings. In both editable formats the arch alone had no horizontal opening from the stern. Check an opening end-on as well as broadside before choosing its orientation. [Two drawings, three height samples and mesh projections](Docs/Testing/research-battleship-manual-tripo-glacier.json).

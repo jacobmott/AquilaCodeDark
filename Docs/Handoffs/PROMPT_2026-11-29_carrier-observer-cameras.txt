@@ -1,0 +1,16 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Carrier observer cameras, round 282.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/).
+Last genuine inbox read was reports/game-direction/inbox/20261129T041449Z.json. Later direction, including the camera request, came through chat.
+Delta Tree and Glacier Tongue each passed camera controls, the automatic passenger and deck flights, and hidden manual piloting.
+Mouse or arrows look or orbit. Wheel zooms. C recenters. V changes views. Tab shows the carrier or returns to your last view.
+V from the seat or a crew station follows Peregrine. On the hangar deck V cycles through the overlook, shuttle orbit and your original spot.
+Peregrine samples the buoy 480 m beyond the port sill, returns through the side doors and parks at berth 01. Five other craft stay parked.
+F switches passenger and deck roles while parked. N switches carriers. R restarts boarding.
+The isolated Aquila - Observer Cameras window opened on Delta. The first normal-speed flight completed without injected input. Recheck live windows before describing them.
+Both journals matched across testing and the visible flight. Recheck before any new launch. The separate Windows 172 expedition last ended in defeat, helm Hold, revision 151681, parent 151680.
+Both internal hangars are accepted. At floor height their areas are 28.1% on Delta and 32.1% on Glacier. Whole undersides measure 21.1% and 22.2%.
+Delta 270 and Glacier 269 are the reviewed exteriors. Editable Delta 223 and Glacier 216 stay local.
+Glacier’s seven-view Tripo study reached origin/main in 6467b15375. D&B paused. Sheet, Tripo and session Git approvals are spent.
+No new mission, fleet change, spend, Git publication or deployment was approved.
+Do not start any of this. Read, say where things stand, then wait.

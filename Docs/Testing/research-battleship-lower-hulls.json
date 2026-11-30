@@ -1,0 +1,802 @@
+{
+  "round": 263,
+  "local_date": "2026-11-29",
+  "authority": "Continue both editable studies locally until satisfied with the drawing match.",
+  "ships": {
+    "delta-tree": {
+      "viewer": "hull-review.html?ship=delta-tree&round=223&reference=lower-hull",
+      "close_up": "hull-review.html?ship=delta-tree&round=223&reference=lower-hull&view=working",
+      "parent_viewer": "hull-review.html?ship=delta-tree&round=223&reference=stern-detail",
+      "parent_focus": "hull-review.html?ship=delta-tree&round=223&reference=stern-detail&view=working&focusRound=263",
+      "parent": {
+        "native": {
+          "path": "Assets/ShipConcepts/paired-stern-detail-r262/delta-tree/delta-tree.blend",
+          "bytes": 81129303,
+          "sha256": "672e52c83d14bc9cbe98f1a432d96a7d3ff4ced34dd3493c38f0027634f10ceb"
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/paired-stern-detail-r262/delta-tree/delta-tree.glb",
+          "bytes": 44624716,
+          "sha256": "f683ccdd3ac9e0fa84ef9eebbb4abee397754e69752cf3f8edad251babf2baf1"
+        }
+      },
+      "model": {
+        "native": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/delta-tree/delta-tree.blend",
+          "bytes": 82090056,
+          "sha256": "9900d68a8fc70a446324c8cd70c0820c3f0bc98c35410b8610d87569715601f7"
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/delta-tree/delta-tree.glb",
+          "bytes": 48742568,
+          "sha256": "4f5e3e9b783ee03a2be7fbe0e0a092d5607c220da09027ff12cb697bc1960c20"
+        }
+      },
+      "board": {
+        "path": "Assets/ShipConcepts/lower-hull-structures-r263/delta-tree/comparison.webp",
+        "bytes": 404546,
+        "sha256": "891cc9a591f99898dc7d2ec4fe169f3c6455a1525a39875f4b03ef0896b0c46c"
+      },
+      "gallery": {
+        "path": "Assets/ShipConcepts/lower-hull-structures-r263/delta-tree/gallery.webp",
+        "bytes": 114936,
+        "sha256": "9b5a3269a67498dad7477a1d49805bb888705a802149f8fbdcb6b501a032bbb8"
+      },
+      "source_detail": {
+        "path": "Assets/ShipConcepts/lower-hull-structures-r263/delta-tree/detail-source.webp",
+        "bytes": 260206,
+        "sha256": "8dc06b75d39b45609926b93e336581b8af474f35da61172e531fbd00eb9f6ef3"
+      },
+      "detail_camera": {
+        "path": "Assets/ShipConcepts/lower-hull-structures-r263/delta-tree/detail-view.json",
+        "bytes": 982,
+        "sha256": "f2d5bc3035673cf2faa532d4cc2bdc19858de441d6037c43fce25dc6da0b2b32"
+      },
+      "original_art": {
+        "painting": {
+          "path": "Assets/ShipConcepts/sunburst-r144/58-delta-tree.png",
+          "bytes": 1647935,
+          "sha256": "6628ed15b22fbf2990729eb8417b9babcb66cc8ebcb5635dad57c8776efeeac3"
+        },
+        "port": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/delta-tree/port.png",
+          "bytes": 1532866,
+          "sha256": "f248553771bb69b4305d19d01a46667ef3433aaad6fc8cf02184e1dea9cfff1e"
+        },
+        "stern": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/delta-tree/stern.png",
+          "bytes": 1519467,
+          "sha256": "2b6e089446258ea2889ad8ea0145150922f8f6dd5c545ff4ce3c9bbda474937e"
+        },
+        "underside": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/delta-tree/underside.png",
+          "bytes": 1861761,
+          "sha256": "b7fc4f96b9881bea28afc551e827251aa112523cfc2b61a5054141de787d99d0"
+        },
+        "top": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/delta-tree/top.png",
+          "bytes": 2021451,
+          "sha256": "fdc7c53c0c0588a4e72a48f27a8c0172f87fffb432de215372bfd421e9dbc666"
+        }
+      },
+      "checks": {
+        "path": "Assets/ShipConcepts/lower-hull-structures-r263/delta-tree/reopened.json",
+        "bytes": 28888,
+        "sha256": "ef604fdc35e31caeb2307ccaacd7112b8b977d0881df71c3891a456bd339fc85"
+      },
+      "layout": {
+        "path": "Assets/ShipConcepts/lower-hull-structures-r263/delta-tree/layout.json",
+        "bytes": 3312,
+        "sha256": "125ebf2eb66b92d5b9936456d0b40535688756a1e41db18f74edf70cd0fa7ebe"
+      },
+      "package": {
+        "meshes": 207,
+        "embedded_images": 33,
+        "size_bytes": 48742568
+      },
+      "views": {
+        "after-detail": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/delta-tree/after-detail.png",
+          "bytes": 961781,
+          "sha256": "71b5acf93d78e8c54360724b42d3a4970e0f7aeea123eb90599dfc90b391021d"
+        },
+        "after-lower-quarter": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/delta-tree/after-lower-quarter.png",
+          "bytes": 796779,
+          "sha256": "dd18119568c147d0c91740860773016cf158a086e87df408ccf782f133d8300c"
+        },
+        "after-painting": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/delta-tree/after-painting.png",
+          "bytes": 908182,
+          "sha256": "9d7d40074a20d628d33a1c10b70a545eb40a2c5dbf4363f1595579b438e22a9a"
+        },
+        "after-port": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/delta-tree/after-port.png",
+          "bytes": 779937,
+          "sha256": "62255cc4931200609c90461024bef7a70c4f70da4da72590c2737d153c4769eb"
+        },
+        "after-stern": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/delta-tree/after-stern.png",
+          "bytes": 646473,
+          "sha256": "3f929c9821b991cc8b067199e2db4662616b962b49317ec1cc1064cc219a63e2"
+        },
+        "after-top": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/delta-tree/after-top.png",
+          "bytes": 1172143,
+          "sha256": "e3b3a1d45fa1e58e6833d95933e3d9b16d5bf42e30556c5e635b6de3822c1a5d"
+        },
+        "after-under": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/delta-tree/after-under.png",
+          "bytes": 1099158,
+          "sha256": "92fb4d753ed17064eedc38cd11b1f3a770d170131dc0442914424ffb7ab0e202"
+        },
+        "before-detail": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/delta-tree/before-detail.png",
+          "bytes": 932996,
+          "sha256": "f6a4151c73dbfa57f17d822adc0e3f21568c189013c14c011270127ebac7cd65"
+        },
+        "before-lower-quarter": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/delta-tree/before-lower-quarter.png",
+          "bytes": 765249,
+          "sha256": "044975a07fc59eaf1c70bf0f47e243eb0aec8a2c95282176ced60caae457e8cb"
+        },
+        "before-painting": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/delta-tree/before-painting.png",
+          "bytes": 895888,
+          "sha256": "c39ca97b7b623b3f69525ca5ea5523d32bf00b05238faff51fb693c431c9fe14"
+        },
+        "before-port": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/delta-tree/before-port.png",
+          "bytes": 762739,
+          "sha256": "3262ccb4a065fea36c5d3665828201421308af48aad8280fd3fec922a75c3322"
+        },
+        "before-stern": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/delta-tree/before-stern.png",
+          "bytes": 627094,
+          "sha256": "dc6ec49624e6a12727e4275a1df1cdedd4bb8b13fbab2919262ac5fb8579cc17"
+        },
+        "before-top": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/delta-tree/before-top.png",
+          "bytes": 1163039,
+          "sha256": "20564fa59b692e865fa5f85950733b160be9efb01e51a2f7a94bd0fb00450717"
+        },
+        "before-under": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/delta-tree/before-under.png",
+          "bytes": 1065620,
+          "sha256": "deb5b8aceeab55b04c2fe7700d34031fd65ee861cb5ad023c1bf145d33d0fdff"
+        }
+      },
+      "receipts": [
+        {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/delta-tree/after-views.ledger-record.json",
+          "bytes": 1064,
+          "sha256": "06760b06745ce252d04adc5d1097a4fb668aa585a99fccc082df90e030f0bd4e"
+        },
+        {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/delta-tree/before-views.ledger-record.json",
+          "bytes": 1114,
+          "sha256": "1cc056fffff382716090df55b8cf932fe9931325ea7995166f20aa8b848cb23c"
+        },
+        {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/delta-tree/models.ledger-record.json",
+          "bytes": 1517,
+          "sha256": "5d4636e4a64b996f012a086c9fffb524fc5d886b22247cc784bc33c2608b985c"
+        }
+      ]
+    },
+    "glacier-tongue": {
+      "viewer": "hull-review.html?ship=glacier-tongue&round=216&reference=lower-hull",
+      "close_up": "hull-review.html?ship=glacier-tongue&round=216&reference=lower-hull&view=working",
+      "parent_viewer": "hull-review.html?ship=glacier-tongue&round=216&reference=stern-detail",
+      "parent_focus": "hull-review.html?ship=glacier-tongue&round=216&reference=stern-detail&view=working&focusRound=263",
+      "parent": {
+        "native": {
+          "path": "Assets/ShipConcepts/paired-stern-detail-r262/glacier-tongue/glacier-tongue.blend",
+          "bytes": 83022389,
+          "sha256": "0cd74b38c4aea55aa0d26d2ff25bf5be5daeceb109dcfc594598370a9ba31fee"
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/paired-stern-detail-r262/glacier-tongue/glacier-tongue.glb",
+          "bytes": 47129588,
+          "sha256": "5e697c3eb91d314f5db8befd5f8b78c297317136cb77e8b7182c1534a9c9697e"
+        }
+      },
+      "model": {
+        "native": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/glacier-tongue/glacier-tongue.blend",
+          "bytes": 84690631,
+          "sha256": "e97c33559a04998770f45528fd5a232e3b331ce4deaa3e32952ef05f7c58209d"
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/glacier-tongue/glacier-tongue.glb",
+          "bytes": 50048648,
+          "sha256": "31073001d5eb6fd5ccb5b4f3abdfe2b2a22d3de333cf8cf6d1cfcfc2b7d2c96c"
+        }
+      },
+      "board": {
+        "path": "Assets/ShipConcepts/lower-hull-structures-r263/glacier-tongue/comparison.webp",
+        "bytes": 289852,
+        "sha256": "c1983064757535f36dea566880058e886619e49430653676522a2a8fe08647e5"
+      },
+      "gallery": {
+        "path": "Assets/ShipConcepts/lower-hull-structures-r263/glacier-tongue/gallery.webp",
+        "bytes": 71114,
+        "sha256": "afd0fa5ca2f9eca77c47414de53f1ea4c0afb49f7c7904ec86c99cbf64def4d9"
+      },
+      "source_detail": {
+        "path": "Assets/ShipConcepts/lower-hull-structures-r263/glacier-tongue/detail-source.webp",
+        "bytes": 100778,
+        "sha256": "348229c7bd203171f53de5a75454fdab20c96678430f98b4fd1be5e0452ebdc3"
+      },
+      "detail_camera": {
+        "path": "Assets/ShipConcepts/lower-hull-structures-r263/glacier-tongue/detail-view.json",
+        "bytes": 978,
+        "sha256": "48f2db3d7165d066f1f11e791efe35bb172ca194e49bf596ceaee92ef10207ff"
+      },
+      "original_art": {
+        "painting": {
+          "path": "Assets/ShipConcepts/sunburst-r144/41-glacier-tongue.png",
+          "bytes": 1410461,
+          "sha256": "827baa1d6127c91fd36b21e0998ad7b013ddd7c8e7b109059bad03c61e86f0d1"
+        },
+        "port": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/port.png",
+          "bytes": 1469610,
+          "sha256": "215c5a63cdda1f6b3f12f91abb81f535376065b01f0de3561fe4f5aa6154b502"
+        },
+        "stern": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/stern.png",
+          "bytes": 1443962,
+          "sha256": "bfe31640ba69c2ffdd040f39dbbe2b6673244da4e405714e3672b2dac8f70e8e"
+        },
+        "underside": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/underside.png",
+          "bytes": 1511763,
+          "sha256": "b357d266cb0af22c3cf958fdf53aa5d236480233ab80b27d6c8f557ba8aa3b8d"
+        },
+        "top": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/top.png",
+          "bytes": 1610901,
+          "sha256": "3052ced66dc2cba9d1a3a2a4b80579ce3443fe7bc6beb74e7466e64e3424294a"
+        }
+      },
+      "checks": {
+        "path": "Assets/ShipConcepts/lower-hull-structures-r263/glacier-tongue/reopened.json",
+        "bytes": 27509,
+        "sha256": "02a07b649cd634bab945dd915eef0192c3da2d39ea847dc6e667a17b7c057592"
+      },
+      "layout": {
+        "path": "Assets/ShipConcepts/lower-hull-structures-r263/glacier-tongue/layout.json",
+        "bytes": 2519,
+        "sha256": "2d454a0f26acaad9b58d0a0c3fecb3f972eb69ad4676fed3c1021fc747d1e0db"
+      },
+      "package": {
+        "meshes": 72,
+        "embedded_images": 52,
+        "size_bytes": 50048648
+      },
+      "views": {
+        "after-detail": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/glacier-tongue/after-detail.png",
+          "bytes": 690760,
+          "sha256": "3f96e2d6e6a547676d8885e0361ae477dca3949f8ae99bb53961aea152b90ef4"
+        },
+        "after-lower-quarter": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/glacier-tongue/after-lower-quarter.png",
+          "bytes": 731456,
+          "sha256": "94c797144a2fd8df4a74abb1dde8960c34cdd3a167ca0e3f14d4a97bc48606dc"
+        },
+        "after-painting": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/glacier-tongue/after-painting.png",
+          "bytes": 740851,
+          "sha256": "0032d4f2cb68264af15d9fdff0a04e9dc2532375dcf516ec9b1756fbd9e7b2c9"
+        },
+        "after-port": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/glacier-tongue/after-port.png",
+          "bytes": 783355,
+          "sha256": "8f11c1734482f2e70a4dad419e31a402197730899cc0779aec45bfd057729303"
+        },
+        "after-stern": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/glacier-tongue/after-stern.png",
+          "bytes": 728168,
+          "sha256": "7a0fa441ddeade6060b52431ca0ea21254b34b86af385fe0e83c7028cc5ac9e3"
+        },
+        "after-top": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/glacier-tongue/after-top.png",
+          "bytes": 861643,
+          "sha256": "a74d679ec02ff69349ce603b65dd60b3ba6f2208d8ee24e686b232175972e08b"
+        },
+        "after-under": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/glacier-tongue/after-under.png",
+          "bytes": 912236,
+          "sha256": "478c7f068905be822865c8f7e82a90ae33730e270be03681ca9137830f64523e"
+        },
+        "before-detail": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/glacier-tongue/before-detail.png",
+          "bytes": 600684,
+          "sha256": "3a5fb472f4afcc9696024f6d3c61944b39095676f299d29b5e7690dddaf5853c"
+        },
+        "before-lower-quarter": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/glacier-tongue/before-lower-quarter.png",
+          "bytes": 649755,
+          "sha256": "3aa0474b762b034877f58a07083519c3c0bf5f30fdf6891251210548de880f62"
+        },
+        "before-painting": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/glacier-tongue/before-painting.png",
+          "bytes": 734988,
+          "sha256": "a76838a6545b75ed3748930b34b416fb76a367d7747f03b9873092ccecdd662b"
+        },
+        "before-port": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/glacier-tongue/before-port.png",
+          "bytes": 768705,
+          "sha256": "bd5711e42ed5d88733d1a94304800954ff89dfb3cdab3c5f8b13ba8f4ff39b07"
+        },
+        "before-stern": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/glacier-tongue/before-stern.png",
+          "bytes": 701339,
+          "sha256": "db441b5a0a365454a2ca8660ddf473ee02abea9aeb6bc51809e8c447d6de1daa"
+        },
+        "before-top": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/glacier-tongue/before-top.png",
+          "bytes": 860294,
+          "sha256": "fe0cb8b15146fc03be991c8f3e14a52007c218fa94870d02710ace62b1ba41e6"
+        },
+        "before-under": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/glacier-tongue/before-under.png",
+          "bytes": 677934,
+          "sha256": "44dbcd12a87d5946b170ea40f26567404425f5faf1c8fdc8d6bc339313d6aad2"
+        }
+      },
+      "receipts": [
+        {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/glacier-tongue/after-views.ledger-record.json",
+          "bytes": 1068,
+          "sha256": "0b2b0d7ca7524582a05bf8f3acf6596e08f7476e8b1d2421ef36a78eb43c3ace"
+        },
+        {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/glacier-tongue/before-views.ledger-record.json",
+          "bytes": 1122,
+          "sha256": "4093a066fe54ad633cf6ea8b93af7582e5ba12b5cfd8d24695f773cba9be32d6"
+        },
+        {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/glacier-tongue/models.ledger-record.json",
+          "bytes": 1697,
+          "sha256": "625e8a1df75066ae4cda4afdd30a908501b4928e05619f523ae06e61c4e4e66f"
+        }
+      ]
+    }
+  },
+  "glacier_outline": {
+    "before": {
+      "fit": {
+        "marks": [
+          [
+            772,
+            631
+          ],
+          [
+            814,
+            647
+          ],
+          [
+            905,
+            646
+          ],
+          [
+            963,
+            636
+          ]
+        ],
+        "rows": [
+          648,
+          647,
+          643,
+          640
+        ],
+        "mean_error_px": 6.0
+      },
+      "held": {
+        "marks": [
+          [
+            748,
+            624
+          ],
+          [
+            785,
+            634
+          ],
+          [
+            800,
+            645
+          ],
+          [
+            874,
+            672
+          ],
+          [
+            925,
+            640
+          ],
+          [
+            984,
+            623
+          ]
+        ],
+        "rows": [
+          656,
+          648,
+          647,
+          647,
+          642,
+          639
+        ],
+        "mean_error_px": 15.17
+      },
+      "center": {
+        "marks": [
+          [
+            850,
+            685
+          ],
+          [
+            860,
+            704
+          ],
+          [
+            890,
+            667
+          ]
+        ],
+        "rows": [
+          645,
+          645,
+          647
+        ],
+        "mean_error_px": 39.67
+      }
+    },
+    "after": {
+      "fit": {
+        "marks": [
+          [
+            772,
+            631
+          ],
+          [
+            814,
+            647
+          ],
+          [
+            905,
+            646
+          ],
+          [
+            963,
+            636
+          ]
+        ],
+        "rows": [
+          648,
+          649,
+          654,
+          640
+        ],
+        "mean_error_px": 7.75
+      },
+      "held": {
+        "marks": [
+          [
+            748,
+            624
+          ],
+          [
+            785,
+            634
+          ],
+          [
+            800,
+            645
+          ],
+          [
+            874,
+            672
+          ],
+          [
+            925,
+            640
+          ],
+          [
+            984,
+            623
+          ]
+        ],
+        "rows": [
+          656,
+          648,
+          647,
+          675,
+          647,
+          639
+        ],
+        "mean_error_px": 12.33
+      },
+      "center": {
+        "marks": [
+          [
+            850,
+            685
+          ],
+          [
+            860,
+            704
+          ],
+          [
+            890,
+            667
+          ]
+        ],
+        "rows": [
+          681,
+          701,
+          662
+        ],
+        "mean_error_px": 4.0
+      }
+    }
+  },
+  "glacier_sky": {
+    "painted_door": {
+      "Midship crossing": 1,
+      "sky": 58
+    },
+    "under_seven_outlets": {
+      "sky": 105
+    },
+    "between_bridges": {
+      "Separate port blade": 15,
+      "sky": 40,
+      "Aft crossing": 10,
+      "Upper landing · deck and bay fittings": 2,
+      "Midship crossing": 17
+    }
+  },
+  "glacier_holdout": 55,
+  "glacier_underside": {
+    "total": 72,
+    "new_plating": 65,
+    "surfaces": {
+      "Starboard ventral armor · staggered access bays": 22,
+      "Layered shell and recessed port wall": 5,
+      "Starboard ventral pressure plates · keel service row": 17,
+      "Port ventral pressure plates · keel service row": 16,
+      "Port ventral armor · staggered access bays": 5,
+      "Starboard ventral armor · three transverse stays": 3,
+      "Port ventral armor · three transverse stays": 2,
+      "Forward underbody · stepped equipment housing": 2
+    }
+  },
+  "delta_width": {
+    "before": {
+      "stern_percent": 61.6,
+      "plan_percent": 96.0
+    },
+    "after": {
+      "stern_percent": 61.6,
+      "plan_percent": 96.0
+    },
+    "sampled_rows": [
+      {
+        "drawing_row": 378,
+        "drawing_width": 1211,
+        "before": 717.2,
+        "after": 739.2
+      },
+      {
+        "drawing_row": 401,
+        "drawing_width": 1273,
+        "before": 702.6,
+        "after": 713.5
+      },
+      {
+        "drawing_row": 423,
+        "drawing_width": 1018,
+        "before": 675.7,
+        "after": 705.0
+      },
+      {
+        "drawing_row": 446,
+        "drawing_width": 998,
+        "before": 658.7,
+        "after": 689.1
+      },
+      {
+        "drawing_row": 468,
+        "drawing_width": 952,
+        "before": 650.1,
+        "after": 687.9
+      }
+    ]
+  },
+  "delta_supports": {
+    "roof_to_deck": 12,
+    "visible_samples": {
+      "Starboard station 1 · flared bearing and brackets": 10,
+      "Port station 1 · flared bearing and brackets": 12,
+      "Port outer deck · stepped gallery and sills": 573,
+      "Starboard outer deck · stepped gallery and sills": 56,
+      "Starboard station 2 · flared bearing and brackets": 4,
+      "Port station 2 · flared bearing and brackets": 39,
+      "Starboard station 3 · flared bearing and brackets": 1,
+      "Port station 3 · flared bearing and brackets": 19,
+      "Port station subdeck · three stepped armor courses": 1804,
+      "Port station 4 · flared bearing and brackets": 25,
+      "Port station subdeck · recessed light strips": 19,
+      "Starboard station 4 · flared bearing and brackets": 6,
+      "Starboard station 5 · flared bearing and brackets": 4,
+      "Port station 5 · flared bearing and brackets": 51
+    },
+    "controls": {
+      "bow_seats": 10,
+      "roof_inserts": 12,
+      "exhausts": 6,
+      "dorsal_cases": 4
+    }
+  },
+  "delta_port_camera": {
+    "angle_degrees": 8.8,
+    "fit_disk_axes_px": [
+      [
+        84,
+        13
+      ],
+      [
+        80,
+        12
+      ],
+      [
+        85,
+        13
+      ]
+    ],
+    "separate_disk_axes_px": [
+      [
+        66,
+        9
+      ],
+      [
+        68,
+        9
+      ],
+      [
+        66,
+        9
+      ]
+    ],
+    "independent_mean_minor_axis_error_px": 1.2,
+    "method": "Estimated near rim ellipses set tilt. Deck datum and port scale stay fixed. Flat roofs and orthography are approximations."
+  },
+  "glacier_trials": {
+    "parent": {
+      "door": 58,
+      "keel": 39.67
+    },
+    "integrated": {
+      "door": 58,
+      "keel": 1.0
+    },
+    "long": {
+      "door": 38,
+      "keel": 3.0
+    },
+    "raked": {
+      "door": 41,
+      "keel": 3.67
+    },
+    "scribed": {
+      "door": 58,
+      "keel": 4.0
+    },
+    "tucked": {
+      "door": 34,
+      "keel": 13.33
+    }
+  },
+  "delta_support_trials": {
+    "parent": 0,
+    "deep": 998,
+    "plated": 998,
+    "shallow": 403,
+    "terraced": 2623
+  },
+  "materials": [
+    {
+      "path": "Assets/ShipConcepts/lower-hull-structures-r263/materials/delta-deck-window-light.png",
+      "bytes": 15724,
+      "sha256": "82ff03bea68bfb99db0a144244260c484295ea6b18d68b5c8cd3231f1766808e"
+    },
+    {
+      "path": "Assets/ShipConcepts/lower-hull-structures-r263/materials/delta-deck-windows.png",
+      "bytes": 39120,
+      "sha256": "9a271704850af9ad368c4042e51e90385991ea4426d3942d5e441e59d6897d01"
+    },
+    {
+      "path": "Assets/ShipConcepts/lower-hull-structures-r263/materials/delta-window-material.ledger-record.json",
+      "bytes": 837,
+      "sha256": "85b2449b215c9e98c3bc30ba0ecee7b28a1d5a1d07403ac2460ddf39b657823e"
+    },
+    {
+      "path": "Assets/ShipConcepts/lower-hull-structures-r263/materials/glacier-belly-armor.png",
+      "bytes": 837572,
+      "sha256": "ff6a3deae943496cf71c387edabb495e9e0806688023c94a7e9657656f4579c7"
+    },
+    {
+      "path": "Assets/ShipConcepts/lower-hull-structures-r263/materials/glacier-keel-plates.png",
+      "bytes": 364928,
+      "sha256": "f29fa11bd39b27d8f3c5e6fe0434f0b644fe3f1c939f7598e1ea897e8455dc99"
+    },
+    {
+      "path": "Assets/ShipConcepts/lower-hull-structures-r263/materials/glacier-stern-plate.png",
+      "bytes": 97372,
+      "sha256": "9c16c830c895679802a522edbb02f829e1127ca3bc57faa3debd3fec0fc96fda"
+    },
+    {
+      "path": "Assets/ShipConcepts/lower-hull-structures-r263/materials/material.ledger-record.json",
+      "bytes": 896,
+      "sha256": "9b1fcb5d311f9f00a9a5ff05f78895dcb05fb871ccac055a56d0c7a172ae2f2f"
+    },
+    {
+      "path": "Assets/ShipConcepts/lower-hull-structures-r263/materials/plate-layout.json",
+      "bytes": 1049,
+      "sha256": "070a7ff897c86a3156346916a6db17a8c13faf7013c31b666d08208174ecef9d"
+    }
+  ],
+  "local_credits": 0,
+  "blender": "5.3.0",
+  "boards_receipt": {
+    "path": "Assets/ShipConcepts/lower-hull-structures-r263/boards.ledger-record.json",
+    "bytes": 2557,
+    "sha256": "85b8a658b1e8c02a86bcbc2af7ebb893892a4b7289162a9af9981034831eab73"
+  },
+  "recipes": [
+    {
+      "path": "scripts/ship-art-review/lower_hull_study.py",
+      "bytes": 8504,
+      "sha256": "ae33a58417c6a268e20e306c708793d5cd6988a1901f7f718c551cbbc56de1a7"
+    },
+    {
+      "path": "scripts/ship-art-review/lower_pressure_plates.py",
+      "bytes": 6354,
+      "sha256": "fb6c4e6496b66fb26de708204ee3fab86e00210a52da1e2ab4944ce2cb4dcfe7"
+    },
+    {
+      "path": "scripts/ship-art-review/delta_station_supports.py",
+      "bytes": 13699,
+      "sha256": "9f125e76ff9b7930c0fb078afcf410b4777464d80b8529cdeaf01e5b93c73184"
+    },
+    {
+      "path": "scripts/ship-art-review/glacier_stern_keel.py",
+      "bytes": 11221,
+      "sha256": "b2c2832ac2f91be81ab557d4e7ed6bc011fb6b08734a65e1dd224e19e173bdb6"
+    },
+    {
+      "path": "scripts/ship-art-review/transom_surface.py",
+      "bytes": 4412,
+      "sha256": "68840b76ee46a79ba13d7b48739b1be1309eba32ebc35c5b86ea013c47f2df2a"
+    },
+    {
+      "path": "scripts/ship-art-review/verify_lower_hulls.py",
+      "bytes": 6778,
+      "sha256": "67d90072072f654a692c8b4ea371ff9d6b13c1e60be57d72e05fcabddae2ce77"
+    },
+    {
+      "path": "scripts/ship-art-review/lower_hull_evidence.py",
+      "bytes": 8474,
+      "sha256": "df9efba796d46cec26639658c592ef611d4ea650f55f9759c8cc81caeec478b8"
+    }
+  ],
+  "browser_check": {
+    "path": "Assets/ShipConcepts/lower-hull-structures-r263/viewer-check.json",
+    "bytes": 2152,
+    "sha256": "785861f8c641d249a0cee0be32a9948a550deecd0ee3ac3cfec59325df30b59d"
+  }
+}

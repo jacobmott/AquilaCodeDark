@@ -1,0 +1,881 @@
+{
+  "round": 266,
+  "local_date": "2026-11-29",
+  "authority": "Jake asked for local texture improvements and a rotating exterior check on both current ships.",
+  "window_totals": {
+    "before": 5490,
+    "after": 0
+  },
+  "glacier_light_checks": {
+    "surface": {
+      "before": 0.3226,
+      "after": 0.7737,
+      "samples": 5147
+    },
+    "turned-light": {
+      "before": 0.2901,
+      "after": 0.8046,
+      "samples": 5147
+    },
+    "rake": {
+      "before": 0.3066,
+      "after": 0.6871,
+      "samples": 3128
+    }
+  },
+  "ships": {
+    "delta-tree": {
+      "viewer": "hull-review.html?ship=delta-tree&round=223&reference=surface-finish",
+      "close_up": "hull-review.html?ship=delta-tree&round=223&reference=surface-finish&view=working",
+      "parent_viewer": "hull-review.html?ship=delta-tree&round=223&reference=survey-decks",
+      "parent_focus": "hull-review.html?ship=delta-tree&round=223&reference=survey-decks&view=working&focusRound=266",
+      "parent": {
+        "native": {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/delta-tree/delta-tree.blend",
+          "bytes": 83596428,
+          "sha256": "f9747067726dd489c5ad687c83d87c34d9ff4e7f88240b88c77ebabf5df5ea98"
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/delta-tree/delta-tree.glb",
+          "bytes": 54342168,
+          "sha256": "157b9ed9a026aa2357a128b4c3d377f97df1394d538bd5877031fecb2c6e141e"
+        }
+      },
+      "model": {
+        "native": {
+          "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/delta-tree.blend",
+          "bytes": 84407288,
+          "sha256": "ee4693886c126beeb8ef8e01dd3466c000d14e97ae23e73dc1927be503e4d278"
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/delta-tree.glb",
+          "bytes": 56767428,
+          "sha256": "59de98cd3dcc69e55fc264fe55cafd99f76a8afe5d311b45a572e6dda3ba9b58"
+        }
+      },
+      "package": {
+        "meshes": 232,
+        "embedded_images": 44,
+        "size_bytes": 56767428
+      },
+      "board": {
+        "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/comparison.webp",
+        "bytes": 584098,
+        "sha256": "39f40aa547591ce4176b1232eeb3d3789a94bda496bc162a0b9e632bd06aaa18"
+      },
+      "whole": {
+        "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/whole-hull.webp",
+        "bytes": 185324,
+        "sha256": "c93d01e43d83d2698a4b2ef6db5d68de0ad21b351bc87921b70fb5c749fe427c"
+      },
+      "gallery": {
+        "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/gallery.webp",
+        "bytes": 118614,
+        "sha256": "38085e949f8e8355aee61dd84c534f18e9cb489d33b2d9b79649ff7adab94f0b"
+      },
+      "source_detail": {
+        "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/detail-source.webp",
+        "bytes": 160696,
+        "sha256": "1721b2999691a35cd2d4d694b05b115c79ab0764f8c6d336ec934954414fa338"
+      },
+      "detail_camera": {
+        "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/detail-view.json",
+        "bytes": 983,
+        "sha256": "09bba59cd4b4b2d50f12ed4c939f6dc98248441ad95c92649b21848d902e5565"
+      },
+      "layout": {
+        "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/layout.json",
+        "bytes": 1465,
+        "sha256": "958d4cac25fd0c34082b6449646b3f4fd00e366154ed16a0dc2fe9a9f0a426b5"
+      },
+      "reopened": {
+        "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/reopened.json",
+        "bytes": 34942,
+        "sha256": "591b7b989eafaf27109b9c5447a87b9b4453ec2988c581ef6e4e5fb4d91ab539"
+      },
+      "pixels": {
+        "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/visible-surfaces.json",
+        "bytes": 2232,
+        "sha256": "dd99c3151d65fc7763149bea7328793ac2fdf7880cbb276d8ec2b727aef1380f"
+      },
+      "clay": {
+        "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/clay-orbit.webp",
+        "bytes": 367200,
+        "sha256": "21406be7264dd25ff46356209a024d86ebf956f1830fffaa2c808a9d44222e2b"
+      },
+      "orbit": {
+        "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/orbit.json",
+        "bytes": 4537,
+        "sha256": "5f93d738b212b2cd5342ddeb415c0b9208ddf503fb70ba2e6ed4754eee49eb67"
+      },
+      "older_clay": {
+        "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/before/clay-orbit.webp",
+        "bytes": 367354,
+        "sha256": "c90c38774e539c2ad292fdc2e1a17dc1ee83c1a3c7cd11c2e2546b64b4046f96"
+      },
+      "baseline": {
+        "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/before/native-contacts.json",
+        "bytes": 1514828,
+        "sha256": "82d98d4a7a7f327eb6b599f6164374f5efa4deb710881d1252cbce9e53991590"
+      },
+      "contacts": {
+        "native": {
+          "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/native-contacts.json",
+          "bytes": 487137,
+          "sha256": "b27c5ecd1ab17ab90d2b1aa1e1b228e67cab23dc832b2dfeba6ee8095a65b4b1"
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/exchange-contacts.json",
+          "bytes": 487692,
+          "sha256": "871002fb3a473fbfce7b795aaa601d6b4e7cc7a5d862b6350bbb6f525c1da6f0"
+        }
+      },
+      "original_art": {
+        "painting": {
+          "path": "Assets/ShipConcepts/sunburst-r144/58-delta-tree.png",
+          "bytes": 1647935,
+          "sha256": "6628ed15b22fbf2990729eb8417b9babcb66cc8ebcb5635dad57c8776efeeac3"
+        },
+        "starboard": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/delta-tree/starboard.png",
+          "bytes": 1532423,
+          "sha256": "c43475c4b2f894c7f77dd8b9265bf361b76f092d92814d2b6a25ec88e4267073"
+        },
+        "port": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/delta-tree/port.png",
+          "bytes": 1532866,
+          "sha256": "f248553771bb69b4305d19d01a46667ef3433aaad6fc8cf02184e1dea9cfff1e"
+        },
+        "top": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/delta-tree/top.png",
+          "bytes": 2021451,
+          "sha256": "fdc7c53c0c0588a4e72a48f27a8c0172f87fffb432de215372bfd421e9dbc666"
+        },
+        "underside": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/delta-tree/underside.png",
+          "bytes": 1861761,
+          "sha256": "b7fc4f96b9881bea28afc551e827251aa112523cfc2b61a5054141de787d99d0"
+        }
+      },
+      "renders": {
+        "before": [
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/before/aerial.png",
+            "bytes": 329673,
+            "sha256": "391851a6e1dc76f8761288182de204a7871fd45c07d41cdfec4ef74dbdd7f689"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/before/joint.png",
+            "bytes": 694154,
+            "sha256": "9faeb9de68566f9bdd521b1d0dc4aa89676d9e9b17bdcad098ea8befba35c8e2"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/before/painting.png",
+            "bytes": 917726,
+            "sha256": "5744572a2e7971ba16c614648ea7a388750feedc12a601ac9a48d1980ae17bec"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/before/port-surface.png",
+            "bytes": 689116,
+            "sha256": "43153e5b3c99a09d5943450a31829465ec6291611e25dd26c6dd98359855c62f"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/before/port.png",
+            "bytes": 835184,
+            "sha256": "15cccff03cd4473702fcb2aef9345f53e082a1f7cdc3cceb3e00d7fe0f0a437b"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/before/rake.png",
+            "bytes": 793794,
+            "sha256": "a3f5926c536b7445ae63490e84463a2f8e42bad560dde56bdded181072b043ab"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/before/side.png",
+            "bytes": 737952,
+            "sha256": "19f08bc39b7564552ef0708fb54346475f7d6c407bd964296fc09971233f8c97"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/before/surface.png",
+            "bytes": 676715,
+            "sha256": "a80fad7c9b366d7e871bf45aa418a6fe6a799a16235e460caf45cd5958d4647a"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/before/turned-light.png",
+            "bytes": 674693,
+            "sha256": "50c3ac4edba7a6a9f899882f94e6423843942f28abbe3bb58d3bb95814fbfcec"
+          }
+        ],
+        "after": [
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/aerial.png",
+            "bytes": 330555,
+            "sha256": "000e0a22b128271f8490153f9306d84c2e2b765c742f118ef72582b867a49f95"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/joint.png",
+            "bytes": 695137,
+            "sha256": "e1b4c4e73c0ba340c3ef2d4e80da1c1f635e3b683ac75e762fe48713f48339d0"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/painting.png",
+            "bytes": 915901,
+            "sha256": "5de035e8fa920346371476f026d1926eb6426d641835dc6a5cc37ba374dc6148"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/port-surface.png",
+            "bytes": 671803,
+            "sha256": "175431bb5cc8348ea925af978aff09b7492354cbd4ae41f30902f8b5f84737c8"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/port.png",
+            "bytes": 822635,
+            "sha256": "7ecf7353555ca04be3640fbfac13903cc7fa56955ace7bf28e8a1a202a008dc3"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/rake.png",
+            "bytes": 783186,
+            "sha256": "6a3b93287b868497f1533e25c0c2bec4394bc0c5e1e4909ef33365421891e8dc"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/side.png",
+            "bytes": 724115,
+            "sha256": "062ef8c892e95c22ad1df4073695847c709e96398d9b76e291189dbdb83aabc7"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/surface.png",
+            "bytes": 660972,
+            "sha256": "e28d1aff36cdf91495b99916f05515e91373fb863f2f4d012e69428692422c21"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/turned-light.png",
+            "bytes": 659076,
+            "sha256": "356873742a66c09e43553a5c193dbade0269fc0dc4aded931561c6fcdd8fa700"
+          }
+        ]
+      }
+    },
+    "glacier-tongue": {
+      "viewer": "hull-review.html?ship=glacier-tongue&round=216&reference=surface-finish",
+      "close_up": "hull-review.html?ship=glacier-tongue&round=216&reference=surface-finish&view=working",
+      "parent_viewer": "hull-review.html?ship=glacier-tongue&round=216&reference=survey-decks",
+      "parent_focus": "hull-review.html?ship=glacier-tongue&round=216&reference=survey-decks&view=working&focusRound=266",
+      "parent": {
+        "native": {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/glacier-tongue/glacier-tongue.blend",
+          "bytes": 86361315,
+          "sha256": "c9417f9928c611088d98a7056c46edbd9fb2110923b6cf6222bb79c5fb3b0223"
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/dorsal-instruments-r265/glacier-tongue/glacier-tongue.glb",
+          "bytes": 55492852,
+          "sha256": "a634357bea9692d746973f8ad7c8c1fd8a6a23883b6cb273a261af5b7ae82b5e"
+        }
+      },
+      "model": {
+        "native": {
+          "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/glacier-tongue.blend",
+          "bytes": 88140731,
+          "sha256": "809d6433c744507273f19e581f8c9b8d45a8e2d453a0693f17f970b26bc4b5eb"
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/glacier-tongue.glb",
+          "bytes": 57251052,
+          "sha256": "21eea4ff404c0ddfa4edd2e48af8605b6ac93d65b096e3be13674db246ed9b93"
+        }
+      },
+      "package": {
+        "meshes": 96,
+        "embedded_images": 57,
+        "size_bytes": 57251052
+      },
+      "board": {
+        "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/after/comparison.webp",
+        "bytes": 422976,
+        "sha256": "997a1b4981194e218b1cd3eb1295f50677643081250aec20d0c1aa14648ee0df"
+      },
+      "whole": {
+        "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/after/whole-hull.webp",
+        "bytes": 149588,
+        "sha256": "d72666676a97692622f5d7c46505d67563d1ef7f25b6b755b56a00f5c73aeb23"
+      },
+      "gallery": {
+        "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/after/gallery.webp",
+        "bytes": 74480,
+        "sha256": "e22a54f99021cbadbe2de6fc770797f3b5616a59a044f763b7950cf1549261c3"
+      },
+      "source_detail": {
+        "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/after/detail-source.webp",
+        "bytes": 145312,
+        "sha256": "96727d02124e1aada3ac3e61ed88a6bce98020382202415c8e8d631896706dd2"
+      },
+      "detail_camera": {
+        "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/after/detail-view.json",
+        "bytes": 990,
+        "sha256": "16eee65170192f8deca9278e2febffa4415f894941741127ffbf6aad834da143"
+      },
+      "layout": {
+        "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/layout.json",
+        "bytes": 10094,
+        "sha256": "be125d65fbcf9f975ab38be92107a82e0dbf28f2630cdb695c331e34ef17dcfc"
+      },
+      "reopened": {
+        "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/after/reopened.json",
+        "bytes": 16749,
+        "sha256": "dae06d52e6b15817b78797c8ef200ab5bcd589a340de074bb1db1a86c142a32c"
+      },
+      "pixels": {
+        "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/after/visible-surfaces.json",
+        "bytes": 585,
+        "sha256": "629c01a4fb7c9d5ff71a66c33c520d8dbfe84e0fcaed38e169871ee5524fbdd2"
+      },
+      "clay": {
+        "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/after/clay-orbit.webp",
+        "bytes": 292058,
+        "sha256": "eaefd09942f58441b5db4fc6449b69c7542f7668996164e43833f34ac4c6c5ac"
+      },
+      "orbit": {
+        "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/after/orbit.json",
+        "bytes": 3301,
+        "sha256": "3506f99f0bde87ad947d4bc705d2c8638483df14fe022ef9ff08ae83f1e237cc"
+      },
+      "older_clay": {
+        "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/before/clay-orbit.webp",
+        "bytes": 291988,
+        "sha256": "13046580d76ae0f1e0cb9dca67f2c9c99e90424f28ec5cbdf5a6817311f9e2d6"
+      },
+      "baseline": {
+        "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/before/native-contacts.json",
+        "bytes": 509217,
+        "sha256": "d3f38d198a572002871d3b635829989033982886ede9d406496e0c2f6827d1e5"
+      },
+      "contacts": {
+        "native": {
+          "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/after/native-contacts.json",
+          "bytes": 499593,
+          "sha256": "1f7049cdfdaffb7c611d1c921222f9efe2d73ea856f6258e10a1153807529309"
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/after/exchange-contacts.json",
+          "bytes": 499593,
+          "sha256": "be6ce3892c647a917bf55c7ec05a359f6628db88b3734eb1516fc559bed37c2d"
+        }
+      },
+      "original_art": {
+        "painting": {
+          "path": "Assets/ShipConcepts/sunburst-r144/41-glacier-tongue.png",
+          "bytes": 1410461,
+          "sha256": "827baa1d6127c91fd36b21e0998ad7b013ddd7c8e7b109059bad03c61e86f0d1"
+        },
+        "starboard": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/starboard.png",
+          "bytes": 1419348,
+          "sha256": "61f9cecdd92db47b83beccecf65d95bfdaf99721e1b763a7435de5f40a62ab6b"
+        },
+        "port": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/port.png",
+          "bytes": 1469610,
+          "sha256": "215c5a63cdda1f6b3f12f91abb81f535376065b01f0de3561fe4f5aa6154b502"
+        },
+        "top": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/top.png",
+          "bytes": 1610901,
+          "sha256": "3052ced66dc2cba9d1a3a2a4b80579ce3443fe7bc6beb74e7466e64e3424294a"
+        },
+        "underside": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/underside.png",
+          "bytes": 1511763,
+          "sha256": "b357d266cb0af22c3cf958fdf53aa5d236480233ab80b27d6c8f557ba8aa3b8d"
+        }
+      },
+      "renders": {
+        "before": [
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/before/joint.png",
+            "bytes": 630937,
+            "sha256": "eea8687a2b79387d014048feac70872d52d09455c5d9ec52150fdd2e5de1b502"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/before/painting.png",
+            "bytes": 746045,
+            "sha256": "e575f994f2656cfa3cd41def135e74c8ff6bee6c9fbf9dce6b402e662c997cd4"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/before/port.png",
+            "bytes": 846488,
+            "sha256": "ffea50fbf2bae2bab484b74334f95cd2dac2b9a60567d6a87cb170ffd808ba42"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/before/rake.png",
+            "bytes": 799255,
+            "sha256": "97692178089d0aa3be9982925609c96d4f037bcb31515ca24207ee207bde39a5"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/before/side.png",
+            "bytes": 711467,
+            "sha256": "2db240b444df1e504c92c4f3042d6fdcf18a73d7d52b051f9c8a9dbc8a88bf35"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/before/surface.png",
+            "bytes": 596369,
+            "sha256": "d8e2bf469955e0bd67eaf3dd1370e0cb230fb3feb09e2b63c509a0b79bd4c8c4"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/before/turned-light.png",
+            "bytes": 590471,
+            "sha256": "de2205c57b0630ab80384a0f2e96c534b9b2154e319cdad3b80b95e4a414b616"
+          }
+        ],
+        "after": [
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/after/joint.png",
+            "bytes": 631266,
+            "sha256": "aec93ee010a6572a21102120a1bce80071e28b8f310c20f9b23b427a223671ce"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/after/painting.png",
+            "bytes": 746524,
+            "sha256": "0df07db339414b1009b8c4ed6aad60bde257edc45ad779acc81e28f7e4866421"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/after/port.png",
+            "bytes": 846615,
+            "sha256": "562fbe4c99aa60a41f6453d65fe04613fa527946397afee19897ff0498165b53"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/after/rake.png",
+            "bytes": 863417,
+            "sha256": "2c1833645e402dc1d39eb898fc69df8c6974f2ea335a9946ece2b57a8f3ea088"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/after/side.png",
+            "bytes": 786192,
+            "sha256": "36342ec035df35810af10f8d4d2ef6a20c771f7fd1477bd98f27c2a248fbe00c"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/after/surface.png",
+            "bytes": 680267,
+            "sha256": "82f65db9b14ae201d50e5c1308d80f3bc8782c86a74b50b9723235d1860a9687"
+          },
+          {
+            "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/after/turned-light.png",
+            "bytes": 675356,
+            "sha256": "d02405bbce06c2f42cdde597cf5edd488889ca93ce2f8c442ea840c2c055f7a1"
+          }
+        ]
+      }
+    }
+  },
+  "angles_degrees": [
+    [
+      0,
+      -42
+    ],
+    [
+      30,
+      -42
+    ],
+    [
+      60,
+      -42
+    ],
+    [
+      90,
+      -42
+    ],
+    [
+      120,
+      -42
+    ],
+    [
+      150,
+      -42
+    ],
+    [
+      180,
+      -42
+    ],
+    [
+      210,
+      -42
+    ],
+    [
+      240,
+      -42
+    ],
+    [
+      270,
+      -42
+    ],
+    [
+      300,
+      -42
+    ],
+    [
+      330,
+      -42
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      30,
+      0
+    ],
+    [
+      60,
+      0
+    ],
+    [
+      90,
+      0
+    ],
+    [
+      120,
+      0
+    ],
+    [
+      150,
+      0
+    ],
+    [
+      180,
+      0
+    ],
+    [
+      210,
+      0
+    ],
+    [
+      240,
+      0
+    ],
+    [
+      270,
+      0
+    ],
+    [
+      300,
+      0
+    ],
+    [
+      330,
+      0
+    ],
+    [
+      0,
+      36
+    ],
+    [
+      30,
+      36
+    ],
+    [
+      60,
+      36
+    ],
+    [
+      90,
+      36
+    ],
+    [
+      120,
+      36
+    ],
+    [
+      150,
+      36
+    ],
+    [
+      180,
+      36
+    ],
+    [
+      210,
+      36
+    ],
+    [
+      240,
+      36
+    ],
+    [
+      270,
+      36
+    ],
+    [
+      300,
+      36
+    ],
+    [
+      330,
+      36
+    ],
+    [
+      90,
+      -90
+    ],
+    [
+      90,
+      90
+    ]
+  ],
+  "criteria": {
+    "outline": "Two-sided GLB triangles from 38 directions per ship. Count detached islands of at least four pixels at 966 by 622.",
+    "high_resolution": "Retest the four apparent Delta mast islands at 3864 by 2488. Both reopened models also check physical mount intersections.",
+    "seams": "Compare the real starboard drawing with the same visible Glacier surface in the studio, under turned lights, and from below.",
+    "limits": "Coverage is sampled. Recessed trim, lenses and some overlapping internal layers remain separate pieces. Glacier's port dome height and Delta's stern beam retain their previous drawing disagreements."
+  },
+  "recipes": [
+    {
+      "path": "scripts/ship-art-review/hull_surface_files.py",
+      "bytes": 800,
+      "sha256": "6845730c1816e288605b3c1dceeaeb81e47b1a91f5195e43524a1dcc0d1779e8"
+    },
+    {
+      "path": "scripts/ship-art-review/hull_surface_orbit.py",
+      "bytes": 8721,
+      "sha256": "0adf6cb010a9c75b31d69e39deff781040d598525c665e82d91e00e2bc201d6f"
+    },
+    {
+      "path": "scripts/ship-art-review/hull_surface_contacts.py",
+      "bytes": 5557,
+      "sha256": "86bf2fe9cc1858a6dbdb580e390f26d7459685244d5c091110d7fc461e27b07c"
+    },
+    {
+      "path": "scripts/ship-art-review/hull_surface_maps.py",
+      "bytes": 5316,
+      "sha256": "68cffaa07c817fb220216885327fcf749b124a0dbdaff3887c4e523b80e7f95f"
+    },
+    {
+      "path": "scripts/ship-art-review/hull_surface_refit.py",
+      "bytes": 12901,
+      "sha256": "8f1dafef2c38b1efbec04539f8964c9247147fdf2c912d277612b4633c4bcf90"
+    },
+    {
+      "path": "scripts/ship-art-review/hull_surface_study.py",
+      "bytes": 4788,
+      "sha256": "e2f7b7a2731e4af4ac9fff808d64e29b360b9d19544a4e6c10e48f31dedaa633"
+    },
+    {
+      "path": "scripts/ship-art-review/hull_surface_pixels.py",
+      "bytes": 7064,
+      "sha256": "7a2fa20c1d2879985c81995242433f51f56d20cf4133a0323c6ac8fa6dd75adf"
+    },
+    {
+      "path": "scripts/ship-art-review/verify_hull_surface.py",
+      "bytes": 4726,
+      "sha256": "6106c19502965dfa4f38760bcade491fc93f837359abb8775a9701539cdd7869"
+    },
+    {
+      "path": "scripts/ship-art-review/hull_surface_evidence.py",
+      "bytes": 7348,
+      "sha256": "3c3a4556633009af5e22388b170e3b2d03c9d1f57436a2726af44e175afb2983"
+    }
+  ],
+  "textures": [
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/materials/delta-brushed-color.png",
+      "bytes": 138628,
+      "sha256": "f6c8720276a81f2e4813a05c37387c58bb02840a8ce0e1a4611cf0c0c0760cfa"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/materials/delta-brushed-normal.png",
+      "bytes": 7313,
+      "sha256": "385eafbc2d54d5d9296ebc30cecabb7cb8111c51eb38c4aeba3189de66c5c1ce"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/materials/delta-brushed-orm.png",
+      "bytes": 116647,
+      "sha256": "a2243f45dab3152574c26fb20aca40a522e659221d2e5086e0488e9d096e5099"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/materials/delta-graphite-color.png",
+      "bytes": 138630,
+      "sha256": "8ffc95eaa408093474f9dbe571fa19ac8da40c4cfcc9075cdcb3e821338e3e56"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/materials/delta-graphite-normal.png",
+      "bytes": 7313,
+      "sha256": "385eafbc2d54d5d9296ebc30cecabb7cb8111c51eb38c4aeba3189de66c5c1ce"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/materials/delta-graphite-orm.png",
+      "bytes": 116647,
+      "sha256": "a2243f45dab3152574c26fb20aca40a522e659221d2e5086e0488e9d096e5099"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/materials/glacier-starboard-color.png",
+      "bytes": 761846,
+      "sha256": "3198127ba6e78f3a7e81454c233c51958eed97cf95e0afcc7ced46f2dfffbc79"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/materials/glacier-starboard-normal.png",
+      "bytes": 582761,
+      "sha256": "752f5b968e41144341f88a5a26f1f305506aa3cc9f96c65c38aad05b7fb8e414"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/materials/glacier-starboard-orm.png",
+      "bytes": 423126,
+      "sha256": "608a442c1d44fa88e5adf35e937cdea12244dad140de3c60548e9e764b6359f0"
+    }
+  ],
+  "sampling": {
+    "path": "Assets/ShipConcepts/hull-surface-review-r266/materials/sampling.json",
+    "bytes": 1262,
+    "sha256": "6aec73e39f23ac3458755bfde4378249a49704fc45f38d33d5c025da632de065"
+  },
+  "delta_trials": [
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/delta-tree.blend",
+      "bytes": 84015063,
+      "sha256": "70597ba2ed8544ec557e5169d024d9ef66914b8e61b911ec2d49b7b9d4235645"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/delta-tree.glb",
+      "bytes": 54785240,
+      "sha256": "ef5da16fdf997761ee46f0ecda67771160b9b85073219cd41c37d9b5ae06845b"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/seated/delta-tree.blend",
+      "bytes": 84407242,
+      "sha256": "5732066dfe85135f8c82dd319e01e3362a884b049f0fe8e2999392f7bc398371"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/seated/delta-tree.glb",
+      "bytes": 56767428,
+      "sha256": "3cbc7563ea9b784103e9b0207c4508d8c47c57a07f24860f2670a1e6f9a72aae"
+    }
+  ],
+  "ledger": [
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/after/orbit.ledger-record.json",
+      "bytes": 3132,
+      "sha256": "968b8ea4acf0018020f6d15a38d157e85c40a9018990bd6dce34139ce7139e06"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/after/views-surface-side-rake-joint-port-painting-aerial.ledger-record.json",
+      "bytes": 1028,
+      "sha256": "c4021b32fa8234bd518846939a13ed3ba779420d34b53db8342586008467dde2"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/before/orbit.ledger-record.json",
+      "bytes": 3174,
+      "sha256": "6dc1b4995116601b7ac1c2135482e4a9eef2deedc670eeafc1a35d03677a4722"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/before/views-port-surface-turned-light.ledger-record.json",
+      "bytes": 862,
+      "sha256": "149484f65da443684263d822144029f15d14fe752763e8559dd9dbb096d25c38"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/before/views-side-port-rake-surface-joint-painting-aerial.ledger-record.json",
+      "bytes": 1069,
+      "sha256": "18e072f587a37e0c8a8eab87ad6c6f1b71f127f558ede009cf480bb4864ad7f2"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/model.ledger-record.json",
+      "bytes": 1388,
+      "sha256": "d69db159884cf1001370be6b19895afb420f210f524615c0db9e6c1229e79181"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/orbit.ledger-record.json",
+      "bytes": 3129,
+      "sha256": "5f964bb6185040e46f1775f6e9eb5fcbee5c91ca709576a966975b6e7d3dab2c"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/report-boards.ledger-record.json",
+      "bytes": 1587,
+      "sha256": "c26e8887824c41afdfd01433bb80517f19aafe0caa7b24d06c46a0c5c51efa24"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/final/views-surface-port-surface-turned-light-joint-side-port-rake-painting-aerial.ledger-record.json",
+      "bytes": 1163,
+      "sha256": "105e64e4808c29ab8b15637b6a1c165e675ce3b3223c0e732e24c21219174d20"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/model.ledger-record.json",
+      "bytes": 1361,
+      "sha256": "499960c7ae2affb8346f61b139db77b97d4d6afc24bb820bf1c16170dc054c50"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/seated/model.ledger-record.json",
+      "bytes": 1388,
+      "sha256": "d4007059dca93894c46fd3e60cc3e342dff8e5ea9761b72ae2291d4cc5981368"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/seated/orbit.ledger-record.json",
+      "bytes": 3130,
+      "sha256": "8845dab866ae7835950d6174dcde1f9f19b0c80771d550ba22a6542bf813a05c"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/delta-tree/seated/views-surface-port-surface-turned-light-joint-side-port-rake-painting-aerial.ledger-record.json",
+      "bytes": 1163,
+      "sha256": "6d58fa7de07a9514ed4ca40f3e82e7e0161102c48bd93a710466e3f5b9dc0f92"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/after/orbit.ledger-record.json",
+      "bytes": 3136,
+      "sha256": "196bcee35cfc414343ac87b08fc572e5f88ae3e73f38a7795072f97986326f4d"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/after/report-boards.ledger-record.json",
+      "bytes": 1595,
+      "sha256": "e900fa8e317769aa1655437bb41a767de464f129809e778c066b7b6dcf3e3462"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/after/views-surface-side-rake-joint-port-painting.ledger-record.json",
+      "bytes": 981,
+      "sha256": "d3818ff9fa5f737096f43d05514014e5c15e6f00207187972ffac88f8553d68c"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/after/views-surface-turned-light.ledger-record.json",
+      "bytes": 810,
+      "sha256": "8336d225b1e15e24c248a8f4dd1458b2b92cbc58bda2293ccf644fd5ef0abe1f"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/before/orbit.ledger-record.json",
+      "bytes": 3182,
+      "sha256": "410edab926cab4f607f54724ef9e5f4af15f3fec4c96e0250f2323b5e1c23a7c"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/before/views-side-port-rake-surface-joint-painting.ledger-record.json",
+      "bytes": 1026,
+      "sha256": "de50fde90ff572837224c079290baa59b56e7c216a4f537554c889f1b95a832c"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/before/views-turned-light.ledger-record.json",
+      "bytes": 801,
+      "sha256": "e83c0b180d2bb1023a61a8269af75c77db79fefa5ae92f3e3bdf11619fec46ba"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/model.ledger-record.json",
+      "bytes": 1144,
+      "sha256": "63aeae79935e7566227944ec99f2b5d52a8428ddc6430582cbda97f4dbb2cdc3"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/materials/delta-tree.ledger-record.json",
+      "bytes": 1087,
+      "sha256": "59633ecf9a0120746bc1a52bf7ea8d9de4c23bb85683f7221809d6348f8e4ecb"
+    },
+    {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/materials/glacier-tongue.ledger-record.json",
+      "bytes": 997,
+      "sha256": "aef8defc47064d97476c2b222480eacc64ad36efe23725c7bfe8990c201b6e3e"
+    }
+  ],
+  "parent": {
+    "path": "Docs/Testing/research-battleship-dorsal-instruments.json",
+    "bytes": 42326,
+    "sha256": "d20cefe9c025205b53a99091fa8f4289fd2894d15519df79bfddf8122272fa8a"
+  },
+  "browser_check": {
+    "path": "Assets/ShipConcepts/hull-surface-review-r266/viewer-check.json",
+    "bytes": 2152,
+    "sha256": "a916eca74ad6960c6545e347749f428f8a9fa17278b853ccd93c6945d38d3deb"
+  },
+  "workspace_browser": {
+    "path": "Assets/ShipConcepts/hull-surface-review-r266/workspace-browser.json",
+    "bytes": 343,
+    "sha256": "9446cba29f29ed80c6550a7a3adcff37211d3dab6c2b0c976e96152e99d49cf1"
+  }
+}

@@ -1,0 +1,14 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Ship-art review, round 257.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/).
+Last real inbox read was reports/game-direction/inbox/20261129T041449Z.json, selecting the hanging bow fitting.
+Jake approved the raised middle crossing in chat. Glacier 256 is the working Blender scene and exchange model for future art.
+The working ship carries the selected bow, seven larger stern outlets, 27° arch and original port blade.
+The raised span shows sky at 58 of 59 painted doorway marks. Both ends stay attached. From stern it drops about 50° near the blade.
+The outer blade still covers the marked gap from port. Glacier 252 preserves the earlier straight crossing for comparison.
+Both models matched their reviewed hashes. Round 257 closed the crossing decision. Further art work awaits direction.
+Local art and report work remains unpublished. No render is active. Sheet, Tripo and session Git approvals are spent.
+Delta 240 keeps all ten mounting contacts. Windows 172 last ended in defeat, helm Hold, revision 151681. D&B paused.
+Before any approved game launch, recheck the save, preserve both journals and launch without injected input.
+Report on 8953. Research Console 8776 answered at the earlier check. Game last seen closed.
+Do not start any of this. Read, say where things stand, then wait.

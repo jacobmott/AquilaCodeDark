@@ -17,6 +17,7 @@
     figcaption{padding:10px 14px;background:#1b252e;font-size:14px;font-weight:600}
     .frame{aspect-ratio:1;position:relative;overflow:hidden}
     .frame img,.frame canvas{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+    .frame .registered-art{transform:scale(.88888889)}
     canvas{touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
     .tools{margin:14px 0;justify-content:space-between}.tools div{display:flex;flex-wrap:wrap;gap:7px}
     #help{font-size:14px;color:#bdcbd0;min-height:1.3em} [hidden]{display:none!important}
@@ -38,11 +39,12 @@
       <a href="?ship=glacier-tongue" data-ship="glacier-tongue">Glacier Tongue</a>
     </nav></header>
     <div class="tools"><div id="views" role="group" aria-label="Model view">
-      <button id="reset" type="button">Gallery angle</button><button id="stern" type="button">Stern view</button>
+      <button id="reset" type="button">Gallery angle</button><button id="port" type="button" hidden>Port view</button><button id="stern" type="button">Stern view</button>
+      <button id="study-detail" type="button" aria-pressed="false" hidden></button>
       <button id="clay" type="button" aria-pressed="false">Plain gray</button>
     </div><a id="revision" hidden></a><a id="download" download>Download 3D model</a></div>
     <div class="comparison">
-      <figure><figcaption>Original artwork</figcaption><div class="frame"><img id="original" alt="Selected gallery artwork"></div></figure>
+      <figure><figcaption id="art-label">Original artwork</figcaption><div class="frame"><img id="original" alt="Selected gallery artwork"></div></figure>
       <figure><figcaption id="model-label">Revised model</figcaption><div class="frame" id="stage">
         <img id="fallback" alt="Revised hull seen from the gallery angle">
       </div></figure>

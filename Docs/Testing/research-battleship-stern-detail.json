@@ -1,0 +1,303 @@
+{
+  "round": 262,
+  "local_date": "2026-11-29",
+  "authority": "Jake requested further local iteration on both exteriors.",
+  "ships": {
+    "delta-tree": {
+      "viewer": "hull-review.html?ship=delta-tree&round=223&reference=stern-detail",
+      "parent_viewer": "hull-review.html?ship=delta-tree&round=223&reference=hull-finish",
+      "parent": {
+        "native": {
+          "path": "Assets/ShipConcepts/paired-hull-finish-r261/delta-tree/delta-tree.blend",
+          "bytes": 82732409,
+          "sha256": "3b2a22075a41a2f2a21646838c43153aa00348414dd1327acda79e1397a207f1"
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/paired-hull-finish-r261/delta-tree/delta-tree.glb",
+          "bytes": 43919928,
+          "sha256": "8b96b1b00176727ec609bfaf586ff5750af308c42789863a7026e3b65f0c56b5"
+        }
+      },
+      "model": {
+        "native": {
+          "path": "Assets/ShipConcepts/paired-stern-detail-r262/delta-tree/delta-tree.blend",
+          "bytes": 81129303,
+          "sha256": "672e52c83d14bc9cbe98f1a432d96a7d3ff4ced34dd3493c38f0027634f10ceb"
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/paired-stern-detail-r262/delta-tree/delta-tree.glb",
+          "bytes": 44624716,
+          "sha256": "f683ccdd3ac9e0fa84ef9eebbb4abee397754e69752cf3f8edad251babf2baf1"
+        }
+      },
+      "board": {
+        "path": "Assets/ShipConcepts/paired-stern-detail-r262/delta-tree/comparison.webp",
+        "bytes": 247600,
+        "sha256": "9ba7969bc9850c2390b62cb66dc1da743139cc8c810e0628b6f7f54ee342d939"
+      },
+      "gallery": {
+        "path": "Assets/ShipConcepts/paired-stern-detail-r262/delta-tree/gallery.webp",
+        "bytes": 112278,
+        "sha256": "5b903e01dcd2c64a373788dec642407d960d8d33cd68c2a04e4ef2243f941d61"
+      },
+      "source_detail": {
+        "path": "Assets/ShipConcepts/paired-stern-detail-r262/delta-tree/detail-source.webp",
+        "bytes": 113242,
+        "sha256": "406c7b3b1e58390965557b6ff9ba66b328c1ca98f165057b5f18c10dc8ee1ebc"
+      },
+      "detail_camera": {
+        "path": "Assets/ShipConcepts/paired-stern-detail-r262/delta-tree/detail-view.json",
+        "bytes": 964,
+        "sha256": "cce097c9b7552a64e316cd34179254bd6daa60668ac483c2c5f78b512714629e"
+      },
+      "original_art": {
+        "path": "Assets/ShipConcepts/turnaround-sheets-r190/delta-tree/top.png",
+        "bytes": 2021451,
+        "sha256": "fdc7c53c0c0588a4e72a48f27a8c0172f87fffb432de215372bfd421e9dbc666"
+      },
+      "checks": {
+        "path": "Assets/ShipConcepts/paired-stern-detail-r262/delta-tree/reopened.json",
+        "bytes": 21524,
+        "sha256": "4d14c7f80a33bb18853f1465cf0a828c5300980b37759782f3d34cc0c70f0425"
+      },
+      "package": {
+        "meshes": 181,
+        "embedded_images": 31,
+        "size_bytes": 44624716
+      },
+      "receipts": [
+        {
+          "path": "Assets/ShipConcepts/paired-stern-detail-r262/delta-tree/after-views.ledger-record.json",
+          "bytes": 1015,
+          "sha256": "f998e468a394a33c3fa0c7f1869f6b208eb11f9c97279c0d56b943152434f826"
+        },
+        {
+          "path": "Assets/ShipConcepts/paired-stern-detail-r262/delta-tree/before-views.ledger-record.json",
+          "bytes": 973,
+          "sha256": "099817a80115addaebc493833eef5d86fce1a09888eb2cc424ac2436797cefd4"
+        },
+        {
+          "path": "Assets/ShipConcepts/paired-stern-detail-r262/delta-tree/models.ledger-record.json",
+          "bytes": 854,
+          "sha256": "4fcd89a98e7e6c9abca6126826115368ce698714bffdc19cdefaaab1ec7296ed"
+        }
+      ]
+    },
+    "glacier-tongue": {
+      "viewer": "hull-review.html?ship=glacier-tongue&round=216&reference=stern-detail",
+      "parent_viewer": "hull-review.html?ship=glacier-tongue&round=216&reference=hull-finish",
+      "parent": {
+        "native": {
+          "path": "Assets/ShipConcepts/paired-hull-finish-r261/glacier-tongue/glacier-tongue.blend",
+          "bytes": 82851775,
+          "sha256": "e8aee1adcea3386880452c76aedd1b13caa7d2edbbb9aefb66200f44e97de417"
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/paired-hull-finish-r261/glacier-tongue/glacier-tongue.glb",
+          "bytes": 46889908,
+          "sha256": "ca7acd32319b879315653dfcae560d295142dd6a1aec8f490663e66dc43ad36d"
+        }
+      },
+      "model": {
+        "native": {
+          "path": "Assets/ShipConcepts/paired-stern-detail-r262/glacier-tongue/glacier-tongue.blend",
+          "bytes": 83022389,
+          "sha256": "0cd74b38c4aea55aa0d26d2ff25bf5be5daeceb109dcfc594598370a9ba31fee"
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/paired-stern-detail-r262/glacier-tongue/glacier-tongue.glb",
+          "bytes": 47129588,
+          "sha256": "5e697c3eb91d314f5db8befd5f8b78c297317136cb77e8b7182c1534a9c9697e"
+        }
+      },
+      "board": {
+        "path": "Assets/ShipConcepts/paired-stern-detail-r262/glacier-tongue/comparison.webp",
+        "bytes": 206478,
+        "sha256": "4f6b6ea1c48dc4742cee5366de71d0c16e77bcfa1efddc7e9e850dfc2d4c2db6"
+      },
+      "gallery": {
+        "path": "Assets/ShipConcepts/paired-stern-detail-r262/glacier-tongue/gallery.webp",
+        "bytes": 70148,
+        "sha256": "8317974e671188ab34345262c2a9762c6aabed1fe02d5874a1bab514c0f46a03"
+      },
+      "source_detail": {
+        "path": "Assets/ShipConcepts/paired-stern-detail-r262/glacier-tongue/detail-source.webp",
+        "bytes": 40562,
+        "sha256": "c7d7808f5b5bc1295219dbf9ef55879ff9bc42010356764075e71c4625478ddc"
+      },
+      "detail_camera": {
+        "path": "Assets/ShipConcepts/paired-stern-detail-r262/glacier-tongue/detail-view.json",
+        "bytes": 947,
+        "sha256": "678341c31efa513c6abfb872c25e4c2b6e146cb783067ec31cf799d4d10f0a7b"
+      },
+      "original_art": {
+        "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/stern.png",
+        "bytes": 1443962,
+        "sha256": "bfe31640ba69c2ffdd040f39dbbe2b6673244da4e405714e3672b2dac8f70e8e"
+      },
+      "checks": {
+        "path": "Assets/ShipConcepts/paired-stern-detail-r262/glacier-tongue/reopened.json",
+        "bytes": 5845,
+        "sha256": "080faa5e77b9e61ffb35d2bf6bcd36efbca443d2c5b89dd83419b071cc1a33bb"
+      },
+      "package": {
+        "meshes": 58,
+        "embedded_images": 49,
+        "size_bytes": 47129588
+      },
+      "receipts": [
+        {
+          "path": "Assets/ShipConcepts/paired-stern-detail-r262/glacier-tongue/after-views.ledger-record.json",
+          "bytes": 993,
+          "sha256": "ce2dd8f6b8718050d0cfb464f903191651d6a0f0d4b7c09079ed08e3dc1b2bec"
+        },
+        {
+          "path": "Assets/ShipConcepts/paired-stern-detail-r262/glacier-tongue/before-views.ledger-record.json",
+          "bytes": 981,
+          "sha256": "6c8203b50fba6d0d4503aaf1f6973380dd0d437e3e06b1f79b72b76ccac35697"
+        },
+        {
+          "path": "Assets/ShipConcepts/paired-stern-detail-r262/glacier-tongue/bridge-plate.ledger-record.json",
+          "bytes": 783,
+          "sha256": "0d9d998411241b73b22bc74575e641d7dfe70f62623428636294bde2ff8200b0"
+        },
+        {
+          "path": "Assets/ShipConcepts/paired-stern-detail-r262/glacier-tongue/models.ledger-record.json",
+          "bytes": 926,
+          "sha256": "77ece5b050830d290354fbc403d2e659393ef4dd47f00a8fb88bc11e89fb02d4"
+        }
+      ]
+    }
+  },
+  "delta_width": {
+    "before": {
+      "stern_percent": 59.7,
+      "plan_percent": 96.0
+    },
+    "after": {
+      "stern_percent": 61.6,
+      "plan_percent": 96.0
+    },
+    "method": "Straight stern with tier pitch fixed. Plan rows require four opaque pixels."
+  },
+  "delta_pins": {
+    "path": "Assets/ShipConcepts/paired-stern-detail-r262/delta-tree/station-spars.json",
+    "bytes": 20393,
+    "sha256": "2a0e5ac799d5779f7b03e573f1b407024657aee05f123868cd93879564b5121e"
+  },
+  "glacier_fit": {
+    "trials": 5670,
+    "eligible": 261,
+    "design": {
+      "start": 0.34,
+      "peak": 0.82,
+      "height": 0,
+      "blend": 0.0,
+      "travel": 10,
+      "width": 0.56,
+      "end_limit": 184.0,
+      "grade_deg": 47.63,
+      "sky": {
+        "stern": 40,
+        "painting": 58,
+        "port": 0,
+        "glass": 0,
+        "room": 0,
+        "fit_field": 99
+      }
+    },
+    "fields": {
+      "painting": {
+        "total": 59,
+        "before": 58,
+        "after": 58,
+        "gained": 0,
+        "lost": 0
+      },
+      "port": {
+        "total": 69,
+        "before": 0,
+        "after": 0,
+        "gained": 0,
+        "lost": 0
+      },
+      "stern": {
+        "total": 84,
+        "before": 20,
+        "after": 40,
+        "gained": 20,
+        "lost": 0
+      },
+      "fit_field": {
+        "total": 122,
+        "before": 95,
+        "after": 99,
+        "gained": 4,
+        "lost": 0
+      },
+      "reserve_field": {
+        "total": 179,
+        "before": 141,
+        "after": 146,
+        "gained": 5,
+        "lost": 0
+      },
+      "glass": {
+        "total": 72,
+        "before": 0,
+        "after": 0,
+        "gained": 0,
+        "lost": 0
+      },
+      "room": {
+        "total": 98,
+        "before": 0,
+        "after": 0,
+        "gained": 0,
+        "lost": 0
+      },
+      "reserve_stern": {
+        "total": 198,
+        "before": 24,
+        "after": 55,
+        "gained": 31,
+        "lost": 0
+      }
+    },
+    "socket_shift_m": 0.0
+  },
+  "local_credits": 0,
+  "blender": "5.3.0",
+  "boards_receipt": {
+    "path": "Assets/ShipConcepts/paired-stern-detail-r262/boards.ledger-record.json",
+    "bytes": 2122,
+    "sha256": "2df8cee544bf8a235ce80276f5804c482c5b0a0e5fc58fcdd355961739639fd9"
+  },
+  "recipes": [
+    {
+      "path": "scripts/ship-art-review/refine_bridge_and_stations.py",
+      "bytes": 16946,
+      "sha256": "c29b5c8313a472a20405a865ce1102306b85e3ddbd4f0633b2f94b875522fad8"
+    },
+    {
+      "path": "scripts/ship-art-review/verify_bridge_and_stations.py",
+      "bytes": 8242,
+      "sha256": "178914b5bdd6b704afc173c84bb57c43e23f6f5efc34d30fa3a96f9bb78da7c3"
+    },
+    {
+      "path": "scripts/ship-art-review/bridge_window_finish.py",
+      "bytes": 2984,
+      "sha256": "d11f8227bd634dea6f8d24b3764fa18d63f5a4ae11079019546d7330be4b7e43"
+    },
+    {
+      "path": "scripts/ship-art-review/stern_detail_evidence.py",
+      "bytes": 6193,
+      "sha256": "b96032a39ae2c438aa5c4bf69f6670c5e67bd89c0f3669f8b0cb7cc378c88ef8"
+    }
+  ],
+  "browser_check": {
+    "path": "Assets/ShipConcepts/paired-stern-detail-r262/viewer-check.json",
+    "bytes": 2152,
+    "sha256": "bd24b7d4dfd533ef5754cb2e0238abe9ee2f8f9cafa30a7d2043ea3efa6727f2"
+  }
+}

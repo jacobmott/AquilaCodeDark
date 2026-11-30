@@ -8,6 +8,7 @@
     {"Name": "AquilaTools", "Type": "Editor", "LoadingPhase": "Default"}
   ],
   "Plugins": [
+    {"Name": "ProceduralMeshComponent", "Enabled": true},
     {"Name": "LiveCoding", "Enabled": false},
     {"Name": "AndroidFileServer", "Enabled": false},
     {"Name": "ModelingToolsEditorMode", "Enabled": false}

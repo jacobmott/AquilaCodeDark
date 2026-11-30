@@ -1,0 +1,15 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Accepted carrier hangars, round 279.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/).
+Last genuine inbox read was reports/game-direction/inbox/20261129T041449Z.json. Later direction came through chat.
+Jake set a minimum of about twenty percent for each internal lower hangar. The deck must follow the outer hull.
+At floor height Delta now measures 28.1% and Glacier 32.1%. Against the whole underside they measure 21.1% and 22.2%.
+Both packaged flights, 280 m taxi runs, landings, crew walks and departures passed. Floor plans and two cross-sections per ship are in the report.
+Jake accepted Delta’s hangar size and said Glacier’s layout looks good. The hangar layout review is complete.
+For the first release, the player observes or rides. Ships depart, return through the side doors, land and park on their own. Keep manual control hidden and tested.
+This boarding build still uses manual flight. Five static craft occupy each deck. Only Delta showed a game window at the approval check.
+Recheck processes and both real journals before any future approved launch. Launch without injected input.
+Normal Windows 172 expedition review is separate. Last verified defeat, helm Hold, revision 151681, parent 151680.
+Delta 270 and Glacier 269 are the clean exteriors. Editable Delta 223 and Glacier 216 stay local.
+Glacier’s seven-view Tripo study reached origin/main in 6467b15375. D&B paused. Sheet, Tripo and session Git approvals are spent.
+Do not start any of this. Read, say where things stand, then wait.

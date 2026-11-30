@@ -1,0 +1,13 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Ship-art review, round 254.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/).
+Last real inbox read was reports/game-direction/inbox/20261129T041449Z.json. Jake chose “Use the bow fitting”.
+Glacier 252 is the local working model with the hanging bow fitting, seven larger stern outlets, the 27° arch and original port blade.
+Round 254 asks whether to compare Glacier 216 and the working ship against the painting and port and stern drawings.
+The earlier doorway matched the painting. Its center sat about 45 pixels right and 45 pixels high against the port drawing.
+If approved, compare both ships from matched cameras. Start with the port doorway, nearby crossing and outer blade.
+Delta 240 keeps all ten mounting contacts. Windows 172 last ended in defeat, helm Hold, revision 151681. D&B paused.
+Before any approved game launch, recheck the save, preserve both journals and launch without injected input.
+Report on 8953. Research Console 8776 answered at the earlier check. Game last seen closed. No active render.
+Sheet, Tripo and session Git approvals are spent.
+Do not start any of this. Read, say where things stand, then wait.

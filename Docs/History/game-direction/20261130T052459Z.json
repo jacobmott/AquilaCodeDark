@@ -1,0 +1,8 @@
+{
+  "source": "Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md",
+  "archive": "Docs/History/game-direction/20261130T052459Z.md",
+  "saved_at_utc": "2026-11-30T05:24:59.647733+00:00",
+  "bytes": 6577,
+  "sha256": "4bed9084a05e3ba323231378ff32dac325e822240a3d748a373a6c6d08dc5134",
+  "reason": "Preserve the shuttle zoom checkpoint before adding detached spectator flight."
+}

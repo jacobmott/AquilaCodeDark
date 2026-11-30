@@ -1,0 +1,2430 @@
+{
+  "round": 258,
+  "local_date": "2026-11-29",
+  "ship": "glacier-tongue",
+  "local_credits": 0,
+  "authority": "Jake asked to keep going after adopting Glacier 256. The two blade tests are local alternatives.",
+  "parent": {
+    "native": {
+      "path": "Assets/ShipConcepts/glacier-middle-crossing-r256/glacier-tongue/glacier-middle-crossing.blend",
+      "bytes": 79669159,
+      "sha256": "ce0469691643bd59c8669eb3d9e4fdf91bd25d2c0a36e59cb0586b124cb0e1c3"
+    },
+    "exchange": {
+      "path": "Assets/ShipConcepts/glacier-middle-crossing-r256/glacier-tongue/glacier-middle-crossing.glb",
+      "bytes": 56489772,
+      "sha256": "9657e060e337b7879a527a2e8c12395e797f76f38a1297ecf554705967773d18"
+    },
+    "viewer": "hull-review.html?ship=glacier-tongue&round=216&reference=middle-crossing"
+  },
+  "previous_review": {
+    "path": "Docs/Testing/research-battleship-glacier-middle-crossing.json",
+    "bytes": 22560,
+    "sha256": "9326119a5a70fd0803d49ba5c2c81493b314f7d6648fac7d1665a5df712bbc17"
+  },
+  "models": {
+    "profile": {
+      "native": {
+        "path": "Assets/ShipConcepts/glacier-port-profile-r258/glacier-tongue/glacier-port-profile.blend",
+        "bytes": 79669219,
+        "sha256": "142cd03444e0dade29a43b97a3482135bfad70ffc851034d0cbd63e9c7c40172"
+      },
+      "exchange": {
+        "path": "Assets/ShipConcepts/glacier-port-profile-r258/glacier-tongue/glacier-port-profile.glb",
+        "bytes": 56489772,
+        "sha256": "6e6be227cc52776e9b551425f0c65f7c513233c61d03bb680e380e0ca15d6b57"
+      },
+      "package": {
+        "meshes": 49,
+        "embedded_images": 51,
+        "triangles": 197592,
+        "outlet_materials": [
+          "Glacier stern · blue steel shell",
+          "Glacier stern · graphite gasket",
+          "Glacier stern · machined titanium edge",
+          "Glacier stern · drawn steel rim",
+          "Glacier stern · drawn radial vanes",
+          "Glacier stern · burnished retaining rings",
+          "Glacier stern · warm recessed hub"
+        ]
+      },
+      "gallery": {
+        "path": "Assets/ShipConcepts/glacier-port-profile-r258/glacier-tongue/profile-gallery.webp",
+        "bytes": 63382,
+        "sha256": "55f39202f329e21ddd3efa362f1a1bb91cb3cd0f3c37e7019cc7851817190e61"
+      },
+      "viewer": "hull-review.html?ship=glacier-tongue&round=216&reference=port-profile"
+    },
+    "inset": {
+      "native": {
+        "path": "Assets/ShipConcepts/glacier-port-profile-r258/glacier-tongue/glacier-inset-blade.blend",
+        "bytes": 79669368,
+        "sha256": "043b1761471cac1faca45134a45a8c1fffef6637ae813662b7791192cce766f2"
+      },
+      "exchange": {
+        "path": "Assets/ShipConcepts/glacier-port-profile-r258/glacier-tongue/glacier-inset-blade.glb",
+        "bytes": 56489776,
+        "sha256": "193663d82083c2fbd43bac60ae2796f06329de0cd79281ed3eb242c4ae06e6fe"
+      },
+      "package": {
+        "meshes": 49,
+        "embedded_images": 51,
+        "triangles": 197592,
+        "outlet_materials": [
+          "Glacier stern · blue steel shell",
+          "Glacier stern · graphite gasket",
+          "Glacier stern · machined titanium edge",
+          "Glacier stern · drawn steel rim",
+          "Glacier stern · drawn radial vanes",
+          "Glacier stern · burnished retaining rings",
+          "Glacier stern · warm recessed hub"
+        ]
+      },
+      "gallery": {
+        "path": "Assets/ShipConcepts/glacier-port-profile-r258/glacier-tongue/inset-gallery.webp",
+        "bytes": 63212,
+        "sha256": "ac0466c3bc8a3f026650cef2f9335fad4fee2dfa16fcbb4270c74fddc6027d25"
+      },
+      "viewer": "hull-review.html?ship=glacier-tongue&round=216&reference=inset-blade"
+    }
+  },
+  "artwork": {
+    "painting": {
+      "path": "Assets/ShipConcepts/sunburst-r144/41-glacier-tongue.png",
+      "bytes": 1410461,
+      "sha256": "827baa1d6127c91fd36b21e0998ad7b013ddd7c8e7b109059bad03c61e86f0d1"
+    },
+    "port": {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/port.png",
+      "bytes": 1469610,
+      "sha256": "215c5a63cdda1f6b3f12f91abb81f535376065b01f0de3561fe4f5aa6154b502"
+    },
+    "stern": {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/stern.png",
+      "bytes": 1443962,
+      "sha256": "bfe31640ba69c2ffdd040f39dbbe2b6673244da4e405714e3672b2dac8f70e8e"
+    },
+    "top": {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/top.png",
+      "bytes": 1610901,
+      "sha256": "3052ced66dc2cba9d1a3a2a4b80579ce3443fe7bc6beb74e7466e64e3424294a"
+    }
+  },
+  "boards": {
+    "profile": {
+      "path": "Assets/ShipConcepts/glacier-port-profile-r258/glacier-tongue/port-blade-profile-8bc1904708b5.webp",
+      "bytes": 163568,
+      "sha256": "8bc1904708b5dcf4f5703ee1b82f4b1e9c0085f2c36da4d48c72a6be53875c87"
+    },
+    "inset": {
+      "path": "Assets/ShipConcepts/glacier-port-profile-r258/glacier-tongue/port-blade-inset-d1534b530c59.webp",
+      "bytes": 158906,
+      "sha256": "d1534b530c598684bba3710ea07692842b66c7d46178acc301df114ed088ee9d"
+    },
+    "registration": {
+      "path": "Assets/ShipConcepts/glacier-port-profile-r258/glacier-tongue/port-blade-registration-ed8762178e12.webp",
+      "bytes": 151972,
+      "sha256": "ed8762178e1238ab5c46ac86d4f9b3606a3a51651c645e790c4b9c24f8691716"
+    },
+    "stern": {
+      "path": "Assets/ShipConcepts/glacier-port-profile-r258/glacier-tongue/port-blade-stern-7d22a28cb339.webp",
+      "bytes": 188716,
+      "sha256": "7d22a28cb3397312e26e19ce5a86d81547586721db5f68b7d16f28a289fec42e"
+    }
+  },
+  "frames": {
+    "working": {
+      "painting": {
+        "path": "Assets/ShipConcepts/glacier-middle-crossing-r256/glacier-tongue/trial-painting.png",
+        "bytes": 748303,
+        "sha256": "6ed528d5e689c924fd6a415bbaa6382f95563bc69173d750522f1dfdf73368cb"
+      },
+      "port": {
+        "path": "Assets/ShipConcepts/glacier-middle-crossing-r256/glacier-tongue/trial-port.png",
+        "bytes": 1067764,
+        "sha256": "8d7f0ee80702213d19389ff92693da0d5a5a6c1e4d95e03eb94c59e838a2700b"
+      },
+      "stern": {
+        "path": "Assets/ShipConcepts/glacier-middle-crossing-r256/glacier-tongue/trial-stern.png",
+        "bytes": 904485,
+        "sha256": "8c95e3f441978bd9aa198884e75b429ad29c8eca998e91fb9bb68851cbd9a424"
+      },
+      "top": {
+        "path": "Assets/ShipConcepts/glacier-port-profile-r258/glacier-tongue/working-top.png",
+        "bytes": 143586,
+        "sha256": "36019233117978b9c36faf74c36d85f5365459667747c2928f0e139c74824c56"
+      }
+    },
+    "profile": {
+      "painting": {
+        "path": "Assets/ShipConcepts/glacier-port-profile-r258/glacier-tongue/profile-painting.png",
+        "bytes": 749226,
+        "sha256": "0394df83eeebaf3a920d13ac71a641a4691fc04f608ce055c132b0e5b2bae832"
+      },
+      "port": {
+        "path": "Assets/ShipConcepts/glacier-port-profile-r258/glacier-tongue/profile-port.png",
+        "bytes": 1071404,
+        "sha256": "4f1da4a3fe6925434429569c77dbe9ad4b6ef636ad9c9f017018f314ffc06c98"
+      },
+      "stern": {
+        "path": "Assets/ShipConcepts/glacier-port-profile-r258/glacier-tongue/profile-stern.png",
+        "bytes": 913106,
+        "sha256": "830635fe23666053c9b06f34cd7aefa7b3f6c76504e2e1f1dd803a846ad9e63f"
+      }
+    },
+    "inset": {
+      "painting": {
+        "path": "Assets/ShipConcepts/glacier-port-profile-r258/glacier-tongue/inset-painting.png",
+        "bytes": 747528,
+        "sha256": "236fb4c01b7a5cdf85c1277828afc8e31f2922acefc2a194f0a979c40726a5b5"
+      },
+      "port": {
+        "path": "Assets/ShipConcepts/glacier-port-profile-r258/glacier-tongue/inset-port.png",
+        "bytes": 1066187,
+        "sha256": "ec98950f49b6edfadebe8e662ea470207a8ee3540c81ddd8295c7cb8651d4ab1"
+      },
+      "stern": {
+        "path": "Assets/ShipConcepts/glacier-port-profile-r258/glacier-tongue/inset-stern.png",
+        "bytes": 907295,
+        "sha256": "e2081a485b3f90734cae35edfb1c3e6f0e803d74e3933c2d1d0624e988f3ff7f"
+      },
+      "top": {
+        "path": "Assets/ShipConcepts/glacier-port-profile-r258/glacier-tongue/inset-top.png",
+        "bytes": 150918,
+        "sha256": "cf2fec9afb511baaafcc3a89adf1c2116bdd6e410708d04414fbd1e154724cfe"
+      }
+    }
+  },
+  "rendered": {
+    "working": {
+      "port": {
+        "clear_rendered": 0,
+        "clear_mesh": 0
+      },
+      "extra_port": {
+        "clear_rendered": 0,
+        "clear_mesh": 0
+      },
+      "under_blade": {
+        "clear_rendered": 75,
+        "clear_mesh": 75
+      },
+      "under_door": {
+        "clear_rendered": 58,
+        "clear_mesh": 58
+      },
+      "stern": {
+        "clear_rendered": 23,
+        "clear_mesh": 24
+      }
+    },
+    "profile": {
+      "port": {
+        "clear_rendered": 69,
+        "clear_mesh": 69
+      },
+      "extra_port": {
+        "clear_rendered": 78,
+        "clear_mesh": 78
+      },
+      "under_blade": {
+        "clear_rendered": 15,
+        "clear_mesh": 15
+      },
+      "under_door": {
+        "clear_rendered": 58,
+        "clear_mesh": 58
+      },
+      "stern": {
+        "clear_rendered": 23,
+        "clear_mesh": 24
+      }
+    },
+    "inset": {
+      "port": {
+        "clear_rendered": 62,
+        "clear_mesh": 62
+      },
+      "extra_port": {
+        "clear_rendered": 78,
+        "clear_mesh": 78
+      },
+      "under_blade": {
+        "clear_rendered": 75,
+        "clear_mesh": 75
+      },
+      "under_door": {
+        "clear_rendered": 58,
+        "clear_mesh": 58
+      },
+      "stern": {
+        "clear_rendered": 23,
+        "clear_mesh": 24
+      }
+    },
+    "door_aligned_port": {
+      "clear_rendered": 0,
+      "bow_y": 617
+    },
+    "lower_stern": {
+      "rendered_sky": 0
+    }
+  },
+  "registration": {
+    "door": {
+      "center": [
+        1001.95,
+        406.48
+      ],
+      "artwork": [
+        957,
+        451
+      ],
+      "offset_px": [
+        44.95,
+        -44.52
+      ],
+      "passage": [
+        {
+          "xy": [
+            1033,
+            453.75
+          ],
+          "at_drawing": "Midship crossing",
+          "aligned_at_door": "Port arrival · glazed connecting passage"
+        },
+        {
+          "xy": [
+            1046,
+            455.25
+          ],
+          "at_drawing": "Midship crossing",
+          "aligned_at_door": "Port arrival · glazed connecting passage"
+        },
+        {
+          "xy": [
+            1058,
+            456.75
+          ],
+          "at_drawing": "Midship crossing",
+          "aligned_at_door": "Port arrival · glazed connecting passage"
+        },
+        {
+          "xy": [
+            1072,
+            459.0
+          ],
+          "at_drawing": "Separate port blade",
+          "aligned_at_door": "Separate port blade"
+        },
+        {
+          "xy": [
+            1085,
+            461.25
+          ],
+          "at_drawing": "Separate port blade",
+          "aligned_at_door": "Separate port blade"
+        },
+        {
+          "xy": [
+            1096,
+            463.5
+          ],
+          "at_drawing": "Separate port blade",
+          "aligned_at_door": "Separate port blade"
+        },
+        {
+          "xy": [
+            1115,
+            467.0
+          ],
+          "at_drawing": "Separate port blade",
+          "aligned_at_door": "Separate port blade"
+        },
+        {
+          "xy": [
+            1124,
+            468.25
+          ],
+          "at_drawing": "Separate port blade",
+          "aligned_at_door": "Separate port blade"
+        }
+      ]
+    },
+    "drawn_tip": {
+      "port": [
+        873,
+        580
+      ],
+      "painting": [
+        714,
+        614
+      ]
+    },
+    "modeled_tip": {
+      "port": [
+        986.72,
+        521.62
+      ],
+      "painting": [
+        714.0,
+        613.93
+      ]
+    },
+    "bow_drawn": {
+      "x": 266,
+      "y": 585
+    },
+    "comparison": {
+      "whole": {
+        "model_shift_px": [
+          0,
+          0
+        ],
+        "gap": {
+          "Separate port blade": 69
+        },
+        "blade": [
+          {
+            "x": 1018,
+            "drawn_top": 523,
+            "top": 483,
+            "bottom": 520,
+            "error": -40
+          },
+          {
+            "x": 1030,
+            "drawn_top": 520,
+            "top": 475,
+            "bottom": 518,
+            "error": -45
+          },
+          {
+            "x": 1040,
+            "drawn_top": 518,
+            "top": 469,
+            "bottom": 516,
+            "error": -49
+          },
+          {
+            "x": 1050,
+            "drawn_top": 516,
+            "top": 463,
+            "bottom": 514,
+            "error": -53
+          },
+          {
+            "x": 1060,
+            "drawn_top": 512,
+            "top": 456,
+            "bottom": 512,
+            "error": -56
+          },
+          {
+            "x": 1070,
+            "drawn_top": 509,
+            "top": 450,
+            "bottom": 508,
+            "error": -59
+          },
+          {
+            "x": 1080,
+            "drawn_top": 506,
+            "top": 443,
+            "bottom": 504,
+            "error": -63
+          }
+        ],
+        "bow_y": 592,
+        "surface_in_bow_column": "Forward underbody · stepped equipment housing",
+        "tracked_bow_point": [
+          266,
+          592
+        ],
+        "nearest_port_tip_holding_painted_tip": [
+          890.25,
+          500.72
+        ],
+        "min_tip_error_px": 81.14
+      },
+      "door": {
+        "model_shift_px": [
+          -45,
+          45
+        ],
+        "gap": {
+          "Midship crossing": 2,
+          "Layered shell and recessed port wall": 4,
+          "Separate port blade": 63
+        },
+        "blade": [
+          {
+            "x": 1018,
+            "drawn_top": 523,
+            "top": 499,
+            "bottom": 556,
+            "error": -24
+          },
+          {
+            "x": 1030,
+            "drawn_top": 520,
+            "top": 491,
+            "bottom": 551,
+            "error": -29
+          },
+          {
+            "x": 1040,
+            "drawn_top": 518,
+            "top": 484,
+            "bottom": 547,
+            "error": -34
+          },
+          {
+            "x": 1050,
+            "drawn_top": 516,
+            "top": 476,
+            "bottom": 542,
+            "error": -40
+          },
+          {
+            "x": 1060,
+            "drawn_top": 512,
+            "top": 468,
+            "bottom": 539,
+            "error": -44
+          },
+          {
+            "x": 1070,
+            "drawn_top": 509,
+            "top": 460,
+            "bottom": 536,
+            "error": -49
+          },
+          {
+            "x": 1080,
+            "drawn_top": 506,
+            "top": 452,
+            "bottom": 533,
+            "error": -54
+          }
+        ],
+        "bow_y": 617,
+        "surface_in_bow_column": "Layered shell and recessed port wall",
+        "tracked_bow_point": [
+          221,
+          637
+        ],
+        "nearest_port_tip_holding_painted_tip": [
+          878.87,
+          553.03
+        ],
+        "min_tip_error_px": 27.6
+      }
+    },
+    "lower_stern": {
+      "marks": [
+        [
+          780,
+          665,
+          685
+        ],
+        [
+          810,
+          665,
+          685
+        ],
+        [
+          915,
+          665,
+          685
+        ],
+        [
+          950,
+          665,
+          685
+        ],
+        [
+          990,
+          665,
+          685
+        ]
+      ],
+      "first": {
+        "Layered shell and recessed port wall": 105
+      },
+      "without_main_shell": {
+        "Forward bay · recessed service wall": 2,
+        "sky": 103
+      },
+      "distance_from_stern_m": [
+        618.6,
+        845.3
+      ],
+      "first_world_x_m": [
+        -21.41,
+        205.26
+      ],
+      "first_hits_from_port": [
+        [
+          825.35,
+          499.21
+        ],
+        [
+          815.99,
+          499.87
+        ],
+        [
+          808.52,
+          500.52
+        ],
+        [
+          802.91,
+          501.18
+        ],
+        [
+          797.71,
+          501.84
+        ],
+        [
+          793.69,
+          502.5
+        ],
+        [
+          789.67,
+          503.15
+        ],
+        [
+          785.74,
+          503.81
+        ],
+        [
+          782.08,
+          504.47
+        ],
+        [
+          778.41,
+          505.13
+        ],
+        [
+          774.77,
+          505.78
+        ],
+        [
+          770.82,
+          506.44
+        ],
+        [
+          766.83,
+          507.1
+        ],
+        [
+          762.88,
+          507.76
+        ],
+        [
+          757.63,
+          508.41
+        ],
+        [
+          752.19,
+          509.07
+        ],
+        [
+          741.14,
+          509.73
+        ],
+        [
+          595.93,
+          510.39
+        ],
+        [
+          593.12,
+          511.04
+        ],
+        [
+          589.59,
+          511.7
+        ],
+        [
+          586.54,
+          512.36
+        ],
+        [
+          841.31,
+          499.2
+        ],
+        [
+          829.42,
+          499.86
+        ],
+        [
+          819.3,
+          500.52
+        ],
+        [
+          810.64,
+          501.17
+        ],
+        [
+          805.03,
+          501.83
+        ],
+        [
+          799.45,
+          502.49
+        ],
+        [
+          795.21,
+          503.15
+        ],
+        [
+          791.2,
+          503.8
+        ],
+        [
+          787.2,
+          504.46
+        ],
+        [
+          783.48,
+          505.12
+        ],
+        [
+          779.82,
+          505.78
+        ],
+        [
+          776.18,
+          506.43
+        ],
+        [
+          772.36,
+          507.09
+        ],
+        [
+          768.38,
+          507.75
+        ],
+        [
+          764.43,
+          508.41
+        ],
+        [
+          759.77,
+          509.06
+        ],
+        [
+          754.34,
+          509.72
+        ],
+        [
+          746.86,
+          510.38
+        ],
+        [
+          605.06,
+          511.04
+        ],
+        [
+          601.44,
+          511.69
+        ],
+        [
+          599.01,
+          512.35
+        ],
+        [
+          873.06,
+          499.17
+        ],
+        [
+          861.2,
+          499.83
+        ],
+        [
+          847.97,
+          500.49
+        ],
+        [
+          834.99,
+          501.14
+        ],
+        [
+          823.8,
+          501.8
+        ],
+        [
+          814.6,
+          502.46
+        ],
+        [
+          807.59,
+          503.12
+        ],
+        [
+          801.99,
+          503.77
+        ],
+        [
+          797.05,
+          504.43
+        ],
+        [
+          793.07,
+          505.09
+        ],
+        [
+          789.09,
+          505.75
+        ],
+        [
+          785.24,
+          506.4
+        ],
+        [
+          781.64,
+          507.06
+        ],
+        [
+          778.04,
+          507.72
+        ],
+        [
+          774.42,
+          508.38
+        ],
+        [
+          770.52,
+          509.03
+        ],
+        [
+          766.62,
+          509.69
+        ],
+        [
+          762.72,
+          510.35
+        ],
+        [
+          757.56,
+          511.01
+        ],
+        [
+          752.26,
+          511.66
+        ],
+        [
+          741.88,
+          512.32
+        ],
+        [
+          855.58,
+          499.16
+        ],
+        [
+          842.2,
+          499.82
+        ],
+        [
+          829.98,
+          500.48
+        ],
+        [
+          819.59,
+          501.13
+        ],
+        [
+          810.73,
+          501.79
+        ],
+        [
+          805.12,
+          502.45
+        ],
+        [
+          799.5,
+          503.11
+        ],
+        [
+          795.28,
+          503.76
+        ],
+        [
+          791.31,
+          504.42
+        ],
+        [
+          787.31,
+          505.08
+        ],
+        [
+          783.63,
+          505.74
+        ],
+        [
+          780.03,
+          506.39
+        ],
+        [
+          776.41,
+          507.05
+        ],
+        [
+          772.66,
+          507.71
+        ],
+        [
+          768.76,
+          508.37
+        ],
+        [
+          764.85,
+          509.02
+        ],
+        [
+          760.44,
+          509.68
+        ],
+        [
+          755.14,
+          510.34
+        ],
+        [
+          749.18,
+          511.0
+        ],
+        [
+          610.29,
+          511.65
+        ],
+        [
+          606.36,
+          512.31
+        ],
+        [
+          833.92,
+          499.15
+        ],
+        [
+          822.85,
+          499.81
+        ],
+        [
+          813.83,
+          500.47
+        ],
+        [
+          807.1,
+          501.12
+        ],
+        [
+          801.47,
+          501.78
+        ],
+        [
+          796.68,
+          502.44
+        ],
+        [
+          792.7,
+          503.1
+        ],
+        [
+          788.7,
+          503.75
+        ],
+        [
+          784.88,
+          504.41
+        ],
+        [
+          781.28,
+          505.07
+        ],
+        [
+          777.65,
+          505.73
+        ],
+        [
+          773.99,
+          506.38
+        ],
+        [
+          770.1,
+          507.04
+        ],
+        [
+          766.18,
+          507.7
+        ],
+        [
+          762.22,
+          508.36
+        ],
+        [
+          756.92,
+          509.01
+        ],
+        [
+          751.56,
+          509.67
+        ],
+        [
+          739.93,
+          510.33
+        ],
+        [
+          599.5,
+          510.99
+        ],
+        [
+          595.88,
+          511.64
+        ],
+        [
+          593.52,
+          512.3
+        ]
+      ]
+    }
+  },
+  "vertical_strengths": {
+    "0": {
+      "port_gap": {
+        "Separate port blade": 69
+      },
+      "painting_gap": {
+        "Midship crossing": 1,
+        "sky": 58
+      },
+      "below_painted_blade": {
+        "sky": 75
+      },
+      "stern_gap": {
+        "Separate port blade": 30,
+        "sky": 24,
+        "Aft crossing": 30
+      },
+      "edges": {
+        "port": [
+          {
+            "x": 1018,
+            "drawn_top": 523,
+            "top": 483,
+            "bottom": 520,
+            "error": -40
+          },
+          {
+            "x": 1030,
+            "drawn_top": 520,
+            "top": 475,
+            "bottom": 518,
+            "error": -45
+          },
+          {
+            "x": 1040,
+            "drawn_top": 518,
+            "top": 469,
+            "bottom": 516,
+            "error": -49
+          },
+          {
+            "x": 1050,
+            "drawn_top": 516,
+            "top": 463,
+            "bottom": 514,
+            "error": -53
+          },
+          {
+            "x": 1060,
+            "drawn_top": 512,
+            "top": 456,
+            "bottom": 512,
+            "error": -56
+          },
+          {
+            "x": 1070,
+            "drawn_top": 509,
+            "top": 450,
+            "bottom": 508,
+            "error": -59
+          },
+          {
+            "x": 1080,
+            "drawn_top": 506,
+            "top": 443,
+            "bottom": 504,
+            "error": -63
+          }
+        ],
+        "painting": [
+          {
+            "x": 750,
+            "drawn_top": 566,
+            "top": 568,
+            "bottom": 603,
+            "error": 2
+          },
+          {
+            "x": 760,
+            "drawn_top": 559,
+            "top": 559,
+            "bottom": 597,
+            "error": 0
+          },
+          {
+            "x": 766,
+            "drawn_top": 555,
+            "top": 554,
+            "bottom": 593,
+            "error": -1
+          },
+          {
+            "x": 774,
+            "drawn_top": 547,
+            "top": 546,
+            "bottom": 587,
+            "error": -1
+          },
+          {
+            "x": 780,
+            "drawn_top": 541,
+            "top": 540,
+            "bottom": 584,
+            "error": -1
+          }
+        ]
+      }
+    },
+    "25": {
+      "port_gap": {
+        "sky": 2,
+        "Separate port blade": 67
+      },
+      "painting_gap": {
+        "Midship crossing": 1,
+        "sky": 58
+      },
+      "below_painted_blade": {
+        "Separate port blade": 5,
+        "sky": 70
+      },
+      "stern_gap": {
+        "Separate port blade": 30,
+        "sky": 24,
+        "Aft crossing": 30
+      },
+      "edges": {
+        "port": [
+          {
+            "x": 1018,
+            "drawn_top": 523,
+            "top": 493,
+            "bottom": 530,
+            "error": -30
+          },
+          {
+            "x": 1030,
+            "drawn_top": 520,
+            "top": 487,
+            "bottom": 529,
+            "error": -33
+          },
+          {
+            "x": 1040,
+            "drawn_top": 518,
+            "top": 482,
+            "bottom": 528,
+            "error": -36
+          },
+          {
+            "x": 1050,
+            "drawn_top": 516,
+            "top": 476,
+            "bottom": 527,
+            "error": -40
+          },
+          {
+            "x": 1060,
+            "drawn_top": 512,
+            "top": 470,
+            "bottom": 526,
+            "error": -42
+          },
+          {
+            "x": 1070,
+            "drawn_top": 509,
+            "top": 464,
+            "bottom": 523,
+            "error": -45
+          },
+          {
+            "x": 1080,
+            "drawn_top": 506,
+            "top": 458,
+            "bottom": 519,
+            "error": -48
+          }
+        ],
+        "painting": [
+          {
+            "x": 750,
+            "drawn_top": 566,
+            "top": 578,
+            "bottom": 613,
+            "error": 12
+          },
+          {
+            "x": 760,
+            "drawn_top": 559,
+            "top": 570,
+            "bottom": 608,
+            "error": 11
+          },
+          {
+            "x": 766,
+            "drawn_top": 555,
+            "top": 563,
+            "bottom": 601,
+            "error": 8
+          },
+          {
+            "x": 774,
+            "drawn_top": 547,
+            "top": 547,
+            "bottom": 588,
+            "error": 0
+          },
+          {
+            "x": 780,
+            "drawn_top": 541,
+            "top": 540,
+            "bottom": 584,
+            "error": -1
+          }
+        ]
+      }
+    },
+    "50": {
+      "port_gap": {
+        "sky": 18,
+        "Separate port blade": 51
+      },
+      "painting_gap": {
+        "Midship crossing": 1,
+        "sky": 58
+      },
+      "below_painted_blade": {
+        "Separate port blade": 34,
+        "sky": 41
+      },
+      "stern_gap": {
+        "Separate port blade": 30,
+        "sky": 24,
+        "Aft crossing": 30
+      },
+      "edges": {
+        "port": [
+          {
+            "x": 1018,
+            "drawn_top": 523,
+            "top": 503,
+            "bottom": 540,
+            "error": -20
+          },
+          {
+            "x": 1030,
+            "drawn_top": 520,
+            "top": 498,
+            "bottom": 540,
+            "error": -22
+          },
+          {
+            "x": 1040,
+            "drawn_top": 518,
+            "top": 494,
+            "bottom": 541,
+            "error": -24
+          },
+          {
+            "x": 1050,
+            "drawn_top": 516,
+            "top": 489,
+            "bottom": 540,
+            "error": -27
+          },
+          {
+            "x": 1060,
+            "drawn_top": 512,
+            "top": 484,
+            "bottom": 540,
+            "error": -28
+          },
+          {
+            "x": 1070,
+            "drawn_top": 509,
+            "top": 479,
+            "bottom": 538,
+            "error": -30
+          },
+          {
+            "x": 1080,
+            "drawn_top": 506,
+            "top": 471,
+            "bottom": 535,
+            "error": -35
+          }
+        ],
+        "painting": [
+          {
+            "x": 750,
+            "drawn_top": 566,
+            "top": 588,
+            "bottom": 623,
+            "error": 22
+          },
+          {
+            "x": 760,
+            "drawn_top": 559,
+            "top": 581,
+            "bottom": 620,
+            "error": 22
+          },
+          {
+            "x": 766,
+            "drawn_top": 555,
+            "top": 564,
+            "bottom": 611,
+            "error": 9
+          },
+          {
+            "x": 774,
+            "drawn_top": 547,
+            "top": 548,
+            "bottom": 599,
+            "error": 1
+          },
+          {
+            "x": 780,
+            "drawn_top": 541,
+            "top": 540,
+            "bottom": 584,
+            "error": -1
+          }
+        ]
+      }
+    },
+    "75": {
+      "port_gap": {
+        "sky": 53,
+        "Separate port blade": 16
+      },
+      "painting_gap": {
+        "Midship crossing": 1,
+        "sky": 58
+      },
+      "below_painted_blade": {
+        "Separate port blade": 56,
+        "sky": 19
+      },
+      "stern_gap": {
+        "Separate port blade": 30,
+        "sky": 24,
+        "Aft crossing": 30
+      },
+      "edges": {
+        "port": [
+          {
+            "x": 1018,
+            "drawn_top": 523,
+            "top": 513,
+            "bottom": 550,
+            "error": -10
+          },
+          {
+            "x": 1030,
+            "drawn_top": 520,
+            "top": 509,
+            "bottom": 552,
+            "error": -11
+          },
+          {
+            "x": 1040,
+            "drawn_top": 518,
+            "top": 506,
+            "bottom": 553,
+            "error": -12
+          },
+          {
+            "x": 1050,
+            "drawn_top": 516,
+            "top": 502,
+            "bottom": 553,
+            "error": -14
+          },
+          {
+            "x": 1060,
+            "drawn_top": 512,
+            "top": 498,
+            "bottom": 553,
+            "error": -14
+          },
+          {
+            "x": 1070,
+            "drawn_top": 509,
+            "top": 494,
+            "bottom": 553,
+            "error": -15
+          },
+          {
+            "x": 1080,
+            "drawn_top": 506,
+            "top": 484,
+            "bottom": 550,
+            "error": -22
+          }
+        ],
+        "painting": [
+          {
+            "x": 750,
+            "drawn_top": 566,
+            "top": 597,
+            "bottom": 634,
+            "error": 31
+          },
+          {
+            "x": 760,
+            "drawn_top": 559,
+            "top": 592,
+            "bottom": 631,
+            "error": 33
+          },
+          {
+            "x": 766,
+            "drawn_top": 555,
+            "top": 564,
+            "bottom": 624,
+            "error": 9
+          },
+          {
+            "x": 774,
+            "drawn_top": 547,
+            "top": 548,
+            "bottom": 611,
+            "error": 1
+          },
+          {
+            "x": 780,
+            "drawn_top": 541,
+            "top": 540,
+            "bottom": 591,
+            "error": -1
+          }
+        ]
+      }
+    },
+    "100": {
+      "port_gap": {
+        "sky": 69
+      },
+      "painting_gap": {
+        "Midship crossing": 1,
+        "sky": 58
+      },
+      "below_painted_blade": {
+        "Separate port blade": 60,
+        "sky": 15
+      },
+      "stern_gap": {
+        "Separate port blade": 30,
+        "sky": 24,
+        "Aft crossing": 30
+      },
+      "edges": {
+        "port": [
+          {
+            "x": 1018,
+            "drawn_top": 523,
+            "top": 523,
+            "bottom": 560,
+            "error": 0
+          },
+          {
+            "x": 1030,
+            "drawn_top": 520,
+            "top": 520,
+            "bottom": 563,
+            "error": 0
+          },
+          {
+            "x": 1040,
+            "drawn_top": 518,
+            "top": 518,
+            "bottom": 565,
+            "error": 0
+          },
+          {
+            "x": 1050,
+            "drawn_top": 516,
+            "top": 515,
+            "bottom": 566,
+            "error": -1
+          },
+          {
+            "x": 1060,
+            "drawn_top": 512,
+            "top": 512,
+            "bottom": 567,
+            "error": 0
+          },
+          {
+            "x": 1070,
+            "drawn_top": 509,
+            "top": 509,
+            "bottom": 568,
+            "error": 0
+          },
+          {
+            "x": 1080,
+            "drawn_top": 506,
+            "top": 497,
+            "bottom": 566,
+            "error": -9
+          }
+        ],
+        "painting": [
+          {
+            "x": 750,
+            "drawn_top": 566,
+            "top": 607,
+            "bottom": 644,
+            "error": 41
+          },
+          {
+            "x": 760,
+            "drawn_top": 559,
+            "top": 597,
+            "bottom": 643,
+            "error": 38
+          },
+          {
+            "x": 766,
+            "drawn_top": 555,
+            "top": 565,
+            "bottom": 634,
+            "error": 10
+          },
+          {
+            "x": 774,
+            "drawn_top": 547,
+            "top": 548,
+            "bottom": 623,
+            "error": 1
+          },
+          {
+            "x": 780,
+            "drawn_top": 541,
+            "top": 540,
+            "bottom": 597,
+            "error": -1
+          }
+        ]
+      }
+    }
+  },
+  "depth_strengths": {
+    "0": {
+      "plan_rows": [
+        [
+          559,
+          581
+        ],
+        [
+          556,
+          584
+        ],
+        [
+          553,
+          587
+        ]
+      ],
+      "extra_port": {
+        "Separate port blade": 78
+      },
+      "port_gap": {
+        "Separate port blade": 69
+      },
+      "painting_gap": {
+        "Midship crossing": 1,
+        "sky": 58
+      },
+      "below_painted_blade": {
+        "sky": 75
+      },
+      "stern_gap": {
+        "Separate port blade": 30,
+        "sky": 24,
+        "Aft crossing": 30
+      },
+      "edges": {
+        "port": [
+          {
+            "x": 1018,
+            "drawn_top": 523,
+            "top": 483,
+            "bottom": 520,
+            "error": -40
+          },
+          {
+            "x": 1030,
+            "drawn_top": 520,
+            "top": 475,
+            "bottom": 518,
+            "error": -45
+          },
+          {
+            "x": 1040,
+            "drawn_top": 518,
+            "top": 469,
+            "bottom": 516,
+            "error": -49
+          },
+          {
+            "x": 1050,
+            "drawn_top": 516,
+            "top": 463,
+            "bottom": 514,
+            "error": -53
+          },
+          {
+            "x": 1060,
+            "drawn_top": 512,
+            "top": 456,
+            "bottom": 512,
+            "error": -56
+          },
+          {
+            "x": 1070,
+            "drawn_top": 509,
+            "top": 450,
+            "bottom": 508,
+            "error": -59
+          },
+          {
+            "x": 1080,
+            "drawn_top": 506,
+            "top": 443,
+            "bottom": 504,
+            "error": -63
+          }
+        ],
+        "painting": [
+          {
+            "x": 750,
+            "drawn_top": 566,
+            "top": 568,
+            "bottom": 603,
+            "error": 2
+          },
+          {
+            "x": 760,
+            "drawn_top": 559,
+            "top": 559,
+            "bottom": 597,
+            "error": 0
+          },
+          {
+            "x": 766,
+            "drawn_top": 555,
+            "top": 554,
+            "bottom": 593,
+            "error": -1
+          },
+          {
+            "x": 774,
+            "drawn_top": 547,
+            "top": 546,
+            "bottom": 587,
+            "error": -1
+          },
+          {
+            "x": 780,
+            "drawn_top": 541,
+            "top": 540,
+            "bottom": 584,
+            "error": -1
+          }
+        ]
+      },
+      "max_inward_m": 0.0
+    },
+    "1": {
+      "plan_rows": [
+        [
+          551,
+          568
+        ],
+        [
+          539,
+          561
+        ],
+        [
+          531,
+          557
+        ]
+      ],
+      "extra_port": {
+        "sky": 1,
+        "Separate port blade": 77
+      },
+      "port_gap": {
+        "sky": 1,
+        "Separate port blade": 68
+      },
+      "painting_gap": {
+        "Midship crossing": 1,
+        "sky": 58
+      },
+      "below_painted_blade": {
+        "sky": 75
+      },
+      "stern_gap": {
+        "Separate port blade": 30,
+        "sky": 24,
+        "Aft crossing": 30
+      },
+      "edges": {
+        "port": [
+          {
+            "x": 1018,
+            "drawn_top": 523,
+            "top": 490,
+            "bottom": 522,
+            "error": -33
+          },
+          {
+            "x": 1030,
+            "drawn_top": 520,
+            "top": 486,
+            "bottom": 522,
+            "error": -34
+          },
+          {
+            "x": 1040,
+            "drawn_top": 518,
+            "top": 483,
+            "bottom": 523,
+            "error": -35
+          },
+          {
+            "x": 1050,
+            "drawn_top": 516,
+            "top": 480,
+            "bottom": 523,
+            "error": -36
+          },
+          {
+            "x": 1060,
+            "drawn_top": 512,
+            "top": 477,
+            "bottom": 522,
+            "error": -35
+          },
+          {
+            "x": 1070,
+            "drawn_top": 509,
+            "top": 471,
+            "bottom": 520,
+            "error": -38
+          },
+          {
+            "x": 1080,
+            "drawn_top": 506,
+            "top": 450,
+            "bottom": 509,
+            "error": -56
+          }
+        ],
+        "painting": [
+          {
+            "x": 750,
+            "drawn_top": 566,
+            "top": 568,
+            "bottom": 603,
+            "error": 2
+          },
+          {
+            "x": 760,
+            "drawn_top": 559,
+            "top": 559,
+            "bottom": 597,
+            "error": 0
+          },
+          {
+            "x": 766,
+            "drawn_top": 555,
+            "top": 554,
+            "bottom": 593,
+            "error": -1
+          },
+          {
+            "x": 774,
+            "drawn_top": 547,
+            "top": 546,
+            "bottom": 587,
+            "error": -1
+          },
+          {
+            "x": 780,
+            "drawn_top": 541,
+            "top": 540,
+            "bottom": 584,
+            "error": -1
+          }
+        ]
+      },
+      "max_inward_m": 20.79
+    },
+    "2": {
+      "plan_rows": [
+        [
+          546,
+          560
+        ],
+        [
+          530,
+          547
+        ],
+        [
+          516,
+          536
+        ]
+      ],
+      "extra_port": {
+        "sky": 21,
+        "Separate port blade": 57
+      },
+      "port_gap": {
+        "sky": 19,
+        "Separate port blade": 50
+      },
+      "painting_gap": {
+        "Midship crossing": 1,
+        "sky": 58
+      },
+      "below_painted_blade": {
+        "sky": 75
+      },
+      "stern_gap": {
+        "Separate port blade": 30,
+        "sky": 24,
+        "Aft crossing": 30
+      },
+      "edges": {
+        "port": [
+          {
+            "x": 1018,
+            "drawn_top": 523,
+            "top": 496,
+            "bottom": 523,
+            "error": -27
+          },
+          {
+            "x": 1030,
+            "drawn_top": 520,
+            "top": 493,
+            "bottom": 524,
+            "error": -27
+          },
+          {
+            "x": 1040,
+            "drawn_top": 518,
+            "top": 492,
+            "bottom": 526,
+            "error": -26
+          },
+          {
+            "x": 1050,
+            "drawn_top": 516,
+            "top": 491,
+            "bottom": 527,
+            "error": -25
+          },
+          {
+            "x": 1060,
+            "drawn_top": 512,
+            "top": 489,
+            "bottom": 528,
+            "error": -23
+          },
+          {
+            "x": 1070,
+            "drawn_top": 509,
+            "top": 487,
+            "bottom": 528,
+            "error": -22
+          },
+          {
+            "x": 1080,
+            "drawn_top": 506,
+            "top": 470,
+            "bottom": 521,
+            "error": -36
+          }
+        ],
+        "painting": [
+          {
+            "x": 750,
+            "drawn_top": 566,
+            "top": 568,
+            "bottom": 603,
+            "error": 2
+          },
+          {
+            "x": 760,
+            "drawn_top": 559,
+            "top": 559,
+            "bottom": 597,
+            "error": 0
+          },
+          {
+            "x": 766,
+            "drawn_top": 555,
+            "top": 554,
+            "bottom": 593,
+            "error": -1
+          },
+          {
+            "x": 774,
+            "drawn_top": 547,
+            "top": 546,
+            "bottom": 587,
+            "error": -1
+          },
+          {
+            "x": 780,
+            "drawn_top": 541,
+            "top": 540,
+            "bottom": 584,
+            "error": -1
+          }
+        ]
+      },
+      "max_inward_m": 36.88
+    },
+    "3": {
+      "plan_rows": [
+        [
+          542,
+          555
+        ],
+        [
+          525,
+          539
+        ],
+        [
+          508,
+          524
+        ]
+      ],
+      "extra_port": {
+        "sky": 62,
+        "Separate port blade": 16
+      },
+      "port_gap": {
+        "sky": 40,
+        "Separate port blade": 29
+      },
+      "painting_gap": {
+        "Midship crossing": 1,
+        "sky": 58
+      },
+      "below_painted_blade": {
+        "sky": 75
+      },
+      "stern_gap": {
+        "Separate port blade": 30,
+        "sky": 24,
+        "Aft crossing": 30
+      },
+      "edges": {
+        "port": [
+          {
+            "x": 1018,
+            "drawn_top": 523,
+            "top": 500,
+            "bottom": 524,
+            "error": -23
+          },
+          {
+            "x": 1030,
+            "drawn_top": 520,
+            "top": 498,
+            "bottom": 525,
+            "error": -22
+          },
+          {
+            "x": 1040,
+            "drawn_top": 518,
+            "top": 498,
+            "bottom": 527,
+            "error": -20
+          },
+          {
+            "x": 1050,
+            "drawn_top": 516,
+            "top": 498,
+            "bottom": 529,
+            "error": -18
+          },
+          {
+            "x": 1060,
+            "drawn_top": 512,
+            "top": 497,
+            "bottom": 530,
+            "error": -15
+          },
+          {
+            "x": 1070,
+            "drawn_top": 509,
+            "top": 496,
+            "bottom": 531,
+            "error": -13
+          },
+          {
+            "x": 1080,
+            "drawn_top": 506,
+            "top": 487,
+            "bottom": 529,
+            "error": -19
+          }
+        ],
+        "painting": [
+          {
+            "x": 750,
+            "drawn_top": 566,
+            "top": 568,
+            "bottom": 603,
+            "error": 2
+          },
+          {
+            "x": 760,
+            "drawn_top": 559,
+            "top": 559,
+            "bottom": 597,
+            "error": 0
+          },
+          {
+            "x": 766,
+            "drawn_top": 555,
+            "top": 554,
+            "bottom": 593,
+            "error": -1
+          },
+          {
+            "x": 774,
+            "drawn_top": 547,
+            "top": 546,
+            "bottom": 587,
+            "error": -1
+          },
+          {
+            "x": 780,
+            "drawn_top": 541,
+            "top": 540,
+            "bottom": 584,
+            "error": -1
+          }
+        ]
+      },
+      "max_inward_m": 47.51
+    },
+    "4": {
+      "plan_rows": [
+        [
+          541,
+          552
+        ],
+        [
+          522,
+          534
+        ],
+        [
+          503,
+          517
+        ]
+      ],
+      "extra_port": {
+        "sky": 78
+      },
+      "port_gap": {
+        "sky": 54,
+        "Separate port blade": 15
+      },
+      "painting_gap": {
+        "Midship crossing": 1,
+        "sky": 58
+      },
+      "below_painted_blade": {
+        "sky": 75
+      },
+      "stern_gap": {
+        "Separate port blade": 30,
+        "sky": 24,
+        "Aft crossing": 30
+      },
+      "edges": {
+        "port": [
+          {
+            "x": 1018,
+            "drawn_top": 523,
+            "top": 503,
+            "bottom": 524,
+            "error": -20
+          },
+          {
+            "x": 1030,
+            "drawn_top": 520,
+            "top": 502,
+            "bottom": 526,
+            "error": -18
+          },
+          {
+            "x": 1040,
+            "drawn_top": 518,
+            "top": 502,
+            "bottom": 528,
+            "error": -16
+          },
+          {
+            "x": 1050,
+            "drawn_top": 516,
+            "top": 502,
+            "bottom": 530,
+            "error": -14
+          },
+          {
+            "x": 1060,
+            "drawn_top": 512,
+            "top": 503,
+            "bottom": 531,
+            "error": -9
+          },
+          {
+            "x": 1070,
+            "drawn_top": 509,
+            "top": 503,
+            "bottom": 533,
+            "error": -6
+          },
+          {
+            "x": 1080,
+            "drawn_top": 506,
+            "top": 497,
+            "bottom": 533,
+            "error": -9
+          }
+        ],
+        "painting": [
+          {
+            "x": 750,
+            "drawn_top": 566,
+            "top": 568,
+            "bottom": 603,
+            "error": 2
+          },
+          {
+            "x": 760,
+            "drawn_top": 559,
+            "top": 559,
+            "bottom": 597,
+            "error": 0
+          },
+          {
+            "x": 766,
+            "drawn_top": 555,
+            "top": 554,
+            "bottom": 593,
+            "error": -1
+          },
+          {
+            "x": 774,
+            "drawn_top": 547,
+            "top": 546,
+            "bottom": 587,
+            "error": -1
+          },
+          {
+            "x": 780,
+            "drawn_top": 541,
+            "top": 540,
+            "bottom": 584,
+            "error": -1
+          }
+        ]
+      },
+      "max_inward_m": 54.26
+    },
+    "5": {
+      "plan_rows": [
+        [
+          539,
+          549
+        ],
+        [
+          520,
+          531
+        ],
+        [
+          501,
+          513
+        ]
+      ],
+      "extra_port": {
+        "sky": 78
+      },
+      "port_gap": {
+        "sky": 62,
+        "Separate port blade": 7
+      },
+      "painting_gap": {
+        "Midship crossing": 1,
+        "sky": 58
+      },
+      "below_painted_blade": {
+        "sky": 75
+      },
+      "stern_gap": {
+        "Separate port blade": 30,
+        "sky": 24,
+        "Aft crossing": 30
+      },
+      "edges": {
+        "port": [
+          {
+            "x": 1018,
+            "drawn_top": 523,
+            "top": 505,
+            "bottom": 524,
+            "error": -18
+          },
+          {
+            "x": 1030,
+            "drawn_top": 520,
+            "top": 505,
+            "bottom": 527,
+            "error": -15
+          },
+          {
+            "x": 1040,
+            "drawn_top": 518,
+            "top": 506,
+            "bottom": 529,
+            "error": -12
+          },
+          {
+            "x": 1050,
+            "drawn_top": 516,
+            "top": 507,
+            "bottom": 531,
+            "error": -9
+          },
+          {
+            "x": 1060,
+            "drawn_top": 512,
+            "top": 507,
+            "bottom": 532,
+            "error": -5
+          },
+          {
+            "x": 1070,
+            "drawn_top": 509,
+            "top": 506,
+            "bottom": 534,
+            "error": -3
+          },
+          {
+            "x": 1080,
+            "drawn_top": 506,
+            "top": 504,
+            "bottom": 535,
+            "error": -2
+          }
+        ],
+        "painting": [
+          {
+            "x": 750,
+            "drawn_top": 566,
+            "top": 568,
+            "bottom": 603,
+            "error": 2
+          },
+          {
+            "x": 760,
+            "drawn_top": 559,
+            "top": 559,
+            "bottom": 597,
+            "error": 0
+          },
+          {
+            "x": 766,
+            "drawn_top": 555,
+            "top": 554,
+            "bottom": 593,
+            "error": -1
+          },
+          {
+            "x": 774,
+            "drawn_top": 547,
+            "top": 546,
+            "bottom": 587,
+            "error": -1
+          },
+          {
+            "x": 780,
+            "drawn_top": 541,
+            "top": 540,
+            "bottom": 584,
+            "error": -1
+          }
+        ]
+      },
+      "max_inward_m": 58.71
+    }
+  },
+  "sockets": {
+    "native": {
+      "contact_parts": [
+        "Aft crossing",
+        "Midship crossing"
+      ],
+      "fixed_contact_vertices": 53,
+      "altered_vertices": 297,
+      "max_drop_m": 49.836
+    },
+    "exchange": {
+      "contact_parts": [
+        "Aft crossing",
+        "Midship crossing"
+      ],
+      "fixed_contact_vertices": 49,
+      "altered_vertices": 458,
+      "max_drop_m": 49.836
+    }
+  },
+  "extra_port": {
+    "marks": [
+      [
+        1024,
+        487,
+        499
+      ],
+      [
+        1036,
+        487,
+        499
+      ],
+      [
+        1044,
+        487,
+        499
+      ],
+      [
+        1057,
+        487,
+        499
+      ],
+      [
+        1064,
+        487,
+        499
+      ],
+      [
+        1075,
+        487,
+        499
+      ]
+    ],
+    "lowered": {
+      "sky": 78
+    }
+  },
+  "top": {
+    "x": [
+      1030,
+      1050,
+      1070
+    ],
+    "drawn_outer_y": 602
+  },
+  "detail": [
+    {
+      "path": "Assets/ShipConcepts/glacier-port-profile-r258/glacier-tongue/measurements.json",
+      "bytes": 43660,
+      "sha256": "b361fbeaa5260367e8b8a92259e5f6041cbc2e6f15dcb7d0a46f1c58203ce11d"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-port-profile-r258/glacier-tongue/depth-options.json",
+      "bytes": 24164,
+      "sha256": "bcfacfbab021d2203f8185a12c0eaa6aeb6fa40019653337bc1bd5e03fda9ae5"
+    }
+  ],
+  "checks": {
+    "approved_meshes": 49,
+    "changed_mesh": "Separate port blade",
+    "saved_formats": [
+      "blend",
+      "glb"
+    ]
+  },
+  "recipes": [
+    {
+      "path": "scripts/ship-art-review/glacier_port_blade.py",
+      "bytes": 12358,
+      "sha256": "e7ad3320c6d078e7b123d3edcebab2eca86cecb37b1ec88313ce514971e4282e"
+    },
+    {
+      "path": "scripts/ship-art-review/glacier_port_depth.py",
+      "bytes": 5681,
+      "sha256": "cffdaf2a62703ddb32bde7e6a09fe317bc31091fd5cb0801503f3a0e739cc9b0"
+    },
+    {
+      "path": "scripts/ship-art-review/glacier_port_blade_evidence.py",
+      "bytes": 13617,
+      "sha256": "7f01df7d800b8dacc9914e4d729fe738c99faedf9aee114dfaa6ac629a1645fa"
+    }
+  ],
+  "receipts": [
+    {
+      "path": "Assets/ShipConcepts/glacier-port-profile-r258/glacier-tongue/port-profile-model.ledger-record.json",
+      "bytes": 1049,
+      "sha256": "90733d6f9f21c490b80a538c46deb078731c1915e7af28ac32d2409709263982"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-port-profile-r258/glacier-tongue/inset-model.ledger-record.json",
+      "bytes": 944,
+      "sha256": "ce967b798e06f8b5ea0b18d99106fe2321ef4ab8fbffc8460ee451148fd9df2d"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-port-profile-r258/glacier-tongue/profile-renders.ledger-record.json",
+      "bytes": 1320,
+      "sha256": "044fc87bac8c70ccaf8373af345ed78527c663aeb3929d3b5f692b67dc191e60"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-port-profile-r258/glacier-tongue/inset-renders.ledger-record.json",
+      "bytes": 1517,
+      "sha256": "f1f2628290c7acf711e4fac5b5be09436d1111a974fac041905eb73ca3593a25"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-port-profile-r258/glacier-tongue/working-top-renders.ledger-record.json",
+      "bytes": 927,
+      "sha256": "cf70b7ab01476b93bf2833e89d8458714b406ffadca334889e830ef850483900"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-port-profile-r258/glacier-tongue/blade-boards-760d4412a744.ledger-record.json",
+      "bytes": 2830,
+      "sha256": "bffc32d120541c74341b2f11a6191a005ec7525a5118dc365371e7f7d05707e9"
+    }
+  ],
+  "interpretation": "Fixed orthographic views. Image translation tests local alignment. Marked edge precision is about two pixels."
+}

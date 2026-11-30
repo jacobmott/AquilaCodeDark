@@ -1,0 +1,14 @@
+{
+  "subject": "Gold-colored inserts on the first physical port roof in Delta Tree's overhead drawing",
+  "overhead": "Assets/ShipConcepts/turnaround-sheets-r190/delta-tree/top.png",
+  "units": "Native overhead panel pixels from the upper left. Each row gives center x, center y, tangential width and radial width.",
+  "inserts": [
+    [279,443,3.9,2.5], [287,426,3.1,2.0], [295,420,3.5,2.2], [302,420,3.7,2.1],
+    [312,420,3.4,2.2], [319,423,3.1,2.0], [329,443,4.7,2.4], [323,463,3.4,2.2],
+    [319,466,3.6,2.1], [303,468,3.6,2.7], [291,467,3.2,2.2], [282,458,3.7,2.1]
+  ],
+  "untouched_roof": [[279,437],[291,423],[307,420],[327,433],[327,452],[312,468],[298,468],[280,450]],
+  "painting_disk": [424,567],
+  "reference": "Twelve distinct warm patches around the roof, including the close pair on the right treated as one plate. Gaps were traced separately. Color does not establish a light source. Painted disk A is a surface-style reference. Its numbered overhead counterpart remains uncertain.",
+  "precision_px": 2
+}

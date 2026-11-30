@@ -1,0 +1,389 @@
+{
+  "round": 275,
+  "local_date": "2026-11-29",
+  "authority": "Jake rejected the outside landing platform during the playtest. Use opening side doors and a wide internal lower hangar for small-craft landing and storage.",
+  "mode": "Separate Windows boarding and shuttle flight build",
+  "entry_map": "/Engine/Maps/Entry",
+  "engine": "Unreal Engine 5.8.4, CL 58902052",
+  "accepted_exteriors": {
+    "Delta Tree": 270,
+    "Glacier Tongue": 269
+  },
+  "layout_m": {
+    "port_opening_width_height": [
+      84,
+      32
+    ],
+    "throat_width": 84,
+    "flight_deck_width": 228,
+    "deck_depth": 192,
+    "center_berth_depth": 137,
+    "shuttle_width_length_height": [
+      64,
+      68,
+      16
+    ],
+    "stored_craft": 2,
+    "stored_berth_centers_x": [
+      -78,
+      78
+    ]
+  },
+  "behavior": "W and S move the shuttle along its heading. A and D strafe. Side doors open on approach and retract overhead. F lands at berth 01, then the ramp deploys. F at the ramp reboards, lifts and turns for departure. V switches flight cameras or shows the deck overview on foot. N switches ships.",
+  "source_checks": {
+    "Delta": {
+      "clean_source": {
+        "path": "Assets/ShipConcepts/delta-clean-finish-r270/final/delta-tree.glb",
+        "bytes": 35291552,
+        "sha256": "8139942c8a112ead46deef1dae9dfdc9ab54f7e6c3fefa29f4462689ff82b432"
+      },
+      "derived_path": ".runtime/hangar-deck-r275/SM_DeltaReview.glb",
+      "derived_sha256": "9c7e263472b578127117eb57e3eae534b9366044262bf97301371c7b2f0c7da4",
+      "identical_images": 65,
+      "preserved_material_definitions": 103
+    },
+    "Glacier": {
+      "clean_source": {
+        "path": "Assets/ShipConcepts/glacier-smooth-r269/final/glacier-tongue.glb",
+        "bytes": 58089736,
+        "sha256": "bf88062dec82b4d940b9d31bb1d0a66e8fbb9a083e671818b944ae675956172c"
+      },
+      "derived_path": ".runtime/hangar-deck-r275/SM_GlacierReview.glb",
+      "derived_sha256": "e0ecd15451c854e237ae45d4e580159b8d7e8a753963be4c3e77b0254b49394e",
+      "identical_images": 63,
+      "preserved_material_definitions": 95
+    },
+    "windows_172_release_hashes": {
+      "Binaries/Win64/Aquila.exe": "6ce6072bf3452dace6fe83618c776ae209952b65ed24f8332d8e59a8117ef5ca",
+      "Content/Paks/Aquila-Windows.pak": "7a557c883faa487f24a7a311e15dc70152b68c589c0eb9152c89c9ed6fa5b41c",
+      "Content/Paks/Aquila-Windows.ucas": "87c7b77ab230f5107c1f12a8dbeac3de2ed4d03edd4de202b63f991e9cd5fcd2",
+      "Content/Paks/Aquila-Windows.utoc": "98a72d524b68f48bd8eaf21e11107e294a8ea9a477c11dbf4abf956d6eb81ba6"
+    },
+    "previous_boarding_package_matched": true
+  },
+  "imported": {
+    "Delta": {
+      "mesh": "/Game/Foundation/BoardingReview/Delta/SM_DeltaReview/StaticMeshes/SM_DeltaReview.SM_DeltaReview",
+      "min_cm": [
+        -63970.0,
+        -25471.65625,
+        -8053.46533203125
+      ],
+      "max_cm": [
+        64000.0,
+        26486.794921875,
+        33672.18359375
+      ],
+      "slots": 102,
+      "assigned_materials": 102,
+      "textures": 128,
+      "material_instances": 103,
+      "collision": "<CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE: 3>",
+      "portal_art_m": [
+        -220.0,
+        198.5,
+        -34.0
+      ]
+    },
+    "Glacier": {
+      "mesh": "/Game/Foundation/BoardingReview/Glacier/SM_GlacierReview/StaticMeshes/SM_GlacierReview.SM_GlacierReview",
+      "min_cm": [
+        -64000.0,
+        -23412.0859375,
+        -15755.7841796875
+      ],
+      "max_cm": [
+        64000.0,
+        18614.693359375,
+        26961.19140625
+      ],
+      "slots": 95,
+      "assigned_materials": 95,
+      "textures": 109,
+      "material_instances": 95,
+      "collision": "<CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE: 3>",
+      "portal_art_m": [
+        -137.0,
+        123.0,
+        -25.8
+      ]
+    }
+  },
+  "adapted_materials": "Delta's cut contains the last faces using cabin_amber.004. Its derived mesh uses 102 slots. All 103 source material definitions and 65 embedded images were preserved. Glacier uses all 95 slots and retains 63 embedded images.",
+  "visual_revisions": "The first packaged flight passed the walk and departure checks, but its exterior capture lost Delta's skin and its interior lights washed out the berth markings. The final chase camera sits higher and farther back. Smaller floodlights illuminate the three berths. Painted gate plates replaced the mottled trial texture. The initial exterior and deck luminance are checked on the rendered frames.",
+  "package": {
+    "bootstrap": {
+      "path": ".runtime/hangar-deck-r275/package/Windows/Aquila.exe",
+      "bytes": 171520,
+      "sha256": "b4ff849eeca265764669f570a56d9f64907a26a48319e6dbf72e2856427aade9"
+    },
+    "binary": {
+      "path": ".runtime/hangar-deck-r275/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "bytes": 332797952,
+      "sha256": "b210c46e19ebadc18340b7c15d7d4da7d742f445515b8ea97412b94b1228c061"
+    },
+    "files": [
+      {
+        "path": ".runtime/hangar-deck-r275/package/Windows/Aquila/Content/Paks/Aquila-Windows.pak",
+        "bytes": 10663880,
+        "sha256": "84b6ea36914b457d27692718eb4a1160a35406c2adc83ff9926d64ed1ac3ddb2"
+      },
+      {
+        "path": ".runtime/hangar-deck-r275/package/Windows/Aquila/Content/Paks/Aquila-Windows.ucas",
+        "bytes": 234987280,
+        "sha256": "ff6dd8ba1aa148201fc747551cf9b2efa206d9e86ddfdaa06bbb8079d356de8b"
+      },
+      {
+        "path": ".runtime/hangar-deck-r275/package/Windows/Aquila/Content/Paks/Aquila-Windows.utoc",
+        "bytes": 280165,
+        "sha256": "b1b34963b95769ec2b4a4b16ecea58dfc1d6f2289dce94efc3a4c76edfdd0c44"
+      },
+      {
+        "path": ".runtime/hangar-deck-r275/package/Windows/Aquila/Content/Paks/global.ucas",
+        "bytes": 3208480,
+        "sha256": "2882be2beba91906d62c632e04c9a6574a81a76061f86e90c984e9099a577aa0"
+      },
+      {
+        "path": ".runtime/hangar-deck-r275/package/Windows/Aquila/Content/Paks/global.utoc",
+        "bytes": 782,
+        "sha256": "767f6a76bf0d0d05468592ceb3e41131fab88da59a3ecbeeeb96e051458d30a2"
+      }
+    ],
+    "build_log": {
+      "path": ".runtime/hangar-deck-r275/package.log",
+      "bytes": 71873,
+      "sha256": "424c5f619de51223e1b853574391cc39aa3a611e0e7909b6ca98b1e5175b9ad1"
+    },
+    "runner": "scripts/ship-art-review/hangar_run.py"
+  },
+  "test": {
+    "name": "Aquila.Boarding.LowerHangar.BothShips",
+    "state": "Success",
+    "errors": 0,
+    "warnings": 0,
+    "duration_seconds": 93.50289916992188,
+    "report": {
+      "path": ".runtime/hangar-deck-r275/verify/20261130T010056Z/report/index.json",
+      "bytes": 5106,
+      "sha256": "bc0f77dbe90310139423dd3064283928b7e31f97d2371c4c22c38bff185e540b"
+    },
+    "native_log": {
+      "path": ".runtime/hangar-deck-r275/verify/20261130T010056Z/game.log",
+      "bytes": 88920,
+      "sha256": "79c51f05d5aab05ac7c7247c345bf5a9b3abcb093ee8b909411aafeea4ac75f2"
+    },
+    "measurements": [
+      "Reviewed hull has 357907 triangles. World origin X=-22000.000 Y=-4350.000 Z=3400.000 and bounds X=63985.000 Y=25979.226 Z=20862.824, visible 1.",
+      "Delta outside skin sampled at x -60: hit 1 depth -10.78 m",
+      "Delta outside skin sampled at x 60: hit 1 depth -1.20 m",
+      "Closed door: InstancedStaticMeshComponent_2147482321 at X=3200.000 Y=15540.000 Z=1948.571",
+      "Delta entered First branch junction through the rear airlock.",
+      "Delta cleared both ways, landed at 137.0 m inside, two stored ships.",
+      "Reviewed hull has 343245 triangles. World origin X=-13700.000 Y=7400.000 Z=2580.000 and bounds X=64000.000 Y=21013.390 Z=21358.488, visible 1.",
+      "Glacier outside skin sampled at x -60: hit 1 depth 2.31 m",
+      "Glacier outside skin sampled at x 60: hit 1 depth 4.88 m",
+      "Closed door: InstancedStaticMeshComponent_2147482088 at X=3188.069 Y=19740.000 Z=2153.017",
+      "Glacier entered Lift lobby through the rear airlock.",
+      "Glacier cleared both ways, landed at 137.0 m inside, two stored ships."
+    ],
+    "coverage": "Gated collision, actual shuttle arrival, three swept lanes each way, supported landing, two stowed ships, crew walk to the original interior and back to the ramp, takeoff, turn and departure for both ships.",
+    "control": "Offscreen disposable Windows process. Flight uses the normal thrust, door, landing and takeoff methods. Crew walk uses Unreal character path following. No operating-system key, pointer, controller or focus events were sent to the player's game."
+  },
+  "journals": {
+    "live_count": 151681,
+    "live_inventory": "1ac8f2ed95baab6e94035c163d63a423fb7ff197d0a8a9fda8d8baa6cb4eca6d",
+    "revision": 151681,
+    "parent": 151680,
+    "linked": true,
+    "tip_sha256": "f52f3ea0d9bfa957aced3415d6ce677b495ef598fa7d1020f39c4414882e303b",
+    "parent_sha256": "8dc85d4ba7e4d4adc0a19fd2e11c2d22a8ada62a42d7d6cdae5258490e9bf43f",
+    "phase": 6,
+    "helm": 0,
+    "desktop": {
+      "5369BBDE-4C9D-A499-0D35-51AFD0E018CA.json": "a1bb38ddd7e8948b47986afcb015173507c38ffa5873bcd79e8d934ea9d88086",
+      "8001696F-4678-2C18-B686-7FA40DEAA7D3.json": "039adf91378defa8403c722ffd2260b3d82351448a26c2314557e83d52fa872b",
+      "AC55FDEC-47AC-AEB5-78F6-8B998E45A5C3.json": "a9ba65631bc184c83269f33c41bd4e84562158e87e7b2bff0a40fbf8b06d16cc"
+    },
+    "identical_through_build_test_and_interactive_startup": true,
+    "disposable_campaign_files_at_startup": 0
+  },
+  "frames": {
+    "delta-approach.png": {
+      "path": ".runtime/hangar-deck-r275/verify/20261130T010056Z/frames/delta-approach.png",
+      "bytes": 896536,
+      "sha256": "2eb75fe9c49689b2232dde6d8c559acd99d1819c99cb4ae5f93de4941bfef9df",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "delta-berth.png": {
+      "path": ".runtime/hangar-deck-r275/verify/20261130T010056Z/frames/delta-berth.png",
+      "bytes": 668652,
+      "sha256": "3dc00c0ce3c1a10a64b9b353fc799994632c5ea0e99852d905e980fde61a7f14",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "delta-crew.png": {
+      "path": ".runtime/hangar-deck-r275/verify/20261130T010056Z/frames/delta-crew.png",
+      "bytes": 1341693,
+      "sha256": "cf3de28bbb7ce6103d9c08b159b3fb2c3b2ead73934c83c4383f2cc10b58437b",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "delta-exterior.png": {
+      "path": ".runtime/hangar-deck-r275/verify/20261130T010056Z/frames/delta-exterior.png",
+      "bytes": 469503,
+      "sha256": "ff81846b95eaf63a11d354abfc49f2a03d803848848e2b0a7f22f3ef6fd66f2a",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "delta-hangar.png": {
+      "path": ".runtime/hangar-deck-r275/verify/20261130T010056Z/frames/delta-hangar.png",
+      "bytes": 885951,
+      "sha256": "95d0804b859e8110a0013744d95bf640d84edb6a44af0925b6795c242f67342f",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "delta-open.png": {
+      "path": ".runtime/hangar-deck-r275/verify/20261130T010056Z/frames/delta-open.png",
+      "bytes": 926046,
+      "sha256": "818d529a000fd82ef5478a8bdb87d0632084ff70cb3434c7ffac5f2a1db31e27",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "delta-ramp.png": {
+      "path": ".runtime/hangar-deck-r275/verify/20261130T010056Z/frames/delta-ramp.png",
+      "bytes": 938315,
+      "sha256": "4535249b9c667525c0f798a8f6b90febe0fdff2feea133b5d55f081f8899dd21",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "delta-storage.png": {
+      "path": ".runtime/hangar-deck-r275/verify/20261130T010056Z/frames/delta-storage.png",
+      "bytes": 945385,
+      "sha256": "7ed7a2417faf420ecb9e75ebaf8bd6f0348a199bc8e8e9de6f039e5965249e8f",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "glacier-approach.png": {
+      "path": ".runtime/hangar-deck-r275/verify/20261130T010056Z/frames/glacier-approach.png",
+      "bytes": 1015212,
+      "sha256": "0d5be72e7cbf84f0c2295af245046652cae09117c41459f834204016633274bb",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "glacier-berth.png": {
+      "path": ".runtime/hangar-deck-r275/verify/20261130T010056Z/frames/glacier-berth.png",
+      "bytes": 783113,
+      "sha256": "6f352991d13f54280b8e3e3e9203f4c74178f38fee753773888f8885da1c72e7",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "glacier-crew.png": {
+      "path": ".runtime/hangar-deck-r275/verify/20261130T010056Z/frames/glacier-crew.png",
+      "bytes": 713002,
+      "sha256": "5d94945207ff91c5e426db5b614d39a72913751345717cadeed0627153d2316a",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "glacier-exterior.png": {
+      "path": ".runtime/hangar-deck-r275/verify/20261130T010056Z/frames/glacier-exterior.png",
+      "bytes": 428961,
+      "sha256": "a385d06c0dc05234e682139a66bf16ad1961f1873ce4f281c47874295cd1a58f",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "glacier-hangar.png": {
+      "path": ".runtime/hangar-deck-r275/verify/20261130T010056Z/frames/glacier-hangar.png",
+      "bytes": 925740,
+      "sha256": "fd3dc78161ee1ac0f8f60bdc36dec206c37f6def64726708e35a3b511fd215f2",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "glacier-open.png": {
+      "path": ".runtime/hangar-deck-r275/verify/20261130T010056Z/frames/glacier-open.png",
+      "bytes": 921061,
+      "sha256": "5756ae47c2058ed06626116f475720a111284acdecda8e8d79c910a0ac22f7ee",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "glacier-ramp.png": {
+      "path": ".runtime/hangar-deck-r275/verify/20261130T010056Z/frames/glacier-ramp.png",
+      "bytes": 954064,
+      "sha256": "4d9dc192e14cda77a3063ce0d5e17f7f918a2cd1e82cbd3cdb8d95f5cf6ac107",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "glacier-storage.png": {
+      "path": ".runtime/hangar-deck-r275/verify/20261130T010056Z/frames/glacier-storage.png",
+      "bytes": 949578,
+      "sha256": "eda6d68d60eee29e6b270d588637805c908fb61decd79293d9a2a2c67eff0da9",
+      "dimensions": [
+        1440,
+        810
+      ]
+    }
+  },
+  "frame_checks": {
+    "delta": {
+      "visible_skin_fraction": 0.79515625,
+      "mean_deck_brightness": 40.605274986779484
+    },
+    "glacier": {
+      "visible_skin_fraction": 0.27191105769230767,
+      "mean_deck_brightness": 40.646536224219986
+    }
+  },
+  "interactive": {
+    "start": "Delta Tree port approach",
+    "launch": {
+      "boot_pid": 4168,
+      "utc": "20261130T010239Z",
+      "input_sent": false
+    },
+    "window": {
+      "utc": "2026-11-30T01:02:43.5932136Z",
+      "pid": 49232,
+      "title": "Aquila - Lower Hangar",
+      "ready": true,
+      "visible": true,
+      "minimized": false,
+      "responding": true,
+      "foreground": true,
+      "injected_input": false
+    },
+    "log": ".runtime/hangar-deck-r275/play/20261130T010239Z/game.log",
+    "input_sent": false
+  },
+  "scope": "Boarding prototype only. The separate expedition and full combat fitting remain outside this test. The accepted clean exterior art still has its original hashes. The stored ships stay parked.",
+  "user_test": "Hands-on review of the side opening, interior volume and landing feel is pending."
+}

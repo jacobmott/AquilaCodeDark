@@ -1,0 +1,2673 @@
+{
+  "round": 260,
+  "local_date": "2026-11-29",
+  "ship": "delta-tree",
+  "credits": 0,
+  "authority": "Jake approved continuing with the recommended Delta pass after round 259. Local art only.",
+  "previous_review": {
+    "path": "Docs/Testing/research-battleship-delta-tripo-foredeck.json",
+    "bytes": 27121,
+    "sha256": "92ef1c8f6a35dac5805fcb8052417a240b3acc21f8fa7669a761b739ca07edb5"
+  },
+  "parent": {
+    "native": {
+      "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/delta-tree-foredeck.blend",
+      "bytes": 79940162,
+      "sha256": "c8866ca0a9c5a1df2ad1e2313aac27b9d76e603bff1334d152ae5e28d2ce727d"
+    },
+    "exchange": {
+      "path": "Assets/ShipConcepts/tripo-fit-r240/delta-tree/delta-tree-foredeck.glb",
+      "bytes": 40654632,
+      "sha256": "067eb1f8d68e4e6e084655859017bb49bb4a35be33c07e6003b82da2681f480d"
+    }
+  },
+  "model": {
+    "native": {
+      "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/delta-port-roof.blend",
+      "bytes": 79938759,
+      "sha256": "874f3f23fda2ef6cd058a058e2bfb2792391b54ce3d16402578cbe4534c52579"
+    },
+    "exchange": {
+      "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/delta-port-roof-viewer.glb",
+      "bytes": 40707988,
+      "sha256": "acb70da4b65e648796121f0ab4aa23dc6617b089e39556f9661516355b1abb19"
+    }
+  },
+  "viewer": "hull-review.html?ship=delta-tree&round=223&reference=port-roof",
+  "parent_viewer": "hull-review.html?ship=delta-tree&round=223&reference=tripo-foredeck",
+  "package": {
+    "meshes": 143,
+    "embedded_images": 27,
+    "triangles": 195634,
+    "same_embedded_image_bytes_as_parent": true
+  },
+  "trace": {
+    "path": "Docs/Plans/ShipHulls/delta-port-roof-inserts.json",
+    "bytes": 1023,
+    "sha256": "b3bec2bb7de7ec40b00a41f1021ee465757d2545de888c4e51ff8f150d083139"
+  },
+  "artwork": {
+    "painting": {
+      "path": "Assets/ShipConcepts/sunburst-r144/58-delta-tree.png",
+      "bytes": 1647935,
+      "sha256": "6628ed15b22fbf2990729eb8417b9babcb66cc8ebcb5635dad57c8776efeeac3"
+    },
+    "overhead": {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/delta-tree/top.png",
+      "bytes": 2021451,
+      "sha256": "fdc7c53c0c0588a4e72a48f27a8c0172f87fffb432de215372bfd421e9dbc666"
+    },
+    "port": {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/delta-tree/port.png",
+      "bytes": 1532866,
+      "sha256": "f248553771bb69b4305d19d01a46667ef3433aaad6fc8cf02184e1dea9cfff1e"
+    },
+    "bow": {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/delta-tree/bow.png",
+      "bytes": 1517620,
+      "sha256": "43e6330098f03816f372e038977ae92c1ec2cfe9f26b11bf5963977e35f240d4"
+    }
+  },
+  "gallery": {
+    "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/delta-roof-gallery.webp",
+    "bytes": 70362,
+    "sha256": "0b46b10d73a23a13491058f0c48924339381fe062134a25a83fa8f2bf74fecb4"
+  },
+  "boards": {
+    "roof": {
+      "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/roof-comparison-8dfc9d15d0f1.webp",
+      "bytes": 140110,
+      "sha256": "8dfc9d15d0f14efa201d7e1a31e01062f9315f905c60a4aca420479eb0c656c1"
+    },
+    "placement": {
+      "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/fitting-anchors-089f5a932cbe.webp",
+      "bytes": 266268,
+      "sha256": "089f5a932cbe8d0a517dacdd2d33bd0f0cbb48402e8f0caf8b39669b72a370cf"
+    },
+    "whole": {
+      "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/whole-and-bow-c8c951134781.webp",
+      "bytes": 146336,
+      "sha256": "c8c951134781cca89abe47b967c647406264711840937a6ad9ab9f004b59e12c"
+    }
+  },
+  "frames": {
+    "before": {
+      "bow": {
+        "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/before-bow.png",
+        "bytes": 535577,
+        "sha256": "1bed7396bb8d55e280e8be686c9f4c0c79e7f9a3b05b4ed0b5f94716330e7889"
+      },
+      "whole": {
+        "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/before-whole.png",
+        "bytes": 533166,
+        "sha256": "0920cec98a32df7dd5f3cddec96bea09691d32fd61bdd326993e77f92a993b64"
+      },
+      "foredeck": {
+        "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/before-foredeck.png",
+        "bytes": 492872,
+        "sha256": "176d87e7beedbcd918c451f54462772b32161432261bbb164100f67a5a90e759"
+      },
+      "side": {
+        "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/before-side.png",
+        "bytes": 190493,
+        "sha256": "a6a5c1595d685a9abc146a705fe2f44aeec6566dd1e2117a294e11fdae5629ce"
+      },
+      "plan": {
+        "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/before-plan.png",
+        "bytes": 320399,
+        "sha256": "5f60a11a527e1b44a74372d334c57cae4832e152c9ffc40023b070d4c3ddacbb"
+      },
+      "near": {
+        "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/before-near.png",
+        "bytes": 160651,
+        "sha256": "12ae0f8050d03a078e86bace81e872ad4afabd8c92d6657cf779fb44d79c2faf"
+      },
+      "cap": {
+        "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/before-cap.png",
+        "bytes": 243821,
+        "sha256": "fd8b19c60dc75a93e9a6e029f382bcd0787b8be872f05cff831a6c1e0424d154"
+      }
+    },
+    "after": {
+      "bow": {
+        "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/after-bow.png",
+        "bytes": 535607,
+        "sha256": "f75c4b879373d4a61b32eae527de1911c8a940d1d02c8876f2da64d12a7e30d2"
+      },
+      "whole": {
+        "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/after-whole.png",
+        "bytes": 533147,
+        "sha256": "843b1813b399bc7210d0f5d55e7ce66e9ccef880577a549702dbcf6832d22df6"
+      },
+      "foredeck": {
+        "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/after-foredeck.png",
+        "bytes": 493206,
+        "sha256": "f3aca1e65ad2985712200755a0aa36c780f135f12cccf11ca282d9988811864a"
+      },
+      "side": {
+        "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/after-side.png",
+        "bytes": 190606,
+        "sha256": "f413cd4bc438b3946530094c127a04e1732c53b7d5a49943b482817f19ccc2c4"
+      },
+      "plan": {
+        "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/after-plan.png",
+        "bytes": 321056,
+        "sha256": "5ee7b5da9da53acf40d19e3c3d956a1130cc532aab92868129eaba690e98576b"
+      },
+      "near": {
+        "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/after-near.png",
+        "bytes": 162716,
+        "sha256": "333da5c6fd81aec2e3e47f31bb7edda103a9ff111aedd9806a4c7e0c252f0bbd"
+      },
+      "cap": {
+        "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/after-cap.png",
+        "bytes": 249015,
+        "sha256": "284643cd14966d5a2900419de83a7908c12322c6ef8e30c9707e821dd209c391"
+      }
+    }
+  },
+  "framing": {
+    "bow": [
+      "bow",
+      [
+        450,
+        295,
+        1300,
+        531
+      ],
+      1.3
+    ],
+    "whole": [
+      "painting",
+      [
+        -60,
+        -60,
+        1084,
+        1084
+      ],
+      0.75
+    ],
+    "foredeck": [
+      "painting",
+      [
+        45,
+        505,
+        460,
+        718
+      ],
+      1.8
+    ],
+    "side": [
+      "port",
+      [
+        40,
+        306,
+        570,
+        443
+      ],
+      1.5
+    ],
+    "plan": [
+      "overhead",
+      [
+        103,
+        218,
+        365,
+        508
+      ],
+      1.55
+    ],
+    "near": [
+      "painting",
+      [
+        241,
+        568,
+        313,
+        622
+      ],
+      5
+    ],
+    "cap": [
+      "overhead",
+      [
+        263,
+        403,
+        346,
+        486
+      ],
+      5
+    ]
+  },
+  "fitting_options": [
+    {
+      "forward_m": -24,
+      "views": {
+        "painting": {
+          "model": {
+            "housing": [
+              224.964,
+              636.672
+            ],
+            "roof": [
+              276.37,
+              596.904
+            ],
+            "hatch": [
+              181.0,
+              589.0
+            ]
+          },
+          "drawing": {
+            "housing": [
+              335,
+              608
+            ],
+            "roof": [
+              424,
+              567
+            ],
+            "hatch": [
+              151,
+              618
+            ]
+          },
+          "absolute_error": 113.71,
+          "relative_error": {
+            "roof": 37.61,
+            "hatch": 151.45
+          }
+        },
+        "port": {
+          "model": {
+            "housing": [
+              204.581,
+              378.348
+            ],
+            "roof": [
+              304.267,
+              369.448
+            ],
+            "hatch": [
+              220.93,
+              360.17
+            ]
+          },
+          "drawing": {
+            "housing": [
+              415,
+              401
+            ],
+            "roof": [
+              547,
+              392
+            ]
+          },
+          "absolute_error": 211.63,
+          "relative_error": {
+            "roof": 32.31
+          }
+        },
+        "overhead": {
+          "model": {
+            "housing": [
+              205.1,
+              467.596
+            ],
+            "roof": [
+              304.874,
+              443.692
+            ],
+            "hatch": [
+              221.994,
+              351.783
+            ]
+          },
+          "drawing": {
+            "housing": [
+              174.073,
+              467.453
+            ],
+            "roof": [
+              304.013,
+              446.283
+            ],
+            "hatch": [
+              198,
+              348
+            ]
+          },
+          "absolute_error": 31.03,
+          "relative_error": {
+            "roof": 30.29,
+            "hatch": 7.92
+          }
+        }
+      },
+      "overlap_x_at_side_row_388": [
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227
+      ],
+      "actual_contacts": 10,
+      "joins_pedestal": true,
+      "independent_plan_body_hits": 3
+    },
+    {
+      "forward_m": -16,
+      "views": {
+        "painting": {
+          "model": {
+            "housing": [
+              218.267,
+              639.592
+            ],
+            "roof": [
+              276.37,
+              596.904
+            ],
+            "hatch": [
+              181.0,
+              589.0
+            ]
+          },
+          "drawing": {
+            "housing": [
+              335,
+              608
+            ],
+            "roof": [
+              424,
+              567
+            ],
+            "hatch": [
+              151,
+              618
+            ]
+          },
+          "absolute_error": 120.93,
+          "relative_error": {
+            "roof": 30.94,
+            "hatch": 158.75
+          }
+        },
+        "port": {
+          "model": {
+            "housing": [
+              194.25,
+              378.348
+            ],
+            "roof": [
+              304.267,
+              369.448
+            ],
+            "hatch": [
+              220.93,
+              360.17
+            ]
+          },
+          "drawing": {
+            "housing": [
+              415,
+              401
+            ],
+            "roof": [
+              547,
+              392
+            ]
+          },
+          "absolute_error": 221.91,
+          "relative_error": {
+            "roof": 21.98
+          }
+        },
+        "overhead": {
+          "model": {
+            "housing": [
+              194.774,
+              467.548
+            ],
+            "roof": [
+              304.874,
+              443.692
+            ],
+            "hatch": [
+              221.994,
+              351.783
+            ]
+          },
+          "drawing": {
+            "housing": [
+              174.073,
+              467.453
+            ],
+            "roof": [
+              304.013,
+              446.283
+            ],
+            "hatch": [
+              198,
+              348
+            ]
+          },
+          "absolute_error": 20.7,
+          "relative_error": {
+            "roof": 20.02,
+            "hatch": 4.94
+          }
+        }
+      },
+      "overlap_x_at_side_row_388": [
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217
+      ],
+      "actual_contacts": 10,
+      "joins_pedestal": true,
+      "independent_plan_body_hits": 3
+    },
+    {
+      "forward_m": -8,
+      "views": {
+        "painting": {
+          "model": {
+            "housing": [
+              211.541,
+              642.524
+            ],
+            "roof": [
+              276.37,
+              596.904
+            ],
+            "hatch": [
+              181.0,
+              589.0
+            ]
+          },
+          "drawing": {
+            "housing": [
+              335,
+              608
+            ],
+            "roof": [
+              424,
+              567
+            ],
+            "hatch": [
+              151,
+              618
+            ]
+          },
+          "absolute_error": 128.2,
+          "relative_error": {
+            "roof": 24.61,
+            "hatch": 166.09
+          }
+        },
+        "port": {
+          "model": {
+            "housing": [
+              183.919,
+              378.348
+            ],
+            "roof": [
+              304.267,
+              369.448
+            ],
+            "hatch": [
+              220.93,
+              360.17
+            ]
+          },
+          "drawing": {
+            "housing": [
+              415,
+              401
+            ],
+            "roof": [
+              547,
+              392
+            ]
+          },
+          "absolute_error": 232.19,
+          "relative_error": {
+            "roof": 11.65
+          }
+        },
+        "overhead": {
+          "model": {
+            "housing": [
+              184.448,
+              467.501
+            ],
+            "roof": [
+              304.874,
+              443.692
+            ],
+            "hatch": [
+              221.994,
+              351.783
+            ]
+          },
+          "drawing": {
+            "housing": [
+              174.073,
+              467.453
+            ],
+            "roof": [
+              304.013,
+              446.283
+            ],
+            "hatch": [
+              198,
+              348
+            ]
+          },
+          "absolute_error": 10.37,
+          "relative_error": {
+            "roof": 9.87,
+            "hatch": 14.12
+          }
+        }
+      },
+      "overlap_x_at_side_row_388": [
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207
+      ],
+      "actual_contacts": 10,
+      "joins_pedestal": true,
+      "independent_plan_body_hits": 3
+    },
+    {
+      "forward_m": -4,
+      "views": {
+        "painting": {
+          "model": {
+            "housing": [
+              208.166,
+              643.995
+            ],
+            "roof": [
+              276.37,
+              596.904
+            ],
+            "hatch": [
+              181.0,
+              589.0
+            ]
+          },
+          "drawing": {
+            "housing": [
+              335,
+              608
+            ],
+            "roof": [
+              424,
+              567
+            ],
+            "hatch": [
+              151,
+              618
+            ]
+          },
+          "absolute_error": 131.84,
+          "relative_error": {
+            "roof": 21.67,
+            "hatch": 169.77
+          }
+        },
+        "port": {
+          "model": {
+            "housing": [
+              178.753,
+              378.348
+            ],
+            "roof": [
+              304.267,
+              369.448
+            ],
+            "hatch": [
+              220.93,
+              360.17
+            ]
+          },
+          "drawing": {
+            "housing": [
+              415,
+              401
+            ],
+            "roof": [
+              547,
+              392
+            ]
+          },
+          "absolute_error": 237.33,
+          "relative_error": {
+            "roof": 6.49
+          }
+        },
+        "overhead": {
+          "model": {
+            "housing": [
+              179.285,
+              467.477
+            ],
+            "roof": [
+              304.874,
+              443.692
+            ],
+            "hatch": [
+              221.994,
+              351.783
+            ]
+          },
+          "drawing": {
+            "housing": [
+              174.073,
+              467.453
+            ],
+            "roof": [
+              304.013,
+              446.283
+            ],
+            "hatch": [
+              198,
+              348
+            ]
+          },
+          "absolute_error": 5.21,
+          "relative_error": {
+            "roof": 5.08,
+            "hatch": 19.16
+          }
+        }
+      },
+      "overlap_x_at_side_row_388": [
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201
+      ],
+      "actual_contacts": 10,
+      "joins_pedestal": true,
+      "independent_plan_body_hits": 3
+    },
+    {
+      "forward_m": 0,
+      "views": {
+        "painting": {
+          "model": {
+            "housing": [
+              204.784,
+              645.47
+            ],
+            "roof": [
+              276.37,
+              596.904
+            ],
+            "hatch": [
+              181.0,
+              589.0
+            ]
+          },
+          "drawing": {
+            "housing": [
+              335,
+              608
+            ],
+            "roof": [
+              424,
+              567
+            ],
+            "hatch": [
+              151,
+              618
+            ]
+          },
+          "absolute_error": 135.5,
+          "relative_error": {
+            "roof": 18.99,
+            "hatch": 173.46
+          }
+        },
+        "port": {
+          "model": {
+            "housing": [
+              173.587,
+              378.348
+            ],
+            "roof": [
+              304.267,
+              369.448
+            ],
+            "hatch": [
+              220.93,
+              360.17
+            ]
+          },
+          "drawing": {
+            "housing": [
+              415,
+              401
+            ],
+            "roof": [
+              547,
+              392
+            ]
+          },
+          "absolute_error": 242.47,
+          "relative_error": {
+            "roof": 1.32
+          }
+        },
+        "overhead": {
+          "model": {
+            "housing": [
+              174.121,
+              467.453
+            ],
+            "roof": [
+              304.874,
+              443.692
+            ],
+            "hatch": [
+              221.994,
+              351.783
+            ]
+          },
+          "drawing": {
+            "housing": [
+              174.073,
+              467.453
+            ],
+            "roof": [
+              304.013,
+              446.283
+            ],
+            "hatch": [
+              198,
+              348
+            ]
+          },
+          "absolute_error": 0.05,
+          "relative_error": {
+            "roof": 2.71,
+            "hatch": 24.24
+          }
+        }
+      },
+      "overlap_x_at_side_row_388": [
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196
+      ],
+      "actual_contacts": 10,
+      "joins_pedestal": true,
+      "independent_plan_body_hits": 3
+    },
+    {
+      "forward_m": 4,
+      "views": {
+        "painting": {
+          "model": {
+            "housing": [
+              201.394,
+              646.948
+            ],
+            "roof": [
+              276.37,
+              596.904
+            ],
+            "hatch": [
+              181.0,
+              589.0
+            ]
+          },
+          "drawing": {
+            "housing": [
+              335,
+              608
+            ],
+            "roof": [
+              424,
+              567
+            ],
+            "hatch": [
+              151,
+              618
+            ]
+          },
+          "absolute_error": 139.17,
+          "relative_error": {
+            "roof": 16.69,
+            "hatch": 177.15
+          }
+        },
+        "port": {
+          "model": {
+            "housing": [
+              168.422,
+              378.348
+            ],
+            "roof": [
+              304.267,
+              369.448
+            ],
+            "hatch": [
+              220.93,
+              360.17
+            ]
+          },
+          "drawing": {
+            "housing": [
+              415,
+              401
+            ],
+            "roof": [
+              547,
+              392
+            ]
+          },
+          "absolute_error": 247.62,
+          "relative_error": {
+            "roof": 3.85
+          }
+        },
+        "overhead": {
+          "model": {
+            "housing": [
+              168.958,
+              467.429
+            ],
+            "roof": [
+              304.874,
+              443.692
+            ],
+            "hatch": [
+              221.994,
+              351.783
+            ]
+          },
+          "drawing": {
+            "housing": [
+              174.073,
+              467.453
+            ],
+            "roof": [
+              304.013,
+              446.283
+            ],
+            "hatch": [
+              198,
+              348
+            ]
+          },
+          "absolute_error": 5.12,
+          "relative_error": {
+            "roof": 6.5,
+            "hatch": 29.36
+          }
+        }
+      },
+      "overlap_x_at_side_row_388": [
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191
+      ],
+      "actual_contacts": 10,
+      "joins_pedestal": true,
+      "independent_plan_body_hits": 3
+    },
+    {
+      "forward_m": 8,
+      "views": {
+        "painting": {
+          "model": {
+            "housing": [
+              197.997,
+              648.429
+            ],
+            "roof": [
+              276.37,
+              596.904
+            ],
+            "hatch": [
+              181.0,
+              589.0
+            ]
+          },
+          "drawing": {
+            "housing": [
+              335,
+              608
+            ],
+            "roof": [
+              424,
+              567
+            ],
+            "hatch": [
+              151,
+              618
+            ]
+          },
+          "absolute_error": 142.84,
+          "relative_error": {
+            "roof": 14.96,
+            "hatch": 180.86
+          }
+        },
+        "port": {
+          "model": {
+            "housing": [
+              163.256,
+              378.348
+            ],
+            "roof": [
+              304.267,
+              369.448
+            ],
+            "hatch": [
+              220.93,
+              360.17
+            ]
+          },
+          "drawing": {
+            "housing": [
+              415,
+              401
+            ],
+            "roof": [
+              547,
+              392
+            ]
+          },
+          "absolute_error": 252.76,
+          "relative_error": {
+            "roof": 9.01
+          }
+        },
+        "overhead": {
+          "model": {
+            "housing": [
+              163.795,
+              467.405
+            ],
+            "roof": [
+              304.874,
+              443.692
+            ],
+            "hatch": [
+              221.994,
+              351.783
+            ]
+          },
+          "drawing": {
+            "housing": [
+              174.073,
+              467.453
+            ],
+            "roof": [
+              304.013,
+              446.283
+            ],
+            "hatch": [
+              198,
+              348
+            ]
+          },
+          "absolute_error": 10.28,
+          "relative_error": {
+            "roof": 11.43,
+            "hatch": 34.49
+          }
+        }
+      },
+      "overlap_x_at_side_row_388": [
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186
+      ],
+      "actual_contacts": 10,
+      "joins_pedestal": true,
+      "independent_plan_body_hits": 3
+    },
+    {
+      "forward_m": 12,
+      "views": {
+        "painting": {
+          "model": {
+            "housing": [
+              194.592,
+              649.913
+            ],
+            "roof": [
+              276.37,
+              596.904
+            ],
+            "hatch": [
+              181.0,
+              589.0
+            ]
+          },
+          "drawing": {
+            "housing": [
+              335,
+              608
+            ],
+            "roof": [
+              424,
+              567
+            ],
+            "hatch": [
+              151,
+              618
+            ]
+          },
+          "absolute_error": 146.53,
+          "relative_error": {
+            "roof": 14.01,
+            "hatch": 184.57
+          }
+        },
+        "port": {
+          "model": {
+            "housing": [
+              158.09,
+              378.348
+            ],
+            "roof": [
+              304.267,
+              369.448
+            ],
+            "hatch": [
+              220.93,
+              360.17
+            ]
+          },
+          "drawing": {
+            "housing": [
+              415,
+              401
+            ],
+            "roof": [
+              547,
+              392
+            ]
+          },
+          "absolute_error": 257.91,
+          "relative_error": {
+            "roof": 14.18
+          }
+        },
+        "overhead": {
+          "model": {
+            "housing": [
+              158.632,
+              467.381
+            ],
+            "roof": [
+              304.874,
+              443.692
+            ],
+            "hatch": [
+              221.994,
+              351.783
+            ]
+          },
+          "drawing": {
+            "housing": [
+              174.073,
+              467.453
+            ],
+            "roof": [
+              304.013,
+              446.283
+            ],
+            "hatch": [
+              198,
+              348
+            ]
+          },
+          "absolute_error": 15.44,
+          "relative_error": {
+            "roof": 16.5,
+            "hatch": 39.62
+          }
+        }
+      },
+      "overlap_x_at_side_row_388": [
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181
+      ],
+      "actual_contacts": 10,
+      "joins_pedestal": true,
+      "independent_plan_body_hits": 3
+    },
+    {
+      "forward_m": 16,
+      "views": {
+        "painting": {
+          "model": {
+            "housing": [
+              191.179,
+              651.401
+            ],
+            "roof": [
+              276.37,
+              596.904
+            ],
+            "hatch": [
+              181.0,
+              589.0
+            ]
+          },
+          "drawing": {
+            "housing": [
+              335,
+              608
+            ],
+            "roof": [
+              424,
+              567
+            ],
+            "hatch": [
+              151,
+              618
+            ]
+          },
+          "absolute_error": 150.23,
+          "relative_error": {
+            "roof": 14.02,
+            "hatch": 188.3
+          }
+        },
+        "port": {
+          "model": {
+            "housing": [
+              152.925,
+              378.348
+            ],
+            "roof": [
+              304.267,
+              369.448
+            ],
+            "hatch": [
+              220.93,
+              360.17
+            ]
+          },
+          "drawing": {
+            "housing": [
+              415,
+              401
+            ],
+            "roof": [
+              547,
+              392
+            ]
+          },
+          "absolute_error": 263.05,
+          "relative_error": {
+            "roof": 19.34
+          }
+        },
+        "overhead": {
+          "model": {
+            "housing": [
+              153.469,
+              467.357
+            ],
+            "roof": [
+              304.874,
+              443.692
+            ],
+            "hatch": [
+              221.994,
+              351.783
+            ]
+          },
+          "drawing": {
+            "housing": [
+              174.073,
+              467.453
+            ],
+            "roof": [
+              304.013,
+              446.283
+            ],
+            "hatch": [
+              198,
+              348
+            ]
+          },
+          "absolute_error": 20.6,
+          "relative_error": {
+            "roof": 21.61,
+            "hatch": 44.77
+          }
+        }
+      },
+      "overlap_x_at_side_row_388": [
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176
+      ],
+      "actual_contacts": 10,
+      "joins_pedestal": true,
+      "independent_plan_body_hits": 3
+    },
+    {
+      "forward_m": 20,
+      "views": {
+        "painting": {
+          "model": {
+            "housing": [
+              187.759,
+              652.892
+            ],
+            "roof": [
+              276.37,
+              596.904
+            ],
+            "hatch": [
+              181.0,
+              589.0
+            ]
+          },
+          "drawing": {
+            "housing": [
+              335,
+              608
+            ],
+            "roof": [
+              424,
+              567
+            ],
+            "hatch": [
+              151,
+              618
+            ]
+          },
+          "absolute_error": 153.93,
+          "relative_error": {
+            "roof": 14.99,
+            "hatch": 192.03
+          }
+        },
+        "port": {
+          "model": {
+            "housing": [
+              147.759,
+              378.348
+            ],
+            "roof": [
+              304.267,
+              369.448
+            ],
+            "hatch": [
+              220.93,
+              360.17
+            ]
+          },
+          "drawing": {
+            "housing": [
+              415,
+              401
+            ],
+            "roof": [
+              547,
+              392
+            ]
+          },
+          "absolute_error": 268.2,
+          "relative_error": {
+            "roof": 24.51
+          }
+        },
+        "overhead": {
+          "model": {
+            "housing": [
+              148.306,
+              467.333
+            ],
+            "roof": [
+              304.874,
+              443.692
+            ],
+            "hatch": [
+              221.994,
+              351.783
+            ]
+          },
+          "drawing": {
+            "housing": [
+              174.073,
+              467.453
+            ],
+            "roof": [
+              304.013,
+              446.283
+            ],
+            "hatch": [
+              198,
+              348
+            ]
+          },
+          "absolute_error": 25.77,
+          "relative_error": {
+            "roof": 26.74,
+            "hatch": 49.91
+          }
+        }
+      },
+      "overlap_x_at_side_row_388": [
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170
+      ],
+      "actual_contacts": 10,
+      "joins_pedestal": true,
+      "independent_plan_body_hits": 3
+    },
+    {
+      "forward_m": 24,
+      "views": {
+        "painting": {
+          "model": {
+            "housing": [
+              184.33,
+              654.387
+            ],
+            "roof": [
+              276.37,
+              596.904
+            ],
+            "hatch": [
+              181.0,
+              589.0
+            ]
+          },
+          "drawing": {
+            "housing": [
+              335,
+              608
+            ],
+            "roof": [
+              424,
+              567
+            ],
+            "hatch": [
+              151,
+              618
+            ]
+          },
+          "absolute_error": 157.65,
+          "relative_error": {
+            "roof": 16.76,
+            "hatch": 195.77
+          }
+        },
+        "port": {
+          "model": {
+            "housing": [
+              142.594,
+              378.348
+            ],
+            "roof": [
+              304.267,
+              369.448
+            ],
+            "hatch": [
+              220.93,
+              360.17
+            ]
+          },
+          "drawing": {
+            "housing": [
+              415,
+              401
+            ],
+            "roof": [
+              547,
+              392
+            ]
+          },
+          "absolute_error": 273.35,
+          "relative_error": {
+            "roof": 29.67
+          }
+        },
+        "overhead": {
+          "model": {
+            "housing": [
+              143.143,
+              467.309
+            ],
+            "roof": [
+              304.874,
+              443.692
+            ],
+            "hatch": [
+              221.994,
+              351.783
+            ]
+          },
+          "drawing": {
+            "housing": [
+              174.073,
+              467.453
+            ],
+            "roof": [
+              304.013,
+              446.283
+            ],
+            "hatch": [
+              198,
+              348
+            ]
+          },
+          "absolute_error": 30.93,
+          "relative_error": {
+            "roof": 31.89,
+            "hatch": 55.07
+          }
+        }
+      },
+      "overlap_x_at_side_row_388": [
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165
+      ],
+      "actual_contacts": 10,
+      "joins_pedestal": true,
+      "independent_plan_body_hits": 3
+    }
+  ],
+  "fitting_kept": {
+    "painting": {
+      "model": {
+        "housing": [
+          204.784,
+          645.47
+        ],
+        "roof": [
+          276.37,
+          596.904
+        ],
+        "hatch": [
+          181.0,
+          589.0
+        ]
+      },
+      "drawing": {
+        "housing": [
+          335,
+          608
+        ],
+        "roof": [
+          424,
+          567
+        ],
+        "hatch": [
+          151,
+          618
+        ]
+      },
+      "absolute_error": 135.5,
+      "relative_error": {
+        "roof": 18.99,
+        "hatch": 173.46
+      }
+    },
+    "port": {
+      "model": {
+        "housing": [
+          173.587,
+          378.348
+        ],
+        "roof": [
+          304.267,
+          369.448
+        ],
+        "hatch": [
+          220.93,
+          360.17
+        ]
+      },
+      "drawing": {
+        "housing": [
+          415,
+          401
+        ],
+        "roof": [
+          547,
+          392
+        ]
+      },
+      "absolute_error": 242.47,
+      "relative_error": {
+        "roof": 1.32
+      }
+    },
+    "overhead": {
+      "model": {
+        "housing": [
+          174.121,
+          467.453
+        ],
+        "roof": [
+          304.874,
+          443.692
+        ],
+        "hatch": [
+          221.994,
+          351.783
+        ]
+      },
+      "drawing": {
+        "housing": [
+          174.073,
+          467.453
+        ],
+        "roof": [
+          304.013,
+          446.283
+        ],
+        "hatch": [
+          198,
+          348
+        ]
+      },
+      "absolute_error": 0.05,
+      "relative_error": {
+        "roof": 2.71,
+        "hatch": 24.24
+      }
+    }
+  },
+  "adjacent": {
+    "bow_roofs": {
+      "Starboard": {
+        "silhouette": 1955,
+        "own_surfaces": 627,
+        "first": {
+          "Starboard station 1": 627,
+          "Starboard bow fitting · ivory cheeks": 393,
+          "Starboard bow fitting · plated pedestal": 658,
+          "Starboard bow fitting · paired spars": 277
+        },
+        "bounds": [
+          [
+            705,
+            399
+          ],
+          [
+            784,
+            434
+          ]
+        ],
+        "projected_center": [
+          744.402,
+          400.405
+        ]
+      },
+      "Port": {
+        "silhouette": 2076,
+        "own_surfaces": 1177,
+        "first": {
+          "Port station 1": 1123,
+          "Port station 1 · amber rim insets": 34,
+          "Port station 1 · framed roof insets": 20,
+          "Port bow fitting · paired spars": 340,
+          "Port bow fitting · plated pedestal": 375,
+          "Port bow fitting · ivory cheeks": 184
+        },
+        "bounds": [
+          [
+            969,
+            398
+          ],
+          [
+            1050,
+            432
+          ]
+        ],
+        "projected_center": [
+          1009.464,
+          398.961
+        ]
+      }
+    },
+    "behind_near_roof": {
+      "Recessed deck between branches": 15,
+      "Port branch 2": 3,
+      "Port branch 1": 18,
+      "tile": 15
+    },
+    "last_column": [
+      275,
+      571,
+      622
+    ]
+  },
+  "two_format_checks": {
+    "original_meshes": 142,
+    "changed": [],
+    "added": [
+      "Port station 1 · framed roof insets"
+    ],
+    "seated_points": {
+      "Starboard": 5,
+      "Port": 5
+    },
+    "fixed_lower_vertices": {
+      "Starboard": 49,
+      "Port": 49
+    },
+    "face_height_m": [
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2
+    ],
+    "untouched_marks": [
+      [
+        "Port station 1",
+        "warm alloy deck plates"
+      ],
+      [
+        "Port station 1",
+        "warm alloy deck plates"
+      ],
+      [
+        "Port station 1",
+        "warm alloy deck plates"
+      ],
+      [
+        "Port station 1",
+        "warm alloy deck plates"
+      ],
+      [
+        "Port station 1",
+        "warm alloy deck plates"
+      ],
+      [
+        "Port station 1",
+        "warm alloy deck plates"
+      ],
+      [
+        "Port station 1",
+        "warm alloy deck plates"
+      ],
+      [
+        "Port station 1",
+        "warm alloy deck plates"
+      ]
+    ],
+    "roof_joints": {
+      "Port branch 1": true,
+      "Port station antenna 1": true,
+      "Port station outrigger 1": true,
+      "branch to deck": true
+    },
+    "roofs": {
+      "Starboard": {
+        "bow": "Starboard bow fitting · paired spars",
+        "painting": "Starboard station antenna 1",
+        "overhead": "Starboard station antenna 1"
+      },
+      "Port": {
+        "bow": "Port station 1",
+        "painting": "Port station antenna 1",
+        "overhead": "Port station antenna 1"
+      }
+    },
+    "walkway": [
+      {
+        "x": 235,
+        "tile": 12,
+        "hits": {
+          "graphite returns": 11,
+          "tile": 12,
+          "warm alloy deck plates": 9
+        }
+      },
+      {
+        "x": 245,
+        "tile": 17,
+        "hits": {
+          "Port branch 1": 7,
+          "graphite returns": 9,
+          "tile": 17,
+          "warm alloy deck plates": 7
+        }
+      },
+      {
+        "x": 255,
+        "tile": 12,
+        "hits": {
+          "Port branch 2": 1,
+          "Port branch 1": 10,
+          "graphite returns": 6,
+          "Port station 1": 9,
+          "Port station 1 · amber rim insets": 1,
+          "tile": 12,
+          "warm alloy deck plates": 7
+        }
+      },
+      {
+        "x": 265,
+        "tile": 2,
+        "hits": {
+          "Port branch 2": 2,
+          "Port branch 1": 10,
+          "graphite returns": 6,
+          "Port station 1": 22,
+          "Port station 1 · amber rim insets": 1,
+          "tile": 2,
+          "warm alloy deck plates": 6
+        }
+      },
+      {
+        "x": 275,
+        "tile": 0,
+        "hits": {
+          "warm alloy deck plates": 4,
+          "Port branch 2": 3,
+          "Port branch 1": 3,
+          "Port station antenna 1": 21,
+          "Port station 1": 20
+        }
+      }
+    ]
+  },
+  "rendered": {
+    "before": {
+      "inserts": {
+        "values": [
+          {
+            "at": [
+              279,
+              443
+            ],
+            "art": 114.0,
+            "rendered": 17.78
+          },
+          {
+            "at": [
+              287,
+              426
+            ],
+            "art": 86.0,
+            "rendered": 18.44
+          },
+          {
+            "at": [
+              295,
+              420
+            ],
+            "art": 65.0,
+            "rendered": 19.67
+          },
+          {
+            "at": [
+              302,
+              420
+            ],
+            "art": 53.0,
+            "rendered": 18.89
+          },
+          {
+            "at": [
+              312,
+              420
+            ],
+            "art": 68.0,
+            "rendered": 13.56
+          },
+          {
+            "at": [
+              319,
+              423
+            ],
+            "art": 61.0,
+            "rendered": 5.78
+          },
+          {
+            "at": [
+              329,
+              443
+            ],
+            "art": 68.0,
+            "rendered": 9.44
+          },
+          {
+            "at": [
+              323,
+              463
+            ],
+            "art": 92.0,
+            "rendered": 10.33
+          },
+          {
+            "at": [
+              319,
+              466
+            ],
+            "art": 102.0,
+            "rendered": 10.67
+          },
+          {
+            "at": [
+              303,
+              468
+            ],
+            "art": 71.0,
+            "rendered": 9.11
+          },
+          {
+            "at": [
+              291,
+              467
+            ],
+            "art": 69.0,
+            "rendered": 14.0
+          },
+          {
+            "at": [
+              282,
+              458
+            ],
+            "art": 70.0,
+            "rendered": 17.11
+          }
+        ],
+        "mean_error": 62.85
+      },
+      "untouched_roof": {
+        "values": [
+          {
+            "at": [
+              279,
+              437
+            ],
+            "art": 31.0,
+            "rendered": 14.0
+          },
+          {
+            "at": [
+              291,
+              423
+            ],
+            "art": 38.0,
+            "rendered": 14.67
+          },
+          {
+            "at": [
+              307,
+              420
+            ],
+            "art": 59.0,
+            "rendered": 12.56
+          },
+          {
+            "at": [
+              327,
+              433
+            ],
+            "art": 24.0,
+            "rendered": 5.33
+          },
+          {
+            "at": [
+              327,
+              452
+            ],
+            "art": 5.0,
+            "rendered": 7.22
+          },
+          {
+            "at": [
+              312,
+              468
+            ],
+            "art": 32.0,
+            "rendered": 9.56
+          },
+          {
+            "at": [
+              298,
+              468
+            ],
+            "art": 17.0,
+            "rendered": 11.11
+          },
+          {
+            "at": [
+              280,
+              450
+            ],
+            "art": 18.0,
+            "rendered": 19.89
+          }
+        ],
+        "mean_error": 17.23
+      }
+    },
+    "after": {
+      "inserts": {
+        "values": [
+          {
+            "at": [
+              279,
+              443
+            ],
+            "art": 114.0,
+            "rendered": 65.89
+          },
+          {
+            "at": [
+              287,
+              426
+            ],
+            "art": 86.0,
+            "rendered": 67.22
+          },
+          {
+            "at": [
+              295,
+              420
+            ],
+            "art": 65.0,
+            "rendered": 66.22
+          },
+          {
+            "at": [
+              302,
+              420
+            ],
+            "art": 53.0,
+            "rendered": 65.33
+          },
+          {
+            "at": [
+              312,
+              420
+            ],
+            "art": 68.0,
+            "rendered": 61.44
+          },
+          {
+            "at": [
+              319,
+              423
+            ],
+            "art": 61.0,
+            "rendered": 55.56
+          },
+          {
+            "at": [
+              329,
+              443
+            ],
+            "art": 68.0,
+            "rendered": 68.67
+          },
+          {
+            "at": [
+              323,
+              463
+            ],
+            "art": 92.0,
+            "rendered": 68.67
+          },
+          {
+            "at": [
+              319,
+              466
+            ],
+            "art": 102.0,
+            "rendered": 64.56
+          },
+          {
+            "at": [
+              303,
+              468
+            ],
+            "art": 71.0,
+            "rendered": 63.0
+          },
+          {
+            "at": [
+              291,
+              467
+            ],
+            "art": 69.0,
+            "rendered": 70.33
+          },
+          {
+            "at": [
+              282,
+              458
+            ],
+            "art": 70.0,
+            "rendered": 68.89
+          }
+        ],
+        "mean_error": 13.69
+      },
+      "untouched_roof": {
+        "values": [
+          {
+            "at": [
+              279,
+              437
+            ],
+            "art": 31.0,
+            "rendered": 14.11
+          },
+          {
+            "at": [
+              291,
+              423
+            ],
+            "art": 38.0,
+            "rendered": 14.78
+          },
+          {
+            "at": [
+              307,
+              420
+            ],
+            "art": 59.0,
+            "rendered": 12.56
+          },
+          {
+            "at": [
+              327,
+              433
+            ],
+            "art": 24.0,
+            "rendered": 5.44
+          },
+          {
+            "at": [
+              327,
+              452
+            ],
+            "art": 5.0,
+            "rendered": 7.22
+          },
+          {
+            "at": [
+              312,
+              468
+            ],
+            "art": 32.0,
+            "rendered": 9.56
+          },
+          {
+            "at": [
+              298,
+              468
+            ],
+            "art": 17.0,
+            "rendered": 11.22
+          },
+          {
+            "at": [
+              280,
+              450
+            ],
+            "art": 18.0,
+            "rendered": 19.89
+          }
+        ],
+        "mean_error": 17.18
+      }
+    }
+  },
+  "details": [
+    {
+      "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/fitting-options.json",
+      "bytes": 29199,
+      "sha256": "b9cec086338e2703655a0192d2e88e1bc5da822b58f774dd5aee250065b66c45"
+    },
+    {
+      "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/saved-checks.json",
+      "bytes": 76298,
+      "sha256": "72402f37251a7b3628d691d9f24576137311f1980dae909fb3f7efdb1bcbfa39"
+    },
+    {
+      "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/adjacent-sightlines.json",
+      "bytes": 2669,
+      "sha256": "739caa62d3d85cfed0c09df29c81e974c272da6b66cc01758d0ff9b26b55c5c4"
+    }
+  ],
+  "receipts": [
+    {
+      "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/roof-after-bow-f75c4b879373.ledger-record.json",
+      "bytes": 902,
+      "sha256": "4870fd262211f3ba39a6a23262f510561c8e9dac60f75224a012347b5e7ac2ae"
+    },
+    {
+      "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/roof-after-renders-843b1813b399.ledger-record.json",
+      "bytes": 1984,
+      "sha256": "5409753ddf33b4c22fafa7add85342ad4abb5cb9e59debcddcc8668004ac5c63"
+    },
+    {
+      "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/roof-before-bow-1bed7396bb8d.ledger-record.json",
+      "bytes": 940,
+      "sha256": "83ba0a9c52c113a7d9afe3b224df5533fc5b24dbaa859839dec951a3880d14cf"
+    },
+    {
+      "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/roof-before-renders-0920cec98a32.ledger-record.json",
+      "bytes": 2027,
+      "sha256": "c8530d90a2ffd8aacfe3db1577488278b188f1b8a7eeee759ed548e2965bb6b6"
+    },
+    {
+      "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/roof-model-874f3f23fda2.ledger-record.json",
+      "bytes": 909,
+      "sha256": "ea7ae5060c1049e5204370fc8bc4d17dfe74941dbd718c60c4ecddad0a88c97e"
+    },
+    {
+      "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/roof-viewer-acb70da4b65e.ledger-record.json",
+      "bytes": 682,
+      "sha256": "e8e22930251a9343ca81a30775f46dde5e7d9572ccc68a9facf2ab13743dd3af"
+    },
+    {
+      "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/roof-boards-da53e3a5d867.ledger-record.json",
+      "bytes": 2172,
+      "sha256": "15820121ce2c53044a3430df28e7398250d5202563b2accc4b76dc120419fc5a"
+    }
+  ],
+  "recipes": [
+    {
+      "path": "scripts/ship-art-review/delta_port_roof.py",
+      "bytes": 20836,
+      "sha256": "dadc63ededdc79f63a75de73c3aa705dbeda1569f265bf109e48cb5cb0dab4dd"
+    },
+    {
+      "path": "scripts/ship-art-review/delta_port_roof_evidence.py",
+      "bytes": 13069,
+      "sha256": "dd2cf916c85a0b0c3c78cbd714a35773b81c03ef345d103312313c716f7948d7"
+    }
+  ],
+  "hub": {
+    "provider": "openai",
+    "query": "\"Delta Tree\" \"bow fitting\"",
+    "request_id": "req_7fe66c26d4a34c63951b0a9ac14af0e4",
+    "outcome": "empty"
+  },
+  "limits": "The plan fixes the physical roof. The painted disk is a finish reference. Insert thickness and metal are interpretations.",
+  "browser_check": {
+    "path": "Assets/ShipConcepts/port-roof-r260/delta-tree/viewer-check.json",
+    "bytes": 1514,
+    "sha256": "81a69993dda6efb9d907c9ad0d701c564914aa19245ee11f6b12f3b1b18f3e77"
+  }
+}

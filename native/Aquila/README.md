@@ -90,6 +90,28 @@ Open **Aquila Boarding Test** and press **N** for Delta Tree. **Tab** frames the
 
 Delta Tree’s approved length is **1,280 m**. Peregrine measures 68 × 64 × 16 m aboard either ship. The desktop shortcut normally opens Glacier Tongue. A direct Delta Tree launch uses `-AquilaMode=Boarding -AquilaBoardingShip=DeltaTree`. [Submitted choice](../../reports/game-direction/inbox/20261125T012507Z.json) and [Windows playtest](../../Docs/Testing/native-delta-boarding.json).
 
+### Reviewed exteriors in a separate Windows build
+
+[Play the local boarding test](../../scripts/play-reviewed-boarding.cmd). Delta 270 opens first. Press **N** for Glacier 269, **WASD** to walk and **Tab** for the exterior. The launcher selects its own package and campaign directory. Both round trips used the normal boarding character. The dock clears each wing by 13.17 m on Delta and 39.00 m on Glacier. [Packaged measurements and frames](../../Docs/Testing/native-reviewed-boarding.json).
+
+To reproduce the package from the prepared foundation assets and reviewed local exports, run `py -B scripts/ship-art-review/boarding_review_run.py build` from the repository root. Run the same command with `verify` for both walks. The verifier uses Unreal path following, captures the game viewport and compares both real journals.
+
+### Peregrine’s automatic carrier survey
+
+The isolated Windows carrier build starts at berth 01 on Delta Tree. Stay in the window seat to ride. Peregrine leaves after 12 seconds, samples a buoy and returns through the side gate. While parked, **F** switches between the seat and the marked deck spot. You can also board at the ramp. Use the **mouse** to look around, **V** for another view, **R** to restart boarding or **N** to try the other carrier. The five stored craft on each ship stay in their berths.
+
+Move the **mouse** or hold the **arrow keys** to look around. Left and right turn continuously through the view directly behind your seat. The horizon stays level. Tilt reaches 85° up or down, and you can keep turning sideways at either limit. A horizontal arrow completes one revolution in three seconds at normal speed. **C** recenters the camera and resets zoom. In the window seat it faces forward. On the hangar deck it faces the berth. At other crew stations it levels the view at your current heading. Scroll the **wheel** to zoom.
+
+**V** switches between the passenger seat and an orbit around Peregrine. The shuttle orbit starts at 100 m. Scroll down to reach 3 km in open space or up to come within 48 m. The top-right readout measures the actual distance, including where a wall or ceiling shortens the orbit. The carrier orbit also reaches 3 km. [Packaged camera checks](../../Docs/Testing/native-carrier-spectator-camera.json).
+
+**G** detaches the spectator camera from any survey view. **W/S** fly forward and backward along your line of sight. **A/D** strafe. **R/F** rise and descend. Hold the right mouse button and drag to look, or use the arrow keys. The wheel sets cruising speed, starting at 60 m/s. Hold **Shift** for four times that speed. Releasing the movement keys parks the camera in space while the shuttle keeps flying.
+
+Click a visible ship to orbit it, including a craft parked inside the hangar. **Home** follows Peregrine from any distance. While detached, **Tab** follows the current carrier and **G** restores the previous view. Your passenger stays in the shuttle or at their original station.
+
+From the hangar floor, **V** cycles through the overlook, shuttle orbit and your own eyes. From a crew station, **V** follows Peregrine and returns you to your spot. **Tab** shows the full carrier. While outside, **V** switches between the carrier and its doors. **Tab** restores your previous onboard view. Both orbits reach above and beneath the ship.
+
+From the repository root, `py -B scripts/ship-art-review/hangar_run.py play` opens the packaged game with an isolated save directory. Add `--ship GlacierTongue` to start on Glacier. Use `verify` for the upright camera, four passive trips and the separate manual flight regression. The latter uses the hidden `-AquilaManualHangar` switch. [Upright camera checks](../../Docs/Testing/native-carrier-upright-camera.json) · [Passenger flight](../../Docs/Testing/native-passenger-survey.json).
+
 ### Delta Tree command bridge
 
 Turn right at Junction 01 and follow the blue line into the Command lift. Press **F** inside the car. At the upper landing, walk into the circular bridge. The forward windows overlook the ship’s cannon and a shielded training drone.

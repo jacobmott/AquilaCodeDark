@@ -1,0 +1,472 @@
+{
+  "round": 277,
+  "local_date": "2026-11-29",
+  "authority": "Jake asked for an internal carrier hangar occupying at least about twenty percent on each ship, with a plausible hull section.",
+  "mode": "Isolated Windows boarding playtest",
+  "engine": "Unreal Engine 5.8.4",
+  "ships": {
+    "Delta": {
+      "name": "Delta Tree",
+      "hangar_m2": 95780.5,
+      "hull_at_floor_m2": 341435.5,
+      "section_share_pct": 28.05229684669579,
+      "whole_underside_m2": 453798.5,
+      "whole_underside_share_pct": 21.10639413748613,
+      "sampled_deck_m2": 95780.25,
+      "added_outside_previous_floor_envelope_m2": 0.0,
+      "main_hall_length_m": 618.0,
+      "main_hall_roof_range_m": [
+        23.0,
+        35.0
+      ],
+      "hall_skin_triangle_intersections_by_clearance_m": {
+        "0.0": 0,
+        "0.2": 0
+      },
+      "main_hall_outer_envelope": {
+        "grid_pitch_m": 1.0,
+        "minimum_floor_to_lowest_outer_skin_m": 6.588393288492572,
+        "minimum_roof_to_highest_outer_skin_m": 65.85862202497631
+      },
+      "previous_floor_m2": 33456.0,
+      "stored_berths": [
+        {
+          "label": "02   TENDER",
+          "x_m": 75.0,
+          "depth_m": 148.82514285714285,
+          "scale": 0.68
+        },
+        {
+          "label": "03   ESCORT",
+          "x_m": -167.0,
+          "depth_m": 187.16363636363636,
+          "scale": 0.6
+        },
+        {
+          "label": "04   SURVEY",
+          "x_m": -265.0,
+          "depth_m": 203.97630769230767,
+          "scale": 0.69
+        },
+        {
+          "label": "05   ESCORT",
+          "x_m": -365.0,
+          "depth_m": 210.2993103448276,
+          "scale": 0.7
+        },
+        {
+          "label": "06   RESEARCH",
+          "x_m": -458.0,
+          "depth_m": 196.54235294117646,
+          "scale": 0.65
+        }
+      ],
+      "cut_sections": [
+        {
+          "x_from_port_m": -265,
+          "outboard_depth_m": 70.34615384615384,
+          "inboard_depth_m": 244.76923076923077,
+          "outer_roof_m": 28.346153846153847,
+          "inner_roof_m": 34.11538461538461
+        },
+        {
+          "x_from_port_m": -0.37,
+          "outboard_depth_m": 82.0,
+          "inboard_depth_m": 192.0,
+          "outer_roof_m": 32.0,
+          "inner_roof_m": 32.0
+        }
+      ],
+      "figure": {
+        "path": ".runtime/carrier-hangars-r277/delta-carrier-sections.png",
+        "bytes": 111046,
+        "sha256": "19f2e61435592d0846a16856d3f0c38af482986ec08ffa132d007ab4f6312196"
+      }
+    },
+    "Glacier": {
+      "name": "Glacier Tongue",
+      "hangar_m2": 81887.5,
+      "hull_at_floor_m2": 255007.0,
+      "section_share_pct": 32.11186359590129,
+      "whole_underside_m2": 368928.0,
+      "whole_underside_share_pct": 22.196065356926013,
+      "sampled_deck_m2": 81891.25,
+      "added_outside_previous_floor_envelope_m2": 0.0,
+      "main_hall_length_m": 615.0,
+      "main_hall_roof_range_m": [
+        22.0,
+        34.0
+      ],
+      "hall_skin_triangle_intersections_by_clearance_m": {
+        "0.0": 0,
+        "0.2": 0
+      },
+      "main_hall_outer_envelope": {
+        "grid_pitch_m": 1.0,
+        "minimum_floor_to_lowest_outer_skin_m": 10.785367561713203,
+        "minimum_roof_to_highest_outer_skin_m": 116.5585600936266
+      },
+      "previous_floor_m2": 33456.0,
+      "stored_berths": [
+        {
+          "label": "02   TENDER",
+          "x_m": 79.0,
+          "depth_m": 158.56,
+          "scale": 0.64
+        },
+        {
+          "label": "03   ESCORT",
+          "x_m": 167.0,
+          "depth_m": 184.8896551724138,
+          "scale": 0.56
+        },
+        {
+          "label": "04   SURVEY",
+          "x_m": -164.0,
+          "depth_m": 217.1064347826087,
+          "scale": 0.48
+        },
+        {
+          "label": "05   ESCORT",
+          "x_m": -255.0,
+          "depth_m": 218.11669565217392,
+          "scale": 0.59
+        },
+        {
+          "label": "06   RESEARCH",
+          "x_m": -346.0,
+          "depth_m": 201.13684210526313,
+          "scale": 0.58
+        }
+      ],
+      "cut_sections": [
+        {
+          "x_from_port_m": -260,
+          "outboard_depth_m": 112.0,
+          "inboard_depth_m": 251.0,
+          "outer_roof_m": 27.0,
+          "inner_roof_m": 32.0
+        },
+        {
+          "x_from_port_m": -0.37,
+          "outboard_depth_m": 82.0,
+          "inboard_depth_m": 192.0,
+          "outer_roof_m": 32.0,
+          "inner_roof_m": 32.0
+        }
+      ],
+      "figure": {
+        "path": ".runtime/carrier-hangars-r277/glacier-carrier-sections.png",
+        "bytes": 110838,
+        "sha256": "7bff5a41d3dc736b56be685cec520d2dd4190d2ef5387234328d25d3738e418c"
+      }
+    }
+  },
+  "measurement": "Gross horizontal hangar area including the entrance. The floor-height denominator unions the reviewed source hull sections and built floor. The second denominator covers the whole projected underside. Areas use a 0.5 m sample grid and exact deck station polygons.",
+  "containment": "Clip every baked exterior triangle against the main hall's triangular prisms. Also expand each half-space by 0.20 m, enclosing the 0.16 m liner. Independently cast vertical rays through the principal pressure shell on a 1 m grid. The original gate and entrance throat meet the hull at the existing opening.",
+  "exterior": {
+    "accepted_art": {
+      "Delta Tree": 270,
+      "Glacier Tongue": 269
+    },
+    "registered_assets_checked": 437,
+    "asset_tree_sha256": "00c5460d40fcac603567561dc0405f9b85d6913df9f46e3318b49a9d1989e641",
+    "source_record": "Docs/Testing/native-lower-hangar.json",
+    "additional_hull_cuts": 0
+  },
+  "layout": {
+    "door_width_height_m": [
+      84,
+      32
+    ],
+    "center_berth_depth_m": 137,
+    "shuttle_width_length_height_m": [
+      64,
+      68,
+      16
+    ],
+    "stored_per_ship": 5
+  },
+  "test": {
+    "state": "Success",
+    "errors": 0,
+    "warnings": 0,
+    "duration_s": 93.40824127197266,
+    "report": {
+      "path": ".runtime/carrier-hangars-r277/verify/20261130T015851Z/report/index.json",
+      "bytes": 5102,
+      "sha256": "3b5c6340a1581c1ca296cd916fe6b3cb568fce70fd9972ce3a5ec1711f407fa1"
+    },
+    "cases": [
+      "Closed gate stops the whole craft; open gate clears it in both directions.",
+      "Taxi more than 280 m into each forward wing and return through normal flight collision.",
+      "Land at berth 01, deploy the ramp and walk to the original crew airlock.",
+      "Walk back, reboard and depart; gate closes after departure.",
+      "Trace physical floor and ceiling at each station on both ships."
+    ],
+    "room_messages": [
+      "Delta entered First branch junction through the rear airlock.",
+      "Delta cleared both ways, landed at 137.0 m inside, 5 stored ships.",
+      "Glacier entered Lift lobby through the rear airlock.",
+      "Glacier cleared both ways, landed at 137.0 m inside, 5 stored ships."
+    ]
+  },
+  "package": {
+    "path": ".runtime/carrier-hangars-r277/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "bytes": 332812800,
+    "sha256": "5346a44359576687198fe6b95118375f92bab784800a51887bda908d95d82474"
+  },
+  "sources": [
+    {
+      "path": "native/Aquila/Source/Aquila/AquilaCarrierHangar.cpp",
+      "bytes": 7956,
+      "sha256": "edfa4101cfd2f18b28be4cb650af5064110823fc6c0ce69730d3b79763cce226",
+      "compiled_input_sha256": "edfa4101cfd2f18b28be4cb650af5064110823fc6c0ce69730d3b79763cce226"
+    },
+    {
+      "path": "native/Aquila/Source/Aquila/AquilaCarrierLayout.h",
+      "bytes": 1158,
+      "sha256": "7916c99abc8ad81abd0b8e9823f83030b97a2fc8318636c7cbb7eb2c5df8ede9",
+      "compiled_input_sha256": "7916c99abc8ad81abd0b8e9823f83030b97a2fc8318636c7cbb7eb2c5df8ede9"
+    },
+    {
+      "path": "native/Aquila/Source/Aquila/AquilaCarrierStations.inl",
+      "bytes": 1115,
+      "sha256": "d3bdf91f3c97b9248cf8df1310cbd95d33c70e5a2d6b3e66728f24d77aaf2bde",
+      "compiled_input_sha256": "d3bdf91f3c97b9248cf8df1310cbd95d33c70e5a2d6b3e66728f24d77aaf2bde"
+    },
+    {
+      "path": "native/Aquila/Source/Aquila/AquilaHangarDeck.cpp",
+      "bytes": 5022,
+      "sha256": "702ea779b7eb4fb1d9f1fdf3e5ed2433dfa05c5faaaedff75208b9f3b2b67299",
+      "compiled_input_sha256": "702ea779b7eb4fb1d9f1fdf3e5ed2433dfa05c5faaaedff75208b9f3b2b67299"
+    },
+    {
+      "path": "native/Aquila/Source/Aquila/AquilaHangarFlight.cpp",
+      "bytes": 7867,
+      "sha256": "1ab80bf4e1732463ff42ab489a402516a8a5d7d15abb82b5a64d41a383cdb455",
+      "compiled_input_sha256": "1ab80bf4e1732463ff42ab489a402516a8a5d7d15abb82b5a64d41a383cdb455"
+    },
+    {
+      "path": "native/Aquila/Source/Aquila/AquilaHangarTests.cpp",
+      "bytes": 14071,
+      "sha256": "2514362f6844439d5067dd851a0951f6e117361961494322e85a060f7bf7464f",
+      "compiled_input_sha256": "2514362f6844439d5067dd851a0951f6e117361961494322e85a060f7bf7464f"
+    },
+    {
+      "path": "native/Aquila/Source/Aquila/AquilaBoarding.cpp",
+      "bytes": 23626,
+      "sha256": "6888b6ea3023e623a9025c3c89da68f369dc1657664a4d2fc6b38b95d435ac5e",
+      "compiled_input_sha256": "d128753e881b61e51ab5619fc9f0dd57b2877c5530a53f87b20d29ed3f628205"
+    },
+    {
+      "path": "native/Aquila/Source/Aquila/AquilaBoardingBay.h",
+      "bytes": 5723,
+      "sha256": "7ebc938115c16b31748c8f2b6ff30851299ab0601b1626164ba34522d125abd5",
+      "compiled_input_sha256": "7ebc938115c16b31748c8f2b6ff30851299ab0601b1626164ba34522d125abd5"
+    },
+    {
+      "path": "native/Aquila/Source/Aquila/Aquila.Build.cs",
+      "bytes": 600,
+      "sha256": "2ede5e676a3ba3b6aed67a7706db615345e4b63acd52a6b19e868b0e25286dd3",
+      "compiled_input_sha256": "2ede5e676a3ba3b6aed67a7706db615345e4b63acd52a6b19e868b0e25286dd3"
+    }
+  ],
+  "frames": {
+    "delta-approach.png": {
+      "path": ".runtime/carrier-hangars-r277/verify/20261130T015851Z/frames/delta-approach.png",
+      "bytes": 897923,
+      "sha256": "2edb02b4c644772273bfa93214e24b5127f6f407a6b698819c15a765c8330cb8",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "delta-berth.png": {
+      "path": ".runtime/carrier-hangars-r277/verify/20261130T015851Z/frames/delta-berth.png",
+      "bytes": 984821,
+      "sha256": "43175de0aba32293041e5153303106a71fa668d1bae968cff0ea885320d6f014",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "delta-crew.png": {
+      "path": ".runtime/carrier-hangars-r277/verify/20261130T015851Z/frames/delta-crew.png",
+      "bytes": 1344202,
+      "sha256": "7d3d4c21d7823082e7890550ed4cc2e082bed6d3b5fd91f43411feac16084eac",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "delta-exterior.png": {
+      "path": ".runtime/carrier-hangars-r277/verify/20261130T015851Z/frames/delta-exterior.png",
+      "bytes": 469525,
+      "sha256": "063345503d7eaadc7a70b3e517adeb4cc3e057abbdcbd07a5595b9514379640b",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "delta-hangar.png": {
+      "path": ".runtime/carrier-hangars-r277/verify/20261130T015851Z/frames/delta-hangar.png",
+      "bytes": 925314,
+      "sha256": "cfc256607b049bfbe0c5656fb0d785bdd7bac8aabb68e1bb474bf08eee6190dc",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "delta-open.png": {
+      "path": ".runtime/carrier-hangars-r277/verify/20261130T015851Z/frames/delta-open.png",
+      "bytes": 925306,
+      "sha256": "5643c1d92e8df564d34f4464ab7010e49eb32cf9f227426b998262e670f4249b",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "delta-ramp.png": {
+      "path": ".runtime/carrier-hangars-r277/verify/20261130T015851Z/frames/delta-ramp.png",
+      "bytes": 947374,
+      "sha256": "6168c5c6839dd6466d776f823c51f7e621306a4fff605e2fceababa8616b4527",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "delta-storage.png": {
+      "path": ".runtime/carrier-hangars-r277/verify/20261130T015851Z/frames/delta-storage.png",
+      "bytes": 953066,
+      "sha256": "4ddb65aff1e9fe38cdbc8128ba2886e91f8296abee91469ecb7d3e1e52985072",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "glacier-approach.png": {
+      "path": ".runtime/carrier-hangars-r277/verify/20261130T015851Z/frames/glacier-approach.png",
+      "bytes": 1040764,
+      "sha256": "1b49f3a89b57655284a6fb1d48bccb8ee14a9e2abb11403d46e7fdc04985618e",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "glacier-berth.png": {
+      "path": ".runtime/carrier-hangars-r277/verify/20261130T015851Z/frames/glacier-berth.png",
+      "bytes": 1014599,
+      "sha256": "3d6c773cc0362da2993d78554f1b376c5c22d639664f103917746ddc46d81cb9",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "glacier-crew.png": {
+      "path": ".runtime/carrier-hangars-r277/verify/20261130T015851Z/frames/glacier-crew.png",
+      "bytes": 754683,
+      "sha256": "f24f479e4acd38bfd8ef05075b0b510a30a7e2170c2b7817cf7ee4f620d12991",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "glacier-exterior.png": {
+      "path": ".runtime/carrier-hangars-r277/verify/20261130T015851Z/frames/glacier-exterior.png",
+      "bytes": 429054,
+      "sha256": "e5d399a5f1cfe8dd9004a2dad4f8cf8d62a670d164e353e3a5211489567224b3",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "glacier-hangar.png": {
+      "path": ".runtime/carrier-hangars-r277/verify/20261130T015851Z/frames/glacier-hangar.png",
+      "bytes": 960837,
+      "sha256": "013af625be75b499a87dcc8f21d5d64d0eae61aef009589cff70de67b628ec30",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "glacier-open.png": {
+      "path": ".runtime/carrier-hangars-r277/verify/20261130T015851Z/frames/glacier-open.png",
+      "bytes": 961742,
+      "sha256": "cbf5cb4f80644cf538d78df1021eb7b04923b381e1731b2dd12bcfecf641dc2f",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "glacier-ramp.png": {
+      "path": ".runtime/carrier-hangars-r277/verify/20261130T015851Z/frames/glacier-ramp.png",
+      "bytes": 951725,
+      "sha256": "16947657be0b6cd5d0ec45f8e1a3442562e28bef86b163f5c8c1bd96aa53130d",
+      "dimensions": [
+        1440,
+        810
+      ]
+    },
+    "glacier-storage.png": {
+      "path": ".runtime/carrier-hangars-r277/verify/20261130T015851Z/frames/glacier-storage.png",
+      "bytes": 900970,
+      "sha256": "a13801eb2c91a251ab427c0f47f525d42838fd41ecbf0f169a067e65bbfd8f26",
+      "dimensions": [
+        1440,
+        810
+      ]
+    }
+  },
+  "frame_checks": {
+    "delta": {
+      "visible_skin_fraction": 0.7952403846153846,
+      "mean_deck_brightness": 63.143726864093075
+    },
+    "glacier": {
+      "visible_skin_fraction": 0.27637019230769233,
+      "mean_deck_brightness": 100.47456372289794
+    }
+  },
+  "journals": {
+    "baseline": {
+      "live_count": 151681,
+      "live_inventory": "1ac8f2ed95baab6e94035c163d63a423fb7ff197d0a8a9fda8d8baa6cb4eca6d",
+      "revision": 151681,
+      "parent": 151680,
+      "linked": true,
+      "tip_sha256": "f52f3ea0d9bfa957aced3415d6ce677b495ef598fa7d1020f39c4414882e303b",
+      "parent_sha256": "8dc85d4ba7e4d4adc0a19fd2e11c2d22a8ada62a42d7d6cdae5258490e9bf43f",
+      "phase": 6,
+      "helm": 0,
+      "desktop": {
+        "5369BBDE-4C9D-A499-0D35-51AFD0E018CA.json": "a1bb38ddd7e8948b47986afcb015173507c38ffa5873bcd79e8d934ea9d88086",
+        "8001696F-4678-2C18-B686-7FA40DEAA7D3.json": "039adf91378defa8403c722ffd2260b3d82351448a26c2314557e83d52fa872b",
+        "AC55FDEC-47AC-AEB5-78F6-8B998E45A5C3.json": "a9ba65631bc184c83269f33c41bd4e84562158e87e7b2bff0a40fbf8b06d16cc"
+      }
+    },
+    "identical_through_build_test_and_interactive_startup": true,
+    "disposable_files_at_startup": 0
+  },
+  "interactive": {
+    "window": {
+      "utc": "2026-11-30T02:00:59.4031814Z",
+      "pid": 36320,
+      "title": "Aquila - Carrier Hangars",
+      "ready": true,
+      "visible": true,
+      "minimized": false,
+      "responding": true,
+      "foreground": true,
+      "injected_input": false
+    },
+    "launch": {
+      "boot_pid": 22728,
+      "utc": "20261130T020055Z",
+      "input_sent": false
+    },
+    "start": "Delta Tree port approach",
+    "log": ".runtime/carrier-hangars-r277/play/20261130T020055Z/game.log"
+  },
+  "scope": "Player flies Peregrine. The five parked support, research and escort craft per ship are scenery. Proportions are planar areas; the whole vessel's usable internal volume is unmeasured."
+}

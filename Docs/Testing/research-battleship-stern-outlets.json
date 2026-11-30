@@ -1,0 +1,581 @@
+{
+  "round": 264,
+  "local_date": "2026-11-29",
+  "authority": "Jake requested independent local iteration on both editable ships.",
+  "blender": "5.3.0",
+  "local_credits": 0,
+  "ships": {
+    "delta-tree": {
+      "viewer": "hull-review.html?ship=delta-tree&round=223&reference=stern-outlets",
+      "close_up": "hull-review.html?ship=delta-tree&round=223&reference=stern-outlets&view=working",
+      "parent_viewer": "hull-review.html?ship=delta-tree&round=223&reference=lower-hull",
+      "parent_focus": "hull-review.html?ship=delta-tree&round=223&reference=lower-hull&view=working&focusRound=264",
+      "parent": {
+        "native": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/delta-tree/delta-tree.blend",
+          "bytes": 82090056,
+          "sha256": "9900d68a8fc70a446324c8cd70c0820c3f0bc98c35410b8610d87569715601f7"
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/delta-tree/delta-tree.glb",
+          "bytes": 48742568,
+          "sha256": "4f5e3e9b783ee03a2be7fbe0e0a092d5607c220da09027ff12cb697bc1960c20"
+        }
+      },
+      "model": {
+        "native": {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/delta-tree/delta-tree.blend",
+          "bytes": 82619610,
+          "sha256": "60640f982f7fd7db29af4ec1d5e40fa7020ffdf0ba67b91c8cbada3bb922ad51"
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/delta-tree/delta-tree.glb",
+          "bytes": 51811824,
+          "sha256": "25f677dbda0da7ae8a7b43516042591bd67f14db1f5cd563a07678be76bd218e"
+        }
+      },
+      "board": {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/delta-tree/comparison.webp",
+        "bytes": 566202,
+        "sha256": "685403f25b8f8b81b046b4938a2f1f7a5309cc6f3123336d20de7cf4b482fd39"
+      },
+      "gallery": {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/delta-tree/gallery.webp",
+        "bytes": 115610,
+        "sha256": "9fc147fea86d8ffb97503d462b20074ee075edde3dce48e6712aec3d3e16d9eb"
+      },
+      "source_detail": {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/delta-tree/detail-source.webp",
+        "bytes": 404964,
+        "sha256": "25d49babbd21451476cbef9d0910bed1f86e99d092876985d7bfa59248c972c9"
+      },
+      "detail_camera": {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/delta-tree/detail-view.json",
+        "bytes": 939,
+        "sha256": "ff406e51b49dada5d2af34e534e9a1421df226ff216cb2d692e7c26ef4bac2eb"
+      },
+      "original_art": {
+        "stern": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/delta-tree/stern.png",
+          "bytes": 1519467,
+          "sha256": "2b6e089446258ea2889ad8ea0145150922f8f6dd5c545ff4ce3c9bbda474937e"
+        },
+        "painting": {
+          "path": "Assets/ShipConcepts/sunburst-r144/58-delta-tree.png",
+          "bytes": 1647935,
+          "sha256": "6628ed15b22fbf2990729eb8417b9babcb66cc8ebcb5635dad57c8776efeeac3"
+        },
+        "top": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/delta-tree/top.png",
+          "bytes": 2021451,
+          "sha256": "fdc7c53c0c0588a4e72a48f27a8c0172f87fffb432de215372bfd421e9dbc666"
+        },
+        "port": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/delta-tree/port.png",
+          "bytes": 1532866,
+          "sha256": "f248553771bb69b4305d19d01a46667ef3433aaad6fc8cf02184e1dea9cfff1e"
+        }
+      },
+      "checks": {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/delta-tree/reopened.json",
+        "bytes": 54974,
+        "sha256": "df12a7ccc942bc90b9ab8abd657519ac025f0fe9e9419a9ecf9c25b3ac67cc2f"
+      },
+      "camera_tests": {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/delta-tree/camera-test.json",
+        "bytes": 2663,
+        "sha256": "f40ba10fc0ac92560dcc3427c601c1ffd872e8d9ca5816042239aedd4ee9a6cf"
+      },
+      "layout": {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/delta-tree/layout.json",
+        "bytes": 2031,
+        "sha256": "fa2638a6a82b3019ee679e360acf1d1a1a439d509a5807ec20671e04e7bc7e8f"
+      },
+      "package": {
+        "meshes": 222,
+        "embedded_images": 36,
+        "size_bytes": 51811824
+      },
+      "views": {
+        "after-detail": {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/delta-tree/after-detail.png",
+          "bytes": 1610039,
+          "sha256": "191882ae5275aa587a45ebaa3e09bd3742338ccd4dac84b1ecac62d7e0d6639b"
+        },
+        "after-painting": {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/delta-tree/after-painting.png",
+          "bytes": 913746,
+          "sha256": "72072927abf7606594080c66ca2e73f212806ac93f72b5a6ff358de6a50c248a"
+        },
+        "after-port": {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/delta-tree/after-port.png",
+          "bytes": 780076,
+          "sha256": "f2474e93a07cd445e4360ac69942c10afce5ebf855d673d2de992739dc10b27b"
+        },
+        "after-quarter": {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/delta-tree/after-quarter.png",
+          "bytes": 615842,
+          "sha256": "075ba9c6d2c4fe00335cda7218f66c4dbd53dec322c0babe4aba5bee8e35e8b1"
+        },
+        "after-stern": {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/delta-tree/after-stern.png",
+          "bytes": 672554,
+          "sha256": "6db291bd5575a62271a4eeb17aea3964db2f62a64af7f122dcf20df79b2d8d30"
+        },
+        "after-top": {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/delta-tree/after-top.png",
+          "bytes": 1178433,
+          "sha256": "c3fab4e9eb46a5b36f5913417830864611a7b875e196a51acdcf823437533a75"
+        },
+        "before-detail": {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/delta-tree/before-detail.png",
+          "bytes": 1497775,
+          "sha256": "ff11a5d96da69b724b3f4b18f2a976f1871ef05b685cc7004ea7a3cfa845e788"
+        },
+        "before-quarter": {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/delta-tree/before-quarter.png",
+          "bytes": 606513,
+          "sha256": "b67cc59dc71dfcefe9f2727216f81186d19e136c4a8c8e8269ce98e701d8203b"
+        }
+      },
+      "receipts": [
+        {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/delta-tree/after-views.ledger-record.json",
+          "bytes": 977,
+          "sha256": "d255272031b87fc67e13069d8b5490903f53a5cca905352c64f596d0a4463a12"
+        },
+        {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/delta-tree/before-views.ledger-record.json",
+          "bytes": 832,
+          "sha256": "242ff570af2f5b0277bc3b0ec8e90fa4850c71be8cbc81be6f9767b3ccc5faa0"
+        },
+        {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/delta-tree/models.ledger-record.json",
+          "bytes": 1328,
+          "sha256": "2a791d65e33eea18ee64c701491191cd99fe73b70bf5dd68903b300528ab49b9"
+        }
+      ]
+    },
+    "glacier-tongue": {
+      "viewer": "hull-review.html?ship=glacier-tongue&round=216&reference=stern-outlets",
+      "close_up": "hull-review.html?ship=glacier-tongue&round=216&reference=stern-outlets&view=working",
+      "parent_viewer": "hull-review.html?ship=glacier-tongue&round=216&reference=lower-hull",
+      "parent_focus": "hull-review.html?ship=glacier-tongue&round=216&reference=lower-hull&view=working&focusRound=264",
+      "parent": {
+        "native": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/glacier-tongue/glacier-tongue.blend",
+          "bytes": 84690631,
+          "sha256": "e97c33559a04998770f45528fd5a232e3b331ce4deaa3e32952ef05f7c58209d"
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/lower-hull-structures-r263/glacier-tongue/glacier-tongue.glb",
+          "bytes": 50048648,
+          "sha256": "31073001d5eb6fd5ccb5b4f3abdfe2b2a22d3de333cf8cf6d1cfcfc2b7d2c96c"
+        }
+      },
+      "model": {
+        "native": {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/glacier-tongue/glacier-tongue.blend",
+          "bytes": 85647543,
+          "sha256": "cef218dda7204e71650fb11d5aa6bf21117a7e18ba86535d04cb160de3e3eb65"
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/glacier-tongue/glacier-tongue.glb",
+          "bytes": 52986764,
+          "sha256": "35d55f0408c7041083171c2ee9bdaad5356db1dbb0b0143c33bde5817625b6e0"
+        }
+      },
+      "board": {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/glacier-tongue/comparison.webp",
+        "bytes": 492134,
+        "sha256": "b19dc6f45ad71b4409347948a05d70abc2544a5d527263bd9dc669b08714f09d"
+      },
+      "gallery": {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/glacier-tongue/gallery.webp",
+        "bytes": 71316,
+        "sha256": "fe314cf1c540710715e3a024b6955b6b3401e1a5e8d95d32b4d2e2537f027efa"
+      },
+      "source_detail": {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/glacier-tongue/detail-source.webp",
+        "bytes": 318904,
+        "sha256": "75f81d5ad82f7481a813c4575f1c86b9c0cd6b2bd9ca6e8e48329771f1309f1a"
+      },
+      "detail_camera": {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/glacier-tongue/detail-view.json",
+        "bytes": 983,
+        "sha256": "7c88c48fc4ca38b5f781f5fbd1b75df3f31fa2ba430ff87f6a24dfa02f902fe8"
+      },
+      "original_art": {
+        "stern": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/stern.png",
+          "bytes": 1443962,
+          "sha256": "bfe31640ba69c2ffdd040f39dbbe2b6673244da4e405714e3672b2dac8f70e8e"
+        },
+        "painting": {
+          "path": "Assets/ShipConcepts/sunburst-r144/41-glacier-tongue.png",
+          "bytes": 1410461,
+          "sha256": "827baa1d6127c91fd36b21e0998ad7b013ddd7c8e7b109059bad03c61e86f0d1"
+        },
+        "top": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/top.png",
+          "bytes": 1610901,
+          "sha256": "3052ced66dc2cba9d1a3a2a4b80579ce3443fe7bc6beb74e7466e64e3424294a"
+        },
+        "port": {
+          "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/port.png",
+          "bytes": 1469610,
+          "sha256": "215c5a63cdda1f6b3f12f91abb81f535376065b01f0de3561fe4f5aa6154b502"
+        }
+      },
+      "checks": {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/glacier-tongue/reopened.json",
+        "bytes": 35367,
+        "sha256": "e747a8e28602fc9c032eab43c31a55d8bb91fe879dd7945a62b6c166bef0c96b"
+      },
+      "camera_tests": {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/glacier-tongue/camera-test.json",
+        "bytes": 2726,
+        "sha256": "73c917368948cfb4f57198fd12ecc00fd12ee6e050cb2c8e40064f506c1be0bf"
+      },
+      "layout": {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/glacier-tongue/layout.json",
+        "bytes": 2258,
+        "sha256": "8a311843b8209c7e125b4d5eaf38503a8bee64402982c4940761ea90a89dcce3"
+      },
+      "package": {
+        "meshes": 83,
+        "embedded_images": 53,
+        "size_bytes": 52986764
+      },
+      "views": {
+        "after-detail": {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/glacier-tongue/after-detail.png",
+          "bytes": 1509689,
+          "sha256": "2a9278fe57ff58b56c2bb1110930125d64ab116c1a27280eae32ef761a18a20d"
+        },
+        "after-painting": {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/glacier-tongue/after-painting.png",
+          "bytes": 745038,
+          "sha256": "16c6e49049412d8acfe78091e8f1e75d42ae097828dbb04dba74ccaf3403be90"
+        },
+        "after-port": {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/glacier-tongue/after-port.png",
+          "bytes": 788415,
+          "sha256": "2ee44255b17fb0bb33951f03ca350d4e5f1f1dfd7e5c48e52203a7e5cb497b4b"
+        },
+        "after-quarter": {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/glacier-tongue/after-quarter.png",
+          "bytes": 551984,
+          "sha256": "76ee93f64378e13594b3c7360f68a32a60b216545d3855bff8c78ee643427614"
+        },
+        "after-stern": {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/glacier-tongue/after-stern.png",
+          "bytes": 769646,
+          "sha256": "74815e07225b1fb930e6eb9cfff4ce63d672120aca603d9d5550dcb02fe3fc2c"
+        },
+        "after-top": {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/glacier-tongue/after-top.png",
+          "bytes": 875299,
+          "sha256": "8b9f345dceb590d4781d73091a37f5a9e81f85db742986b91680fabc033bc7e7"
+        },
+        "before-detail": {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/glacier-tongue/before-detail.png",
+          "bytes": 1363093,
+          "sha256": "b6fff59bc6ac3ea86492b3cffa5dc54e435656af5f31842cb0094c915283bf7c"
+        },
+        "before-quarter": {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/glacier-tongue/before-quarter.png",
+          "bytes": 536457,
+          "sha256": "c3475d2975023c85e2c4b02d8b50660a1fa0a187d0a247ba9d89a190eff27d13"
+        }
+      },
+      "receipts": [
+        {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/glacier-tongue/after-views.ledger-record.json",
+          "bytes": 981,
+          "sha256": "eb70a78604f672cb4a345856464ea7c3aad8bf348c3a8581c0d67b7403ef54ab"
+        },
+        {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/glacier-tongue/before-views.ledger-record.json",
+          "bytes": 840,
+          "sha256": "82c4827059575709e353e0fbf801c3209149f278ba9dd3539b6cf9091c745caf"
+        },
+        {
+          "path": "Assets/ShipConcepts/stern-outlet-fit-r264/glacier-tongue/models.ledger-record.json",
+          "bytes": 1292,
+          "sha256": "f8ebd471326368baace0c4569b567aeafc92b7ef439a482e8a21723c4b0cd12b"
+        }
+      ]
+    }
+  },
+  "outlet_fit": {
+    "delta-tree": {
+      "units": "Native pixels in the original stern drawing",
+      "independent_outlets": [
+        "Port1",
+        "Port3",
+        "Starboard1",
+        "Starboard3"
+      ],
+      "cameras": 15,
+      "best_camera_only": 13.323,
+      "mean_error": {
+        "before": {
+          "fit_mean_px": 13.093,
+          "held_mean_px": 13.327,
+          "all_mean_px": 13.249
+        },
+        "after": {
+          "fit_mean_px": 0.306,
+          "held_mean_px": 1.335,
+          "all_mean_px": 0.992
+        }
+      },
+      "fixed_root_vertices": {
+        "Port1": 96,
+        "Port2": 96,
+        "Port3": 96,
+        "Starboard1": 96,
+        "Starboard2": 96,
+        "Starboard3": 96
+      },
+      "added_parts": 15,
+      "tested_existing_meshes": 207
+    },
+    "glacier-tongue": {
+      "units": "Native pixels in the original stern drawing",
+      "independent_outlets": [
+        "1.1",
+        "2.1",
+        "3.1"
+      ],
+      "cameras": 15,
+      "best_camera_only": 25.428,
+      "mean_error": {
+        "before": {
+          "fit_mean_px": 23.042,
+          "held_mean_px": 25.494,
+          "all_mean_px": 24.093
+        },
+        "after": {
+          "fit_mean_px": 1.031,
+          "held_mean_px": 2.01,
+          "all_mean_px": 1.45
+        }
+      },
+      "fixed_root_vertices": {
+        "1.1": 168,
+        "1.2": 168,
+        "2.1": 168,
+        "2.2": 168,
+        "2.3": 168,
+        "3.1": 168,
+        "3.2": 168
+      },
+      "added_parts": 11,
+      "tested_existing_meshes": 72
+    }
+  },
+  "delta_width": {
+    "before": {
+      "stern_percent": 61.6,
+      "plan_percent": 96.0
+    },
+    "after": {
+      "stern_percent": 61.6,
+      "plan_percent": 96.0
+    }
+  },
+  "drawing_marks": {
+    "path": "Assets/ShipConcepts/stern-outlet-fit-r264/art-marks.json",
+    "bytes": 2220,
+    "sha256": "189b5eb2f936495ba11077c2a74c563c6e60e971c4b0fa7f81b974ae9038f60b"
+  },
+  "textures": [
+    {
+      "path": "Assets/ShipConcepts/stern-outlet-fit-r264/delta-core-light.png",
+      "bytes": 17787,
+      "sha256": "03be3b768ef468fda5557430203db1776cbd5f3ef9e5df9ecc418290cc88b4c7"
+    },
+    {
+      "path": "Assets/ShipConcepts/stern-outlet-fit-r264/delta-core-metal.png",
+      "bytes": 24339,
+      "sha256": "4781e4753f1d7e5a2537aa105c1c6df98717a66f94a31107f56f88a74cf37f18"
+    },
+    {
+      "path": "Assets/ShipConcepts/stern-outlet-fit-r264/delta-tree-service-metal.png",
+      "bytes": 6451,
+      "sha256": "20f085b254e2a522225ec2b43246f1219ddbf3ed08515621484276268f62293a"
+    },
+    {
+      "path": "Assets/ShipConcepts/stern-outlet-fit-r264/glacier-tongue-service-metal.png",
+      "bytes": 4831,
+      "sha256": "66223b0c8a6376acf50d4fdc39e739f26c2f1c298f88d90f3372cd1d7aaa4cf7"
+    }
+  ],
+  "glacier_lamps": {
+    "check": {
+      "path": "Assets/ShipConcepts/stern-outlet-fit-r264/glacier-tongue/lamp-check.json",
+      "bytes": 6596,
+      "sha256": "aec8e0f5a2722f0e2c6bf7a6da64d5b8dbfc3c3fedd82a883a6981975f557371"
+    },
+    "selection": {
+      "path": "Assets/ShipConcepts/stern-outlet-fit-r264/glacier-vane-choice.json",
+      "bytes": 237,
+      "sha256": "21abc9b477757c1e2a12412477c6e15830857c63a348d79081e21b3f34453e6b"
+    },
+    "gain": 2.5,
+    "before": 0.06556,
+    "after": 0.00616,
+    "trials": [
+      {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/lamp-trials/gain-1/detail.png",
+        "bytes": 1493408,
+        "sha256": "09fedc23468916b6ab5e2ac20ec35268e78e9eb4e1f14624c20888dd8365bee6"
+      },
+      {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/lamp-trials/gain-1/lamp.ledger-record.json",
+        "bytes": 752,
+        "sha256": "a4e1fa4608c5cc99404ae175f78ea55ed64beee402d5198026e66b48b802ed46"
+      },
+      {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/lamp-trials/gain-2.5/detail.png",
+        "bytes": 1509793,
+        "sha256": "28c802e6d527e53b43533b066dc7976a624876c9ed2d53d5a6c5b958f0181501"
+      },
+      {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/lamp-trials/gain-2.5/lamp.ledger-record.json",
+        "bytes": 752,
+        "sha256": "a3f8f409122ee0b05e33cc7fc7dfa918fe01bcc17752dd7e28ff032926a57d34"
+      },
+      {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/lamp-trials/gain-4/detail.png",
+        "bytes": 1514708,
+        "sha256": "2343b5686d7190d834556779fb44d8d075e5fab286ba455881d2da6e332244a7"
+      },
+      {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/lamp-trials/gain-4/lamp.ledger-record.json",
+        "bytes": 752,
+        "sha256": "7a01341c5841899d23f1c98bec8d11a17bf4d9577bc94351bbe4692b941007a1"
+      },
+      {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/lamp-trials/gain-6/detail.png",
+        "bytes": 1516206,
+        "sha256": "3df74409bd6943c093283856531817f65908a5687464ed81ebe3d6081e67e4b4"
+      },
+      {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/lamp-trials/gain-6/lamp.ledger-record.json",
+        "bytes": 752,
+        "sha256": "05c85ca871f52ad394ee7be4ef34a3c070f3efe7592678daadaa5cca81145403"
+      }
+    ]
+  },
+  "spacing_trials": {
+    "delta-tree": [
+      {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/trials/delta-tree/spread/delta-tree.blend",
+        "bytes": 82088185,
+        "sha256": "30829dcbc923d7b3e0b6179b96c2d30c0e88c336efa47cb8f52631e46122a397"
+      },
+      {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/trials/delta-tree/spread/layout.json",
+        "bytes": 1296,
+        "sha256": "db377577276fbbcdbb0225bb6f2896dd83c47dbe31725773d790f95b901c9cc7"
+      },
+      {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/trials/delta-tree/spread/models.ledger-record.json",
+        "bytes": 1208,
+        "sha256": "990056e5db779a4dd7e09b94ddfed00f2bda0751389a1fe9e1125ef75c655b35"
+      },
+      {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/trials/delta-tree/spread/spread-detail.png",
+        "bytes": 1505017,
+        "sha256": "09da991ee9f9b6e9ec9db878eb79c5b9cca5d766236f2c1bbb2446d650204794"
+      },
+      {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/trials/delta-tree/spread/spread-views.ledger-record.json",
+        "bytes": 741,
+        "sha256": "40750467479a489c041f6f909070499548c904a077a52374d98ee97c9aa80574"
+      }
+    ],
+    "glacier-tongue": [
+      {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/trials/glacier-tongue/spread/glacier-tongue.blend",
+        "bytes": 84711035,
+        "sha256": "9a48a12e04c66ad31c575da79c77000bfb867b569b2e4e23a65ddf2230af808a"
+      },
+      {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/trials/glacier-tongue/spread/layout.json",
+        "bytes": 1692,
+        "sha256": "4688882e960b7e57118e4a3f9a9e2085453d24b90c3ff1ae9084da64776e9bbf"
+      },
+      {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/trials/glacier-tongue/spread/models.ledger-record.json",
+        "bytes": 1232,
+        "sha256": "92b3622541e35e840ffbc7bae69351ede0b7612dbecac6e7b2151ceba493a1f1"
+      },
+      {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/trials/glacier-tongue/spread/spread-detail.png",
+        "bytes": 1355815,
+        "sha256": "6b2bb8d25f3bba935e817a96d92add44ec1c85574dff40ef6f164261338c8fa1"
+      },
+      {
+        "path": "Assets/ShipConcepts/stern-outlet-fit-r264/trials/glacier-tongue/spread/spread-views.ledger-record.json",
+        "bytes": 745,
+        "sha256": "9afe311d57df6a449f6d8e14cd6e36ff8643ed8e1ec9bdd517da95f36145492b"
+      }
+    ]
+  },
+  "drawing_receipt": {
+    "path": "Assets/ShipConcepts/stern-outlet-fit-r264/drawing.ledger-record.json",
+    "bytes": 929,
+    "sha256": "801ea510d7df2b6f6519808bdddfb7588e200fc4046dc87ca20624c059325aa4"
+  },
+  "boards_receipt": {
+    "path": "Assets/ShipConcepts/stern-outlet-fit-r264/boards.ledger-record.json",
+    "bytes": 2318,
+    "sha256": "fe446743a38375b8e2ffbc8305019d26f90bcaa36e83568e03b0ef23f672288f"
+  },
+  "recipes": [
+    {
+      "path": "scripts/ship-art-review/stern_landmark_art.py",
+      "bytes": 3291,
+      "sha256": "da2c4122838e1114dadfd11175e41971a0ff36ae44532975df2a4f589834f793"
+    },
+    {
+      "path": "scripts/ship-art-review/stern_outlet_study.py",
+      "bytes": 10058,
+      "sha256": "cda4a82cc76072adc292b4080b4af0d64b6a1eed7dd64e95b434bf1b24eaa225"
+    },
+    {
+      "path": "scripts/ship-art-review/stern_service_armor.py",
+      "bytes": 15553,
+      "sha256": "f82534e3220bfc134f3c9b48ebe84df945bfe1698ea13fe5c32e02e4cb001fdb"
+    },
+    {
+      "path": "scripts/ship-art-review/verify_stern_outlets.py",
+      "bytes": 9372,
+      "sha256": "0815dc91f2229f89fcd7ca05a8c6bf72a8280ad737da1f708c9e27858bc160e3"
+    },
+    {
+      "path": "scripts/ship-art-review/stern_camera_test.py",
+      "bytes": 3198,
+      "sha256": "e2953e544a5f93b2bfc827e28839fa9e8b6572b096c2180a6690f4602d128d82"
+    },
+    {
+      "path": "scripts/ship-art-review/stern_lamp_match.py",
+      "bytes": 5074,
+      "sha256": "6047143c35205ebe3e3e833ffaf16076989577c73c461a58533af81454493ecd"
+    },
+    {
+      "path": "scripts/ship-art-review/stern_outlet_evidence.py",
+      "bytes": 8084,
+      "sha256": "5ee0d9bbe258a766f5dc3699d0ee6331cd397c44ae5d2864799b154c3fa9209c"
+    }
+  ],
+  "browser_check": {
+    "path": "Assets/ShipConcepts/stern-outlet-fit-r264/viewer-check.json",
+    "bytes": 2152,
+    "sha256": "c8ebcd924391355a35b0a47a9919e041f03b3b796263c6430a12bdc52480bd8e"
+  }
+}

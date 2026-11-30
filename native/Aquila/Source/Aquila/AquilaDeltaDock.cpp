@@ -3,7 +3,7 @@
 void AAquilaBoardingBay::DeltaTerminal()
 {
     const FRotator Flat=FRotator::ZeroRotator;
-    const FColor Gold(255,203,134), Blue(153,223,247);
+    const FColor Gold(255,203,134);
     auto DeckLight = [this](FVector A, FVector B, EFinish Finish, double Width=.12)
     {
         Beam(A,B,Width,.035,Finish,false);
@@ -74,6 +74,16 @@ void AAquilaBoardingBay::DeltaTerminal()
     Lamp({7.,12.,4.6},Gold,1550,26);
     for (double X : {-10.,10.}) Lamp({X,-17,4.45},Gold,2300,30);
 
+    DeltaPassage();
+}
+
+void AAquilaBoardingBay::DeltaPassage()
+{
+    const FColor Gold(255,203,134), Blue(153,223,247);
+    auto DeckLight = [this](FVector A,FVector B,EFinish Finish,double Width=.12)
+    {
+        Beam(A,B,Width,.035,Finish,false);
+    };
     // Twin jambs and lintels provide real 2.8 by 3 m crew openings.
     Part({0,-52,-.38},{8.45,31.,.76},Ceramic);
     for (double Y : {-39.4,-45.4})

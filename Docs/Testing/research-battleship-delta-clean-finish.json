@@ -1,0 +1,258 @@
+{
+  "round": 270,
+  "local_date": "2026-11-29",
+  "local_credits": 0,
+  "blender": "5.3.0",
+  "viewer": "hull-review.html?ship=delta-tree&round=223&reference=clean-finish",
+  "close_up": "hull-review.html?ship=delta-tree&round=223&reference=clean-finish&view=working",
+  "parent_focus": "hull-review.html?ship=delta-tree&round=223&reference=courtyard-floors&view=working&focusRound=270",
+  "glacier_viewer": "hull-review.html?ship=glacier-tongue&round=216&reference=smooth-deck&pairRound=270",
+  "parent": {
+    "native": {
+      "path": "Assets/ShipConcepts/courtyard-review-r267/delta-tree.blend",
+      "bytes": 84344232,
+      "sha256": "e090f081f2c23cebb16647c231c0d1c4eb87c53188351efd11779aa44919c02a"
+    },
+    "exchange": {
+      "path": "Assets/ShipConcepts/courtyard-review-r267/delta-tree.glb",
+      "bytes": 55890260,
+      "sha256": "4d489659c258f12fd09540bada3ef96253878978b0c3902f523a41547b291585"
+    }
+  },
+  "glacier": {
+    "native": {
+      "path": "Assets/ShipConcepts/glacier-smooth-r269/final/glacier-tongue.blend",
+      "bytes": 90206355,
+      "sha256": "1c779497c71a81c1512dba1b21caed054e600e50a48831a4201ad5df89d96fd4"
+    },
+    "exchange": {
+      "path": "Assets/ShipConcepts/glacier-smooth-r269/final/glacier-tongue.glb",
+      "bytes": 58089736,
+      "sha256": "bf88062dec82b4d940b9d31bb1d0a66e8fbb9a083e671818b944ae675956172c"
+    }
+  },
+  "model": {
+    "native": {
+      "path": "Assets/ShipConcepts/delta-clean-finish-r270/final/delta-tree.blend",
+      "bytes": 38634002,
+      "sha256": "212eb3d50c4ff8550f5cd24721784a2f02b72ee6a3012ea15de2439ce35ae02b"
+    },
+    "exchange": {
+      "path": "Assets/ShipConcepts/delta-clean-finish-r270/final/delta-tree.glb",
+      "bytes": 35291552,
+      "sha256": "8139942c8a112ead46deef1dae9dfdc9ab54f7e6c3fefa29f4462689ff82b432"
+    }
+  },
+  "detail_camera": {
+    "path": "Assets/ShipConcepts/delta-clean-finish-r270/final/detail-view.json",
+    "bytes": 922,
+    "sha256": "bb499d9684628e1573eceb97bf2e7582a835e9160e9b2815c3ff39918347c147"
+  },
+  "layout": {
+    "path": "Assets/ShipConcepts/delta-clean-finish-r270/final/layout.json",
+    "bytes": 24522,
+    "sha256": "3c7f2bc825c4c6f2f298b3ecaa81334a88cefd927fdb2a9983dc3186e3cbda50"
+  },
+  "checks": {
+    "path": "Assets/ShipConcepts/delta-clean-finish-r270/final/finish-checks.json",
+    "bytes": 2901,
+    "sha256": "345b13afbc531df1ade166c871a77985dc73b88baa54ba19d898954383edb10d"
+  },
+  "reopened": {
+    "path": "Assets/ShipConcepts/delta-clean-finish-r270/final/reopened.json",
+    "bytes": 35788,
+    "sha256": "3917ed94aa05e66d1368f9e709d4e4cecd6c00e89a039cb29dd1816d21129d21"
+  },
+  "maps": {
+    "path": "Assets/ShipConcepts/delta-clean-finish-r270/maps/assignments.json",
+    "bytes": 2202,
+    "sha256": "e4a3ddcf57f9f7d5757140a791f567dd85f7f750be3e52672eeeca113426aa2e"
+  },
+  "references": [
+    {
+      "path": "Assets/ShipConcepts/sunburst-r144/58-delta-tree.png",
+      "bytes": 1647935,
+      "sha256": "6628ed15b22fbf2990729eb8417b9babcb66cc8ebcb5635dad57c8776efeeac3"
+    },
+    {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/delta-tree/top.png",
+      "bytes": 2021451,
+      "sha256": "fdc7c53c0c0588a4e72a48f27a8c0172f87fffb432de215372bfd421e9dbc666"
+    },
+    {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/delta-tree/stern.png",
+      "bytes": 1519467,
+      "sha256": "2b6e089446258ea2889ad8ea0145150922f8f6dd5c545ff4ce3c9bbda474937e"
+    },
+    {
+      "path": "Assets/ShipConcepts/modeling-references-r150/delta-tree/22-materials-lit.png",
+      "bytes": 1110521,
+      "sha256": "d719ec54483e22cf378994921400afdc6fbd35e35d0ce762812eb233adf4ec01"
+    }
+  ],
+  "whole": {
+    "path": "Assets/ShipConcepts/delta-clean-finish-r270/whole-comparison.webp",
+    "bytes": 145348,
+    "sha256": "80fa16c347ae7117d841f368216cbe5aa6ee8d797c4cc4b140faf7e346963052"
+  },
+  "details": {
+    "path": "Assets/ShipConcepts/delta-clean-finish-r270/finish-comparison.webp",
+    "bytes": 331322,
+    "sha256": "567d14b6983417d3086de4c01ac5f1e9a0f993534cac6e81dccaa1eded3612a0"
+  },
+  "lighting": {
+    "path": "Assets/ShipConcepts/delta-clean-finish-r270/light-comparison.webp",
+    "bytes": 255882,
+    "sha256": "740f0bc6bf4450b690bb923c96475c43cbb5f6af8168b2576e940d0012e815e0"
+  },
+  "gallery": {
+    "path": "Assets/ShipConcepts/delta-clean-finish-r270/gallery.webp",
+    "bytes": 101134,
+    "sha256": "82e98fed1823ddab61f5d48c6ab49c83a367d2ab8bdb90f4a33d7a2a339a98c4"
+  },
+  "source_detail": {
+    "path": "Assets/ShipConcepts/delta-clean-finish-r270/earlier-close.webp",
+    "bytes": 151654,
+    "sha256": "357da5ce6c8cd782e35ac93957613eb1c9c755ac573f31f6ecfb2f7d72cda752"
+  },
+  "views": {
+    "painting": [
+      {
+        "path": "Assets/ShipConcepts/delta-clean-finish-r270/before/painting.png",
+        "bytes": 907223,
+        "sha256": "47743bd6c54d0d1283b9bd0699894a1ef059ca407285827ddc541de14412f79d"
+      },
+      {
+        "path": "Assets/ShipConcepts/delta-clean-finish-r270/final/painting.png",
+        "bytes": 882715,
+        "sha256": "ec8755eee8a3cdc1e1c74c82257a238f071fb7d429ae43efbb399dfd39e3c7c1"
+      }
+    ],
+    "close": [
+      {
+        "path": "Assets/ShipConcepts/delta-clean-finish-r270/before/close.png",
+        "bytes": 1123494,
+        "sha256": "bb68f050517009236b133935691379d39c5e17caec856416d9305847b349f415"
+      },
+      {
+        "path": "Assets/ShipConcepts/delta-clean-finish-r270/final/close.png",
+        "bytes": 996711,
+        "sha256": "35d466aba08e48b2f9e8f4a4ced66c8662dd00f4178d561499d2abdef1962867"
+      }
+    ],
+    "turned": [
+      {
+        "path": "Assets/ShipConcepts/delta-clean-finish-r270/before/turned.png",
+        "bytes": 1124336,
+        "sha256": "c14bbce9b7ece35734a2efbbebe6d5c64def6d855dfd386a4e70e4444392c795"
+      },
+      {
+        "path": "Assets/ShipConcepts/delta-clean-finish-r270/final/turned.png",
+        "bytes": 980621,
+        "sha256": "d0452c3af51fde184946269c7e168e8ad53116b73be285c9073264019f4e83fa"
+      }
+    ],
+    "starboard": [
+      {
+        "path": "Assets/ShipConcepts/delta-clean-finish-r270/before/starboard.png",
+        "bytes": 1339352,
+        "sha256": "cc34de1f8670879d571766b8314b39173abf34af16f6872a07f1c11722a2a896"
+      },
+      {
+        "path": "Assets/ShipConcepts/delta-clean-finish-r270/final/starboard.png",
+        "bytes": 1156817,
+        "sha256": "73fc43da412f0092ac70b743922c138b1b664da2c05132ec350583f6df91f465"
+      }
+    ],
+    "engines": [
+      {
+        "path": "Assets/ShipConcepts/delta-clean-finish-r270/before/engines.png",
+        "bytes": 1202944,
+        "sha256": "cae795d88043d2cc260ad9927384f28e49f11b4cce0db6b757407deddf9aeefe"
+      },
+      {
+        "path": "Assets/ShipConcepts/delta-clean-finish-r270/final/engines.png",
+        "bytes": 1159884,
+        "sha256": "c6c187aebf984229ac34f09fb728441ca97c151f2947b7d11d05298159d9bcba"
+      }
+    ],
+    "top": [
+      {
+        "path": "Assets/ShipConcepts/delta-clean-finish-r270/before/top.png",
+        "bytes": 1879471,
+        "sha256": "f1315ec3cfa1307de1deb0a2b778e731235193c2d076a631de56c30d9fc99248"
+      },
+      {
+        "path": "Assets/ShipConcepts/delta-clean-finish-r270/final/top.png",
+        "bytes": 1695388,
+        "sha256": "89744befd932dba9793f84da2e4ea95d3206e6d4fa1aea07be277cf73931b336"
+      }
+    ],
+    "underside": [
+      {
+        "path": "Assets/ShipConcepts/delta-clean-finish-r270/before/underside.png",
+        "bytes": 783593,
+        "sha256": "dd48c818da5bc02370c3672cece05843b8cbf4f298f68ca7d6da42aa8d83438b"
+      },
+      {
+        "path": "Assets/ShipConcepts/delta-clean-finish-r270/final/underside.png",
+        "bytes": 772779,
+        "sha256": "9a1b3df68ad950ec6f2df43dee61e43ae4f43eaa4c1a843ec973b4433273316e"
+      }
+    ]
+  },
+  "receipts": [
+    {
+      "path": "Assets/ShipConcepts/delta-clean-finish-r270/review-boards.ledger-record.json",
+      "bytes": 1552,
+      "sha256": "5f964fbaf594ebeab85569e4c6e07afe4db0ce571906d1f8d23b2c6809579902"
+    },
+    {
+      "path": "Assets/ShipConcepts/delta-clean-finish-r270/maps/clean-finishes.ledger-record.json",
+      "bytes": 6807,
+      "sha256": "f5fd679f946ea8bb7624bbe22d2e20609644b9953b451b1a2c1cd4bd9272436b"
+    },
+    {
+      "path": "Assets/ShipConcepts/delta-clean-finish-r270/before/views-painting-close-turned-starboard-engines-underside-top.ledger-record.json",
+      "bytes": 1077,
+      "sha256": "1b8fbf644758df3b5497f9b3e1ebb23d0699cf27ee4ea598936e875977ad64e4"
+    },
+    {
+      "path": "Assets/ShipConcepts/delta-clean-finish-r270/final/clean-model.ledger-record.json",
+      "bytes": 5223,
+      "sha256": "c4414ed278829e93a2d781fb1e99fc90441f2065f9baa9defcd1dd9b6e3d1735"
+    },
+    {
+      "path": "Assets/ShipConcepts/delta-clean-finish-r270/final/views-painting-close-turned-starboard-engines-underside-top.ledger-record.json",
+      "bytes": 1049,
+      "sha256": "1829bc0903d064d4f3781a9b3a4428fac7daeb086211492fed841f14b6a3a618"
+    }
+  ],
+  "recipes": [
+    {
+      "path": "scripts/ship-art-review/delta_clean_maps.py",
+      "bytes": 13261,
+      "sha256": "342f453b7e5f601ce4f9242fb71da36beba24d85b3c398bf2801a9c69fa758e8"
+    },
+    {
+      "path": "scripts/ship-art-review/delta_clean_finish.py",
+      "bytes": 10145,
+      "sha256": "35a369807f95668da61b3a9187225511081bdb37944592e68f84f741b93de3ee"
+    },
+    {
+      "path": "scripts/ship-art-review/verify_delta_clean_finish.py",
+      "bytes": 2369,
+      "sha256": "e7e38211e68914668cd798823d2c1e5ba73963a31832a7d6f2f6864761893af1"
+    },
+    {
+      "path": "scripts/ship-art-review/delta_clean_evidence.py",
+      "bytes": 10010,
+      "sha256": "bc7070c568c992ad2deb91647716b52320e04cc44e0a53011333b3b2a28d0090"
+    }
+  ],
+  "viewer_check": {
+    "path": "Assets/ShipConcepts/delta-clean-finish-r270/viewer-check.json",
+    "bytes": 1303,
+    "sha256": "a7c5df3277ad784fcf2392c1d30bf238d47d2013453f00b1f162436096352d46"
+  }
+}

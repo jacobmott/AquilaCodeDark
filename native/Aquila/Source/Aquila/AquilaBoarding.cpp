@@ -1,4 +1,5 @@
 #include "AquilaBoarding.h"
+#include "Camera/PlayerCameraManager.h"
 #include "AquilaBoardingBay.h"
 #include "AquilaBridgeLayout.h"
 #include "AquilaFlightPawn.h"
@@ -13,9 +14,11 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "Framework/Application/SlateApplication.h"
+#include "Misc/App.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 #include "TimerManager.h"
+#include "Widgets/SWindow.h"
 
 namespace
 {
@@ -28,6 +31,9 @@ constexpr double ExteriorLook = .35 * BoardingMouseMultiplier;
 AAquilaBoardingWalker::AAquilaBoardingWalker()
 {
     bManualBridge=FParse::Param(FCommandLine::Get(),TEXT("AquilaManualBridge"));
+    bOffscreen=FApp::IsUnattended() && FParse::Param(FCommandLine::Get(),TEXT("AquilaHangar"))
+        && FParse::Param(FCommandLine::Get(),TEXT("RenderOffscreen"));
+    bReviewCameraInput=bOffscreen && FParse::Param(FCommandLine::Get(),TEXT("AquilaReviewCameraInput"));
     PrimaryActorTick.bCanEverTick = true;
     GetCapsuleComponent()->InitCapsuleSize(34,90);
     BaseEyeHeight = 74;
@@ -55,6 +61,9 @@ void AAquilaBoardingWalker::BeginPlay()
 }
 
 bool AAquilaBoardingWalker::IsDeltaTree() const { return Bay && Bay->IsDeltaTree(); }
+bool AAquilaBoardingWalker::UsesReviewedExterior() const { return Bay && Bay->UsesReviewedExterior(); }
+bool AAquilaBoardingWalker::HasHangar() const { return Bay && Bay->HasHangar(); }
+bool AAquilaBoardingWalker::HasSurveyFlight() const { return Bay && Bay->HasSurveyFlight(); }
 
 void AAquilaBoardingWalker::BoardShip(bool bDelta)
 {
@@ -72,9 +81,12 @@ void AAquilaBoardingWalker::BoardShip(bool bDelta)
     Next->FinishSpawning(FTransform::Identity);
     Bay=Next;
     ResetRamp();
-    bExterior=bKeepOrbit;
+    bExterior=bKeepOrbit && !HasHangar();
     SetOrbitFrame(bKeepOrbit && bKeepBerth);
-    if (bStartAtBridge && bDelta) StartAtBridgeWindow();
+    if (bStartAtBridge && bDelta && !HasHangar()) StartAtBridgeWindow();
+    if (HasHangar() && GetWorld()->GetGameViewport())
+        if (const auto Window=GetWorld()->GetGameViewport()->GetWindow())
+            Window->SetTitle(FText::FromString(HasSurveyFlight() ? TEXT("Aquila - Spectator Camera") : TEXT("Aquila - Carrier Hangars")));
     bStartAtBridge=false;
     UE_LOG(LogTemp, Display, TEXT("%s boarding test ready. Hull %d m."),bDelta?TEXT("Delta Tree"):TEXT("Glacier Tongue"),HullLengthMetres());
 }
@@ -98,9 +110,12 @@ void AAquilaBoardingWalker::SetupPlayerInputComponent(UInputComponent* Input)
     }
     Input->BindKey(EKeys::Tab, IE_Pressed, this, &AAquilaBoardingWalker::ToggleExterior);
     Input->BindKey(EKeys::V, IE_Pressed, this, &AAquilaBoardingWalker::FocusExterior);
+    Input->BindKey(EKeys::C, IE_Pressed, this, &AAquilaBoardingWalker::CenterCamera);
+    Input->BindKey(EKeys::G, IE_Pressed, this, &AAquilaBoardingWalker::ToggleSpectator);
+    Input->BindKey(EKeys::Home, IE_Pressed, this, &AAquilaBoardingWalker::FollowPeregrine);
     Input->BindKey(EKeys::B, IE_Pressed, this, &AAquilaBoardingWalker::SwitchHullSize);
     Input->BindKey(EKeys::N, IE_Pressed, this, &AAquilaBoardingWalker::SwitchShip);
-    Input->BindKey(EKeys::R, IE_Pressed, this, &AAquilaBoardingWalker::ResetRamp);
+    Input->BindKey(EKeys::R, IE_Pressed, this, &AAquilaBoardingWalker::RestartBoarding);
     Input->BindKey(EKeys::F, IE_Pressed, this, &AAquilaBoardingWalker::UseLift);
     if (bManualBridge)
     {
@@ -110,6 +125,11 @@ void AAquilaBoardingWalker::SetupPlayerInputComponent(UInputComponent* Input)
     Input->BindKey(EKeys::Escape, IE_Pressed, this, &AAquilaBoardingWalker::MainMenu);
     Input->BindKey(EKeys::MouseScrollUp, IE_Pressed, this, &AAquilaBoardingWalker::ZoomIn);
     Input->BindKey(EKeys::MouseScrollDown, IE_Pressed, this, &AAquilaBoardingWalker::ZoomOut);
+}
+
+void AAquilaBoardingWalker::RestartBoarding()
+{
+    if (!SpectatorLook) ResetRamp();
 }
 
 void AAquilaBoardingWalker::ResetRamp()
@@ -123,11 +143,54 @@ void AAquilaBoardingWalker::ResetRamp()
     if (IsDeltaTree())
     {
         Bay->SetLift(0,false);
-        if (bManualBridge) Bay->ResetTraining();
+        if (bManualBridge && !HasHangar()) Bay->ResetTraining();
     }
     GetCharacterMovement()->StopMovementImmediately();
+    if (HasHangar())
+    {
+        bAboardShuttle=bHangarOverview=false;
+        bCockpit=false;
+        if (HasSurveyFlight()) ResetSurveyCameras();
+        Bay->ResetHangar();
+        SetShuttleSeat(HasSurveyFlight() || Bay->IsPiloting());
+        return;
+    }
     SetActorLocationAndRotation(FVector(0,2730,294), FRotator(0,-90,0), false, nullptr, ETeleportType::TeleportPhysics);
     if (Controller) Controller->SetControlRotation(FRotator(0,-90,0));
+}
+
+void AAquilaBoardingWalker::SyncHangarPilot()
+{
+    SetShuttleSeat(HasSurveyFlight() ? bAboardShuttle : Bay->IsPiloting());
+}
+
+void AAquilaBoardingWalker::SetShuttleSeat(bool bAboard)
+{
+    if (bAboard)
+    {
+        if (!bAboardShuttle)
+        {
+            bHangarOverview=false;
+            if (HasSurveyFlight()) SurveyView=ESurveyView::Personal;
+            SetBase(static_cast<FMovementBaseInterfaceData*>(nullptr));
+            GetCharacterMovement()->StopMovementImmediately();
+            GetCharacterMovement()->DisableMovement();
+            SetActorEnableCollision(false);
+            bAboardShuttle=true;
+        }
+        SetActorLocation(HasSurveyFlight() ? Bay->SurveySeatPosition() : Bay->FlightPosition(),false,nullptr,ETeleportType::TeleportPhysics);
+    }
+    else if (bAboardShuttle)
+    {
+        bAboardShuttle=false;
+        SurveyView=ESurveyView::Personal;
+        const auto Ramp=HasSurveyFlight() ? Bay->SurveyBoardingPoint() : Bay->RampStart();
+        if (HasSurveyFlight()) DeckLook=Ramp.Rotator();
+        SetActorLocationAndRotation(Ramp.GetLocation(),Ramp.GetRotation(),false,nullptr,ETeleportType::TeleportPhysics);
+        SetActorEnableCollision(true);
+        GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+        if (Controller) Controller->SetControlRotation(Ramp.Rotator());
+    }
 }
 
 void AAquilaBoardingWalker::StartAtBridgeWindow()
@@ -138,6 +201,7 @@ void AAquilaBoardingWalker::StartAtBridgeWindow()
     bArrived=bCrossedLock=true;
     const FVector Footing=(Station-Fore*2.6+FVector(0,0,.94))*100.;
     const FRotator Facing(0,BowYaw+2.,0);
+    if (HasSurveyFlight()) DeckLook=Facing;
     SetActorLocationAndRotation(Footing,Facing,false,nullptr,ETeleportType::TeleportPhysics);
     if (Controller) Controller->SetControlRotation(Facing);
     UE_LOG(LogTemp,Display,TEXT("Delta Tree walk starts at the bridge window."));
@@ -145,8 +209,16 @@ void AAquilaBoardingWalker::StartAtBridgeWindow()
 
 void AAquilaBoardingWalker::ToggleExterior()
 {
+    if (SpectatorLook)
+    {
+        LeaveSpectator();
+        bExterior=true;
+        SetOrbitFrame(false);
+        return;
+    }
     if (bRiding) return;
-    if (!bExterior && IsDeltaTree())
+    bHangarOverview=false;
+    if (!bExterior && IsDeltaTree() && !HasSurveyFlight())
     {
         const bool bFrameDrone=bManualBridge ? AtTactical() : IsWatchingBridge();
         if (bFrameDrone)
@@ -169,7 +241,7 @@ int32 AAquilaBoardingWalker::HullLengthMetres() const
 
 void AAquilaBoardingWalker::SwitchHullSize()
 {
-    if (!Bay || IsDeltaTree()) return;
+    if (!Bay || IsDeltaTree() || UsesReviewedExterior()) return;
     const FVector Position = GetActorLocation();
     const FVector2D OnDeck(Position.X / 100., Position.Y / 100.);
     const double FootHeight = Position.Z - GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
@@ -193,6 +265,15 @@ void AAquilaBoardingWalker::SwitchHullSize()
 }
 void AAquilaBoardingWalker::FocusExterior()
 {
+    if (SpectatorLook) { FollowPeregrine(); return; }
+    if (HasSurveyFlight() && !bExterior) { CycleSurveyView(); return; }
+    if (!bExterior && bAboardShuttle) { bCockpit=!bCockpit; return; }
+    if (!bExterior && HasHangar() && Bay->OnHangarDeck(GetActorLocation()))
+    {
+        bHangarOverview=!bHangarOverview;
+        GetCharacterMovement()->StopMovementImmediately();
+        return;
+    }
     if (!bExterior) return;
     SetOrbitFrame(!bDroneView && !bDockFocus);
 }
@@ -200,6 +281,11 @@ void AAquilaBoardingWalker::SetOrbitFrame(bool bBerth)
 {
     bDroneView=false;
     bDockFocus=bBerth;
+    if (UsesReviewedExterior() && !bBerth)
+    {
+        OrbitYaw=68; OrbitPitch=19; OrbitRadius=55000.;
+        return;
+    }
     if (IsDeltaTree())
     {
         OrbitYaw=bBerth ? 35 : 23;
@@ -211,8 +297,8 @@ void AAquilaBoardingWalker::SetOrbitFrame(bool bBerth)
     OrbitPitch=bBerth ? 8 : -7;
     OrbitRadius=bBerth ? 12300 : 47000;
 }
-void AAquilaBoardingWalker::ZoomIn() { if (bExterior) OrbitRadius = FMath::Max(bDroneView ? 2300. : bDockFocus ? 4500. : 15500., OrbitRadius / 1.15); }
-void AAquilaBoardingWalker::ZoomOut() { if (bExterior) OrbitRadius = FMath::Min(105000., OrbitRadius * 1.15); }
+void AAquilaBoardingWalker::ZoomIn() { ZoomCamera(1./1.15); }
+void AAquilaBoardingWalker::ZoomOut() { ZoomCamera(1.15); }
 void AAquilaBoardingWalker::MainMenu()
 {
     if (auto* Viewport = GetWorld()->GetGameViewport())
@@ -225,7 +311,7 @@ void AAquilaBoardingWalker::Tick(float Seconds)
     Super::Tick(Seconds);
     auto* PC = Cast<APlayerController>(Controller);
     if (!PC) return;
-    if (!bCaptured)
+    if (!bCaptured && !bOffscreen && !SpectatorLook)
     {
         bCaptured = true;
         PC->SetInputMode(FInputModeGameOnly());
@@ -235,7 +321,19 @@ void AAquilaBoardingWalker::Tick(float Seconds)
         if (FSlateApplication::IsInitialized()) FSlateApplication::Get().SetUserFocusToGameViewport(0);
     }
     float DX = 0, DY = 0;
-    PC->GetInputMouseDelta(DX,DY);
+    const bool ReadLook=!bOffscreen || bReviewCameraInput;
+    if (ReadLook) PC->GetInputMouseDelta(DX,DY);
+    if (HasHangar())
+    {
+        const bool Manual=!HasSurveyFlight() && !bExterior && !bOffscreen;
+        const double Forward=Manual ? int32(PC->IsInputKeyDown(EKeys::W))-int32(PC->IsInputKeyDown(EKeys::S)) : 0.;
+        const double Right=Manual ? int32(PC->IsInputKeyDown(EKeys::D))-int32(PC->IsInputKeyDown(EKeys::A)) : 0.;
+        Bay->UpdateHangar(Seconds,Forward,Right,GetActorLocation(),bAboardShuttle);
+        SyncHangarPilot();
+        if (SpectatorLook && bRiding) UpdateLift(Seconds);
+        if (HasSurveyFlight() && ReadSurveyTurn(*PC,ReadLook?Seconds:0.,DX,DY)) return;
+        if ((bAboardShuttle || bHangarOverview) && !bExterior) return;
+    }
     if (bExterior)
     {
         OrbitYaw -= DX * ExteriorLook;
@@ -243,13 +341,23 @@ void AAquilaBoardingWalker::Tick(float Seconds)
         return;
     }
     auto Look = PC->GetControlRotation();
-    Look.Yaw += DX * OnFootLook;
-    Look.Pitch = FMath::Clamp(FRotator::NormalizeAxis(Look.Pitch) + DY * OnFootLook, -84., 84.);
+    if (HasSurveyFlight())
+    {
+        Look=FRotator(0.,DeckLook.Yaw,0.);
+    }
+    else
+    {
+        Look.Yaw += DX * OnFootLook;
+        Look.Pitch = FMath::Clamp(FRotator::NormalizeAxis(Look.Pitch) + DY * OnFootLook, -84., 84.);
+    }
     PC->SetControlRotation(Look);
     if (bRiding) { UpdateLift(Seconds); return; }
     const FRotationMatrix Frame(FRotator(0, Look.Yaw, 0));
-    AddMovementInput(Frame.GetUnitAxis(EAxis::X), int32(PC->IsInputKeyDown(EKeys::W))-int32(PC->IsInputKeyDown(EKeys::S)));
-    AddMovementInput(Frame.GetUnitAxis(EAxis::Y), int32(PC->IsInputKeyDown(EKeys::D))-int32(PC->IsInputKeyDown(EKeys::A)));
+    if (!bOffscreen)
+    {
+        AddMovementInput(Frame.GetUnitAxis(EAxis::X), int32(PC->IsInputKeyDown(EKeys::W))-int32(PC->IsInputKeyDown(EKeys::S)));
+        AddMovementInput(Frame.GetUnitAxis(EAxis::Y), int32(PC->IsInputKeyDown(EKeys::D))-int32(PC->IsInputKeyDown(EKeys::A)));
+    }
     if (DuelHost) return;
     const FVector P = GetActorLocation();
     if (P.Z < -800) { ResetRamp(); return; }
@@ -271,31 +379,64 @@ void AAquilaBoardingWalker::ReturnToDuel()
 
 void AAquilaBoardingWalker::CalcCamera(float Seconds, FMinimalViewInfo& View)
 {
+    if (SpectatorLook)
+    {
+        View.Location=SpectatorEye;
+        View.Rotation=SpectatorRotation;
+        View.FOV=SpectatorFov;
+        return;
+    }
+    if (HasSurveyFlight() && !bExterior && CalcSurveyCamera(View)) return;
+    if (bAboardShuttle && Bay && !bExterior)
+    {
+        Bay->FlightCamera(View,bCockpit);
+        return;
+    }
+    if (bHangarOverview && Bay)
+    {
+        Bay->HangarOverview(View);
+        return;
+    }
     if (!bExterior)
     {
         Super::CalcCamera(Seconds, View);
-        View.FOV = 82;
+        if (HasSurveyFlight()) View.Rotation=DeckLook;
+        View.FOV = HasSurveyFlight() ? DeckFov : 82.;
         return;
     }
-    const FVector Offset = FRotator(OrbitPitch,OrbitYaw,0).Vector() * OrbitRadius;
+    const FRotator Aim(-OrbitPitch,OrbitYaw+180.,0.);
+    const FVector Offset=-Aim.Vector()*OrbitRadius;
     if (bDroneView)
     {
         View.Location=AquilaBridge::Drone*100.+Offset;
-        View.Rotation=(-Offset).Rotation();
+        View.Rotation=Aim;
         View.FOV=58.;
         return;
     }
     const double FramingScale = !bDockFocus && Bay ? Bay->HullScale() : 1.;
     FVector Center = bDockFocus ? FVector(0,5400,780) : FVector(0,0,5400)*FramingScale;
     if (IsDeltaTree()) Center = bDockFocus ? FVector(0,1200,500) : Bay->HullViewCenter();
+    else if (UsesReviewedExterior() && !bDockFocus) Center = Bay->HullViewCenter();
+    if (HasHangar() && bDockFocus) Center=FVector(0,Bay->HangarDoorY(),15.)*100.;
     View.Location = Center + Offset*FramingScale;
-    View.Rotation = (-Offset).Rotation();
+    View.Rotation=Aim;
     View.FOV = 70;
 }
 
 FString AAquilaBoardingWalker::LocationName() const
 {
     const double Y = GetActorLocation().Y;
+    if (HasHangar())
+    {
+        if (SpectatorLook) return TEXT("Spectator  /  Free flight");
+        if (bHangarOverview) return TEXT("Lower hangar  /  Deck overview");
+        if (bExterior) return bDockFocus ? TEXT("Side hangar doors") : IsDeltaTree() ? TEXT("Delta Tree exterior") : TEXT("Glacier Tongue exterior");
+        if (HasSurveyFlight() && SurveyView==ESurveyView::Hangar) return TEXT("Lower hangar  /  Overlook");
+        if (HasSurveyFlight() && SurveyView==ESurveyView::Shuttle) return Bay->SurveyShipName(ParkedCameraTarget)+TEXT("  /  Orbit camera");
+        if (bAboardShuttle && HasSurveyFlight()) return TEXT("Peregrine  /  Window seat");
+        if (bAboardShuttle) return Y>Bay->HangarDoorY()*100. ? TEXT("Peregrine  /  Port approach") : TEXT("Peregrine  /  Lower hangar");
+        if (Bay->OnHangarDeck(GetActorLocation())) return TEXT("Lower hangar  /  Flight deck");
+    }
     if (IsDeltaTree())
     {
         if (IsDroneView()) return TEXT("Training drone exterior");
@@ -326,6 +467,15 @@ bool AAquilaBoardingWalker::InLift() const
 
 void AAquilaBoardingWalker::UseLift()
 {
+    if (SpectatorLook || ParkedCameraTarget) return;
+    if (!bExterior && !bRiding && HasSurveyFlight() && Bay->IsShuttleParked() &&
+        (bAboardShuttle || Bay->CanBoardSurvey(GetActorLocation())))
+    {
+        SetShuttleSeat(!bAboardShuttle);
+        return;
+    }
+    if (bHangarOverview || (HasSurveyFlight() && (bAboardShuttle || SurveyView!=ESurveyView::Personal))) return;
+    if (!bExterior && !bRiding && HasHangar() && Bay->UseHangar(GetActorLocation())) { SyncHangarPilot(); return; }
     if (bExterior || bRiding || !InLift()) return;
     bGoingUp=LiftProgress==0;
     RiderOffset=GetActorLocation()-AquilaBridge::CarPosition(LiftProgress)*100.;
@@ -383,6 +533,13 @@ int32 AAquilaBoardingWalker::ShieldReading() const { return IsDeltaTree() ? Bay-
 
 FString AAquilaBoardingWalker::BoardingHint() const
 {
+    if (SpectatorLook) return TEXT("Click a ship to follow    /    Home  Peregrine    /    Tab  Carrier    /    G  Previous view");
+    if (ParkedCameraTarget && !bExterior) return TEXT("Parked in the lower hangar    /    Home  Follow Peregrine    /    V  Return to your spot");
+    if (HasSurveyFlight() && !bExterior && (bAboardShuttle || SurveyView!=ESurveyView::Personal || Bay->OnHangarDeck(GetActorLocation())))
+        return Bay->SurveyHint(GetActorLocation(),bAboardShuttle);
+    if (bHangarOverview) return TEXT("Carrier hangar    /    Survey, escort and support craft       V  Return to deck");
+    if (HasHangar() && !bExterior && (bAboardShuttle || Bay->OnHangarDeck(GetActorLocation())))
+        return Bay->HangarHint(GetActorLocation());
     if (!IsDeltaTree()) return !bExterior && bArrived ? TEXT("Boarding route complete") : TEXT("");
     if (IsWatchingBridge()) return FString();
     if (IsDroneView()) return TEXT("Tab   Return to tactical station");
@@ -403,7 +560,7 @@ void AAquilaBoardingHUD::DrawHUD()
 {
     Super::DrawHUD();
     auto* Walker = PlayerOwner ? Cast<AAquilaBoardingWalker>(PlayerOwner->GetPawn()) : nullptr;
-    if (!Walker || !Canvas || Walker->IsWatchingBridge()) return;
+    if (!Walker || !Canvas || (Walker->IsWatchingBridge() && !Walker->HasSurveyFlight())) return;
     const float S = FMath::Clamp(Canvas->ClipX / 1440.f, .75f, 1.5f);
     const FLinearColor Cyan(.44f,.88f,.94f), Ink(.012f,.025f,.038f,.86f);
     DrawRect(Ink,20*S,20*S,256*S,58*S);
@@ -412,8 +569,23 @@ void AAquilaBoardingHUD::DrawHUD()
         + FText::AsNumber(Walker->HullLengthMetres()).ToString() + TEXT(" m");
     DrawText(ShipLabel, Cyan,34*S,25*S,GEngine->GetSmallFont(),1.05f*S);
     DrawText(Walker->LocationName(), FLinearColor::White,34*S,44*S,GEngine->GetMediumFont(),1.15f*S);
-    FString Help=Walker->IsDeltaTree()?TEXT("N  Glacier Tongue     "):TEXT("N  Delta Tree     B  compare sizes     ");
-    Help+=Walker->IsOutside() ? TEXT("Mouse  orbit     Wheel  zoom     V  ship / berth     Tab  aboard     Esc  menu") :
+    const FString Range=PlayerOwner->PlayerCameraManager ? Walker->SurveyRangeLabel(PlayerOwner->PlayerCameraManager->GetCameraLocation()) : FString();
+    if (!Range.IsEmpty())
+    {
+        float W,H;
+        GetTextSize(Range,W,H,GEngine->GetSmallFont(),1.05f*S);
+        DrawRect(Ink,Canvas->ClipX-W-44*S,20*S,W+24*S,30*S);
+        DrawText(Range,Cyan,Canvas->ClipX-W-32*S,25*S,GEngine->GetSmallFont(),1.05f*S);
+    }
+    FString Help=Walker->IsDeltaTree()?TEXT("N  Glacier Tongue     "):TEXT("N  Delta Tree     ");
+    if (!Walker->IsDeltaTree() && !Walker->UsesReviewedExterior()) Help+=TEXT("B  compare sizes     ");
+    if (Walker->HasSurveyFlight())
+        Help+=Walker->SurveyCameraControls();
+    else if (Walker->IsFlyingShuttle() && !Walker->IsOutside())
+        Help+=TEXT("W/S  thrust     A/D  strafe     V  camera     Tab  exterior     R  restart");
+    else if (Walker->HasHangar() && !Walker->IsOutside())
+        Help+=TEXT("WASD  walk     Mouse  look     F  interact     V  hangar view     Tab  exterior     R  restart");
+    else Help+=Walker->IsOutside() ? TEXT("Mouse  orbit     Wheel  zoom     V  ship / berth     Tab  aboard     Esc  menu") :
         TEXT("WASD  walk     Mouse  look     Tab  exterior     R  ramp     Esc  menu");
     float HelpWidth,HelpHeight;
     GetTextSize(Help,HelpWidth,HelpHeight,GEngine->GetSmallFont(),1.02f*S);

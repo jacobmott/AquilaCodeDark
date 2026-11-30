@@ -1,0 +1,216 @@
+#include "AquilaBoardingBay.h"
+#include "AquilaCarrierLayout.h"
+#include "Camera/CameraTypes.h"
+#include "Components/PrimitiveComponent.h"
+#include "Engine/World.h"
+
+namespace
+{
+constexpr double ManeuverDuration=2.5;
+// Peregrine is 64 m across the wings, 68 m long and 16 m tall with its ramp stowed.
+const FVector HullExtent(3200.,3400.,800.);
+}
+
+FCollisionQueryParams AAquilaBoardingBay::FlightQuery(const USceneComponent* IgnoreCraft) const
+{
+    FCollisionQueryParams Query(SCENE_QUERY_STAT(HangarFlight),true,GetOwner());
+    TArray<USceneComponent*> ShuttleParts;
+    (IgnoreCraft ? IgnoreCraft : ShuttleFrame.Get())->GetChildrenComponents(true,ShuttleParts);
+    for (const auto* Child : ShuttleParts)
+        if (const auto* Primitive=Cast<UPrimitiveComponent>(Child)) Query.AddIgnoredComponent(Primitive);
+    return Query;
+}
+
+void AAquilaBoardingBay::ResetHangar()
+{
+    Craft=bAutomaticFlight ? FVector(0,HangarDoorY()-StandDepth,0.) : FVector(0,HangarDoorY()+125.,Hover);
+    CraftYaw=180.;
+    Flight=bAutomaticFlight ? EFlight::Parked : EFlight::Flying;
+    SurveyLeg=ESurveyLeg::Boarding;
+    SurveyClock=SurveySpeed=BuoyRange=0.;
+    SurveyTrips=0;
+    bWaitingForWalker=false;
+    DoorOpening=DoorDelay=ManeuverTime=0.;
+    bDoorRequested=bCrossing=bOutbound=false;
+    PoseDoor();
+    PoseShuttle(bAutomaticFlight ? 1. : 0.);
+}
+
+void AAquilaBoardingBay::PoseShuttle(double Ramp)
+{
+    const FRotator Facing(0,CraftYaw,0);
+    ShuttleFrame->SetRelativeLocationAndRotation(Craft*100.-Facing.RotateVector(FVector(0,6100,0)),Facing);
+    ShuttleRamp->SetRelativeLocation(FVector(0,1200,220)*(1.-Ramp));
+}
+
+bool AAquilaBoardingBay::MoveShuttle(FVector Destination)
+{
+    if (Destination.Equals(Craft,.00001)) return true;
+    const FQuat Facing=FRotator(0,CraftYaw,0).Quaternion();
+    const FVector Center(0,0,806.);
+    FHitResult Hit;
+    const bool Blocked=GetWorld()->SweepSingleByChannel(Hit,Craft*100.+Center,Destination*100.+Center,Facing,
+        ECC_Visibility,FCollisionShape::MakeBox(HullExtent),FlightQuery());
+    const double Fraction=Blocked ? FMath::Max(0.,static_cast<double>(Hit.Time)-.015) : 1.;
+    Craft=FMath::Lerp(Craft,Destination,Fraction);
+    PoseShuttle();
+    return !Blocked;
+}
+
+bool AAquilaBoardingBay::AtStand() const
+{
+    return FMath::Abs(Craft.X)<9. && FMath::Abs(Craft.Y-HangarDoorY()+StandDepth)<9.;
+}
+
+FTransform AAquilaBoardingBay::RampStart() const
+{
+    return FTransform(FRotator(0,CraftYaw-90.,0),ShuttleFrame->GetComponentTransform().TransformPosition({0,2730,294}));
+}
+
+bool AAquilaBoardingBay::UseHangar(FVector WalkerLocation)
+{
+    if (bAutomaticFlight) return false;
+    if (Flight==EFlight::Parked)
+    {
+        const auto Local=ShuttleFrame->GetComponentTransform().InverseTransformPosition(WalkerLocation)/100.;
+        if (FMath::Abs(Local.X)>5. || Local.Y<11. || Local.Y>35. || Local.Z>7.) return false;
+        StartManeuver(EFlight::TakingOff);
+        return true;
+    }
+    if (Flight!=EFlight::Flying) return true;
+    if (AtStand() && !bOutbound)
+    {
+        StartManeuver(EFlight::Landing);
+    }
+    else if (!bCrossing) bDoorRequested=!bDoorRequested;
+    return true;
+}
+
+void AAquilaBoardingBay::StartManeuver(EFlight Next)
+{
+    Flight=Next;
+    LiftStart=Craft;
+    ManeuverTime=0.;
+}
+
+void AAquilaBoardingBay::UpdateHangar(double Seconds,double Forward,double Right,FVector WalkerLocation,bool bSeated)
+{
+    Seconds=FMath::Min(Seconds,.12);
+    if (bAutomaticFlight)
+    {
+        ScheduleSurvey(Seconds,WalkerLocation,bSeated);
+        Forward=Flight==EFlight::Flying && SurveyLeg!=ESurveyLeg::Sampling ? 1. : 0.;
+        Right=0.;
+    }
+    const double Distance=Craft.Y-HangarDoorY();
+    const bool InThreshold=FMath::Abs(Distance)<37. && FMath::Abs(Craft.X)<75.;
+    const bool PersonAtDoor=!bSeated && (Flight==EFlight::Parked || bAutomaticFlight) && FMath::Abs(WalkerLocation.Y/100.-HangarDoorY())<4.
+        && FMath::Abs(WalkerLocation.X)<4400.;
+    const double TravelY=(bOutbound?1.:-1.)*Forward;
+    if ((TravelY*Distance<0 && FMath::Abs(Distance)<(bAutomaticFlight?108.:94.)) || InThreshold || PersonAtDoor)
+        bDoorRequested=true;
+    if (InThreshold || PersonAtDoor) bCrossing=true;
+    if (bCrossing && !InThreshold && !PersonAtDoor)
+    {
+        DoorDelay+=Seconds;
+        if (DoorDelay>=1.2) { bDoorRequested=false; bCrossing=false; DoorDelay=0.; }
+    }
+    else DoorDelay=0.;
+    const double Opening=FMath::FInterpConstantTo(DoorOpening,bDoorRequested?1.:0.,Seconds,.42);
+    if (Opening!=DoorOpening) { DoorOpening=Opening; PoseDoor(); }
+    if (Flight==EFlight::Flying)
+    {
+        if (bAutomaticFlight) { FlySurveyCourse(Seconds); return; }
+        const FVector2D Input=FVector2D(bOutbound?-Right:Right,TravelY).GetClampedToMaxSize(1.);
+        FVector Next=Craft+FVector(Input.X,Input.Y,0)*Seconds*29.;
+        const auto Profile=AquilaCarrier::Profile(bDeltaTree);
+        Next.X=FMath::Clamp(Next.X,Profile[0].X,Profile.Last().X);
+        Next.Y=FMath::Clamp(Next.Y,HangarDoorY()-AquilaCarrier::Section(Profile,Next.X).Inboard,HangarDoorY()+180.);
+        if (!bOutbound && Forward>0 && FMath::Abs(Next.X)<9. && Craft.Y>=HangarDoorY()-StandDepth)
+            Next.Y=FMath::Max(Next.Y,HangarDoorY()-StandDepth);
+        if (!MoveShuttle(Next) && Forward && Right)
+        {
+            const FVector Remainder=Next-Craft;
+            MoveShuttle(Craft+FVector(Remainder.X,0,0));
+            MoveShuttle(Craft+FVector(0,Remainder.Y,0));
+        }
+        return;
+    }
+    if (Flight==EFlight::Parked || bWaitingForWalker) return;
+    ManeuverTime+=Seconds;
+    const double T=FMath::Clamp(ManeuverTime/ManeuverDuration,0.,1.);
+    const double Ease=T*T*(3.-2.*T);
+    if (Flight==EFlight::Landing)
+    {
+        const FVector Target(0,HangarDoorY()-StandDepth,0);
+        if (!MoveShuttle(FMath::Lerp(LiftStart,Target,Ease))) { Flight=EFlight::Flying; return; }
+        PoseShuttle(Ease);
+        if (T>=1.)
+        {
+            Flight=EFlight::Parked;
+            if (bAutomaticFlight)
+            {
+                SurveyLeg=ESurveyLeg::Boarding;
+                SurveyClock=0.;
+                ++SurveyTrips;
+                UE_LOG(LogTemp,Display,TEXT("%s survey %d parked at berth 01; ramp down."),
+                    bDeltaTree?TEXT("Delta Tree"):TEXT("Glacier Tongue"),SurveyTrips);
+            }
+        }
+    }
+    else
+    {
+        const double OldYaw=CraftYaw;
+        CraftYaw=180.*(1.-Ease);
+        const FVector Raised=LiftStart+FVector(0,0,Hover*Ease);
+        if (!MoveShuttle(Raised)) { CraftYaw=OldYaw; ManeuverTime-=Seconds; }
+        PoseShuttle(1.-Ease);
+        if (T>=1.) { bOutbound=true; Flight=EFlight::Flying; }
+    }
+}
+
+void AAquilaBoardingBay::FlightCamera(FMinimalViewInfo& View,bool bCockpit) const
+{
+    const FVector Forward=FRotator(0,CraftYaw,0).RotateVector(FVector::RightVector);
+    const FVector Focus=Craft+FVector(0,0,12.);
+    FVector Eye, Target;
+    if (bCockpit)
+    {
+        Eye=Focus+Forward*27.+FVector(0,0,3.8);
+        Target=Eye+Forward*50.-FVector(0,0,3.);
+    }
+    else
+    {
+        const FVector Pivot=Focus-Forward*5.+FVector(0,0,3.);
+        const double Outside=FMath::Clamp((Craft.Y-HangarDoorY()+20.)/90.,0.,1.);
+        const FVector Right(Forward.Y,-Forward.X,0);
+        Eye=Focus-Forward*(80.+15.*Outside)+Right*8.+FVector(0,0,12.+17.*Outside);
+        FHitResult Hit;
+        if (GetWorld()->SweepSingleByChannel(Hit,Pivot*100.,Eye*100.,FQuat::Identity,ECC_Visibility,
+                FCollisionShape::MakeSphere(65.),FlightQuery()))
+            Eye=FMath::Lerp(Pivot,Eye,FMath::Max(0.,static_cast<double>(Hit.Time)-.025));
+        Target=Focus+Forward*30.;
+    }
+    View.Location=Eye*100.;
+    View.Rotation=(Target-Eye).Rotation();
+    View.FOV=bCockpit ? 81. : 73.;
+}
+
+FString AAquilaBoardingBay::HangarHint(FVector WalkerLocation) const
+{
+    if (Flight==EFlight::Landing) return TEXT("Landing at berth 01   /   Ramp deploying");
+    if (Flight==EFlight::TakingOff) return TEXT("Ramp stowing   /   Turning toward port doors");
+    if (Flight==EFlight::Parked)
+    {
+        const auto Local=ShuttleFrame->GetComponentTransform().InverseTransformPosition(WalkerLocation)/100.;
+        if (FMath::Abs(Local.X)<5. && Local.Y>=11. && Local.Y<=35. && Local.Z<7.)
+            return TEXT("Walk down the ramp to explore     F  Reboard and depart");
+        return TEXT("Crew airlock at rear wall     /     Return to Peregrine's ramp to depart");
+    }
+    if (!bOutbound && AtStand()) return TEXT("Berth 01     F  Land and lower ramp");
+    if (DoorOpening>0 && DoorOpening<1.) return bDoorRequested?TEXT("Port doors opening"):TEXT("Port doors closing");
+    if (bOutbound) return TEXT("W  Depart through port doors");
+    if (Craft.Y>HangarDoorY()+34.) return bDoorRequested ? TEXT("W  Fly through the open side doors") :
+        TEXT("W  Approach side opening     F  Open hangar doors");
+    return TEXT("Follow centerline to berth 01     /     Survey and escort berths run along the inboard wall");
+}

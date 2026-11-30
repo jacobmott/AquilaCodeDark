@@ -1014,6 +1014,253 @@
    "state": "open",
    "answer": null,
    "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r244-arch-review",
+   "short": "Glacier’s arch",
+   "ask": "Should we keep the 27° arch with Glacier 216’s blade as the working study?",
+   "why": "I’d keep this version because its stern opens and its blade still follows the painting.",
+   "options": [
+    {
+     "v": "keep",
+     "label": "Keep this arch"
+    },
+    {
+     "v": "revise",
+     "label": "Revise the arch"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r246-keep",
+   "short": "Glacier’s stern",
+   "ask": "Should the new stern collars become part of the working Glacier?",
+   "why": "I’d keep the new collars because their profiles and sizes bring the stern closer to the drawing.",
+   "options": [
+    {
+     "v": "keep",
+     "label": "Use the new collars"
+    },
+    {
+     "v": "prior",
+     "label": "Keep Glacier 244’s stern"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r248-size-test",
+   "short": "Glacier outlet size",
+   "ask": "Should I test 15% larger outlet faces on a local copy of Glacier?",
+   "why": "I’d test the larger faces because they could narrow the gaps while keeping every mount in place.",
+   "options": [
+    {
+     "v": "test",
+     "label": "Run the size test"
+    },
+    {
+     "v": "hold",
+     "label": "Hold here"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r249-working-stern",
+   "short": "Glacier outlet size",
+   "ask": "Should the 15% larger outlet faces become Glacier’s working stern?",
+   "why": "I’d use the larger faces because they narrow the visible gaps and all housings still clear each other.",
+   "options": [
+    {
+     "v": "larger",
+     "label": "Use the larger faces"
+    },
+    {
+     "v": "approved",
+     "label": "Keep the approved size"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r251-bow-test",
+   "short": "Glacier bow trial",
+   "ask": "Should I test the hanging bow fitting on a local copy of Glacier?",
+   "why": "I recommend the trial because the painting and both side drawings agree on the missing shape.",
+   "options": [
+    {
+     "v": "test",
+     "label": "Test the bow fitting"
+    },
+    {
+     "v": "hold",
+     "label": "Hold here"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r252-working-bow",
+   "short": "Working bow",
+   "ask": "Should the hanging fitting become part of Glacier’s working bow?",
+   "why": "I recommend the fitting because it restores the drawn shape and improves all three outlines.",
+   "options": [
+    {
+     "v": "fitting",
+     "label": "Use the bow fitting"
+    },
+    {
+     "v": "approved",
+     "label": "Keep the approved bow"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r254-whole-review",
+   "short": "Glacier comparison",
+   "ask": "Should I run the whole-ship Glacier comparison?",
+   "why": "I’d check how the approved details fit together before choosing another edit.",
+   "options": [
+    {
+     "v": "compare",
+     "label": "Compare the whole ship"
+    },
+    {
+     "v": "hold",
+     "label": "Hold here"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r255-middle-crossing",
+   "short": "Middle crossing",
+   "ask": "Should I test a reshaped middle crossing on a local copy of Glacier?",
+   "why": "A trial would show how much of the painted gap can open while both ends stay attached.",
+   "options": [
+    {
+     "v": "trial",
+     "label": "Test the middle crossing"
+    },
+    {
+     "v": "hold",
+     "label": "Keep the current ship"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r256-working-crossing",
+   "short": "Working crossing",
+   "ask": "Should the raised crossing become part of the working Glacier?",
+   "why": "I recommend the raised span because the doorway reads closer to the painting.",
+   "options": [
+    {
+     "v": "raised",
+     "label": "Use the raised crossing"
+    },
+    {
+     "v": "straight",
+     "label": "Keep the straight crossing"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r258-underside",
+   "short": "Lower hull",
+   "ask": "Should I test a shallower midship underside on a copy of Glacier?",
+   "why": "I’d test the shell beneath the ship while keeping the bow fitting and seven stern outlets fixed.",
+   "options": [
+    {
+     "v": "trial",
+     "label": "Test the shallower underside"
+    },
+    {
+     "v": "keep",
+     "label": "Keep the current underside"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r259-next-ship",
+   "short": "Next ship",
+   "ask": "Should I move on to Delta’s port fitting and the roof beside it?",
+   "why": "I recommend Delta. Glacier’s approved crossing preserves the painted doorway, and the higher stern angle is an estimate.",
+   "options": [
+    {
+     "v": "delta",
+     "label": "Resume Delta 240"
+    },
+    {
+     "v": "glacier",
+     "label": "Revisit Glacier’s stern crossing"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r272-boarding",
+   "short": "Playable boarding test",
+   "ask": "May I build and run a separate local boarding test with both reviewed exteriors?",
+   "why": "A test copy lets us check both boarding routes before changing the main game.",
+   "options": [
+    {
+     "v": "test",
+     "label": "Build and run the boarding test"
+    },
+    {
+     "v": "hold",
+     "label": "Hold at the exterior review"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r280-build",
+   "short": "Start the passenger flight",
+   "ask": "Should I build this automatic flight and test it on both carriers?",
+   "why": "One shuttle and one berth give us a complete trip to judge before adding more traffic.",
+   "options": [
+    {
+     "v": "build",
+     "label": "Build the ride-along (my recommendation)"
+    },
+    {
+     "v": "hold",
+     "label": "Hold here"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
   }
  ]
 }

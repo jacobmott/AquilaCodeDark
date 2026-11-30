@@ -1,0 +1,836 @@
+{
+  "round": 255,
+  "local_date": "2026-11-28",
+  "ship": "glacier-tongue",
+  "authority": "Jake approved round 254’s local whole-ship comparison in chat: Okay, proceed.",
+  "models": {
+    "earlier": {
+      "native": {
+        "path": "Assets/ShipConcepts/glacier-arrival-profile-r216/glacier-tongue/glacier-tongue.blend",
+        "sha256": "ef8065f48e996e8cc0dc068b529b1bd3a83f12b7eb504dce6d924ffd38508de4"
+      },
+      "exchange": {
+        "path": "Assets/ShipConcepts/glacier-arrival-profile-r216/glacier-tongue/glacier-tongue.glb",
+        "sha256": "53681fee8ba3d7e8d121a8e0f5a81731999fba27df233c378cb320971f2ff3fc"
+      }
+    },
+    "working": {
+      "native": {
+        "path": "Assets/ShipConcepts/glacier-bow-fitting-r252/glacier-tongue/glacier-bow-saddle.blend",
+        "bytes": 79658127,
+        "sha256": "4fad7e701e787df36717be0ef6ac714bada3d20d81da26cca3f93676fa8ef1ea"
+      },
+      "exchange": {
+        "path": "Assets/ShipConcepts/glacier-bow-fitting-r252/glacier-tongue/glacier-bow-saddle.glb",
+        "bytes": 56445584,
+        "sha256": "a3cf2fb12b5ed754d0144d35270d097df8e65e1ee61c542ccd72cca68b0e7120"
+      }
+    }
+  },
+  "artwork": {
+    "painting": {
+      "path": "Assets/ShipConcepts/sunburst-r144/41-glacier-tongue.png",
+      "bytes": 1410461,
+      "sha256": "827baa1d6127c91fd36b21e0998ad7b013ddd7c8e7b109059bad03c61e86f0d1"
+    },
+    "port": {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/port.png",
+      "bytes": 1469610,
+      "sha256": "215c5a63cdda1f6b3f12f91abb81f535376065b01f0de3561fe4f5aa6154b502"
+    },
+    "stern": {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/stern.png",
+      "bytes": 1443962,
+      "sha256": "bfe31640ba69c2ffdd040f39dbbe2b6673244da4e405714e3672b2dac8f70e8e"
+    }
+  },
+  "frames": {
+    "earlier": {
+      "painting": {
+        "path": "Assets/ShipConcepts/glacier-whole-review-r255/glacier-tongue/earlier-painting.png",
+        "bytes": 740898,
+        "sha256": "20c3960d055c6961fba2034b7a607ec43d28235a89618cb2a86155435867692e"
+      },
+      "port": {
+        "path": "Assets/ShipConcepts/glacier-whole-review-r255/glacier-tongue/earlier-port.png",
+        "bytes": 1060354,
+        "sha256": "1f64eecca311e6a271d44375509394b3512b0fa98291c95d8381c461517cb168"
+      },
+      "stern": {
+        "path": "Assets/ShipConcepts/glacier-whole-review-r255/glacier-tongue/earlier-stern.png",
+        "bytes": 811242,
+        "sha256": "873c81e8e667abe3421ee2ef059f3533a884c906f68d33fe9180567cee65949f"
+      }
+    },
+    "working": {
+      "painting": {
+        "path": "Assets/ShipConcepts/glacier-whole-review-r255/glacier-tongue/working-painting.png",
+        "bytes": 748742,
+        "sha256": "dc45f56d8e211d8c737cbcc4b8d974313543808e0357dfb140143ff058aa58d1"
+      },
+      "port": {
+        "path": "Assets/ShipConcepts/glacier-whole-review-r255/glacier-tongue/working-port.png",
+        "bytes": 1067100,
+        "sha256": "f13700dfd5466926074a958b8812776a2eb8f070b887627d18068ef4e18cc1d7"
+      },
+      "stern": {
+        "path": "Assets/ShipConcepts/glacier-whole-review-r255/glacier-tongue/working-stern.png",
+        "bytes": 904211,
+        "sha256": "8c2490d9d93299df844857082fa69aee94ed0a33f3c6f8ac5f6eff8cb74c39d5"
+      }
+    }
+  },
+  "camera_basis": {
+    "painting_and_port": {
+      "path": "Docs/Testing/research-battleship-whole-hull-rereview.json",
+      "bytes": 45745,
+      "sha256": "fbf9db482d9cca23dfe16edf60a868499209ace118be0e64cec4d590eaf1120d"
+    },
+    "stern": "Straight stern, 808 drawn beam pixels per 420.268 m. Center outlet at (860,413). This fixes the overall beam and central hub in the drawing; neither is an independent test.",
+    "cameras": {
+      "painting": {
+        "camera_to_world": [
+          [
+            -0.7316070199012756,
+            -0.0767294317483902,
+            0.6773949861526489,
+            1546.19580078125
+          ],
+          [
+            0.6809220910072327,
+            -0.1305113136768341,
+            0.7206331491470337,
+            1669.498291015625
+          ],
+          [
+            0.033113934099674225,
+            0.9884732961654663,
+            0.147729754447937,
+            325.2441101074219
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "image_size": [
+          1024,
+          1024
+        ],
+        "frame": [
+          -520.827452015207,
+          520.827452015207,
+          -520.827452015207,
+          520.827452015207
+        ]
+      },
+      "port": {
+        "camera_to_world": [
+          [
+            -1.0,
+            0.0,
+            0.0,
+            -5.537700653076172
+          ],
+          [
+            0.0,
+            -0.00041887900442816317,
+            0.9999999403953552,
+            2399.972900390625
+          ],
+          [
+            0.0,
+            0.9999999403953552,
+            0.00041887900442816317,
+            65.08441162109375
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "image_size": [
+          1706,
+          626
+        ],
+        "frame": [
+          -674.8084054388133,
+          674.8084054388133,
+          -247.6143386897404,
+          247.6143386897404
+        ]
+      },
+      "stern": {
+        "camera_to_world": [
+          [
+            0.0,
+            0.0,
+            -1.0,
+            -2400.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "image_size": [
+          1706,
+          718
+        ],
+        "frame": [
+          -447.31495049504946,
+          440.03307920792076,
+          -110.52076732673267,
+          262.935202970297
+        ]
+      }
+    },
+    "render_frames": {
+      "painting": [
+        "painting",
+        [
+          -64,
+          -64,
+          1088,
+          1088
+        ],
+        1
+      ],
+      "port": [
+        "port",
+        [
+          -48,
+          -90,
+          1754,
+          690
+        ],
+        1
+      ],
+      "stern": [
+        "drawing_stern",
+        [
+          300,
+          -190,
+          1320,
+          850
+        ],
+        1
+      ]
+    }
+  },
+  "boards": {
+    "whole": {
+      "path": "Assets/ShipConcepts/glacier-whole-review-r255/glacier-tongue/three-whole-ship-views.webp",
+      "bytes": 348550,
+      "sha256": "1a85e1d94e3e93a667a1c7a6bd309d969955907cc220548463f973b2c4f0b39e"
+    },
+    "bay": {
+      "path": "Assets/ShipConcepts/glacier-whole-review-r255/glacier-tongue/doorway-and-crossings.webp",
+      "bytes": 343746,
+      "sha256": "47a838f867c14195d098568572668f0cc186427035efaff0935bb4a1e20bb756"
+    }
+  },
+  "bay": {
+    "painting": {
+      "surfaces": {
+        "Midship crossing": 46,
+        "sky": 13
+      },
+      "neighbors": {
+        "Midship crossing": 94,
+        "sky": 24
+      },
+      "behind": {
+        "excluded_from_query": [
+          "Midship crossing"
+        ],
+        "counts": {
+          "Layered shell and recessed port wall": 1,
+          "sky": 58
+        }
+      },
+      "door_center_px": [
+        668.0,
+        513.5
+      ],
+      "drawn_center_px": [
+        668,
+        513.5
+      ],
+      "offset_px": [
+        0.0,
+        0.0
+      ],
+      "blade_tip_px": [
+        714.0,
+        613.93
+      ],
+      "visible_glass_at_drawing": {
+        "Port arrival · glazed connecting passage": 6
+      }
+    },
+    "port": {
+      "surfaces": {
+        "Separate port blade": 69
+      },
+      "neighbors": {
+        "Separate port blade": 138
+      },
+      "behind": {
+        "excluded_from_query": [
+          "Separate port blade"
+        ],
+        "counts": {
+          "sky": 69
+        }
+      },
+      "door_center_px": [
+        1001.95,
+        406.48
+      ],
+      "drawn_center_px": [
+        957,
+        451
+      ],
+      "offset_px": [
+        44.95,
+        -44.52
+      ],
+      "blade_tip_px": [
+        986.72,
+        521.62
+      ],
+      "visible_glass_at_drawing": {
+        "Midship crossing": 3,
+        "Separate port blade": 5
+      }
+    },
+    "stern": {
+      "surfaces": {
+        "Separate port blade": 30,
+        "sky": 24,
+        "Aft crossing": 30
+      },
+      "neighbors": {
+        "Separate port blade": 64,
+        "sky": 42,
+        "Aft crossing": 62
+      },
+      "behind": {
+        "excluded_from_query": [
+          "Aft crossing",
+          "Separate port blade"
+        ],
+        "counts": {
+          "sky": 84
+        }
+      }
+    }
+  },
+  "rendered_alpha": {
+    "painting": {
+      "earlier": {
+        "alpha_bounds_art_pixels": [
+          31,
+          206,
+          1037,
+          672
+        ],
+        "marked_sky_pixels": 13,
+        "pixel_disagreements": [],
+        "bow": {
+          "x": 218,
+          "drawing_y": 706,
+          "bottom_y": 668,
+          "offset_px": -38
+        }
+      },
+      "working": {
+        "alpha_bounds_art_pixels": [
+          31,
+          206,
+          1034,
+          699
+        ],
+        "marked_sky_pixels": 13,
+        "pixel_disagreements": [],
+        "bow": {
+          "x": 218,
+          "drawing_y": 706,
+          "bottom_y": 698,
+          "offset_px": -8
+        }
+      }
+    },
+    "port": {
+      "earlier": {
+        "alpha_bounds_art_pixels": [
+          37,
+          53,
+          1655,
+          573
+        ],
+        "marked_sky_pixels": 0,
+        "pixel_disagreements": [],
+        "bow": {
+          "x": 266,
+          "drawing_y": 585,
+          "bottom_y": 571,
+          "offset_px": -14
+        }
+      },
+      "working": {
+        "alpha_bounds_art_pixels": [
+          37,
+          53,
+          1655,
+          593
+        ],
+        "marked_sky_pixels": 0,
+        "pixel_disagreements": [],
+        "bow": {
+          "x": 266,
+          "drawing_y": 585,
+          "bottom_y": 592,
+          "offset_px": 7
+        }
+      }
+    },
+    "stern": {
+      "earlier": {
+        "alpha_bounds_art_pixels": [
+          410,
+          -13,
+          1218,
+          778
+        ],
+        "marked_sky_pixels": 23,
+        "pixel_disagreements": [
+          [
+            540,
+            500,
+            138
+          ]
+        ]
+      },
+      "working": {
+        "alpha_bounds_art_pixels": [
+          410,
+          -13,
+          1218,
+          808
+        ],
+        "marked_sky_pixels": 23,
+        "pixel_disagreements": [
+          [
+            540,
+            500,
+            138
+          ]
+        ]
+      }
+    }
+  },
+  "retained": {
+    "earlier": {
+      "openings": {
+        "port": [
+          {
+            "row": 121,
+            "clear_px": 76,
+            "interval": [
+              1155,
+              1230
+            ]
+          },
+          {
+            "row": 125,
+            "clear_px": 88,
+            "interval": [
+              1149,
+              1236
+            ]
+          },
+          {
+            "row": 129,
+            "clear_px": 97,
+            "interval": [
+              1145,
+              1241
+            ]
+          }
+        ],
+        "stern": [
+          {
+            "row": 198,
+            "clear_px": 0,
+            "interval": null
+          },
+          {
+            "row": 202,
+            "clear_px": 0,
+            "interval": null
+          },
+          {
+            "row": 206,
+            "clear_px": 0,
+            "interval": null
+          }
+        ],
+        "painting": [
+          {
+            "row": 270,
+            "clear_px": 51,
+            "interval": [
+              651,
+              701
+            ]
+          },
+          {
+            "row": 275,
+            "clear_px": 57,
+            "interval": [
+              648,
+              704
+            ]
+          },
+          {
+            "row": 280,
+            "clear_px": 62,
+            "interval": [
+              645,
+              706
+            ]
+          }
+        ]
+      },
+      "plan": {
+        "tips_px": [
+          991.65,
+          1515.08
+        ],
+        "span_pct": 32.251,
+        "crossings": [
+          {
+            "row": 534,
+            "centers_px": [
+              1128.6,
+              1275.0
+            ],
+            "visible": [
+              "Midship crossing",
+              "Aft crossing"
+            ],
+            "spacing_pct": 9.02
+          },
+          {
+            "row": 536,
+            "centers_px": [
+              1129.71,
+              1275.71
+            ],
+            "visible": [
+              "Midship crossing",
+              "Aft crossing"
+            ],
+            "spacing_pct": 8.996
+          },
+          {
+            "row": 538,
+            "centers_px": [
+              1130.82,
+              1276.42
+            ],
+            "visible": [
+              "Midship crossing",
+              "Separate port blade"
+            ],
+            "spacing_pct": 8.971
+          }
+        ]
+      },
+      "contacts": {
+        "Midship crossing": {
+          "blade": true,
+          "hull": true
+        },
+        "Aft crossing": {
+          "blade": true,
+          "hull": true
+        },
+        "glass_to_aft_crossing": true,
+        "glass_to_collar": true,
+        "arch_feet": {
+          "forward": true,
+          "aft": true
+        }
+      },
+      "doorway": [
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · bulkhead lights and approach lamps",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall"
+      ],
+      "mesh_count": 48,
+      "dimensions_m": [
+        1280.0,
+        420.268,
+        411.355
+      ],
+      "painting_blade_tip_px": [
+        714.0,
+        613.93
+      ]
+    },
+    "working": {
+      "openings": {
+        "port": [
+          {
+            "row": 121,
+            "clear_px": 62,
+            "interval": [
+              1185,
+              1246
+            ]
+          },
+          {
+            "row": 125,
+            "clear_px": 73,
+            "interval": [
+              1179,
+              1251
+            ]
+          },
+          {
+            "row": 129,
+            "clear_px": 80,
+            "interval": [
+              1176,
+              1255
+            ]
+          }
+        ],
+        "stern": [
+          {
+            "row": 198,
+            "clear_px": 26,
+            "interval": [
+              689,
+              714
+            ]
+          },
+          {
+            "row": 202,
+            "clear_px": 31,
+            "interval": [
+              686,
+              716
+            ]
+          },
+          {
+            "row": 206,
+            "clear_px": 35,
+            "interval": [
+              684,
+              718
+            ]
+          }
+        ],
+        "painting": [
+          {
+            "row": 270,
+            "clear_px": 16,
+            "interval": [
+              666,
+              681
+            ]
+          },
+          {
+            "row": 275,
+            "clear_px": 19,
+            "interval": [
+              664,
+              682
+            ]
+          },
+          {
+            "row": 280,
+            "clear_px": 20,
+            "interval": [
+              663,
+              682
+            ]
+          }
+        ]
+      },
+      "plan": {
+        "tips_px": [
+          991.65,
+          1515.08
+        ],
+        "span_pct": 32.251,
+        "crossings": [
+          {
+            "row": 534,
+            "centers_px": [
+              1128.6,
+              1275.0
+            ],
+            "visible": [
+              "Midship crossing",
+              "Aft crossing"
+            ],
+            "spacing_pct": 9.02
+          },
+          {
+            "row": 536,
+            "centers_px": [
+              1129.71,
+              1275.71
+            ],
+            "visible": [
+              "Midship crossing",
+              "Aft crossing"
+            ],
+            "spacing_pct": 8.996
+          },
+          {
+            "row": 538,
+            "centers_px": [
+              1130.82,
+              1276.42
+            ],
+            "visible": [
+              "Midship crossing",
+              "Separate port blade"
+            ],
+            "spacing_pct": 8.971
+          }
+        ]
+      },
+      "contacts": {
+        "Midship crossing": {
+          "blade": true,
+          "hull": true
+        },
+        "Aft crossing": {
+          "blade": true,
+          "hull": true
+        },
+        "glass_to_aft_crossing": true,
+        "glass_to_collar": true,
+        "arch_feet": {
+          "forward": true,
+          "aft": true
+        }
+      },
+      "doorway": [
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · bulkhead lights and approach lamps",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall",
+        "Port arrival · recessed service hall"
+      ],
+      "mesh_count": 49,
+      "dimensions_m": [
+        1280.0,
+        420.268,
+        427.17
+      ],
+      "painting_blade_tip_px": [
+        714.0,
+        613.93
+      ]
+    }
+  },
+  "geometry_changes": {
+    "added": [
+      "Forward underbody · stepped equipment housing"
+    ],
+    "removed": [],
+    "changed": [
+      "Aft housing 1.1",
+      "Aft housing 1.2",
+      "Aft housing 2.1",
+      "Aft housing 2.2",
+      "Aft housing 2.3",
+      "Aft housing 3.1",
+      "Aft housing 3.2",
+      "Segmented survey arch"
+    ]
+  },
+  "source_hashes_rechecked": true,
+  "all_seven_centers_visible": true,
+  "detail": {
+    "path": "Assets/ShipConcepts/glacier-whole-review-r255/glacier-tongue/measurements.json",
+    "bytes": 151086,
+    "sha256": "d0c79263e3b3de4bf499223124f95adcb4068217a0d96481d8933b521a260771"
+  },
+  "receipts": [
+    {
+      "path": "Assets/ShipConcepts/glacier-whole-review-r255/glacier-tongue/boards.ledger-record.json",
+      "bytes": 1980,
+      "sha256": "6fd9124088bd81f248d1eb07cc2c162a6548adc1808d6e3ebe0652e3ed37a73e"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-whole-review-r255/glacier-tongue/earlier-renders.ledger-record.json",
+      "bytes": 1364,
+      "sha256": "7eb4ece0136708c215e422956953a30b2487c8afa2806ec3a781caabae0d7262"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-whole-review-r255/glacier-tongue/working-renders.ledger-record.json",
+      "bytes": 1364,
+      "sha256": "fc440de48c40bf213f41579168b59581b7e1a6d9d2a2358e1c2212759436b89c"
+    }
+  ],
+  "method": [
+    "Reopen both Blender scenes and both glTF files. Identify the nearest full-scene surface on each marked ray.",
+    "Trace three columns inside clear artwork sky in each view. Repeat two pixels either side. Counts apply only to the marked spans.",
+    "Query all other meshes without the named blocker to test what lies behind it. No model geometry or visibility is saved or altered.",
+    "Cross-check ray visibility against rendered alpha at the original pixel centers. Antialiasing can change the last pixel.",
+    "Compare world-space mesh triangles rounded to one millimetre within each format. Compare all bay readings across both formats."
+  ],
+  "recommendation": "Test the middle crossing on a separate copy to open the painted gap. Keep both contacts, the doorway and blade fixed. The port drawing’s sampled gap is blocked by the blade and needs a separate decision.",
+  "local_credits": 0
+}

@@ -1,0 +1,15 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Ship-art review, round 269.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/).
+Last genuine inbox read was reports/game-direction/inbox/20261129T041449Z.json. Later direction came through chat.
+Jake marked three areas on Glacier’s top for smooth plating. Glacier 269 fixes the weathered mast deck and two shoulder breakthroughs.
+Glacier 269 is ready for Jake’s review. The viewer opens the marked angle and compares Glacier 266 from the same camera.
+Both reopened formats preserve the arch, three domes, seven outlets and doorway sightlines. Two lighting angles verified the smooth finish.
+Delta 267 keeps its approved courtyards, ten mounting contacts and 44 station spar tips. Both earlier ships retain their file hashes.
+Delta remains narrower than its separate stern drawing. Glacier’s central dome still sits high from port.
+Report 8953 and Glacier’s close-up opened in Paseo. Chrome checked rotation, gray mode and switching between the two working ships.
+Editable Delta 223 and Glacier 216 stay local. Glacier’s seven-view Tripo study reached origin/main in 6467b15375.
+Windows 172 last ended in defeat, helm Hold, revision 151681, parent 151680. Preserve both journals.
+Recheck the live save before any approved launch. Launch without injected input. Game last observed closed. D&B remains paused.
+Research Console 8776 answered at an earlier check. Sheet, Tripo and session Git approvals are spent.
+Do not start any of this. Read, say where things stand, then wait.

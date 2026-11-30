@@ -1,0 +1,173 @@
+{
+  "round": 269,
+  "local_date": "2026-11-29",
+  "local_credits": 0,
+  "ship": "glacier-tongue",
+  "blender": "5.3.0",
+  "viewer": "hull-review.html?ship=glacier-tongue&round=216&reference=smooth-deck",
+  "close_up": "hull-review.html?ship=glacier-tongue&round=216&reference=smooth-deck&view=working",
+  "parent_focus": "hull-review.html?ship=glacier-tongue&round=216&reference=surface-finish&view=working&focusRound=269",
+  "delta_viewer": "hull-review.html?ship=delta-tree&round=223&reference=courtyard-floors&pairRound=269",
+  "parent": {
+    "native": {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/glacier-tongue.blend",
+      "bytes": 88140731,
+      "sha256": "809d6433c744507273f19e581f8c9b8d45a8e2d453a0693f17f970b26bc4b5eb"
+    },
+    "exchange": {
+      "path": "Assets/ShipConcepts/hull-surface-review-r266/glacier-tongue/glacier-tongue.glb",
+      "bytes": 57251052,
+      "sha256": "21eea4ff404c0ddfa4edd2e48af8605b6ac93d65b096e3be13674db246ed9b93"
+    }
+  },
+  "delta": {
+    "native": {
+      "path": "Assets/ShipConcepts/courtyard-review-r267/delta-tree.blend",
+      "bytes": 84344232,
+      "sha256": "e090f081f2c23cebb16647c231c0d1c4eb87c53188351efd11779aa44919c02a"
+    },
+    "exchange": {
+      "path": "Assets/ShipConcepts/courtyard-review-r267/delta-tree.glb",
+      "bytes": 55890260,
+      "sha256": "4d489659c258f12fd09540bada3ef96253878978b0c3902f523a41547b291585"
+    }
+  },
+  "model": {
+    "native": {
+      "path": "Assets/ShipConcepts/glacier-smooth-r269/final/glacier-tongue.blend",
+      "bytes": 90206355,
+      "sha256": "1c779497c71a81c1512dba1b21caed054e600e50a48831a4201ad5df89d96fd4"
+    },
+    "exchange": {
+      "path": "Assets/ShipConcepts/glacier-smooth-r269/final/glacier-tongue.glb",
+      "bytes": 58089736,
+      "sha256": "bf88062dec82b4d940b9d31bb1d0a66e8fbb9a083e671818b944ae675956172c"
+    }
+  },
+  "sources": {
+    "painting": {
+      "path": "Assets/ShipConcepts/sunburst-r144/41-glacier-tongue.png",
+      "bytes": 1410461,
+      "sha256": "827baa1d6127c91fd36b21e0998ad7b013ddd7c8e7b109059bad03c61e86f0d1"
+    },
+    "top": {
+      "path": "Assets/ShipConcepts/turnaround-sheets-r190/glacier-tongue/top.png",
+      "bytes": 1610901,
+      "sha256": "3052ced66dc2cba9d1a3a2a4b80579ce3443fe7bc6beb74e7466e64e3424294a"
+    }
+  },
+  "source_detail": {
+    "path": "Assets/ShipConcepts/glacier-smooth-r269/owner-top.png",
+    "bytes": 1067806,
+    "sha256": "75d713a9dfabc72798e8e9d85c9a152b2ae5ba1b1da001e0daa4021b31eb1d4d"
+  },
+  "pose": {
+    "path": "Assets/ShipConcepts/glacier-smooth-r269/owner-pose.json",
+    "bytes": 1581,
+    "sha256": "765651f6785a1462b545ce55545a1e0a94f4582bbe356eb5afd435b3826f6f78"
+  },
+  "detail_camera": {
+    "path": "Assets/ShipConcepts/glacier-smooth-r269/final/detail-view.json",
+    "bytes": 1005,
+    "sha256": "33c51c1429fb024c6a467f9b572ccaaf87969d0eb95c689148ded7e7aac2d78e"
+  },
+  "layout": {
+    "path": "Assets/ShipConcepts/glacier-smooth-r269/final/layout.json",
+    "bytes": 1770,
+    "sha256": "36ae8eea5d5b3906bd395226c0e263626b1ccd67200ec951232750947b5a8902"
+  },
+  "reopened": {
+    "path": "Assets/ShipConcepts/glacier-smooth-r269/final/reopened.json",
+    "bytes": 3199,
+    "sha256": "b1a69eae8faed41bb9e13ced03a8c67dec8ec87145df83e0492a806029f5ae5b"
+  },
+  "dorsal_finish": {
+    "path": "Assets/ShipConcepts/glacier-smooth-r269/dorsal-filter.json",
+    "bytes": 200,
+    "sha256": "b5264a8ebc0d28b6a9da319da09dd7c15712318f1b13d992f1e7bae69219ff16"
+  },
+  "pixels": {
+    "path": "Assets/ShipConcepts/glacier-smooth-r269/pixels.json",
+    "bytes": 2041,
+    "sha256": "d39e82f5787c1462b5f47d6da3bd60688d32d5e1363214bc9affa7edaad88741"
+  },
+  "board": {
+    "path": "Assets/ShipConcepts/glacier-smooth-r269/deck-comparison.webp",
+    "bytes": 197580,
+    "sha256": "fec6bb41282c309f2ad331c49e03e2901164e064765d971584cddc53c39178ac"
+  },
+  "angles": {
+    "path": "Assets/ShipConcepts/glacier-smooth-r269/lighting-and-plan.webp",
+    "bytes": 232148,
+    "sha256": "40d733c750ac04ca4a0edde3c6ad0be5e9e3e59f60de0f7dd54a00c542539071"
+  },
+  "gallery": {
+    "path": "Assets/ShipConcepts/glacier-smooth-r269/gallery.webp",
+    "bytes": 64060,
+    "sha256": "8d9b5d041c1d769c1bafd530f1399d223299862042cf1d90495a21364558714b"
+  },
+  "recipes": [
+    {
+      "path": "scripts/ship-art-review/glacier_smooth_deck.py",
+      "bytes": 15148,
+      "sha256": "d1148cef039604dc3b32f94c793563e7b07cd25d38246eaf437a0fce81827308"
+    },
+    {
+      "path": "scripts/ship-art-review/glacier_shoulder_maps.py",
+      "bytes": 8694,
+      "sha256": "24060382ce851e9c864d0f5984a9efff510f4d569f1ba6ae6b45426d133ffad8"
+    },
+    {
+      "path": "scripts/ship-art-review/verify_glacier_smooth_deck.py",
+      "bytes": 3495,
+      "sha256": "018f0fd8b97a3d273127cd747b6f0087ce3151bde6e1b494c79b4d1cd22a4f47"
+    },
+    {
+      "path": "scripts/ship-art-review/glacier_smooth_evidence.py",
+      "bytes": 12756,
+      "sha256": "bde9402dd8cb2e675aa3b5a8e8e66df0d6c76a889bc1be035f0205ab56bf99f3"
+    }
+  ],
+  "receipts": [
+    {
+      "path": "Assets/ShipConcepts/glacier-smooth-r269/before/views-owner-turned-reverse-painting.ledger-record.json",
+      "bytes": 1001,
+      "sha256": "f358b0c8cc266bbb238e093eeefb45abded7780af6b0cdb93bdf5b17e76391e0"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-smooth-r269/boards.ledger-record.json",
+      "bytes": 1191,
+      "sha256": "5c7913b5d43d5d590a186812f04e7b179ead5362cdf97fd4eba6a8b55e48ace8"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-smooth-r269/final/smooth-model.ledger-record.json",
+      "bytes": 1660,
+      "sha256": "464f10ff2028fce6929c10694bc062b60887e85624ed5e3fe9f1941ec67d21dd"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-smooth-r269/final/views-owner-turned-reverse-painting.ledger-record.json",
+      "bytes": 955,
+      "sha256": "a67f7012f271ee18c2a7e73b279c285821aad557b6dc7e02436a988765320772"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-smooth-r269/shoulder-maps.ledger-record.json",
+      "bytes": 2091,
+      "sha256": "3a9f004cd7d27927e033fb78b287c528d3dc3078b7d5812c2c8de95ef2d63b59"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-smooth-r269/trial/smooth-model.ledger-record.json",
+      "bytes": 1040,
+      "sha256": "6aeacbdc7d2ddf4eac4d422a9e38044816d584155014a86ce35e0634b856505f"
+    },
+    {
+      "path": "Assets/ShipConcepts/glacier-smooth-r269/trial/views-owner-reverse-painting.ledger-record.json",
+      "bytes": 904,
+      "sha256": "2e4aef4dcb5f62946e578e19b462d28e537cd046f7611d939fae7d7f3340ad6d"
+    }
+  ],
+  "viewer_check": {
+    "path": "Assets/ShipConcepts/glacier-smooth-r269/viewer-check.json",
+    "bytes": 1109,
+    "sha256": "4c28fb3fad7594a290880b43bd9cb07c86552b77f24707d6c12f26a24858d22a"
+  }
+}
