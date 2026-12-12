@@ -1,0 +1,11 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Carrier session wrap, round 386.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/).
+Last real inbox read was reports/game-direction/inbox/20261211T030358Z.json. Later direction came through chat.
+Source reached origin/main in ae6e36aaac. Preserve 159 earlier local changes. Models, audio and Windows builds stay local.
+Jake approved both fighter swarms and smoother turns. Twelve saved Windows checks passed. Game closed. Report 8953 and Research Console 8776 answered.
+Next choice needs Jake’s approval. Test both carriers across two battles using separate saves, or defer.
+Proposed only. Reload with one berth empty and one damaged fighter. Repair and rearm it automatically. Only that fighter launches again.
+Preserve both real journals. Windows 172 last ended in defeat, helm Hold, revision 151681, parent 151680. Recheck before any authorized launch. Never inject input.
+D&B paused. No further spend, transfer or publication authority.
+Do not start any of this. Read, say where things stand, then wait.

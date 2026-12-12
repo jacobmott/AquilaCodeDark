@@ -2160,6 +2160,25 @@
    "state": "open",
    "answer": null,
    "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r386-build",
+   "short": "Hangar",
+   "ask": "Should I build this two-battle hangar test for both carriers? from round 385",
+   "why": "An empty berth after reloading would show the loss. Only the repaired survivor would launch again.",
+   "options": [
+    {
+     "v": "build",
+     "label": "Build the hangar test (my recommendation)"
+    },
+    {
+     "v": "wait",
+     "label": "Leave it for later"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
   }
  ]
 }

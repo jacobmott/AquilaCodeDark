@@ -3950,6 +3950,41 @@ def carrier_fighter_swarm_feedback(feedback):
     return page.entry(feedback["round"], "Fighter swarms approved", section, when=feedback["local_date"])
 
 
+def carrier_wings_publication(out, receipt):
+    (out / "carrier-wings-restart.txt").write_bytes((ROOT / receipt["restart_prompt"]).read_bytes())
+    commit = receipt["git"]["commit"]
+    section = decide.recap(
+        "The carrier work reached the main branch. Your next session can start here. The hangar test still needs your go-ahead.",
+        [("Source", "The main branch has the reviewed game changes and test records."),
+         ("Flight", "You approved both fighter swarms and their turns."),
+         ("Checks", "All twelve saved Windows test reports passed."),
+         ("Saves", "Both expedition journals matched their earlier copies."),
+         ("Hangar", "The two-battle test remains a proposal.")],
+        dict(did="Saved the work and checked the remote branch.",
+             why="The next session needs the approved flight behavior and the open decision.",
+             working="Both wings can cross the battle, circle the other carrier and return home.",
+             not_working="Starting a fresh duel still restores the whole wing.",
+             next="Decide whether to test losses and repairs across two battles."))
+    body = (
+        '<p><a class="look" href="carrier-wings-restart.txt">Copy the restart prompt</a> · '
+        f'<a href="https://github.com/jacobmott/AquilaCodeDark/commit/{commit}">Open the source commit</a></p>'
+        '<p>All 159 earlier changes stayed local. The game stayed closed.</p>'
+        '<p>One older ship plan still points to a missing concept guide.</p>'
+        '<p><a href="#h385">Read the hangar proposal</a> · <a href="#h384">See your flight review</a></p>')
+    section += decide.info_thread(
+        "aquila-direction-r386-wrap", "The source commit includes 504 files.", body,
+        short="Handoff", follows="aquila-direction-r385-hangar")
+    section += decide.question(
+        "aquila-direction-r386-build", "Should I build this two-battle hangar test for both carriers?",
+        [("build", "Build the hangar test (my recommendation)"), ("wait", "Leave it for later")],
+        short="Hangar", why="An empty berth after reloading would show the loss. Only the repaired survivor would launch again.",
+        follows="aquila-direction-r385-build")
+    section += decide.whats_next(
+        "aquila-direction-r386-next", "If approved, the test would use separate saves and leave both expedition journals alone.",
+        short="Decision", follows="aquila-direction-r385-next")
+    return page.entry(receipt["round"], "Carrier work saved", section, when=receipt["local_date"])
+
+
 def carrier_fighter_hangar_proposal():
     section = decide.recap(
         "I’d make fighter losses and repairs carry from one battle to the next.",
@@ -14284,6 +14319,9 @@ def main(output):
         if swarm_feedback.is_file():
             rounds = carrier_fighter_swarm_feedback(json.loads(swarm_feedback.read_bytes())) + rounds
             rounds = carrier_fighter_hangar_proposal() + rounds
+    wing_publication = ROOT / "Docs/Testing/native-carrier-wings-publication.json"
+    if wing_publication.is_file():
+        rounds = carrier_wings_publication(out, json.loads(wing_publication.read_bytes())) + rounds
     (out / "live-fitting-checks.json").write_bytes((ROOT / "Docs/Testing/native-live-fitting.json").read_bytes())
     (out / "clear-fitting-checks.json").write_bytes((ROOT / "Docs/Testing/native-clear-fitting.json").read_bytes())
     (out / "round-model-checks.json").write_bytes((ROOT / "Docs/Testing/native-round-models.json").read_bytes())

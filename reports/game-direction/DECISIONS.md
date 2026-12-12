@@ -1,5 +1,9 @@
 # Ship exterior review decisions
 
+## Round 386 saves the carrier work
+
+Jake requested the session wrap. The carrier changes reached the main branch in <code>ae6e36aaac</code>. Both real journals matched. The round 385 proposal would preserve an empty berth and a damaged survivor across a reload. Jake has not approved or declined that test. [Source publication and verification](../../Docs/Testing/native-carrier-wings-publication.json).
+
 ## Round 384 accepts the fighter swarms
 
 Jake accepted the sustained attacks around the opposing carrier and the smoother turns. Keep the round 383 flight as the reference for both wings. [Jake’s review](../../Docs/Testing/native-carrier-fighter-swarm-feedback.json).

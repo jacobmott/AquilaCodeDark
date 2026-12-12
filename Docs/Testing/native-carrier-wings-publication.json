@@ -1,0 +1,65 @@
+{
+  "round": 386,
+  "local_date": "2026-12-12",
+  "owner_direction": "Jake invoked the new-session workflow to wrap, commit and push this session.",
+  "git": {
+    "branch": "main",
+    "upstream": "origin/main",
+    "parent": "7814758c0af47b0ded6512b63bb6950aa1346989",
+    "commit": "ae6e36aaac1f51bec8dc0bda29e03a262d0d7648",
+    "remote_tip_at_verification": "ae6e36aaac1f51bec8dc0bda29e03a262d0d7648",
+    "verified_at_utc": "2026-12-12T21:52:12.988442+00:00",
+    "published_paths": 504,
+    "shared_staging_after_push": []
+  },
+  "checks": {
+    "reviewed_diff_sha256": "1011809806b2a320a3b50091b2323cd8a08e205780d6d882dfe9b63e92d378a3",
+    "hook": "passed",
+    "whitespace": "passed",
+    "staged_guard": {
+      "indexed_files": 1620,
+      "failures": 0
+    },
+    "prior_checkpoint_hashes": 89,
+    "review_rounds": [
+      288,
+      385
+    ],
+    "earlier_changed_paths_preserved": 159,
+    "partly_owned_paths": 8
+  },
+  "local_verification": {
+    "checked_utc": "2026-12-12T21:53:06.297101+00:00",
+    "ports": {
+      "8953": 200,
+      "8776": 200
+    },
+    "game_processes": 0,
+    "journals_match": true,
+    "revision": 151681,
+    "parent": 151680,
+    "test_reports": 12,
+    "media_hashes_match": true,
+    "game_sha256": "80f7941aae3d747e5fa86384517a3de337074ae987fac4aca32e305ad133fc62"
+  },
+  "asset_record_checks": {
+    "Docs/Plans/ShipHulls/carrier-fighter-art-sources.json": {
+      "hashes_checked": 32,
+      "mismatches": 0
+    },
+    "Docs/Plans/ShipHulls/carrier-turret-art-sources.json": {
+      "hashes_checked": 90,
+      "mismatches": 0
+    },
+    "Docs/Testing/carrier-voice-recordings.json": {
+      "hashes_checked": 1,
+      "mismatches": 0
+    }
+  },
+  "limits": "Reviewed saved Windows tests and local evidence. No rebuild of the game, new playthrough, paid job or asset transfer. The earlier local ship plan links to a missing Downloads guide.",
+  "restart_prompt": "Docs/Handoffs/PROMPT_2026-12-12_carrier-wings.txt",
+  "prior_checkpoint": "Docs/History/game-direction/20261212T215306Z.md",
+  "prior_sha256": "173616db3bc97ed9ca3c0f002036842bf36321db418d3b6655beaa08e12c82c6",
+  "last_real_inbox": "reports/game-direction/inbox/20261211T030358Z.json",
+  "open_choice": "The proposed two-battle hangar test requires a separate decision. It has not been started."
+}
