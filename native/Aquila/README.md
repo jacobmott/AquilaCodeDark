@@ -1,7 +1,7 @@
 # Aquila native foundation
 
 Single-player Unreal proof of the browser design. This is an early blockout, not final art or a commercial release.
-Launcher **Unreal 5.8.4**, changelist **58902052**, at `C:/Program Files/Epic Games/UE_5.8`.
+Aquila targets **Unreal 5.9** from Epic Games Launcher. Install the release with Windows support and Android support for phone builds.
 Do not change the engine association to DuskForge's source engine or reuse its project configuration.
 Windows is the primary development and playtest target. Keep the Galaxy disconnected during routine development;
 batch actual phone checks at playable milestones, after relevant mobile changes or for phone-specific bugs.
@@ -24,7 +24,9 @@ pwsh -NoProfile -File scripts/native.ps1 -Action Run
 Ship finishes come from the sibling Asset Pipeline checkout at `Assets/AssetPipelineLab/Aquila_Research_Battleships/R003`. To use another local copy, point `AQUILA_SHIP_FINISHES` at the directory containing `delta-tree/textures` and `glacier-tongue/textures`. Prepare reads 42 painted maps and builds eight Delta Tree surfaces and seven Glacier Tongue surfaces. It can reuse previously prepared textures when the library is offline. The packaged game carries its own textures. Repeat preparation after changing geometry, sockets or materials. [Playable surface checks](../../Docs/Testing/native-ship-finishes.json).
 Generated content, build output, IDE files, logs and saves stay ignored. No downloaded art or third-party project code is included.
 Basic geometry and fonts come from the installed engine; Epic's licence governs those runtime dependencies.
-The wrapper checks exact engine version, installed-build marker and Epic Launcher registration before invoking it.
+PowerShell and the standalone review scripts share a Python 3.14 check for Launcher 5.9, its installed marker, editor receipt and plugins.
+The check reads the current user's Epic registration first, then the Launcher installation list and standard install directory.
+This machine registers `%USERPROFILE%/Epic Games/UE_5.9`. No source or older engine fallback.
 Build closes no windows. It refuses while an Aquila editor process is open; other projects are untouched.
 Use the wrapper rather than choosing another Unreal version in an IDE or file-association dialog.
 
@@ -33,27 +35,58 @@ pwsh -NoProfile -File scripts/native.ps1 -Action Package
 pwsh -NoProfile -File scripts/native.ps1 -Action Check -Platform Android
 ```
 
-Windows Development package destination: `.runtime/native-package/Win64/` at the repository root; start `Aquila.exe` there.
+New Windows Development packages default to `.runtime/native-package/Win64/` at the repository root.
+The [5.9 verification build](../../Docs/Testing/unreal-59-tripo.json) used a fresh archive. Earlier desktop shortcuts still point to older builds.
+Review scripts check the inner game binary's version before launch. Packaging rejects material substitution and failed FXC retries.
+If upgrading local content from 5.8, rebuild the editor and refresh the burst material before packaging.
+Use `-run=AquilaContent -BurstMaterialOnly` with the project's 5.9 commandlet for that material alone.
 Android ASTC Development package: `.runtime/native-package/Android/Aquila-arm64.apk`.
 The package action explicitly packages after cooking, then verifies embedded game content and the APK signature.
-This is a local development build, not a store release. Earlier foundation Galaxy installation, rendering and input checks passed.
-The first-expedition build packages for Android but has not been installed or played on the Galaxy yet.
+This installation of Launcher 5.9 lacks the Android target. Add Android under the engine's Launcher Options before phone builds.
+The following Galaxy results are historical. The earlier foundation Galaxy installation, rendering and input checks passed.
+The earlier first-expedition package has not been installed or played on the Galaxy.
 The connected device reports model SM-S948U, Android 17/API 37 and arm64-v8a; no retail-model inference is required.
 ADB-injected taps and gestures exercised navigation, bridge movement/look, ammunition changes, pause and saves on the physical phone.
 Background/return and process-stop/relaunch retained the exact saved campaign, including live rounds and earlier revisions.
 The owner accepted the earlier enlarged buttons and labels. New expedition controls, multitouch, prolonged performance, heat and battery remain unverified.
-Android target support was added through Epic Launcher. Aquila's SDK lives in ignored `.runtime/android-sdk/` at the repository root.
+Aquila's SDK lives in ignored `.runtime/android-sdk/` at the repository root.
 It contains SDK 36, build tools 36.0.0, NDK 27.2.12479018 (r27c), CMake 3.22.1 and platform tools.
 Command-line tools build 15859902 reports version 22.0; its downloaded ZIP matched Google's published SHA-256.
 The wrapper selects these paths and existing OpenJDK 21.0.8 only for its process and children.
 Android user state and Gradle caches also stay under this repository's ignored `.runtime/`; no global SDK settings are changed.
-Installed 5.8.4 metadata selects these SDK versions; its older setup batch names build tools 36.1.0.
+The Android check compares the SDK platform, build tools and NDK with the installed 5.9 metadata.
 Turnkey recognizes r27c but still marks host prerequisites invalid because Android Studio is absent.
-The command-line build and cooked APK packaging pass with the explicitly selected SDK. Check the receipt for exact evidence.
+The prior command-line build and cooked APK packaging passed with that SDK. Check the receipt for exact evidence.
 The wrapper's `Check` action verifies required files, not installability, phone performance or store readiness.
 For tool recovery, use Google's [command-line setup](https://developer.android.com/tools/sdkmanager) and the engine's installed version metadata.
 Never repoint DuskForge or global toolchains. Android File Server is disabled; no generated authentication token belongs in source.
 iOS requires future Mac/Xcode/signing access and an actual Apple test device. Neither is currently available.
+
+## Unreal 5.9 editor automation
+
+Start with the [local 5.9 inventory and safety checks](../../Docs/AI/Unreal/README.md).
+In Python, use `unsaved_changes_policy=unreal.LevelEditorUnsavedChangesPolicy.FAIL` on level loads.
+The MCP level tool accepts `unsavedChangesPolicy` set to `Fail`. Python defaults to discarding unsaved level changes.
+For unattended editor work, the wrapper runs in agent mode with time limits and a fresh result file.
+Check the process exit, result, warnings, dialogs and expected output before accepting a run.
+
+After a successful editor build, start the interactive editor with `pwsh -NoProfile -File scripts/native.ps1 -Action Editor`.
+This explicitly starts [Unreal MCP](https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor) on Aquila's local port 18953.
+The editor toolsets and Python plugin are scoped to the editor. The project disables automatic server startup for unattended runs.
+Before connecting, confirm the listener belongs to the Aquila editor process for this checkout. Never use another project's endpoint.
+Reconnect the project client after startup and discover the live tools. Follow [Epic's Python workflow](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-python-with-ai-agents-in-unreal-engine).
+Call the Python toolset's `read_me` once per conversation. Look up symbols before use. Verify the engine version and project file before writes.
+Use this read-only probe through `execute_python` and check both returned values.
+
+```python
+import unreal
+(unreal.SystemLibrary.get_engine_version(), unreal.Paths.convert_relative_path_to_full(unreal.Paths.get_project_file_path()))
+```
+
+Use the editor's Python commandlet for batch imports. Read back the imported assets and inspect warnings before packaging.
+For performance work, use the project's separate `aquila-insights` stdio server. It resolves the same 5.9 installation.
+Codex discovered the editor toolsets and four Insights entry points. Claude Code and Cursor have project settings only.
+Check both real journals before any authorized launch. Use isolated output and save directories. Never inject input.
 
 ## Play
 

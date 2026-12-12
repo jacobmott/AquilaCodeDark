@@ -6,6 +6,8 @@ import sys
 
 import unreal
 
+asset_subsystem = unreal.get_editor_subsystem(unreal.EditorAssetSubsystem)
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from carrier_combat_import import add_socket
@@ -26,8 +28,8 @@ def install_rigs(flush=False):
         task.replace_existing = True
         task.save = True
         unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
-        paths = unreal.EditorAssetLibrary.list_assets(f"{directory}/{ship}{suffix}", recursive=True, include_folder=False)
-        assets = [unreal.EditorAssetLibrary.load_asset(path) for path in paths]
+        paths = asset_subsystem.list_assets(f"{directory}/{ship}{suffix}", recursive=True, include_folder=False)
+        assets = [asset_subsystem.load_asset(path) for path in paths]
         meshes = {m.get_name(): m for m in assets if isinstance(m, unreal.StaticMesh)}
         supports = ({"InsetRace"} | {base+suffix for base in ("DeckCover","DeckSaddle") for suffix in ("","1","2")}
                     if flush else {"DeckFoot","LiftSleeve","BearingCap","OpenFork"})
@@ -41,9 +43,10 @@ def install_rigs(flush=False):
                 x, y, z = g["tip"]
                 add_socket(head, n, unreal.Vector(x, y * side, z), unreal.Rotator())
             head.modify()
-            unreal.EditorAssetLibrary.save_loaded_asset(head, only_if_is_dirty=False)
+            if not asset_subsystem.save_loaded_asset(head, only_if_is_dirty=False):
+                raise RuntimeError(f"Unreal could not save {head.get_path_name()}")
         hull_name = "SM_" + ship + "Review"
-        hull = unreal.EditorAssetLibrary.load_asset(
+        hull = asset_subsystem.load_asset(
             f"/Game/Foundation/BoardingReview/{ship}/{hull_name}/StaticMeshes/{hull_name}"
         )
         stations = spec["ships"][ship]
@@ -61,7 +64,8 @@ def install_rigs(flush=False):
                 scale = stations["upper_scale"][gun]
             socket.set_editor_property("relative_scale", unreal.Vector(scale, scale, scale))
         hull.modify()
-        unreal.EditorAssetLibrary.save_loaded_asset(hull, only_if_is_dirty=False)
+        if not asset_subsystem.save_loaded_asset(hull, only_if_is_dirty=False):
+            raise RuntimeError(f"Unreal could not save {hull.get_path_name()}")
         receipts[ship] = dict(
             parts={n: m.get_path_name() for n, m in meshes.items()},
             textures=[a.get_path_name() for a in assets if isinstance(a, unreal.Texture2D)],

@@ -14,7 +14,7 @@ task.filename = str(ROOT/"Assets/ShipConcepts/carrier-turret-trial-r332/TrialRec
 task.destination_path = FOLDER
 task.automated = task.replace_existing = task.save = True
 unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
-library = unreal.EditorAssetLibrary
+library = unreal.get_editor_subsystem(unreal.EditorAssetSubsystem)
 mesh = library.load_asset(FOLDER + "/TrialReceiver/StaticMeshes/TrialReceiver")
 base = library.load_asset("/Game/Foundation/CarrierRig/Delta/DeltaVolley/StaticMeshes/HeadBurstTurret")
 assert base and mesh
@@ -25,5 +25,6 @@ for name in ("TipA", "TipB"):
     tip = base.find_socket(name)
     add_socket(mesh, name, tip.relative_location, tip.relative_rotation)
 mesh.modify()
-library.save_loaded_asset(mesh, only_if_is_dirty=False)
+if not library.save_loaded_asset(mesh, only_if_is_dirty=False):
+    raise RuntimeError(f"Unreal could not save {mesh.get_path_name()}")
 unreal.log("Turret trial open receiver: " + mesh.get_path_name())

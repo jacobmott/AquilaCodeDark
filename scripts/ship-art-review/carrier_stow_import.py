@@ -6,6 +6,8 @@ import re
 
 import unreal
 
+asset_subsystem = unreal.get_editor_subsystem(unreal.EditorAssetSubsystem)
+
 from carrier_combat_import import add_socket
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -23,13 +25,14 @@ def import_parts(ship, folder, kit):
 def install_shield(ship, folder):
     destination = import_parts(ship, folder, "Shield")
     name = ship + "Shield"
-    mesh = unreal.EditorAssetLibrary.load_asset(f"{destination}/{name}/StaticMeshes/{name}")
+    mesh = asset_subsystem.load_asset(f"{destination}/{name}/StaticMeshes/{name}")
     assert isinstance(mesh, unreal.StaticMesh) and len(mesh.get_editor_property("static_materials")) == 1
     body = mesh.get_editor_property("body_setup")
     body.set_editor_property("collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
     body.set_editor_property("double_sided_geometry", True)
     mesh.modify()
-    unreal.EditorAssetLibrary.save_loaded_asset(mesh, only_if_is_dirty=False)
+    if not asset_subsystem.save_loaded_asset(mesh, only_if_is_dirty=False):
+        raise RuntimeError(f"Unreal could not save {mesh.get_path_name()}")
 
 
 def install_hatches():
@@ -37,7 +40,7 @@ def install_hatches():
     for ship, slug in (("Delta", "delta-tree"), ("Glacier", "glacier-tongue")):
         folder = ROOT / "Assets/ShipConcepts/carrier-stow-r316" / slug
         name = "SM_" + ship + "Review"
-        hull = unreal.EditorAssetLibrary.load_asset(
+        hull = asset_subsystem.load_asset(
             f"/Game/Foundation/BoardingReview/{ship}/{name}/StaticMeshes/{name}"
         )
         materials = {}
@@ -51,7 +54,7 @@ def install_hatches():
             destination = import_parts(ship, folder, suffix)
             for i in range(1, 61):
                 mesh_name = prefix + f"{i:02}"
-                mesh = unreal.EditorAssetLibrary.load_asset(
+                mesh = asset_subsystem.load_asset(
                     f"{destination}/{ship}{suffix}/StaticMeshes/{mesh_name}"
                 )
                 assert isinstance(mesh, unreal.StaticMesh), (ship, mesh_name)
@@ -67,12 +70,14 @@ def install_hatches():
                 )
                 body.set_editor_property("double_sided_geometry", True)
                 mesh.modify()
-                unreal.EditorAssetLibrary.save_loaded_asset(mesh, only_if_is_dirty=False)
+                if not asset_subsystem.save_loaded_asset(mesh, only_if_is_dirty=False):
+                    raise RuntimeError(f"Unreal could not save {mesh.get_path_name()}")
             counts[suffix] = 60
         install_shield(ship, folder)
         add_socket(hull, "RetractingHatches", unreal.Vector(), unreal.Rotator())
         hull.modify()
-        unreal.EditorAssetLibrary.save_loaded_asset(hull, only_if_is_dirty=False)
+        if not asset_subsystem.save_loaded_asset(hull, only_if_is_dirty=False):
+            raise RuntimeError(f"Unreal could not save {hull.get_path_name()}")
         counts["Shield"] = 1
         receipt[ship] = counts
     (ROOT / ".runtime/carrier-stow-r316/hatch-import.json").write_text(

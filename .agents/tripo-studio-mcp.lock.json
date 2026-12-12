@@ -1,0 +1,12 @@
+{
+  "repository": "Tripo-Developer/Tripo-Studio-MCP",
+  "revision": "2dd0f3688d9dc9350fc54fde4e789b6a10aaec86",
+  "subdirectory": "skills/tripo-studio-mcp",
+  "version": "0.1.15",
+  "sha256": {
+    "SKILL.md": "d36ef39bc394425341bb3c29e9f956d1962c6f83da1f42bc0a0cf5bae9509aec",
+    "references/credit-rules.md": "0312025082f31cb7d079c14f57e3bd256be23e95abef45ebc36b1d9e92897567",
+    "references/delivery.md": "4deacd67808f82346b80a70f81f7e8d2817b72599bbcc8c3ee198f584373b760",
+    "references/workflows.md": "592f747280096d68e54b067d1be0de6af3d0fa90d77b377a9584c435bb8bba8b"
+  }
+}

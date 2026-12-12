@@ -5,7 +5,8 @@ Read native/Aquila/README.md for play/build commands and Docs/Testing/native-exp
 Owner resumed the expedition in round 74. Signal, automatic travel/survey/combat, salvage and one persistent turret refit are built locally.
 Owner explicitly confirmed and asked to save this workflow in round 75: Windows primary; occasional Galaxy installs/tests at milestones or mobile changes.
 No reconnect needed now. New expedition physical input and sustained performance remain unverified.
-Launcher Unreal 5.8.4 only, separate from DuskForge. Editor, Windows and Android packages pass; 11 simulation/save groups pass.
+For new work use Launcher 5.9 only, separate from DuskForge. See Docs/AI/Unreal/README.md.
+The original 5.8.4 editor, Windows and Android packages passed, along with 11 simulation/save groups.
 Seven Windows captures inspected. Packaged reload retains 20 salvage, port Mk II and one completion; earlier revisions remain unchanged.
 Captures use isolated phase fixtures; upgraded journal came from the passing mission simulation test. Captures do not prove input.
 Native control helper is unavailable. Android package passes signature/content/CRC checks but was not installed this round.

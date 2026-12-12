@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('Check','Build','Prepare','Test','Run','Package')][string]$Action = 'Check',
+    [ValidateSet('Check','Build','Editor','Prepare','Test','Run','Package')][string]$Action = 'Check',
     [ValidateSet('Win64','Android')][string]$Platform = 'Win64',
     [ValidateSet('Menu','Match','Simulator','Boarding')][string]$Mode = 'Menu',
     [string]$ArchiveDirectory
@@ -7,17 +7,12 @@ param(
 $ErrorActionPreference = 'Stop'
 $repoPath = Split-Path $PSScriptRoot -Parent
 $projectPath = Join-Path $repoPath 'native/Aquila/Aquila.uproject'
-$enginePath = 'C:/Program Files/Epic Games/UE_5.8'
-$buildVersion = Get-Content -LiteralPath "$enginePath/Engine/Build/Build.version" -Raw | ConvertFrom-Json
-if ($buildVersion.MajorVersion -ne 5 -or $buildVersion.MinorVersion -ne 8 -or $buildVersion.PatchVersion -ne 4 -or
-    !(Test-Path -LiteralPath "$enginePath/Engine/Build/InstalledBuild.txt")) {
-    throw 'Aquila requires launcher Unreal 5.8.4. Source engines and upgrades need a deliberate project decision.'
-}
-$launcher = Get-Content -LiteralPath 'C:/ProgramData/Epic/UnrealEngineLauncher/LauncherInstalled.dat' -Raw | ConvertFrom-Json
-if (!($launcher.InstallationList | Where-Object { $_.AppName -eq 'UE_5.8' -and $_.InstallLocation.TrimEnd('\') -eq $enginePath.Replace('/','\') })) {
-    throw 'Pinned engine is not registered as the launcher installation.'
-}
-Write-Output "Aquila: launcher $($buildVersion.MajorVersion).$($buildVersion.MinorVersion).$($buildVersion.PatchVersion), CL $($buildVersion.Changelist)"
+$engineInfo = & py -3.14 -B -X utf8 "$PSScriptRoot/ship-art-review/aquila_engine.py"
+if ($LASTEXITCODE -ne 0) { throw 'Aquila engine verification failed.' }
+$installed = $engineInfo | ConvertFrom-Json
+$enginePath = Split-Path -Parent $installed.engine
+Write-Output "Aquila: Launcher $($installed.version), CL $($installed.changelist) at $enginePath"
+Write-Output "Unreal Insights MCP executable present: $($installed.insights)"
 Write-Output "Project: $projectPath"
 if ($Platform -eq 'Android' -and !(Test-Path -LiteralPath "$enginePath/Engine/Binaries/Android/UnrealGame.target")) {
     throw 'Android target support is missing. Add Android through this engine version in Epic Launcher Options, then verify its SDK.'
@@ -35,6 +30,10 @@ if (Test-Path -LiteralPath "$androidSdkPath/ndk/27.2.12479018/source.properties"
     $env:GRADLE_USER_HOME = Join-Path $repoPath '.runtime/gradle'
 }
 if ($Platform -eq 'Android') {
+    $sdk = Get-Content -LiteralPath "$enginePath/Engine/Config/Android/Android_SDK.json" -Raw | ConvertFrom-Json
+    if ($sdk.ndk -ne '27.2.12479018' -or $sdk.platforms -ne 'android-36' -or $sdk.'build-tools' -ne '36.0.0') {
+        throw 'Launcher SDK metadata differs from the Aquila Android SDK. Verify the project SDK before continuing.'
+    }
     foreach ($requiredPath in @("$env:ANDROID_HOME/platforms/android-36/android.jar", "$env:ANDROID_HOME/build-tools/36.0.0/aapt2.exe",
         "$env:NDKROOT/toolchains/llvm/prebuilt/windows-x86_64/bin/clang++.exe", "$env:JAVA_HOME/bin/java.exe")) {
         if (!(Test-Path -LiteralPath $requiredPath)) { throw "Android toolchain file missing: $requiredPath" }
@@ -43,7 +42,6 @@ if ($Platform -eq 'Android') {
 }
 if ($Action -eq 'Check') { return }
 $editorPath = "$enginePath/Engine/Binaries/Win64/UnrealEditor.exe"
-$commandletPath = "$enginePath/Engine/Binaries/Win64/UnrealEditor-Cmd.exe"
 if ($Action -in @('Build','Package')) {
     $ours = Get-CimInstance Win32_Process -Filter "Name='UnrealEditor.exe' OR Name='UnrealEditor-Cmd.exe'" |
         Where-Object { $_.CommandLine -and $_.CommandLine.Replace('\','/').Contains($projectPath.Replace('\','/')) }
@@ -54,8 +52,15 @@ switch ($Action) {
         $targetName = if ($Platform -eq 'Android') { 'Aquila' } else { 'AquilaEditor' }
         & "$enginePath/Engine/Build/BatchFiles/Build.bat" $targetName $Platform Development "-Project=$projectPath" -WaitMutex -NoHotReloadFromIDE
     }
+    'Editor' {
+        # Keep Aquila separate from other editors and their default MCP port.
+        if (Get-NetTCPConnection -State Listen -LocalPort 18953 -ErrorAction SilentlyContinue) {
+            throw 'Aquila MCP port 18953 is occupied. Verify the owning editor before connecting.'
+        }
+        & $editorPath $projectPath -ModelContextProtocolStartServer -ModelContextProtocolPort=18953 -NoSplash
+    }
     'Test' {
-        & $commandletPath $projectPath -unattended -NullRHI -nosound '-ExecCmds=Automation RunTests Aquila.' '-TestExit=Automation Test Queue Empty' "-ReportExportPath=$repoPath/.runtime/native-tests" -stdout -FullStdOutLogOutput
+        & py -3.14 -B -X utf8 "$PSScriptRoot/ship-art-review/aquila_engine.py" --headless -NullRHI -nosound '-ExecCmds=Automation RunTests Aquila.' '-TestExit=Automation Test Queue Empty' "-ReportExportPath=$repoPath/.runtime/native-tests" -stdout -FullStdOutLogOutput
     }
     'Prepare' {
         $blender = Get-Command blender -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty Source
@@ -64,7 +69,7 @@ switch ($Action) {
         if ($LASTEXITCODE -ne 0) { throw 'Glacier Tongue mesh preparation failed.' }
         & $blender -b --factory-startup --python-exit-code 1 -P "$PSScriptRoot/glacier-boarding-hull.py" -- "$repoPath/Assets/ShipConcepts/modeling-references-r150/delta-tree/blender-guides/proportion-study.blend" "$repoPath/native/Aquila/Saved/Boarding/delta.obj" --ship delta
         if ($LASTEXITCODE -ne 0) { throw 'Delta Tree mesh preparation failed.' }
-        & $commandletPath $projectPath -run=AquilaContent -unattended -NullRHI -stdout -FullStdOutLogOutput
+        & py -3.14 -B -X utf8 "$PSScriptRoot/ship-art-review/aquila_engine.py" --headless -run=AquilaContent -NullRHI -stdout -FullStdOutLogOutput
         if ($LASTEXITCODE -ne 0) { throw 'Foundation content preparation failed.' }
         & py -3.14 -B -X utf8 "$PSScriptRoot/ship-art-review/hangar_run.py" prepare
         if ($LASTEXITCODE -ne 0) { throw 'Carrier content preparation failed.' }
@@ -87,7 +92,14 @@ switch ($Action) {
         }
         [string[]]$platformOptions = if ($Platform -eq 'Android') { @('-cookflavor=ASTC') } else { @() }
         if (!$ArchiveDirectory) { $ArchiveDirectory = "$repoPath/.runtime/native-package/$Platform" }
-        & "$enginePath/Engine/Build/BatchFiles/RunUAT.bat" BuildCookRun "-project=$projectPath" -noP4 "-platform=$Platform" @platformOptions -clientconfig=Development -build -cook -stage -pak -package -archive "-archivedirectory=$ArchiveDirectory" -utf8output
+        # A shader can fail while BuildCookRun still exits successfully.
+        $failedMaterial = $null
+        & "$enginePath/Engine/Build/BatchFiles/RunUAT.bat" BuildCookRun "-project=$projectPath" -noP4 "-platform=$Platform" @platformOptions -clientconfig=Development -build -cook -stage -pak -package -archive "-archivedirectory=$ArchiveDirectory" -utf8output |
+            ForEach-Object {
+                if ($_ -match 'Default Material will be used in game|first attempt crashed FXC') { $failedMaterial = $_ }
+                $_
+            }
+        if ($failedMaterial) { throw "Shader compiler failure during cook. $failedMaterial" }
     }
 }
 if ($LASTEXITCODE -ne 0) { throw "Native $Action failed: $LASTEXITCODE" }

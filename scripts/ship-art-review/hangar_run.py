@@ -8,7 +8,8 @@ import subprocess
 import numpy as np
 from PIL import Image
 
-from boarding_review_run import ENGINE, ROOT, journals, run_log, write
+from aquila_engine import ENGINE, check, check_package
+from boarding_review_run import ROOT, journals, run_log, write
 from camera_pressure_hull import prepare_pressure_hull
 from carrier_battery_deck import prepare_decks
 from hangar_mesh import PORT, SOURCES, carve, prepare
@@ -20,7 +21,9 @@ GAME = OUT / "package/Windows/Aquila.exe"
 
 def package(out=OUT):
     project = out / "Aquila/Aquila.uproject"
+    check()
     if project.is_file():
+        shutil.copy2(ROOT / "native/Aquila/Aquila.uproject", project)
         shutil.copytree(ROOT / "native/Aquila/Source", project.parent / "Source", dirs_exist_ok=True)
     else:
         project = ROOT / "native/Aquila/Aquila.uproject"
@@ -32,17 +35,11 @@ def package(out=OUT):
 
 def build(out=OUT):
     project = out / "Aquila/Aquila.uproject"
-    version = json.loads((ENGINE / "Build/Build.version").read_bytes())
-    if [version[k] for k in ("MajorVersion", "MinorVersion", "PatchVersion")] != [5, 8, 4]:
-        raise RuntimeError("The boarding build uses Unreal Engine 5.8.4")
+    check()
     for folder in ("Content", "Config", "Source", "Shaders"):
         shutil.copytree(ROOT / "native/Aquila" / folder, project.parent / folder, dirs_exist_ok=True,
                         ignore=shutil.ignore_patterns("BoardingReview"))
-    config = json.loads((ROOT / "native/Aquila/Aquila.uproject").read_bytes())
-    for plugin in ("PythonScriptPlugin", "EditorScriptingUtilities"):
-        if not any(item["Name"] == plugin for item in config["Plugins"]):
-            config["Plugins"].append(dict(Name=plugin, Enabled=True))
-    write(project, config)
+    shutil.copy2(ROOT / "native/Aquila/Aquila.uproject", project)
     run_log([ENGINE / "Build/BatchFiles/Build.bat","AquilaEditor","Win64","Development",f"-Project={project}",
              "-WaitMutex","-NoUBTMakefiles","-NoHotReloadFromIDE"], out / "editor-build.log")
     import_carriers(project, out)
@@ -77,9 +74,9 @@ def import_carriers(project, out, primary=False):
         if primary:
             from carrier_wreck_mesh import build as build_wreck
             build_wreck(name)
-    plugins = ["-EnablePlugins=PythonScriptPlugin,EditorScriptingUtilities", "-AquilaPrepareReviewedCarriers"] if primary else []
+    options = ["-AquilaPrepareReviewedCarriers"] if primary else []
     run_log([ENGINE / "Binaries/Win64/UnrealEditor-Cmd.exe", project, "-run=pythonscript",
-             f"-script={Path(__file__).with_name('boarding_review_import.py').resolve()}", *plugins, "-unattended", "-NullRHI",
+             f"-script={Path(__file__).with_name('boarding_review_import.py').resolve()}", *options, "-unattended", "-NullRHI",
              "-nosound", "-NoSplash", "-NoCrashDialog", f"-UserDir={out/'import-user'}",
              f"-ABSLOG={out/'import.log'}"], out / "import-console.log")
 
@@ -118,6 +115,7 @@ def launch(visible, test="passenger", ship="DeltaTree", *, full_orbit=False, com
     if walking_start:
         args.append("-AquilaBoardingStart=Walk")
     if visible:
+        check_package(game)
         child=subprocess.Popen(args, cwd=game.parent, close_fds=True,
                                creationflags=subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP)
         write(dest / "launch.json", dict(boot_pid=child.pid, utc=stamp, starting_ship=ship, combat_fitting="-AquilaDuelSetup" in mode,

@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 import sys
 import unreal
+
+asset_subsystem = unreal.get_editor_subsystem(unreal.EditorAssetSubsystem)
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from carrier_combat_import import add_socket
 
@@ -18,7 +20,7 @@ for key, name in (("delta-tree","Delta"),("glacier-tongue","Glacier")):
     unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
     result={}
     for part in ("FighterHull","FighterBody","FighterPort","FighterStarboard"):
-        mesh=unreal.EditorAssetLibrary.load_asset(f"{task.destination_path}/{kit}/StaticMeshes/{part}")
+        mesh=asset_subsystem.load_asset(f"{task.destination_path}/{kit}/StaticMeshes/{part}")
         assert isinstance(mesh,unreal.StaticMesh), (kit,part)
         mesh.modify()
         if part=="FighterHull":
@@ -28,7 +30,8 @@ for key, name in (("delta-tree","Delta"),("glacier-tongue","Glacier")):
         else:
             x,y,z=fit["wreck_heat_m"][part]
             add_socket(mesh,"WreckHeat",unreal.Vector(100*x,-100*y,100*z),unreal.Rotator())
-        unreal.EditorAssetLibrary.save_loaded_asset(mesh,only_if_is_dirty=False)
+        if not asset_subsystem.save_loaded_asset(mesh,only_if_is_dirty=False):
+            raise RuntimeError(f"Unreal could not save {mesh.get_path_name()}")
         bounds=mesh.get_bounding_box()
         result[part]=dict(path=mesh.get_path_name(),low=bounds.min.to_tuple(),high=bounds.max.to_tuple(),
                           materials=[slot.material_interface.get_path_name() for slot in mesh.get_editor_property("static_materials")])

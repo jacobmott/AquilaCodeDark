@@ -2,7 +2,8 @@ Repository: D:/OtherProjects/AquilaCodeDark.
 Task: Aquila native game and publishing discussion, wrapped, committed and pushed.
 Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
 Publication evidence: Docs/Testing/native-direction-publication.json. Source commit: 64a1b619989a0d7c8674fa5014972b9b0abd23f0.
-Native expedition is built on launcher Unreal 5.8.4. Windows is primary; Galaxy checks occur occasionally at milestones.
+The original expedition used Launcher 5.8.4. Use Launcher 5.9 only for new work. See Docs/AI/Unreal/README.md.
+Windows is primary. Galaxy checks occur occasionally at milestones.
 Earlier evidence: 11 automation groups and Windows/Android packages passed; enlarged Galaxy foundation menus were owner-accepted.
 Source content matches that evidence apart from one removed blank EOF line. New expedition human input/pacing, sustained phone performance, cloud saves and Apple remain untested.
 Business: Texas sole owner, US-only planning, home address private, LLC/address direction chosen. Employment/IP questions resolved by owner.

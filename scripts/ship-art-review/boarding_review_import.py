@@ -5,6 +5,15 @@ import sys
 
 import unreal
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from carrier_combat_import import export_fittings, install
+from carrier_rig_import import install_rigs
+from carrier_stow_import import install_hatches
+from carrier_volley_import import install as install_volley
+from carrier_wreck_import import install_wrecks
+
+asset_subsystem = unreal.get_editor_subsystem(unreal.EditorAssetSubsystem)
+
 project = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())).resolve()
 root = Path(__file__).resolve().parents[2]
 primary = project == root / "native/Aquila" and "-AquilaPrepareReviewedCarriers" in unreal.SystemLibrary.get_command_line().split()
@@ -28,8 +37,8 @@ for name in (() if camera_only else ("Delta", "Glacier")):
     task.save = True
     if "-AquilaReviewReuseImport" not in unreal.SystemLibrary.get_command_line().split():
         unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
-    assets = [unreal.EditorAssetLibrary.load_asset(path)
-              for path in unreal.EditorAssetLibrary.list_assets(folder, recursive=True, include_folder=False)]
+    assets = [asset_subsystem.load_asset(path)
+              for path in asset_subsystem.list_assets(folder, recursive=True, include_folder=False)]
     meshes = [asset for asset in assets if isinstance(asset, unreal.StaticMesh)]
     if len(meshes) != 1 or meshes[0].get_name() != mesh_name:
         raise RuntimeError(f"Unexpected {name} mesh set: {[asset.get_name() for asset in meshes]}")
@@ -47,8 +56,6 @@ for name in (() if camera_only else ("Delta", "Glacier")):
     socket.set_editor_property("relative_location", unreal.Vector(portal[0]*100, -portal[1]*100, portal[2]*100))
     socket.set_editor_property("relative_rotation", unreal.Rotator(yaw=180))
     if primary or run.name in ("carrier-guns-r311", "carrier-batteries-r312", "carrier-columns-r313", "carrier-articulation-r314", "carrier-flush-r315", "carrier-stow-r316", *volley_runs):
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
-        from carrier_combat_import import install
         install(mesh, name, batteries=run.name == "carrier-batteries-r312",
                 columns=run.name in ("carrier-columns-r313","carrier-articulation-r314"),
                 flush=primary or run.name in ("carrier-flush-r315","carrier-stow-r316", *volley_runs))
@@ -56,7 +63,8 @@ for name in (() if camera_only else ("Delta", "Glacier")):
     body.set_editor_property("collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
     body.set_editor_property("double_sided_geometry", True)
     mesh.modify()
-    unreal.EditorAssetLibrary.save_loaded_asset(mesh, only_if_is_dirty=False)
+    if not asset_subsystem.save_loaded_asset(mesh, only_if_is_dirty=False):
+        raise RuntimeError(f"Unreal could not save {mesh.get_path_name()}")
     bounds = mesh.get_bounding_box()
     rows = mesh.get_editor_property("static_materials")
     materials = [row.material_interface for row in rows]
@@ -71,7 +79,6 @@ for name in (() if camera_only else ("Delta", "Glacier")):
 if result:
     (run / "unreal-import.json").write_text(json.dumps(result, indent=2) + "\n")
     if primary or run.name in ("carrier-guns-r311", "carrier-batteries-r312", "carrier-columns-r313", "carrier-articulation-r314", "carrier-flush-r315", "carrier-stow-r316", *volley_runs):
-        from carrier_combat_import import export_fittings
         export_fittings(run)
 
 if camera_only or run.name in ("carrier-camera-r300", "carrier-orbit-stop-r301-final", "carrier-camera-r303", "walking-camera-r306", "walking-mouse-r307", "walking-mouse-r308", "crew-walk-r309") or (run/"SM_CameraDelta.glb").is_file() or (run/"SM_CameraGlacier.glb").is_file():
@@ -87,30 +94,28 @@ if camera_only or run.name in ("carrier-camera-r300", "carrier-orbit-stop-r301-f
         task.save=True
         unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
         path=f"{folder}/{asset_name}/StaticMeshes/{asset_name}"
-        mesh=unreal.EditorAssetLibrary.load_asset(path)
+        mesh=asset_subsystem.load_asset(path)
         if not isinstance(mesh,unreal.StaticMesh):
             raise RuntimeError(f"Missing camera pressure hull: {path}")
         body=mesh.get_editor_property("body_setup")
         body.set_editor_property("collision_trace_flag",unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
         body.set_editor_property("double_sided_geometry",True)
         mesh.modify()
-        unreal.EditorAssetLibrary.save_loaded_asset(mesh,only_if_is_dirty=False)
+        if not asset_subsystem.save_loaded_asset(mesh,only_if_is_dirty=False):
+            raise RuntimeError(f"Unreal could not save {mesh.get_path_name()}")
         camera_meshes[name]=mesh.get_path_name()
     (run/"camera-hull-import.json").write_text(json.dumps(camera_meshes,indent=2)+"\n")
 
 if not camera_only and (primary or run.name in ("carrier-articulation-r314","carrier-flush-r315","carrier-stow-r316", *volley_runs)):
-    from carrier_rig_import import install_rigs
     install_rigs(flush=primary or run.name in ("carrier-flush-r315","carrier-stow-r316", *volley_runs))
 
 if not camera_only and (primary or run.name in ("carrier-stow-r316",*volley_runs)):
-    from carrier_stow_import import install_hatches
     install_hatches()
 
 if not camera_only and (primary or run.name in volley_runs):
-    from carrier_volley_import import install as install_volley
     install_volley()
     if primary or run.name == "carrier-impacts-r323":
         install_volley(energy=True)
 
 if primary and not camera_only:
-    import carrier_wreck_import
+    install_wrecks()

@@ -2,10 +2,14 @@
 
 ## Native Unreal foundation
 
-The separate native project uses launcher Unreal 5.8.4. Follow [its guide](../native/Aquila/README.md) for build, test and packaging.
+The [December 12 engine audit](../Docs/Handoffs/HANDOFF_2026-12-12_unreal.md) traced Aquila's first native build and round 383 through Epic Launcher 5.8.4. DuskForge's source upgrade had no effect on Aquila.
+
+The separate native project targets Launcher Unreal 5.9 only. Follow [its guide](../native/Aquila/README.md) for build, test and packaging.
+For editor automation, start with [the live tool and Python workflow](../Docs/AI/Unreal/README.md). Use the explicit fail policy for level loads. Python otherwise discards unsaved level changes on this build.
 Its SDK and generated files remain local and ignored; the build wrapper does not alter DuskForge or global SDK settings.
-Native checks and remaining device gaps belong in [native verification](../Docs/Testing/native-foundation-verification.json).
-On November 30, Epic’s installation list was empty. The normal project check stopped before invoking the compiler. The carrier review runner built the editor and packaged both ships directly with the installed Unreal 5.8.4 toolchain. For a repeat test, use a separate project and save directory. Keep the accepted package available for comparison. [Workstation run](../Docs/Testing/carrier-workstation-check.json).
+The [5.9 verification](../Docs/Testing/unreal-59-tripo.json) covers the editor, Windows packaging, MCP and Python.
+The prior [foundation results](../Docs/Testing/native-foundation-verification.json) predate the migration. Launcher 5.9 currently lacks Android support.
+Historical evidence only. On November 30, Epic’s installation list was empty. The normal project check stopped before invoking the compiler. The carrier review runner built the editor and packaged both ships directly with the installed Unreal 5.8.4 toolchain. For a repeat test, use a separate project and save directory. Keep the accepted package available for comparison. [Workstation run](../Docs/Testing/carrier-workstation-check.json).
 
 The carrier controls table covers the shuttle seat, hangar floor, crew areas, ship orbits and detached flight. The wheel changes viewing distance in orbit and flight speed when detached. The regular match and duel use different bindings. [Player controls](http://127.0.0.1:8953/carrier-controls.html) · [Bindings and launch record](../Docs/Testing/carrier-play-controls.json).
 

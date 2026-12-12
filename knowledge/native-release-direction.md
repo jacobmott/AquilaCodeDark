@@ -386,12 +386,16 @@ Business findings stay in their consolidated reference; no fresh legal research 
 
 ## Current implementation authority and hardware
 
-Owner: "Let's do that." Use launcher Unreal 5.8.4 and keep Aquila separate from DuskForge's source-built engine.
-Verified launcher location `C:/Program Files/Epic Games/UE_5.8`, installed-build marker, version 5.8.4 and changelist 58902052.
+Use Epic Launcher 5.9 only, separate from DuskForge's source engine. The current [tool inventory and checks](../Docs/AI/Unreal/README.md) cover 5.9.0 CL 61469031.
+The current installation supports Windows. Add the Launcher Android component before the next phone build.
 Local Aquila project: `native/Aquila/`. Version-checked build wrapper: `scripts/native.ps1`.
+
+### Earlier foundation results
+
+The original milestone used Launcher 5.8.4 CL 58902052. The following Android checks belong to that earlier installation.
 Owner described Galaxy S26 Plus, with no Mac or iPhone. Hardware reports SM-S948U, Android 17/API 37; sustained performance remains unverified.
 Owner confirms they can connect the Galaxy by USB and asks to open Epic Launcher for Android target setup; launcher was opened.
-Android target files are now present. Aquila's separate SDK/NDK lives under ignored `.runtime/android-sdk/` with process-scoped settings.
+That installation included Android target files. Aquila's separate SDK/NDK lives under ignored `.runtime/android-sdk/` with process-scoped settings.
 Windows packaged views and local save restoration pass, as do six native automation groups and Android cooked APK checks.
 Round-37 Galaxy installation, injected touch, background/relaunch and update preservation pass. Cloud account integration remains unbuilt.
 Owner's first playtest found phone menus too small. Round 38 adds larger bold text, larger buttons and a tabbed phone layout.

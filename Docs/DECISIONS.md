@@ -199,3 +199,6 @@
 - 2026-11-25 [J], round 176. Continue refining against the available specs and images, including Delta Tree’s stern housings and Glacier Tongue’s forward armor. The owner mentioned the character project’s Shape Match tools as an optional resource. [Exterior comparisons](Plans/ShipHulls/README.md#rebuilt-exteriors-for-review).
 
 - 2026-11-25 [J], round 177. Both round 176 exteriors are closer. Continue iterating while specific features improve. Keep successful scripts, methods and usable examples in Asset Pipeline for future Blender work. Review against the paintings before changing the playable hulls. [Submitted ratings](../reports/game-direction/inbox/20261125T193707Z.json) · [Workflow and examples](<D:/OtherProjects/asset-pipeline/Tools/asset-pipeline/experimental/blender_reference_modeling/README.md>).
+
+- 2026-12-12 [J], chat. Jake installed Epic Launcher 5.9 and wants Aquila on 5.9 only, including MCP and Python. Keep DuskForge's source build separate. He also requested the Tripo update from his H3.5 notes. No generation or spending approval. [Migration and checks](Handoffs/HANDOFF_2026-12-12_unreal.md).
+- 2026-12-12 [J], chat. Jake approved one shared Unreal 5.9 rule. Use the existing shared instructions and Claude import. Keep the [detailed registry and editor workflow](AI/Unreal/README.md) outside startup context.

@@ -1,5 +1,17 @@
 # Lessons
 
+## 2026-12-12 [M] Specify the unsaved level policy in both Unreal interfaces
+
+Launcher 5.9.0 CL 61469031 reports different defaults for the same operation. The MCP level tool defaults to Fail. Python defaults to Discard in the reflected signature and installed C++ declaration. Use the explicit fail setting in both. The Python bridge also lacks the stub search listed in the general guide. [Local audit and safe settings](Docs/AI/Unreal/README.md).
+
+## 2026-12-12 [M] Verify the shader log even when Windows packaging succeeds
+
+Two Launcher 5.9 cooks exited successfully. One retried a compiler crash. Another substituted the default material for the burst effect. Renaming the reserved variable throughout the shader and rebuilding the generated material cleared both diagnostics. The PowerShell and Python checks rejected both old logs and accepted both corrected logs. [Verification](Docs/Testing/unreal-59-tripo.json).
+
+## 2026-12-12 [M] Check the editor receipt and build log before naming an Unreal installation
+
+An empty Launcher list did not mean Aquila used source. The fighter package log names Epic’s installed engine. Both target receipts match changelist 58902052. DuskForge’s older folder name hides a 5.9.0 build. [Engine audit](Docs/Handoffs/HANDOFF_2026-12-12_unreal.md).
+
 ## 2026-12-12 [M] Check fighter counters against the same run’s contacts
 
 An early editor test counted seven shots per side yet recorded 237 and 240 carrier hits. After rebuilding, each fighter recorded 120 shots. The contact totals stayed the same. Before tuning a flight test, compare the individual counts with the whole encounter. Rebuild with stable sources if the counts cannot agree. Check the packaged result separately. [Editor comparison and Windows run](Docs/Testing/native-carrier-fighter-swarm.json).

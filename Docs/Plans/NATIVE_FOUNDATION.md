@@ -6,7 +6,7 @@
 
 Prove that Aquila's existing gameplay direction works as a native Unreal game across desktop and phones,
 with the player able to resume the same saved game on either.
-Owner now says, "Let's do that," and specifies launcher Unreal 5.8.4, independent from DuskForge's source engine.
+At the original milestone the owner said, "Let's do that," and specified launcher Unreal 5.8.4, independent from DuskForge's source engine.
 This authorizes the local native foundation and readiness checks. No paid service, store submission, deployment, commit or push is authorized.
 Accepted requirements and source evidence: [native release direction](../../knowledge/native-release-direction.md).
 Current runtime and verification: [checkpoint](../Handoffs/HANDOFF_2026-11-15_game-direction.md).
@@ -24,13 +24,13 @@ Current runtime and verification: [checkpoint](../Handoffs/HANDOFF_2026-11-15_ga
 ## Approved sequence and available targets
 
 Project location: `native/Aquila/` in this repository. Source and configuration stay in Git; generated Unreal content and builds stay ignored.
-Launcher installation verified: `C:/Program Files/Epic Games/UE_5.8`, version 5.8.4, changelist 58902052.
-The wrapper `scripts/native.ps1` checks the installed-build marker, exact version and launcher registration before invoking it.
+Original Launcher build verified: `C:/Program Files/Epic Games/UE_5.8`, version 5.8.4, changelist 58902052.
+The current [native guide](../../native/Aquila/README.md) targets Launcher 5.9 only. Earlier measurements apply to the original engine.
 DuskForge remains separate, using its existing source-engine association. No DuskForge files, engine files or shared settings are changed.
 Owner described a Samsung Galaxy S26 Plus. Connected hardware reports SM-S948U, Android 17/API 37 and arm64-v8a.
 Use the measured model identifier for test records; sustained performance remains unmeasured.
 No Mac or iPhone is available. iOS remains a release target but its build and device proof are deferred, not assumed passed.
-Android target support was added through Epic Launcher after the initial inventory.
+Android target support was added to the original installation. [The 5.9 install](../Testing/unreal-59-tripo.json) still needs that option for phone builds.
 Matching SDK/NDK and platform tools are installed under this repository's ignored runtime directory; build settings are process-scoped.
 USB connection, authorization, installation and initial physical-device rendering/input/save checks pass. Sustained checks remain required.
 
@@ -78,7 +78,7 @@ The website conversion follows stable game identity and usable native gameplay f
 Full exploration, crew, expanded interiors, surface activities, economy and long-term progression remain later scope discussions.
 Purchases and store ownership do not automatically follow a saved game. Commercial rules remain undecided.
 
-Current state: Windows/Android small playable and portable local saves work; larger phone menus are owner-accepted.
+Original milestone results. Windows and Android builds supported portable local saves. Jake accepted the larger phone menus.
 Shared identity/sync, sustained performance and Apple build/device proof remain unfinished. First-expedition work resumed November 17.
 
 ## Proposed next step: first expedition

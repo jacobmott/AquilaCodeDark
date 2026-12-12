@@ -14,7 +14,7 @@ While Peregrine is outside, sweep the camera from its previous eye along the req
 
 ## Native foundation, 2026-11-15 local
 
-Separate C++ project under `native/Aquila/`, pinned to launcher Unreal 5.8.4. The browser prototype below remains the design reference.
+Separate C++ project under `native/Aquila/`, targeting Launcher Unreal 5.9. The browser prototype below remains the design reference.
 The native model uses fixed-step navigation and traveling-projectile combat, with a separate Slate interface and source-authored blockout scene.
 Portable JSON revisions preserve campaign identity, world seed, navigation, combat state and flying rounds; device controls remain separate.
 This first scene has one planet backdrop and one bridge. It does not yet port full exploration, shuttles or surface travel.

@@ -32,7 +32,7 @@ def install(slug, prefix, family, parts):
     task.destination_path="/Game/Foundation/CarrierRig/"+prefix
     task.automated=task.replace_existing=task.save=True
     unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
-    lib=unreal.EditorAssetLibrary
+    lib=unreal.get_editor_subsystem(unreal.EditorAssetSubsystem)
     seat=json.loads((temp/"studio-seat.json").read_bytes())
     tips=seat["muzzles"]
     sockets={"TipB":tips[1] if family=="pulse-repeater" else tips[0]}
@@ -50,7 +50,9 @@ def install(slug, prefix, family, parts):
                 actual=mesh.find_socket(tip).relative_location.to_tuple()
                 assert max(abs(a-b) for a,b in zip(actual,location.to_tuple()))<.05
                 attached[tip]=actual
-        mesh.modify();lib.save_loaded_asset(mesh,only_if_is_dirty=False)
+        mesh.modify()
+        if not lib.save_loaded_asset(mesh,only_if_is_dirty=False):
+            raise RuntimeError(f"Unreal could not save {mesh.get_path_name()}")
         bounds=mesh.get_bounding_box()
         result[name]=dict(path=mesh.get_path_name(),min=bounds.min.to_tuple(),max=bounds.max.to_tuple(),sockets=attached,
                           materials=[mesh.get_material(i).get_path_name() for i in range(len(mesh.get_editor_property("static_materials")))])
@@ -67,7 +69,7 @@ def install_deck(slug,prefix):
     task.destination_path="/Game/Foundation/CarrierRig/"+prefix
     task.automated=task.replace_existing=task.save=True
     unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
-    lib=unreal.EditorAssetLibrary
+    lib=unreal.get_editor_subsystem(unreal.EditorAssetSubsystem)
     for index in ("","1","2"):
         old=lib.load_asset(task.destination_path+"/"+prefix+"Flush/StaticMeshes/DeckCover"+index)
         paint=old.get_material(0)
@@ -76,7 +78,8 @@ def install_deck(slug,prefix):
             assert mesh and paint
             mesh.modify()
             mesh.set_material(0,paint)
-            lib.save_loaded_asset(mesh,only_if_is_dirty=False)
+            if not lib.save_loaded_asset(mesh,only_if_is_dirty=False):
+                raise RuntimeError(f"Unreal could not save {mesh.get_path_name()}")
             assert mesh.get_material(0).get_path_name()==paint.get_path_name()
 
 

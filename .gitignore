@@ -4,6 +4,8 @@
 # Local agent state, private evidence and generated assets
 .runtime/
 .venv-tools/
+# Installed third-party skill. The project pins its source and hashes under .agents.
+/.agents/skills/tripo-studio-mcp/
 .claude/settings.local.json
 *.ledger-record.json
 *.ledger-draft.json

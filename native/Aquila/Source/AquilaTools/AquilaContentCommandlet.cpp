@@ -40,7 +40,7 @@ bool PrepareHullChipMaterials()
         if (!Chip) return false;
         for (const FStaticMaterial& Slot : Chip->GetStaticMaterials())
         {
-            // UE 5.8 stores usage flags on each imported material instance.
+            // Each imported material instance needs the usage flag.
             UMaterialInterface* Material=Slot.MaterialInterface.Get();
             if (!Material) return false;
             if (Material->GetUsageByFlag(MATUSAGE_InstancedStaticMeshes)) continue;
@@ -258,7 +258,8 @@ int32 UAquilaContentCommandlet::Main(const FString& Params)
     const bool bDamageOnly=FParse::Param(*Params,TEXT("DamageMaterialsOnly"));
     const bool bShieldOnly=FParse::Param(*Params,TEXT("ShieldMaterialsOnly"));
     const bool bEngineOnly=FParse::Param(*Params,TEXT("EngineMaterialOnly"));
-    const bool bSelective=bEnergyOnly || bImpactOnly || bDamageOnly || bShieldOnly || bEngineOnly;
+    const bool bBurstOnly=FParse::Param(*Params,TEXT("BurstMaterialOnly"));
+    const bool bSelective=bEnergyOnly || bImpactOnly || bDamageOnly || bShieldOnly || bEngineOnly || bBurstOnly;
     const bool bCombatOnly=bSelective || FParse::Param(*Params,TEXT("CombatMaterialsOnly"));
     if ((!bSelective || bImpactOnly) && !PrepareHullChipMaterials()) return 1;
     FString Library = FPlatformMisc::GetEnvironmentVariable(TEXT("AQUILA_SHIP_FINISHES"));
@@ -272,7 +273,8 @@ int32 UAquilaContentCommandlet::Main(const FString& Params)
         const bool bGlow = Kind == 1;
         const FString Name = Names[Kind];
         if (bCombatOnly && Kind<3) continue;
-        if (bSelective && !(bShieldOnly && (Name==TEXT("M_ShieldContact") || Name==TEXT("M_HullShield"))) &&
+        if (bSelective && !(bBurstOnly && Name==TEXT("M_CombatBurst")) &&
+            !(bShieldOnly && (Name==TEXT("M_ShieldContact") || Name==TEXT("M_HullShield"))) &&
             !(bEngineOnly && Name==TEXT("M_EnginePlume")) && !(bEnergyOnly && Name==TEXT("M_CarrierEnergy")) && !(bImpactOnly && Name==TEXT("M_ImpactVolume")) &&
             !(bDamageOnly && (Name==TEXT("M_DamageVent") || Name==TEXT("M_TornMetalHeat")))) continue;
         const FString Path = TEXT("/Game/Foundation/") + Name;

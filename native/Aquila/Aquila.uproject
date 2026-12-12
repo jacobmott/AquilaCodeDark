@@ -1,14 +1,17 @@
 {
   "FileVersion": 3,
-  "EngineAssociation": "5.8",
+  "EngineAssociation": "5.9",
   "Category": "Games",
-  "Description": "Aquila native single-player foundation. Launcher Unreal 5.8.4 only.",
+  "Description": "Aquila native single-player foundation. Launcher Unreal 5.9 only.",
   "Modules": [
     {"Name": "Aquila", "Type": "Runtime", "LoadingPhase": "Default"},
     {"Name": "AquilaTools", "Type": "Editor", "LoadingPhase": "Default"}
   ],
   "Plugins": [
     {"Name": "ProceduralMeshComponent", "Enabled": true},
+    {"Name": "PythonScriptPlugin", "Enabled": true, "TargetAllowList": ["Editor"]},
+    {"Name": "ModelContextProtocol", "Enabled": true, "TargetAllowList": ["Editor"]},
+    {"Name": "AllToolsets", "Enabled": true, "TargetAllowList": ["Editor"]},
     {"Name": "LiveCoding", "Enabled": false},
     {"Name": "AndroidFileServer", "Enabled": false},
     {"Name": "ModelingToolsEditorMode", "Enabled": false}

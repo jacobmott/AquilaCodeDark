@@ -127,7 +127,7 @@ FString AAquilaBoardingBay::SurveyHint(FVector WalkerLocation,bool bSeated) cons
             CanBoardSurvey(WalkerLocation) ? TEXT("F  Take a window seat") : TEXT("Board at berth 01");
         return FString::Printf(TEXT("%s    /    Departure in %d s    /    %s"),
             SurveyTrips?TEXT("Survey complete    /    Ramp down"):TEXT("Berth 01    /    Boarding"),
-            FMath::CeilToInt(BoardingSeconds-SurveyClock),Action);
+            FMath::CeilToInt32(BoardingSeconds-SurveyClock),Action);
     }
     if (Flight==EFlight::TakingOff) return TEXT("Departing berth 01    /    Ramp stowing");
     if (Flight==EFlight::Landing) return TEXT("Landing at berth 01    /    Ramp lowering");

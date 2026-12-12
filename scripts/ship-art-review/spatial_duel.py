@@ -32,7 +32,7 @@ def prepare_fractures(project):
         blender = Path(os.environ["ProgramFiles"]) / "Blender Foundation/Blender 5.3/blender.exe"
         run_log([blender, "-b", "--factory-startup", "--python-exit-code", "1", "--python", scripts / "turret_fracture_blender.py"], OUT / "blender.log")
     run_log([ENGINE / "Binaries/Win64/UnrealEditor-Cmd.exe", project, "-run=pythonscript",
-             f"-script={scripts / 'turret_fracture_import.py'}", "-EnablePlugins=PythonScriptPlugin,EditorScriptingUtilities",
+             f"-script={scripts / 'turret_fracture_import.py'}",
              "-unattended", "-NullRHI", "-nosound", "-NoSplash", "-NoCrashDialog", f"-UserDir={OUT/'import-user'}",
              f"-ABSLOG={OUT/'import.log'}"], OUT / "import-console.log")
 

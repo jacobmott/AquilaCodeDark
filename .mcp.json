@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "aquila-editor": {"type": "http", "url": "http://127.0.0.1:18953/mcp"},
+    "aquila-insights": {"command": "py", "args": ["-3.14", "-B", "scripts/ship-art-review/aquila_engine.py", "--insights"]},
+    "tripo-studio": {"type": "http", "url": "https://msapi.tripo3d.ai/mcp"}
+  }
+}

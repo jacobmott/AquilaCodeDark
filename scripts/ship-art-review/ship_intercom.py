@@ -60,6 +60,11 @@ def samples(run):
 
 
 def ledger(run, takes):
+    # Preserve the engine that captured the viewport even when reviewing an older run.
+    log = (run / "game.log").read_text(encoding="utf-8-sig", errors="replace")
+    version = re.search(r"LogInit: Engine Version: (\d+\.\d+\.\d+)", log)
+    if not version:
+        raise ValueError(f"No engine version in {run / 'game.log'}")
     folder = ROOT / "Docs/Testing"
     now = datetime.now(timezone.utc).isoformat()
     audio, pictures = [], []
@@ -76,7 +81,7 @@ def ledger(run, takes):
                       "request": {"method": "ISpVoice::Speak", "flags": "SPF_IS_NOT_XML", "text": take["text"]},
                       "outputs": [Path(os.path.relpath(sound, folder)).as_posix()],
                       "note": "Game mixer input captured after playback began during isolated Windows QA."})
-        pictures.append({"id": base + "-viewport", "provider": "local-unreal-engine", "model": "Unreal Engine 5.8.4",
+        pictures.append({"id": base + "-viewport", "provider": "local-unreal-engine", "model": f"Unreal Engine {version[1]}",
                          "prompt": None, "status": "succeeded", "created_at": datetime.fromtimestamp(screen.stat().st_mtime, timezone.utc).isoformat(),
                          "settings": {"resolution": [1280, 720], "view": name}, "inputs": [],
                          "outputs": [Path(os.path.relpath(screen, folder)).as_posix()],

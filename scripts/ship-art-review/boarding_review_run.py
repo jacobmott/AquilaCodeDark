@@ -10,7 +10,8 @@ import subprocess
 
 from boarding_review_mesh import OUT, ROOT, SOURCES, prepare
 
-ENGINE = Path("C:/Program Files/Epic Games/UE_5.8/Engine")
+from aquila_engine import ENGINE, check, check_cook, check_package, run_editor
+
 PROJECT = OUT / "Aquila/Aquila.uproject"
 GAME = OUT / "package/Windows/Aquila.exe"
 LIVE = ROOT / ".runtime/expedition-windows-r101/20261119T020630Z/Campaign"
@@ -42,23 +43,29 @@ def journals():
 
 
 def run_log(args, log):
+    executable = Path(args[0])
+    if executable == ENGINE / "Binaries/Win64/UnrealEditor-Cmd.exe":
+        with log.open("wb") as out:
+            return run_editor(Path(args[1]), args[2:], output=out)
+    if executable.name.lower() == "aquila.exe":
+        check_package(executable)
+    elif executable.is_relative_to(ENGINE):
+        project = next(Path(str(arg).split("=", 1)[-1]) for arg in args if str(arg).endswith(".uproject"))
+        check(project=project)
     with log.open("wb") as out:
         subprocess.run([str(x) for x in args], cwd=ROOT, stdout=out, stderr=subprocess.STDOUT,
                        creationflags=subprocess.CREATE_NO_WINDOW, check=True)
+    if executable.name.lower() == "runuat.bat" and "-cook" in args:
+        check_cook(log)
 
 
 def build():
-    version = json.loads((ENGINE / "Build/Build.version").read_bytes())
-    assert [version[k] for k in ("MajorVersion", "MinorVersion", "PatchVersion")] == [5, 8, 4]
+    check()
     source = ROOT / "native/Aquila"
     for folder in ("Config", "Source", "Content"):
         shutil.copytree(source / folder, PROJECT.parent / folder, dirs_exist_ok=True,
                         ignore=shutil.ignore_patterns("BoardingReview"))
-    config = json.loads((source / "Aquila.uproject").read_bytes())
-    for plugin in ("PythonScriptPlugin", "EditorScriptingUtilities"):
-        if not any(entry["Name"] == plugin for entry in config["Plugins"]):
-            config["Plugins"].append(dict(Name=plugin, Enabled=True))
-    write(PROJECT, config)
+    shutil.copy2(source / "Aquila.uproject", PROJECT)
     ships = json.loads(SOURCES.read_bytes())["ships"]
     for ship, name in (("delta-tree", "Delta"), ("glacier-tongue", "Glacier")):
         prepare(ships[ship]["review_export"], name)

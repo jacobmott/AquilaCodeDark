@@ -43,9 +43,9 @@ BurstNoise noise;
 if (style > 4.5)
 {
     // A shallow patch of hot plate cools in place after penetration.
-    float texture = noise.cloud(p*4.8 + seed);
-    float shape = 1-smoothstep(0.24,0.72,r+0.45*(texture-0.5));
-    float fissure = exp(-24*abs(texture-0.53));
+    float cloudNoise = noise.cloud(p*4.8 + seed);
+    float shape = 1-smoothstep(0.24,0.72,r+0.45*(cloudNoise-0.5));
+    float fissure = exp(-24*abs(cloudNoise-0.53));
     return shape * (float3(0.84,0.075,0.008) + float3(1.4,0.41,0.04)*fissure) * (1-smoothstep(0.32,1.0,age));
 }
 if (style < 0.5)

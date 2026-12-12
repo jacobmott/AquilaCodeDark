@@ -4,7 +4,7 @@ import unreal
 
 
 ROOT = Path(__file__).resolve().parents[2]
-lib = unreal.EditorAssetLibrary
+lib = unreal.get_editor_subsystem(unreal.EditorAssetSubsystem)
 for slug, ship in (("delta-tree", "Delta"), ("glacier-tongue", "Glacier")):
     kit = ship + "Fracture"
     task = unreal.AssetImportTask()
@@ -25,4 +25,5 @@ for slug, ship in (("delta-tree", "Delta"), ("glacier-tongue", "Glacier")):
             if name.startswith("Stump"):
                 bounds = mesh.get_bounding_box()
                 assert intact.min.x < bounds.max.x < intact.max.x - 4, (name, bounds.max.x, intact.max.x)
-            lib.save_loaded_asset(mesh, only_if_is_dirty=False)
+            if not lib.save_loaded_asset(mesh, only_if_is_dirty=False):
+                raise RuntimeError(f"Unreal could not save {mesh.get_path_name()}")

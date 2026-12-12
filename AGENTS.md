@@ -8,6 +8,13 @@ For continuations, select the task in [current checkpoints](HANDOFF.md).
 Search `knowledge/README.md` and `LESSONS.md` by task; read matching notes rather than the whole history.
 An explicit read, report and wait handoff is a stop boundary.
 
+## Unreal
+Use Epic Launcher 5.9 only. Follow [Aquila's Unreal guide](Docs/AI/Unreal/README.md).
+Verify the editor instance, project and build. Discover live schemas and load relevant skills before unfamiliar operations.
+Prefer native tools or verified editor Python. Use C++ for gameplay. Never edit asset binaries directly.
+Explicitly fail on unsaved changes when loading levels. Preserve approval boundaries and both journals.
+Refresh the inventory after engine or plugin changes.
+
 ## Scope and ownership
 - Proceed within the accepted scope. Historical approvals, setup and drafts grant no new spend or publication authority.
 - Preserve concurrent work and the shared Git index. Ownership comes from this session's work, not all dirty files.

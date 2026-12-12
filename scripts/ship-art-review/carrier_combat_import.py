@@ -3,6 +3,9 @@ import json
 from pathlib import Path
 
 import unreal
+from carrier_battery_layout import column_layout
+
+asset_subsystem = unreal.get_editor_subsystem(unreal.EditorAssetSubsystem)
 
 PLAN = Path(__file__).resolve().parents[2] / "Docs/Plans/ShipHulls/carrier-combat-mounts.json"
 
@@ -11,7 +14,7 @@ def export_fittings(directory):
     """Blender's review uses the same triangles and material sections as the game."""
     for name in ("SM_BurstTurret", "SM_KineticCannon", "SM_PlasmaCaster", "SM_PulseRepeater"):
         task = unreal.AssetExportTask()
-        task.object = unreal.EditorAssetLibrary.load_asset("/Game/Foundation/" + name)
+        task.object = asset_subsystem.load_asset("/Game/Foundation/" + name)
         task.filename = str(directory / (name + ".fbx"))
         task.automated, task.prompt, task.replace_identical = True, False, True
         task.exporter = unreal.StaticMeshExporterFBX()
@@ -40,7 +43,6 @@ def unreal_vector(xyz):
 def install(mesh, ship, batteries=False, columns=False, flush=False):
     path = PLAN.with_name("carrier-batteries.json") if batteries or flush else PLAN
     if columns:
-        from carrier_battery_layout import column_layout
         item = column_layout(ship)
     else:
         item = json.loads(path.read_bytes())["ships"][ship]

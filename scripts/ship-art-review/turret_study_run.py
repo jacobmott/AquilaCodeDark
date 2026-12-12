@@ -37,7 +37,7 @@ def build():
     blend("turret_family_blender.py")
     blend("turret_study_check.py")
     run_log([ENGINE/"Binaries/Win64/UnrealEditor-Cmd.exe",ROOT/"native/Aquila/Aquila.uproject",
-             "-run=pythonscript",f"-script={HERE/'turret_studio_import.py'}","-EnablePlugins=PythonScriptPlugin,EditorScriptingUtilities",
+             "-run=pythonscript",f"-script={HERE/'turret_studio_import.py'}",
              "-unattended","-NullRHI","-NoSplash","-nosound","-NoCrashDialog",f"-UserDir={OUT/'import-user'}",
              f"-ABSLOG={OUT/'import.log'}"],OUT/"import-console.log")
     package(OUT)

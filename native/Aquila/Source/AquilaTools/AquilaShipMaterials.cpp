@@ -243,6 +243,6 @@ bool PrepareAquilaShipMaterials(const FString& Library)
         }
     }
     UE_LOG(LogTemp,Display,TEXT("Aquila ship finishes: %d texture maps, %d Delta and %d Glacier materials."),
-        Cache.Num(),UE_ARRAY_COUNT(Delta),UE_ARRAY_COUNT(Glacier));
+        Cache.Num(),static_cast<int32>(UE_ARRAY_COUNT(Delta)),static_cast<int32>(UE_ARRAY_COUNT(Glacier)));
     return true;
 }

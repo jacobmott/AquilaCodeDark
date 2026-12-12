@@ -675,7 +675,7 @@ Report round 33 records agreement and the proposed sequence. The current browser
 
 ## Native foundation started: 2026-11-15
 
-Owner authorizes the next milestone and selects launcher Unreal 5.8.4, separate from DuskForge's source engine.
+The original milestone used Launcher Unreal 5.8.4. The [December 12 update](../Docs/AI/Unreal/README.md) supersedes that pin. Use Launcher 5.9 only, separate from DuskForge's source engine.
 Windows desktop and Galaxy S26 Plus lead feasibility; Mac/iPhone access is unavailable.
 Native project and workflow: [project guide](../native/Aquila/README.md). Native evidence stays separate from browser receipts.
 Local foundation includes flagship/planet/bridge, automatic command navigation and projectile combat, plus versioned local save revisions.

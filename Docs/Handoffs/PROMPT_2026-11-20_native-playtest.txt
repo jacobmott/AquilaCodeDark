@@ -3,7 +3,7 @@ Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-dir
 Publication verified on origin/main. See Docs/Testing/native-playtest-publication.json.
 Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=1797de6d-c62b-478b-b154-82859c3ad278 (reports/game-direction/, round 104).
 Last real inbox read: reports/game-direction/inbox/20261115T015927Z.json.
-Use launcher Unreal 5.8.4. Windows first. Galaxy checks at milestones.
+Use Launcher Unreal 5.9 only. See Docs/AI/Unreal/README.md. Windows first. Galaxy checks at milestones.
 Owner confirmed exterior mouse orbit. Windows package, 11 simulation/save groups and both automated camera checks passed.
 Desktop sizing, full human expedition pacing, sustained phone performance, cloud saves and Apple remain open.
 Separate save at revision 37, first signal, helm on Hold. On owner direction, choose Resume course.

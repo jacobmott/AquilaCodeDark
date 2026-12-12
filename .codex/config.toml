@@ -4,3 +4,14 @@ use_memories = false
 
 [mcp_servers.robinhood-trading]
 enabled = false
+
+[mcp_servers.aquila-editor]
+url = "http://127.0.0.1:18953/mcp"
+
+[mcp_servers.aquila-insights]
+command = "py"
+cwd = "."
+args = ["-3.14", "-B", "scripts/ship-art-review/aquila_engine.py", "--insights"]
+
+[mcp_servers.tripo-studio]
+url = "https://msapi.tripo3d.ai/mcp"

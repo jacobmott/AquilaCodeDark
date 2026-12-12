@@ -1,0 +1,148 @@
+{
+  "verified_utc": "2026-12-12T23:07:50+00:00",
+  "scope": "Local Launcher migration and Tripo setup. No gameplay launch, input injection, asset transfer, generation, credits spent or publication.",
+  "unreal": {
+    "distribution": "Epic Games Launcher",
+    "installation": "%USERPROFILE%/Epic Games/UE_5.9",
+    "version": "5.9.0",
+    "changelist": 61469031,
+    "branch": "++UE5+Release-5.9",
+    "buildSettings": "V8",
+    "includeOrder": "Unreal5_9",
+    "matchingTargetReceipts": [
+      "Aquila",
+      "AquilaEditor"
+    ],
+    "editorBuild": "Succeeded",
+    "windowsDevelopment": {
+      "archive": ".runtime/ue59-check/package/Windows",
+      "log": ".runtime/ue59-check/package-guarded.log",
+      "exit": 0,
+      "cookErrors": 0,
+      "cookWarnings": 0,
+      "materialFallback": false,
+      "packagedGameLaunched": false,
+      "sha256": {
+        "Aquila.exe": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0",
+        "Aquila/Binaries/Win64/Aquila.exe": "fbd3555b717f8fa19ec54961053487b8bd3e042514ebfd81ab9546b8361eafb6",
+        "Aquila/Content/Paks/Aquila-Windows.pak": "e17af8576b43dbc1cb7363e3976c36c121c2d6ef1e1e5e2bd1a23a9b9e8ddc03",
+        "Aquila/Content/Paks/Aquila-Windows.ucas": "9d8f24f06588fcd8b4aa469df0784543325bb41f3c0848dd1897d6188e1d2524",
+        "Aquila/Content/Paks/Aquila-Windows.utoc": "7d77b34edb5c06eaa703b85efc4f5d746cfe7dc6328c17c1ed19898e69b3e79b",
+        "Aquila/Content/Paks/global.ucas": "629b7a6148f5b2cb607eebf51d7f8f491aed3b5551308c702c051a477cc42b63",
+        "Aquila/Content/Paks/global.utoc": "d9d7241e2303aaa394bd0e70526fbd60ed0aaa8e6df57146b713bc742967f774"
+      },
+      "remainingBuildWarning": "Epic FabToolset depends on ToolsetRegistry without a plugin dependency declaration.",
+      "shaderCheck": "Both the PowerShell and Python checks rejected two earlier cook logs and accepted two corrected logs. The early cooks hit an FXC retry and a default material substitution, respectively.",
+      "desktopShortcutsChanged": false
+    },
+    "python": {
+      "embedded": "3.13.17",
+      "outsideEditor": "3.14",
+      "scriptsParsed": 10,
+      "isolatedMeshReadbacks": 4,
+      "isolatedImporter": "fighter_studio_import.py",
+      "importedParts": {
+        "delta-tree": 4,
+        "glacier-tongue": 4
+      },
+      "importWarnings": 0,
+      "importErrors": 0,
+      "otherImportersExecuted": false
+    },
+    "mcp": {
+      "editorDiscovery": "Codex with isolated Aquila project on 127.0.0.1:18953",
+      "editorEntryPoints": [
+        "call_tool",
+        "describe_tools",
+        "describe_toolsets",
+        "list_toolsets"
+      ],
+      "toolsets": 120,
+      "pythonVersionProbe": "5.9.0-61469031+++UE5+Release-5.9",
+      "projectPathMatched": true,
+      "insightsEntryPoints": [
+        "call_tool",
+        "describe_toolset",
+        "list_toolsets",
+        "trace_open"
+      ],
+      "profileTraceAnalyzed": false
+    },
+    "automation": {
+      "suite": "Aquila.Combat",
+      "host": "UnrealEditor-Cmd, isolated project, NullRHI",
+      "passed": 28,
+      "warningsIn": [
+        "Aquila.Combat.CarrierEndurance",
+        "Aquila.Combat.FighterWings"
+      ],
+      "warning": "Unreal connectivity check timed out after three seconds in each test listed.",
+      "failed": 0,
+      "report": ".runtime/ue59-check/automation-report/index.json"
+    },
+    "realJournals": {
+      "beforeAfterMatch": true,
+      "revision": 151681,
+      "parent": 151680,
+      "linked": true,
+      "end": "Defeat",
+      "helm": "Hold",
+      "desktopFiles": 3,
+      "coverage": "Live inventory by filename, size and mtime. SHA-256 of live tip, parent and all desktop records."
+    },
+    "android": {
+      "targetInstalled": false,
+      "checked": "Missing Engine/Binaries/Android/UnrealGame.target",
+      "sdkMetadata": {
+        "platforms": "android-36",
+        "ndk": "27.2.12479018",
+        "build-tools": "36.0.0"
+      },
+      "built": false
+    }
+  },
+  "tripo": {
+    "provider": "Tripo Studio MCP",
+    "endpoint": "https://msapi.tripo3d.ai/mcp",
+    "oauthAndDiscovery": "Codex",
+    "configurationOnly": [
+      "Claude Code",
+      "Cursor"
+    ],
+    "skill": "0.1.15",
+    "skillRevision": "2dd0f3688d9dc9350fc54fde4e789b6a10aaec86",
+    "toolCount": 39,
+    "explicitH35SupportInSchemas": [
+      "tripo_image_to_model",
+      "tripo_multiview_to_model",
+      "tripo_text_to_model"
+    ],
+    "offlineSchemaChecks": {
+      "method": "AJV against the discovered input schemas",
+      "passed": 32
+    },
+    "proposalDefaults": {
+      "family": "hd",
+      "model_version": "v3.5-20261108",
+      "geometry_quality": "detailed",
+      "face_limit": 5000000,
+      "quad": false,
+      "texture": true,
+      "texture_quality": "detailed",
+      "pbr": true
+    },
+    "limits": "Schema validation only. No paid requests, account plan or price check, new generated output, or model quality test."
+  },
+  "pythonUnitTests": {
+    "interpreter": ".venv-tools/Scripts/python.exe",
+    "command": "-B -X utf8 -m unittest discover -s scripts/tests -q",
+    "passed": 21
+  },
+  "references": [
+    "https://developers.tripo3d.ai/en/docs/h35-model",
+    "https://studio.tripo3d.ai/mcp",
+    "https://github.com/Tripo-Developer/Tripo-Studio-MCP/tree/2dd0f3688d9dc9350fc54fde4e789b6a10aaec86/skills/tripo-studio-mcp",
+    "https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor",
+    "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-python-with-ai-agents-in-unreal-engine"
+  ]
+}
