@@ -1,0 +1,24 @@
+// Shared by the oval, the hull-shaped field and the fitting-range target.
+// Only the narrow moving crest lights up. Opaque plating still occludes it.
+struct ShieldPassage
+{
+    float3 light(float3 position, float radius, float3 ages, float3 a, float3 b, float3 c)
+    {
+        float3 points[3] = {a, b, c};
+        float3 result = 0;
+        for (int i = 0; i < 3; ++i)
+        {
+            float t = ages[i];
+            if (t >= 1) continue;
+            float d = length(position - points[i]) / max(radius, 0.001);
+            float front = lerp(0.09, 1., 1. - (1. - t) * (1. - t));
+            float width = max(0.052, min(fwidth(d), 0.16));
+            float crest = 1. - smoothstep(0., width * 1.6, abs(d - front));
+            float wake = 1. - smoothstep(0., width * 2., abs(d - front * 0.72));
+            float fade = 1. - smoothstep(0.20, 1., t);
+            result = max(result, fade * (float3(.17, 1.45, 1.75) * crest + float3(.02, .27, .48) * wake * t));
+        }
+        return result;
+    }
+};
+ShieldPassage passage;

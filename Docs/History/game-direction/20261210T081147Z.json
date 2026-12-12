@@ -1,0 +1,8 @@
+{
+  "source": "Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md",
+  "archive": "Docs/History/game-direction/20261210T081147Z.md",
+  "saved_at_utc": "2026-12-10T08:11:47.865285+00:00",
+  "sha256": "06c0d7e0256e84541f07acdc7061a4f2c71fe20121ee7c265fd0a271e3bc04df",
+  "bytes": 9259,
+  "reason": "Preserve the direct turret-view launch checkpoint before recording the shield passage."
+}

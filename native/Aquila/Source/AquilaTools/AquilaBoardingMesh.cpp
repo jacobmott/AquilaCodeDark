@@ -218,8 +218,8 @@ static bool BuildBoardingMesh(const TCHAR* SourceName, const TCHAR* AssetName, b
             Builder.AppendTriangle(Corners[0], Corners[2], Corners[1], Slots.FindChecked(Surface));
         }
     }
-    if (Description.Triangles().Num()==0 || !BridgeAnchor.IsSet() || Surfaces.Num()!=AquilaHulls::GunCount+3) return false;
-    for (int32 I=0; I<AquilaHulls::GunCount; ++I) if (!Surfaces.Contains(AquilaHulls::GunSocket(I))) return false;
+    if (Description.Triangles().Num()==0 || !BridgeAnchor.IsSet() || Surfaces.Num()!=AquilaHulls::LegacyGunCount+3) return false;
+    for (int32 I=0; I<AquilaHulls::LegacyGunCount; ++I) if (!Surfaces.Contains(AquilaHulls::GunSocket(I))) return false;
     for (FName Name : {FName(TEXT("Armor")),FName(TEXT("Shield")),FName(TEXT("Reserve"))}) if (!Surfaces.Contains(Name)) return false;
     const FString Path = FString(TEXT("/Game/Foundation/")) + AssetName;
     UPackage* Package = CreatePackage(*Path);

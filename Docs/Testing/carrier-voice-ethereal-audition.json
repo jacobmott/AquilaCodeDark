@@ -1,0 +1,347 @@
+{
+  "round": 366,
+  "verified_utc": "2026-12-11T02:09:19.265674+00:00",
+  "type": "Local sound-direction auditions",
+  "direction": "Smooth, sensual adult voices with a subtle otherworldly presence. Delta stays curious and Glacier stays composed.",
+  "source_round": 365,
+  "reference_passage": "Captain, I'm still here. They hit my hull there. I turned the damaged side away. I can hear the shuttle now. Take your time. I'm listening.",
+  "provider_requests": 0,
+  "new_elevenlabs_credits": 0,
+  "approved_cap": 4014,
+  "prior_auditions_booked": 1946,
+  "credits_reserved_for_dialogue": 2068,
+  "selected_speakers": {},
+  "source_performances": 4,
+  "local_treatments": 4,
+  "level_matched_references": 4,
+  "render_source": "scripts/ship-art-review/render_ship_voice_treatment.py",
+  "preset": {
+    "delta": {
+      "tempo": 0.966,
+      "core_pitch": 0.993,
+      "warmth_hz": 215,
+      "harmony": 2.0,
+      "room_seconds": 0.78,
+      "predelay_ms": 27,
+      "room_db": -19.5,
+      "harmony_db": -22.0,
+      "seed": 3661
+    },
+    "glacier": {
+      "tempo": 0.971,
+      "core_pitch": 0.99,
+      "warmth_hz": 155,
+      "harmony": 0.5,
+      "room_seconds": 0.94,
+      "predelay_ms": 34,
+      "room_db": -19.0,
+      "harmony_db": -22.5,
+      "seed": 3662
+    }
+  },
+  "ships": {
+    "delta": {
+      "name": "Delta Tree",
+      "preferred_start": 11,
+      "voices": [
+        {
+          "number": 11,
+          "label": "Low and warm",
+          "source_audio": ".runtime/ship-voices-r365/delta-03/takes/delta-03_2__audition.mp3",
+          "source_sha256": "0478c1012b4dd74a393df7af14c08aea9fc973a0e875e1b813749938c96bac12",
+          "target_lufs": -19.0,
+          "treated": {
+            "audio": ".runtime/ship-voices-r366/delta-11-treated.mp3",
+            "sha256": "232cd4052aa4def15e8a0f7f419ef4e4765111775a1a25f5202cacf49e6ce57f",
+            "seconds": 13.975,
+            "lufs": -19.25,
+            "true_peak_dbtp": -5.38,
+            "channels": 2,
+            "channel_correlation": 0.9837,
+            "side_to_mid_ratio": 0.0908
+          },
+          "reference": {
+            "audio": ".runtime/ship-voices-r366/delta-11-original.mp3",
+            "sha256": "8a05a8534094a99ed376509c71081ef2e53c04ababa89119187056df59a1020e",
+            "seconds": 12.669,
+            "lufs": -19.26,
+            "true_peak_dbtp": -6.17,
+            "channels": 2,
+            "channel_correlation": 1.0,
+            "side_to_mid_ratio": 0.0
+          },
+          "local_receipt": "Docs/Testing/aquila-r366-delta-11-232cd4052aa4.ledger-record.json",
+          "excerpt_edit": {
+            "lead_end_seconds": 2.18,
+            "close_start_seconds": 10.62,
+            "inserted_pause_seconds": 0.39,
+            "seam_fade_ms": 8
+          },
+          "excerpt": {
+            "audio": ".runtime/ship-voices-r366/delta-11-excerpt.mp3",
+            "sha256": "b8c4a709fa20b21b23a52c55880ff558253523d869d8dee3f1034d7594ad29df",
+            "seconds": 5.642,
+            "lufs": -19.27,
+            "true_peak_dbtp": -4.76,
+            "channels": 2,
+            "channel_correlation": 0.9844,
+            "side_to_mid_ratio": 0.0887
+          },
+          "excerpt_reference": {
+            "audio": ".runtime/ship-voices-r366/delta-11-excerpt-original.mp3",
+            "sha256": "9ffd9fd8d806d141db6516448d77832028881737fc6897de46ffb07388b80cdc",
+            "seconds": 4.619,
+            "lufs": -19.2,
+            "true_peak_dbtp": -6.07,
+            "channels": 2,
+            "channel_correlation": 1.0,
+            "side_to_mid_ratio": 0.0
+          },
+          "excerpt_receipt": "Docs/Testing/aquila-r366-delta-11-excerpt-b8c4a709fa20.ledger-record.json"
+        },
+        {
+          "number": 18,
+          "label": "Light and melodic",
+          "source_audio": ".runtime/ship-voices-r365/delta-05/takes/delta-05_3__audition.mp3",
+          "source_sha256": "9823e2bb4c26415f6e339a468aa9b7dd0ca18175db8ad0fd36783671afb492d3",
+          "target_lufs": -19.0,
+          "treated": {
+            "audio": ".runtime/ship-voices-r366/delta-18-treated.mp3",
+            "sha256": "e6552c259d715d369a54aeac487e4d514fdcb56b06fc19cd7aed23828e4cd9d8",
+            "seconds": 12.163,
+            "lufs": -19.26,
+            "true_peak_dbtp": -7.88,
+            "channels": 2,
+            "channel_correlation": 0.9809,
+            "side_to_mid_ratio": 0.0981
+          },
+          "reference": {
+            "audio": ".runtime/ship-voices-r366/delta-18-original.mp3",
+            "sha256": "01b467b89b96827cce3d62456eddfd426d2499fd445504da2c2c9a689c5a48e1",
+            "seconds": 10.919,
+            "lufs": -19.26,
+            "true_peak_dbtp": -6.92,
+            "channels": 2,
+            "channel_correlation": 1.0,
+            "side_to_mid_ratio": 0.0
+          },
+          "local_receipt": "Docs/Testing/aquila-r366-delta-18-e6552c259d71.ledger-record.json",
+          "excerpt_edit": {
+            "lead_end_seconds": 1.8,
+            "close_start_seconds": 8.94,
+            "inserted_pause_seconds": 0.39,
+            "seam_fade_ms": 8
+          },
+          "excerpt": {
+            "audio": ".runtime/ship-voices-r366/delta-18-excerpt.mp3",
+            "sha256": "43b47e623368f20b176effaf68da75b5f76bbc2da086b6923dffdd3d4dbc6973",
+            "seconds": 5.176,
+            "lufs": -19.27,
+            "true_peak_dbtp": -8.12,
+            "channels": 2,
+            "channel_correlation": 0.9814,
+            "side_to_mid_ratio": 0.0968
+          },
+          "excerpt_reference": {
+            "audio": ".runtime/ship-voices-r366/delta-18-excerpt-original.mp3",
+            "sha256": "dcd453c14503dd28ddb17297c4b4c86d418f933d53661064a0b73009dc5fc3fd",
+            "seconds": 4.169,
+            "lufs": -19.26,
+            "true_peak_dbtp": -7.22,
+            "channels": 2,
+            "channel_correlation": 1.0,
+            "side_to_mid_ratio": 0.0
+          },
+          "excerpt_receipt": "Docs/Testing/aquila-r366-delta-18-excerpt-43b47e623368.ledger-record.json"
+        }
+      ]
+    },
+    "glacier": {
+      "name": "Glacier Tongue",
+      "preferred_start": 20,
+      "voices": [
+        {
+          "number": 20,
+          "label": "Deep and resonant",
+          "source_audio": ".runtime/ship-voices-r365/glacier-06/takes/glacier-06_2__audition.mp3",
+          "source_sha256": "50f4d52bf19b8d54559fa82632ad5a6716a14573a3b98be522f2450e0c3ac83d",
+          "target_lufs": -19.0,
+          "treated": {
+            "audio": ".runtime/ship-voices-r366/glacier-20-treated.mp3",
+            "sha256": "8194d1f891002497e143d21bc13ff8798c472ad89a7127a6cf4ddc3d3264b71e",
+            "seconds": 11.811,
+            "lufs": -19.26,
+            "true_peak_dbtp": -4.53,
+            "channels": 2,
+            "channel_correlation": 0.9828,
+            "side_to_mid_ratio": 0.0933
+          },
+          "reference": {
+            "audio": ".runtime/ship-voices-r366/glacier-20-original.mp3",
+            "sha256": "dcb6c966d1d9b9b70917e1e891cffe7e9abd4883f1d8e297aba80ed3f14e6289",
+            "seconds": 10.371,
+            "lufs": -19.22,
+            "true_peak_dbtp": -5.78,
+            "channels": 2,
+            "channel_correlation": 1.0,
+            "side_to_mid_ratio": 0.0
+          },
+          "local_receipt": "Docs/Testing/aquila-r366-glacier-20-8194d1f89100.ledger-record.json",
+          "excerpt_edit": {
+            "lead_end_seconds": 1.76,
+            "close_start_seconds": 8.406,
+            "inserted_pause_seconds": 0.48,
+            "seam_fade_ms": 8
+          },
+          "excerpt": {
+            "audio": ".runtime/ship-voices-r366/glacier-20-excerpt.mp3",
+            "sha256": "66ec750e0082547caf440f6e455f1f4f01001af21ca3a16f96e858582b2f68f1",
+            "seconds": 5.461,
+            "lufs": -19.18,
+            "true_peak_dbtp": -4.1,
+            "channels": 2,
+            "channel_correlation": 0.9823,
+            "side_to_mid_ratio": 0.0946
+          },
+          "excerpt_reference": {
+            "audio": ".runtime/ship-voices-r366/glacier-20-excerpt-original.mp3",
+            "sha256": "c6b55b502b56a0a403e29d622720dc9a8a460490ddf233ced3c4b623d8810bc2",
+            "seconds": 4.205,
+            "lufs": -19.25,
+            "true_peak_dbtp": -5.6,
+            "channels": 2,
+            "channel_correlation": 1.0,
+            "side_to_mid_ratio": 0.0
+          },
+          "excerpt_receipt": "Docs/Testing/aquila-r366-glacier-20-excerpt-66ec750e0082.ledger-record.json"
+        },
+        {
+          "number": 14,
+          "label": "Soft and measured",
+          "source_audio": ".runtime/ship-voices-r365/glacier-04/takes/glacier-04_2__audition.mp3",
+          "source_sha256": "a4a4b2084d945db6cf27a35126fdfc5276fc6434d93a5bd40e8f7158b3f54aba",
+          "target_lufs": -19.0,
+          "treated": {
+            "audio": ".runtime/ship-voices-r366/glacier-14-treated.mp3",
+            "sha256": "02793c14d40516749e6ec0fb6ceba7e5bd4a4a7edf28356086ea13d79dba956d",
+            "seconds": 12.215,
+            "lufs": -19.27,
+            "true_peak_dbtp": -4.45,
+            "channels": 2,
+            "channel_correlation": 0.9828,
+            "side_to_mid_ratio": 0.093
+          },
+          "reference": {
+            "audio": ".runtime/ship-voices-r366/glacier-14-original.mp3",
+            "sha256": "83155966f2209bdaf18aa85183b3ae138568d5c4716006c78ada45196b1de373",
+            "seconds": 10.762,
+            "lufs": -19.27,
+            "true_peak_dbtp": -4.81,
+            "channels": 2,
+            "channel_correlation": 1.0,
+            "side_to_mid_ratio": 0.0
+          },
+          "local_receipt": "Docs/Testing/aquila-r366-glacier-14-02793c14d405.ledger-record.json",
+          "excerpt_edit": {
+            "lead_end_seconds": 1.42,
+            "close_start_seconds": 8.68,
+            "inserted_pause_seconds": 0.48,
+            "seam_fade_ms": 8
+          },
+          "excerpt": {
+            "audio": ".runtime/ship-voices-r366/glacier-14-excerpt.mp3",
+            "sha256": "470189eb87917bdd1747e7964ca22ef43e77494975875aa431722e3ebf7f4ba9",
+            "seconds": 5.232,
+            "lufs": -19.26,
+            "true_peak_dbtp": -4.01,
+            "channels": 2,
+            "channel_correlation": 0.9822,
+            "side_to_mid_ratio": 0.0947
+          },
+          "excerpt_reference": {
+            "audio": ".runtime/ship-voices-r366/glacier-14-excerpt-original.mp3",
+            "sha256": "a211de1e2084a0488f17fe971695b698fe0596fad0eebba0ef4356fdf73ff7cb",
+            "seconds": 3.982,
+            "lufs": -19.26,
+            "true_peak_dbtp": -4.77,
+            "channels": 2,
+            "channel_correlation": 1.0,
+            "side_to_mid_ratio": 0.0
+          },
+          "excerpt_receipt": "Docs/Testing/aquila-r366-glacier-14-excerpt-470189eb8791.ledger-record.json"
+        }
+      ]
+    }
+  },
+  "audition_excerpt": "Captain, I'm still here. Take your time. I'm listening.",
+  "excerpt_edit": "Opening and closing phrases of each original performance, with a pause between them.",
+  "optional_new_cast": {
+    "stage": "optional original casting, dry run only",
+    "spoken_text": "Come closer, Captain. There's a sound beneath the engines tonight. Stay with me a moment. Can you hear it? The stars are singing back.",
+    "credits_per_ship": 134,
+    "new_voices_per_ship": 3,
+    "new_credits_for_both": 268,
+    "cap_if_one": 4148,
+    "cap_if_both": 4282,
+    "provider_requests": 0,
+    "dialogue_reserve": 2068,
+    "jobs": {
+      "delta": {
+        "draft": ".runtime/ship-voices-r366/fresh-delta/job.draft.json",
+        "sha256": "ec386e1d907816468466ba7aadf44a6b5a09e21dfe9860ef85b9d2789128636b"
+      },
+      "glacier": {
+        "draft": ".runtime/ship-voices-r366/fresh-glacier/job.draft.json",
+        "sha256": "e87d733a84ab23002eb254b43b3dede2c0d6800e37876b94e0fcc89e773e642b"
+      }
+    }
+  },
+  "speech_check": {
+    "method": "Local Whisper small.en, no text prompt. Punctuation ignored and contractions expanded.",
+    "readings": {
+      "source": {
+        "expected_words": 28,
+        "edit_distance": {
+          "delta-11": 0,
+          "delta-18": 0,
+          "glacier-20": 1,
+          "glacier-14": 1
+        }
+      },
+      "excerpt": {
+        "expected_words": 11,
+        "edit_distance": {
+          "delta-11": 0,
+          "delta-18": 0,
+          "glacier-20": 0,
+          "glacier-14": 0
+        }
+      },
+      "treated": {
+        "expected_words": 28,
+        "edit_distance": {
+          "delta-11": 0,
+          "delta-18": 0,
+          "glacier-20": 0,
+          "glacier-14": 1
+        }
+      }
+    }
+  },
+  "report_checks": {
+    "highest_round": 366,
+    "source_hashes_verified_over_http": 16,
+    "players_advanced_in_isolated_chrome": 16,
+    "active_player_max": 1,
+    "unselected": true,
+    "public_report_browser_decode_count": 16,
+    "comparison_disclosures_checked": 4,
+    "mobile_width_px": 390
+  },
+  "catalogue_check": {
+    "local_render_records": 8,
+    "hashed_outputs": 16,
+    "project": "aquila-code-dark-game"
+  },
+  "maximum_short_pair_lufs_difference": 0.07
+}

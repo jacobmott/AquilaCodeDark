@@ -1,0 +1,9 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Third-person camera research, round 290.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/).
+Last genuine inbox read was reports/game-direction/inbox/20261129T041449Z.json. Later direction came through chat.
+Jake identified the stop as vertical and asked for third-person camera research. Docs/Research/carrier-third-person-camera.json holds the sources and proposed tests. The current package still uses an 85-degree tilt limit and adds shuttle yaw. The proposed ship and walker orbits need a native comparison playtest.
+The December 7 passenger session used separate saves, ran both carriers and exited. Both campaign journals matched after exit. No input was injected. Glacier 269 and Delta 270 remain accepted.
+The regular Windows 172 expedition awaits separate review. Last verified defeat, helm Hold, revision 151681, parent 151680. Recheck the journals before an authorized launch.
+Rounds 288 through 290 are local. Git, sheet and Tripo approvals are spent. D&B stays paused.
+Do not start any of this. Read, say where things stand, then wait.

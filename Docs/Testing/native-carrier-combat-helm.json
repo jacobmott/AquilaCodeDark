@@ -1,0 +1,99 @@
+{
+  "round": 358,
+  "recorded_utc": "2026-12-10T23:23:44.216466+00:00",
+  "scope": "Planar engine-driven decisions on both ships in the unsaved Windows combat simulator.",
+  "review": "Jake accepted the previous engine-driven motion. The new decisions await play review.",
+  "observations": "Working guns report actual attempted shots. A hull strike marks a sector. A breached operational study twin marks its fitting. Shield-only contacts do not mark an opening.",
+  "limits": "One component-resolved twin per fitted hull. Hull-sector hits confer no damage bonus. Vertical flight, engine damage and expedition integration remain open.",
+  "checks": {
+    "suite": {
+      "passed": 19,
+      "report": ".runtime/carrier-combat-helm-r358/suite/20261210T232027003423Z/report/index.json",
+      "journals_matched": true,
+      "measurements": [
+        "Helm clearance Delta | bearing 100 | shot 16.683 | travel 13490.5",
+        "Helm clearance Glacier | bearing 150 | shot 7.583 | travel 4803.8",
+        "Helm marked flank | alignment 0.000 to 0.151 | seconds 8",
+        "Helm stock duel | Delta 2.033 Clearing blocked guns (1/4 clear) | Glacier 2.542 Clearing blocked guns (4/16 clear)"
+      ]
+    },
+    "helm": {
+      "passed": 1,
+      "report": ".runtime/carrier-combat-helm-r358/helm/20261210T232231561325Z/report/index.json",
+      "journals_matched": true,
+      "measurements": [
+        "Combat helm delta | contact 7.083 | exposure 0.946 to 0.518 | travel 1796.9 m | defender Sheltering damaged bow turret | attacker Clearing blocked guns (0/1 clear)",
+        "Combat helm glacier | contact 7.333 | exposure 0.946 to 0.439 | travel 1589.3 m | defender Sheltering damaged bow turret | attacker Circling toward enemy\u2019s exposed bow turret"
+      ]
+    },
+    "player": {
+      "passed": 1,
+      "report": ".runtime/carrier-combat-helm-r358/player/20261210T232231561065Z/report/index.json",
+      "journals_matched": true
+    },
+    "fixed": {
+      "passed": 1,
+      "report": ".runtime/carrier-combat-helm-r358/fixed/20261210T232256874809Z/report/index.json",
+      "journals_matched": true
+    },
+    "barrels": {
+      "passed": 1,
+      "report": ".runtime/carrier-combat-helm-r358/barrels/20261210T232305466430Z/report/index.json",
+      "journals_matched": true
+    },
+    "bridge": {
+      "passed": 1,
+      "report": ".runtime/carrier-combat-helm-r358/bridge/20261210T232313762135Z/report/index.json",
+      "journals_matched": true
+    }
+  },
+  "journals": {
+    "revision": 151681,
+    "parent": 151680,
+    "before": ".runtime/carrier-combat-helm-r358/helm/20261210T232231561325Z/journals-before.json",
+    "after": ".runtime/carrier-combat-helm-r358/helm/20261210T232231561325Z/journals-after.json",
+    "candidate_files": 0
+  },
+  "views": {
+    "delta": {
+      "frames": 144,
+      "fps": 24,
+      "size": [
+        1280,
+        720
+      ],
+      "seconds": 6.0,
+      "clip": ".runtime/carrier-combat-helm-r358/helm/20261210T232231561325Z/delta.mp4",
+      "sha256": "efa1f7cd8ca36e3bf37b8b495b6fed141d800e8c1b405d9dae309902ef1a2ad2",
+      "poster": ".runtime/carrier-combat-helm-r358/helm/20261210T232231561325Z/delta.jpg"
+    },
+    "glacier": {
+      "frames": 144,
+      "fps": 24,
+      "size": [
+        1280,
+        720
+      ],
+      "seconds": 6.0,
+      "clip": ".runtime/carrier-combat-helm-r358/helm/20261210T232231561325Z/glacier.mp4",
+      "sha256": "3de2c8b83f797ce8efaec2d4f259ab0f313d9b5c715fbf336d8fd98a791f2a74",
+      "poster": ".runtime/carrier-combat-helm-r358/helm/20261210T232231561325Z/glacier.jpg"
+    }
+  },
+  "cutoff_regression": {
+    "speed_mps": 644.14,
+    "travel_m": 2576.56,
+    "yaw_deg_s": -6.066,
+    "glacier_travel_m": 500.794,
+    "glacier_departure_from_coast_m": 1980.091
+  },
+  "binary": {
+    "path": ".runtime/carrier-combat-helm-r358/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "d40d37c89015fb0114ee7cf0bce4a2210314909020972b83d81b216b5071c1d5"
+  },
+  "shortcuts": [
+    "Aquila Combat Simulator",
+    "Aquila Turret Power Test",
+    "Aquila Turret Duel"
+  ]
+}

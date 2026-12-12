@@ -1,0 +1,10 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Carrier workstation check, round 288.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/).
+Last genuine inbox read was reports/game-direction/inbox/20261129T041449Z.json. Later direction came through chat.
+All 1,059 checked files matched their records. Blender 5.3 rendered both carriers and reproduced both accepted exports byte for byte. The rotating viewer worked.
+A new Unreal 5.8.4 Windows build passed passenger flight, spectator camera and manual hangar tests on both carriers. The saved Glacier build completed a separate normal-speed survey without input. Both campaign journals matched. Game closed.
+Epic’s launcher installation list was empty. The standard project check stops there. The carrier build tools still worked. The earlier missing concept guide remains a separate documentation gap.
+Glacier 269 and Delta 270, their hangars and observation-first flight remain accepted. The regular Windows 172 expedition still awaits separate approval. Last verified defeat, helm Hold, revision 151681, parent 151680. Recheck both journals before launch. Launch without injected input.
+Round 287 source and wrap reached origin/main. Round 288 is a local diagnostic. Paid generation, launcher repair and Git publication have no open approval. D&B remains paused.
+Do not start any of this. Read, say where things stand, then wait.

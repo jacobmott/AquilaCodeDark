@@ -32,13 +32,17 @@ void AAquilaGameMode::InitGame(const FString& MapName, const FString& Options, F
     if (bDesktop && Mode.Equals(TEXT("Boarding"), ESearchCase::IgnoreCase))
     {
         ActiveSession = EAquilaSession::Boarding;
+        Campaign.Loadout = FAquilaDuelLoadout::Carriers();
         DefaultPawnClass = AAquilaBoardingWalker::StaticClass();
         HUDClass = AAquilaBoardingHUD::StaticClass();
     }
     else if (bDesktop && Mode.Equals(TEXT("Simulator"), ESearchCase::IgnoreCase))
     {
-        StartDuel();
-        bFittingOpen = FParse::Param(Args, TEXT("AquilaDuelSetup"));
+        const bool bSetup=FParse::Param(Args,TEXT("AquilaDuelSetup"));
+        FString Watched;
+        const bool bFixed=bSetup || FParse::Value(Args,TEXT("AquilaWatchTurretDuel="),Watched) || FParse::Param(Args,TEXT("AquilaPreviewShield"));
+        StartDuel(FAquilaDuelLoadout::Carriers(),!bFixed);
+        bFittingOpen = bSetup;
         bPauseOnShieldHit = FParse::Param(Args, TEXT("AquilaPreviewShield"));
     }
     else if (!bDesktop || Mode.Equals(TEXT("Match"), ESearchCase::IgnoreCase)
@@ -71,7 +75,9 @@ void AAquilaGameMode::PlayMatch()
 {
     if (ActiveSession != EAquilaSession::Menu) return;
     Campaign = FAquilaCampaign();
-    FAquilaSave::LoadJournal(SaveDirectory, Campaign, SaveStatus, bWritable);
+    const bool Restored=FAquilaSave::LoadJournal(SaveDirectory, Campaign, SaveStatus, bWritable);
+    if (!Restored && bWritable) Campaign.Loadout=FAquilaDuelLoadout::Carriers();
+    for (auto& Mind : ShipMinds) Mind=FAquilaShipMind{};
     ActiveSession = EAquilaSession::Match;
     SinceSave = 0;
     bPaused = false;
@@ -84,14 +90,21 @@ void AAquilaGameMode::TravelToBoarding(bool bEnter)
     UGameplayStatics::OpenLevel(this, TEXT("/Engine/Maps/Entry"), true, bEnter ? TEXT("AquilaView=Boarding") : TEXT("AquilaView=Menu"));
 }
 
-void AAquilaGameMode::StartDuel(FAquilaDuelLoadout Loadout)
+void AAquilaGameMode::StartDuel(FAquilaDuelLoadout Loadout, bool bFly)
 {
     if (ActiveSession == EAquilaSession::Match) return;
     ActiveSession = EAquilaSession::Simulator;
     bPauseOnShieldHit = false;
+    PhasePaths.Reset();
     Campaign = FAquilaCampaign();
     bFittingOpen = false;
-    Campaign.BeginDuel(Loadout);
+    Campaign.BeginDuel(Loadout, true);
+    for (auto& Mind : ShipMinds) Mind=FAquilaShipMind{};
+    if (bFly)
+    {
+        Campaign.DuelStats->Flight.Emplace(Campaign.ShipPosition,Campaign.EnemyPosition);
+        bFastDuel=false;
+    }
     bPaused = false;
     UE_LOG(LogTemp, Display, TEXT("Aquila simulator duel started."));
 }
@@ -100,6 +113,7 @@ bool AAquilaGameMode::ReturnToMenu()
 {
     if (ActiveSession == EAquilaSession::Match && bWritable && !Save()) return false;
     ActiveSession = EAquilaSession::Menu;
+    PhasePaths.Reset();
     bFittingOpen = false;
     Campaign = FAquilaCampaign();
     SaveStatus.Reset();
@@ -111,6 +125,7 @@ void AAquilaGameMode::Tick(float Seconds)
 {
     Super::Tick(Seconds);
     if (bPaused || bFittingOpen || ActiveSession == EAquilaSession::Menu || ActiveSession == EAquilaSession::Boarding) return;
+    PhasePaths.Reset();
     if (ActiveSession == EAquilaSession::Simulator)
     {
         const int32 Steps = bFastDuel ? 8 : 1;
@@ -118,9 +133,14 @@ void AAquilaGameMode::Tick(float Seconds)
         {
             // A ship can be disabled while its last burst is still in flight.
             const bool bStalemate = Campaign.bArmorBlocked && Campaign.bEnemyArmorBlocked;
-            if ((bStalemate || Campaign.Expedition != EAquilaExpedition::Battle) && Campaign.Rounds.IsEmpty() && Campaign.Impacts.IsEmpty() &&
-                Campaign.DuelStats->ScreenShots.IsEmpty() && Campaign.DuelStats->Flashes.IsEmpty()) break;
-            Campaign.Advance(Seconds);
+            if (!Campaign.DuelStats->Flight && (bStalemate || Campaign.Expedition != EAquilaExpedition::Battle) && Campaign.Rounds.IsEmpty() && Campaign.Impacts.IsEmpty() &&
+                Campaign.DuelStats->ScreenShots.IsEmpty() && Campaign.DuelStats->Flashes.IsEmpty())
+            {
+                Campaign.StowBatteries(Seconds*(Steps-I));
+                Campaign.AdvanceWrecks(Seconds*(Steps-I));
+                break;
+            }
+            Campaign.Advance(Seconds, &PhasePaths);
             if (bPauseOnShieldHit && Campaign.Impacts.ContainsByPredicate([](const FAquilaImpact& Hit) { return Hit.bShield; }))
             {
                 bPauseOnShieldHit = false;
@@ -129,13 +149,17 @@ void AAquilaGameMode::Tick(float Seconds)
                 break;
             }
         }
-        return;
     }
-    if (!bWritable) return;
-    const EAquilaExpedition PreviousStage = Campaign.Expedition;
-    Campaign.Advance(Seconds);
-    SinceSave += Seconds;
-    if (SinceSave >= 30 || Campaign.Expedition != PreviousStage) Save();
+    else
+    {
+        if (!bWritable) return;
+        const EAquilaExpedition PreviousStage = Campaign.Expedition;
+        Campaign.Advance(Seconds, &PhasePaths);
+        SinceSave += Seconds;
+        if (SinceSave >= 30 || Campaign.Expedition != PreviousStage) Save();
+    }
+    ShipMinds[0].Observe(Campaign,false,Seconds);
+    if (ActiveSession==EAquilaSession::Simulator) ShipMinds[1].Observe(Campaign,true,Seconds);
 }
 
 bool AAquilaGameMode::Save()

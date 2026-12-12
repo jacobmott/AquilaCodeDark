@@ -1,4 +1,6 @@
 #include "AquilaBoardingBay.h"
+#include "AquilaGunRig.h"
+#include "AquilaGameMode.h"
 #include "AquilaBridgeLayout.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -81,6 +83,7 @@ void AAquilaBoardingBay::ResetTraining()
     Training.Loadout.Resolute.Rack.Emplace().Stock.Add({Mount,EAquilaWeapon::KineticCannon});
     Training.Loadout.Sentinel.Rack.Emplace();
     Training.StartPractice();
+    Training.bFixedRangeProp=true;
     Training.EnemyPosition=Training.ShipPosition+Training.Loadout.Resolute.Rack->Stock[0].Muzzle(false)*10.+FVector(RangeMetres,0,0);
     auto& Stats=Training.DuelStats.Emplace();
     Stats.Axis=FVector::ForwardVector;
@@ -112,6 +115,14 @@ void AAquilaBoardingBay::Tick(float Seconds)
 {
     using namespace AquilaBridge;
     Super::Tick(Seconds);
+    const auto* Game=GetWorld()->GetAuthGameMode<AAquilaGameMode>();
+    for (const auto& Part : DeckRigs)
+        if (auto* Rig=Part.Get())
+        {
+            Rig->SetOperationalPose(bDuelDeck && Game ? FAquilaRigPose::Tracking(Game->Campaign,Rig->Gun,!bDeltaTree) :
+                FAquilaRigPose{0,0}, bDuelDeck && Game ? Game->Campaign.Guns[int32(!bDeltaTree)].Deployment : 0.);
+            if (Game) Rig->ShowShots(Game->Campaign,!bDeltaTree,bDuelDeck && !Game->bFittingOpen);
+        }
     if (SurveyStars)
     {
         if (const auto* PC=GetWorld()->GetFirstPlayerController())

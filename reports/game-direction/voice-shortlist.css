@@ -1,0 +1,43 @@
+.voice-review .voice-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+}
+.voice-review .voice-group { margin-block: 1rem; }
+.voice-review .voice-group h3 { margin-bottom: 0; }
+.voice-review .voice-direction { margin: 0 0 .35rem; color: var(--ink2); }
+.voice-review .voice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+  gap: .5rem;
+}
+.voice-review .voice-card {
+  min-width: 0;
+  padding: .5rem;
+  border: 1px solid var(--line2);
+  border-radius: .5rem;
+}
+.voice-review .voice-card:has(.pick.on) { border-color: var(--ask); }
+.voice-review .voice-card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem .5rem;
+  margin-bottom: .35rem;
+}
+.voice-review label { cursor: pointer; font-size: .875rem; color: var(--ink2); }
+.voice-review input[type=checkbox] { accent-color: var(--ask); }
+.voice-review audio { display: block; width: 100%; height: 34px; }
+.voice-presence-card { margin: .8rem 0; padding: .85rem 1rem; border: 1px solid var(--line2); border-radius: .5rem; }
+.voice-presence-card h3 { margin: 0 0 .5rem; }
+.voice-presence-card details { margin-top: .55rem; }
+.voice-presence-card summary { cursor: pointer; color: var(--ink2); }
+.voice-presence-card details p { margin: .65rem 0 .2rem; }
+.voice-presence-card details audio { width: min(100%, 18rem); }
+.ship-dialogue-library h4 { margin: .15rem 0 .4rem; }
+.ship-dialogue-library .voice-card p { margin: .25rem 0 .65rem; }
+.ship-dialogue-library details { margin: .8rem 0; }
+.ship-dialogue-library summary { cursor: pointer; }

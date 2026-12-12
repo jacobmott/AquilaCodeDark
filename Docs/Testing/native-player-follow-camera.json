@@ -1,0 +1,207 @@
+{
+  "round": 291,
+  "local_date": "2026-12-07",
+  "platform": "Windows, Unreal Engine 5.8.4, Development",
+  "direction": "Follow the selected vehicle through space. Only the player changes camera angle and zoom.",
+  "implementation": {
+    "follow": "World-space aim and boom offset around the physical craft center, with a world-up height.",
+    "seat": "Position at the physical window seat with player-owned world aim.",
+    "obstruction": "A sweep along the selected sightline shortens the visible boom. The chosen zoom stays stored.",
+    "center": "An explicit recenter selects a new angle and retains the requested distance or field of view.",
+    "tilt_limit_degrees": 85,
+    "space_zoom_m": [
+      48,
+      3000
+    ]
+  },
+  "package": {
+    "path": ".runtime/player-follow-r291/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "da9868ab81d5d66825a3a69af4183da2d27c79b4f1dd2d7d38062ab7a3fc2da2"
+  },
+  "engine_editor_build": ".runtime/player-follow-r291/editor-final.log",
+  "package_build": ".runtime/player-follow-r291/package.log",
+  "suites": {
+    "camera": {
+      "name": "Aquila.Boarding.SurveyCameras.BothCarriers",
+      "result": "Success",
+      "run": ".runtime/player-follow-r291/verify-camera/20261208T001904180692Z",
+      "report": {
+        "path": ".runtime/player-follow-r291/verify-camera/20261208T001904180692Z/report/index.json",
+        "sha256": "69c6340b55e36b243b7a7f34fbd9eb96bca611f937a9959b73d85d4cf3aeb647"
+      },
+      "frames": 36,
+      "frame_checks": {
+        "path": ".runtime/player-follow-r291/verify-camera/20261208T001904180692Z/frame-checks.json",
+        "sha256": "0d179d37f87e85d98494b385ad1f0292dc26310fe4fe88e8313d316a099b3c8d"
+      },
+      "other_readings": [
+        "Shuttle zoom | Delta Tree | start 104.80 m | maximum 3000.00 m | first inward 2608.70 m | closest 48.00 m | center 48.00 m | 24 outward notches",
+        "Shuttle framing | Delta Tree | prior 1200.00 m | new 3000.00 m | tracked flight 277.50 m | 747 moving samples | lens 70.0 deg",
+        "Spectator flight | Delta Tree | free travel 3840.00 m | shuttle travel 63.31 m | fixed eye drift 0.000 cm",
+        "Camera proof | Delta Tree | seat turn 102.3 deg | overlook pan 5.6 deg | indoor camera 23.4 m | outdoor orbit 159.4 to 79.2 m | 2 parked trips | deck displacement 0.00 cm",
+        "Shuttle zoom | Glacier Tongue | start 104.80 m | maximum 3000.00 m | first inward 2608.70 m | closest 48.00 m | center 48.00 m | 24 outward notches",
+        "Shuttle framing | Glacier Tongue | prior 1200.00 m | new 3000.00 m | tracked flight 277.29 m | 701 moving samples | lens 70.0 deg",
+        "Spectator flight | Glacier Tongue | free travel 3840.00 m | shuttle travel 63.30 m | fixed eye drift 0.000 cm",
+        "Camera proof | Glacier Tongue | seat turn 102.3 deg | overlook pan 5.6 deg | indoor camera 23.4 m | outdoor orbit 159.4 to 79.2 m | 2 parked trips | deck displacement 0.00 cm"
+      ],
+      "compound_attitudes_degrees_pitch_yaw_roll": [
+        [
+          37,
+          91,
+          64
+        ],
+        [
+          -46,
+          -133,
+          -78
+        ]
+      ]
+    },
+    "passenger": {
+      "name": "Aquila.Boarding.PassengerSurvey.BothCarriers",
+      "result": "Success",
+      "run": ".runtime/player-follow-r291/verify-passenger/20261208T002043874079Z",
+      "report": {
+        "path": ".runtime/player-follow-r291/verify-passenger/20261208T002043874079Z/report/index.json",
+        "sha256": "0d4d41d46945dd3225dcfa459898c8277755d973c41d4cc5b2f4b1ae9eb7c100"
+      },
+      "frames": 12,
+      "frame_checks": {
+        "path": ".runtime/player-follow-r291/verify-passenger/20261208T002043874079Z/frame-checks.json",
+        "sha256": "b1e443540fc86ba0a5dfa6a6dea4aa16183b618c959b25ac8aa8fabe3f7ea4c6"
+      },
+      "readings": [
+        "Passenger heading | Delta Tree | seat | maximum drift 0.000000 deg",
+        "Passenger heading | Delta Tree | deck | maximum drift 0.000000 deg",
+        "Passenger heading | Glacier Tongue | seat | maximum drift 0.000000 deg",
+        "Passenger heading | Glacier Tongue | deck | maximum drift 0.000000 deg"
+      ]
+    },
+    "manual": {
+      "name": "Aquila.Boarding.LowerHangar.BothShips",
+      "result": "Success",
+      "run": ".runtime/player-follow-r291/verify-manual/20261208T002222761947Z",
+      "report": {
+        "path": ".runtime/player-follow-r291/verify-manual/20261208T002222761947Z/report/index.json",
+        "sha256": "4b3a86c262ceb4fe6531a84c633245c44b04cc1cbddb6467b027dcd13351b216"
+      },
+      "frames": 16,
+      "frame_checks": {
+        "path": ".runtime/player-follow-r291/verify-manual/20261208T002222761947Z/frame-checks.json",
+        "sha256": "ebfe888fecf08eef9a3b90cd767b43aa1d21d716bdf3ad25d890a5f74e0bbde2"
+      }
+    },
+    "match-desktop": {
+      "name": "Aquila.Input.Observer.Desktop",
+      "result": "Success",
+      "run": ".runtime/player-follow-r291/verify-match-desktop/20261208T001837564049Z",
+      "report": {
+        "path": ".runtime/player-follow-r291/verify-match-desktop/20261208T001837564049Z/report/index.json",
+        "sha256": "9f92cc6baa358aba99389956525ae04bafedc530b96763c7b6b367371374536e"
+      },
+      "readings": [
+        "Observer follow | 180 deg turn | 220 idle samples | position error 0.000000 m | angle error 0.000000 deg"
+      ]
+    },
+    "simulator-desktop": {
+      "name": "Aquila.Input.Observer.Desktop",
+      "result": "Success",
+      "run": ".runtime/player-follow-r291/verify-simulator-desktop/20261208T001845609394Z",
+      "report": {
+        "path": ".runtime/player-follow-r291/verify-simulator-desktop/20261208T001845609394Z/report/index.json",
+        "sha256": "93d6d73db786968f659cbc60ac6a4918cd4c9768ad52a104d984b64cb6911250"
+      },
+      "readings": [
+        "Observer follow | 180 deg turn | 220 idle samples | position error 0.000000 m | angle error 0.000002 deg"
+      ]
+    },
+    "match-touch": {
+      "name": "Aquila.Input.Observer.Touch",
+      "result": "Success",
+      "run": ".runtime/player-follow-r291/verify-match-touch/20261208T001853193091Z",
+      "report": {
+        "path": ".runtime/player-follow-r291/verify-match-touch/20261208T001853193091Z/report/index.json",
+        "sha256": "e428989c2f1054e0383e6a4f851aaa5bbec015dd959abfa420d3ac2a2c23e59e"
+      },
+      "readings": [
+        "Observer follow | 180 deg turn | 220 idle samples | position error 0.000000 m | angle error 0.000000 deg"
+      ]
+    }
+  },
+  "turns": [
+    {
+      "carrier": "Delta Tree",
+      "hull_degrees": 180.0,
+      "camera_drift_degrees": 4e-06,
+      "relative_offset_drift_cm": 0.0002,
+      "range_drift_m": 2e-06,
+      "chosen_distance_m": 79.25,
+      "samples": 966
+    },
+    {
+      "carrier": "Glacier Tongue",
+      "hull_degrees": 180.0,
+      "camera_drift_degrees": 4e-06,
+      "relative_offset_drift_cm": 0.0004,
+      "range_drift_m": 3e-06,
+      "chosen_distance_m": 79.25,
+      "samples": 860
+    }
+  ],
+  "captures": [
+    {
+      "carrier": "Delta Tree",
+      "label": "Delta Tree · Before the turn",
+      "path": ".runtime/player-follow-r291/verify-camera/20261208T001904180692Z/frames/delta-follow-close.png",
+      "sha256": "1f7016ac5b3083ad77f694c1cb08131d345030a8e2236cff8c5495e97ff9f417"
+    },
+    {
+      "carrier": "Delta Tree",
+      "label": "Delta Tree · After the turn",
+      "path": ".runtime/player-follow-r291/verify-camera/20261208T001904180692Z/frames/delta-follow-turned.png",
+      "sha256": "41400250896453350d1eb1f5e84ff3d3f5484ba1e662963c06dcb26f5a50e848"
+    },
+    {
+      "carrier": "Glacier Tongue",
+      "label": "Glacier Tongue · Before the turn",
+      "path": ".runtime/player-follow-r291/verify-camera/20261208T001904180692Z/frames/glacier-follow-close.png",
+      "sha256": "5cdc8e5206b399176bfb15e919c2559015ce70ca288027105bba03021dc91439"
+    },
+    {
+      "carrier": "Glacier Tongue",
+      "label": "Glacier Tongue · After the turn",
+      "path": ".runtime/player-follow-r291/verify-camera/20261208T001904180692Z/frames/glacier-follow-turned.png",
+      "sha256": "e7b1a4779a73b86a1cfdf46d8651739113d510b7d96967ac310db1fc4c7bc332"
+    }
+  ],
+  "shared_journals": {
+    "unchanged": true,
+    "revision": 151681,
+    "parent": 151680,
+    "desktop_entries": 3,
+    "live_entries": 151681,
+    "inventory_sha256": "1ac8f2ed95baab6e94035c163d63a423fb7ff197d0a8a9fda8d8baa6cb4eca6d",
+    "tip_sha256": "f52f3ea0d9bfa957aced3415d6ce677b495ef598fa7d1020f39c4414882e303b"
+  },
+  "generated_media": "Stored locally with the isolated test runs.",
+  "visible_play": {
+    "local_run": ".runtime/player-follow-r291/play/20261208T002404788354Z",
+    "title": "Aquila - Spectator Camera",
+    "starting_ship": "DeltaTree",
+    "verified_utc": "2026-12-08T00:24:08.4428153Z",
+    "visible": true,
+    "responding": true,
+    "isolated": true,
+    "input_sent": false
+  },
+  "source_sha256": {
+    "native/Aquila/Source/Aquila/AquilaBoarding.cpp": "27c1c465622a79202286689705b02e270b4b5406b34464f5898574c5f6d72f66",
+    "native/Aquila/Source/Aquila/AquilaBoardingCamera.cpp": "a2b6eda8f4ac6782e47f767f2473ea2be9564af3a2ede156db14c8d237252ca5",
+    "native/Aquila/Source/Aquila/AquilaFlightPawn.cpp": "00146c492273b84e8101f6b766dec270ffe6011c83f052a81224b49943c1c0c8",
+    "native/Aquila/Source/Aquila/AquilaObserverCamera.cpp": "72e62e1b4a50587af676a3c12d7fe5f2573ed085a477362d0ac8aa2a3e8136c6",
+    "native/Aquila/Source/Aquila/AquilaObserverCameraTests.cpp": "9d3e8af202bd243b6f363f9ef6ca52f0bf43d04545abe22f4de9a1b35911a552",
+    "native/Aquila/Source/Aquila/AquilaSurveyCameraTests.cpp": "2a8e0fcc9cec39d1d6d22abcc110edd5134054c01693ba60d7d09e257cf18995",
+    "native/Aquila/Source/Aquila/AquilaSurveyFlight.cpp": "e90dad3eb0b836150e185ce85173d6b2a6ad34676d520e60fde7d10f4528bf46",
+    "native/Aquila/Source/Aquila/AquilaSurveyFlightTests.cpp": "0bcd27ec81d3ed7ebdd5c5a230b836ab7fc95bf668e2b463c7261dc0be1378a3"
+  }
+}

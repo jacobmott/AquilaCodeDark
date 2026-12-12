@@ -1,0 +1,239 @@
+{
+  "round": 367,
+  "verified_utc": "2026-12-11T02:36:02.858103+00:00",
+  "direction": "Adult voices that sound in their twenties. Keep both smooth, alluring and subtly ethereal.",
+  "age_basis": "Perceived age is Jake's listening decision. Source descriptions are casting directions, not verified ages.",
+  "audition_excerpt": "Captain, I'm still here. Take your time. I'm listening.",
+  "full_passage": "Captain, I'm still here. They hit my hull there. I turned the damaged side away. I can hear the shuttle now. Take your time. I'm listening.",
+  "original_roster_round": 365,
+  "new_elevenlabs_credits": 0,
+  "provider_requests": 0,
+  "approved_cap": 4014,
+  "prior_auditions_booked": 1946,
+  "credits_reserved_for_dialogue": 2068,
+  "selected_speakers": {},
+  "render_source": "scripts/ship-art-review/render_ship_voice_treatment.py",
+  "renderer_sha256": "06b0ed29ba4c423d35e23c1c547d3c8bafa95eab76a5fe1ba9c3a5a7dc54f0bf",
+  "render_profile": "natural",
+  "preset": {
+    "delta": {
+      "tempo": 1.0,
+      "core_pitch": 1.0,
+      "warmth_hz": 215,
+      "warmth_db": 0.3,
+      "presence_db": -0.4,
+      "harmony": 2.0,
+      "room_seconds": 0.58,
+      "predelay_ms": 23,
+      "room_db": -23.0,
+      "harmony_db": -26.0,
+      "seed": 3671
+    },
+    "glacier": {
+      "tempo": 1.0,
+      "core_pitch": 1.0,
+      "warmth_hz": 155,
+      "warmth_db": 0.0,
+      "presence_db": -0.3,
+      "harmony": 1.5,
+      "room_seconds": 0.66,
+      "predelay_ms": 26,
+      "room_db": -23.0,
+      "harmony_db": -27.0,
+      "seed": 3672
+    }
+  },
+  "optional_new_cast": {
+    "stage": "optional original casting, dry run only",
+    "spoken_text": "Come closer, Captain. There's a sound beneath the engines tonight. Stay with me a moment. Can you hear it? The stars are singing back.",
+    "credits_per_ship": 134,
+    "new_voices_per_ship": 3,
+    "new_credits_for_both": 268,
+    "cap_if_one": 4148,
+    "cap_if_both": 4282,
+    "provider_requests": 0,
+    "dialogue_reserve": 2068,
+    "jobs": {
+      "delta": {
+        "draft": ".runtime/ship-voices-r367/fresh-delta/job.draft.json",
+        "sha256": "685c75f62f7382eac2ea58e3dc7fc8a2cf72658377ecc2cee7a9b0194d78d14f",
+        "target_age": 25,
+        "voice_description": "Native US English. A 25-year-old adult woman speaking quietly to one person she trusts. Her voice is smooth and intimate, with the easy warmth of someone sharing a secret. A small smile opens the word closer. She follows each thought quickly, then stretches singing with genuine wonder. Luminous, slightly unusual vowels suggest the mind of a starship. Natural close-mic speech, clear words, relaxed breathing, dry studio recording."
+      },
+      "glacier": {
+        "draft": ".runtime/ship-voices-r367/fresh-glacier/job.draft.json",
+        "sha256": "16f8fcc8c2607a9eb803e198dab1cd9c8b8cce6314b3ce43463eef16f066886c",
+        "target_age": 26,
+        "voice_description": "Native English. A 26-year-old adult man with a smooth, warm light tenor. He talks to his captain with quiet confidence and a trace of mischief. He leans into the first invitation, leaves a little room for an answer, then lets wonder slip into his voice on the final phrase. The vowels have a clear, almost musical ring, like a being who can hear the stars. Intimate, conversational close-mic speech, relaxed breathing, dry studio recording."
+      }
+    }
+  },
+  "ships": {
+    "delta": {
+      "name": "Delta Tree",
+      "preferred_start": 5,
+      "previous_number": 11,
+      "previous_excerpt": {
+        "audio": ".runtime/ship-voices-r366/delta-11-excerpt.mp3",
+        "sha256": "b8c4a709fa20b21b23a52c55880ff558253523d869d8dee3f1034d7594ad29df",
+        "seconds": 5.642,
+        "lufs": -19.27,
+        "true_peak_dbtp": -4.76,
+        "channels": 2,
+        "channel_correlation": 0.9844,
+        "side_to_mid_ratio": 0.0887
+      },
+      "voices": [
+        {
+          "number": 5,
+          "label": "Quick scout",
+          "casting_note": "Young adult woman, with a light soprano and an eager, conversational rhythm.",
+          "original_brief": "Native US English. A young adult woman, light clear soprano with bright consonants and an eager, forward rhythm. A curious explorer talking privately to her captain. When hurt, a thought rushes out before she can steady it. Relief slows the final phrase. Clean close studio dialogue.",
+          "source_audio": ".runtime/ship-voices-r365/delta-01/takes/delta-01_2__audition.mp3",
+          "source_sha256": "42b93d00e672ff14b11256d5a47c5d657e85cf9311af193cc7f10cf521a0582c",
+          "excerpt_edit": {
+            "lead_end_seconds": 1.58,
+            "close_start_seconds": 8.075,
+            "inserted_pause_seconds": 0.2,
+            "seam_fade_ms": 8
+          },
+          "excerpt": {
+            "audio": ".runtime/ship-voices-r367/delta-5-excerpt.mp3",
+            "sha256": "e7f929d4269aa1a751f53dcb11499b45bd8ce2bbac19540c5762f05107e0652f",
+            "seconds": 4.519,
+            "lufs": -19.27,
+            "true_peak_dbtp": -5.3,
+            "channels": 2,
+            "channel_correlation": 0.992,
+            "side_to_mid_ratio": 0.0633,
+            "local_receipt": "Docs/Testing/aquila-r367-delta-5-excerpt-e7f929d4269a.ledger-record.json"
+          },
+          "full": {
+            "audio": ".runtime/ship-voices-r367/delta-5-full.mp3",
+            "sha256": "e2997b65604db870d43032aecf05b5f4d17ff577a9ab53205ad6bfae2d346b9f",
+            "seconds": 10.815,
+            "lufs": -19.26,
+            "true_peak_dbtp": -4.54,
+            "channels": 2,
+            "channel_correlation": 0.9923,
+            "side_to_mid_ratio": 0.0622,
+            "local_receipt": "Docs/Testing/aquila-r367-delta-5-full-e2997b65604d.ledger-record.json"
+          }
+        }
+      ]
+    },
+    "glacier": {
+      "name": "Glacier Tongue",
+      "preferred_start": 6,
+      "previous_number": 20,
+      "previous_excerpt": {
+        "audio": ".runtime/ship-voices-r366/glacier-20-excerpt.mp3",
+        "sha256": "66ec750e0082547caf440f6e455f1f4f01001af21ca3a16f96e858582b2f68f1",
+        "seconds": 5.461,
+        "lufs": -19.18,
+        "true_peak_dbtp": -4.1,
+        "channels": 2,
+        "channel_correlation": 0.9823,
+        "side_to_mid_ratio": 0.0946
+      },
+      "voices": [
+        {
+          "number": 6,
+          "label": "Quiet navigator",
+          "casting_note": "Man originally briefed in his thirties, with a clear tenor and a private, precise delivery.",
+          "original_brief": "Native US English. An adult man in his thirties with a light, clear tenor. Brief, precise phrases with space between them. Under pressure he softens; a slight lift when the shuttle returns is all that reveals his concern. Speaking to one trusted captain. Clean natural studio dialogue.",
+          "source_audio": ".runtime/ship-voices-r365/glacier-01/takes/glacier-01_3__audition.mp3",
+          "source_sha256": "952a9dcfa7c268ad78ae0ee5ceade23faaef665512aad200c0fa8690ebf2cf42",
+          "excerpt_edit": {
+            "lead_end_seconds": 1.62,
+            "close_start_seconds": 7.955,
+            "inserted_pause_seconds": 0.2,
+            "seam_fade_ms": 8
+          },
+          "excerpt": {
+            "audio": ".runtime/ship-voices-r367/glacier-6-excerpt.mp3",
+            "sha256": "3323eaeff7b4ca0421682c282f6035279514432ddffb24da2a34b8b8434ec224",
+            "seconds": 4.588,
+            "lufs": -19.26,
+            "true_peak_dbtp": -7.0,
+            "channels": 2,
+            "channel_correlation": 0.992,
+            "side_to_mid_ratio": 0.0634,
+            "local_receipt": "Docs/Testing/aquila-r367-glacier-6-excerpt-3323eaeff7b4.ledger-record.json"
+          },
+          "full": {
+            "audio": ".runtime/ship-voices-r367/glacier-6-full.mp3",
+            "sha256": "bcd4f912cac0341d53a0921b7806c21f936654611d76c517c24215544dea4aa5",
+            "seconds": 10.724,
+            "lufs": -19.26,
+            "true_peak_dbtp": -6.59,
+            "channels": 2,
+            "channel_correlation": 0.9924,
+            "side_to_mid_ratio": 0.0617,
+            "local_receipt": "Docs/Testing/aquila-r367-glacier-6-full-bcd4f912cac0.ledger-record.json"
+          }
+        },
+        {
+          "number": 18,
+          "label": "Dry observer",
+          "casting_note": "Adult man, age unspecified, with a wry conversational rhythm and a New Zealand accent.",
+          "original_brief": "Native New Zealand English. An adult man with a lean, reedy middle voice, dry wit and a distinct conversational rhythm. He sounds like a close companion who notices every detail. Concern comes through a shortened pause; relief is almost a private joke. Natural studio dialogue.",
+          "source_audio": ".runtime/ship-voices-r365/glacier-05/takes/glacier-05_3__audition.mp3",
+          "source_sha256": "f29a3af32d595c219fb2c32dcd447bffb8d8a0cd436ab4fdf8cf26354bbb54d7",
+          "excerpt_edit": {
+            "lead_end_seconds": 1.64,
+            "close_start_seconds": 7.475,
+            "inserted_pause_seconds": 0.2,
+            "seam_fade_ms": 8
+          },
+          "excerpt": {
+            "audio": ".runtime/ship-voices-r367/glacier-18-excerpt.mp3",
+            "sha256": "0d702078d554c8505bd4c5b613c075c6081b6f6090f7912077d6343c332e34b1",
+            "seconds": 4.547,
+            "lufs": -19.26,
+            "true_peak_dbtp": -5.51,
+            "channels": 2,
+            "channel_correlation": 0.993,
+            "side_to_mid_ratio": 0.0595,
+            "local_receipt": "Docs/Testing/aquila-r367-glacier-18-excerpt-0d702078d554.ledger-record.json"
+          },
+          "full": {
+            "audio": ".runtime/ship-voices-r367/glacier-18-full.mp3",
+            "sha256": "0de85a7a359f036add72de87fa7bbfd885d03fd412cd8904c063bea2f4c15876",
+            "seconds": 10.168,
+            "lufs": -19.26,
+            "true_peak_dbtp": -5.42,
+            "channels": 2,
+            "channel_correlation": 0.9928,
+            "side_to_mid_ratio": 0.06,
+            "local_receipt": "Docs/Testing/aquila-r367-glacier-18-full-0de85a7a359f.ledger-record.json"
+          }
+        }
+      ]
+    }
+  },
+  "distinct_speakers_checked": 3,
+  "speech_check": {
+    "tool": "Whisper small.en, local CPU",
+    "all_short_transcripts_match": true,
+    "phrases_verified": 3,
+    "covers": "Words only. Age and appeal await Jake's ear."
+  },
+  "report_checks": {
+    "served_hash_matches": 8,
+    "actual_players_advanced": 8,
+    "max_simultaneous_players": 1,
+    "lead_players": 3,
+    "mobile_controls_fit_width_px": 390,
+    "final_cast_selected": false,
+    "live_submission": false,
+    "paseo_round_visible": 367,
+    "previous_profile_files_reproduced_byte_for_byte": 2
+  },
+  "catalogue_check": {
+    "registered_outputs": 6,
+    "local_render_records": 6,
+    "project": "aquila-code-dark-game"
+  },
+  "max_previous_to_new_excerpt_difference_lufs": 0.08
+}

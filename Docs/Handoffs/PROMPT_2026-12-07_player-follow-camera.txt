@@ -1,0 +1,10 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Next camera playtest choice, round 293.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/).
+Last genuine inbox read was reports/game-direction/inbox/20261129T041449Z.json. Later direction came through chat.
+Jake said the follow camera is working well. Keep its player-controlled angle and zoom. Both carriers passed the buoy turnaround, seated passenger, free spectator, and manual hangar tests. Fresh isolated Match and Simulator runs checked the same rule. Named results are in Docs/Testing/native-player-follow-camera.json.
+The Delta Tree playtest closed normally after Peregrine returned to berth 01. Both real journals matched after exit. The session used separate saves and no injected input. Glacier 269 and Delta 270 stay accepted.
+Heading wraps. Vertical tilt stops at 85 degrees. Round 293 recommends a separate shuttle orbit trial across the roof and keel. Jake has not chosen it. A third-person camera on foot is a later proposal.
+Regular Windows 172 awaits separate review. Last verified defeat, helm Hold, revision 151681, parent 151680. Recheck before an authorized launch.
+Rounds 288 through 293 stay local. Git, sheet and Tripo approvals are spent. D&B stays paused.
+Do not start any of this. Read, say where things stand, then wait.

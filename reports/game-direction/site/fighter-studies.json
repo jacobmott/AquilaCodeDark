@@ -1,0 +1,36 @@
+{
+  "delta-tree": {
+    "name": "Delta Tree",
+    "original": "media/r380-delta-tree-carrier.png",
+    "families": {
+      "fighter": {
+        "name": "Fighter",
+        "concept": "media/r379-delta-tree-concept.png",
+        "sheet": "media/r379-delta-tree-sheet.png",
+        "models": {
+          "fitted": {
+            "label": "Fitted flight model",
+            "url": "media/r380-delta-tree-fighter.glb"
+          }
+        }
+      }
+    }
+  },
+  "glacier-tongue": {
+    "name": "Glacier Tongue",
+    "original": "media/r380-glacier-tongue-carrier.png",
+    "families": {
+      "fighter": {
+        "name": "Fighter",
+        "concept": "media/r379-glacier-tongue-concept.png",
+        "sheet": "media/r379-glacier-tongue-sheet.png",
+        "models": {
+          "fitted": {
+            "label": "Fitted flight model",
+            "url": "media/r380-glacier-tongue-fighter.glb"
+          }
+        }
+      }
+    }
+  }
+}

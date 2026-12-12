@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { reviewFlight } from './hull-flight-camera.mjs';
 
 const ships = {
   'delta-tree': { name: 'Delta Tree', image: '58-delta-tree', eye: [.96,.76,-1], roll: -1, lift: .034 },
@@ -56,6 +57,18 @@ const studies = {
     parent: 'surface-finish', parentLabel: 'Compare Delta 266' },
   'clean-finish': { label: 'Delta 270 · clean exterior', model: 'r270-delta-tree.glb', gallery: 'r270-delta-tree-gallery.webp',
     parent: 'courtyard-floors', parentLabel: 'Compare Delta 267' },
+  'combat-mounts': {label: 'Delta Tree · twin turrets', model: 'r311-delta-tree.glb', gallery: 'r311-delta-tree-gallery.webp',
+    parent: 'clean-finish', parentLabel: 'Compare empty Delta'},
+  'stowing-turrets': {label: 'Delta Tree · retracting turrets', model: 'r316-delta-tree.glb', gallery: 'r316-delta-tree-gallery.webp',
+    parent: 'flush-turrets', parentLabel: 'Compare exposed mounts'},
+  'flush-turrets': {label: 'Delta Tree · flush turret mounts', model: 'r315-delta-tree.glb', gallery: 'r315-delta-tree-gallery.webp',
+    parent: 'turret-motion', parentLabel: 'Compare the columns'},
+  'turret-motion': {label: 'Delta Tree · articulated turrets', model: 'r314-delta-tree.glb', gallery: 'r314-delta-tree-gallery.webp',
+    parent: 'turret-columns', parentLabel: 'Compare fixed turrets'},
+  'turret-columns': {label: 'Delta Tree · raised deck mounts', model: 'r313-delta-tree.glb', gallery: 'r313-delta-tree-gallery.webp',
+    parent: 'deck-batteries', parentLabel: 'Compare before the columns'},
+  'deck-batteries': {label: 'Delta Tree · 60 turrets', model: 'r312-delta-tree.glb', gallery: 'r312-delta-tree-gallery.webp',
+    parent: 'combat-mounts', parentLabel: 'Compare earlier fittings'},
 };
 const reference = params.get('reference');
 const glacierStudies = {
@@ -85,6 +98,18 @@ const glacierStudies = {
     gallery: 'r266-glacier-tongue-gallery.webp', parent: 'survey-decks', parentLabel: 'Compare Glacier 265'},
   'smooth-deck': {label: 'Glacier 269 · smooth upper deck', model: 'r269-glacier-tongue.glb',
     gallery: 'r269-glacier-tongue-gallery.webp', parent: 'surface-finish', parentLabel: 'Compare Glacier 266'},
+  'combat-mounts': {label: 'Glacier Tongue · kinetic cannon', model: 'r311-glacier-tongue.glb', gallery: 'r311-glacier-tongue-gallery.webp',
+    parent: 'smooth-deck', parentLabel: 'Compare empty Glacier'},
+  'stowing-turrets': {label: 'Glacier Tongue · retracting turrets', model: 'r316-glacier-tongue.glb', gallery: 'r316-glacier-tongue-gallery.webp',
+    parent: 'flush-turrets', parentLabel: 'Compare exposed mounts'},
+  'flush-turrets': {label: 'Glacier Tongue · flush turret mounts', model: 'r315-glacier-tongue.glb', gallery: 'r315-glacier-tongue-gallery.webp',
+    parent: 'turret-motion', parentLabel: 'Compare the columns'},
+  'turret-motion': {label: 'Glacier Tongue · articulated turrets', model: 'r314-glacier-tongue.glb', gallery: 'r314-glacier-tongue-gallery.webp',
+    parent: 'turret-columns', parentLabel: 'Compare fixed turrets'},
+  'turret-columns': {label: 'Glacier Tongue · raised deck mounts', model: 'r313-glacier-tongue.glb', gallery: 'r313-glacier-tongue-gallery.webp',
+    parent: 'deck-batteries', parentLabel: 'Compare before the columns'},
+  'deck-batteries': {label: 'Glacier Tongue · 60 turrets', model: 'r312-glacier-tongue.glb', gallery: 'r312-glacier-tongue-gallery.webp',
+    parent: 'combat-mounts', parentLabel: 'Compare earlier fittings'},
   'port-profile': {label: 'Glacier 258 · lowered port blade', model: 'r258-glacier-profile.glb',
     gallery: 'r258-glacier-profile-gallery.webp', parent: 'middle-crossing', parentLabel: 'Compare the working blade'},
   'inset-blade': {label: 'Glacier 258 · inset port blade', model: 'r258-glacier-inset.glb',
@@ -94,7 +119,7 @@ const archStudy = key === 'glacier-tongue' && round === 216 && Object.hasOwn(gla
 const deltaStudy = key === 'delta-tree' && round === 223 && Object.hasOwn(studies,reference) ? studies[reference] : null;
 const study = archStudy ? glacierStudies[reference] : deltaStudy;
 const pairedRounds = new Map([['hull-finish',261],['stern-detail',262],['lower-hull',263],['stern-outlets',264],
-  ['survey-decks',265],['surface-finish',266],['courtyard-floors',267],['smooth-deck',269],['clean-finish',270]]);
+  ['survey-decks',265],['surface-finish',266],['courtyard-floors',267],['smooth-deck',269],['clean-finish',270],['combat-mounts',311],['deck-batteries',312],['turret-columns',313],['turret-motion',314],['flush-turrets',315],['stowing-turrets',316]]);
 const studyRounds = shipKey => [...pairedRounds].filter(([name]) =>
   Object.hasOwn(shipKey === 'delta-tree' ? studies : glacierStudies, name));
 const pairedRound = study ? pairedRounds.get(reference) : undefined;
@@ -170,7 +195,7 @@ async function startViewer() {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = .88;
   renderer.domElement.tabIndex = 0;
-  renderer.domElement.setAttribute('aria-label', 'Rotate ' + ship.name);
+  renderer.domElement.setAttribute('aria-label', 'Fly around ' + ship.name);
   const scene = new THREE.Scene();
   const prefilter = new THREE.PMREMGenerator(renderer);
   const room = new RoomEnvironment();
@@ -187,6 +212,7 @@ async function startViewer() {
   const fittedLens = latest >= 200 && key === 'delta-tree';
   const galleryCamera = fittedLens ? new THREE.PerspectiveCamera(28,1,1,14000) : new THREE.OrthographicCamera(-1,1,1,-1,1,14000);
   let camera = galleryCamera;
+  let flight;
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.minZoom = .36;
   controls.maxZoom = 20;
@@ -230,6 +256,7 @@ async function startViewer() {
   const sideCamera = working ? new THREE.OrthographicCamera(-1,1,1,-1,1,14000) : null;
   let detailActive = false;
   function showDetailArt(enabled) {
+    flight?.resetPose();
     detailActive = Boolean(enabled && working);
     camera = detailActive ? sideCamera : galleryCamera;
     controls.object = camera;
@@ -246,7 +273,7 @@ async function startViewer() {
     if (url.href !== location.href) history.replaceState(null,'',url);
     updateLinks();
   }
-  const draw = () => renderer.render(scene,camera);
+  const draw = () => renderer.render(scene,flight?.lens() ?? camera);
   controls.addEventListener('change',draw);
   controls.addEventListener('start',() => {
     framing = null;
@@ -255,8 +282,9 @@ async function startViewer() {
   function resize() {
     const w = Math.max(1,stage.clientWidth), h = Math.max(1,stage.clientHeight);
     renderer.setSize(w,h,false);
+    flight?.resize();
     // Match the artwork's letterboxing at the fixed angle. Free orbit uses the full stage.
-    if (detailActive && framing === 'detail') {
+    if (detailActive && framing === 'detail' && !flight?.active) {
       const [l,t,r,b] = working.crop;
       const scale = Math.min(w/(r-l),h/(b-t));
       const marginX = Math.max(0,(w-(r-l)*scale)/2), marginY = Math.max(0,(h-(b-t)*scale)/2);
@@ -393,11 +421,54 @@ async function startViewer() {
   if (working && params.get('view') === 'working') { showDetailArt(true); frameDetail(); }
   else if (archStudy && ['port','stern'].includes(params.get('view'))) frame(params.get('view'));
   else frame();
-  new ResizeObserver(()=>{ if(framing === 'detail') frameDetail(); else if(framing===null) resize(); else frame(framing); }).observe(stage);
+  new ResizeObserver(()=>{ if(flight?.active) resize(); else if(framing === 'detail') frameDetail(); else if(framing===null) resize(); else frame(framing); }).observe(stage);
   element('fallback').hidden=true;
-  element('help').textContent='Drag to rotate. Scroll or pinch to zoom.';
+  flight=reviewFlight({canvas:renderer.domElement, stage, orbit:controls, model, draw,
+    referenceControls:()=>camera, referenceLens:()=>camera,
+    help:element('help'),flyButton:element('fly-mode'),orbitButton:element('orbit-mode'),
+    resetButton:element('return-view'),touchPad:element('flight-pad')});
+  element('return-view').addEventListener('click',()=>{if(detailActive)frameDetail();else frame();});
+  element('model-actions').hidden=false;
+  let mixer,playing=false,action;
+  if(asset.animations.length) {
+    mixer=new THREE.AnimationMixer(model);
+    const select=element('turret-clip'),button=element('turret-play');
+    select.hidden=false;button.hidden=false;
+    for (const clip of asset.animations) select.add(new Option(clip.name,clip.name));
+    const choose=()=>{action?.stop();action=mixer.clipAction(asset.animations.find(clip=>clip.name===select.value));action.reset().play();mixer.update(0);draw();};
+    playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const label=()=>{button.textContent=playing?'Pause turrets':'Play turrets';button.setAttribute('aria-pressed',String(playing));};
+    button.addEventListener('click',()=>{playing=!playing;label();});
+    select.addEventListener('change',choose);
+    const cycle=asset.animations.find(clip=>clip.name==='Cruise to combat');
+    if(cycle) {
+      for(const [id,seconds] of [['turret-cruise',0],['turret-deployed',6]]) {
+        const stateButton=element(id);
+        stateButton.hidden=false;
+        stateButton.addEventListener('click',()=>{
+          playing=false;
+          select.value=cycle.name;
+          choose();
+          action.time=seconds;
+          mixer.update(0);
+          label();
+          draw();
+        });
+      }
+    }
+    choose();label();
+  }
+  let last=performance.now();
+  renderer.setAnimationLoop(now=>{
+    const dt=Math.max(0,Math.min((now-last)/1000,.075));last=now;
+    if(document.hidden)return;
+    const moved=flight.update(dt);
+    if(playing)mixer.update(dt);
+    if(moved || playing)draw();
+  });
 }
-startViewer().catch(() => {
+startViewer().catch(error => {
+  console.error('Could not open the ship model.',error);
   stage.querySelector('canvas')?.remove();
   element('fallback').hidden=false;
   element('views').hidden=true;

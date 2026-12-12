@@ -44,7 +44,8 @@ bool Guid(const FJson& J, const TCHAR* Key, FString& Value, bool bEmptyAllowed =
 FString FAquilaSave::Encode(const FAquilaCampaign& C)
 {
     const FJson J = MakeShared<FJsonObject>();
-    J->SetNumberField(TEXT("schemaVersion"), FAquilaCampaign::SchemaVersion);
+    const bool HasBatteries=!C.DuelStats && C.Loadout.Resolute.Rack && C.Loadout.Sentinel.Rack;
+    J->SetNumberField(TEXT("schemaVersion"), HasBatteries ? FAquilaCampaign::SchemaVersion : 3);
     J->SetNumberField(TEXT("generationVersion"), FAquilaCampaign::GenerationVersion);
     J->SetStringField(TEXT("campaignId"), C.CampaignId);
     J->SetStringField(TEXT("revisionId"), C.RevisionId);
@@ -69,6 +70,20 @@ FString FAquilaSave::Encode(const FAquilaCampaign& C)
     J->SetNumberField(TEXT("enemyShield"), C.EnemyShield);
     J->SetNumberField(TEXT("enemyHull"), C.EnemyHull);
     J->SetNumberField(TEXT("battleTime"), C.BattleTime);
+    for (int32 Side=0;Side<2;++Side)
+    {
+        if (!C.Wrecks[Side]) continue;
+        const auto& Wreck=C.Wrecks[Side].GetValue();
+        const FJson Saved=MakeShared<FJsonObject>();
+        Saved->SetArrayField(TEXT("origin"),VectorJson(Wreck.Origin));
+        Saved->SetArrayField(TEXT("velocity"),VectorJson(Wreck.Velocity));
+        Saved->SetNumberField(TEXT("yaw"),Wreck.Yaw);
+        Saved->SetNumberField(TEXT("yawRate"),Wreck.YawRate);
+        Saved->SetNumberField(TEXT("age"),Wreck.Age);
+        J->SetObjectField(Side ? TEXT("glacierWreck") : TEXT("deltaWreck"),Saved);
+    }
+    J->SetNumberField(TEXT("carrierDeployment"),C.Guns[0].Deployment);
+    J->SetNumberField(TEXT("enemyDeployment"),C.Guns[1].Deployment);
     J->SetNumberField(TEXT("stepRemainder"), C.StepRemainder);
     J->SetNumberField(TEXT("enemyClock"), C.Guns[1].Clock[0]);
     for (int32 I = 0; I < 2; ++I)
@@ -81,6 +96,29 @@ FString FAquilaSave::Encode(const FAquilaCampaign& C)
     J->SetBoolField(TEXT("holdFire"), C.bHoldFire);
     J->SetBoolField(TEXT("piercing"), C.Loadout.Resolute.bPiercing);
     J->SetBoolField(TEXT("armorBlocked"), C.bArmorBlocked);
+    if (HasBatteries)
+    {
+        J->SetBoolField(TEXT("enemyArmorBlocked"),C.bEnemyArmorBlocked);
+        for (int32 Side=0;Side<2;++Side)
+        {
+            TArray<TSharedPtr<FJsonValue>> Items;
+            const auto& Stock=C.Loadout.ForShip(Side!=0).Rack->Stock;
+            for (int32 I=0;I<Stock.Num();++I)
+            {
+                const auto& T=Stock[I];
+                const FJson Gun=MakeShared<FJsonObject>();
+                Gun->SetNumberField(TEXT("mount"),T.Mount);
+                Gun->SetNumberField(TEXT("type"),int32(T.Weapon));
+                Gun->SetNumberField(TEXT("ammo"),int32(T.Ammo));
+                Gun->SetBoolField(TEXT("intercept"),T.bIntercept);
+                Gun->SetNumberField(TEXT("clock"),C.Guns[Side].Clock[I]);
+                Gun->SetNumberField(TEXT("burst"),C.Guns[Side].Burst[I]);
+                Gun->SetBoolField(TEXT("blocked"),C.Guns[Side].Blocked[I]);
+                Items.Add(MakeShared<FJsonValueObject>(Gun));
+            }
+            J->SetArrayField(Side ? TEXT("glacierBattery") : TEXT("deltaBattery"),Items);
+        }
+    }
     TArray<TSharedPtr<FJsonValue>> Rounds;
     for (const auto& R : C.Rounds)
     {
@@ -92,6 +130,11 @@ FString FAquilaSave::Encode(const FAquilaCampaign& C)
         Shot->SetBoolField(TEXT("piercing"), R.Ammo == EAquilaAmmo::Piercing);
         if (R.Ammo == EAquilaAmmo::Phase) Shot->SetBoolField(TEXT("phase"), true);
         Shot->SetNumberField(TEXT("damageScale"), R.DamageScale);
+        if (HasBatteries)
+        {
+            Shot->SetNumberField(TEXT("turret"),R.Turret);
+            Shot->SetNumberField(TEXT("weapon"),int32(R.Weapon));
+        }
         Rounds.Add(MakeShared<FJsonValueObject>(Shot));
     }
     J->SetArrayField(TEXT("rounds"), Rounds);
@@ -128,6 +171,13 @@ bool FAquilaSave::Decode(const FString& Text, FAquilaCampaign& Out, FString& Err
         || !J->TryGetBoolField(TEXT("battle"), C.bBattle) || !J->TryGetBoolField(TEXT("holdFire"), C.bHoldFire)
         || !J->TryGetBoolField(TEXT("piercing"), C.Loadout.Resolute.bPiercing) || !J->TryGetBoolField(TEXT("armorBlocked"), C.bArmorBlocked)) return false;
     C.Order = static_cast<EAquilaOrder>(Order);
+    for (int32 Side=0;Side<2;++Side)
+    {
+        const TCHAR* Field=Side ? TEXT("enemyDeployment") : TEXT("carrierDeployment");
+        // Old journals can resume mid-volley. A new journal also preserves a partly open hatch.
+        C.Guns[Side].Deployment=C.bBattle && C.Hull>0. && C.EnemyHull>0. && (Side || !C.bHoldFire) ? 1. : 0.;
+        if (J->HasField(Field) && !Number(J,Field,C.Guns[Side].Deployment,0.,1.)) return false;
+    }
     // Versions 1/2 retain the voyage and combat state, with an unstarted expedition and no invented rewards.
     if (Schema >= 3)
     {
@@ -147,6 +197,34 @@ bool FAquilaSave::Decode(const FString& Text, FAquilaCampaign& Out, FString& Err
             || (C.ExpeditionActive() && C.CompletedExpeditions >= C.ExpeditionNumber)
             || (C.Expedition == EAquilaExpedition::Complete && C.CompletedExpeditions != C.ExpeditionNumber)) return false;
     }
+    if (Schema>=4)
+    {
+        if (!J->TryGetBoolField(TEXT("enemyArmorBlocked"),C.bEnemyArmorBlocked)) return false;
+        for (int32 Side=0;Side<2;++Side)
+        {
+            const TArray<TSharedPtr<FJsonValue>>* Items=nullptr;
+            if (!J->TryGetArrayField(Side ? TEXT("glacierBattery") : TEXT("deltaBattery"),Items) ||
+                Items->Num()>AquilaHulls::Layout(Side!=0).NumGuns) return false;
+            auto& Stock=C.Loadout.ForShip(Side!=0).Rack.Emplace().Stock;
+            TSet<int32> Occupied;
+            for (int32 I=0;I<Items->Num();++I)
+            {
+                const FJson* Gun=nullptr;
+                FAquilaTurret T;
+                int32 Type,Ammo;
+                if (!(*Items)[I]->TryGetObject(Gun) || !Integer(*Gun,TEXT("mount"),T.Mount,INDEX_NONE,AquilaHulls::Layout(Side!=0).NumGuns-1)
+                    || (T.Mount!=INDEX_NONE && Occupied.Contains(T.Mount)) || !Integer(*Gun,TEXT("type"),Type,0,3)
+                    || !Integer(*Gun,TEXT("ammo"),Ammo,0,2) || !(*Gun)->TryGetBoolField(TEXT("intercept"),T.bIntercept)
+                    || !Number(*Gun,TEXT("clock"),C.Guns[Side].Clock[I],-1e12,10)
+                    || !Integer(*Gun,TEXT("burst"),C.Guns[Side].Burst[I],0,3)
+                    || !(*Gun)->TryGetBoolField(TEXT("blocked"),C.Guns[Side].Blocked[I])) return false;
+                T.Weapon=static_cast<EAquilaWeapon>(Type);
+                T.Ammo=static_cast<EAquilaAmmo>(Ammo);
+                Stock.Add(T);
+                Occupied.Add(T.Mount);
+            }
+        }
+    }
     // Version 1 had no firing clocks or in-flight rounds. Migrate those to safe, delayed initial values.
     if (Schema >= 2)
     {
@@ -156,7 +234,7 @@ bool FAquilaSave::Decode(const FString& Text, FAquilaCampaign& Out, FString& Err
             if (!Number(J, *FString::Printf(TEXT("turretClock%d"), I), C.Guns[0].Clock[I], -1e12, 10)
                 || !Integer(J, *FString::Printf(TEXT("burstCount%d"), I), C.Guns[0].Burst[I], 0, 3)) return false;
         const TArray<TSharedPtr<FJsonValue>>* Shots;
-        if (!J->TryGetArrayField(TEXT("rounds"), Shots) || Shots->Num() > FAquilaCampaign::MaxRounds) return false;
+        if (!J->TryGetArrayField(TEXT("rounds"), Shots) || Shots->Num() > C.RoundLimit()) return false;
         for (const auto& Value : *Shots)
         {
             const TSharedPtr<FJsonObject>* Shot;
@@ -171,8 +249,26 @@ bool FAquilaSave::Decode(const FString& Text, FAquilaCampaign& Out, FString& Err
             if (bPhase && bPiercing) return false;
             R.Ammo = bPhase ? EAquilaAmmo::Phase : bPiercing ? EAquilaAmmo::Piercing : EAquilaAmmo::Standard;
             if (Schema >= 3 && !Number(*Shot,TEXT("damageScale"),R.DamageScale,0.001,2)) return false;
+            if (Schema>=4)
+            {
+                int32 Weapon;
+                if (!Integer(*Shot,TEXT("turret"),R.Turret,0,C.Loadout.ForShip(R.bEnemy).Rack->Stock.Num()-1)
+                    || !Integer(*Shot,TEXT("weapon"),Weapon,0,3)) return false;
+                R.Weapon=static_cast<EAquilaWeapon>(Weapon);
+            }
             C.Rounds.Add(R);
         }
+    }
+    for (int32 Side=0;Side<2;++Side)
+    {
+        const TCHAR* Field=Side ? TEXT("glacierWreck") : TEXT("deltaWreck");
+        if (!J->HasField(Field)) continue; // Earlier journals predate physical sections.
+        const FJson* Saved=nullptr;
+        auto& Wreck=C.Wrecks[Side].Emplace();
+        if ((Side ? C.EnemyHull : C.Hull)>0. || !J->TryGetObjectField(Field,Saved) ||
+            !Vector(*Saved,TEXT("origin"),Wreck.Origin) || !Vector(*Saved,TEXT("velocity"),Wreck.Velocity,100000.) ||
+            !Number(*Saved,TEXT("yaw"),Wreck.Yaw,-1e15,1e15) || !Number(*Saved,TEXT("yawRate"),Wreck.YawRate,-100.,100.) ||
+            !Number(*Saved,TEXT("age"),Wreck.Age,0.,1e12)) return false;
     }
     Out = MoveTemp(C);
     Error.Empty();

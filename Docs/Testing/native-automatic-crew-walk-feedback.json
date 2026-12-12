@@ -1,0 +1,22 @@
+{
+  "round": 310,
+  "local_date": "2026-12-08",
+  "channel": "chat",
+  "quote": "Yep, that works.",
+  "decision": "Automatic walking stays the default during carrier visits. The player controls the camera. Manual character movement stays optional.",
+  "packaged_route_evidence": "Docs/Testing/native-automatic-crew-walk.json",
+  "prior_play_session": {
+    "starting_carrier": "Delta Tree",
+    "window": "Aquila - Hangar Walk",
+    "process_id": 48888,
+    "state": "closed",
+    "exit_log": ".runtime/crew-walk-r309/play/20261208T063938905315Z/game.log"
+  },
+  "local_report": {
+    "round": 310,
+    "served_http": true,
+    "chat_quote_verified": true,
+    "paseo_snapshot": false,
+    "paseo_detail": "The report returned round 310. The Paseo browser tool reported no connected browser host."
+  }
+}

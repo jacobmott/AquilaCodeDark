@@ -1,6 +1,7 @@
 #if WITH_DEV_AUTOMATION_TESTS && PLATFORM_WINDOWS
 
 #include "AquilaFlightPawn.h"
+#include "AquilaDuelContact.h"
 #include "AquilaGameMode.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Engine/Engine.h"
@@ -17,22 +18,62 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAquilaShieldFitTest, "Aquila.Combat.FittedShie
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FAquilaShieldFitTest::RunTest(const FString&)
 {
-    const FVector Center(64, -30, 23);
-    for (const FVector Extent : {FVector(150), FVector(100, 80, 480), FVector(600, 150, 80)})
+    for (bool Glacier : {false, true})
     {
-        const TArray<FBox> Parts = {FBox(Center - Extent, Center + Extent)};
-        const auto Shell = FAquilaShieldEnvelope::Fit(Parts);
-        TestTrue(TEXT("Fits off-center hull with clearance at every corner"), Shell.Center.Equals(Center) &&
-            (Extent / Shell.Radii).Size() < 1);
-        TestTrue(TEXT("Compact, tall and long hulls keep their proportions"),
-            (Extent.X == Extent.Z ? Shell.Radii.X == Shell.Radii.Z && Shell.Radii.Y == Shell.Radii.X :
-                (Extent.Z > Extent.X) == (Shell.Radii.Z > Shell.Radii.X)));
-        FVector Normal;
-        const FVector Tip = Shell.Contact(Center, FVector::ForwardVector, Normal);
-        TestTrue(TEXT("Incoming shot finds the facing end"), Tip.Equals(Center - FVector(Shell.Radii.X, 0, 0), 0.001) &&
-            Normal.Equals(-FVector::ForwardVector, 0.001));
-        const FVector Graze = Shell.Contact(Center + FVector(0, 0, 2 * Shell.Radii.Z), FVector::ForwardVector, Normal);
-        TestTrue(TEXT("A grazing hit stays attached to the oval"), Graze.Equals(Center + FVector(0, 0, Shell.Radii.Z), 0.001));
+        AquilaDuelContact::FSurface Entry, Exit, Miss;
+        const FVector Above(0,0,1000), Below(0,0,-1000);
+        if (!TestTrue(TEXT("A ray across the midship deck enters the authored field"),
+            AquilaDuelContact::ShieldEntry(Glacier,Above,Below,Entry))) return false;
+        TestTrue(TEXT("The entry lies on the ray and faces it"), Entry.Point.Equals(FMath::Lerp(Above,Below,Entry.Fraction),.1) && Entry.Normal.Z>0.);
+        TestFalse(TEXT("Leaving this face creates no passage"), AquilaDuelContact::ShieldEntry(Glacier,Entry.Point-Entry.Normal*.05,Entry.Point+Entry.Normal*.05,Exit));
+        TestFalse(TEXT("A ray above the hull misses"), AquilaDuelContact::ShieldEntry(Glacier,Above,Above+FVector(2000,0,0),Miss));
+    }
+    return true;
+}
+
+IMPLEMENT_COMPLEX_AUTOMATION_TEST(FAquilaCarrierShieldViewsTest, "Aquila.Input.CarrierShieldViews",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::NonNullRHI | EAutomationTestFlags::EngineFilter)
+void FAquilaCarrierShieldViewsTest::GetTests(TArray<FString>& Names, TArray<FString>& Commands) const
+{
+    FString Mode, Folder;
+    if (FParse::Param(FCommandLine::Get(),TEXT("AquilaCheckCarrierShields")) &&
+        FParse::Value(FCommandLine::Get(),TEXT("AquilaSaveDir="),Folder) && FParse::Value(FCommandLine::Get(),TEXT("AquilaMode="),Mode))
+    {
+        Names.Add(Mode); Commands.Add(Mode);
+    }
+}
+bool FAquilaCarrierShieldViewsTest::RunTest(const FString& Mode)
+{
+    auto* World=GEngine->GameViewport ? GEngine->GameViewport->GetWorld() : nullptr;
+    auto* Game=World ? World->GetAuthGameMode<AAquilaGameMode>() : nullptr;
+    auto* PC=World ? World->GetFirstPlayerController() : nullptr;
+    auto* Pawn=PC ? Cast<AAquilaFlightPawn>(PC->GetPawn()) : nullptr;
+    if (!TestTrue(TEXT("Isolated carrier view"), Pawn && Game && FParse::Param(FCommandLine::Get(),TEXT("unattended")))) return false;
+    const bool Match=Mode.Equals(TEXT("Match"),ESearchCase::IgnoreCase);
+    if (!TestTrue(TEXT("Requested player mode opened"), Game->Session()==(Match ? EAquilaSession::Match : EAquilaSession::Simulator))) return false;
+    if (!Match) Game->bFittingOpen=true;
+    for (int32 Side=0;Side<2;++Side)
+    {
+        if (!Match) { Pawn->bFitEnemy=Side!=0; Pawn->SelectedPart=Pawn->ShieldPart; }
+        Pawn->RenderCampaign(0);
+        auto* Root=Pawn->HullShieldRoots[Side].Get();
+        auto* Skin=Root && Root->GetNumChildrenComponents()==1 ? Cast<UStaticMeshComponent>(Root->GetChildComponent(0)) : nullptr;
+        TestTrue(TEXT("Carrier field uses its own hull and follows the visible powered ship"), Skin &&
+            Skin->GetStaticMesh()==AquilaHulls::LoadShieldMesh(Side!=0) &&
+            Skin->GetRelativeTransform().Equals(AquilaHulls::Layout(Side!=0).MeshToShip,.001) &&
+            Root->GetRelativeScale3D().Equals(FVector(AquilaHulls::ShieldScale),.001) &&
+            Root->IsVisible()==(Side ? Pawn->EnemyRoot : Pawn->ShipRoot)->IsVisible());
+    }
+    if (!Match)
+    {
+        Pawn->SelectedPart=6;
+        Pawn->HoveredWeapon=EAquilaWeapon::KineticCannon;
+        Pawn->RenderCampaign(0);
+        const auto* Preview=Pawn->PreviewShield.Get();
+        const FTransform Expected=AquilaHulls::Layout(true).MeshToShip *
+            FTransform(FQuat::Identity,FVector::ZeroVector,FVector(AquilaHulls::ShieldScale));
+        TestTrue(TEXT("The ammunition display also uses its target's continuous hull shield"), Preview && Preview->IsVisible() &&
+            Preview->GetStaticMesh()==AquilaHulls::LoadShieldMesh(true) && Preview->GetRelativeTransform().Equals(Expected,.001));
     }
     return true;
 }
@@ -49,25 +90,6 @@ class FAquilaCombatFeedbackFrames : public IAutomationLatentCommand
     EShot Shot = EShot::Fitting;
     int32 Frame = 0, SeekSteps = 0;
     bool bFound = false;
-    bool bCapturedOval = false;
-    double ShapeChangedAt = 0;
-
-    bool ShieldSurfacesReady() const
-    {
-        auto Ready = [](const UPrimitiveComponent* Part) { return Part->GetSceneProxy() && !Part->IsPSOPrecaching(); };
-        for (int32 I = 0; I < 2; ++I)
-        {
-            if (!Pawn->bDuelMeshShield)
-            {
-                if (!Ready(Pawn->ShieldShells[I])) return false;
-                continue;
-            }
-            for (const USceneComponent* Part : Pawn->HullShieldRoots[I]->GetAttachChildren())
-                if (!Ready(CastChecked<UPrimitiveComponent>(Part))) return false;
-        }
-        return true;
-    }
-
     void Duel(bool bPiercing)
     {
         FAquilaDuelLoadout Loadout;
@@ -122,7 +144,8 @@ class FAquilaCombatFeedbackFrames : public IAutomationLatentCommand
         const auto* Skin = Cast<UStaticMeshComponent>(Shell->GetChildComponent(0));
         const auto* Body = Pawn->HullBodies[Side].Get();
         if (!Test.TestTrue(TEXT("The skin uses this ship's exact hull and offset"), Skin &&
-            Skin->GetStaticMesh() == Body->GetStaticMesh() && Skin->GetRelativeTransform().Equals(Body->GetRelativeTransform(), .001))) return;
+            Skin->GetStaticMesh() == (Pawn->ClosedShieldHulls[Side] ? Pawn->ClosedShieldHulls[Side]->GetStaticMesh() : Body->GetStaticMesh()) &&
+            Skin->GetRelativeTransform().Equals(Body->GetRelativeTransform(), .001))) return;
         Test.TestEqual(TEXT("The shield cannot intercept selection or projectiles"), Skin->GetCollisionEnabled(), ECollisionEnabled::NoCollision);
         for (int32 Slot = 0; Slot < Skin->GetNumMaterials(); ++Slot)
             Test.TestTrue(TEXT("Every hull section uses the shield material"), Skin->GetMaterial(Slot) == Pawn->HullShieldMaterials[Side]);
@@ -135,9 +158,10 @@ class FAquilaCombatFeedbackFrames : public IAutomationLatentCommand
         const FVector Start=Xf.TransformPosition(Local+Normal*2.),End=Xf.TransformPosition(Local-Normal*2.);
         for (USceneComponent* Child : Pawn->EnemyRoot->GetAttachChildren())
         {
-            auto* Mesh=Cast<UStaticMeshComponent>(Child);
+            auto* Mesh=(bShield && Child==Pawn->HullBodies[1] && Pawn->ClosedShieldHulls[1]) ?
+                Pawn->ClosedShieldHulls[1].Get() : Cast<UStaticMeshComponent>(Child);
             FHitResult Hit;
-            if (Mesh && (!bShield || Mesh==Pawn->HullBodies[1]) && Mesh->LineTraceComponent(Hit,Start,End,FCollisionQueryParams(NAME_None,true)) &&
+            if (Mesh && (!bShield || Child==Pawn->HullBodies[1]) && Mesh->LineTraceComponent(Hit,Start,End,FCollisionQueryParams(NAME_None,true)) &&
                 Xf.InverseTransformPosition(Hit.ImpactPoint).Equals(Local,.15)) return true;
         }
         return false;
@@ -173,24 +197,6 @@ public:
             }
             WaitingPath.Reset();
         }
-        if (ShapeChangedAt > 0)
-        {
-            Pawn->Tick(0); // A paused duel still presents its camera, components and material parameters every frame.
-            const double Elapsed = FPlatformTime::Seconds() - ShapeChangedAt;
-            if (Elapsed < 1.0 || !ShieldSurfacesReady())
-            {
-                if (Elapsed < 20) return false;
-                Test.AddError(TEXT("Timed out waiting for the shield surface to render."));
-                return Finish();
-            }
-            ShapeChangedAt = 0;
-            if (!Pawn->bDuelMeshShield)
-            {
-                Capture(Shot == EShot::Quiet ? TEXT("oval-rest.png") : TEXT("oval-hit.png"));
-                bCapturedOval = true;
-                return false;
-            }
-        }
         const bool bLossStage = Shot == EShot::SentinelLoss || Shot == EShot::ResoluteLoss;
         const int32 Count = Shot <= EShot::Quiet ? 1 : (bLossStage ? 62 : 24);
         if (Frame == Count)
@@ -203,7 +209,6 @@ public:
             if (Shot == EShot::Armor) Duel(false);
             Frame = SeekSteps = 0;
             bFound = false;
-            bCapturedOval = false;
         }
         if (Shot == EShot::Done)
         {
@@ -215,7 +220,7 @@ public:
             Fit.Resolute.bShield = false;
             Game->StartDuel(Fit);
             Pawn->Tick(0);
-            Test.TestTrue(TEXT("An empty shield slot hides only its own bubble"),
+            Test.TestTrue(TEXT("An empty shield slot hides only its own field"),
                 !Pawn->HullShieldRoots[0]->IsVisible() && Pawn->HullShieldRoots[1]->IsVisible());
             return Finish();
         }
@@ -223,14 +228,13 @@ public:
         if (!bFound && Shot == EShot::Quiet)
         {
             if (!Test.TestTrue(TEXT("Both shield renderers and combat effects are initialized"),
-                Pawn->BurstSprites && Pawn->ShieldShells[0] && Pawn->ShieldShells[1] &&
+                Pawn->ImpactVolumes && Pawn->DestructionFlares &&
                 Pawn->HullShieldRoots[0] && Pawn->HullShieldRoots[1])) return Finish();
             Test.TestTrue(TEXT("Both quiet ships show a fitted shell without an impact flare"), Pawn->Bursts.IsEmpty() &&
-                Pawn->BurstSprites->GetInstanceCount() == 0 && Pawn->HullShieldRoots[0]->IsVisible() && Pawn->HullShieldRoots[1]->IsVisible());
+                Pawn->ImpactVolumes->GetInstanceCount() == 0 && Pawn->DestructionFlares->GetInstanceCount() == 0 &&
+                Pawn->HullShieldRoots[0]->IsVisible() && Pawn->HullShieldRoots[1]->IsVisible());
             CheckMeshCopies(0);
             CheckMeshCopies(1);
-            for (const auto& Shell : Pawn->ShieldEnvelopes)
-                Test.TestTrue(TEXT("The two long, low hulls get long, low shields"), Shell.Radii.X > 2 * Shell.Radii.Y && Shell.Radii.Y > Shell.Radii.Z);
             bFound = true;
         }
         if (!bFound)
@@ -245,10 +249,7 @@ public:
                 bFound = true;
                 if (Shot == EShot::Shield)
                 {
-                    const auto& Shell = Pawn->ShieldEnvelopes[1];
-                    Test.TestTrue(TEXT("The same strike has a distinct anchor on each shield"),
-                        FMath::IsNearlyEqual(((B->Point - Shell.Center) / Shell.Radii).Size(), 1., 0.0001) &&
-                        !B->MeshPoint.Equals(B->Point,1) && OnSurface(B->MeshPoint,B->MeshNormal,true));
+                    Test.TestTrue(TEXT("The shield strike lands on the continuous hull skin"), OnSurface(B->Point,B->Normal,true));
                 }
                 if (Shot == EShot::Hull || Shot == EShot::Armor)
                     Test.TestTrue(TEXT("Warm contact lies on a cooked surface"),OnSurface(B->Point,B->Normal,false));
@@ -275,28 +276,6 @@ public:
         if (bDeath && Frame == 24)
             Test.TestTrue(TEXT("The detonation is visible one real second into an 8x duel"), Pawn->Bursts.ContainsByPredicate(
                 [](const FAquilaVisualBurst& B) { return B.Kind == EAquilaBurst::Destruction && FMath::IsNearlyEqual(B.Age, 1.f, 0.001f); }));
-        if (Frame == 0 && (Shot == EShot::Quiet || Shot == EShot::Shield))
-        {
-            // Render the alternate from the same camera at the same instant, including the age of a live strike.
-            if (!bCapturedOval)
-            {
-                Pawn->SetDuelMeshShield(false);
-                Test.TestTrue(TEXT("Switching at this instant displays only the oval"),
-                    Pawn->ShieldShells[1]->IsVisible() && Pawn->ShieldMaterials[1]->K2_GetScalarParameterValue(TEXT("ShellStrength")) == 1 &&
-                    !Pawn->HullShieldRoots[1]->IsVisible());
-                ShapeChangedAt = FPlatformTime::Seconds();
-                return false;
-            }
-            if (!Pawn->bDuelMeshShield)
-            {
-                Pawn->SetDuelMeshShield(true);
-                ShapeChangedAt = FPlatformTime::Seconds();
-                return false;
-            }
-            Test.TestTrue(TEXT("Switching back restores the mesh at the same instant"),
-                Pawn->ShieldMaterials[1]->K2_GetScalarParameterValue(TEXT("ShellStrength")) == 0 && Pawn->HullShieldRoots[1]->IsVisible() &&
-                (Shot != EShot::Shield || Current() != nullptr));
-        }
         const TCHAR* Names[] = {TEXT("fitting"), TEXT("quiet"), TEXT("shield"), TEXT("hull"), TEXT("sentinel"), TEXT("armor"), TEXT("resolute")};
         Capture(FString::Printf(TEXT("%s-%03d.png"), Names[int32(Shot)], Frame));
         ++Frame;

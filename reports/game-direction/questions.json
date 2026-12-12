@@ -1261,6 +1261,905 @@
    "state": "open",
    "answer": null,
    "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r293-orbit-choice",
+   "short": "Vertical orbit playtest",
+   "ask": "Would you like to try a shuttle camera that can cross the roof and keel?",
+   "why": "I recommend trying a separate build so you can judge how the inverted view feels.",
+   "options": [
+    {
+     "v": "try",
+     "label": "Try the full vertical orbit"
+    },
+    {
+     "v": "keep",
+     "label": "Keep the upright limit"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r294-orbit-default",
+   "short": "Preferred shuttle orbit",
+   "ask": "After trying the crossing, which shuttle orbit would you like as the default? from round 293",
+   "why": "Pick the one that feels easier to control through the top of a turn.",
+   "options": [
+    {
+     "v": "full",
+     "label": "Use the full vertical orbit"
+    },
+    {
+     "v": "upright",
+     "label": "Keep the upright limit"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r295-orbit-default",
+   "short": "Preferred shuttle orbit",
+   "ask": "With the pivot on Peregrine, which outside orbit would you like as the default? from round 293",
+   "why": "Choose once you have tried the corrected view in flight.",
+   "options": [
+    {
+     "v": "full",
+     "label": "Use the full vertical orbit"
+    },
+    {
+     "v": "upright",
+     "label": "Keep the upright limit"
+    },
+    {
+     "v": "testing",
+     "label": "Keep trying the camera"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r296-orbit-default",
+   "short": "Preferred shuttle orbit",
+   "ask": "Once you have tried the zoom fix, which outside orbit would you like as the default? from round 293",
+   "why": "Both settings use the corrected zoom.",
+   "options": [
+    {
+     "v": "full",
+     "label": "Use the full vertical orbit"
+    },
+    {
+     "v": "upright",
+     "label": "Keep the upright limit"
+    },
+    {
+     "v": "testing",
+     "label": "Keep trying the camera"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r297-orbit-default",
+   "short": "Preferred shuttle orbit",
+   "ask": "Which vertical orbit would you like as the default? from round 293",
+   "why": "Both settings use the zoom you approved.",
+   "options": [
+    {
+     "v": "full",
+     "label": "Use the full vertical orbit"
+    },
+    {
+     "v": "upright",
+     "label": "Keep the upright limit"
+    },
+    {
+     "v": "testing",
+     "label": "Decide later"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r298-orbit-default",
+   "short": "Default outside orbit",
+   "ask": "Should full vertical orbit become Peregrine’s default outside view? from round 293",
+   "why": "You liked how the trial rotates. C gives you an upright view whenever you want one.",
+   "options": [
+    {
+     "v": "full",
+     "label": "Use full vertical orbit (my recommendation)"
+    },
+    {
+     "v": "upright",
+     "label": "Keep the 85° upright limit"
+    },
+    {
+     "v": "testing",
+     "label": "Decide later"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r305-choice",
+   "short": "Walking camera",
+   "ask": "Should I build the walking camera next?",
+   "why": "I recommend it so you can watch your character after stepping off Peregrine.",
+   "options": [
+    {
+     "v": "build",
+     "label": "Build the walking camera"
+    },
+    {
+     "v": "wait",
+     "label": "Leave it for later"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r306-feedback",
+   "short": "Your playtest",
+   "ask": "How did the walking camera feel at the airlock? from round 305",
+   "why": null,
+   "options": [
+    {
+     "v": "good",
+     "label": "Worked well"
+    },
+    {
+     "v": "wall",
+     "label": "Saw inside a wall"
+    },
+    {
+     "v": "focus",
+     "label": "Lost sight of my character"
+    },
+    {
+     "v": "controls",
+     "label": "Movement felt wrong"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r307-feedback",
+   "short": "Try the turn",
+   "ask": "Does the walking camera now turn the way you expect? from round 305",
+   "why": null,
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "reversed",
+     "label": "Still reversed"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r308-feedback",
+   "short": "Try the tilt",
+   "ask": "Does moving the mouse up and down feel right now? from round 305",
+   "why": null,
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "reversed",
+     "label": "Still reversed"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r311-fit",
+   "short": "Gun positions",
+   "ask": "Do the gun positions look right on both ships?",
+   "why": null,
+   "options": [
+    {
+     "v": "keep",
+     "label": "Keep both"
+    },
+    {
+     "v": "delta",
+     "label": "Adjust Delta"
+    },
+    {
+     "v": "glacier",
+     "label": "Adjust Glacier"
+    },
+    {
+     "v": "both",
+     "label": "Adjust both"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r312-fit",
+   "short": "Deck layout",
+   "ask": "Do the bow replacements and deck spacing look right on both ships? from round 311",
+   "why": null,
+   "options": [
+    {
+     "v": "keep",
+     "label": "Keep both layouts"
+    },
+    {
+     "v": "delta",
+     "label": "Adjust Delta Tree"
+    },
+    {
+     "v": "glacier",
+     "label": "Adjust Glacier Tongue"
+    },
+    {
+     "v": "both",
+     "label": "Adjust both"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r313-columns",
+   "short": "Column height",
+   "ask": "Do the columns look the right height on both ships? from round 311",
+   "why": null,
+   "options": [
+    {
+     "v": "keep",
+     "label": "Keep both"
+    },
+    {
+     "v": "delta",
+     "label": "Adjust Delta Tree"
+    },
+    {
+     "v": "glacier",
+     "label": "Adjust Glacier Tongue"
+    },
+    {
+     "v": "both",
+     "label": "Adjust both"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r314-motion",
+   "short": "Moving mounts",
+   "ask": "How do the moving mounts look when you fly around them? from round 311",
+   "why": null,
+   "options": [
+    {
+     "v": "keep",
+     "label": "Keep both"
+    },
+    {
+     "v": "delta",
+     "label": "Adjust Delta Tree"
+    },
+    {
+     "v": "glacier",
+     "label": "Adjust Glacier Tongue"
+    },
+    {
+     "v": "camera",
+     "label": "Adjust the camera"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r315-flush",
+   "short": "Flush turrets",
+   "ask": "Do the turrets sit close enough to the decks now? from round 311",
+   "why": null,
+   "options": [
+    {
+     "v": "keep",
+     "label": "Keep both"
+    },
+    {
+     "v": "delta",
+     "label": "Adjust Delta Tree"
+    },
+    {
+     "v": "glacier",
+     "label": "Adjust Glacier Tongue"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r316-stow",
+   "short": "Retracting turrets",
+   "ask": "Does the change from cruising to firing look right on both ships? from round 311",
+   "why": null,
+   "options": [
+    {
+     "v": "keep",
+     "label": "Keep both"
+    },
+    {
+     "v": "delta",
+     "label": "Adjust Delta Tree"
+    },
+    {
+     "v": "glacier",
+     "label": "Adjust Glacier Tongue"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r322-impact-pass",
+   "short": "Hit effects",
+   "ask": "Should I tune the hit effects on both ships?",
+   "why": "The firing guns read clearly. The next gap is seeing what took the hit.",
+   "options": [
+    {
+     "v": "tune",
+     "label": "Tune the hit effects (my recommendation)"
+    },
+    {
+     "v": "keep",
+     "label": "Keep the current effects"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r324-gun-bank",
+   "short": "First damage test",
+   "ask": "Should the first test let penetrating hits disable an exposed gun bank?",
+   "why": "A silenced bank gives the observer a visible reason for focused fire.",
+   "options": [
+    {
+     "v": "bank",
+     "label": "Test gun bank damage (my recommendation)"
+    },
+    {
+     "v": "spread",
+     "label": "Test aim spread only"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r352-build",
+   "short": "Next playable test",
+   "ask": "Should I bring turret power damage into the regular duel on both ships?",
+   "why": null,
+   "options": [
+    {
+     "v": "build",
+     "label": "Build the duel (my recommendation)"
+    },
+    {
+     "v": "wait",
+     "label": "Leave it for later"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r362-budget",
+   "short": "Choose a cap",
+   "ask": "Which ElevenLabs credit cap do you approve for Aquila?",
+   "why": "The full cap covers the audition and the selected voices’ lines. You hear the candidates first.",
+   "options": [
+    {
+     "v": "full",
+     "label": "2,346 credits for the full pass (my recommendation)"
+    },
+    {
+     "v": "audition",
+     "label": "278 credits for auditions only"
+    },
+    {
+     "v": "hold",
+     "label": "Hold spending"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r363-delta",
+   "short": "Choose Delta Tree’s voice",
+   "ask": "Which voice should Delta Tree keep?",
+   "why": "Listen for a curious explorer who trusts you enough to admit she’s scared.",
+   "options": [
+    {
+     "v": "delta-1",
+     "label": "Delta 1"
+    },
+    {
+     "v": "delta-2",
+     "label": "Delta 2"
+    },
+    {
+     "v": "delta-3",
+     "label": "Delta 3"
+    },
+    {
+     "v": "none",
+     "label": "None of these"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r363-glacier",
+   "short": "Choose Glacier Tongue’s voice",
+   "ask": "Which voice should Glacier Tongue keep?",
+   "why": "Listen for a steady companion whose concern for the crew comes through.",
+   "options": [
+    {
+     "v": "glacier-1",
+     "label": "Glacier 1"
+    },
+    {
+     "v": "glacier-2",
+     "label": "Glacier 2"
+    },
+    {
+     "v": "glacier-3",
+     "label": "Glacier 3"
+    },
+    {
+     "v": "none",
+     "label": "None of these"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r364-budget",
+   "short": "Choose the audition budget",
+   "ask": "Do you approve raising the ElevenLabs cap to 4,014 credits for the larger audition and all game dialogue? from round 362",
+   "why": "The full pass keeps 2,068 credits for two fresh readings and 38 game lines.",
+   "options": [
+    {
+     "v": "full",
+     "label": "Raise cap to 4,014 credits (my recommendation)"
+    },
+    {
+     "v": "auditions-first",
+     "label": "Keep 2,346, put auditions first"
+    },
+    {
+     "v": "hold",
+     "label": "Keep the six current voices"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r365-delta",
+   "short": "Choose Delta Tree’s voice",
+   "ask": "Which voice should Delta Tree keep? from round 363",
+   "why": "Shortlisting saves a voice for comparison. The numbered button makes your final pick.",
+   "options": [
+    {
+     "v": "delta-1",
+     "label": "Delta 1"
+    },
+    {
+     "v": "delta-2",
+     "label": "Delta 2"
+    },
+    {
+     "v": "delta-3",
+     "label": "Delta 3"
+    },
+    {
+     "v": "delta-4",
+     "label": "Delta 4"
+    },
+    {
+     "v": "delta-5",
+     "label": "Delta 5"
+    },
+    {
+     "v": "delta-6",
+     "label": "Delta 6"
+    },
+    {
+     "v": "delta-7",
+     "label": "Delta 7"
+    },
+    {
+     "v": "delta-8",
+     "label": "Delta 8"
+    },
+    {
+     "v": "delta-9",
+     "label": "Delta 9"
+    },
+    {
+     "v": "delta-10",
+     "label": "Delta 10"
+    },
+    {
+     "v": "delta-11",
+     "label": "Delta 11"
+    },
+    {
+     "v": "delta-12",
+     "label": "Delta 12"
+    },
+    {
+     "v": "delta-13",
+     "label": "Delta 13"
+    },
+    {
+     "v": "delta-14",
+     "label": "Delta 14"
+    },
+    {
+     "v": "delta-15",
+     "label": "Delta 15"
+    },
+    {
+     "v": "delta-16",
+     "label": "Delta 16"
+    },
+    {
+     "v": "delta-17",
+     "label": "Delta 17"
+    },
+    {
+     "v": "delta-18",
+     "label": "Delta 18"
+    },
+    {
+     "v": "delta-19",
+     "label": "Delta 19"
+    },
+    {
+     "v": "delta-20",
+     "label": "Delta 20"
+    },
+    {
+     "v": "delta-21",
+     "label": "Delta 21"
+    },
+    {
+     "v": "none",
+     "label": "None of these"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r365-glacier",
+   "short": "Choose Glacier Tongue’s voice",
+   "ask": "Which voice should Glacier Tongue keep? from round 363",
+   "why": "Shortlisting saves a voice for comparison. The numbered button makes your final pick.",
+   "options": [
+    {
+     "v": "glacier-1",
+     "label": "Glacier 1"
+    },
+    {
+     "v": "glacier-2",
+     "label": "Glacier 2"
+    },
+    {
+     "v": "glacier-3",
+     "label": "Glacier 3"
+    },
+    {
+     "v": "glacier-4",
+     "label": "Glacier 4"
+    },
+    {
+     "v": "glacier-5",
+     "label": "Glacier 5"
+    },
+    {
+     "v": "glacier-6",
+     "label": "Glacier 6"
+    },
+    {
+     "v": "glacier-7",
+     "label": "Glacier 7"
+    },
+    {
+     "v": "glacier-8",
+     "label": "Glacier 8"
+    },
+    {
+     "v": "glacier-9",
+     "label": "Glacier 9"
+    },
+    {
+     "v": "glacier-10",
+     "label": "Glacier 10"
+    },
+    {
+     "v": "glacier-11",
+     "label": "Glacier 11"
+    },
+    {
+     "v": "glacier-12",
+     "label": "Glacier 12"
+    },
+    {
+     "v": "glacier-13",
+     "label": "Glacier 13"
+    },
+    {
+     "v": "glacier-14",
+     "label": "Glacier 14"
+    },
+    {
+     "v": "glacier-15",
+     "label": "Glacier 15"
+    },
+    {
+     "v": "glacier-16",
+     "label": "Glacier 16"
+    },
+    {
+     "v": "glacier-17",
+     "label": "Glacier 17"
+    },
+    {
+     "v": "glacier-18",
+     "label": "Glacier 18"
+    },
+    {
+     "v": "glacier-19",
+     "label": "Glacier 19"
+    },
+    {
+     "v": "glacier-20",
+     "label": "Glacier 20"
+    },
+    {
+     "v": "glacier-21",
+     "label": "Glacier 21"
+    },
+    {
+     "v": "none",
+     "label": "None of these"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r366-delta",
+   "short": "Listen to Delta Tree",
+   "ask": "Which voice direction should Delta Tree use? from round 363",
+   "why": "Choose a speaker and its sound beside the player. A fresh cast authorizes 134 extra credits for this ship.",
+   "options": [
+    {
+     "v": "delta-11",
+     "label": "Delta 11"
+    },
+    {
+     "v": "delta-18",
+     "label": "Delta 18"
+    },
+    {
+     "v": "fresh",
+     "label": "Approve three new voices (+134 credits)"
+    },
+    {
+     "v": "refine",
+     "label": "Keep refining locally"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r366-glacier",
+   "short": "Listen to Glacier Tongue",
+   "ask": "Which voice direction should Glacier Tongue use? from round 363",
+   "why": "Choose a speaker and its sound beside the player. A fresh cast authorizes 134 extra credits for this ship.",
+   "options": [
+    {
+     "v": "glacier-20",
+     "label": "Glacier 20"
+    },
+    {
+     "v": "glacier-14",
+     "label": "Glacier 14"
+    },
+    {
+     "v": "fresh",
+     "label": "Approve three new voices (+134 credits)"
+    },
+    {
+     "v": "refine",
+     "label": "Keep refining locally"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r367-delta",
+   "short": "Listen to Delta Tree",
+   "ask": "Does Delta 5 sound like a woman in her twenties? from round 363",
+   "why": "Listen to how she says “I’m listening.”",
+   "options": [
+    {
+     "v": "delta-5-age-fit",
+     "label": "Delta 5 sounds right"
+    },
+    {
+     "v": "too-old",
+     "label": "She still sounds too old"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r367-glacier",
+   "short": "Listen to Glacier Tongue",
+   "ask": "Which Glacier voice sounds like a man in his twenties? from round 363",
+   "why": "Try the tenor first, then the more conversational voice.",
+   "options": [
+    {
+     "v": "glacier-6-age-fit",
+     "label": "Glacier 6 sounds right"
+    },
+    {
+     "v": "glacier-18-age-fit",
+     "label": "Glacier 18 sounds right"
+    },
+    {
+     "v": "too-old",
+     "label": "Both still sound too old"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r368-cast",
+   "short": "Cast the two ship voices",
+   "ask": "Should I cast Delta 5 and Glacier 6 and record their dialogue? from round 354",
+   "why": "Both fit your age direction. Hear how each carries the whole passage.",
+   "options": [
+    {
+     "v": "cast-both",
+     "label": "Cast both and record"
+    },
+    {
+     "v": "keep-looking",
+     "label": "Keep auditioning"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r378-wing",
+   "short": "Next combat test",
+   "ask": "Should I build the two-fighter test for both carriers?",
+   "why": "The first test would follow a surviving fighter home while its wingmate’s debris drifts past.",
+   "options": [
+    {
+     "v": "build",
+     "label": "Build the fighter pairs (my recommendation)"
+    },
+    {
+     "v": "wait",
+     "label": "Leave it for later"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r379-studio",
+   "short": "Two Tripo studies",
+   "ask": "May I spend up to 60 Tripo credits per fighter, 120 total, for both designs?",
+   "why": "One study per design supplies a shape to refine in Blender.",
+   "options": [
+    {
+     "v": "both",
+     "label": "Run both studies (my recommendation)"
+    },
+    {
+     "v": "revise",
+     "label": "Revise the drawings first"
+    },
+    {
+     "v": "wait",
+     "label": "Hold the models"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
+  },
+  {
+   "id": "aquila-direction-r385-build",
+   "short": "Next fighter test",
+   "ask": "Should I build this two-battle hangar test for both carriers?",
+   "why": "The same pair of berths would show a loss, a repair and the next launch.",
+   "options": [
+    {
+     "v": "build",
+     "label": "Build the hangar test (my recommendation)"
+    },
+    {
+     "v": "wait",
+     "label": "Leave it for later"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila game and website direction"
   }
  ]
 }

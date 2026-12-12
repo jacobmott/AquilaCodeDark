@@ -1,0 +1,8 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Combat damage design, round 326.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/). Last real inbox read: reports/game-direction/inbox/20261209T034150Z.json. Current damage direction came through chat.
+Jake wants the damage rules and visuals for each hit on a targeted enemy turret. Shield-stopped ammunition draws on one uniform shield. Compatible shield-bypassing guns could prioritize working enemy turrets automatically. The new Delta turret sketch shows 18 local health and three hypothetical 6-point penetrating hits. Small flashes, a detached side plate, then one turret-wide burst and a detached barrel. Only that turret stops firing.
+These numbers and visuals are proposals. Phase rounds bypass a charged shield in the game and reinforced armor can block them. Per-turret health, automatic part targeting and staged breakup remain unimplemented. No game build or launch this round. No open report question. See Docs/Plans/ShipHulls/carrier-turret-damage-study.json.
+Latest tested Windows build: .runtime/carrier-impacts-r323/package/Windows/Aquila.exe. Preserve the accepted crew, camera, hangars and turret layout. Ordinary Windows 172 was last verified at defeat, helm Hold, revision 151681, parent 151680. Preserve both journals. Recheck before an authorized ordinary launch. Launch without injected input.
+Report 8953 holds this design study. Research Console last answered on 8776. Sheet, Tripo and session Git approvals are spent. D&B stays paused.
+Do not start any of this. Read, say where things stand, then wait.

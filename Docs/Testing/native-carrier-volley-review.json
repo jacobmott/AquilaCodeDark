@@ -1,0 +1,36 @@
+{
+  "round": 318,
+  "local_date": "2026-12-08",
+  "status": "recommendation",
+  "reviewed_approval": "Docs/Testing/native-carrier-stowing-turrets-feedback.json",
+  "full_battery_run": ".runtime/carrier-stow-r316/verify-combat/20261209T011145664120Z",
+  "mount_view": {
+    "path": "Assets/ShipConcepts/carrier-stow-r316/delta-tree/windows-firing.webp",
+    "sha256": "4e1511bad13f492338c2f9e34dfb16bb8645bc9b08b141544da7a4fa2bc6855d",
+    "bytes": 124206,
+    "report_file": "r316-delta-tree-windows-firing.webp"
+  },
+  "shield_run": ".runtime/carrier-stow-r316/packaged-shield-feedback",
+  "shield_capture": {
+    "first": "shield-000.png",
+    "last": "shield-023.png",
+    "simulator_speed": 8,
+    "source_frames_sha256": "40d366aa79a0e6c1bb8d9c8afb61b7680550465d6ae1a51aa30817449ad47631",
+    "path": "reports/game-direction/media/r318-shield-hit.mp4",
+    "sha256": "43b7aa739dcfab147deaca18f0e5df74425f129f5fc9cfe8418241039d89bfce",
+    "video": {
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "24/1",
+      "duration": "1.000000",
+      "nb_read_frames": "24"
+    }
+  },
+  "inspected_sources": [
+    "native/Aquila/Source/Aquila/AquilaGunRig.cpp",
+    "native/Aquila/Source/Aquila/AquilaFlightPawn.cpp",
+    "native/Aquila/Source/Aquila/AquilaCombatVisuals.cpp"
+  ],
+  "finding": "The reviewed native turret pose responds to deployment and aim. The barrels have no per-shot recoil. The duel already renders traveling rounds and shield hits.",
+  "next_pass": "Show a brief muzzle flash and recoil on the firing barrel. Compare the twin turret burst and heavier kinetic cannon on both carriers at normal speed from the exterior observer camera."
+}

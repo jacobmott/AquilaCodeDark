@@ -1,0 +1,17 @@
+{
+  "round": 381,
+  "checked_utc": "2026-12-11T07:58:20.8292648Z",
+  "fresh_launch": true,
+  "pid": 53360,
+  "title": "Aquila (64-bit Development PCD3D_SM5) ",
+  "responding": true,
+  "visible_aquila_windows": 1,
+  "duel_log_marker": true,
+  "ordinary_revision": 151681,
+  "parent": 151680,
+  "journals_matched": true,
+  "isolated_campaign_files": 0,
+  "injected_input": false,
+  "run": ".runtime/fighter-models-r380/live/20261211T0758116146Z",
+  "build": ".runtime/fighter-models-r380/package/Windows/Aquila.exe"
+}

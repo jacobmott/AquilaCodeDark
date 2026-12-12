@@ -1,0 +1,394 @@
+{
+  "round": 320,
+  "local_date": "2026-12-08",
+  "scope": "Distinct firing effects for the plasma caster and pulse repeater on both reviewed carrier models in the Windows game.",
+  "approval": "Jake approved the round 319 recommendation in chat. His visual verdict on the finished effects is open.",
+  "effects": {
+    "palette_source": "Existing fitting-range family colors. Both carriers keep their own plated gun finishes.",
+    "plasma": {
+      "muzzle": "Single expanding ring between the forks",
+      "muzzle_seconds": 0.32,
+      "flight": "Slow spinning violet globe",
+      "firing_interval_seconds": 1.8,
+      "simulation_speed_metres_per_second": 4000
+    },
+    "repeater": {
+      "muzzle": "Three strokes converge from the three forward emitter faces",
+      "muzzle_seconds": 0.125,
+      "flight": "One fast mint dart per discharge",
+      "firing_interval_seconds": 0.55,
+      "simulation_speed_metres_per_second": 22000
+    },
+    "event_source": "Actual attack or interception, keyed by mount and original weapon type. Visual age uses the battle clock."
+  },
+  "carriers": {
+    "delta-tree": {
+      "plasma": 10,
+      "repeater": 10,
+      "twin": 20,
+      "kinetic": 20,
+      "finish": "ivory and bronze"
+    },
+    "glacier-tongue": {
+      "plasma": 10,
+      "repeater": 10,
+      "twin": 20,
+      "kinetic": 20,
+      "finish": "silver and indigo"
+    }
+  },
+  "footage": {
+    "delta": {
+      "path": "Assets/ShipConcepts/carrier-energy-r320/normal-speed/r320-delta.mp4",
+      "report_file": "r320-delta.mp4",
+      "sha256": "0a0ca158c86a858ff4cb2f216e48e2da7186681d7186054f82c6b35ee1b4b34a",
+      "bytes": 589521,
+      "video": {
+        "width": 1440,
+        "height": 810,
+        "avg_frame_rate": "24/1",
+        "duration": "4.333333",
+        "nb_read_frames": "104"
+      },
+      "source_takes": [
+        {
+          "take": "delta-plasma",
+          "captured": 52,
+          "frames": 52,
+          "first": "delta-plasma-000.png",
+          "last": "delta-plasma-051.png",
+          "first_sha256": "9e462693c63a3e096a885d90dc73b7bbd809bb0de22f7e35c6bc23abad7497ce",
+          "last_sha256": "a265cab112f39fed955d2c0232433425822afaf64ded8a1d31c3b301384ba079"
+        },
+        {
+          "take": "delta-pulse",
+          "captured": 52,
+          "frames": 52,
+          "first": "delta-pulse-000.png",
+          "last": "delta-pulse-051.png",
+          "first_sha256": "624cbb49bd73cd7d2fdf946abeaf82382bf6dd680c8f81b0ed019de9c260ce35",
+          "last_sha256": "379304409743bbdde2074629683235041bd3a0fc4629ccfcb5201ae836f55b67"
+        }
+      ]
+    },
+    "glacier": {
+      "path": "Assets/ShipConcepts/carrier-energy-r320/normal-speed/r320-glacier.mp4",
+      "report_file": "r320-glacier.mp4",
+      "sha256": "e77fcc9e49613f7a4ed5fd13f8cd3bc76ae39080bc60685d7dbe29f5d9219a0f",
+      "bytes": 866058,
+      "video": {
+        "width": 1440,
+        "height": 810,
+        "avg_frame_rate": "24/1",
+        "duration": "4.333333",
+        "nb_read_frames": "104"
+      },
+      "source_takes": [
+        {
+          "take": "glacier-plasma",
+          "captured": 52,
+          "frames": 52,
+          "first": "glacier-plasma-000.png",
+          "last": "glacier-plasma-051.png",
+          "first_sha256": "619ce2703cef4d4eca460c13dc3f5068785cafb671e31babf40d564dcffadae2",
+          "last_sha256": "c56e6d29d3d9b2bc325bd29ab4f8bf057a1ea9cbeeb076bad9a9bc67bd816660"
+        },
+        {
+          "take": "glacier-pulse",
+          "captured": 52,
+          "frames": 52,
+          "first": "glacier-pulse-000.png",
+          "last": "glacier-pulse-051.png",
+          "first_sha256": "3f351959372a0ee5035af52b6d8c48170566cfb52b3f0227b41bec2db786368e",
+          "last_sha256": "1f32be7932d6638c6de40122e2c6669060d6115a7df1b6ce46e3cb2d75bffb8d"
+        }
+      ]
+    },
+    "duel": {
+      "path": "Assets/ShipConcepts/carrier-energy-r320/normal-speed/r320-energy-duel.mp4",
+      "report_file": "r320-energy-duel.mp4",
+      "sha256": "cec48092ad36f0eb248eb2ff78ccb2b07d79de1c6835f9ca0e3636be83fed46f",
+      "bytes": 520560,
+      "video": {
+        "width": 1440,
+        "height": 810,
+        "avg_frame_rate": "24/1",
+        "duration": "10.500000",
+        "nb_read_frames": "252"
+      },
+      "source_takes": [
+        {
+          "take": "energy-duel",
+          "captured": 252,
+          "frames": 252,
+          "first": "energy-duel-000.png",
+          "last": "energy-duel-251.png",
+          "first_sha256": "e0958eacf2e8e3e9b4bcea181011413cd872966c7e6d6897f5cf07243a45cf5b",
+          "last_sha256": "b09b852f2eeb431f2bccd3d61ea47632ef6e599fd48267c0d03d3951aa429539"
+        }
+      ]
+    },
+    "fleet": {
+      "path": "Assets/ShipConcepts/carrier-energy-r320/normal-speed/r320-energy-fleet.mp4",
+      "report_file": "r320-energy-fleet.mp4",
+      "sha256": "a212c4f2b413ec8c6b78a83f47c5cee26b5a1f4453539d9ac27f38adbc6ce0ad",
+      "bytes": 874959,
+      "video": {
+        "width": 1440,
+        "height": 810,
+        "avg_frame_rate": "24/1",
+        "duration": "5.750000",
+        "nb_read_frames": "138"
+      },
+      "source_takes": [
+        {
+          "take": "energy-fleet",
+          "captured": 138,
+          "frames": 138,
+          "first": "energy-fleet-000.png",
+          "last": "energy-fleet-137.png",
+          "first_sha256": "82185263513f2b142c6afe964588e96935f78998254906a1b340a2dbbaac31f1",
+          "last_sha256": "4673aa15cc6a0adf86e14429a8663d992bf53983e485eba12b35a0c7f66c10b2"
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "path": "Assets/ShipConcepts/carrier-energy-r320/normal-speed/r320-emitters.jpg",
+    "sha256": "295e677e15993614a18b102a435c7fc044afd7beae1f9e8c89de9103add8defa",
+    "bytes": 323730,
+    "report_file": "r320-emitters.jpg",
+    "width": 1516,
+    "height": 936,
+    "sources": [
+      {
+        "path": "../../../../.runtime/carrier-energy-r320/verify-energy/20261209T030405422364Z/frames/delta-plasma-010.png",
+        "role": "Packaged game viewport",
+        "sha256": "bd21e2595fb0839d99131453174fd736ea32811dc67296a81c831babf3d58486"
+      },
+      {
+        "path": "../../../../.runtime/carrier-energy-r320/verify-energy/20261209T030405422364Z/frames/delta-pulse-033.png",
+        "role": "Packaged game viewport",
+        "sha256": "e368701bb9e83e6f76895c2dfa31be6d6216626311ad92db19809b02325ed7b5"
+      },
+      {
+        "path": "../../../../.runtime/carrier-energy-r320/verify-energy/20261209T030405422364Z/frames/glacier-plasma-008.png",
+        "role": "Packaged game viewport",
+        "sha256": "a32991620110de278ee483b6ffe9ce5543c2fc5b38dbe27d35016f10611513ab"
+      },
+      {
+        "path": "../../../../.runtime/carrier-energy-r320/verify-energy/20261209T030405422364Z/frames/glacier-pulse-033.png",
+        "role": "Packaged game viewport",
+        "sha256": "5d69922282a9da873075e61ae274150012723260d707aba7ad9eb415d17f12af"
+      }
+    ]
+  },
+  "windows": {
+    "energy": {
+      "path": ".runtime/carrier-energy-r320/verify-energy/20261209T030405422364Z",
+      "test": "Aquila.Input.CarrierVolley.Energy",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "frames": 598,
+      "measurements": [
+        "Energy delta-plasma | emitters 1 | discharges 2 | glowing frames 9",
+        "Energy glacier-pulse | emitters 3 | discharges 4 | glowing frames 12",
+        "Energy delta-pulse | emitters 3 | discharges 4 | glowing frames 12",
+        "Energy glacier-plasma | emitters 1 | discharges 2 | glowing frames 9",
+        "Volley energy-duel | frames 252 | peak stroke 0.00 | flashes 0 0 | shield hits 1 1",
+        "Volley energy-fleet | frames 138 | peak stroke 0.00 | flashes 0 0 | shield hits 1 1"
+      ]
+    },
+    "combat": {
+      "path": ".runtime/carrier-energy-r320/verify-combat/20261209T030537054847Z",
+      "test": "Aquila.Input.DuelBridge.Window",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "frames": 6,
+      "measurements": [
+        "Both carrier liveries, fixed mount centers, independent full turns and muzzle sockets checked on all 120 fittings.",
+        "Both carriers stow all 60 heads, open their original painted hatches and raise before turning.",
+        "Delta and Glacier hulls: 120 seats, 3840 rim probes, largest signed foot gap 0.036 arena units."
+      ]
+    },
+    "volley": {
+      "path": ".runtime/carrier-energy-r320/verify-volley/20261209T030551565928Z",
+      "test": "Aquila.Input.CarrierVolley.BothShips",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "frames": 441,
+      "measurements": [
+        "Volley delta-twin | frames 36 | peak stroke 8.33 | flashes 1 1 | shield hits 0 0",
+        "Volley glacier-kinetic | frames 40 | peak stroke 15.54 | flashes 1 0 | shield hits 0 0",
+        "Volley delta-kinetic | frames 40 | peak stroke 15.54 | flashes 1 0 | shield hits 0 0",
+        "Volley glacier-twin | frames 36 | peak stroke 8.33 | flashes 1 1 | shield hits 0 0",
+        "Volley crossfire | frames 151 | peak stroke 0.00 | flashes 0 0 | shield hits 1 1",
+        "Volley fleet | frames 138 | peak stroke 0.00 | flashes 0 0 | shield hits 1 1"
+      ]
+    }
+  },
+  "editor_combat": {
+    "path": ".runtime/carrier-energy-r320/rules-editor",
+    "passed": [
+      "Aquila.Combat.BothShipLoadouts",
+      "Aquila.Combat.CarrierBarrelShots",
+      "Aquila.Combat.CarrierEnergyShots",
+      "Aquila.Combat.CarrierHatchCycle",
+      "Aquila.Combat.FittedShieldGeometry",
+      "Aquila.Combat.FittingPreview",
+      "Aquila.Combat.FrameRateAndHold",
+      "Aquila.Combat.ImpactSurfacesAndDestruction",
+      "Aquila.Combat.InterceptionAfterDestruction",
+      "Aquila.Combat.LiveFitting",
+      "Aquila.Combat.MountInventoryAndInterception",
+      "Aquila.Combat.PhaseRounds",
+      "Aquila.Combat.ReserveCapacitor",
+      "Aquila.Combat.SwitchWithRoundsInFlight",
+      "Aquila.Combat.TravelAndArmor"
+    ]
+  },
+  "playback": {
+    "game_speed": 1,
+    "capture_fps": 24,
+    "playback_fps": 24,
+    "simulation_steps_per_frame": 5,
+    "simulation_hz": 120,
+    "fixed_cameras": true,
+    "isolated_exchange_first_round_from_each_carrier_reached_opposing_shield": true
+  },
+  "visibility": {
+    "method": "Decoded delivered video frames. Compared each active, stationary mount against the same quiet crop. Counted family-colored pixels inside the gap in the isolated duel.",
+    "measurements": {
+      "delta-plasma": {
+        "encoded_frame": 10,
+        "quiet_frame": 2,
+        "changed_pixels_in_family_hue": 6615,
+        "encoded_mean_abs_channel_error": 1.668
+      },
+      "delta-pulse": {
+        "encoded_frame": 85,
+        "quiet_frame": 54,
+        "changed_pixels_in_family_hue": 6673,
+        "encoded_mean_abs_channel_error": 1.583
+      },
+      "glacier-plasma": {
+        "encoded_frame": 7,
+        "quiet_frame": 2,
+        "changed_pixels_in_family_hue": 10135,
+        "encoded_mean_abs_channel_error": 1.701
+      },
+      "glacier-pulse": {
+        "encoded_frame": 85,
+        "quiet_frame": 54,
+        "changed_pixels_in_family_hue": 5570,
+        "encoded_mean_abs_channel_error": 1.758
+      },
+      "duel-gap": {
+        "encoded_frame": 184,
+        "family_colored_pixels": {
+          "plasma": 235,
+          "pulse": 73
+        }
+      }
+    },
+    "limits": "Full-battery paths can overlap. The comparison still uses a single frame per mount."
+  },
+  "production": {
+    "package": {
+      "path": ".runtime/carrier-energy-r320/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "sha256": "f1091f58cbb7b28bd368b8c1d6241cf44b9cf570263e5a5902a292df55fe7d82",
+      "bytes": 333184512
+    },
+    "game_content": {
+      "path": ".runtime/carrier-energy-r320/package/Windows/Aquila/Content/Paks/Aquila-Windows.utoc",
+      "sha256": "b903b2eb1343a7845221e8c12f8b211b680babda041fe41b26fe9305acb35334",
+      "bytes": 336555
+    },
+    "shader": {
+      "path": "native/Aquila/Shaders/M_CarrierEnergy.ush",
+      "sha256": "18b450ed4b29634a544b13518068390dc5baebb75d2878067820ed517d1fad59",
+      "bytes": 1923
+    },
+    "prepared_material": {
+      "path": "native/Aquila/Content/Foundation/M_CarrierEnergy.uasset",
+      "sha256": "a82b4176dbc5f977fd4f7d20940225916efa5306b2772ece5ab6d3128c0942cc",
+      "bytes": 12256
+    }
+  },
+  "journals": {
+    "unchanged": true,
+    "revision": 151681,
+    "parent": 151680,
+    "expedition": "defeat",
+    "helm": "Hold",
+    "tip_sha256": "f52f3ea0d9bfa957aced3415d6ce677b495ef598fa7d1020f39c4414882e303b",
+    "parent_sha256": "8dc85d4ba7e4d4adc0a19fd2e11c2d22a8ada62a42d7d6cdae5258490e9bf43f",
+    "desktop": {
+      "5369BBDE-4C9D-A499-0D35-51AFD0E018CA.json": "a1bb38ddd7e8948b47986afcb015173507c38ffa5873bcd79e8d934ea9d88086",
+      "8001696F-4678-2C18-B686-7FA40DEAA7D3.json": "039adf91378defa8403c722ffd2260b3d82351448a26c2314557e83d52fa872b",
+      "AC55FDEC-47AC-AEB5-78F6-8B998E45A5C3.json": "a9ba65631bc184c83269f33c41bd4e84562158e87e7b2bff0a40fbf8b06d16cc"
+    }
+  },
+  "local_catalog": {
+    "requests": [
+      "req_d2c335b05c154ac3bca67f1e3e148350",
+      "req_9013f7bf520144ec9cd8ce3b4c716812"
+    ],
+    "applicability": "No hits on the two weapon-name searches. Used existing in-game emitters, fitting colors, and Windows captures."
+  },
+  "report_delivery": {
+    "port": 8953,
+    "round": 320,
+    "paseo": {
+      "round": "Plasma caster and pulse repeater fire",
+      "clips": [
+        {
+          "file": "r320-delta.mp4",
+          "width": 1440,
+          "height": 810,
+          "ready": 4,
+          "rate": 1,
+          "error": 0
+        },
+        {
+          "file": "r320-glacier.mp4",
+          "width": 1440,
+          "height": 810,
+          "ready": 4,
+          "rate": 1,
+          "error": 0
+        },
+        {
+          "file": "r320-energy-duel.mp4",
+          "width": 1440,
+          "height": 810,
+          "ready": 4,
+          "rate": 1,
+          "error": 0
+        },
+        {
+          "file": "r320-energy-fleet.mp4",
+          "width": 1440,
+          "height": 810,
+          "ready": 4,
+          "rate": 1,
+          "error": 0
+        }
+      ],
+      "comparison": [
+        {
+          "width": 1516,
+          "height": 936
+        }
+      ]
+    },
+    "http_sha256_matches": true
+  },
+  "startup_check": {
+    "current_handoff_links_valid": true,
+    "existing_missing_reference": "C:/Users/jacob/Downloads/AI_Concept_Exploration_Generator.md"
+  }
+}

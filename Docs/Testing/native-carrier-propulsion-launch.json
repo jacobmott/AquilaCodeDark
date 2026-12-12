@@ -1,0 +1,20 @@
+{
+  "round": 356,
+  "launched_utc": "2026-12-10T11:11:25.1059514Z",
+  "checked_utc": "2026-12-10T11:11:29.2291809Z",
+  "mode": "Automatic moving carrier duel",
+  "entry": "Aquila Combat Simulator",
+  "pid": 6996,
+  "window_title": "Aquila (64-bit Development PCD3D_SM5) ",
+  "windows": 1,
+  "responding": true,
+  "speed": 1,
+  "native_binary_sha256": "0541ebf72e00dfb65eede7d5585101e918c2fbfd5287bfd7f763651a7408b878",
+  "duel_started": true,
+  "input_sent": false,
+  "journals_match": true,
+  "save_files": 0,
+  "expedition_revision": 151681,
+  "log": ".runtime/carrier-engine-duel-r355/simulator-player/User/Saved/Logs/Aquila.log",
+  "evidence": ".runtime/carrier-engine-duel-r355/play/20261210T1111242760932Z"
+}

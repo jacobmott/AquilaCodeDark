@@ -1,0 +1,179 @@
+{
+  "round": 337,
+  "verified_utc": "2026-12-09T10:06:53.460996+00:00",
+  "unreal": "5.8.4",
+  "runner": "scripts/ship-art-review/spatial_duel.py",
+  "desktop_shortcut": "Aquila Turret Duel",
+  "package": {
+    "path": ".runtime/carrier-impact-depth-r337/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "bytes": 333325824,
+    "sha256": "93d6832f51bddc79e9c6cdc01d60d2692a49241449e34c54a5c901a6545e3fcf"
+  },
+  "package_container": {
+    "path": ".runtime/carrier-impact-depth-r337/package/Windows/Aquila/Content/Paks/Aquila-Windows.ucas",
+    "bytes": 254489376,
+    "sha256": "66ebc87ea7d3c59841c3564fcb8f97f5557479341d3c45898a2cfbfbeaf2d81e"
+  },
+  "package_log": {
+    "path": ".runtime/carrier-impact-depth-r337/package.log",
+    "bytes": 74790,
+    "sha256": "3e730de9c66be9582949021c42f4fc5ab2e36e7962f97089f05e3b49266c95b3"
+  },
+  "material_source": {
+    "path": "native/Aquila/Shaders/M_ImpactVolume.ush",
+    "bytes": 2868,
+    "sha256": "01faf34291c0493ecc7839edcbe91b0f7edc0ce5d015b634fcd25f6071a2322f"
+  },
+  "local_generated_material": {
+    "path": "native/Aquila/Content/Foundation/M_ImpactVolume.uasset",
+    "bytes": 13469,
+    "sha256": "63be02e202e79b144a9f80b1cd465a13c24da5dc34fc8597cfe3e8ec61dab21b"
+  },
+  "baseline": "Docs/Testing/native-carrier-spatial-duel.json",
+  "change": "Replaced the camera-facing projectile flash and flat plating glow with a three-dimensional plume. Opaque scene depth limits the integration. Explosions beside the active twin use its scale, with a gradual transition across the deck.",
+  "coverage": "Shield, armor and hull contacts in the ordinary game. The separate effect for destruction of a whole ship and the isolated cutaway retain their existing art.",
+  "angles": "Each pair freezes one instant and toggles only the impact volume. Counts measure extra warm pixels in the central 640 by 360 region. Two under-hull pairs compare the opaque ship present versus hidden, with the same camera and flash.",
+  "angle_sheet": {
+    "path": "Assets/ShipConcepts/carrier-impact-depth-r337/windows/impact-angles.jpg",
+    "bytes": 328850,
+    "sha256": "3406ee3d8f5f4d262b875a12ecba14ef238b9b74064e1a7d91dea8540afd330d"
+  },
+  "before_after": {
+    "path": "Assets/ShipConcepts/carrier-impact-depth-r337/windows/deck-hit-before-after.jpg",
+    "bytes": 143633,
+    "sha256": "66c9c0340e6aa94db4e3b701dbf4ab01082cce43ba402ec5fb4a00e25ee8689d",
+    "ship": "delta",
+    "movie_frame": 179,
+    "pre_hit_frame": 166,
+    "warm_pixel_percent": {
+      "before": 96.34,
+      "current": 6.2
+    },
+    "definition": "Percentage of the full viewport where red rose by over 18 levels since the pre-hit frame and red exceeds blue by more than 25."
+  },
+  "ships": {
+    "delta": {
+      "first_hit_seconds": 7.5917,
+      "surviving_barrel_shots": 9,
+      "second_hit_seconds": 12.425,
+      "serial": 5,
+      "frozen_age_seconds": 0.0833,
+      "movie_frame": 27,
+      "deck_hit_frame": 170,
+      "deck_hit_scale": 0.122,
+      "warm_pixels_above_control": {
+        "quarter": 61078,
+        "side": 62282,
+        "above": 51651,
+        "behind-hull": 0,
+        "without-hull": 509
+      },
+      "clip": {
+        "path": "Assets/ShipConcepts/carrier-impact-depth-r337/windows/delta-duel.mp4",
+        "bytes": 959143,
+        "sha256": "f71f17168265cea4418760e05c1747e73e4dfa70fb005e7244450174b262f63c",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "duration": "7.875000",
+        "nb_frames": "189"
+      }
+    },
+    "glacier": {
+      "first_hit_seconds": 7.7,
+      "surviving_barrel_shots": 10,
+      "second_hit_seconds": 12.5333,
+      "serial": 5,
+      "frozen_age_seconds": 0.0833,
+      "movie_frame": 27,
+      "deck_hit_frame": 170,
+      "deck_hit_scale": 0.0884,
+      "warm_pixels_above_control": {
+        "quarter": 55395,
+        "side": 48938,
+        "above": 48068,
+        "behind-hull": 0,
+        "without-hull": 286
+      },
+      "clip": {
+        "path": "Assets/ShipConcepts/carrier-impact-depth-r337/windows/glacier-duel.mp4",
+        "bytes": 812711,
+        "sha256": "7469265024ab57e507f76eb50bad530cb1642b261abfacf4e7bc5ca6b5b2877d",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "duration": "7.875000",
+        "nb_frames": "189"
+      }
+    }
+  },
+  "raw_captures": ".runtime/carrier-impact-depth-r337/verify/20261209T100433365143Z/frames/angles",
+  "automation": {
+    "ordinary_duels": {
+      "path": ".runtime/carrier-impact-depth-r337/verify/20261209T100433365143Z/report/index.json",
+      "bytes": 3165,
+      "sha256": "dd313c8e0b415f2cd0be414b039d860ba39b814a8bd24068cbf1b8b8a2cf6fb8",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0
+    },
+    "pixel_checks": {
+      "path": ".runtime/carrier-impact-depth-r337/verify/20261209T100433365143Z/angle-pixels.json",
+      "bytes": 271,
+      "sha256": "45a71b5e0d928b50a6839ff089ec43f9b5dfa5a0ff93d7333200713b747df7f7"
+    },
+    "shield_armor_hull": {
+      "path": ".runtime/carrier-impact-depth-r337/verify-impacts/20261209T100529318524Z/report/index.json",
+      "bytes": 3974,
+      "sha256": "6e66fac1a338cad62f974b9ddfd93b1c14169ba0700beeb6835aa0ac53a1e60f",
+      "test": "Aquila.Input.CarrierVolley.Impacts",
+      "state": "Success",
+      "frames": 272,
+      "errors": 0,
+      "warnings": 0
+    },
+    "editor_combat": {
+      "path": ".runtime/carrier-impact-depth-r337/regressions/20261209T100325693287Z/report/index.json",
+      "bytes": 6750,
+      "sha256": "28fe6a68b61b9c57cf56c3ba84a6181c305a151991031c71af38dd821e468ddc",
+      "passed": 16,
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "journals": {
+    "before": {
+      "path": ".runtime/carrier-impact-depth-r337/verify/20261209T100433365143Z/journals-before.json",
+      "bytes": 759,
+      "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+    },
+    "after": {
+      "path": ".runtime/carrier-impact-depth-r337/verify/20261209T100433365143Z/journals-after.json",
+      "bytes": 759,
+      "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+    },
+    "unchanged": true,
+    "revision": 151681,
+    "parent": 151680,
+    "linked": true,
+    "live_tip_sha256": "f52f3ea0d9bfa957aced3415d6ce677b495ef598fa7d1020f39c4414882e303b",
+    "desktop_files": 3,
+    "isolated_campaign_writes": 0
+  },
+  "limits": "Packaged Windows renders and simulation checks. Player approval of the revised look is pending.",
+  "manual_play": {
+    "report_round": 338,
+    "launched_utc": "20261209T234205129410Z",
+    "checked_utc": "2026-12-09T23:43:04.0515269Z",
+    "window_count": 1,
+    "responding": true,
+    "opening_screen": "Ship fitting",
+    "initial_ship": "Delta Tree",
+    "start_button": "Watch turret duel",
+    "input_sent": false,
+    "window_receipt": ".runtime/carrier-impact-depth-r337/play/20261209T234205129410Z/window.json",
+    "launch_receipt": ".runtime/carrier-impact-depth-r337/play/20261209T234205129410Z/launch.json",
+    "journals_at_startup": ".runtime/carrier-impact-depth-r337/play/20261209T234205129410Z/journals-at-window-check.json",
+    "journals_matched_at_startup": true
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "round": 382,
+  "checked_utc": "2026-12-11T08:20:20.462040+00:00",
+  "routes": {
+    "Delta": {
+      "before": {
+        "gate_m": 798.8,
+        "stop_s": 10.53,
+        "queue_s": 10.53,
+        "wreck_m": 17646.3,
+        "moving_m": 13990.0
+      },
+      "after": {
+        "gate_m": 300.7,
+        "stop_s": 0.0,
+        "queue_s": 10.53,
+        "wreck_m": 531.1,
+        "moving_m": 2038.5
+      }
+    },
+    "Glacier": {
+      "before": {
+        "gate_m": 670.4,
+        "stop_s": 10.53,
+        "queue_s": 10.53,
+        "wreck_m": 14817.8,
+        "moving_m": 11854.9
+      },
+      "after": {
+        "gate_m": 300.7,
+        "stop_s": 0.0,
+        "queue_s": 10.53,
+        "wreck_m": 399.9,
+        "moving_m": 2038.5
+      }
+    }
+  },
+  "baseline": {
+    "path": ".runtime/fighter-patrol-r382/route/20261211T080438945930Z/report/index.json",
+    "test": "Aquila.Combat.FighterRoutes",
+    "state": "Fail",
+    "info": [
+      "Fighter route | Delta | farthest from gate 798.8 m | longest stop 10.53 s | gate wait 10.53 s | farthest from wreck 17646.3 m | travel near wreck 13990.0 m",
+      "Fighter route | Glacier | farthest from gate 670.4 m | longest stop 10.53 s | gate wait 10.53 s | farthest from wreck 14817.8 m | travel near wreck 11854.9 m"
+    ]
+  },
+  "tests": {
+    "windows-route": {
+      "path": ".runtime/fighter-patrol-r382/windows-route/20261211T081742336627Z/report/index.json",
+      "test": "Aquila.Combat.FighterRoutes",
+      "state": "Success",
+      "info": [
+        "Fighter route | Delta | farthest from gate 300.7 m | longest stop 0.00 s | gate wait 10.53 s | farthest from wreck 531.1 m | travel near wreck 2038.5 m",
+        "Fighter route | Glacier | farthest from gate 300.7 m | longest stop 0.00 s | gate wait 10.53 s | farthest from wreck 399.9 m | travel near wreck 2038.5 m"
+      ]
+    },
+    "windows-wing": {
+      "path": ".runtime/fighter-patrol-r382/windows-wing/20261211T081753776692Z/report/index.json",
+      "test": "Aquila.Combat.FighterWings",
+      "state": "Success",
+      "info": [
+        "Fighter wing | side 0 | fitted 1 | launched 1 | lost 0 | recovered 1 | surviving returns 1",
+        "Fighter wing | side 1 | fitted 1 | launched 1 | lost 0 | recovered 1 | surviving returns 1",
+        "Fighter wing | side 0 | fitted 2 | launched 2 | lost 1 | recovered 1 | surviving returns 1",
+        "Fighter wing | side 1 | fitted 2 | launched 2 | lost 0 | recovered 2 | surviving returns 2",
+        "Fighter wing | side 0 | fitted 10 | launched 10 | lost 6 | recovered 5 | surviving returns 4",
+        "Fighter wing | side 1 | fitted 10 | launched 10 | lost 3 | recovered 7 | surviving returns 7"
+      ]
+    },
+    "wing": {
+      "path": ".runtime/fighter-patrol-r382/wing/20261211T081711840283Z/report/index.json",
+      "test": "Aquila.Combat.FighterWings",
+      "state": "Success",
+      "info": [
+        "Fighter wing | side 0 | fitted 1 | launched 1 | lost 0 | recovered 1 | surviving returns 1",
+        "Fighter wing | side 1 | fitted 1 | launched 1 | lost 0 | recovered 1 | surviving returns 1",
+        "Fighter wing | side 0 | fitted 2 | launched 2 | lost 1 | recovered 1 | surviving returns 1",
+        "Fighter wing | side 1 | fitted 2 | launched 2 | lost 0 | recovered 2 | surviving returns 2",
+        "Fighter wing | side 0 | fitted 10 | launched 10 | lost 6 | recovered 5 | surviving returns 4",
+        "Fighter wing | side 1 | fitted 10 | launched 10 | lost 3 | recovered 7 | surviving returns 7"
+      ]
+    },
+    "stores": {
+      "path": ".runtime/fighter-patrol-r382/stores/20261211T081732090024Z/report/index.json",
+      "test": "Aquila.Combat.CarrierStores",
+      "state": "Success",
+      "info": [
+        "Carrier timing | kit 1 | disabled 130.60 | exploded 136.60",
+        "Carrier timing | kit 0 | disabled 99.17 | exploded 105.17"
+      ]
+    },
+    "endurance": {
+      "path": ".runtime/fighter-patrol-r382/endurance/20261211T081731315258Z/report/index.json",
+      "test": "Aquila.Combat.CarrierEndurance",
+      "state": "Success",
+      "info": []
+    },
+    "original-stores": {
+      "path": ".runtime/fighter-patrol-r382/original-stores/20261211T081752894259Z/report/index.json",
+      "test": "Aquila.Input.CarrierDeployables",
+      "state": "Success",
+      "info": []
+    },
+    "frames": {
+      "path": ".runtime/fighter-patrol-r382/frames/20261211T081742342229Z/report/index.json",
+      "test": "Aquila.Input.CarrierDeployables",
+      "state": "Success",
+      "info": []
+    },
+    "fitting": {
+      "path": ".runtime/fighter-patrol-r382/fitting/20261211T081807354386Z/report/index.json",
+      "test": "Aquila.Input.CarrierDefenseFitting",
+      "state": "Success",
+      "info": []
+    },
+    "surfaces": {
+      "path": ".runtime/fighter-patrol-r382/surfaces/20261211T081815827772Z/report/index.json",
+      "test": "Aquila.Combat.CarrierSurfaceStops",
+      "state": "Success",
+      "info": []
+    },
+    "barrels": {
+      "path": ".runtime/fighter-patrol-r382/barrels/20261211T081814639960Z/report/index.json",
+      "test": "Aquila.Input.SpatialTurretDuel.DirectLaunch",
+      "state": "Success",
+      "info": []
+    },
+    "fixed": {
+      "path": ".runtime/fighter-patrol-r382/fixed/20261211T081822869394Z/report/index.json",
+      "test": "Aquila.Input.ReceiverDuel.BothShips",
+      "state": "Success",
+      "info": []
+    }
+  },
+  "hud": ".runtime/fighter-patrol-r382/original-stores/20261211T081752894259Z/frames/fighter.png",
+  "hud_sha256": "b4bf781ed84bb3b3a686480d4a2f2fe139cb68b601e07c0d725aa2ea3e107ad9",
+  "procedure": "Fly from the real side gate. Delay one landing slot. In a separate duel disable one carrier with its lead outside, then observe for 100 simulated seconds.",
+  "jobs": "Lead shoots at the opposing carrier; cover intercepts opposing fighters. The next departure can lead after an earlier lead is lost.",
+  "transfer_test": "With no hostile fighters, the covering craft returned, led the next sortie and fired after the original lead was lost.",
+  "game_build": ".runtime/fighter-patrol-r382/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+  "game_sha256": "db24f199c255c5a649c85493194d838d0fb466c75bcc96a566581effe990b6ef",
+  "shortcut": ".runtime/fighter-patrol-r382/simulator-shortcut.json",
+  "before_journals": ".runtime/fighter-patrol-r382/journals-before.json",
+  "after_journals": ".runtime/fighter-patrol-r382/journals-after.json",
+  "journals_matched": true,
+  "open": "Airborne orphans stay near their drifting wreck. Campaign rescue and replacement are not implemented.",
+  "player_window": {
+    "checked_utc": "2026-12-11T08:21:38.1776253Z",
+    "fresh_launch": true,
+    "pid": 11112,
+    "title": "Aquila (64-bit Development PCD3D_SM5) ",
+    "responding": true,
+    "visible_aquila_windows": 1,
+    "duel_log_marker": true,
+    "isolated_player": true,
+    "injected_input": false,
+    "journals_matched": true,
+    "ordinary_revision": 151681,
+    "parent": 151680
+  }
+}

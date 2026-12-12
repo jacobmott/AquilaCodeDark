@@ -3,6 +3,7 @@
 #include "Misc/AutomationTest.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
+#include "AquilaCombatTestView.h"
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAquilaFittingPreviewTest, "Aquila.Combat.FittingPreview",
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FAquilaFittingPreviewTest::RunTest(const FString&)
@@ -17,11 +18,12 @@ bool FAquilaFittingPreviewTest::RunTest(const FString&)
         const bool bPierces = bPlasma || Ammo == EAquilaAmmo::Piercing;
         int32 ShieldHits = 0;
         uint64 Seen = 0;
-        bool bFlew = false, bCrossed = false, bBlocked = false, bHurt = false, bCountered = false;
+        bool bFlew = false, bCrossed = false, bPassage = false, bBlocked = false, bHurt = false, bCountered = false;
         for (int32 Frame=0; Frame<2400 && D.Pass==1; ++Frame)
         {
             D.Advance(1./120);
             if (D.Pass != 1) break;
+            bPassage |= D.PhasePassAge==0. && D.Range.EnemyShield==D.ShieldCapacity;
             for (const auto& R : D.Range.Rounds)
             {
                 if (R.bEnemy) continue;
@@ -40,7 +42,7 @@ bool FAquilaFittingPreviewTest::RunTest(const FString&)
             bCountered |= D.Range.DuelStats->Shots[0].Intercepted > 0;
         }
         if (!TestTrue(FString::Printf(TEXT("%s payload %d, chip %d follows both layers and loops"),Model.Name,int32(Ammo),bChip),
-            bFlew && bCrossed==bPhase && ShieldHits==(bPhase ? 0 : 2) && bBlocked==!bPierces && bHurt==bPierces &&
+            bFlew && bCrossed==bPhase && bPassage==bPhase && ShieldHits==(bPhase ? 0 : 2) && bBlocked==!bPierces && bHurt==bPierces &&
             bCountered==bChip && D.Pass==2 && D.Range.EnemyShield==D.ShieldCapacity && D.Range.EnemyHull==D.HullCapacity &&
             D.DescriptionAge > 1.)) return false;
     }
@@ -134,6 +136,7 @@ bool FAquilaPhaseTest::RunTest(const FString&)
         C.BeginDuel(Fit);
         C.Order = EAquilaOrder::Hold;
         C.Guns[bEnemy].Clock[0] = 0;
+        AquilaCombatTestView::FaceOpenSky(C,bEnemy,Shooter.Rack->Stock[0].Mount);
         C.FireBattery(bEnemy, FVector::ZeroVector, 35000, 1./120);
         if (!TestEqual(TEXT("One fitted turret fired"), C.Rounds.Num(), 1)) return false;
         auto& Shot = C.Rounds[0];
@@ -146,7 +149,10 @@ bool FAquilaPhaseTest::RunTest(const FString&)
         for (auto& Side : C.Guns) for (double& Clock : Side.Clock) Clock = 30;
         const double& Shield = bEnemy ? C.Shield : C.EnemyShield;
         const double& Hull = bEnemy ? C.Hull : C.EnemyHull;
-        C.Advance(.08);
+        FAquilaPhasePaths Paths;
+        C.Advance(.08, &Paths);
+        TestTrue(TEXT("A powered phase passage has a traveled segment independent of damage"),
+            Paths.Num() == 1 && Paths.CreateConstIterator().Value().bTargetEnemy == !bEnemy && !Paths.CreateConstIterator().Value().bStopped);
         TestTrue(TEXT("No impact or shield cost at the outside surface"), C.Rounds.Num() == 1 && C.Impacts.IsEmpty() && Shield == 100 && Hull == 100);
         for (int32 Frame = 0; Frame < 5; ++Frame) C.Advance(.2);
         TestTrue(TEXT("A hull graze clears the shield without a hit"), C.Rounds.IsEmpty() && C.DuelStats->Shots[bEnemy].Misses == int32(bGraze));
@@ -168,9 +174,33 @@ bool FAquilaPhaseTest::RunTest(const FString&)
     FAquilaCampaign C;
     C.BeginDuel(Fit);
     C.Guns[0].Clock[0] = 0;
+    AquilaCombatTestView::FaceOpenSky(C,false,Fit.Resolute.Rack->Stock[0].Mount);
     C.FireBattery(false, FVector::ZeroVector, 35000, .01);
     if (!TestEqual(TEXT("Plasma mount fires"), C.Rounds.Num(), 1)) return false;
     TestTrue(TEXT("A fixed plasma payload still hits the shield"), C.Rounds[0].HitsShield(100));
+    for (auto Payload : {EAquilaAmmo::Standard, EAquilaAmmo::Piercing, EAquilaAmmo::Phase})
+    for (bool Powered : {false, true})
+    {
+        FAquilaCampaign Probe;
+        Probe.BeginDuel(FAquilaDuelLoadout());
+        Probe.Order = EAquilaOrder::Hold;
+        Probe.EnemyShield = Powered ? 100. : 0.;
+        auto& Shot = Probe.Rounds.AddDefaulted_GetRef();
+        Shot.Ammo = Payload;
+        Shot.Position = Probe.EnemyPosition + FVector(0,0,4000.);
+        Shot.Velocity = FVector(0,0,-20000.);
+        FAquilaPhasePaths Traveled;
+        Probe.Advance(.15, &Traveled);
+        const bool ShouldPass = Powered && Payload == EAquilaAmmo::Phase;
+        TestEqual(TEXT("Only a phase round crossing a powered field supplies a passage path"), Traveled.Num(), int32(ShouldPass));
+        if (ShouldPass && Traveled.Num())
+        {
+            const auto& Path = Traveled.CreateConstIterator().Value();
+            TestTrue(TEXT("A single update retains both surfaces and stops the trace at the hull"),
+                Path.bStopped && Path.Start.Z > Probe.ShieldRadius * AquilaHulls::DuelScale &&
+                FMath::IsNearlyEqual(Path.End.Z, Probe.HullRadius * AquilaHulls::DuelScale, .01) && Probe.EnemyShield == 100.);
+        }
+    }
     FAquilaCampaign Journal;
     Journal.StartPractice();
     Journal.RevisionId = FGuid::NewGuid().ToString();
@@ -204,11 +234,13 @@ bool FAquilaLastVolleyTest::RunTest(const FString&)
         FAquilaCampaign C;
         C.BeginDuel(Fit);
         C.Order = EAquilaOrder::Hold;
+        AquilaCombatTestView::FaceOpenSky(C,bEnemy,6);
         const FVector Axis = bEnemy ? -C.DuelStats->Axis : C.DuelStats->Axis;
         const FVector Center = bEnemy ? C.EnemyPosition : C.ShipPosition;
         auto& Target = bEnemy ? C.ShipPosition : C.EnemyPosition;
         if (bDistant) Target = Center + Axis * 90000;
         auto& TargetHull = bEnemy ? C.Hull : C.EnemyHull;
+        C.Guns[bEnemy].Deployment=1.; // This fixture starts during the final volley.
         TargetHull = 1;
         (bEnemy ? C.Shield : C.EnemyShield) = 0;
         for (double& Clock : C.Guns[bEnemy].Clock) Clock = Cooldown;

@@ -7,8 +7,6 @@
 namespace
 {
 constexpr double ManeuverDuration=2.5;
-// Peregrine is 64 m across the wings, 68 m long and 16 m tall with its ramp stowed.
-const FVector HullExtent(3200.,3400.,800.);
 }
 
 FCollisionQueryParams AAquilaBoardingBay::FlightQuery(const USceneComponent* IgnoreCraft) const
@@ -38,18 +36,21 @@ void AAquilaBoardingBay::ResetHangar()
 
 void AAquilaBoardingBay::PoseShuttle(double Ramp)
 {
-    const FRotator Facing(0,CraftYaw,0);
-    ShuttleFrame->SetRelativeLocationAndRotation(Craft*100.-Facing.RotateVector(FVector(0,6100,0)),Facing);
+    ShuttleFrame->SetRelativeTransform(ShuttlePoseAt(Craft));
     ShuttleRamp->SetRelativeLocation(FVector(0,1200,220)*(1.-Ramp));
 }
 
 bool AAquilaBoardingBay::MoveShuttle(FVector Destination)
 {
     if (Destination.Equals(Craft,.00001)) return true;
-    const FQuat Facing=FRotator(0,CraftYaw,0).Quaternion();
-    const FVector Center(0,0,806.);
+    const FTransform Pose=ShuttlePoseAt(Craft);
+    // The passenger cabin reaches 17.92 m. Keep the same lower clearance on both variants.
+    const FVector HullExtent(3200.,3400.,bAutomaticFlight ? 900. : 800.);
+    const FVector LocalCenter(0,6100,HullExtent.Z+6.);
+    const FVector Center=Pose.TransformPosition(LocalCenter);
+    const FVector End=ShuttlePoseAt(Destination).TransformPosition(LocalCenter);
     FHitResult Hit;
-    const bool Blocked=GetWorld()->SweepSingleByChannel(Hit,Craft*100.+Center,Destination*100.+Center,Facing,
+    const bool Blocked=GetWorld()->SweepSingleByChannel(Hit,Center,End,Pose.GetRotation(),
         ECC_Visibility,FCollisionShape::MakeBox(HullExtent),FlightQuery());
     const double Fraction=Blocked ? FMath::Max(0.,static_cast<double>(Hit.Time)-.015) : 1.;
     Craft=FMath::Lerp(Craft,Destination,Fraction);

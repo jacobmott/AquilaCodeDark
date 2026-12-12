@@ -1,0 +1,8 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Carrier energy firing, round 320.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/). Last real inbox read: reports/game-direction/inbox/20261208T005146Z.json. Later direction came through chat.
+Jake approved distinct effects for the plasma caster and pulse repeater. Both carriers now fire slow violet globes and fast mint bolts. Twin and kinetic barrel effects also passed again. Round 320 includes four normal-speed Windows clips and a still comparing all four energy mounts. Both opening rounds in the isolated exchange reached the opposite shields. Jake has not reviewed this completed pass.
+The isolated launcher selects .runtime/carrier-energy-r320/package/Windows/Aquila.exe. Source, media and package stay local. See Docs/Testing/native-carrier-energy-firing.json for the game and editor checks. The free-flight model pages keep their approved deck and hatch study.
+Keep the accepted turret layout, crew, internal hangars and observer controls. The ordinary expedition stayed closed. Last verified defeat, helm Hold, revision 151681, parent 151680. Preserve both journals. Recheck before an authorized ordinary launch. Launch without injected input.
+Report 8953 holds the firing review. Research Console last answered on 8776. Sheet, Tripo and session Git approvals are spent. D&B stays paused.
+Do not start any of this. Read, say where things stand, then wait.

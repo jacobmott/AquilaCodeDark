@@ -55,10 +55,23 @@ void AAquilaFlightPawn::LoadTurretModels(UMaterialInterface* Glow)
     const FLinearColor PlatingTints[]={{1.06f,1.02f,.97f},{.56f,.66f,.78f},{.57f,.27f,.91f},{.42f,.46f,.49f}};
     for (int Side=0; Side<2; ++Side)
     {
+        const bool bGlacier=Side!=0;
+        auto* Hull=AquilaHulls::LoadMesh(bGlacier);
+        const bool bReviewed=AquilaHulls::Layout(bGlacier).bReviewed;
         for (int I=0; I<UE_ARRAY_COUNT(PlatingTints); ++I)
         {
-            auto* Stock=AquilaHulls::Surface(Side!=0,I==int32(EAquilaArmor::BareHull) ? TEXT("Hardware") : TEXT("Armor"));
-            ShipPlating[Side*4+I]=Finish(Stock,PlatingTints[I]);
+            auto* Stock=bReviewed ? Hull->GetMaterial(Hull->GetMaterialIndex(TEXT("Armor"))) :
+                AquilaHulls::Surface(bGlacier,I==int32(EAquilaArmor::BareHull) ? TEXT("Hardware") : TEXT("Armor"));
+            auto* Material=Finish(Stock,PlatingTints[I]);
+            if (bReviewed)
+            {
+                FLinearColor Authored=FLinearColor::White;
+                Stock->GetVectorParameterValue(TEXT("BaseColorFactor"),Authored);
+                const int32 StartingArmor=int32(bGlacier ? EAquilaArmor::Reinforced : EAquilaArmor::Light);
+                const FLinearColor Tint=I==StartingArmor ? FLinearColor::White : PlatingTints[I];
+                Material->SetVectorParameterValue(TEXT("BaseColorFactor"),Authored*Tint);
+            }
+            ShipPlating[Side*4+I]=Material;
         }
     }
     for (const auto& Model : AquilaDefenses::Models)
@@ -129,7 +142,6 @@ void AAquilaFlightPawn::FitDefenseModels(int32 Side, const FAquilaShipLoadout& F
         auto* Model = DefenseModel(Root, Type, Side!=0);
         Model->ComponentTags.Add(TEXT("FittedDefense"));
         Model->SetRelativeTransform(FTransform(Seat.GetRotation(),Seat.TransformPosition(FVector(0,0,-1.)),FVector(.30)));
-        HullParts[Side].Add(Model->GetStaticMesh()->GetBoundingBox().TransformBy(Model->GetRelativeTransform()));
         return Model;
     };
     if (Plate) Mount(Plate.GetValue(),Layout.Armor);

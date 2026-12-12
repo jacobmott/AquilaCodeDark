@@ -1,0 +1,10 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Peregrine pivot and cabin windows, round 295.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/).
+Last genuine inbox read was reports/game-direction/inbox/20261208T005146Z.json. Jake requested the pivot and cabin fixes in chat.
+The camera orbits the selected shuttle's fuselage. The raised cabin has a backless seat and four clear windows. Press V from the seat to orbit. G detaches. The trial crosses both poles. Jake liked that rotation. The standard upright setting and the choice of default remain separate.
+Both carriers passed packaged upright and full orbit checks, automatic passenger flights and manual docking. See Docs/Testing/native-shuttle-focus-cabin.json. Jake has not evaluated the corrected build yet.
+The Glacier Tongue shuttle review was visible and responding at its last check. Check the process before launching again. Both real journals matched. Use separate saves and no injected input. Glacier 269 and Delta 270 stay accepted.
+The regular Windows 172 expedition awaits separate review. Last verified defeat, helm Hold, revision 151681, parent 151680. Recheck the save before an authorized launch. The on-foot orbit remains a proposal.
+Rounds 288 through 295 stay local. Git, sheet and Tripo approvals are spent. D&B stays paused.
+Do not start any of this. Read, say where things stand, then wait.

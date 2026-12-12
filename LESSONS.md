@@ -1,5 +1,221 @@
 # Lessons
 
+## 2026-12-12 [M] Check fighter counters against the same run’s contacts
+
+An early editor test counted seven shots per side yet recorded 237 and 240 carrier hits. After rebuilding, each fighter recorded 120 shots. The contact totals stayed the same. Before tuning a flight test, compare the individual counts with the whole encounter. Rebuild with stable sources if the counts cannot agree. Check the packaged result separately. [Editor comparison and Windows run](Docs/Testing/native-carrier-fighter-swarm.json).
+
+## 2026-12-11 [M] Measure both fighter heading and actual travel direction
+
+Watching a turning fighter tests two motions. A smoothly turning model can still change its flight path sharply. In the stock duel, sample successive positions and orientations at the same frame rate. Count the opposing carrier quarters each fighter visits, gun contacts and hull crossings. [Packaged flight checks](Docs/Testing/native-carrier-fighter-swarm.json).
+
+## 2026-12-11 [M] Measure fighter movement against its moving carrier
+
+A fighter looked airborne while staying at one point relative to the hangar for 10.53 seconds. Track progress in gate coordinates during a delayed landing. After carrier loss, measure distance from the drifting wreck center. In separate 100-second tests, the former routes took Delta’s survivor 17.65 km away and Glacier’s 14.82 km away. [Flight comparisons](Docs/Testing/native-carrier-fighter-routes.json).
+
+## 2026-12-11 [J] A carrier wing grows one fighter at a time
+
+Jake wants one or two starting fighters, with room for about ten. Each fighter needs its own shield and damage. Carry its parent ship’s design through the drawings, Studio study and editable Blender model. The simulator starts with two. Campaign acquisition remains open. [Owner direction](reports/game-direction/DECISIONS.md#rounds-379380-give-each-carrier-its-own-fighter-design).
+
+## 2026-12-11 [M] Inspect the wreck after the explosion clears
+
+The former carrier flash ended after 2.45 seconds. The new Windows captures follow the same seven painted pieces through the flash and into the drift. Over the first thirteen seconds, the gap between the prow and one drive more than doubled on both ships. Check another view after the longest fire has died. At 65 seconds both carriers still had seven moving sections. [Wreckage checks and late views](Docs/Testing/native-carrier-wreckage.json).
+
+## 2026-12-11 [M] Test carrier hits outside the old center sphere and during the last call
+
+Twelve live bow and stern shots and four shots at a dying hull missed on the old build. All 16 stopped at the expected surface after the fix. Four parallel shots beside the hull still missed. Speed each shot across both hull faces within one tick, then check the near-face impact position. A centerline test near the selected turret had missed both regressions. [Test record](Docs/Testing/native-carrier-surface-breakup.json).
+
+## 2026-12-10 [M] Test a dying core from the other ship’s channel
+
+The two final transmissions last 2.26 and 1.70 seconds. Each completed before its carrier exploded, six simulation seconds after a lethal hit. The packaged test listened to the survivor’s channel and captured the dying carrier’s cast audio. That check catches misrouted calls that a subtitle or a tuned-channel test would miss. [Windows playtest](Docs/Testing/native-carrier-deployables.json).
+
+## 2026-12-10 [M] Time a conversation inside the running carrier duel
+
+The previous moving duel ended after 34.97 seconds even though a paused intercom check could play every line. Use the same stock fittings, normal simulation speed and time to first defeat for a pacing comparison. Check whether both ships finish their replies while impacts continue. [Carrier endurance checks](Docs/Testing/native-carrier-endurance.json).
+
+## 2026-12-10 [M] Look up a ship’s recording by speaker and caption
+
+Ten helm captions occur on both ships. During packaged play, both explained the same turn with identical words. Their audio differed, and each sample matched that speaker’s master. Compare the PCM handed to the playing component with the master for the tuned ship and exact caption. [Packaged comparison](Docs/Testing/native-carrier-cast-intercom.json) · [Checked recording library](Docs/Testing/carrier-voice-recordings.json).
+
+## 2026-12-10 [M] Compare the same phrase at the same volume
+
+Each revised ship voice has an untreated copy with the same two phrases, pause and loudness target. The four encoded short pairs differ by at most 0.07 LUFS. The full passage remains playable to check whether the voice also carries a longer exchange. [Audio comparisons and measurements](Docs/Testing/carrier-voice-ethereal-audition.json).
+
+## 2026-12-10 [M] Count a voice design once for all three auditions
+
+Each ElevenLabs design returned three distinct recordings. Neither response reported a debit. The runner counted the 139-character passage once per design. Keep that estimate against the casting cap until a provider charge is known. [Two design receipts and audio checks](Docs/Testing/carrier-voice-auditions.json).
+
+## 2026-12-10 [M] Walk the core before judging it from the doorway
+
+Delta’s lower bridge shell reached 16.35 metres below the command deck. Her first core room rendered correctly inside it, but its solid underside blocked a walking crew member. Lowering the core floor to 23 metres cleared the whole room. The same walking check passed on both ships. [Core room movement and views](Docs/Testing/native-carrier-intercom.json).
+
+## 2026-12-10 [M] Keep the same hit when comparing helm reactions
+
+A casing hit produced opposite orders in one live encounter. The defender turned its damaged bow away. The opponent circled toward the same fitting and could switch to clearing its gun. Releasing both helms after the hit preserved the breach and the rounds already in flight. The original fixed test can therefore show the cause and the moving duel can show the response. [Windows encounters on both carriers](Docs/Testing/native-carrier-combat-helm.json).
+
+## 2026-12-10 [M] Test engine cutoff while the hull is turning
+
+Delta coasted 3,162 metres in four seconds after losing thrust. Its speed and turn rate held while Glacier changed course. Every outlet’s visible plume matched its delivered thrust. Also project both hulls into the opening viewport. Centering the gap alone clipped both sterns in the first wide shot. [Windows measurements and three views](Docs/Testing/native-carrier-propulsion.json).
+
+## 2026-12-10 [M] Check both barrels after a casing hit
+
+Delta’s first casing test broke one barrel before a later shot opened the housing. Tracking the last shot from each barrel caught the extra hit. An empty part of the same housing gave a clean comparison while the nearby twin fired in both exchanges. [Paired firing records](Docs/Testing/native-carrier-turret-power.json).
+
+## 2026-12-10 [J] Show what took the hit
+
+Jake approved blue-white for a shield stop, hot orange for a hull strike and a thin cyan ring for phase passage. The shield wave follows its surface. Sparks and pieces of plating fly outward after metal takes damage. [Owner direction](reports/game-direction/DECISIONS.md#round-350-distinguishes-a-stopped-round-from-a-hull-strike).
+
+## 2026-12-10 [J] Carrier shields follow the hull
+
+Jake retired the oval shield on both carriers. Check the player’s desktop launch and Replay duel, including a whole-ship view. A separate mesh test missed the override in the real duel. [Owner direction](reports/game-direction/DECISIONS.md#round-348-restores-conforming-shields).
+
+## 2026-12-10 [J] Show a shield reacting to a round that passes through
+
+Jake wants the observer to see where a phase round crosses a live shield. Keep the round visible through that point. Reserve impact fire and damage for contact with the ship. [Owner direction](reports/game-direction/DECISIONS.md#round-347-makes-a-phase-rounds-shield-crossing-visible).
+
+## 2026-12-10 [M] Check both ends of a shot against the ship models
+
+The old turret duel could register a hit on the other carrier even when the first gun aimed through its own deck. The two outlets on one twin can also fall on opposite sides of a deck edge. Test each outlet on the firing carrier, then follow the released round to its first contact on the other ship. [Carrier sightlines](Docs/Testing/native-carrier-sightlines.json).
+
+## 2026-12-10 [M] Separate the flame from the glow on torn metal
+
+The hot rim and the flame share nearly the same color. Freeze one impact between shots. Hide the vent in one capture and the rim emission in another. On both carriers, the later view kept gray smoke and orange metal after the flame faded. The same comparison isolated blue-white arcs from the smoke around a breached power unit. [Matched Windows views](Docs/Testing/native-carrier-damage-effects.json).
+
+## 2026-12-09 [M] Check the broken surface between volleys
+
+A silent muzzle can still sit behind a fresh incoming flash. Capture the damage after nearby impact effects expire. A low view across the two barrel mouths then shows the intact ring beside the ragged opening. Test the empty tip position and the remaining stump separately. [Both carriers in the Windows duel](Docs/Testing/native-carrier-barrel-fracture.json).
+
+## 2026-12-09 [M] Freeze the same impact when checking it from different angles
+
+Orbiting one frozen hit on each carrier exposed the plume’s changing outline. Hiding only its volume kept the sparks and damaged gun as controls. The underside of an unlit hull can be black. Removing the hull from the same view revealed the hidden flash and confirmed which surface blocked it. The later shot on nearby plating also needs inspection. That was where the original square filled the view. [Windows replays and matched frames](Docs/Testing/native-carrier-impact-depth.json).
+
+## 2026-12-09 [M] Test the gap between the firing barrels
+
+Two close paths hit opposite barrels on each carrier. A path between them hit neither. Casting from beneath the ship hit the deck first. The duel uses the same turn, tilt and recoil transforms for contact and drawing. Its impact flash stays at the measured intersection. [Packaged tests and footage](Docs/Testing/native-carrier-spatial-duel.json).
+
+## 2026-12-09 [M] Register an energy fitting at its visible lens
+
+Tripo’s plasma studies faced a different direction from the turrets generated using three orthographic views. Measuring the shape of the opening and checking its colored lens put the emitter at the visible glass. The three pulse ports also need their own positions on a curved face. [Turret references](Docs/Plans/ShipHulls/carrier-turret-art-sources.json).
+
+## 2026-12-09 [M] Count the rounds still aboard when a turret stops
+
+Delta’s interrupted feed left both barrels empty after two shots. Restoring the feed let the gun reload and score hits again. In separate spill and ignition tests, two rounds left the gun and all 12 reserve rounds stayed in the magazine. [Packaged Windows trial](Docs/Testing/native-carrier-turret-trial.json).
+
+## 2026-12-08 [J] Automated turrets draw rounds from the ship
+
+Jake wants a shipboard ammunition room with a modeled feed to the gun. Keep track of where the rounds are so a spill at one turret reflects the ammunition present there. [Owner direction](reports/game-direction/DECISIONS.md#round-331-feeds-automated-turrets-from-a-shipboard-magazine).
+
+## 2026-12-08 [J] A hole in the shell can expose a working part
+
+Jake wants the visible turret interior to match what a shot can reach. A breach can reveal intact equipment. If the shot strikes a part, its physical damage and lost function should agree. [Owner direction](reports/game-direction/DECISIONS.md#round-329-puts-hittable-parts-inside-the-shell).
+
+## 2026-12-08 [J] A turret can fail one part at a time
+
+For a twin gun, track power, ammunition and each barrel. A lost barrel can leave its twin firing, and an intact gun can fall silent. Let the observer see the cause. [Owner direction](reports/game-direction/DECISIONS.md#round-328-makes-turret-damage-depend-on-which-part-fails).
+
+## 2026-12-08 [J] Make damage readable on the weapon itself
+
+Jake wants a player to see a gun deteriorate and recognize the wreck after the explosion clears. Keep any internal damage values hidden. Lasting holes, broken metal and barrels that visibly fail communicate condition from the observer’s seat. [Owner clarification](reports/game-direction/DECISIONS.md#round-327-keeps-damage-tracking-hidden).
+
+## 2026-12-08 [J] Describe each hit on a turret
+
+Jake wants to judge the number of shots a turret survives alongside the flash, visible wear, loose parts and final explosion. Show what a working gun looks like as it takes damage and when it stops returning fire. [Owner direction](reports/game-direction/DECISIONS.md#round-326-defines-the-turret-damage-question).
+
+## 2026-12-08 [J] Let each gun aim for what its round can reach
+
+One battery can keep firing at a uniform shield while another targets a particular turret through it. Jake wants the impact to show both the ammunition’s character and the damage it caused at the surface it reached. [Owner direction](reports/game-direction/DECISIONS.md#round-325-ties-aim-and-hit-effects-to-ammunition).
+
+## 2026-12-08 [M] Concentrated fire comes from the aim point
+
+Both carriers direct offensive rounds toward the opponent’s center. The kinetic cannon leads a moving target. The recorded local contact drives the impact effect, while armor and hull damage apply shipwide. Moving the effect alone would put the flash somewhere other than the strike. [Native targeting review](Docs/Testing/native-carrier-targeting-review.json).
+
+## 2026-12-08 [J] Show the force at the barrel and the strike
+
+Jake wants stronger recoil and muzzle blasts on both carriers. On a shield hit, keep the blue ripple dim and put the fire at the point of contact. [Owner’s report reply](reports/game-direction/inbox/20261209T034150Z.json).
+
+## 2026-12-08 [J] Keep both energy weapon effects
+
+Jake accepted the slow violet plasma globe and the fast mint pulse bolt on both carriers. The repeater’s three emitters light together for each bolt. [Chat approval](Docs/Testing/native-carrier-energy-firing-feedback.json).
+
+## 2026-12-08 [M] Check the encoded flashes against a quiet deck
+
+The stationary Windows close-ups captured two caster shots and four repeater shots per ship. The repeater lit three emitter faces per discharge. Each encoded close-up had more than 5,500 new pixels in the weapon’s color against the same quiet deck. A wide frame also retained both colors in the open gap. [Frames, crops and measurements](Docs/Testing/native-carrier-energy-firing.json).
+
+## 2026-12-08 [M] Check firing effects at both observer distances
+
+The first close capture showed a scaled projectile covering the muzzle. Shortening the tracer near the observer exposed the individual flashes. The tracer tip stays on its flight path, with the tail behind it. Both first shots in the fixed wide view reached the opposite shields. At 24 frames per second, the twin and heavy barrels reached strokes of 8.33 and 15.54 local mesh units. [Normal-speed firing captures](Docs/Testing/native-carrier-firing.json).
+
+## 2026-12-08 [M] Restore the original plating across a moving hatch
+
+Keep the painted triangles removed from the deck cut. Carry their texture coordinates and tangent frames into each fitted hatch, then bind the original hull materials in the game. Across the two close-ups, the average absolute change from the clean hull stayed below one RGB level on a 0–255 scale. [Surface and render comparisons](Docs/Testing/native-carrier-stowing-turrets.json).
+
+## 2026-12-08 [M] Fit flush turret hinges to the deck beneath each pair
+
+Taking off the moving column leaves collars built into the previous hull. Use the clean deck and sample the surface on both sides of each station. Proof the fixed hinge against hull triangles throughout its full turn. On these carriers, all four interchangeable heads clear the deck and neighboring guns. Flat covers take their color from the local plating. [Fit measurements and paired views](Docs/Testing/native-carrier-flush-turrets.json).
+
+## 2026-12-08 [M] Check moving fittings between their starting poses
+
+A rack that cleared with fixed guns developed head and axle overlaps once neighboring mounts could turn. Fit the rotating assembly inside its measured deck space while keeping the foot and lift stroke. Reopening both scenes and checking both clips found zero head overlaps across 8,200 neighboring-mesh comparisons. Then check the height of level barrels against the paired gun. Differing deck elevations needed extra lift on 30 mounts. [Articulation and sweep measurements](Docs/Testing/native-carrier-articulation.json).
+
+## 2026-12-08 [M] Check the deck rim around a recessed turret
+
+All 120 original turret feet touched their plates, yet the surrounding deck still hid some barrels. Compare the mounting height with the nearest rim and nearby exposed guns. The 76 round supports seat on their own pocket floors. Local rim checks at the lowest barrel height found 6,267 blocked directions before the lift and zero afterward. [Reopened models and local measurements](Docs/Testing/native-carrier-turret-columns.json).
+
+## 2026-12-08 [M] Match the turret tops across an uneven deck
+
+Mirroring a mount’s horizontal coordinates alone left paired turrets at different elevations. On both carriers, independently measuring each collar’s lower edge let all 30 pairs share matching upper faces and headings. Checking the full gun body caught constraints outside the circular foot. [Editable model and Windows measurements](Docs/Testing/native-carrier-batteries.json).
+
+## 2026-12-08 [M] Check the gun body as well as the mounting ring
+
+Six proposed seats supported the circular foot but let part of a gun touch nearby art. Check the actual meshes of all four fittings against the full hull. Check neighboring fitted guns too. On Delta, a correctly seated turret also disappeared behind a landing mast from the original review angle. The plated rim kept it visible. [Multi-angle and packaged checks](Docs/Testing/native-carrier-combat-mounts.json).
+
+## 2026-12-08 [M] Advance crew movement before switching camera views
+
+Camera modes can return early from a pawn tick. Update the crew route and physical airlock crossing first. In both packaged hangars, the character reached the same post while an attached camera held its heading or a free camera held its position. [Carrier route tests](Docs/Testing/native-automatic-crew-walk.json).
+
+## 2026-12-08 [M] Check the direction of mouse turns
+
+The first walking-camera test passed a reversed mouse because it only checked whether the view moved. Send equal left and right movements, then equal up and down movements. Check each signed change in heading or pitch. Each pair should restore the same view around the stationary character. [Windows walking test](Docs/Testing/native-walking-mouse-axes.json).
+
+## 2026-12-07 [M] Trace the passenger camera against the whole carrier
+
+The prior turn test passed against the main hull while a normal passenger orbit still crossed outer plating. Trace camera-manager positions during departure, sampling and return. Check every visible mesh, four near-plane corners and the paths between frames. Include level, vertical and diagonal turns and check that following a departing shuttle recovers its zoom. [Same-input comparison on both carriers](Docs/Testing/native-carrier-passenger-clearance.json).
+
+## 2026-12-07 [M] Test the path of a turn beside a moving ship
+
+Two clear camera positions can sit on opposite sides of the same hull. The previous camera changed radius during a turn to reach the second position. Exercise a real departure, hold the turn into contact, reverse, then widen the orbit with the wheel. Compare both the displayed eye and the path between frames with the original hull. Glacier exposed a wheel step that began and ended outside yet crossed the pressure shell twice. [Moving departure checks](Docs/Testing/native-carrier-orbit-stop.json).
+
+## 2026-12-07 [M] Test orbit positions inside the carrier body
+
+A camera sphere can fit entirely between the faces of a large triangle hull. A surface check alone then calls the position clear. Verify the rendered eye against the authored pressure hull and the flight-deck opening during rotation. Include a clear eye beyond the carrier to protect the player’s chosen zoom. [Packaged comparison](Docs/Testing/native-carrier-orbit-clearance.json).
+
+## 2026-12-07 [J] Peregrine’s outside orbit can cross both poles
+
+Jake chose continuous vertical rotation for the shuttle’s outside view. C gives the player a level stern view at the same distance. Verify the first V press after a fresh passenger launch on each carrier. [Default launch checks](Docs/Testing/native-default-shuttle-orbit.json).
+
+## 2026-12-07 [J] Foreground objects can pass in front of the shuttle
+
+Jake wants a clear camera position to hold its zoom while an object crosses the view. Test a moving foreground object, then put a second solid against the eye. Check the rendered position and the selected zoom independently. [Observer zoom checks](Docs/Testing/native-orbit-obstructions.json).
+
+## 2026-12-07 [J] The focused ship owns the pivot
+
+Jake wants the outside camera to orbit whichever ship the player selects. Check the rendered fuselage against screen center during a turn. A camera test that repeats the navigation offset can pass while the visible ship drifts. Inside the cabin, check the actual seat and glazing against the windows. Render-only furniture is invisible to a collision trace. [Windows playtest](Docs/Testing/native-shuttle-focus-cabin.json).
+
+## 2026-12-07 [M] Measure an orbit through the roof and keel
+
+Compare the full camera orientation at each step. Euler yaw and roll can each jump 180° at a pole while the rendered view stays smooth. Measure both rotation directions and a reversal. Hold the shuttle’s pose for matched views, then release the camera during a real buoy turnaround. In both carrier trials, 721.21° of mouse travel each way produced less than 0.00001° of orientation error. [Packaged vertical orbit evidence](Docs/Testing/native-shuttle-vertical-orbit.json).
+
+## 2026-12-07 [J] Ship motion and camera aim
+
+Jake wants a followed ship to carry the observer through space while the player owns the angle and zoom. Test rotation about the hull’s physical center. An offset model origin can move the apparent camera position during a turn even with a fixed look direction. [Follow camera checks](Docs/Testing/native-player-follow-camera.json).
+
+## 2026-12-07 [R] Test the subject turning beneath an orbit camera
+
+Release camera input before Peregrine turns at the buoy. Use a distant star to see whether the camera inherits the shuttle’s heading. A separate vertical drag over the roof tests the pitch limit. These checks answer different questions about the same orbit. [Camera research and proposed playtest](Docs/Research/carrier-third-person-camera.json).
+
+## 2026-11-30 [M] Check the launcher and the carrier build separately
+
+An empty Epic launcher list stopped the project preflight. The installed engine still compiled, imported both hulls, cooked and packaged them. A fresh package and its three passing suites established readiness for carrier work. [Machine checks](Docs/Testing/carrier-workstation-check.json).
+
 ## 2026-11-29 [M] Check a detached camera while its ship moves
 
 Record the player camera’s world position, rotation and lens at release. Let the shuttle travel while the rider stays aboard. A stationary ship cannot expose a camera still following its old parent. To check reattachment, route an off-center click through the painted viewport onto a visible piece of hull. Glacier’s overall center can fall in the gap under its arch. [Packaged free flight and selection checks](Docs/Testing/native-carrier-spectator-camera.json).

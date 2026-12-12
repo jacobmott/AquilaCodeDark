@@ -1,0 +1,204 @@
+{
+  "round": 299,
+  "local_date": "2026-12-07",
+  "platform": "Unreal Engine 5.8.4, packaged Windows Development",
+  "direction": {
+    "channel": "chat",
+    "choice": "Go with your recommendation.",
+    "follows_round": 298,
+    "last_genuine_inbox": "reports/game-direction/inbox/20261208T005146Z.json"
+  },
+  "scope": "Full vertical orbit on the outside view of the active survey shuttle. C restores an upright stern view at the stored distance.",
+  "package": {
+    "path": ".runtime/peregrine-default-r299/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "0d5a40681f156c19345bf9241302040e0d28e439e64adc6de6829d0ce61bce84"
+  },
+  "previous_package": {
+    "path": ".runtime/orbit-clearance-r296/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "0189e79ad8693cc269828b92ff28e30a31563fb00ae35d635b85353e12e217a0"
+  },
+  "default_starts": [
+    {
+      "carrier": "Delta Tree",
+      "entry": "Passenger orbit entry | Delta Tree | cold start | full | camera up Z -1.00000",
+      "measurements": [
+        "Hangar occlusion | Delta Tree | first surface 23.55 m | eye 3000.00 m",
+        "Shuttle zoom | Delta Tree | start 104.80 m | maximum 3000.00 m | first inward 2608.70 m | closest 48.00 m | center 48.00 m | 24 outward notches",
+        "Orbit obstruction | Delta Tree | 1200 m selected | 3/9 occluded | 0.00000 cm eye drift | -102.00 and 102.00 cm contact shifts",
+        "Orbit obstruction | Delta Tree | 3000 m selected | 3/9 occluded | 0.00000 cm eye drift | -102.00 and -262.00 cm contact shifts",
+        "Full vertical orbit | Delta Tree | 721.21 deg each way | 414 mouse samples | orientation 0.000006 deg | step 0.000000 deg | radius 0.000002 m",
+        "Follow turnaround | Delta Tree | ship 180.000 deg | camera 0.000004 deg | offset 0.0005 cm | range 0.000003 m | selected 79.25 m | 541 samples",
+        "Fuselage projection | Delta Tree | 1469 samples | maximum 0.00009 px"
+      ],
+      "capture": {
+        "path": ".runtime/peregrine-default-r299/verify-camera/20261208T025049269225Z/frames/delta-orbit-inverted.png",
+        "sha256": "8b2075c5987a4c879c840b079eff7678ed0509df5c10fa342c0ec94e7f1b9abc",
+        "label": "Inverted after crossing the roof",
+        "report_file": "r299-delta-orbit-inverted.png"
+      }
+    },
+    {
+      "carrier": "Glacier Tongue",
+      "entry": "Passenger orbit entry | Glacier Tongue | cold start | full | camera up Z -1.00000",
+      "measurements": [
+        "Hangar occlusion | Glacier Tongue | first surface 23.55 m | eye 3000.00 m",
+        "Shuttle zoom | Glacier Tongue | start 104.80 m | maximum 3000.00 m | first inward 2608.70 m | closest 48.00 m | center 48.00 m | 24 outward notches",
+        "Orbit obstruction | Glacier Tongue | 1200 m selected | 3/9 occluded | 0.00000 cm eye drift | -102.00 and 102.00 cm contact shifts",
+        "Orbit obstruction | Glacier Tongue | 3000 m selected | 3/9 occluded | 0.00000 cm eye drift | -102.00 and -262.00 cm contact shifts",
+        "Full vertical orbit | Glacier Tongue | 721.21 deg each way | 414 mouse samples | orientation 0.000006 deg | step 0.000000 deg | radius 0.000002 m",
+        "Follow turnaround | Glacier Tongue | ship 180.000 deg | camera 0.000004 deg | offset 0.0005 cm | range 0.000003 m | selected 79.25 m | 601 samples",
+        "Fuselage projection | Glacier Tongue | 1444 samples | maximum 0.00009 px"
+      ],
+      "capture": {
+        "path": ".runtime/peregrine-default-r299/verify-camera/20261208T025236347362Z/frames/glacier-orbit-keel.png",
+        "sha256": "c738ebe8940fcaf2ac34cacb13a00050421f33bc903c389e3efe29c0d27904f0",
+        "label": "Looking up from below the keel",
+        "report_file": "r299-glacier-orbit-keel.png"
+      }
+    }
+  ],
+  "suites": {
+    "default-delta": {
+      "starting_carrier": "Delta Tree",
+      "suite": "Aquila.Boarding.SurveyCameras.BothCarriers",
+      "result": "Success",
+      "frames": 44,
+      "orbit_override": null,
+      "rendered_offscreen": true,
+      "automation_input": true,
+      "report": {
+        "path": ".runtime/peregrine-default-r299/verify-camera/20261208T025049269225Z/report/index.json",
+        "sha256": "b28c528a497ba44336a05b0b4eda338334abfe8975bfe0abe644896052c8a5d5"
+      },
+      "frame_checks": {
+        "path": ".runtime/peregrine-default-r299/verify-camera/20261208T025049269225Z/frame-checks.json",
+        "sha256": "83e2269c6007b87583ff5c6970a53b4ad463e37405a7a4c3a2698ecb28441646"
+      },
+      "entry_checks": [
+        "Passenger orbit entry | Delta Tree | cold start | full | camera up Z -1.00000",
+        "Passenger orbit entry | Glacier Tongue | carrier switch | full | camera up Z -1.00000"
+      ]
+    },
+    "default-glacier": {
+      "starting_carrier": "Glacier Tongue",
+      "suite": "Aquila.Boarding.SurveyCameras.BothCarriers",
+      "result": "Success",
+      "frames": 44,
+      "orbit_override": null,
+      "rendered_offscreen": true,
+      "automation_input": true,
+      "report": {
+        "path": ".runtime/peregrine-default-r299/verify-camera/20261208T025236347362Z/report/index.json",
+        "sha256": "cf2302d27e65cfc9514304a5208d2a28e6331beef1816b90bc58f432c4cd2ecb"
+      },
+      "frame_checks": {
+        "path": ".runtime/peregrine-default-r299/verify-camera/20261208T025236347362Z/frame-checks.json",
+        "sha256": "04313f64639fd65e3496c5f96d2c5288e3768ae0c61bf0f8d4f99399c7000d4e"
+      },
+      "entry_checks": [
+        "Passenger orbit entry | Glacier Tongue | cold start | full | camera up Z -1.00000",
+        "Passenger orbit entry | Delta Tree | carrier switch | full | camera up Z -1.00000"
+      ]
+    },
+    "upright-comparison": {
+      "starting_carrier": "Delta Tree",
+      "suite": "Aquila.Boarding.SurveyCameras.BothCarriers",
+      "result": "Success",
+      "frames": 40,
+      "orbit_override": "upright comparison",
+      "rendered_offscreen": true,
+      "automation_input": true,
+      "report": {
+        "path": ".runtime/peregrine-default-r299/verify-camera-upright/20261208T025421414214Z/report/index.json",
+        "sha256": "a107b174eb3bdf5f47a56f47096c876a62c8b95445ddb741c52274e87f7b8ea0"
+      },
+      "frame_checks": {
+        "path": ".runtime/peregrine-default-r299/verify-camera-upright/20261208T025421414214Z/frame-checks.json",
+        "sha256": "4dce4f993132f9a07c060bd90de1d04ff95506864906f9eb7070ed45ff57a142"
+      },
+      "entry_checks": [
+        "Passenger orbit entry | Delta Tree | cold start | upright | camera up Z 0.08716",
+        "Passenger orbit entry | Glacier Tongue | carrier switch | upright | camera up Z 0.08716"
+      ]
+    },
+    "passenger": {
+      "starting_carrier": "Delta Tree",
+      "suite": "Aquila.Boarding.PassengerSurvey.BothCarriers",
+      "result": "Success",
+      "frames": 12,
+      "orbit_override": null,
+      "rendered_offscreen": true,
+      "automation_input": true,
+      "report": {
+        "path": ".runtime/peregrine-default-r299/verify-passenger/20261208T025606440972Z/report/index.json",
+        "sha256": "0824a50ff4f0639c84ca41b074cf21f70e529b0ffa82f436014fbc23100dd418"
+      },
+      "frame_checks": {
+        "path": ".runtime/peregrine-default-r299/verify-passenger/20261208T025606440972Z/frame-checks.json",
+        "sha256": "93328e653ab42a54ff415de8c32f81094ac3bf15e2f8cd0456c615dc97bf8409"
+      }
+    }
+  },
+  "ordinary_launches": [
+    {
+      "carrier": "Delta Tree",
+      "ready": true,
+      "title": "Aquila - Spectator Camera",
+      "visible": true,
+      "responding": true,
+      "checked_utc": "2026-12-08T02:55:37.5958400Z",
+      "input_sent": false,
+      "orbit_override": null,
+      "isolated": true,
+      "closed_after_check": true,
+      "window": {
+        "path": ".runtime/peregrine-default-r299/play/20261208T025532524038Z/window.json",
+        "sha256": "a226d40daff3c07dd6927f8484ec868cbbdd5ec7f84fc8a7cecb8df408e9ffeb"
+      }
+    },
+    {
+      "carrier": "Glacier Tongue",
+      "ready": true,
+      "title": "Aquila - Spectator Camera",
+      "visible": true,
+      "responding": true,
+      "checked_utc": "2026-12-08T02:55:46.2754199Z",
+      "input_sent": false,
+      "orbit_override": null,
+      "isolated": true,
+      "closed_after_check": false,
+      "window": {
+        "path": ".runtime/peregrine-default-r299/play/20261208T025541514176Z/window.json",
+        "sha256": "e853f612f24c91f1fae7c6109c8b4360bd07a87d6d79a9195e866a01f0a0b66e"
+      }
+    }
+  ],
+  "journals": {
+    "match": true,
+    "revision": 151681,
+    "parent": 151680,
+    "desktop_files": 3,
+    "live_inventory_sha256": "1ac8f2ed95baab6e94035c163d63a423fb7ff197d0a8a9fda8d8baa6cb4eca6d",
+    "tip_sha256": "f52f3ea0d9bfa957aced3415d6ce677b495ef598fa7d1020f39c4414882e303b"
+  },
+  "build": {
+    "editor-build.log": {
+      "path": ".runtime/peregrine-default-r299/editor-build.log",
+      "sha256": "1a24c2e349e971121e68761ff39be8ffe54b13b4ec435db1d3492e09fd652a0c"
+    },
+    "package.log": {
+      "path": ".runtime/peregrine-default-r299/package.log",
+      "sha256": "7d09f7b2dc6fc3bbd98a11082e4fc7e248c33251f14f77a6f215f69eda35e748"
+    },
+    "source_files_matched": 70,
+    "unchanged_input_content_files": 517
+  },
+  "local_report": {
+    "round": 299,
+    "served_http": true,
+    "captures_matched": 2,
+    "controls_current": true,
+    "paseo_snapshot": false,
+    "paseo_status": "No browser hosts are connected."
+  }
+}

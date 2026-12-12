@@ -1,0 +1,7 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Flush carrier turrets, round 315.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/). Last real inbox read: reports/game-direction/inbox/20261208T005146Z.json. Later direction came through chat.
+Jake rejected the columns and large bases. Each hull has 60 swappable turrets seated directly in the deck. The complete swivel and central barrel hinge keep their fixed centers. Paired positions follow the local deck. Round 315 contains both free-flight comparisons, the editable models, and the Windows package. The browser, duel, hangar, observer camera and twelve editor combat tests passed. See Docs/Testing/native-carrier-flush-turrets.json. Jake has not reviewed this fit yet.
+Keep the accepted crew, internal hangars and observer controls. The ordinary expedition stayed closed. Last verified defeat, helm Hold, revision 151681, parent 151680. Preserve both journals. Recheck before an authorized ordinary launch. Launch without injected input.
+Report 8953 answers. Both viewer links passed in Chrome. The Paseo browser host was disconnected at handoff. Round 315 is local. Sheet, Tripo and session Git approvals are spent. D&B stays paused.
+Do not start any of this. Read, say where things stand, then wait.

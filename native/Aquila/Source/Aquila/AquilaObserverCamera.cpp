@@ -1,17 +1,14 @@
 #include "AquilaFlightPawn.h"
 #include "AquilaGameMode.h"
-#include "SAquilaMouseLook.h"
 #include "Camera/CameraComponent.h"
 #include "Components/PrimitiveComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
 
 FRotator AAquilaFlightPawn::ObserverRotation() const
 {
-    double Yaw = OrbitYaw;
-    if (CameraTarget == EAquilaCameraTarget::Resolute) Yaw += FMath::RadiansToDegrees(Game()->Campaign.Heading);
-    else if (CameraTarget == EAquilaCameraTarget::Sentinel) Yaw += 180.;
-    return FRotator(-OrbitPitch, Yaw, 0);
+    return FRotator(-OrbitPitch, OrbitYaw, 0);
 }
 
 void AAquilaFlightPawn::FrameFreeView(FVector Point)
@@ -24,21 +21,16 @@ void AAquilaFlightPawn::Follow(EAquilaCameraTarget Target)
 {
     if (bBridge || !Game()) return;
     const auto& C = Game()->Campaign;
-    if (Target == EAquilaCameraTarget::Sentinel && (!C.bBattle || C.EnemyHull <= 0)) return;
+    if (Target == EAquilaCameraTarget::Sentinel && (!C.bBattle || !C.HullPresent(true))) return;
     CameraTarget = Target;
     if (Game()->Session() == EAquilaSession::Simulator && !Game()->bFittingOpen)
         bFitEnemy = Target == EAquilaCameraTarget::Sentinel;
     ObserverOrigin = Target == EAquilaCameraTarget::Resolute ? C.ShipPosition : C.EnemyPosition;
-    OrbitYaw = 20;
-    OrbitPitch = 23;
-    OrbitDistance = 2200;
-    RecenterDelay = 0;
 }
 
 void AAquilaFlightPawn::ReleaseFollow()
 {
     if (CameraTarget == EAquilaCameraTarget::Free) return;
-    OrbitYaw = FRotator::NormalizeAxis(ObserverRotation().Yaw);
     FrameFreeView(ObserverOrigin);
     bTouchRotate = false;
 }
@@ -65,7 +57,8 @@ void AAquilaFlightPawn::ZoomObserver(float Steps)
 {
     if (bBridge) return;
     const double PreviousDistance = OrbitDistance;
-    OrbitDistance = FMath::Clamp(OrbitDistance * FMath::Pow(0.8, double(Steps)), 1000., 120000.);
+    const bool Escort=CameraTarget==EAquilaCameraTarget::DeltaFighter || CameraTarget==EAquilaCameraTarget::GlacierFighter;
+    OrbitDistance = FMath::Clamp(OrbitDistance * FMath::Pow(0.8, double(Steps)), Escort ? 28. : MinimumOrbitDistance, 120000.);
     if (CameraTarget == EAquilaCameraTarget::Free)
         ObserverOrigin += ObserverRotation().Vector() * ((PreviousDistance - OrbitDistance) / ExteriorScale);
 }
@@ -86,7 +79,6 @@ void AAquilaFlightPawn::DragDesktopCamera(FVector2D Delta, FKey Button)
     {
         OrbitYaw = FRotator::NormalizeAxis(OrbitYaw + Delta.X * 0.375);
         OrbitPitch = FMath::Clamp(OrbitPitch + float(Delta.Y) * 0.3f, -60.f, 82.f);
-        RecenterDelay = 0.65f;
     }
 }
 
@@ -112,13 +104,13 @@ void AAquilaFlightPawn::PickShip(FVector2D ViewUV)
     ReleaseFollow();
 }
 
-void AAquilaFlightPawn::UpdateCamera(float Seconds)
+void AAquilaFlightPawn::UpdateCamera()
 {
     const auto& C = Game()->Campaign;
     if (Game()->bFittingOpen)
     {
         const FVector Center = ((bFitEnemy ? C.EnemyPosition : C.ShipPosition) - ObserverOrigin) * ExteriorScale;
-        const FRotator View(-86, (bFitEnemy ? 180. : FMath::RadiansToDegrees(C.Heading)) - 90., 0.);
+        const FRotator View(-86,C.HullFacing(bFitEnemy).Yaw-90.,0.);
         int32 Width = 0, Height = 0;
         if (const auto* PC = Cast<APlayerController>(GetController())) PC->GetViewportSize(Width, Height);
         // Keep space beside the hull for the four choices on narrower Windows displays.
@@ -130,27 +122,74 @@ void AAquilaFlightPawn::UpdateCamera(float Seconds)
     if (CameraTarget == EAquilaCameraTarget::Resolute) ObserverOrigin = C.ShipPosition;
     if (CameraTarget == EAquilaCameraTarget::Sentinel)
     {
-        if (C.bBattle && C.EnemyHull > 0) ObserverOrigin = C.EnemyPosition;
+        if (C.bBattle && C.HullPresent(true)) ObserverOrigin = C.EnemyPosition;
         else ReleaseFollow();
+    }
+    if (!bBridge && (CameraTarget==EAquilaCameraTarget::DeltaFighter || CameraTarget==EAquilaCameraTarget::GlacierFighter))
+    {
+        if (!C.DuelStats || !C.DuelStats->Flight) ReleaseFollow();
+        else
+        {
+            const bool Glacier=CameraTarget==EAquilaCameraTarget::GlacierFighter;
+            const auto& Fighter=C.DuelStats->Flight->Stores[int32(Glacier)].Fighters[WatchedFighter];
+            const FVector Gate=FAquilaCarrierStores::BayPoint(C,Glacier,{0,30,10});
+            const FVector Out=(Gate-FAquilaCarrierStores::BayPoint(C,Glacier,{0,0,10})).GetSafeNormal();
+            // Keep the observation point at the open door while the craft is still inside.
+            ObserverOrigin=Fighter.Leg==EAquilaEscortLeg::Berthed ? Gate : Fighter.Position;
+            if (Fighter.Leg==EAquilaEscortLeg::Launching || (Fighter.Leg==EAquilaEscortLeg::Returning && Fighter.LandingAt>=0.))
+                ObserverOrigin+=Out*FMath::Max(0.,(Gate-ObserverOrigin).Dot(Out));
+            const FRotator Look=ObserverRotation();
+            FVector CameraEye=ObserverOrigin-Look.Vector()*(OrbitDistance/ExteriorScale);
+            // Sweep the eye's own path. An obstacle between the fighter and a distant eye leaves its zoom alone.
+            if (PreviousEscortEye)
+            {
+                const FVector Start=*PreviousEscortEye;
+                double Travel=1.;
+                const FCollisionQueryParams Query(SCENE_QUERY_STAT(EscortOrbit),true);
+                for (int32 Side=0;Side<2;++Side)
+                {
+                    if (!C.HullPresent(Side!=0)) continue;
+                    const FVector Center=Side ? C.EnemyPosition : C.ShipPosition;
+                    const FQuat Facing=C.HullFacing(Side!=0).Quaternion();
+                    const FTransform WorldFromShip=(Side ? EnemyRoot : ShipRoot)->GetComponentTransform();
+                    auto ToWorld=[&](FVector P) { return WorldFromShip.TransformPosition(Facing.UnrotateVector((P-Center)*ExteriorScale)); };
+                    const FVector A=ToWorld(Start), B=ToWorld(CameraEye);
+                    FHitResult Hit;
+                    if (!A.Equals(B) && HullBodies[Side]->LineTraceComponent(Hit,A,B,Query))
+                        Travel=FMath::Min(Travel,FMath::Max(0.,double(Hit.Time)-12./FVector::Distance(A,B)));
+                }
+                CameraEye=FMath::Lerp(Start,CameraEye,Travel);
+            }
+            PreviousEscortEye=CameraEye;
+            Camera->SetRelativeLocationAndRotation((CameraEye-ObserverOrigin)*ExteriorScale,(ObserverOrigin-CameraEye).Rotation());
+            return;
+        }
     }
     if (bBridge)
     {
         Camera->SetRelativeLocationAndRotation(Eye, FRotator(BridgePitch, BridgeYaw, 0));
         return;
     }
-    if (CameraTarget != EAquilaCameraTarget::Free && !Game()->bPaused)
-    {
-        if ((MouseLook && MouseLook->IsDragging()) || bTouching) RecenterDelay = 0.65f;
-        else if (RecenterDelay > 0) RecenterDelay = FMath::Max(0.f, RecenterDelay - Seconds);
-        else
-        {
-            OrbitYaw = 20.f + FMath::FInterpTo(FMath::FindDeltaAngleDegrees(20.f, OrbitYaw), 0.f, Seconds, 3.f);
-            OrbitPitch = FMath::FInterpTo(OrbitPitch, 23.f, Seconds, 3.f);
-        }
-    }
     const FRotator Rotation = ObserverRotation();
     const FVector Offset = CameraTarget == EAquilaCameraTarget::Free ? FVector::ZeroVector : -Rotation.Vector() * OrbitDistance;
     Camera->SetRelativeLocationAndRotation(Offset, Rotation);
+}
+
+void AAquilaFlightPawn::WatchEscort(bool Glacier,int32 Berth)
+{
+    const auto& C=Game()->Campaign;
+    if (!C.DuelStats || !C.DuelStats->Flight) return;
+    WatchedFighter=FMath::Clamp(Berth,0,FAquilaCarrierStores::MaxFighters-1);
+    const FVector Gate=FAquilaCarrierStores::BayPoint(C,Glacier,{0,0,10});
+    const FVector Outside=FAquilaCarrierStores::BayPoint(C,Glacier,{38,100,40});
+    const FRotator Look=(Gate-Outside).Rotation();
+    OrbitYaw=Look.Yaw;
+    OrbitPitch=-Look.Pitch;
+    OrbitDistance=FMath::Max(75.,FVector::Dist(Gate,Outside)*ExteriorScale);
+    PreviousEscortEye.Reset();
+    CameraTarget=Glacier ? EAquilaCameraTarget::GlacierFighter : EAquilaCameraTarget::DeltaFighter;
+    bObserverPlaced=true;
+    UpdateCamera();
 }
 
 void AAquilaFlightPawn::BeginCameraTouch(ETouchIndex::Type Finger, FVector Position)

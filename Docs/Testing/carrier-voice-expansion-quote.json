@@ -1,0 +1,169 @@
+{
+  "round": 364,
+  "checked_utc": "2026-12-11T01:39:08.058634+00:00",
+  "status": "quoted_pending_owner_cap",
+  "requested_shortlist_per_ship": 20,
+  "previous_candidates_per_ship": 3,
+  "per_ship_after_expansion": 21,
+  "new_design_calls": 12,
+  "expected_new_previews": 36,
+  "previews_per_design": 3,
+  "new_previews_per_ship": 18,
+  "credits_per_design": 139,
+  "old_cap": 2346,
+  "previous_booked_credits": 278,
+  "previous_provider_debit_known": false,
+  "additional_credits": 1668,
+  "protected_dialogue_credits": 2068,
+  "dialogue_credits_if_existing_cap_is_reallocated": 400,
+  "proposed_total_cap": 4014,
+  "unit": "elevenlabs_credits",
+  "fresh_readings": 2,
+  "game_lines": 38,
+  "expanded_designs_executed": 0,
+  "credits_booked_for_expansion": 0,
+  "saved_speakers": 0,
+  "max_attempts_per_design": 1,
+  "audition_text": "Captain, I'm still here. They hit my hull there. I turned the damaged side away. I can hear the shuttle now. Take your time. I'm listening.",
+  "profiles": {
+    "delta": [
+      {
+        "name": "Quick scout",
+        "delivery": "Bright, high, quick",
+        "numbers": [
+          4,
+          5,
+          6
+        ],
+        "draft": ".runtime/ship-voices-r364/delta-01/job.draft.json",
+        "draft_sha256": "4f5866a3184d87174fab8fc5a04af7de8fc5eb81e370f146e6d7101a492837b3"
+      },
+      {
+        "name": "Seasoned explorer",
+        "delivery": "Low, weathered, unhurried",
+        "numbers": [
+          7,
+          8,
+          9
+        ],
+        "draft": ".runtime/ship-voices-r364/delta-02/job.draft.json",
+        "draft_sha256": "22d0c124d471a70f325dbb6694e1dfa3f7157fbd06b12a9636d9ef042b6f428c"
+      },
+      {
+        "name": "Quiet confidante",
+        "delivery": "Soft, lilting, intimate",
+        "numbers": [
+          10,
+          11,
+          12
+        ],
+        "draft": ".runtime/ship-voices-r364/delta-03/job.draft.json",
+        "draft_sha256": "e370ad3706c791fa2b1db81f92ba905b3ae2205bd298cc2e47ea8834453b5e1e"
+      },
+      {
+        "name": "Practical engineer",
+        "delivery": "Husky, direct, clipped",
+        "numbers": [
+          13,
+          14,
+          15
+        ],
+        "draft": ".runtime/ship-voices-r364/delta-04/job.draft.json",
+        "draft_sha256": "0a932d3ac18a7d8f0e9721c7b83128fdcc0ce0e4909a627493adb255eecb30e7"
+      },
+      {
+        "name": "Thoughtful scholar",
+        "delivery": "Rounded, measured, inquisitive",
+        "numbers": [
+          16,
+          17,
+          18
+        ],
+        "draft": ".runtime/ship-voices-r364/delta-05/job.draft.json",
+        "draft_sha256": "fa5bfa35ff655573b6f4d3cc2a9fdc3cc60a8fdafac356ef468d1ffac57becd1"
+      },
+      {
+        "name": "Bold pioneer",
+        "delivery": "Full, energetic, open",
+        "numbers": [
+          19,
+          20,
+          21
+        ],
+        "draft": ".runtime/ship-voices-r364/delta-06/job.draft.json",
+        "draft_sha256": "2cde5a904793a68f0b0943d9931d9efe84bc16040a7e2364289db053f9072166"
+      }
+    ],
+    "glacier": [
+      {
+        "name": "Quiet navigator",
+        "delivery": "Light tenor, spare phrasing",
+        "numbers": [
+          4,
+          5,
+          6
+        ],
+        "draft": ".runtime/ship-voices-r364/glacier-01/job.draft.json",
+        "draft_sha256": "4592e4a476027808f96a4a79da0011ba8c454864b28f469e13c8c4a99df42359"
+      },
+      {
+        "name": "Veteran commander",
+        "delivery": "Gravelly bass, deliberate pauses",
+        "numbers": [
+          7,
+          8,
+          9
+        ],
+        "draft": ".runtime/ship-voices-r364/glacier-02/job.draft.json",
+        "draft_sha256": "73a9e78fd2b4c4f98a953348a85e3942d0fc9ff316c579977d9227ea50413d7e"
+      },
+      {
+        "name": "Precise scientist",
+        "delivery": "Bright tenor, crisp diction",
+        "numbers": [
+          10,
+          11,
+          12
+        ],
+        "draft": ".runtime/ship-voices-r364/glacier-03/job.draft.json",
+        "draft_sha256": "3998b25f3d591758004e97e23403ee9535a1cdd15654379133d552abe9569f02"
+      },
+      {
+        "name": "Patient medic",
+        "delivery": "Soft baritone, flowing phrases",
+        "numbers": [
+          13,
+          14,
+          15
+        ],
+        "draft": ".runtime/ship-voices-r364/glacier-04/job.draft.json",
+        "draft_sha256": "fd21c7ca75e3158ca1bab341e00b7b01e4ce089c6f9cd29423b4e5a8042a20ef"
+      },
+      {
+        "name": "Dry observer",
+        "delivery": "Lean, reedy, lightly wry",
+        "numbers": [
+          16,
+          17,
+          18
+        ],
+        "draft": ".runtime/ship-voices-r364/glacier-05/job.draft.json",
+        "draft_sha256": "ac56f04aaa12c60cfd4940747f4715fded952b09d3d28d3f31b3b17084515340"
+      },
+      {
+        "name": "Night watch officer",
+        "delivery": "Deep, smooth, economical",
+        "numbers": [
+          19,
+          20,
+          21
+        ],
+        "draft": ".runtime/ship-voices-r364/glacier-06/job.draft.json",
+        "draft_sha256": "d5b38d71777070417ed9e9c516441aff1603b1acc358368d235a7898eeb71d79"
+      }
+    ]
+  },
+  "runner_sha256": "f0e48bf2da81f32af6a8c6d24003abb9bac07d12e7407c96d1c5d780c1939c21",
+  "provider_guide": "https://elevenlabs.io/docs/eleven-creative/voices/voice-design",
+  "verification": "Twelve local dry runs accepted the same passage and twelve different voice descriptions. The six existing audition files matched their recorded hashes."
+}

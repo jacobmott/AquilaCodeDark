@@ -1,4 +1,5 @@
 #include "AquilaFlightPawn.h"
+#include "AquilaEnergyVisuals.h"
 #include "Camera/CameraComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
@@ -7,12 +8,11 @@
 namespace
 {
 constexpr const TCHAR* Sphere = TEXT("/Engine/BasicShapes/Sphere.Sphere");
-const FVector TargetAxes(900,460,350);
+
 
 FLinearColor TracerColor(const FAquilaTurret& Gun)
 {
-    if (Gun.Weapon == EAquilaWeapon::PlasmaCaster) return FLinearColor(.84f,.19f,1.f);
-    if (Gun.Weapon == EAquilaWeapon::PulseRepeater) return FLinearColor(.13f,1.f,.56f);
+    if (FAquilaTurret::IsPlasma(Gun.Weapon)) return AquilaEnergy::Tint(Gun.Weapon);
     return AquilaAmmunition::Models[int32(Gun.Ammo)].Tracer;
 }
 }
@@ -103,12 +103,16 @@ void AAquilaFlightPawn::BuildPreviewTarget()
     PreviewTarget->SetupAttachment(Camera);
     PreviewTarget->RegisterComponent();
     BuildShip(PreviewTarget,true)->SetMaterialByName(TEXT("Armor"),ArmorFinish(true,EAquilaArmor::Reinforced));
-    PreviewShield = Shape(PreviewTarget, Sphere, FVector::ZeroVector, TargetAxes*2., 0);
-    PreviewShieldMaterial = UMaterialInstanceDynamic::Create(ShieldMaterials[0]->Parent, this);
-    PreviewShield->SetMaterial(0, PreviewShieldMaterial);
-    const FVector Axes = TargetAxes/TargetAxes.GetMax();
-    PreviewShieldMaterial->SetVectorParameterValue(TEXT("Axes"), FLinearColor(Axes.X,Axes.Y,Axes.Z));
-    PreviewShieldMaterial->SetScalarParameterValue(TEXT("IdleGain"), 7.f);
+    PreviewShield = NewObject<UStaticMeshComponent>(this);
+    PreviewShield->SetupAttachment(PreviewTarget);
+    PreviewShield->SetStaticMesh(AquilaHulls::LoadShieldMesh(true));
+    PreviewShield->SetRelativeTransform(AquilaHulls::Layout(true).MeshToShip *
+        FTransform(FQuat::Identity, FVector::ZeroVector, FVector(AquilaHulls::ShieldScale)));
+    PreviewShieldMaterial = UMaterialInstanceDynamic::Create(HullShieldMaterials[1]->Parent, this);
+    for (int32 Slot=0; Slot<PreviewShield->GetNumMaterials(); ++Slot) PreviewShield->SetMaterial(Slot, PreviewShieldMaterial);
+    PreviewShield->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    PreviewShield->SetCastShadow(false);
+    PreviewShield->RegisterComponent();
     PreviewShotMaterial = UMaterialInstanceDynamic::Create(TurretLights[0]->Parent, this);
     PreviewShotMaterial->SetScalarParameterValue(TEXT("Glow"), 2.8f);
     auto Marks = [&](UMaterialInterface* Material) {
@@ -130,17 +134,21 @@ void AAquilaFlightPawn::RenderFiringPreview(FVector Target, double TargetSpan)
     const FQuat Facing = FRotationMatrix::MakeFromXZ(FVector(.12,1,.12),FVector(-1,0,.42)).ToQuat();
     const double Scale = TargetSpan / 1360.;
     PreviewTarget->SetRelativeTransform(FTransform(Facing,Target,FVector(Scale)));
-    const FVector EyeLocal = Facing.UnrotateVector(-Target) / (TargetAxes.GetMax()*Scale);
-    PreviewShieldMaterial->SetVectorParameterValue(TEXT("Eye"), FLinearColor(EyeLocal.X,EyeLocal.Y,EyeLocal.Z));
+    PreviewShieldMaterial->SetScalarParameterValue(TEXT("Reach"), AquilaHulls::KeelLength * .5 * AquilaHulls::ShieldScale *
+        PreviewTarget->GetComponentTransform().GetScale3D().GetAbsMax());
     for (auto* Batch : {PreviewTracers.Get(), PreviewSparks.Get(), PreviewDeflections.Get(), PreviewCounters.Get()}) Batch->ClearInstances();
     auto* Model = TurretPreviews[int32(Gun.Weapon)].Get();
     const FTransform Mount = Model->GetRelativeTransform();
     const FVector Muzzle = Mount.TransformPosition(FAquilaTurret::BarrelTip(Gun.Weapon,1));
     const FVector Inbound = (Target-Muzzle).GetSafeNormal();
     const FVector LocalRay = Facing.UnrotateVector(-Inbound);
-    const FVector ShellSurface = LocalRay / (LocalRay/TargetAxes).Size();
-    const FVector ShellHit = Target + Facing.RotateVector(ShellSurface*Scale);
     FVector Normal;
+    const FVector ShellSurface = HullContact(1,FVector::ZeroVector,-LocalRay,Normal,true);
+    const FVector ShellHit = Target + Facing.RotateVector(ShellSurface*Scale);
+    const FAquilaPhaseRipple Pass{ShellSurface, float(Demo.PhasePassAge)};
+    FAquilaPhaseRipple::Apply(PreviewShieldMaterial,
+        TConstArrayView<FAquilaPhaseRipple>(&Pass, Demo.PhasePassAge < FAquilaPhaseRipple::Seconds ? 1 : 0),
+        PreviewTarget->GetComponentTransform(), 72.);
     const FVector PlateSurface = HullContact(1,FVector::ZeroVector,-LocalRay,Normal,false,true);
     const FVector HullHit = Target + Facing.RotateVector(PlateSurface*Scale);
     auto Position = [&](FVector PositionInSim, uint64 Shot) {
@@ -168,21 +176,22 @@ void AAquilaFlightPawn::RenderFiringPreview(FVector Target, double TargetSpan)
             Stroke(PreviewTracers,P-Direction*(Length+Unit*3.7),P-Direction*(Length+Unit*1.6),Unit*.9);
         if (R.Age < .12) Stroke(PreviewTracers,Barrel,Barrel+Direction*Unit*7.,Unit*(1.+2.5*(1.-R.Age/.12)));
     }
-    FVector Wave = FVector::ZeroVector;
+    double WaveAge = 1.;
     for (const auto& Hit : Sim.Impacts)
     {
         if (!Hit.bTargetEnemy || Hit.Age > .58) continue;
         const double T = Hit.Age/.58;
-        if (Hit.bShield) Wave = (ShellSurface/TargetAxes).GetSafeNormal() * (2.-T);
-        const FVector Contact = Hit.bShield && !Hit.bHull && !Hit.bBlocked ? ShellHit : HullHit;
-        auto* Sparks = Hit.bBlocked ? PreviewDeflections.Get() : Hit.bHull ? PreviewSparks.Get() : PreviewCounters.Get();
+        if (Hit.bShield) WaveAge = FMath::Min(WaveAge, T);
+        // The field draws the blue-white flash. Only physical contact ejects sparks.
+        if (!Hit.bBlocked && !Hit.bHull) continue;
+        auto* Sparks = Hit.bBlocked ? PreviewDeflections.Get() : PreviewSparks.Get();
         const int32 N = Hit.bBlocked ? 4 : 7;
         for (int32 I=0; I<N; ++I)
         {
             const double A = UE_TWO_PI*I/N + .45*Hit.Serial;
             const FVector Radial(0,FMath::Cos(A),FMath::Sin(A));
             const FVector Ray = Hit.bBlocked ? (-Inbound + Radial*.78).GetSafeNormal() : Radial;
-            const FVector P = Contact+Ray*(Unit*(1.+11.*T));
+            const FVector P = HullHit+Ray*(Unit*(1.+11.*T));
             Stroke(Sparks,P,P+Ray*Unit*(3.5-2.5*T),Unit*(1.15-.85*T));
         }
         if (Hit.bHull)
@@ -197,7 +206,9 @@ void AAquilaFlightPawn::RenderFiringPreview(FVector Target, double TargetSpan)
     }
     PreviewShield->SetVisibility(Sim.EnemyShield > 0 || Demo.ShieldBreakHold > 0);
     PreviewShieldMaterial->SetScalarParameterValue(TEXT("ShellStrength"),Sim.EnemyShield > 0 ? 1.f : float(Demo.ShieldBreakHold/.42));
-    PreviewShieldMaterial->SetVectorParameterValue(TEXT("HitA"),FLinearColor(Wave.X,Wave.Y,Wave.Z));
+    const FVector HitPoint=PreviewTarget->GetComponentTransform().TransformPosition(ShellSurface);
+    PreviewShieldMaterial->SetVectorParameterValue(TEXT("HitA"),FLinearColor(HitPoint.X,HitPoint.Y,HitPoint.Z));
+    PreviewShieldMaterial->SetVectorParameterValue(TEXT("Ages"),FLinearColor(WaveAge,1.,1.));
     for (const auto& Bolt : Sim.DuelStats->ScreenShots)
     {
         const FVector P = Position(Bolt.Position,1);

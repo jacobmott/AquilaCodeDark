@@ -1,0 +1,313 @@
+{
+  "round": 301,
+  "local_date": "2026-12-07",
+  "direction": "Jake's chat correction: stop the turn against the outside of the carrier. The player can widen the orbit to get around it.",
+  "last_genuine_inbox": "reports/game-direction/inbox/20261208T005146Z.json",
+  "platform": "Unreal Engine 5.8.4, packaged Win64 Development",
+  "package": {
+    "path": ".runtime/carrier-orbit-stop-r301-final/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "93bcc337bbf894ad092939bd31b905ea7a3f20b40f2fd95542004ba88920aa6c",
+    "bytes": 332993536
+  },
+  "earlier": {
+    "path": ".runtime/carrier-orbit-stop-r301/baseline-final/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "0609a56102ecb38c7d970e9775a21291c09ae7a8ef94b93a18b4bf7b2b69c247",
+    "bytes": 332983296
+  },
+  "earlier_playable": {
+    "path": ".runtime/carrier-camera-r300/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "2bc9b5abb36eb09e6c3989d8067ca4fe226bf8fe56dd0f7977a040d7e68e338f"
+  },
+  "build": {
+    "editor": {
+      "path": ".runtime/carrier-orbit-stop-r301/editor.log",
+      "sha256": "4cb900a5a33771c4a8efb231d3de7c3e40a8d2cf518a42949f1be46c7d3dbfff",
+      "bytes": 893
+    },
+    "windows": {
+      "path": ".runtime/carrier-orbit-stop-r301-final/package.log",
+      "sha256": "565c45581cc14929261abcadd44fb38bbab292918aad37e0c7c749e897c6309e",
+      "bytes": 32368
+    },
+    "source_files_matched": 71,
+    "prepared_project": ".runtime/carrier-orbit-stop-r301-final/Aquila/Aquila.uproject",
+    "unchanged_content_files": 519
+  },
+  "method": "The earlier build uses round 300 runtime source. Both packages receive the same departure inputs. Synthetic controls run only in isolated offscreen tests. The ordinary play window receives none.",
+  "geometry": "Runtime sweeps use visible camera-blocking components and the intact pressure mesh. An independent check reads the accepted GLB and flight-deck profile, samples each displayed eye and four near-plane corners, and checks between successive two-degree turn frames and the straight path of each wheel step at up to two-metre intervals.",
+  "journals": {
+    "revision": 151681,
+    "parent": 151680,
+    "live_inventory": "1ac8f2ed95baab6e94035c163d63a423fb7ff197d0a8a9fda8d8baa6cb4eca6d",
+    "tip": "f52f3ea0d9bfa957aced3415d6ce677b495ef598fa7d1020f39c4414882e303b",
+    "desktop_files": 3,
+    "matched": true
+  },
+  "suites": {
+    "previous": {
+      "result": "Fail",
+      "errors": 8,
+      "frames": 50,
+      "report": {
+        "path": ".runtime/carrier-orbit-stop-r301/baseline-final/verify-camera/20261208T042806848383Z/report/index.json",
+        "sha256": "4fb10c8ee5de01d51cb6e6b14e346e3c0df0a8d0dee8576bdf699dc1eceb13d8",
+        "bytes": 31263
+      },
+      "departure_measurements": {
+        "path": ".runtime/carrier-orbit-stop-r301/baseline-final/verify-camera/20261208T042806848383Z/turn-path-checks.json",
+        "sha256": "1fd6a443a7dc0b5f34c5d56d4b6aaa69d0bc290cd4c3c1777706faae3d46d602",
+        "bytes": 1019
+      }
+    },
+    "full": {
+      "result": "Success",
+      "errors": 0,
+      "frames": 50,
+      "report": {
+        "path": ".runtime/carrier-orbit-stop-r301-final/verify-camera/20261208T043725283854Z/report/index.json",
+        "sha256": "4db5615d1aa9494ff4cd1af5acec70196e2b97c7b677fc45781f326a1ea68786",
+        "bytes": 22520
+      },
+      "departure_measurements": {
+        "path": ".runtime/carrier-orbit-stop-r301-final/verify-camera/20261208T043725283854Z/turn-path-checks.json",
+        "sha256": "46be12ee42434074f66e8d29626cea663f05243b98e9120a20ea13fc1bed884a",
+        "bytes": 1013
+      },
+      "static_positions": {
+        "delta-berth": {
+          "samples": 648,
+          "request_inside": 158,
+          "eye_inside": 0,
+          "near_corners_inside": 0,
+          "side_wall_entries": 0
+        },
+        "delta-departure": {
+          "samples": 648,
+          "request_inside": 5,
+          "eye_inside": 0,
+          "near_corners_inside": 0,
+          "side_wall_entries": 0
+        },
+        "glacier-berth": {
+          "samples": 648,
+          "request_inside": 138,
+          "eye_inside": 0,
+          "near_corners_inside": 0,
+          "side_wall_entries": 0
+        },
+        "glacier-departure": {
+          "samples": 648,
+          "request_inside": 10,
+          "eye_inside": 0,
+          "near_corners_inside": 0,
+          "side_wall_entries": 0
+        }
+      }
+    },
+    "upright": {
+      "result": "Success",
+      "errors": 0,
+      "frames": 46,
+      "report": {
+        "path": ".runtime/carrier-orbit-stop-r301-final/verify-camera-upright/20261208T043725302108Z/report/index.json",
+        "sha256": "fa1c72c96e519ffac2c47f0ec42b39693257a30d31eaf72cbbe390f4c636e9d3",
+        "bytes": 21330
+      }
+    },
+    "passenger": {
+      "result": "Success",
+      "errors": 0,
+      "frames": 12,
+      "report": {
+        "path": ".runtime/carrier-orbit-stop-r301-final/verify-passenger/20261208T043725302617Z/report/index.json",
+        "sha256": "69ade24a7f140b4e95daf6b93cd134759600d20267129508880eb0cce1df97f8",
+        "bytes": 4250
+      }
+    },
+    "manual": {
+      "result": "Success",
+      "errors": 0,
+      "frames": 16,
+      "report": {
+        "path": ".runtime/carrier-orbit-stop-r301-final/verify-manual/20261208T043749309329Z/report/index.json",
+        "sha256": "cf8d8a33d56c02daa93a49232f0e2ca13afaaf480d0e214877f86a7ad604c4d3",
+        "bytes": 5102
+      }
+    }
+  },
+  "carriers": [
+    {
+      "name": "Delta Tree",
+      "earlier": {
+        "samples": 157,
+        "turns": 112,
+        "radius_m": 423.985972,
+        "flight_m": 44.329370598213096,
+        "max_turn_radius_change_m": 205.234371,
+        "held_eye_motion_m": 926.1672603551707,
+        "first_reverse_deg": -3.0,
+        "wide_radius_m": 2999.999999,
+        "past_contact_deg": 45.0,
+        "eye_inside": 0,
+        "near_corners_inside": 0,
+        "between_turn_samples": 2133,
+        "between_turn_inside": 1266,
+        "between_wheel_samples": 1280,
+        "between_wheel_inside": 0
+      },
+      "corrected": {
+        "samples": 106,
+        "turns": 61,
+        "radius_m": 423.985972,
+        "flight_m": 23.24845470282625,
+        "max_turn_radius_change_m": 3.999999989900971e-06,
+        "held_eye_motion_m": 0.0,
+        "first_reverse_deg": -3.0,
+        "wide_radius_m": 3000.000002,
+        "past_contact_deg": 45.0,
+        "eye_inside": 0,
+        "near_corners_inside": 0,
+        "between_turn_samples": 426,
+        "between_turn_inside": 0,
+        "between_wheel_samples": 1289,
+        "between_wheel_inside": 0
+      },
+      "earlier_path": {
+        "path": ".runtime/carrier-orbit-stop-r301/baseline-final/verify-camera/20261208T042806848383Z/delta-turn.csv",
+        "sha256": "c925bbff39c63632ba29949cb201c75ba8f3f469232e37f72a8aa7f053af3ccb",
+        "bytes": 16000
+      },
+      "corrected_path": {
+        "path": ".runtime/carrier-orbit-stop-r301-final/verify-camera/20261208T043725283854Z/delta-turn.csv",
+        "sha256": "bb1c38e00e65d7ceb85a42415be0707eb880567fe2c0c3fa082858ac9d7b7abb",
+        "bytes": 10997
+      },
+      "views": {
+        "stop": {
+          "path": ".runtime/carrier-orbit-stop-r301-final/verify-camera/20261208T043725283854Z/frames/delta-rotation-stop.png",
+          "sha256": "73c77ca6fa6e6f8eb5408bd17d1060db558e5cfdfbcf4042744b66f652699014",
+          "bytes": 169030,
+          "report_file": "r301-delta-rotation-stop.png",
+          "metres": 423.985972
+        },
+        "wide": {
+          "path": ".runtime/carrier-orbit-stop-r301-final/verify-camera/20261208T043725283854Z/frames/delta-rotation-wide.png",
+          "sha256": "5c358a181ecf4bd42f132bdb8d8431d57fed518a5e7d367f48322c356dc0564f",
+          "bytes": 133187,
+          "report_file": "r301-delta-rotation-wide.png",
+          "metres": 3000.000002
+        }
+      }
+    },
+    {
+      "name": "Glacier Tongue",
+      "earlier": {
+        "samples": 157,
+        "turns": 112,
+        "radius_m": 423.985972,
+        "flight_m": 44.26237016744237,
+        "max_turn_radius_change_m": 118.40234800000002,
+        "held_eye_motion_m": 846.9500723098893,
+        "first_reverse_deg": -3.0,
+        "wide_radius_m": 2999.999999,
+        "past_contact_deg": 45.0,
+        "eye_inside": 0,
+        "near_corners_inside": 0,
+        "between_turn_samples": 1217,
+        "between_turn_inside": 421,
+        "between_wheel_samples": 1280,
+        "between_wheel_inside": 0
+      },
+      "corrected": {
+        "samples": 114,
+        "turns": 69,
+        "radius_m": 423.985972,
+        "flight_m": 26.54737828198597,
+        "max_turn_radius_change_m": 3.999999989900971e-06,
+        "held_eye_motion_m": 0.0008451490992687227,
+        "first_reverse_deg": -3.0,
+        "wide_radius_m": 3000.000002,
+        "past_contact_deg": 45.0,
+        "eye_inside": 0,
+        "near_corners_inside": 0,
+        "between_turn_samples": 476,
+        "between_turn_inside": 0,
+        "between_wheel_samples": 1341,
+        "between_wheel_inside": 0
+      },
+      "earlier_path": {
+        "path": ".runtime/carrier-orbit-stop-r301/baseline-final/verify-camera/20261208T042806848383Z/glacier-turn.csv",
+        "sha256": "9210fa8174b7b0c6d5d175a9ec9ff825a491a3f4ea1e55353b3edd791b531a9f",
+        "bytes": 16000
+      },
+      "corrected_path": {
+        "path": ".runtime/carrier-orbit-stop-r301-final/verify-camera/20261208T043725283854Z/glacier-turn.csv",
+        "sha256": "824b006296191bea55bb8fc20140a0ef9d68244a2b6f126469f35e9c41fa2295",
+        "bytes": 11769
+      },
+      "views": {
+        "stop": {
+          "path": ".runtime/carrier-orbit-stop-r301-final/verify-camera/20261208T043725283854Z/frames/glacier-rotation-stop.png",
+          "sha256": "aa80a613a272165439fee7955da9870372e00de88e9b864415a4fe37091b0157",
+          "bytes": 415785,
+          "report_file": "r301-glacier-rotation-stop.png",
+          "metres": 423.985972
+        },
+        "wide": {
+          "path": ".runtime/carrier-orbit-stop-r301-final/verify-camera/20261208T043725283854Z/frames/glacier-rotation-wide.png",
+          "sha256": "fa79b91bf2d3249ca19c468c073d130a4d8b115f079dc9f9b1dd1032d5fa72e4",
+          "bytes": 129418,
+          "report_file": "r301-glacier-rotation-wide.png",
+          "metres": 3000.000002
+        }
+      }
+    }
+  ],
+  "intermediate_check": {
+    "issue": "A clear start and end hid a crossing of Glacier's layered pressure hull during wheel-out. Querying the cooked pressure triangles directly cleared the whole path.",
+    "glacier_wheel_samples_inside": 95,
+    "path": {
+      "path": ".runtime/carrier-orbit-stop-r301/verify-camera/20261208T042610453141Z/glacier-turn.csv",
+      "sha256": "a7763ea06b45a611c46286bd1195ac2723d179df1b435c26f4fece7870685099",
+      "bytes": 11613
+    }
+  },
+  "engine_measurements": [
+    "Orbit obstruction | Glacier Tongue | 1200 m selected | 1/9 occluded | 0.00000 cm eye drift | -102.18 and 102.18 cm contact shifts",
+    "Orbit obstruction | Glacier Tongue | 3000 m selected | 1/9 occluded | 0.00000 cm eye drift | -102.18 and -262.02 cm contact shifts",
+    "Orbit obstruction | Delta Tree | 1200 m selected | 1/9 occluded | 0.00000 cm eye drift | -102.18 and 102.18 cm contact shifts",
+    "Orbit obstruction | Delta Tree | 3000 m selected | 1/9 occluded | 0.00000 cm eye drift | -102.18 and -262.02 cm contact shifts",
+    "Hangar camera access | Glacier Tongue | open gate error 78.2219 m | closed gate correction 79.61 m | side wall correction 81.91 m",
+    "Hangar camera access | Delta Tree | open gate error 78.2258 m | closed gate correction 79.62 m | side wall correction 167.53 m",
+    "Turning contact | Glacier Tongue | 423.986 m radius | 46.063 deg yaw | 0.0000 m radial drift | 26.55 m flight | 69 steps | clear 1 | stopped 1 | GlacierTongueStudy",
+    "Turning contact | Delta Tree | 423.986 m radius | 31.902 deg yaw | 0.0000 m radial drift | 23.25 m flight | 61 steps | clear 1 | stopped 1 | DeltaTreeStudy",
+    "Turning past carrier | Glacier Tongue | 423.986 m at the wall | 3000.000 m after wheel | 45.000 deg past contact",
+    "Turning past carrier | Delta Tree | 423.986 m at the wall | 3000.000 m after wheel | 45.000 deg past contact",
+    "Remote follow after departure | Glacier Tongue | chosen 159.392 m | eye 159.392 m",
+    "Remote follow after departure | Delta Tree | chosen 159.392 m | eye 159.392 m"
+  ],
+  "interactive": {
+    "ship": "DeltaTree",
+    "run": ".runtime/carrier-orbit-stop-r301-final/play/20261208T043927807070Z",
+    "title": "Aquila - Orbit at the Hull",
+    "pid": 38940,
+    "earlier_window_open": true,
+    "visible": true,
+    "responding": true,
+    "input_sent": false,
+    "window": {
+      "path": ".runtime/carrier-orbit-stop-r301-final/play/20261208T043927807070Z/window.json",
+      "sha256": "24515051286643922e9977b876f0112c362fd2fae4aafb7a13e81323123f15eb",
+      "bytes": 939
+    },
+    "earlier_window_title": "Aquila - Carrier Orbit"
+  },
+  "local_report": {
+    "round": 301,
+    "served_http": true,
+    "captures_matched": 4,
+    "controls_current": true,
+    "paseo_snapshot": true,
+    "snapshot_heading": "Orbit stops at the carrier hull"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "source": "Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md",
+  "archive": "Docs/History/game-direction/20261208T054712Z.md",
+  "saved_at_utc": "2026-12-08T05:47:12.679831+00:00",
+  "sha256": "5fe9678db907ecbe3e1e0ce26d099069782c965c09f9c0ee16245bab106123f7",
+  "bytes": 8179,
+  "reason": "Exact walking camera proposal before the authorized implementation and playtest."
+}

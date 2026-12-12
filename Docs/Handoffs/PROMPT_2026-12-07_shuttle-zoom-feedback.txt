@@ -1,0 +1,10 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Accepted observer zoom, round 297.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/).
+Last genuine inbox read was reports/game-direction/inbox/20261208T005146Z.json. Jake confirmed the zoom fix in chat. See Docs/Testing/native-orbit-obstructions-feedback.json.
+The outside camera now holds the chosen zoom as geometry passes between it and the focused shuttle. Only contact at the eye adjusts its distance. It returns to the selected zoom once clear. Press V from the window seat, scroll out and orbit past a carrier.
+Both carriers held 3 km behind the hangar roof. Both camera settings passed the crossing and eye-contact checks. Both passenger trips and uncrewed flights passed. See Docs/Testing/native-orbit-obstructions.json. The new Glacier Tongue playtest opened with isolated saves and no injected input. Check its process before launching again.
+The fuselage pivot and raised observation cabin remain in the package. Jake likes the full rotation. The choice of default orbit stays open. Glacier 269 and Delta 270 stay accepted. The on-foot orbit remains a proposal.
+The regular Windows 172 expedition awaits separate review. Last verified defeat, helm Hold, revision 151681, parent 151680. Preserve both journals. Recheck before an authorized launch.
+Rounds 288 through 297 stay local. Git, sheet and Tripo approvals are spent. D&B stays paused.
+Do not start any of this. Read, say where things stand, then wait.

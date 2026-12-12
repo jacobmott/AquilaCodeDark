@@ -1,0 +1,116 @@
+{
+  "round": 327,
+  "local_date": "2026-12-08",
+  "type": "Owner direction and local visual design study",
+  "owner_direction": "The observer should judge damage and approaching failure by the physical condition and behavior of the ship or turret. Any internal health tracking stays hidden from the player.",
+  "user_quote": "I just don't want the player to see the health.",
+  "design": {
+    "damaged": "A real irregular hole goes through the housing. A torn edge curls up, one barrel sags and the other can still fire.",
+    "disabled": "A larger rupture, an exposed broken mount and a barrel drifting with metal fragments remain visible. Neither barrel fires.",
+    "persistence": "The weapon still looks broken after the explosion and fragments have cleared. Health bars, meters and numerical damage readouts are absent from the player view.",
+    "internal": "Numeric integrity, thresholds or per-part state remain possible implementation choices. No health values or hit count were selected."
+  },
+  "scope": "This round revises the design review and its art. No gameplay code, damage simulation, in-game HUD, save, or Windows package was changed.",
+  "previous_study": "Docs/Plans/ShipHulls/carrier-turret-damage-study.json",
+  "art_inputs": [
+    {
+      "path": "Assets/ShipConcepts/carrier-flush-r315/delta-tree/DeltaFlush.glb",
+      "sha256": "92cdd65a8707b085019a65ddb2aa7ed520728b06e50e2c3113ad9d629cde9d20"
+    },
+    {
+      "path": "Assets/ShipConcepts/carrier-volley-r319/delta-tree/DeltaVolley.glb",
+      "sha256": "6494cc354a8a3338168f8d08ee7bc4e5ed14fbc8d4f17d3bca986a87942d5e71"
+    },
+    {
+      "path": "Docs/Plans/ShipHulls/carrier-flush-mounts.json",
+      "sha256": "6f910317bc15a061be1682b4a99092b58368026ab642687a389435d3d41626dc"
+    }
+  ],
+  "stills": {
+    "path": "Assets/ShipConcepts/carrier-visible-damage-r327/turret-condition.png",
+    "sha256": "0d4ab49252a252a0acdc2bf66382d6a1bf6e5fb5725eaffcf313aa4115a3aecc",
+    "bytes": 655897
+  },
+  "stills_dimensions": [
+    1936,
+    400
+  ],
+  "film": {
+    "path": "Assets/ShipConcepts/carrier-visible-damage-r327/turret-under-fire.mp4",
+    "sha256": "828451a568c4e112a215c61bc1613a67842b931ce612f6a2efd7f9b47628fd50",
+    "bytes": 348130,
+    "video": {
+      "width": 800,
+      "height": 500,
+      "avg_frame_rate": "24/1",
+      "duration": "5.291667",
+      "nb_read_frames": "127"
+    }
+  },
+  "local_catalog": "Assets/ShipConcepts/carrier-visible-damage-r327/visible-turret-damage.ledger-record.json",
+  "geometry_probes": {
+    "0": {
+      "probe_blocked_by_receiver": [
+        true,
+        true,
+        true
+      ],
+      "surrounding_plating_present": true
+    },
+    "1": {
+      "probe_blocked_by_receiver": [
+        false,
+        false,
+        false
+      ],
+      "surrounding_plating_present": true
+    },
+    "2": {
+      "probe_blocked_by_receiver": [
+        false,
+        false,
+        false
+      ],
+      "surrounding_plating_present": true
+    }
+  },
+  "decoded_checks": [
+    {
+      "source_frame": 8,
+      "encoded_mean_absolute_rgb_difference": 1.343
+    },
+    {
+      "source_frame": 40,
+      "encoded_mean_absolute_rgb_difference": 1.367
+    },
+    {
+      "source_frame": 60,
+      "encoded_mean_absolute_rgb_difference": 1.357
+    },
+    {
+      "source_frame": 91,
+      "encoded_mean_absolute_rgb_difference": 1.447
+    },
+    {
+      "source_frame": 112,
+      "encoded_mean_absolute_rgb_difference": 1.397
+    },
+    {
+      "source_frame": 127,
+      "encoded_mean_absolute_rgb_difference": 1.379
+    }
+  ],
+  "production": {
+    "renderer": "Blender 5.3.0 Cycles, GPU",
+    "sheet_source_frames": [
+      8,
+      60,
+      112
+    ],
+    "damaged_from": 39,
+    "disabled_from": 90,
+    "last_transient_frame": 97,
+    "final_frame": 127,
+    "note": "The same three lines of sight hit the intact receiver and pass through the opening in each damaged receiver. Nearby plating remains. These are geometric design checks."
+  }
+}

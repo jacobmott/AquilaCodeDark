@@ -1,0 +1,9 @@
+{
+  "round": 297,
+  "local_date": "2026-12-07",
+  "source": "Jake in chat after the Windows shuttle camera playtest",
+  "quote": "Yep, that works good.",
+  "accepted": "The outside camera holds the chosen zoom when an object passes between it and Peregrine.",
+  "default_vertical_orbit": "undecided",
+  "build_record": "Docs/Testing/native-orbit-obstructions.json"
+}

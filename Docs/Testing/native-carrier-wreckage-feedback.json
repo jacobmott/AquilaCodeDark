@@ -1,0 +1,9 @@
+{
+  "round": 377,
+  "local_date": "2026-12-11",
+  "channel": "chat",
+  "quote": "That looks good.",
+  "reviewed_round": 376,
+  "decision": "Jake accepted the carrier breakup and the burning hull sections drifting apart on Delta Tree and Glacier Tongue.",
+  "reviewed_evidence": "Docs/Testing/native-carrier-wreckage.json"
+}

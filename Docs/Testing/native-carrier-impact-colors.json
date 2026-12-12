@@ -1,0 +1,397 @@
+{
+  "round": 350,
+  "verified_utc": "2026-12-10T09:08:57.580419+00:00",
+  "engine": "Unreal 5.8.4, packaged Windows Development",
+  "game": {
+    "path": ".runtime/carrier-impact-colors-r350/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "bytes": 333391360,
+    "sha256": "4d47d2345b053749e4559b8ea75d93ab94481f1fd9b0cbc143ff50ffe5349dec"
+  },
+  "package_log": ".runtime/carrier-impact-colors-r350/package.log",
+  "cues": {
+    "stopped_shield": "Blue-white 3D contact flash for 0.24 seconds. Dim wave on the ship-shaped shield for 0.68 seconds.",
+    "hull": "Orange plume, nine hot sparks and three tumbling fragments using the struck ship's finish.",
+    "phase": "A narrow cyan ring lasts 0.42 seconds. The same round continues and can hit metal."
+  },
+  "capture": {
+    "views": "Each pair uses one fixed camera and two matched live runs. The receiving ship has either a charged shield or exposed plating.",
+    "playback": "34 frames per impact take at the 24 Hz capture rate. The paired phase clips play at the 60 Hz capture rate.",
+    "color_check": "Two frames after recorded contact, compare the active volume with the same instant and camera with only the volume hidden.",
+    "occlusion": "Delta's nearer ribs hide its contact along the first low line of sight. The wide Delta comparison looks into the recess from above.",
+    "material_check": "Both imported material slots on the ejected fragments support instancing in the cooked game. The final runs logged no fallback material warnings."
+  },
+  "views": {
+    "close": {
+      "report": ".runtime/carrier-impact-colors-r350/verify-impact-colors-close/20261210T090533618312Z/report/index.json",
+      "impacts": {
+        "delta-shield": {
+          "contact_frame": 9,
+          "shield": [
+            100.0,
+            99.65
+          ],
+          "hull": [
+            100.0,
+            100.0
+          ]
+        },
+        "delta-armor": {
+          "contact_frame": 9,
+          "shield": [
+            0.0,
+            0.0
+          ],
+          "hull": [
+            100.0,
+            100.0
+          ]
+        },
+        "delta-hull": {
+          "contact_frame": 9,
+          "shield": [
+            0.0,
+            0.0
+          ],
+          "hull": [
+            100.0,
+            99.65
+          ]
+        },
+        "glacier-shield": {
+          "contact_frame": 9,
+          "shield": [
+            100.0,
+            99.65
+          ],
+          "hull": [
+            100.0,
+            100.0
+          ]
+        },
+        "glacier-armor": {
+          "contact_frame": 9,
+          "shield": [
+            0.0,
+            0.0
+          ],
+          "hull": [
+            100.0,
+            100.0
+          ]
+        },
+        "glacier-hull": {
+          "contact_frame": 9,
+          "shield": [
+            0.0,
+            0.0
+          ],
+          "hull": [
+            100.0,
+            99.65
+          ]
+        }
+      },
+      "pixels": {
+        "delta-shield": {
+          "frame": 11,
+          "contact_pixel": [
+            719,
+            423
+          ],
+          "blue_pixels": 11051,
+          "orange_pixels": 7
+        },
+        "delta-hull": {
+          "frame": 11,
+          "contact_pixel": [
+            721,
+            388
+          ],
+          "blue_pixels": 0,
+          "orange_pixels": 12178
+        },
+        "glacier-shield": {
+          "frame": 11,
+          "contact_pixel": [
+            734,
+            416
+          ],
+          "blue_pixels": 15346,
+          "orange_pixels": 0
+        },
+        "glacier-hull": {
+          "frame": 11,
+          "contact_pixel": [
+            707,
+            395
+          ],
+          "blue_pixels": 235,
+          "orange_pixels": 15404
+        }
+      },
+      "media": {
+        "glacier": {
+          "clip": {
+            "path": ".runtime/carrier-impact-colors-r350/verify-impact-colors-close/20261210T090533618312Z/glacier-close.mp4",
+            "bytes": 438140,
+            "sha256": "77cc8a04dd74dc7800230c4c587b2f8612cc209ee8e7ed57a0af63735bbc654b"
+          },
+          "poster": {
+            "path": ".runtime/carrier-impact-colors-r350/verify-impact-colors-close/20261210T090533618312Z/glacier-close.jpg",
+            "bytes": 236185,
+            "sha256": "8d9c6ce1e263e2fa1f9545631b5c3b23e5c540cac9a8959d08be489202df995c"
+          }
+        },
+        "delta": {
+          "clip": {
+            "path": ".runtime/carrier-impact-colors-r350/verify-impact-colors-close/20261210T090533618312Z/delta-close.mp4",
+            "bytes": 415529,
+            "sha256": "d4de00ac71c9d1e4629bcc2fd7fa791973fb69c85dd0b5fdd1d30267e8b4b5c7"
+          },
+          "poster": {
+            "path": ".runtime/carrier-impact-colors-r350/verify-impact-colors-close/20261210T090533618312Z/delta-close.jpg",
+            "bytes": 281978,
+            "sha256": "a30efb6bec7384a9a4a6e02b5b4d64280132e5380b13d3e59b0bc3cb15af0a6a"
+          }
+        }
+      }
+    },
+    "wide": {
+      "report": ".runtime/carrier-impact-colors-r350/verify-impact-colors-wide/20261210T090533618193Z/report/index.json",
+      "impacts": {
+        "delta-shield": {
+          "contact_frame": 9,
+          "shield": [
+            100.0,
+            99.65
+          ],
+          "hull": [
+            100.0,
+            100.0
+          ]
+        },
+        "delta-armor": {
+          "contact_frame": 9,
+          "shield": [
+            0.0,
+            0.0
+          ],
+          "hull": [
+            100.0,
+            100.0
+          ]
+        },
+        "delta-hull": {
+          "contact_frame": 9,
+          "shield": [
+            0.0,
+            0.0
+          ],
+          "hull": [
+            100.0,
+            99.65
+          ]
+        },
+        "glacier-shield": {
+          "contact_frame": 9,
+          "shield": [
+            100.0,
+            99.65
+          ],
+          "hull": [
+            100.0,
+            100.0
+          ]
+        },
+        "glacier-armor": {
+          "contact_frame": 9,
+          "shield": [
+            0.0,
+            0.0
+          ],
+          "hull": [
+            100.0,
+            100.0
+          ]
+        },
+        "glacier-hull": {
+          "contact_frame": 9,
+          "shield": [
+            0.0,
+            0.0
+          ],
+          "hull": [
+            100.0,
+            99.65
+          ]
+        }
+      },
+      "pixels": {
+        "delta-shield": {
+          "frame": 11,
+          "contact_pixel": [
+            998,
+            330
+          ],
+          "blue_pixels": 129,
+          "orange_pixels": 0
+        },
+        "delta-hull": {
+          "frame": 11,
+          "contact_pixel": [
+            1005,
+            329
+          ],
+          "blue_pixels": 0,
+          "orange_pixels": 151
+        },
+        "glacier-shield": {
+          "frame": 11,
+          "contact_pixel": [
+            415,
+            439
+          ],
+          "blue_pixels": 284,
+          "orange_pixels": 0
+        },
+        "glacier-hull": {
+          "frame": 11,
+          "contact_pixel": [
+            407,
+            440
+          ],
+          "blue_pixels": 0,
+          "orange_pixels": 260
+        }
+      },
+      "media": {
+        "glacier": {
+          "clip": {
+            "path": ".runtime/carrier-impact-colors-r350/verify-impact-colors-wide/20261210T090533618193Z/glacier-wide.mp4",
+            "bytes": 75797,
+            "sha256": "757f4cf94672bd0109d9caeceb8029ab2f22a4fc7f9a507fa5df7579d4f4ac95"
+          },
+          "poster": {
+            "path": ".runtime/carrier-impact-colors-r350/verify-impact-colors-wide/20261210T090533618193Z/glacier-wide.jpg",
+            "bytes": 66745,
+            "sha256": "11445c0625e4d894c864792d48a12c6fa9c09aef67f696960b6215c51ecb4d53"
+          }
+        },
+        "delta": {
+          "clip": {
+            "path": ".runtime/carrier-impact-colors-r350/verify-impact-colors-wide/20261210T090533618193Z/delta-wide.mp4",
+            "bytes": 85182,
+            "sha256": "f1acd24dde1fddcb07cf1c03bdb8971208c7507669dc4a76f5d1eb3044e7ea7f"
+          },
+          "poster": {
+            "path": ".runtime/carrier-impact-colors-r350/verify-impact-colors-wide/20261210T090533618193Z/delta-wide.jpg",
+            "bytes": 78104,
+            "sha256": "ec4851753ee069133c3f5ebcf8e560ed3c31ac2d4b35d3def74f2e6283ae48d3"
+          }
+        }
+      }
+    }
+  },
+  "phase": {
+    "clip": {
+      "path": ".runtime/carrier-impact-colors-r350/verify-passage/20261210T090533625572Z/phase-crossings.mp4",
+      "bytes": 310129,
+      "sha256": "93fe9a237215af76a5ea0a455cbde3f294630c8bc566f8fab0cdee1bbb7c0954"
+    },
+    "poster": {
+      "path": ".runtime/carrier-impact-colors-r350/verify-passage/20261210T090533625572Z/phase-crossings.jpg",
+      "bytes": 268246,
+      "sha256": "dec535d40559c14f9cdbcad8f70f8396d05f3a262c3924847cde36918ffcb71c"
+    },
+    "report": ".runtime/carrier-impact-colors-r350/verify-passage/20261210T090533625572Z/report/index.json",
+    "crossings": {
+      "delta": {
+        "entry_s": 7.0167,
+        "barrel_s": 7.2,
+        "shield_charge_after": 100
+      },
+      "glacier": {
+        "entry_s": 7.25,
+        "barrel_s": 7.3,
+        "shield_charge_after": 100
+      }
+    },
+    "visible_ring_pixels": {
+      "glacier": 13157,
+      "delta": 11426
+    }
+  },
+  "direct_launch_and_replay": {
+    "DeltaTree": ".runtime/carrier-impact-colors-r350/verify-turret-duel/20261210T090614122340Z/report/index.json",
+    "GlacierTongue": ".runtime/carrier-impact-colors-r350/verify-turret-duel/20261210T090602916078Z/report/index.json"
+  },
+  "editor": {
+    "passed": 17,
+    "report": ".runtime/carrier-impact-colors-r350/editor/20261210T090511427885Z/report/index.json"
+  },
+  "player_view_checks": {
+    "feedback": {
+      "test": "Aquila.Input.CombatFeedback.BothShips",
+      "report": ".runtime/carrier-impact-colors-r350/feedback/20261210T090602854713Z/report/index.json"
+    },
+    "fitting": {
+      "test": "Aquila.Input.CarrierShieldViews.Simulator",
+      "report": ".runtime/carrier-impact-colors-r350/fitting/20261210T090602853096Z/report/index.json"
+    },
+    "match": {
+      "test": "Aquila.Input.CarrierShieldViews.Match",
+      "report": ".runtime/carrier-impact-colors-r350/match/20261210T090602854369Z/report/index.json"
+    }
+  },
+  "shortcuts": [
+    ".runtime/carrier-impact-colors-r350/shortcut.json",
+    ".runtime/carrier-impact-colors-r350/simulator-shortcut.json"
+  ],
+  "journals": {
+    "revision": 151681,
+    "parent": 151680,
+    "matched": true,
+    "isolated_writes": 0,
+    "before": ".runtime/carrier-impact-colors-r350/verify-passage/20261210T090533625572Z/journals-before.json",
+    "after": ".runtime/carrier-impact-colors-r350/verify-passage/20261210T090533625572Z/journals-after.json"
+  },
+  "cooked_content": [
+    {
+      "path": ".runtime/carrier-impact-colors-r350/package/Windows/Aquila/Content/Paks/Aquila-Windows.pak",
+      "bytes": 10698712,
+      "sha256": "5940f585ef10b4f13436377c48043c77c1f9c4c17bb91d61589d27be3777b1a0"
+    },
+    {
+      "path": ".runtime/carrier-impact-colors-r350/package/Windows/Aquila/Content/Paks/Aquila-Windows.ucas",
+      "bytes": 254814720,
+      "sha256": "57fd4026a6b83b8f616e1d17099357977ceabee243e0e004fd923a3c2f360106"
+    },
+    {
+      "path": ".runtime/carrier-impact-colors-r350/package/Windows/Aquila/Content/Paks/Aquila-Windows.utoc",
+      "bytes": 350970,
+      "sha256": "5a743e2d9fece823dc1830b2ba037a8933b32f1117756cbf2bce4c929ba27790"
+    },
+    {
+      "path": ".runtime/carrier-impact-colors-r350/package/Windows/Aquila/Content/Paks/global.ucas",
+      "bytes": 3208864,
+      "sha256": "ba5e9f03daa0eb0be1104a3d499f5e787bbfc5c10162275b2001176eb96c8202"
+    },
+    {
+      "path": ".runtime/carrier-impact-colors-r350/package/Windows/Aquila/Content/Paks/global.utoc",
+      "bytes": 782,
+      "sha256": "733a8e37772e6280a95c55e87de0e7cafb4086b741d55ee7ed7cd59908f7e490"
+    }
+  ],
+  "manual_play": {
+    "ship": "Glacier Tongue",
+    "checked_utc": "2026-12-10T09:07:30.8519193Z",
+    "windows": 1,
+    "input_sent": false,
+    "journals_match": true,
+    "isolated_writes": 0,
+    "receipt": ".runtime/carrier-impact-colors-r350/play/20261210T0907272474962Z/launch.json",
+    "closed_utc": "2026-12-10T09:07:54.662000+00:00",
+    "exit_reason": "Viewport closed, normal exit.",
+    "log": ".runtime/carrier-impact-colors-r350/player/User/Saved/Logs/Aquila.log"
+  }
+}

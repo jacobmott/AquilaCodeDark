@@ -1,0 +1,8 @@
+{
+  "source": "Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md",
+  "archive": "Docs/History/game-direction/20261210T074415Z.md",
+  "saved_at_utc": "2026-12-10T07:44:15.277776+00:00",
+  "sha256": "60e4b60210eb4b410dfc4090f3d34450ca15a036eefc95558456fc7baaf65451",
+  "bytes": 9002,
+  "reason": "Keep the first direct-launch checkpoint before recording the next requested play session."
+}

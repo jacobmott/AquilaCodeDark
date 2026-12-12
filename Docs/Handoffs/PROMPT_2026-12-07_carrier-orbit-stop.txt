@@ -1,0 +1,10 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Peregrine camera contact, round 301.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/).
+Last genuine inbox read was reports/game-direction/inbox/20261208T005146Z.json. Jake clarified the orbit rule in chat.
+While Peregrine is outside, the camera turns at the selected radius and stops at the first carrier surface. Reverse immediately or scroll down to move around it. Mere occlusion holds the player’s angle and zoom. Preserve full vertical orbit and the fuselage pivot.
+Delta Tree and Glacier Tongue passed the packaged moving departure, held input, fast turn, reversal and explicit wider orbit. The checked frame positions and intervening turn and wheel paths cleared the original hull. See Docs/Testing/native-carrier-orbit-stop.json.
+The final Delta Tree window is Aquila - Orbit at the Hull. The earlier Aquila - Carrier Orbit window stayed open. Both launched in isolation without injected input. Check the processes first. V orbits, C levels, G detaches, Home follows and N switches carriers.
+Glacier 269 and Delta 270 remain accepted. The on-foot orbit is a proposal. Regular Windows 172 last ended in defeat, helm Hold, revision 151681, parent 151680. Recheck both journals before any authorized expedition launch.
+Rounds 288 through 301 are local. Git, sheet and Tripo approvals are spent. D&B stays paused.
+Do not start any of this. Read, say where things stand, then wait.

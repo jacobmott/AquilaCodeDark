@@ -1,0 +1,8 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Carrier observer cameras, round 306.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/). Last real inbox read: reports/game-direction/inbox/20261208T005146Z.json. Jake approved the walking trial in chat.
+The packaged walking orbit passed both real ramp-to-airlock routes and their return. Delta reaches the branch junction. Glacier reaches the lift lobby. See Docs/Testing/native-walking-orbit.json.
+One visible Aquila - Hangar Walk window opened on Delta Tree, standing on Peregrine’s ramp, without injected input. Check the window inventory before relaunching. P toggles first and third person. Mouse or arrows orbit. WASD walks. Wheel zooms. C recenters. R restarts. N switches carriers. Await Jake’s walking feedback.
+Peregrine’s full outside orbit and three-kilometre zoom retain Jake’s accepted carrier collision fix. Glacier 269 and Delta 270 remain accepted. Windows 172 last ended in defeat, helm Hold, revision 151681, parent 151680. Preserve both journals and recheck before any authorized expedition launch.
+Rounds 288 through 306 remain local. Git, sheet and Tripo approvals are spent. D&B stays paused.
+Do not start any of this. Read, say where things stand, then wait.

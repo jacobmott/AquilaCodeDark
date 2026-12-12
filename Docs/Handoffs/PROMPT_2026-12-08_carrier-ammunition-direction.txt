@@ -1,0 +1,8 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Carrier ammunition and damage design, round 325.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/). Last real inbox read: reports/game-direction/inbox/20261209T034150Z.json. The current damage direction came through chat.
+Jake wants guns to aim automatically according to what their ammunition can reach. A shield has uniform strength. Standard rounds can aim near center. Shield-bypassing rounds could focus on one turret at a time during the same volley. The observer should recognize the ammunition and the damage from its impact at the proper surface.
+Phase rounds already bypass a charged shield. Reinforced armor can block them. Individual turret damage, automatic targeting by ammunition and the exact visual effects remain design work. The earlier spread-versus-gun-bank question has been superseded. No open report question. No new game build or launch this round.
+Latest tested Windows build: .runtime/carrier-impacts-r323/package/Windows/Aquila.exe. Preserve the accepted crew, camera, hangars and turret layout. Ordinary Windows 172 was last verified at defeat, helm Hold, revision 151681, parent 151680. Preserve both journals. Recheck before an authorized ordinary launch. Launch without injected input.
+Report 8953 holds round 325. Research Console last answered on 8776. Sheet, Tripo and session Git approvals are spent. D&B stays paused.
+Do not start any of this. Read, say where things stand, then wait.

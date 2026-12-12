@@ -1,0 +1,151 @@
+{
+  "round": 306,
+  "local_date": "2026-12-08",
+  "mode": "Local UE 5.8.4 Windows Development build. Boarding mode, isolated campaign.",
+  "intended_start": "On foot at the top of Peregrine’s real open ramp. Delta Tree first. N selects Glacier Tongue.",
+  "offscreen_input": "Simulated keys and mouse events drove the actual boarding pawn, camera manager and character movement. The visible game received no injected input.",
+  "body": "Installed Epic TutorialTPP skeletal mesh with its idle and forward walking animations. Trial character.",
+  "route": "Real on-foot input down the ramp, beside the berth, through the crew airlock to the interior, then back to the open hangar.",
+  "controls": {
+    "walk": "WASD relative to camera heading",
+    "orbit": "Mouse and arrow keys",
+    "zoom_metres": [
+      1.5,
+      10.0
+    ],
+    "default_zoom_metres": 4.2,
+    "toggle_first_third": "P",
+    "recenter": "C",
+    "restart": "R",
+    "switch": "N"
+  },
+  "collision": "22 cm swept sphere with 2 cm margin. Only the rendered distance shortens at a wall or ceiling.",
+  "binary_sha256": "24f51a9b1a81aaf3309978b0d0da4b7e0cd6485f935e34ca9d7fa07837c06086",
+  "cooked_files": {
+    "Aquila-Windows.pak": "96e1f726462e5e878f67ed825c79c08b1a8d7334465fc6cd4327b01782615226",
+    "Aquila-Windows.ucas": "e15a8822283969aa5cd65fc28930958c9d1fd135917db7b174844826b4ffbcd7",
+    "Aquila-Windows.utoc": "b415fe42676f4cba22ae3842e182b5eff296a051701d1dc46cd78c3633498df4",
+    "global.ucas": "2882be2beba91906d62c632e04c9a6574a81a76061f86e90c984e9099a577aa0",
+    "global.utoc": "767f6a76bf0d0d05468592ceb3e41131fab88da59a3ecbeeeb96e051458d30a2"
+  },
+  "carriers": [
+    {
+      "name": "Delta Tree",
+      "destination": "the branch junction",
+      "sampled_poses": 9194,
+      "minimum_eye_distance_m": 0.881,
+      "heading_drift_degrees": 0.0,
+      "stride_played": true,
+      "wall_distance_m": 2.917,
+      "ceiling_distance_m": 3.966,
+      "selected_zoom_m": 10.0,
+      "views": [
+        {
+          "path": ".runtime/walking-camera-r306/verify-walking/20261208T060028771683Z/frames/delta-walking-ramp.png",
+          "report_file": "r306-delta-walking-ramp.png",
+          "sha256": "50344d6286cf22b01dccbb15d53b83be988ff87dcee16fab755ee34add8cb829",
+          "caption": "Delta Tree at Peregrine’s ramp"
+        },
+        {
+          "path": ".runtime/walking-camera-r306/verify-walking/20261208T060028771683Z/frames/delta-walking-airlock.png",
+          "report_file": "r306-delta-walking-airlock.png",
+          "sha256": "f4fc7bf554a035e07281cfb29ea88070afb340cd4cec7fe5addb596b91316e56",
+          "caption": "Delta Tree at the crew airlock"
+        }
+      ]
+    },
+    {
+      "name": "Glacier Tongue",
+      "destination": "the lift lobby",
+      "sampled_poses": 10066,
+      "minimum_eye_distance_m": 0.898,
+      "heading_drift_degrees": 0.0,
+      "stride_played": true,
+      "wall_distance_m": 1.75,
+      "ceiling_distance_m": 2.828,
+      "selected_zoom_m": 10.0,
+      "views": [
+        {
+          "path": ".runtime/walking-camera-r306/verify-walking/20261208T060028771683Z/frames/glacier-walking-ramp.png",
+          "report_file": "r306-glacier-walking-ramp.png",
+          "sha256": "8ce3b658a0a48ca5a54956b5f0c99afbdbf98b95ff73ecb1c2c500d8d45d0de8",
+          "caption": "Glacier Tongue at Peregrine’s ramp"
+        },
+        {
+          "path": ".runtime/walking-camera-r306/verify-walking/20261208T060028771683Z/frames/glacier-walking-airlock.png",
+          "report_file": "r306-glacier-walking-airlock.png",
+          "sha256": "e381f31a301f6de331d928b830d7228e63a31f2e6251acad129d37c1c213188d",
+          "caption": "Glacier Tongue at the crew airlock"
+        }
+      ]
+    }
+  ],
+  "packaged_tests": {
+    "walking": {
+      "path": ".runtime/walking-camera-r306/verify-walking/20261208T060028771683Z",
+      "test": "Aquila.Boarding.WalkingOrbit.BothCarriers",
+      "seconds": 60.03,
+      "views": 8,
+      "errors": 0,
+      "warnings": 0
+    },
+    "camera": {
+      "path": ".runtime/walking-camera-r306/verify-camera/20261208T060232750127Z",
+      "test": "Aquila.Boarding.SurveyCameras.BothCarriers",
+      "seconds": 93.83,
+      "views": 50,
+      "errors": 0,
+      "warnings": 0
+    },
+    "passenger": {
+      "path": ".runtime/walking-camera-r306/verify-passenger/20261208T060420421977Z",
+      "test": "Aquila.Boarding.PassengerSurvey.BothCarriers",
+      "seconds": 91.14,
+      "views": 12,
+      "errors": 0,
+      "warnings": 0
+    },
+    "manual": {
+      "path": ".runtime/walking-camera-r306/verify-manual/20261208T060600642632Z",
+      "test": "Aquila.Boarding.LowerHangar.BothShips",
+      "seconds": 93.53,
+      "views": 16,
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "prior_attempts": [
+    {
+      "path": ".runtime/walking-camera-r306/verify-walking/20261208T055625988612Z",
+      "errors": [
+        "Walking route timed out at step 2, waypoint 6, position X=-310.998 Y=-4612.002 Z=92.150"
+      ]
+    }
+  ],
+  "prior_attempt_resolution": "Aligned the simulated return walk with the narrow doorway before holding S. The return itself used normal WASD.",
+  "window": {
+    "title": "Aquila - Hangar Walk",
+    "pid": 41800,
+    "checked_at": "2026-12-08T06:02:07.8033205Z",
+    "game_windows": 1,
+    "single_visible": true,
+    "starting_ship": "DeltaTree",
+    "injected_input": false,
+    "ordinary_run": ".runtime/walking-camera-r306/play/20261208T060204866952Z"
+  },
+  "journals": {
+    "both_matched": true,
+    "isolated_campaign_empty": true,
+    "live_sequence": 151681,
+    "live_parent": 151680
+  },
+  "owner_review": "Jake approved this implementation in chat. Walking feedback pending.",
+  "local_report": {
+    "round": 306,
+    "served_http": true,
+    "captures_matched": 4,
+    "controls_current": true,
+    "paseo_snapshot": false,
+    "paseo_detail": "Paseo reported no connected browser host. The round, guide and four original PNGs answered locally."
+  }
+}

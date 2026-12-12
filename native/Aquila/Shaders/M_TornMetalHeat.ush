@@ -1,0 +1,8 @@
+// This opaque material is fitted only to the exposed alloy faces. The bore and paint keep their own finishes.
+float heat = saturate(Settings.x);
+float3 p = Local - float3(Settings.y, Settings.z, 0.);
+float swirl = .5 + .5 * sin(1.35*p.y - .95*p.z + .30*p.x + .85*sin(1.6*p.z + .4*p.x));
+float edge = lerp(.20, 1., smoothstep(-6., 1., p.x));
+float ember = heat * edge * (.49 + .51*swirl);
+float3 color = lerp(float3(1.25,.037,.006), float3(3.8,.95,.12), smoothstep(.24,.81,ember));
+return color * ember * 1.9;

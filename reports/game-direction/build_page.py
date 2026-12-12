@@ -4,6 +4,7 @@ import json
 import shutil
 import subprocess
 import sys
+import tempfile
 from html import escape
 from pathlib import Path
 
@@ -1422,8 +1423,9 @@ def rebuilt_hulls(out, proof):
     source = HERE / "media/hull-review-r174"
     viewer_js = source / "viewer.bundle.js"
     viewer_source = HERE / "hull-review-viewer.mjs"
+    viewer_sources = (viewer_source, HERE / "hull-flight-camera.mjs")
     compiler = ROOT / "node_modules/@esbuild/win32-x64/esbuild.exe"
-    if compiler.is_file() and (not viewer_js.is_file() or viewer_js.stat().st_mtime < viewer_source.stat().st_mtime):
+    if compiler.is_file() and (not viewer_js.is_file() or any(src.stat().st_mtime > viewer_js.stat().st_mtime for src in viewer_sources)):
         source.mkdir(parents=True, exist_ok=True)
         subprocess.run([str(compiler),str(viewer_source),"--bundle","--format=esm","--platform=browser","--target=es2022",
                         "--minify","--legal-comments=inline","--outfile="+str(viewer_js)], check=True)
@@ -3526,6 +3528,3268 @@ def ship_glacier_stern_view(out, proof):
         "aquila-direction-r259-next", "Delta’s local study is ready for a fitting and roof check on its ten existing mounts.",
         short="Delta fitting and roof", follows="aquila-direction-r258-next")
     return page.entry(proof["round"], "Glacier’s stern angle and crossing", section, when=proof["local_date"])
+
+
+def carrier_turret_design(out, proof):
+    state = proof["studio"]
+    info = decide.recap(
+        "Four turret families now have distinct designs for Delta Tree and Glacier Tongue.",
+        [("Twin burst", "Two barrels sit inside Delta’s bronze-edged shoulders or beneath Glacier’s swept silver brows."),
+         ("Kinetic", "A single long barrel follows Delta’s ivory spine or Glacier’s narrow silver shell."),
+         ("Plasma", "Paired arms frame one violet lens. The opening stays visible from above."),
+         ("Pulse", "Three emitters share a short housing. Delta has bronze rims. Glacier has an indigo visor."),
+         ("Mounts", "Each ship reuses its four designs across 60 swappable mounts.")],
+        dict(did="Used the original ship paintings and their accepted clean hulls for all eight concepts.",
+             why="You wanted to recognize both the ship and the gun type from the turret itself.",
+             working="Both Blender twin studies reopen with independent barrels, a swivel, a hinge and a fixed deck collar.",
+             not_working="The playable Delta damage trial still uses its earlier turret.",
+             next="Fit the new twin exterior over the working damage parts, then check it in a duel."))
+    public = {}
+    by_family = {}
+    for slug, ship in proof["ships"].items():
+        def media(record, suffix):
+            p = ROOT / record["path"]
+            return available_media(out, p, f"r333-{slug}-{suffix}{p.suffix}")
+        public[slug] = dict(name=ship["name"], original=media(ship["original"], "carrier"), families={})
+        for key, design in ship["families"].items():
+            images = dict(name=design["name"], concept=media(design["concept"],key),
+                          sheet=media(design["sheet"],key+"-drawings"), models={})
+            if "studio_fitted" in design:
+                images["models"]["fitted"] = dict(label="Clean fitted turret",url=media(design["studio_fitted"]["glb"],key+"-fitted"))
+            if "studio_review" in design:
+                images["models"]["studio"] = dict(label="Tripo shape study", url=media(design["studio_review"],key+"-tripo"))
+            if "fitting" in design:
+                images["models"]["blender"] = dict(label="Editable Blender fit",url=media(design["fitting"]["glb"],key+"-fit"))
+            public[slug]["families"][key] = images
+            view = f"turret-studies.html?ship={slug}&amp;family={key}"
+            caption = " · " + ship["name"]
+            tile = page.figure(images["concept"],design["name"],caption) if images["concept"] else ""
+            tile += f'<p><a class="qref" href="{view}">Inspect {escape(ship["name"])}</a></p>'
+            by_family.setdefault(key,[]).append(tile)
+    compiler=ROOT/"node_modules/@esbuild/win32-x64/esbuild.exe"
+    bundle=HERE/"media/turret-studies-r333/viewer.js"
+    scripts=(HERE/"turret-studies.mjs",HERE/"hull-flight-camera.mjs")
+    if compiler.is_file() and (not bundle.is_file() or any(p.stat().st_mtime>bundle.stat().st_mtime for p in scripts)):
+        bundle.parent.mkdir(parents=True,exist_ok=True)
+        subprocess.run([str(compiler),str(scripts[0]),"--bundle","--format=esm","--platform=browser",
+                        "--target=es2022","--minify","--legal-comments=inline","--outfile="+str(bundle)],check=True)
+    available_media(out,bundle,"r333-turret-studies.js")
+    shutil.copyfile(HERE/"turret-studies.html",out/"turret-studies.html")
+    (out/"turret-studies.json").write_bytes((json.dumps(public,indent=2)+"\n").encode())
+    gallery = '<p><a class="qref" href="turret-studies.html">Open turret drawings and free-flight viewer</a></p>'
+    gallery += "".join(page.grid(*tiles) for tiles in by_family.values())
+    info += decide.info_thread("aquila-direction-r333-turrets","Compare the eight turret designs",gallery,short="Compare turret families")
+    paid = '<p>You approved up to ten models, 60 Studio credits each and 600 overall.</p>'
+    paid += '<p>Eight first designs leave two model slots for revisions.</p>'
+    for line in state.get("report_lines",[]):
+        paid += "<p>"+escape(line)+"</p>"
+    info += decide.info_thread("aquila-direction-r333-credit","Tripo Studio jobs",paid,short="Studio jobs and credits")
+    info += decide.whats_next("aquila-direction-r333-next",state.get("next","Fit each finished study against its drawings before putting the first twin into a duel."),
+                              short="Fitted turret in battle",follows="aquila-direction-r332-next")
+    return page.entry(333,"Eight ship-specific turret designs",info,when="2026-12-09")
+
+
+def carrier_turret_fittings(out, proof):
+    section = decide.recap(
+        "All eight turret designs now fire aboard their ships. Both twins also have a playable damage trial.",
+        [("Delta Tree", "Bronze rims and ivory shells follow the ship’s courtyard shapes."),
+         ("Glacier Tongue", "Silver shells and indigo panels follow the ship’s overlapping plates."),
+         ("Battle", "Each ship fired with 60 fitted guns. The three pulse flashes start at their own ports."),
+         ("Damage", "After one barrel failed, its twin returned fire. A later hit ignited a loaded round."),
+         ("Studio", "Eight models cost 440 Studio credits. The balance after the eighth was 24,620.")],
+        dict(did="Built eight editable turrets from the approved ship art, drawings and saved Tripo models.",
+             why="Each gun should belong to its carrier and still look distinct while firing.",
+             working="Both carriers passed the firing checks. Both twins passed all nine damage and supply cases.",
+             not_working="Ordinary fleet battles still apply damage to the ship as a whole.",
+             next="Connect one twin’s working parts to the place a projectile strikes in an ordinary duel."))
+    body=('<p><a class="qref" href="turret-studies.html">Fly around all eight turrets</a></p>'
+          '<p>Choose a ship and turret. Use <strong>Aim and fire</strong> to move its joints.</p>')
+    for key,title,caption in (
+        ("family_fire","All four families firing","Delta and Glacier alternate. Watch the twin barrels, long cannon, violet lens and three pulse ports."),
+        ("fleet","Both full batteries","All 120 fittings use the new exteriors in the Windows simulator."),
+        ("delta_exchange","Delta Tree’s twin takes damage","The ship returns fire through its surviving barrel before the loaded round ignites."),
+        ("glacier_exchange","Glacier Tongue’s twin takes damage","Watch the silver housing open around the damaged parts.")):
+        file=ROOT/proof["media"][key]["path"]
+        media=available_media(out,file,"r334-"+key+file.suffix)
+        if media: body+=page.figure(media,title," · "+caption,look=key=="family_fire")
+    body+=('<p>On the Windows desktop, open <strong>Aquila Ship Turret Review</strong>. Choose <strong>Watch exchange</strong>.</p>'
+           '<p>For Glacier, choose <strong>Back to fitting</strong>, select Glacier Tongue, then choose <strong>Turret damage trial</strong>.</p>'
+           '<p>The exercise maps two incoming hits to marked parts. A normal duel still uses shipwide damage.</p>')
+    section+=decide.info_thread("aquila-direction-r334-ships","See the turrets aboard both ships",body,short="Turret viewer and Windows footage")
+    section+=decide.whats_next("aquila-direction-r334-next",
+        "Connect one twin to ordinary duel impacts. Check that a hit misses, breaks one barrel or disables the turret.",
+        short="Damage at the impact point",follows="aquila-direction-r333-next")
+    return page.entry(334,"Eight working turret fittings",section,when="2026-12-09")
+
+
+def carrier_turret_visual_approval():
+    section = decide.recap(
+        "Jake approved the look of all eight turret designs.",
+        [("Delta Tree", "Ivory housings and bronze trim match the ship’s courtyards."),
+         ("Glacier Tongue", "Overlapping silver plates and indigo panels match the hull."),
+         ("Families", "Each ship has a twin gun, kinetic cannon, plasma caster and pulse repeater."),
+         ("Fittings", "The four designs fill 60 mounts per carrier."),
+         ("Open", "Ordinary duels still apply damage to the whole ship.")],
+        dict(did="Recorded Jake’s approval from chat.",
+             why="The four gun families each needed a shape and finish that belonged on their ship.",
+             working="All eight fittings can be inspected from any angle.",
+             not_working="Only the damage trial can disable individual turret parts.",
+             next="Test whether a hit during an ordinary duel disables the part it strikes."))
+    section += decide.info_thread(
+        "aquila-direction-r335-art", "Both turret sets approved",
+        '<p>Jake reviewed the designs in chat.</p><blockquote>okay. Yeah, that looks good</blockquote>'
+        '<p><a class="qref" href="turret-studies.html">Fly around the approved designs</a></p>',
+        short="Jake’s visual approval")
+    section += decide.whats_next(
+        "aquila-direction-r335-next",
+        "The next proposed test follows one twin turret in a regular duel. Combat testing is paused here.",
+        short="One twin turret in a duel", follows="aquila-direction-r334-next")
+    return page.entry(335, "Turret designs approved", section, when="2026-12-09")
+
+
+def carrier_spatial_duel(out, proof):
+    section = decide.recap(
+        "A hit broke one barrel in a regular duel. Its twin kept firing until a later hit broke it.",
+        [("Delta Tree", f"The surviving barrel fired {proof['ships']['delta']['survivor_shots']} more shots."),
+         ("Glacier Tongue", f"The surviving barrel fired {proof['ships']['glacier']['survivor_shots']} more shots."),
+         ("Flight", "The first surface crossed by the shot determines what gets hit."),
+         ("Defenses", "A shield stop, an armor stop and a miss each left both barrels intact."),
+         ("Scope", "One twin turret per carrier has working barrel damage in the arena.")],
+        dict(did="Connected hits on the fitted barrels to firing, recoil and visible damage.",
+             why="The observer can tell which barrel still works after the flash clears.",
+             working="The Windows simulator replayed the exchange on both carriers.",
+             not_working="Power and ammunition damage inside the housing still belong to the cutaway trial.",
+             next="The next candidate is a hit through the housing in this same duel."))
+    body = '<p>Watch the bent barrel after the flash. The other barrel recoils when it fires.</p>'
+    for key, title in (("delta", "Delta Tree"), ("glacier", "Glacier Tongue")):
+        ship = proof["ships"][key]
+        clip = available_media(out, ROOT / ship["clip"]["path"], f"r336-{key}-duel.mp4")
+        if clip:
+            body += page.figure(clip, title, f" · The surviving barrel fired {ship['survivor_shots']} shots before it was hit.", look=key=="delta")
+        else:
+            body += f"<p>The local {title} recording is unavailable.</p>"
+    body += ('<p>On Windows, open <strong>Aquila Turret Duel</strong>. Choose a carrier, then <strong>Watch turret duel</strong>.</p>')
+    section += decide.info_thread("aquila-direction-r336-duels", "Watch both duels", body, short="Barrels breaking in the arena")
+    section += decide.whats_next("aquila-direction-r336-next",
+        "The next candidate brings the power unit from the cutaway into a regular duel.",
+        short="Damage inside the housing", follows="aquila-direction-r335-next")
+    return page.entry(336, "A shot disables the barrel it hits", section, when="2026-12-09")
+
+
+def carrier_impact_depth(out, proof):
+    section = decide.recap(
+        "A hit now throws a flash out from the metal. You can see its depth from the side.",
+        [("Old flash", "The camera could expose the square used to draw the hit."),
+         ("New flash", "A bright core opens into uneven tongues of orange flame."),
+         ("Cover", "A barrel in front hides the part of the flash behind it."),
+         ("Deck hit", "The next shell lands beside the turret. Its flash stays close to the fitting."),
+         ("Damage", "The struck barrel stays bent after the flash clears.")],
+        dict(did="Replaced the flat effects for shield, armor and hull hits.",
+             why="Jake could see a square when a round hit.",
+             working="On each carrier, three views caught one hit at the same instant.",
+             not_working="The new look still awaits Jake’s review.",
+             next="The desktop duel opens this build for a closer look."))
+    pair = available_media(out, ROOT / proof["before_after"]["path"], "r337-impact-before-after.jpg")
+    body = "<p>Look at the straight edge across Delta’s deck in the old view.</p>"
+    if pair:
+        body += page.figure(pair, "The same deck hit before and after", " · Same camera and instant.", look=True)
+    else:
+        body += "<p>The local deck comparison is unavailable.</p>"
+    angles = available_media(out, ROOT / proof["angle_sheet"]["path"], "r337-impact-angles.jpg")
+    body += "<p>Each row freezes one barrel hit. Follow the flash from the side to overhead.</p>"
+    if angles:
+        body += page.figure(angles, "One hit from three angles", " · Delta Tree above. Glacier Tongue below.")
+    else:
+        body += "<p>The local angle comparison is unavailable.</p>"
+    body += "<p>Both ships fire on their own. The surviving barrel keeps firing between hits.</p>"
+    for key, title in (("delta", "Delta Tree"), ("glacier", "Glacier Tongue")):
+        clip = available_media(out, ROOT / proof["ships"][key]["clip"]["path"], f"r337-{key}-duel.mp4")
+        if clip:
+            body += page.figure(clip, title, " · Windows simulator at normal speed.")
+        else:
+            body += f"<p>The local {title} replay is unavailable.</p>"
+    body += "<p>Open <strong>Aquila Turret Duel</strong> on Windows. Choose a carrier, then <strong>Watch turret duel</strong>.</p>"
+    section += decide.info_thread("aquila-direction-r337-duels", "See both impacts", body, short="Three angles and both duels")
+    section += decide.whats_next("aquila-direction-r337-next",
+        "The next combat candidate is the power unit inside the turret.", short="Damage inside the turret",
+        follows="aquila-direction-r336-next")
+    return page.entry(337, "Bullet hits have depth", section, when="2026-12-09")
+
+
+def carrier_duel_opened(fractures=False, started=False):
+    number = 340 if fractures else 338
+    comparison = ('<p><a href="#round339">See the broken barrels on both ships</a></p>' if fractures else
+                  '<p><a href="#round337">Previous impact comparison and both replays</a></p>')
+    section = decide.recap(
+        "Aquila opened and the duel started." if started else "Aquila opened on Ship fitting with Delta Tree selected.",
+        [("Start", "The game recorded the exchange starting after Ship fitting opened." if started else "Click Watch turret duel in the upper left."),
+         ("Other carrier", "Select Glacier Tongue first to watch its turret."),
+         ("Observer", "Both ships fire automatically."),
+         ("Window", "One game window answered after startup."),
+         ("Saves", "Both campaign journals stayed unchanged through startup.")],
+        dict(did="Opened the Windows duel with the breakable twin barrels." if fractures else "Opened the Windows build with the revised bullet impacts.",
+             why="Jake wanted to see the duel in the game.",
+             working="One game window is responding." if started else "The simulator reached Ship fitting.",
+             not_working="The new barrel damage still awaits player feedback." if started else "The firing sequence waits for the start button.",
+             next="Watch the turret when the first round hits."))
+    section += decide.info_thread(f"aquila-direction-r{number}-launch", "The game window",
+        "<p>In Aquila, the start button sits below <strong>Turret damage trial</strong>.</p>" + comparison,
+        short="Find the duel")
+    section += decide.whats_next(f"aquila-direction-r{number}-next",
+        "Watch the struck barrel after the flash clears." if started else "Watch turret duel starts the selected carrier’s exchange.",
+        short="Watch the break" if started else "Start the exchange")
+    return page.entry(number, "Barrel fracture duel opened" if fractures else "Turret duel opened for play", section, when="2026-12-09")
+
+
+def carrier_audition_player(src, label, preload="metadata"):
+    return (f'<audio class="r363-audition" controls preload="{preload}" aria-label="{escape(label, quote=True)}" '
+            'onplay="document.querySelectorAll(\'audio.r363-audition\').forEach(a => { if (a !== this) a.pause(); })" '
+            f'src="{escape(src, quote=True)}"></audio>')
+
+
+def carrier_recording_card(out, ship, clip, title, *, speaker=None, preload="none", show_caption=True):
+    src = available_media(out, ROOT / clip["listen"]["audio"], f'r369-{ship}-{clip["key"]}.mp3')
+    caption = f'<p><q>{escape(clip["caption"])}</q></p>' if show_caption else ""
+    player = (carrier_audition_player(src, f'{speaker or title} · {clip["cue"]}', preload)
+              if src else '<p>This recording is unavailable in this copy.</p>')
+    return f'<section class="voice-card"><h4>{escape(title)}</h4>{caption}{player}</section>'
+
+
+def carrier_fighter_wings(out, art, proof):
+    section = decide.recap(
+        "Each carrier starts with two fighters and can fit up to ten. Each fighter carries its own shield.",
+        [("Wing", "The simulator lets you fit one fighter at a time on either carrier."),
+         ("Shield", "Ordinary rounds drain that fighter’s field. Phase rounds can pass through and strike its hull."),
+         ("Recovery", "In the two-fighter test, each ship lost one fighter and recovered its wingmate."),
+         ("Design", "Delta’s fighter has branching ivory panels. Glacier’s has silver blades and an indigo belly."),
+         ("Models", "Both sets of drawings are ready for Tripo and packed into Blender.")],
+        dict(did="Built expandable fighter wings and drew a fighter for each carrier.",
+             why="You want fighters to work like small battleships.",
+             working="Both carriers launched wings of one, two and ten in the flight test.",
+             not_working="The duel uses test hulls. The campaign still needs a way to earn more fighters.",
+             next="Choose whether to run one Tripo study per design."))
+    body = ("<p>Each fighter keeps its own shield, hull damage and berth. Lost fighters leave three drifting pieces.</p>"
+            "<p>Each carrier sends its lead fighter out and assigns its wingmates to cover it. Survivors land and rearm.</p>")
+    if proof:
+        body += "<p>Windows caught these shield hits and breakups during the automatic duel.</p>"
+        for key, caption in (("delta-field", "Delta Tree · fighter shield"), ("glacier-field", "Glacier Tongue · fighter shield"),
+                             ("delta-wreck", "Delta Tree · lost fighter"), ("glacier-wreck", "Glacier Tongue · lost fighter")):
+            shot = available_media(out, ROOT / proof["frames"][key], "r379-" + key + ".png")
+            if shot:
+                body += page.figure(shot, caption)
+    section += decide.info_thread("aquila-direction-r379-wings", "Fighters in the automatic duel", body,
+                                  short="Flight and damage", follows="aquila-direction-r378-wing")
+    gallery = ""
+    for key, ship in art["ships"].items():
+        for kind, label in (("concept", "Fighter design"), ("sheet", "Four views")):
+            src = available_media(out, ROOT / ship[kind]["path"], "r379-" + key + "-" + kind + ".png")
+            if src:
+                gallery += page.figure(src, ship["name"] + " · " + label, look=kind=="concept")
+    gallery += "<p>Both front drawings show some upper surface. The top and side drawings guide width and height.</p>"
+    section += decide.question(
+        "aquila-direction-r379-studio", "May I spend up to 60 Tripo credits per fighter, 120 total, for both designs?",
+        [("both", "Run both studies (my recommendation)"), ("revise", "Revise the drawings first"), ("wait", "Hold the models")],
+        short="Two Tripo studies", why="One study per design supplies a shape to refine in Blender.", anchors_html=gallery)
+    section += decide.whats_next("aquila-direction-r379-next",
+        "With approval, I’d save both models locally, fit them in Blender, then match each shield and wreck to its hull.",
+        short="Fit the fighter models", follows="aquila-direction-r378-next")
+    return page.entry(379, "Fighter wings and two carrier designs", section, when="2026-12-11")
+
+
+def carrier_fighter_models(out, art, proof):
+    section = decide.recap(
+        "Delta Tree and Glacier Tongue now launch fighters built from their own ship designs.",
+        [("Delta Tree", "Broad ivory wings frame its cockpit. Bronze trim follows the wing roots."),
+         ("Glacier Tongue", "Silver side blades leave open gaps beside its dark cockpit."),
+         ("Hangar", "Delta’s fighter measures 38 metres long. Glacier’s measures 41 metres. Both fit the side gate."),
+         ("Damage", "A shield hit flashes on the fighter’s shape. A destroyed fighter leaves three painted pieces."),
+         ("Studio", "Both models cost 55 credits each. Total spend was 110 of the approved 120 credits.")],
+        dict(did="Fitted both Studio models in Blender and put them into the Windows duel.",
+             why="Each carrier’s fighter should look related to the ship that launches it.",
+             working="Both carriers launched one, two and ten fighters in separate tests.",
+             not_working="Extra fighters can be fitted in the simulator. Campaign unlocks remain open.",
+             next="Both fighters are ready to inspect from any angle."))
+    public = {}
+    designs = '<p><a class="qref" href="fighter-studies.html">Rotate or fly around either fighter</a></p>'
+    for slug, ship in art["ships"].items():
+        concept = available_media(out, ROOT / ship["concept"]["path"], f"r379-{slug}-concept.png")
+        sheet = available_media(out, ROOT / ship["sheet"]["path"], f"r379-{slug}-sheet.png")
+        carrier = available_media(out, ROOT / ship["parent_painting"]["path"], f"r380-{slug}-carrier.png")
+        model = available_media(out, ROOT / ship["studio"]["fitted"]["path"], f"r380-{slug}-fighter.glb")
+        family = dict(name="Fighter", concept=concept, sheet=sheet,
+                      models={"fitted":dict(label="Fitted flight model", url=model)} if model else {})
+        public[slug] = dict(name=ship["name"], original=carrier, families={"fighter":family})
+        designs += f'<p><a href="fighter-studies.html?ship={slug}">Inspect {escape(ship["name"])}’s fighter beside its drawing</a></p>'
+    template = (HERE/"turret-studies.html").read_text(encoding="utf8")
+    viewer = template.replace("<body>", '<body data-collection="fighters">').replace("Turret studies","Carrier fighters")
+    viewer = viewer.replace("turret concept","fighter concept").replace("Turret model camera","Fighter model camera")
+    (out/"fighter-studies.html").write_text(viewer,encoding="utf8")
+    (out/"fighter-studies.json").write_text(json.dumps(public,indent=2)+"\n",encoding="utf8")
+    section += decide.info_thread("aquila-direction-r380-models", "Both fitted fighters", designs,
+                                  short="Drawings and models", follows="aquila-direction-r379-studio")
+    body = "<p>In the two-fighter duel, each carrier lost one fighter and recovered the other.</p>"
+    for slug, ship in (("delta","Delta Tree"),("glacier","Glacier Tongue")):
+        cards = []
+        for key, title in (("field","Shield contact"),("wreck","Breakup")):
+            path = proof["frames"][slug+"-"+key]
+            shot = available_media(out,ROOT/path,"r380-"+slug+"-"+key+".png")
+            if shot:
+                cards.append(page.figure(shot,ship+" · "+title))
+        body += page.grid(*cards) if cards else ""
+    section += decide.info_thread("aquila-direction-r380-duel", "Fighters in the Windows duel", body,
+                                  short="Shield hits and wrecks", follows="aquila-direction-r379-wings")
+    section += decide.whats_next("aquila-direction-r380-next",
+        "Open Aquila Combat Simulator and choose Watch Delta fighter. The Next button follows its wingmate.",
+        short="Watch a fighter fly", follows="aquila-direction-r379-next")
+    return page.entry(380, "Two fitted fighters in the carrier duel",section,when="2026-12-11")
+
+
+def carrier_fighter_launch(proof):
+    section = decide.recap(
+        "The fighter duel opened directly in Aquila Combat Simulator.",
+        [("Delta Tree", "Choose Watch Delta fighter to follow its first craft out of the hangar."),
+         ("Wingmate", "Fighter 1 · Next switches to the second craft."),
+         ("Glacier Tongue", "Watch Glacier fighter switches the camera to Glacier’s wing."),
+         ("Wide view", "Leave fighter view returns to both carriers."),
+         ("Restart", "Replay duel brings both wings back for another launch.")],
+        dict(did="Opened the Windows game with two fighters aboard each carrier.",
+             why="You wanted to watch the fighters in the moving duel.",
+             working="The game window responded after the duel started.",
+             not_working="The fitted fighters still await your visual review.",
+             next="Watch either wing launch, fight and return on its own."))
+    saved = "Both campaign journals matched after launch." if proof["journals_matched"] else "The campaign journals changed during launch."
+    section += decide.info_thread("aquila-direction-r381-window", "Game window",
+        f"<p>{proof['visible_aquila_windows']} Aquila game window responded at launch. {saved}</p>",
+        short="Windows launch")
+    section += decide.whats_next("aquila-direction-r381-next",
+        "Choose Watch Delta fighter for the close view. Flight and landing are automatic.",
+        short="Follow the first fighter", follows="aquila-direction-r380-next")
+    return page.entry(381, "Fighter duel opened for play", section, when="2026-12-11")
+
+
+def carrier_fighter_routes(out, proof):
+    section = decide.recap(
+        "Fighters were parking outside the hangar. Surviving fighters also flew away after their carrier lost power.",
+        [("Lead fighter","The lead makes a close pass and fires at the opposing carrier."),
+         ("Wingmate","Its wingmate covers the carrier and intercepts enemy fighters. Another fighter can lead the next sortie."),
+         ("Busy hangar","Returning fighters circle near the door until they can land."),
+         ("Carrier disabled","Airborne survivors regroup beside their carrier and follow the drifting wreck."),
+         ("Observer","Follow a fighter to see its current order beside the camera buttons.")],
+        dict(did="Replaced fixed waiting points with moving passes and turns near the ship.",
+             why="Fighters looked idle or appeared to leave the fight for no reason.",
+             working="Both carriers recovered a fighter after holding the gate busy.",
+             not_working="Survivors whose carrier is destroyed have no hangar to return to.",
+             next="Choose Watch Delta fighter to follow its orders through the duel."))
+    rows = []
+    for ship in ("Delta","Glacier"):
+        old, new = proof["routes"][ship]["before"], proof["routes"][ship]["after"]
+        rows.append([ship, f'{old["gate_m"]:,.0f} m', f'{new["gate_m"]:,.0f} m',
+                     f'{old["wreck_m"]/1000:.1f} km', f'{new["wreck_m"]:,.0f} m'])
+    body = '<p>The first test delayed landing. The second disabled the carrier with its fighter outside.</p>'
+    body += table(["Carrier","Old gate distance","New gate distance","Old wreck distance","New wreck distance"],rows)
+    body += "<p>Distances are the farthest measured during each test. The wreck test ran for 100 seconds after power loss.</p>"
+    if proof.get("hud"):
+        shot = available_media(out,ROOT/proof["hud"],"r382-fighter-orders.png")
+        if shot:
+            body += page.figure(shot,"Delta’s first fighter on its attack pass"," · Read its order beside the camera buttons.")
+    section += decide.info_thread("aquila-direction-r382-routes","Where the fighters go",body,short="Flight checks")
+    section += decide.whats_next("aquila-direction-r382-next",
+        "In Aquila Combat Simulator, choose Watch Delta fighter. Fighter 1 · Next switches to its wingmate.",
+        short="Watch the wing",follows="aquila-direction-r381-next")
+    return page.entry(382,"Fighters stay with their carrier",section,when="2026-12-11")
+
+
+def carrier_fighter_swarm(out, proof):
+    section = decide.recap(
+        "Both fighters now cross to the opposing carrier and fight around it.",
+        [("Attack", "Wingmates circle opposite ways at different heights."),
+         ("Guns", "Each fighter carries 120 cannon rounds and fires three-round bursts."),
+         ("Opposition", "Fighters can turn to engage nearby hostile fighters."),
+         ("Flight", "Curved paths connect departure, attack and return. The nose turns gradually into each new heading."),
+         ("Recovery", "Survivors return when empty, badly damaged, recalled or after the opposing carrier falls.")],
+        dict(did="Removed the eight-second limit that sent fighters home.",
+             why="The old lead carried one shot. Its wingmate carried three.",
+             working="Both stock wings fired their guns and reached the opposing carrier.",
+             not_working="You haven’t reviewed the revised turns in play yet.",
+             next="Choose Watch Delta fighter to follow a crossing."))
+    rows = []
+    for fighter in proof["fighters"]:
+        rows.append([fighter["name"], str(fighter["shots"]), str(fighter["quarters"]),
+                     f'{fighter["nose_degrees"]:.2f}°', f'{fighter["course_degrees"]:.2f}°'])
+    body = "<p>One stock duel, two fighters per ship. Turns show the largest change between frames sampled 30 times per second.</p>"
+    body += table(["Fighter","Cannon rounds fired","Enemy quarters reached","Largest nose turn","Largest flight path turn"],rows)
+    body += "<p>Enemy quarters mark the four sides around the opposing carrier. Flight path turns cover the crossing and attack.</p>"
+    clip = available_media(out,ROOT / proof["clip"],"r383-fighter-swarm.mp4")
+    if clip:
+        body += page.figure(clip,"Delta fighters circling Glacier Tongue"," · Wide view, then a camera following one fighter.",look=True)
+    section += decide.info_thread("aquila-direction-r383-flight","Watch the fighters attack",body,short="Swarm in flight")
+    section += decide.whats_next("aquila-direction-r383-next",
+        "Replay duel starts a fresh fight. Fighter 1 · Next switches to the wingmate.",
+        short="Watch either fighter",follows="aquila-direction-r382-next")
+    return page.entry(383,"Fighters swarm the opposing carrier",section,when="2026-12-11")
+
+
+def carrier_fighter_swarm_feedback(feedback):
+    section = decide.recap(
+        "You approved how both fighter wings swarm the other carrier and turn through their passes.",
+        [("Crossing", "Both wingmates leave their carrier and cross the fight."),
+         ("Passes", "They circle the opposing ship in opposite directions."),
+         ("Turns", "The fighters keep moving as they bank out of the hangar."),
+         ("Guns", "Each carries 120 cannon rounds and fires in bursts."),
+         ("Return", "A surviving fighter can land and rearm for another sortie.")],
+        dict(did="Recorded your verdict on the revised flight.",
+             why="You wanted sustained fighting and smooth turns.",
+             working="All four fighters reached all four sides of the opposing carrier in the reviewed duel.",
+             not_working="You raised no further flight issue.",
+             next="Keep this flight as the reference for both wings."))
+    body = f'<blockquote>{escape(feedback["quote"])}</blockquote><p><a href="#h383">Round 383 flight test</a></p>'
+    section += decide.info_thread("aquila-direction-r384-feedback", "Your flight review", body,
+                                  short="Review recorded", follows="aquila-direction-r383-flight")
+    section += decide.whats_next("aquila-direction-r384-next", "Fighter flight review complete.",
+                                 short="Review complete", follows="aquila-direction-r383-next")
+    return page.entry(feedback["round"], "Fighter swarms approved", section, when=feedback["local_date"])
+
+
+def carrier_fighter_hangar_proposal():
+    section = decide.recap(
+        "I’d make fighter losses and repairs carry from one battle to the next.",
+        [("First fight", "Start with two fighters. One is lost and its damaged wingmate comes home."),
+         ("Hangar", "The survivor parks with visible damage. The other berth stays empty."),
+         ("Repairs", "Watch the survivor get repaired and rearmed automatically."),
+         ("Save", "Reload between battles to check that the carrier remembers each berth."),
+         ("Second fight", "Only the repaired fighter launches.")],
+        dict(did="Checked what the carrier remembers when a new duel starts.",
+             why="An empty berth would show what the first battle cost.",
+             working="Damaged fighters already return through the side gate.",
+             not_working="Starting a fresh duel restores the wing.",
+             next="Try the same two encounters with Delta Tree and Glacier Tongue."))
+    section += decide.info_thread(
+        "aquila-direction-r385-hangar", "What the hangar would show",
+        '<p>The test would save one damaged fighter and one empty berth before repairs begin.</p>'
+        '<p>You could reopen that save and watch the survivor get ready for battle.</p>'
+        '<p><a href="#h384">Approved fighter flight</a></p>', short="Between battles")
+    section += decide.question(
+        "aquila-direction-r385-build", "Should I build this two-battle hangar test for both carriers?",
+        [("build", "Build the hangar test (my recommendation)"), ("wait", "Leave it for later")],
+        short="Next fighter test", why="The same pair of berths would show a loss, a repair and the next launch.")
+    section += decide.whats_next(
+        "aquila-direction-r385-next", "With your go-ahead, I’d build the test using a separate save and the existing fighters.",
+        short="Two battles", follows="aquila-direction-r384-next")
+    return page.entry(385, "What comes home after a fight", section, when="2026-12-11")
+
+
+def carrier_fighter_wing_proposal():
+    section = decide.recap(
+        "I recommend two fighters per carrier. You could watch one get hit and its wingmate make it home.",
+        [("Today", "Each carrier already launches one fighter and takes it back aboard to rearm."),
+         ("Pair", "I’d give Delta Tree and Glacier Tongue two fighters each."),
+         ("Orders", "Each ship would decide when to send its pair out and when to call it home."),
+         ("Loss", "A destroyed fighter would leave debris and stay lost for that duel."),
+         ("Recovery", "You could follow the survivor through the side gate as it lands and rearms.")],
+        dict(did="Checked the existing fighter flight and the open combat work.",
+             why="With a pair, you can see what a carrier loses when only one comes home.",
+             working="One fighter per carrier already flies out and returns automatically.",
+             not_working="The duel still needs fighter losses and orders for a pair.",
+             next="Decide whether to build the two-fighter test."))
+    section += decide.info_thread(
+        "aquila-direction-r378-baseline", "Where the fighter test starts",
+        '<p>Both ships already use their side hangars. <a href="#h374">See the current fighter flight.</a></p>'
+        '<p><a href="#h377">Your carrier breakup review is complete.</a></p>',
+        short="Current duel")
+    section += decide.question(
+        "aquila-direction-r378-wing", "Should I build the two-fighter test for both carriers?",
+        [("build", "Build the fighter pairs (my recommendation)"), ("wait", "Leave it for later")],
+        short="Next combat test",
+        why="The first test would follow a surviving fighter home while its wingmate’s debris drifts past.")
+    section += decide.whats_next(
+        "aquila-direction-r378-next",
+        "With your go-ahead, I’d test launch, loss and recovery on both carriers. You could watch without piloting.",
+        short="Automatic flight in the duel", follows="aquila-direction-r377-next")
+    return page.entry(378, "Two fighters per carrier", section, when="2026-12-11")
+
+
+def carrier_wreck_feedback(feedback):
+    section = decide.recap(
+        "You approved the burning wreckage for Delta Tree and Glacier Tongue.",
+        [("Breakup", "Each carrier splits into seven pieces of its own hull."),
+         ("Drift", "The prow, bridge and drives tumble away from one another."),
+         ("Fire", "Flames follow the torn edges as each section turns."),
+         ("Cooling", "The fires die down at different times."),
+         ("Remains", "The large pieces keep drifting after the last fire burns out.")],
+        dict(did="Recorded your verdict on the carrier breakup.",
+             why="You wanted recognizable pieces left floating after the blast.",
+             working="Both ships retain their own shapes and paint in the wreckage.",
+             not_working="You raised no issue with this version.",
+             next="Keep the reviewed breakup."))
+    body = f'<blockquote>{escape(feedback["quote"])}</blockquote><p><a href="#h376">Revisit round 376</a></p>'
+    section += decide.info_thread("aquila-direction-r377-feedback", "Your review", body,
+                                  short="Wreckage approved", follows="aquila-direction-r376-wreck")
+    section += decide.whats_next("aquila-direction-r377-next", "The carrier breakup review is complete.",
+                                 short="Review complete", follows="aquila-direction-r376-next")
+    return page.entry(feedback["round"], "Carrier wreckage approved", section, when=feedback["local_date"])
+
+
+def carrier_wreckage(out, proof):
+    section = decide.recap(
+        "Both carriers break into seven painted sections. Fire follows their torn edges as the pieces tumble apart.",
+        [("Hull", "The prow, bridge, keel and engines come from each ship’s own model."),
+         ("Tears", "Open seams expose scorched metal, bent plates and ribs."),
+         ("Drift", "Each section inherits the carrier’s motion and spins around its own center."),
+         ("Fire", "Small scraps scatter and individual fires burn down. Some edges still glow 34 seconds after breakup."),
+         ("Remains", "All seven sections were still drifting 65 seconds after breakup, with the fires out.")],
+        dict(did="Cut both ships into pieces that remain visible after the blast.",
+             why="Jake wants to see the burning ship come apart and drift away.",
+             working="Both Windows duels kept all seven sections after the flash cleared.",
+             not_working="Jake has yet to review the new breakup in the moving duel.",
+             next="Play either ship’s breakup below."))
+    body="<p>Each clip follows the final hit through thirteen seconds of drifting wreckage.</p>"
+    for side, title in (("delta","Delta Tree"),("glacier","Glacier Tongue")):
+        data=proof["clips"][side]
+        video=available_media(out,ROOT/data["video"],f"r376-{side}-wreck.mp4")
+        poster=available_media(out,ROOT/data["poster"],f"r376-{side}-wreck.jpg")
+        if video and poster:
+            film=page.figure(video,title," · Breakup and drift",look=True).replace("controls muted loop","controls")
+            body+=film.replace("<video ",f'<video poster="{page.esc(poster)}" ',1)
+    section+=decide.info_thread("aquila-direction-r376-wreck","Watch both carriers come apart",body,short="Both breakup films")
+    late=""
+    for side,title,kind,caption in (("delta","Delta Tree","cooling"," · 34 seconds after the blast. Fires are dying down."),
+                                    ("glacier","Glacier Tongue","cold"," · 65 seconds after the blast. The plates are still drifting.")):
+        still=available_media(out,ROOT/proof["clips"][side][kind],f"r376-{side}-{kind}.png")
+        if still:
+            late+=page.figure(still,title,caption)
+    section+=decide.info_thread("aquila-direction-r376-late","After the fire dies down",late,short="Later views")
+    section+=decide.whats_next("aquila-direction-r376-next","Replay duel starts a fresh fight with both carriers intact.",short="Replay the duel")
+    return page.entry(376,"Burning wreckage from both carriers",section,when="2026-12-11")
+
+
+def carrier_surface_breakup(out, proof):
+    section = decide.recap(
+        "Rounds now stop at the hull. A dying carrier vents fire throughout its final call.",
+        [("Shield", "Regular rounds burst on the charged field. Phase rounds cross it and burst on metal."),
+         ("Hull", "A shot through open space can still miss. The bow and stern now catch rounds that hit them."),
+         ("Last call", "Delta lost power six simulation seconds before breakup. Her first impact flash used to fade during that wait."),
+         ("Breakup", "Fire starts at the fatal hit and spreads along the ship. The hull keeps catching rounds until it breaks."),
+         ("Pacing", "Stronger spare plates keep the stock duel close to its previous length.")],
+        dict(did="Fixed round travel and made the dying hull visible throughout the warning.",
+             why="Jake saw shots leave the far side and Delta go cold before her explosion.",
+             working="Both ships passed all 16 hit checks. Four shots outside the hull passed cleanly.",
+             not_working="Large torn wrecks that survive the blast remain open.",
+             next="Play either clip below to see the last hit and hear the ship."))
+    body = "<p>Each clip starts with a controlled hit on worn bow armor. A second shot strikes the stern during the call.</p>"
+    for side, title in (("delta", "Delta Tree"), ("glacier", "Glacier Tongue")):
+        film = proof["clips"][side]
+        src = available_media(out, ROOT / film["video"], f"r375-{side}-breakup.mp4")
+        poster = available_media(out, ROOT / film["poster"], f"r375-{side}-breakup.jpg")
+        if src and poster:
+            label = " · “Captain, can you still hear me?”" if side == "delta" else " · “Stay on this channel with me.”"
+            player = page.figure(src, title, label, look=True).replace("controls muted loop", "controls")
+            body += player.replace("<video ", f'<video poster="{page.esc(poster)}" ', 1)
+    section += decide.info_thread("aquila-direction-r375-breakup", "Watch either ship break apart", body, short="Two clips with sound")
+    pace = proof["pace"]
+    section += decide.whats_next("aquila-direction-r375-next",
+        f"Replay duel starts fresh. Stock Delta shut down at {pace['fatal']:.0f} seconds and broke apart at {pace['blast']:.0f}.",
+        short="Replay the full duel")
+    return page.entry(375, "Rounds stop on metal. Core failure spreads along the hull.", section, when="2026-12-11")
+
+
+def carrier_deployables(out, proof):
+    pace = proof["pace"]
+    section = decide.recap(
+        "A dying carrier breaks into the intercom. Each ship also carries a fighter, spare plating and echo decoys.",
+        [("Delta", "When her core fails, Delta asks whether the captain can still hear her."),
+         ("Glacier", "Glacier asks the captain to stay on her channel."),
+         ("Fighters", "Each fighter leaves its side hangar, releases a seeker and returns to rearm."),
+         ("Defense", "Two spare plates can cover worn armor. Two echo decoys can draw seekers away."),
+         ("View", "Watch Delta fighter follows the first craft. Click again for Glacier or to return to both ships.")],
+        dict(did="Connected both final calls and both kinds of deployable defense to the moving duel.",
+             why="Jake wants the ships to sound alive and have more ways to survive sustained fire.",
+             working="Both final calls played in Windows, even when the captain was listening to the other ship.",
+             not_working="A dedicated scream and fighter squadrons remain open.",
+             next="Replay the duel or listen to either final call below."))
+    voices = ""
+    for side, title, line in [("delta", "Delta Tree", "Captain, can you still hear me?"),
+                              ("glacier", "Glacier Tongue", "Stay on this channel with me.")]:
+        src = available_media(out, ROOT / proof["media"][side], f"r374-{side}-final.wav")
+        if src:
+            voices += f"<h4>{title}</h4><p><q>{line}</q></p>" + carrier_audition_player(src, title)
+    section += decide.info_thread("aquila-direction-r374-voices", "Hear each ship’s last call",
+        "<p>Both readings use the existing cast. Each played before its carrier broke apart.</p>" + voices, short="Two final calls")
+    body = (f"<p>Delta lost power after {pace['fatal']:.1f} seconds. Her hull broke apart at {pace['blast']:.1f} seconds. "
+            f"With the new equipment removed from both ships, Delta lost power at {pace['without']:.1f} seconds.</p>")
+    for key, title, caption in [
+            ("fighter", "Delta’s fighter", "Outside the hangar during its first sortie."),
+            ("echo", "Echo decoy", "The violet cluster draws a fighter’s seeker away from the hull."),
+            ("plate", "Reserve plating", "Three panels cover one worn hull section. Impact flashes have faded in this paused view.")]:
+        src = available_media(out, ROOT / proof["media"][key], f"r374-{key}.png")
+        if src:
+            body += page.figure(src, title, " · " + caption, look=True)
+    section += decide.info_thread("aquila-direction-r374-stores", "Fighters and defenses in the duel", body, short="See the three systems")
+    section += decide.whats_next("aquila-direction-r374-next",
+        "Choose Replay duel for a fresh fight. Choose Watch Delta fighter to follow the first launch.", short="Watch a sortie")
+    return page.entry(374, "Fighter sorties, defenses and final calls", section, when="2026-12-10")
+
+
+def carrier_endurance(out, proof):
+    pace = proof["pace"]
+    talk = proof["conversation"]
+    section = decide.recap(
+        "Delta and Glacier now have time to talk while their guns are firing.",
+        [("Pace", f"The same duel went from {pace['before_seconds']:.0f} seconds to about two minutes at normal speed."),
+         ("Shields", "Each generator restores charge in pulses. A break in incoming fire helps it recharge faster."),
+         ("Armor", "Bow, stern, port and starboard plates wear separately."),
+         ("Helm", "Each ship can turn a stronger side toward the other carrier after taking damage."),
+         ("Talk", "Open the intercom with I. Ask about a turn with 2. From outside, J switches ships.")],
+        dict(did="Added a shield recharger and a movable armor belt to both carrier fittings.",
+             why="Jake wanted time to talk and a reason for a damaged carrier to turn.",
+             working="Both ships finished three spoken replies apiece while fire continued.",
+             not_working="Campaign rules for finding or buying these upgrades remain open.",
+             next="Play the moving duel at normal speed. Replay duel starts it again."))
+    body = table(["Normal speed", "Time"], [
+        ("Previous duel", f"{pace['before_seconds']:.2f} seconds"),
+        ("Current duel", f"{pace['after_seconds']:.2f} seconds"),
+        ("Current duel with Delta’s belt and recharger removed", f"{pace['without_delta_upgrades_seconds']:.2f} seconds"),
+        ("First impact in both builds", f"{pace['first_impact_seconds']:.2f} seconds")])
+    body += ("<p>Delta starts with a port belt. Glacier starts with a starboard belt. "
+             "The helm can change which side faces the opponent as plates wear.</p>"
+             "<p>Choose Configure ship, then Armor to move the belt. Choose Shield to fit or remove its recharger.</p>")
+    section += decide.info_thread("aquila-direction-r373-armor", "What changes the length of the fight", body, short="Time and defenses")
+    src = available_media(out, ROOT / talk["frame"], "r373-live-intercom.png")
+    view = page.figure(src, "Delta answers during combat", " · Both ships were still firing.", look=True) if src else ""
+    body = (f"<p>The first question came at {talk['start_seconds']:.1f} seconds. "
+            f"The sixth answer finished at {talk['end_seconds']:.1f} seconds. "
+            f"The ships traded {talk['impacts']} more hits during the conversation.</p>")
+    section += decide.info_thread("aquila-direction-r373-talk", "Talking during a live duel", body + view, short="Six complete replies")
+    section += decide.whats_next("aquila-direction-r373-next",
+        "In Aquila Combat Simulator, press I and try a conversation at your own pace. Use Replay duel for another run.",
+        short="Try the longer fight")
+    return page.entry(373, "Room for a conversation under fire", section, when="2026-12-10")
+
+
+def carrier_cast_intercom(out, proof):
+    section = decide.recap(
+        "Delta Tree and Glacier Tongue now speak in their cast voices during the Windows duel.",
+        [("Voices", "Both ships have 19 recorded game lines."),
+         ("Listen", "Press I, then 1 to ask the tuned ship how it feels."),
+         ("Switch", "From outside, keep the intercom open. Press J, then 1 to hear the other ship."),
+         ("Battle", "The tuned ship can call out on its own as the fight changes."),
+         ("Cost", "The recordings play offline. This work used zero new credits.")],
+        dict(did="Connected each recorded line to its ship and caption.",
+             why="Ten captions have different performances from both speakers.",
+             working="Eight calls captured during play matched the cast masters.",
+             not_working="The first-contact greeting still needs both cast readings.",
+             next="Hear either ship in Aquila Combat Simulator."))
+    def pair(place, label):
+        cards = []
+        for ship, name in (("delta", "Delta Tree"), ("glacier", "Glacier Tongue")):
+            take = proof["captures"][f"{ship}-{place}"]
+            src = available_media(out, ROOT / take["wav"], f"r372-{ship}-{place}.wav")
+            player = carrier_audition_player(src, f"{name} {label}") if src else "<p>Game audio unavailable in this copy.</p>"
+            caption = f'<p><q>{escape(take["caption"])}</q></p>' if place == "outside" else ""
+            cards.append(f'<section class="voice-card"><h4>{name}</h4>{caption}{player}</section>')
+        return '<div class="voice-grid">' + "".join(cards) + "</div>"
+
+    body = ["<p>Hear what each ship says when its hull starts to fail.</p>", pair("outside", "hull warning"),
+            "<details><summary>Hear both ships explain the same turn</summary>",
+            f'<p><q>{escape(proof["captures"]["delta-core"]["caption"])}</q></p>', pair("core", "helm reply"), "</details>"]
+    body.append("<p>These clips contain the audio sent to the playing intercom. "
+                "The test also checked channel switching, mute and captions.</p>")
+    section += decide.info_thread("aquila-direction-r372-intercom", "Hear both ships under pressure",
+                                  "".join(body), short="Two calls from the game")
+    section += decide.whats_next("aquila-direction-r372-next",
+        "If the fight has ended, choose Replay duel. The cast first-contact greeting is a separate recording step.",
+        short="Listen in the duel")
+    return page.entry(372, "The cast voices are aboard both ships", section, when="2026-12-10")
+
+
+def carrier_first_contact_readings(out, proof):
+    section = decide.recap(
+        "Eager Delta, protective Glacier and a wary future ship are set. Hear the same four words three ways.",
+        [("Words", "Each reading says “There they are, Captain.”"),
+         ("Listen", "Play A, B and C together. You can replay any reading on its own."),
+         ("Compare", "Listen for which word lands hardest and where the speaker takes a breath."),
+         ("Voice", "All three use one temporary voice at matched volume."),
+         ("Cast", "Delta 5 and Glacier 6 are the cast speakers. The wary role belongs to a future ship.")],
+        dict(did="Made three local first-contact readings with your battle personalities.",
+             why="The same voice and words let you judge how the delivery changes.",
+             working="The short reel leaves a gap between readings. The answer key opens below it.",
+             not_working="The game still lacks a first-contact call.",
+             next="These readings can guide the two cast voices at the start of a fight."))
+    body = ['<div class="voice-review ship-dialogue-library"><h3>Play A, B and C</h3>',
+            f'<blockquote>{escape(proof["shared_line"])}</blockquote>']
+    reel = available_media(out, ROOT / proof["reel"]["audio"], "r371-first-contact-abc.mp3")
+    body.append(carrier_audition_player(reel, "All three first-contact readings") if reel
+                else '<p>The combined reading is unavailable in this copy.</p>')
+    body.append('<details><summary>Replay a single reading</summary><div class="voice-grid">')
+    directions = {"eager":"A quicker entrance and a lift on “Captain.”",
+                  "protective":"A firm opening and a deliberate pause before addressing the captain.",
+                  "wary":"An audible intake of breath, a hesitation on “there” and a hurried finish."}
+    rows = []
+    for reading in proof["readings"]:
+        letter = reading["letter"]
+        src = available_media(out, ROOT / reading["audio"], f"r371-reading-{letter.lower()}.mp3")
+        label = f"Reading {letter}"
+        player = (carrier_audition_player(src, label, "none") if src
+                  else '<p>This reading is unavailable in this copy.</p>')
+        body.append(f'<section class="voice-card"><h4>{escape(label)}</h4>{player}</section>')
+        kind = reading["personality"]
+        rows.append((escape(letter), escape(f'{reading["assignment"]} · {kind}'), directions[kind]))
+    body.append('</div></details><details><summary>Reveal the personalities</summary>')
+    body.append(table(["Reading","Role","Delivery"], rows))
+    body.append('</details><details><summary>About the voice</summary>'
+                '<p>This acting study used a local stock voice. It cost zero ElevenLabs credits. '
+                '<a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro voice model</a></p></details></div>')
+    section += decide.info_thread("aquila-direction-r371-readings", "Hear how each ship greets first contact",
+                                  "".join(body), short="Listen to first contact", follows="aquila-direction-r370-temperaments")
+    section += decide.whats_next("aquila-direction-r371-next",
+        "The planned cue plays once per ship at first contact. Later calls follow changes in the fight.",
+        short="First contact in the game", follows="aquila-direction-r370-next")
+    return page.entry(371, "One first-contact line, three personalities", section, when="2026-12-10")
+
+
+def carrier_battle_personalities(out, proof):
+    section = decide.recap(
+        "Start with three battle personalities. I’d try eager on Delta, protective on Glacier, and wary on a future ship.",
+        [("Eager", "Delta can sound delighted when a rival appears. A serious hit can still frighten her."),
+         ("Protective", "Glacier speaks up when his crew needs him. As the danger passes, his voice softens."),
+         ("Wary", "A third ship could hesitate on approach, then speak quickly once the shooting starts."),
+         ("Why three", "One ship enjoys the encounter, one thinks about the crew, and one wants everyone clear."),
+         ("First test", "Give them the same words at first contact so you can hear the difference in delivery.")],
+        dict(did="Compared the two cast voices when they gain ground and when their hulls are failing.",
+             why="Those moments should bring out different sides of the same ship.",
+             working="Both ships already have recorded lines for advantage, serious damage and relief.",
+             not_working="The current intercom has no call when an enemy first appears.",
+             next="Try one line as the fight approaches, before anyone takes damage."))
+    body = ['<div class="voice-review ship-dialogue-library"><h3>When they’re gaining ground</h3>',
+            '<p>These are the existing recordings. Delta celebrates the lead. Glacier thinks about bringing everyone home.</p>']
+    for cue in ("Gaining ground", "Hull failing"):
+        if cue == "Hull failing":
+            body.append('<details><summary>Hear both ships after serious damage</summary>')
+        body.append('<div class="voice-grid">')
+        for ship, cast in proof["ships"].items():
+            clip = next(c for c in cast["clips"] if c["cue"] == cue)
+            body.append(carrier_recording_card(out, ship, clip, cast["name"],
+                                              preload="metadata" if cue == "Gaining ground" else "none"))
+        body.append('</div>')
+        if cue == "Hull failing":
+            body.append('</details>')
+    body.append('<h3>First contact · proposed reading</h3><blockquote>There they are, Captain.</blockquote>')
+    body.append(table(["Personality", "How the same line would sound"], [
+        ("Eager · Delta", "A smile on “there,” a quick lift in pitch, then a louder “Captain.”"),
+        ("Protective · Glacier", "Clear and firm on “there.” A short pause, then warmth on “Captain.”"),
+        ("Wary · future ship", "A breath before “there.” The last words tumble out as the other ship draws closer."),
+    ]))
+    body.append('</div>')
+    section += decide.info_thread("aquila-direction-r370-temperaments", "Hear the same fight from two ships",
+                                  "".join(body), short="Compare the battle voices", follows="aquila-direction-r369-recordings")
+    section += decide.whats_next("aquila-direction-r370-next",
+        "I’d give each ship one first-contact call per encounter. Let the next call follow a change in the fight.",
+        short="First contact", follows="aquila-direction-r369-next")
+    return page.entry(370, "Three battle personalities for the ships", section, when="2026-12-10")
+
+
+def carrier_recorded_dialogue(out, proof):
+    credits = proof["outputs"]["provider_reported_credits"]
+    section = decide.recap(
+        "Delta 5 and Glacier 6 are cast. Each recorded a shuttle check and 19 game lines.",
+        [("Delta Tree", "When her hull is failing, she tells the captain she’s scared."),
+         ("Glacier Tongue", "Under the same pressure, he tells the captain he’s still listening."),
+         ("Same words", "Try the shuttle check with the names hidden. Reveal them after listening."),
+         ("Offline", "The download includes all 40 recordings and their captions."),
+         ("Cost", f"ElevenLabs charged {credits:,} credits for these recordings, within your approved pass.")],
+        dict(did="Saved your chosen speakers and recorded each line once.",
+             why="The same two voices can speak for their ships across scenes.",
+             working="Both named Peregrine and said six people were aboard.",
+             not_working="The Windows intercom still uses its earlier voices.",
+             next="The recordings are ready to connect to the intercom."))
+    ships = proof["ships"]
+
+    body = ['<div class="voice-review ship-dialogue-library"><h3>When the hull is failing</h3><div class="voice-grid">']
+    for ship, cast in ships.items():
+        critical = next(c for c in cast["clips"] if c["cue"] == "Hull failing")
+        body.append(carrier_recording_card(out, ship, critical, cast["name"], preload="metadata"))
+    body.append('</div><details><summary>Hear both ships say the same words</summary>')
+    test_line = next(c["caption"] for c in ships["delta"]["clips"] if c["stage"] == "reading")
+    body.append(f'<blockquote>{escape(test_line)}</blockquote><div class="voice-grid">')
+    for ship, label in (("glacier", "Voice A"), ("delta", "Voice B")):
+        reading = next(c for c in ships[ship]["clips"] if c["stage"] == "reading")
+        body.append(carrier_recording_card(out, ship, reading, label, show_caption=False))
+    body.append('</div><details><summary>Reveal the speakers</summary>'
+                '<p>Voice A is Glacier Tongue. Voice B is Delta Tree.</p></details></details>')
+    for ship, cast in ships.items():
+        more = [c for c in cast["clips"] if c["stage"] == "game" and c["cue"] != "Hull failing"]
+        body.append(f'<details><summary>Hear {escape(cast["name"])}’s other {len(more)} game lines</summary><div class="voice-grid">')
+        body.extend(carrier_recording_card(out, ship, c, c["cue"], speaker=cast["name"]) for c in more)
+        body.append('</div></details>')
+    pack = proof["download"]
+    bundle = available_media(out, ROOT / pack["path"], "r369-ship-dialogue.zip")
+    if bundle:
+        body.append(f'<p><a download="Aquila-Ship-Dialogue.zip" href="{escape(bundle, quote=True)}">'
+                    f'Download all 40 recordings and captions ({pack["bytes"] / 1_000_000:.1f} MB)</a></p>')
+    else:
+        body.append('<p>The offline download is unavailable in this copy.</p>')
+    body.append('</div>')
+    section += decide.info_thread("aquila-direction-r369-recordings", "Hear both ships respond to the same danger",
+                                  "".join(body), short="Listen to the ships", follows="aquila-direction-r368-cast")
+    section += decide.whats_next("aquila-direction-r369-next",
+        "The next game change is to play these lines when their matching intercom calls fire.",
+        short="Connect the recordings", follows="aquila-direction-r368-next")
+    return page.entry(369, "The ships have recorded their dialogue", section, when="2026-12-10")
+
+
+def carrier_voice_cast_pair(out, proof):
+    picks = proof["accepted_age_picks"]
+    pair = f'Delta {picks["delta"]["number"]} and Glacier {picks["glacier"]["number"]}'
+    reserve = proof["remaining_approved_credits"]
+    section = decide.recap(
+        f"{pair} sound the right age to you. I recommend casting both.",
+        [("Delta Tree", "Hear her full reading, from the first hit to the shuttle’s return."),
+         ("Glacier Tongue", "He reads the same words at the same volume."),
+         ("First new line", "Each ship will report how many people came back aboard Peregrine."),
+         ("Game dialogue", "Each voice has 19 lines ready to record."),
+         ("Credits", f"The two checks and all 38 game lines fit the {reserve:,} credits already reserved.")],
+        dict(did="Matched both answers to the original speakers and their recordings.",
+             why="You liked their age. The remaining choice is who voices each ship in the game.",
+             working="Both full readings play below.",
+             not_working="The game still uses its earlier voices.",
+             next="Choose whether to cast this pair and record their lines."))
+    qid = "aquila-direction-r368-cast"
+    cards = []
+    for ship, picked in picks.items():
+        number = picked["number"]
+        label = f"{ship.title()} {number}"
+        src = available_media(out, ROOT / picked["full_performance"]["audio"], f"r367-{ship}-{number}-full.mp3")
+        player = (f'<span class="pickwith">{carrier_audition_player(src, label + " · full audition")}</span>'
+                  if src else '<p>This recording is unavailable in this copy.</p>')
+        cards.append(f'<section class="voice-presence-card"><h3>{escape(label)}</h3>{player}</section>')
+    cast = decide.pick(qid, "cast-both", "Cast both and record", mode="single", text="Cast both and record", mine=True)
+    section += decide.question(qid, f"Should I cast {pair} and record their dialogue?",
+        [("keep-looking", "Keep auditioning")], short="Cast the two ship voices",
+        why="Both fit your age direction. Hear how each carries the whole passage.",
+        anchors_html="".join(cards) + cast, follows="aquila-direction-r367-next")
+    section += decide.info_thread("aquila-direction-r368-reading", "The first line they would record",
+        f'<blockquote>{escape(proof["test_sentence"])}</blockquote>'
+        '<p>This gives each voice a ship name and a number to say in a fresh sentence.</p>',
+        short="First reading")
+    section += decide.whats_next("aquila-direction-r368-next",
+        "Once cast, I’ll save both speakers, check their new readings, then record the game lines.",
+        short="Record with the chosen voices")
+    return page.entry(368, "Delta 5 and Glacier 6 for the ship voices", section, when="2026-12-10")
+
+
+def carrier_younger_voices(out, proof):
+    section = decide.recap(
+        "Try Delta 5 and Glacier 6 first. The target for both ships is a smooth, alluring voice in its twenties.",
+        [("Delta Tree", "A curious scout who sounds at home talking privately to her captain."),
+         ("Glacier Tongue", "Start with the quiet navigator. The second choice has a little dry wit."),
+         ("Compare", "Each ship has its previous lead reading the same words at matched volume."),
+         ("Sound", "The speakers keep their own pitch and pace. A faint harmony trails the words."),
+         ("Casting", "These examples used zero new credits. The dialogue reserve holds 2,068.")],
+        dict(did="Replaced the previous shortlist with three different speakers from the original auditions.",
+             why="Some earlier voices sounded older than you wanted.",
+             working="Each speaker has a short line and a full passage.",
+             not_working="Glacier’s original casting briefs never asked for a man in his twenties.",
+             next="Tell me which voices sound the right age. That keeps them on the shortlist."))
+    for ship, cast in proof["ships"].items():
+        qid = f"aquila-direction-r367-{ship}"
+        cards = []
+        for voice in cast["voices"]:
+            number = voice["number"]
+            name = f"{ship.title()} {number}"
+            short, full = (available_media(out, ROOT / voice[key]["audio"], f"r367-{ship}-{number}-{key}.mp3")
+                           for key in ("excerpt", "full"))
+            card = (f'<section class="voice-presence-card"><h3>{escape(name)} · {escape(voice["label"])}</h3>'
+                    f'<p>{escape(voice["casting_note"])}</p>')
+            if short:
+                player = carrier_audition_player(short, f"{name} · short audition")
+                card += decide.pick_with(player, qid, f"{ship}-{number}-age-fit", f"{name} sounds right",
+                                         mode="single", text=f"{name} sounds right")
+            else:
+                card += "<p>The short line is unavailable in this copy.</p>"
+            if full:
+                card += ('<details><summary>Hear the full passage</summary>'
+                         + carrier_audition_player(full, f"{name} · full passage", "none") + '</details>')
+            cards.append(card + "</section>")
+        old = cast["previous_number"]
+        old_clip = available_media(out, ROOT / cast["previous_excerpt"]["audio"], f"r366-{ship}-{old}-excerpt.mp3")
+        if old_clip:
+            name = f"{ship.title()} {old}"
+            cards.append(f'<details><summary>Compare the previous voice · {escape(name)}</summary>'
+                         + carrier_audition_player(old_clip, f"{name} · previous audition", "none") + '</details>')
+        if ship == "delta":
+            ask, reject = "Does Delta 5 sound like a woman in her twenties?", "She still sounds too old"
+            why = "Listen to how she says “I’m listening.”"
+        else:
+            ask, reject = "Which Glacier voice sounds like a man in his twenties?", "Both still sound too old"
+            why = "Try the tenor first, then the more conversational voice."
+        section += decide.question(qid, ask, [("too-old", reject)], short=f'Listen to {cast["name"]}',
+                                   why=why, anchors_html="".join(cards), follows=f"aquila-direction-r366-{ship}")
+    fresh = proof["optional_new_cast"]
+    section += decide.info_thread("aquila-direction-r367-fresh", "If you want a fresh cast",
+        '<details><summary>See the direction and cost</summary>'
+        '<p>Delta’s new brief calls for a 25-year-old woman sharing a secret.</p>'
+        '<p>Glacier’s calls for a 26-year-old man whose quiet confidence gives way to wonder.</p>'
+        f'<p>Each design would return three new voices for up to {fresh["credits_per_ship"]} extra credits per ship.</p>'
+        '<p>Both briefs are ready. New casting needs your approval.</p></details>', short="New voice briefs")
+    section += decide.whats_next("aquila-direction-r367-next",
+        "Your age check narrows the shortlist before either ship records new dialogue.",
+        short="Review the age", follows="aquila-direction-r366-next")
+    return page.entry(367, "Younger voices for Delta and Glacier", section, when="2026-12-10")
+
+
+def carrier_voice_presence(out, proof):
+    quote = proof["optional_new_cast"]
+    extra = quote["credits_per_ship"]
+    section = decide.recap(
+        "Start with Delta 11 and Glacier 20. I aimed for sensual, intimate voices with a little of another world underneath.",
+        [("Delta Tree", "A quiet high harmony trails her vowels. The middle of her voice stays warm and close."),
+         ("Glacier Tongue", "A second, lower tone gives him weight without covering the breath or the words."),
+         ("First listen", "Each short audition lasts about five seconds. Both ships say the same words."),
+         ("Compare", "Open the original below any voice to hear what changed at the same volume."),
+         ("Casting", "These four use existing performances. A fresh cast would change the speakers themselves.")],
+        dict(did="Shaped four voices around your direction and kept two choices per ship.",
+             why="The captain should feel a powerful being speaking to them in private.",
+             working="The short lines and full ship reports are playable. You can switch between them.",
+             not_working="The game still uses its earlier voices while casting stays open.",
+             next="Pick a voice for each ship or ask for a fresh cast."))
+    body = (f'<p>The short audition takes two phrases from the same performance.</p><blockquote>{escape(proof["audition_excerpt"])}</blockquote>'
+            f'<p>These changes used zero ElevenLabs credits. The dialogue still has {proof["credits_reserved_for_dialogue"]:,} credits.</p>'
+            '<details><summary>What a fresh cast would read</summary>'
+            f'<blockquote>{escape(quote["spoken_text"])}</blockquote>'
+            f'<p>One new design per ship returns three original voices. Each design needs up to {extra} extra credits.</p>'
+            f'<p>The total cap would reach {quote["cap_if_one"]:,} credits for one ship or {quote["cap_if_both"]:,} for both.</p></details>')
+    section += decide.info_thread("aquila-direction-r366-sound", "Two phrases for a quiet moment",
+                                  body, short="Words and casting costs")
+    for ship, cast in proof["ships"].items():
+        qid = f"aquila-direction-r366-{ship}"
+        cards = []
+        for voice in cast["voices"]:
+            number = voice["number"]
+            label = f"{ship.title()} {number}"
+            media = {}
+            for key in ("excerpt", "excerpt_reference", "treated", "reference"):
+                audio = voice[key]
+                media[key] = available_media(out, ROOT / audio["audio"], f"r366-{ship}-{number}-{key}.mp3")
+            card = f'<section class="voice-presence-card"><h3>{escape(voice["label"])}</h3>'
+            if media["excerpt"]:
+                player = carrier_audition_player(media["excerpt"], f"{label} · short audition", "metadata")
+                card += decide.pick_with(player, qid, f"{ship}-{number}", label, mode="single",
+                                         text=f"Use {label}", mine=number == cast["preferred_start"])
+            else:
+                card += f"<p>{label} is unavailable in this copy.</p>"
+            card += "<details><summary>Compare the original or hear the full passage</summary>"
+            for key, caption in (("excerpt_reference","Original short line"), ("treated","Full passage with the new sound"),
+                                 ("reference","Full original passage")):
+                card += f"<p>{caption}</p>"
+                if media[key]:
+                    card += carrier_audition_player(media[key], f"{label} · {caption}", "none")
+                else:
+                    card += "<p>Unavailable in this copy.</p>"
+            cards.append(card + "</details></section>")
+        section += decide.question(qid, f'Which voice direction should {cast["name"]} use?',
+            [("fresh", f"Approve three new voices (+{extra} credits)"), ("refine", "Keep refining locally")],
+            short=f'Listen to {cast["name"]}',
+            why=f"Choose a speaker and its sound beside the player. A fresh cast authorizes {extra} extra credits for this ship.",
+            anchors_html="".join(cards), follows=f"aquila-direction-r365-{ship}")
+    section += decide.whats_next("aquila-direction-r366-next",
+        "A chosen speaker keeps the same sound on new dialogue. A fresh cast comes back for listening first.",
+        short="Carry the sound into dialogue", follows="aquila-direction-r365-next")
+    return page.entry(366, "A closer, more otherworldly ship voice", section, when="2026-12-10")
+
+
+def carrier_casting_choices(out, ship, cast, qid):
+    other = "glacier" if ship == "delta" else "delta"
+    other_name = "Glacier Tongue" if other == "glacier" else "Delta Tree"
+    board = (f'<div class="voice-review" data-ship="{ship}"><div class="voice-tools">'
+             '<label data-shortlist-control hidden><input type="checkbox" data-shortlist-filter> '
+             'Shortlist only (<span data-shortlist-count>0</span>)</label>'
+             f'<a href="#q-aquila-direction-r365-{other}">Jump to {other_name}</a></div>'
+             '<p data-shortlist-empty hidden>Your shortlist is empty. Turn off the filter to hear all voices.</p>')
+    for group in cast["groups"]:
+        board += f'<section class="voice-group"><h3>{escape(group["name"])}</h3>'
+        if group["source_round"] != 363:
+            board += f'<p class="voice-direction">{escape(group["delivery"])}</p>'
+        board += '<div class="voice-grid">'
+        for clip in group["clips"]:
+            number = clip["number"]
+            label = f"{ship.title()} {number}"
+            value = f"{ship}-{number}"
+            src = available_media(out, ROOT / clip["audio"], clip["media_name"])
+            board += f'<div class="voice-card" data-candidate="{value}">'
+            if src:
+                button = label + (" · alternate" if clip["alternate"] else "")
+                board += ('<div class="voice-card-actions">' + decide.pick(qid, value, label, mode="single", text=button)
+                          + f'<label data-shortlist-control hidden><input type="checkbox" data-shortlist-mark '
+                            f'aria-label="Shortlist {label}"> Shortlist</label></div>'
+                          + carrier_audition_player(src, label, "none"))
+            else:
+                board += f"{label} is unavailable in this copy."
+            board += '</div>'
+        board += '</div></section>'
+    return board + '</div>'
+
+
+def carrier_expanded_auditions(out, proof):
+    booked, remaining = proof["all_auditions_booked"], proof["remaining_budget"]
+    section = decide.recap(
+        "Hear 20 voices for each ship, plus a selectable alternate. The original three keep their numbers.",
+        [("Delta Tree", "Try the quick scout, then the seasoned explorer. Listen for how each handles the same bad news."),
+         ("Glacier Tongue", "Compare the quiet navigator with the veteran commander. Listen for the concern beneath the calm."),
+         ("Shortlist", "Mark voices you want to hear again. Turn on Shortlist only to compare them."),
+         ("Choose", "Press the number beside your favorite voice for each ship. Submit both picks together."),
+         ("Budget", f"Auditions account for {booked:,} credits. That leaves {remaining:,} for two fresh readings and 38 game lines.")],
+        dict(did="Added 18 new ElevenLabs voices for Delta and 18 for Glacier.",
+             why="Each candidate speaks the same words, so you can compare the voices directly.",
+             working="All 42 auditions play. Starting another voice pauses the one you were hearing.",
+             not_working="The Windows game still uses its earlier voices.",
+             next="Choose one speaker per ship after listening."))
+    note = ("ElevenLabs supplied no debit amounts. The budget counts the passage once per design."
+            if proof["known_debit_count"] == 0 else "The budget uses provider charges when supplied and the passage estimate otherwise.")
+    section += decide.info_thread("aquila-direction-r365-passage", "What every ship voice says",
+        f'<blockquote>{escape(proof["audition_text"])}</blockquote><p>{note}</p>',
+        short="Read the audition passage")
+    for ship, cast in proof["ships"].items():
+        qid = f"aquila-direction-r365-{ship}"
+        section += decide.question(qid, f'Which voice should {cast["name"]} keep?',
+            [("none","None of these")], short=f'Choose {cast["name"]}’s voice',
+            why="Shortlisting saves a voice for comparison. The numbered button makes your final pick.",
+            anchors_html=carrier_casting_choices(out, ship, cast, qid), follows=f"aquila-direction-r363-{ship}")
+    section += decide.whats_next("aquila-direction-r365-next",
+        "Your chosen speakers will each read one new sentence and their ship’s 19 game lines.",
+        short="Record the chosen voices", follows="aquila-direction-r364-next")
+    return page.entry(365, "Choose the voices of Delta Tree and Glacier Tongue", section, when="2026-12-10")
+
+
+def carrier_voice_expansion(out, quote, originals):
+    extra = quote["additional_credits"]
+    full = quote["proposed_total_cap"]
+    old = quote["old_cap"]
+    reserve = quote["protected_dialogue_credits"]
+    smaller_remainder = reserve - extra
+    section = decide.recap(
+        "Yes. Each ship can have 20 voices to compare, plus one alternate.",
+        [("Keep the originals", "The three voices you already heard keep their numbers for each ship."),
+         ("New voices", "Six different descriptions per ship give 18 more voices apiece."),
+         ("Compare", "Every voice reads the original passage. Listen for pacing, pitch and how the ship handles fear."),
+         ("Full pass", f"The larger audition needs {extra:,} more credits to keep all the planned dialogue."),
+         ("Same cap", f"Putting auditions first under the current cap leaves {smaller_remainder:,} credits for dialogue.")],
+        dict(did="Prepared and priced twelve sets of new voices.",
+             why="Delta can sound curious in several ways. Glacier can sound composed without every voice sounding alike.",
+             working="All six original recordings are available. The twelve new descriptions passed the budget check.",
+             not_working="The new voices are still at the quote stage.",
+             next="Choose a budget before generating more voices."))
+    rows = []
+    for delta, glacier in zip(quote["profiles"]["delta"], quote["profiles"]["glacier"], strict=True):
+        numbers = delta["numbers"]
+        rows.append((f'{numbers[0]}–{numbers[-1]}',
+                     f'<strong>{escape(delta["name"])}</strong><br>{escape(delta["delivery"])}',
+                     f'<strong>{escape(glacier["name"])}</strong><br>{escape(glacier["delivery"])}'))
+    body = (table(["Voice numbers", "Delta Tree", "Glacier Tongue"], rows)
+            + '<p>ElevenLabs returns three voices for one reading of the passage. '
+              '<a href="https://elevenlabs.io/docs/eleven-creative/voices/voice-design">ElevenLabs Voice Design</a></p>'
+            + '<p>Voice 21 is an alternate for each ship. You can choose it too.</p>')
+    clips = []
+    for key in ("delta", "glacier"):
+        players = []
+        for clip in originals["ships"][key]["auditions"]:
+            number = clip["number"]
+            src = available_media(out, ROOT / clip["audio"], f"r363-{key}-{number}.mp3")
+            label = f"{key.title()} {number}"
+            players.append((f'<strong>{label}</strong><br>' + carrier_audition_player(src, label, "none"))
+                           if src else f"{label} is unavailable in this copy.")
+        clips.append(players)
+    body += ('<details><summary>Replay the six original voices</summary>'
+             + table(["Delta Tree", "Glacier Tongue"], zip(*clips, strict=True)) + '</details>')
+    section += decide.info_thread("aquila-direction-r364-range", "What the new voices would sound like",
+                                 body, short="See the voice directions")
+    section += decide.question("aquila-direction-r364-budget",
+        f"Do you approve raising the ElevenLabs cap to {full:,} credits for the larger audition and all game dialogue?",
+        [("full", f"Raise cap to {full:,} credits (my recommendation)"),
+         ("auditions-first", f"Keep {old:,}, put auditions first"), ("hold", "Keep the six current voices")],
+        short="Choose the audition budget",
+        why=f"The full pass keeps {reserve:,} credits for two fresh readings and 38 game lines.",
+        follows="aquila-direction-r362-budget")
+    section += decide.whats_next("aquila-direction-r364-next",
+        "After approval, hear the new voices alongside the original three. Choose one speaker per ship after listening.",
+        short="Listen before casting", follows="aquila-direction-r363-next")
+    return page.entry(364, "Twenty voice choices for each ship", section, when="2026-12-10")
+
+
+def carrier_voice_auditions(out, proof):
+    cap = proof["approved_cap"]
+    booked = proof["booked_credits"]
+    remaining = proof["remaining_budget"]
+    section = decide.recap(
+        "Hear three voices for Delta Tree and three for Glacier Tongue. They all read the same passage.",
+        [("Delta Tree", "Listen for the moment fear gives way to relief."),
+         ("Glacier Tongue", "Listen for concern underneath a steady voice."),
+         ("Comparison", "Each clip lasts about ten seconds. Play them in any order."),
+         ("Budget", f"Counting {booked:,} credits for the auditions leaves {remaining:,} of your {cap:,} approved credits."),
+         ("Game dialogue", "Each chosen voice gets one new reading and 19 lines for its ship.")],
+        dict(did="Generated three original voices for each ship with ElevenLabs.",
+             why="The same words let you judge how each ship speaks to its captain.",
+             working="All six recordings open and play.",
+             not_working="The Windows game still uses its system voices.",
+             next="Choose a voice beside each ship’s player, then submit both picks."))
+    section += decide.info_thread("aquila-direction-r363-listening", "The audition passage",
+        f'<blockquote>{escape(proof["audition_text"])}</blockquote>'
+        f'<p>The {booked:,} credits are an estimate. ElevenLabs returned the audio without reporting a charge.</p>',
+        short="Read the spoken words")
+    directions = {
+        "delta": "Listen for a curious explorer who trusts you enough to admit she’s scared.",
+        "glacier": "Listen for a steady companion whose concern for the crew comes through.",
+    }
+    for key, ship in proof["ships"].items():
+        name = ship["name"]
+        qid = f"aquila-direction-r363-{key}"
+        rows = []
+        for clip in ship["auditions"]:
+            number = clip["number"]
+            label = f"{key.title()} {number}"
+            src = available_media(out, ROOT / clip["audio"], f"r363-{key}-{number}.mp3")
+            if src:
+                player = carrier_audition_player(src, label)
+                choice = decide.pick_with(player, qid, f"{key}-{number}", label, mode="single", text=label)
+            else:
+                choice = f"{label} is unavailable in this copy."
+            rows.append((choice,))
+        section += decide.question(qid, f"Which voice should {name} keep?",
+            [("none", "None of these")], short=f"Choose {name}’s voice", why=directions[key],
+            anchors_html=table(["Listen and choose"], rows))
+    section += decide.whats_next("aquila-direction-r363-next",
+        "After your picks, both ships will say “Peregrine is back with six people aboard” before recording their game dialogue.",
+        short="Hear the chosen voices again", follows="aquila-direction-r362-next")
+    return page.entry(363, "Listen to Delta Tree and Glacier Tongue", section, when="2026-12-10")
+
+
+def carrier_voice_account(proof):
+    estimate = proof["estimate"]
+    trial, full = estimate["design_credits"], estimate["full_credits"]
+    ships = estimate["ships"]
+    game_cost = sum(ship["credits"]["game"] for ship in ships.values())
+    reading_cost = sum(ship["credits"]["reading"] for ship in ships.values())
+    section = decide.recap(
+        "Your ElevenLabs account can give each ship its own voice. We can save the lines for offline play.",
+        [("Account", "Content Automation reached your active account and found 25 open voice slots."),
+         ("Audition", "Two design requests would return three candidates per ship."),
+         ("Casting", "Pick one voice for Delta and one for Glacier. Each will read the same fresh sentence."),
+         ("Game dialogue", "Each carrier has 19 lines, including fear, relief, reassurance and helm reports."),
+         ("Playback", "Future dialogue can use the same saved voices. Replaying a stored line costs no generation credits.")],
+        dict(did="Checked your account and priced all six draft jobs with Content Automation’s voice runner.",
+             why="The ships can sound different and keep their identities as we write more dialogue.",
+             working="Account and voice searches answered. The shared runner accepted the lines and their delivery directions.",
+             not_working="Voice generation awaits a credit cap. Windows still supplies both game voices.",
+             next="After approval, the first two requests produce the six casting choices."))
+    body = ('<p>Content Automation handles voice design and speech through the ElevenLabs API. Production Tools supplies sound effects.</p>'
+            '<p>Your voice search returned no match for either ship. Listing speech models returned a permissions error.</p>'
+            '<table><thead><tr><th>Stage</th><th>What you get</th><th>Estimated credits</th></tr></thead><tbody>'
+            f'<tr><td>Design</td><td>Six candidates reading the same passage</td><td>{trial:,}</td></tr>'
+            f'<tr><td>Selected speakers</td><td>Two readings of one new sentence</td><td>{reading_cost:,}</td></tr>'
+            f'<tr><td>Delta Tree</td><td>19 game lines</td><td>{ships["delta"]["credits"]["game"]:,}</td></tr>'
+            f'<tr><td>Glacier Tongue</td><td>19 game lines</td><td>{ships["glacier"]["credits"]["game"]:,}</td></tr></tbody></table>'
+            f'<p>The game dialogue accounts for {game_cost:,} credits. Each line gets one take. '
+            '<a href="https://elevenlabs.io/pricing">ElevenLabs pricing</a></p>'
+            '<p>The provider charges once for each design passage and returns three options. '
+            '<a href="https://elevenlabs.io/docs/eleven-creative/voices/voice-design">Voice Design guide</a></p>')
+    section += decide.info_thread("aquila-direction-r362-quote", "Where the credits go", body, short="See the quote")
+    section += decide.question("aquila-direction-r362-budget", "Which ElevenLabs credit cap do you approve for Aquila?",
+        [("full", f"{full:,} credits for the full pass (my recommendation)"),
+         ("audition", f"{trial:,} credits for auditions only"), ("hold", "Hold spending")],
+        short="Choose a cap", why="The full cap covers the audition and the selected voices’ lines. You hear the candidates first.")
+    section += decide.whats_next("aquila-direction-r362-next",
+        "After you choose the voices, save both speakers. The full pass covers their first readings and current game dialogue.",
+        short="Cast the two ships", follows="aquila-direction-r361-next")
+    return page.entry(362, "Cast Delta and Glacier with your ElevenLabs account", section, when="2026-12-10")
+
+
+def carrier_voice_design():
+    section = decide.recap(
+        "Yes. Each ship can have an original voice that reads new sentences and stays recognizable.",
+        [("Voice", "Design a speaker once and save a short sample of its voice."),
+         ("New words", "That same speaker can read a new name, a number or a whole sentence."),
+         ("Delta Tree", "I’d try a warm voice that talks faster when she’s scared."),
+         ("Glacier Tongue", "I’d try a measured voice that gets quieter under pressure."),
+         ("First test", "Listen with the ship names hidden and see whether you recognize each one.")],
+        dict(did="Checked how two speech tools keep a character’s voice across lines.",
+             why="A familiar voice can tell you who called before you look at the intercom.",
+             working="Qwen documents reusing an original speaker locally. ElevenLabs saves a designed voice and accepts directions for each line.",
+             not_working="The Windows build still uses its system voices. Neither candidate has read an Aquila line yet.",
+             next="Audition the two ships in three moods, then give each a sentence it has never spoken."))
+    body = ('<p>Use the same words for each mood. Listen for fear in the pause or breath, even before the words change.</p>'
+            '<table><thead><tr><th>Audition</th><th>Words</th><th>What to hear</th></tr></thead><tbody>'
+            '<tr><td>Calm, scared, relieved</td><td><q>Captain, I’m still here.</q></td>'
+            '<td>Listen for the mood and try to name the ship.</td></tr>'
+            '<tr><td>First reading</td><td><q>Peregrine is back with six people aboard.</q></td>'
+            '<td>Listen for natural pacing and the pronunciation of Peregrine.</td></tr></tbody></table>'
+            '<p>I’d test Qwen first because it can run on the player’s PC. Measure the delay during a running duel. '
+            '<a href="https://github.com/QwenLM/Qwen3-TTS#voice-design-then-clone">Qwen’s guide to reusing a voice</a></p>'
+            '<p>ElevenLabs offers a hosted audition with directions for emotion and delivery. '
+            '<a href="https://elevenlabs.io/voice-design">Hear the publisher’s example voices</a> · '
+            '<a href="https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/how-do-audio-tags-work-with-eleven-v3-and-v4">Direct a reading</a></p>')
+    section += decide.info_thread("aquila-direction-r361-audition", "How to tell whether a voice fits", body, short="Read the audition")
+    section += decide.whats_next("aquila-direction-r361-next",
+        "Compare both readings with the current intercom before choosing the game’s voices.",
+        short="Hear them side by side", follows="aquila-direction-r360-next")
+    return page.entry(361, "A voice you recognize on a brand-new line", section, when="2026-12-10")
+
+
+def carrier_ship_intercom(out, proof):
+    section = decide.recap(
+        "Your ship can call you during a fight, wherever you are watching the duel.",
+        [("Delta Tree", "Delta asks for company when scared and celebrates when she gains the upper hand."),
+         ("Glacier Tongue", "Glacier stays composed under the same damage and talks about bringing everyone home."),
+         ("Intercom", "Press I to talk. Ask how the ship feels, ask why it turned, or tell it you’re here."),
+         ("Memory", "Each ship remembers reassurance through the rest of that encounter."),
+         ("Visit", "Press K to visit the hologram. Its weapons table opens that ship’s current fittings.")],
+        dict(did="Connected both Windows ship voices to incoming hits, damage and the outcome of the fight.",
+             why="You wanted to hear from a living ship even when you’re away from its core.",
+             working="Both fully fitted ships spoke unprompted in the regular duel.",
+             not_working="Conversations use three written choices. Recovering new skills remains future work.",
+             next="Open Aquila Combat Simulator to hear your ship at normal speed."))
+    body = '<p>Two short exchanges from the Windows game. Each carrier took fire in a separate duel.</p>'
+    for side, title in (("delta", "Delta Tree"), ("glacier", "Glacier Tongue")):
+        core = proof["takes"][side + "-core"]
+        poster = available_media(out, ROOT / core["poster"], f"r360-{side}-core.jpg")
+        body += f"<h3>{title}</h3>"
+        if poster:
+            body += page.figure(poster, f"{title}’s AI core", " · The hologram explains the turn that protected its damaged side.")
+        for station, caption in (("outside", "Under fire"), ("bridge", "After you say “I’m here”"),
+                                 ("ahead", "With the advantage")):
+            take = proof["takes"][f"{side}-{station}"]
+            voice = available_media(out, ROOT / take["wav"], f"r360-{side}-{station}.wav")
+            if voice:
+                body += (f'<p><strong>{caption}</strong><br><q>{page.esc(take["text"])}</q></p>'
+                         f'<audio controls preload="none" aria-label="{title} · {caption}" src="{page.esc(voice)}"></audio>')
+    section += decide.info_thread("aquila-direction-r360-voices", "Hear both ships",
+        body, short="Listen to the exchange")
+    section += decide.whats_next("aquila-direction-r360-next",
+        "From outside, open the intercom and press J to hear the other ship. Press 3 to reassure it.",
+        short="Try the other voice", follows="aquila-direction-r359-next")
+    return page.entry(360, "The ship can talk to you anywhere in the duel", section, when="2026-12-10")
+
+
+def carrier_ai_core_room(out):
+    shutil.copyfile(HERE / "ai-core-room.html", out / "ai-core-room.html")
+    section = decide.recap(
+        "Give each carrier one room where you can meet its AI, install skills and change weapons.",
+        [("Hologram", "The ship can explain its last decision in its own voice."),
+         ("Logic rack", "Recovered modules fit visible sockets and give the ship new things to notice or do."),
+         ("Weapons table", "Choose a mount on the projected hull to change its turret, ammunition or upgrades."),
+         ("During testing", "Delta and Glacier keep every current helm ability."),
+         ("First visit", "The crew member could walk here automatically from the command deck.")],
+        dict(did="Built a browser study of one shared room with two workstations.",
+             why="You can ask why the ship turned, then change its skills or equipment in the same visit.",
+             working="Try a recovered skill, talk to either ship and change an example fitting.",
+             not_working="The walkable room and skill discoveries belong to a future game build.",
+             next="Prototype a visit where the ship explains a real maneuver from its latest duel."))
+    body = ('<p>Pick the hologram, logic rack or weapons table. Use the ship selector to visit the other carrier.</p>'
+            '<iframe src="ai-core-room.html" title="Interactive AI core room study" loading="lazy" '
+            'style="display:block;width:100%;height:clamp(455px,calc(1120px - 65vw),700px);border:0;border-radius:8px"></iframe>'
+            '<p><a href="ai-core-room.html" class="qref">Open the room study</a></p>'
+            '<p>The survey module is an example discovery. Install it, then ask the hologram what it learned.</p>'
+            '<p>Both sample voices describe the same bow hit from the previous Windows duel.</p>')
+    section += decide.info_thread("aquila-direction-r359-room", "Visit the room study", body, short="Try both stations")
+    section += decide.whats_next("aquila-direction-r359-next",
+        "A first game build could connect the walk from the bridge, the hologram and the existing fitting controls.",
+        short="First walkable visit", follows="aquila-direction-r358-next")
+    return page.entry(359, "One room for the ship’s mind", section, when="2026-12-10")
+
+
+def carrier_combat_helm(out, proof):
+    section = decide.recap(
+        "Delta Tree and Glacier Tongue now choose their own maneuvers during the duel.",
+        [("Blocked guns", "A ship turns when its own hull covers most guns reporting a shot."),
+         ("Defense", "A carrier can turn a recent hull hit or a damaged working turret away from its opponent."),
+         ("Opportunity", "A carrier can circle toward a damaged enemy turret when its ammunition can reach it."),
+         ("Shield", "A shield flash alone reveals no weak spot."),
+         ("Observer", "Each ship’s Helm line tells you why it is moving.")],
+        dict(did="Replaced preset courses with decisions driven by gun reports, damage and range.",
+             why="You wanted each carrier to have a reason to turn.",
+             working="Both ships cleared their blocked gun and fired. Each also protected a struck turret during a Windows duel.",
+             not_working="The helms steer on one plane. Only one twin per carrier reports individual component damage.",
+             next="Open Aquila Combat Simulator to watch a fight at normal speed."))
+    body = "<p>Each exchange starts after a round breaches a working turret. Watch the two Helm lines beneath the ships.</p>"
+    for key, title in (("delta", "Delta Tree takes the hit"), ("glacier", "Glacier Tongue takes the hit")):
+        view = proof["views"][key]
+        clip = available_media(out, ROOT / view["clip"], f"r358-{key}-helm.mp4")
+        poster = available_media(out, ROOT / view["poster"], f"r358-{key}-helm.jpg")
+        if clip:
+            figure = page.figure(clip, title, " · Six seconds at normal speed.")
+            body += figure.replace("<video ", f'<video poster="{page.esc(poster)}" ', 1) if poster else figure
+        else:
+            body += f"<p>The local recording for {title} is unavailable.</p>"
+    section += decide.info_thread("aquila-direction-r358-exchange", "Watch each ship defend",
+        body, short="Two live exchanges")
+    section += decide.info_thread("aquila-direction-r358-visibility", "What happens in the regular duel",
+        "<p>By three seconds, each fully fitted ship had started turning to clear blocked guns.</p>"
+        "<p>Separate tests started each ship with one covered turret. Glacier fired after eight seconds. Delta fired after seventeen.</p>",
+        short="When the deck blocks a shot")
+    section += decide.whats_next("aquila-direction-r358-next",
+        "For a repeatable example, open Aquila Turret Power Test. Choose Watch casing hit. After impact, choose Watch moving duel.",
+        short="Try the same exchange", follows="aquila-direction-r357-next")
+    return page.entry(358, "Both ships choose why to turn", section, when="2026-12-10")
+
+
+def carrier_propulsion_opened(reopened=False):
+    number = 357 if reopened else 356
+    section = decide.recap(
+        "The moving duel is open again in one Windows game window." if reopened else
+        "The moving duel opened directly in one Windows game window.",
+        [("Start", "Delta Tree and Glacier Tongue fly automatically at normal speed."),
+         ("Look closer", "Choose Watch Delta engines for a stern view."),
+         ("Cut power", "Choose Cut Delta engines while Delta is turning."),
+         ("Restore power", "Choose Restore Delta engines to let the helm steer again."),
+         ("Repeat", "Replay duel restarts both ships.")],
+        dict(did="Reopened the same duel after the previous game closed." if reopened else
+             "Opened Aquila Combat Simulator from the tested desktop shortcut.",
+             why="You can try the engine cutoff during a live fight.",
+             working="The game window responded. Both save journals matched after launch.",
+             not_working="Your flight review is pending.",
+             next="Watch Delta coast while Glacier continues maneuvering."))
+    section += decide.whats_next(f"aquila-direction-r{number}-next",
+        "Watch the exhaust disappear when you cut power. Delta should keep drifting and turning.",
+        short="Try cutting thrust", follows=f"aquila-direction-r{number-1}-next")
+    return page.entry(number, "Moving duel reopened" if reopened else "Moving duel opened for play", section, when="2026-12-10")
+
+
+def carrier_propulsion(out, proof):
+    coast = proof["coast"]
+    coast_text = (f'Delta covered {coast["travel_m"]:,.0f} metres in four seconds with every engine off.')
+    section = decide.recap(
+        "The engines now move Glacier Tongue and Delta Tree in the Windows duel.",
+        [("Stern engines", "Watch the rear outlets light as each ship picks up speed."),
+         ("Side jets", "A pair can swing the bow while the hull keeps drifting."),
+         ("Bow engines", "Forward-facing outlets slow the ship when the helm calls for braking."),
+         ("Cut power", coast_text),
+         ("Camera", "Following a ship keeps the viewing angle you chose while its hull turns.")],
+        dict(did="Connected each mounted engine to its ship’s movement and exhaust.",
+             why="You wanted the engines to control the ships throughout a fight.",
+             working="Cutting Delta’s power preserves its speed and turn. Glacier keeps maneuvering.",
+             not_working="Both ships currently steer on one plane. Climbing, diving and rolling are still open.",
+             next="Open Aquila Combat Simulator on the Windows desktop. Both helms fly automatically."))
+    captions = {
+        "wide": ("Both ships", "The camera stays fixed. Watch their headings and spacing change."),
+        "delta": ("Delta Tree", "Power cuts at three seconds. At seven seconds the helm regains thrust."),
+        "glacier": ("Glacier Tongue", "The stern bank fires as the bow turns. The camera follows the ship’s position."),
+    }
+    body = ""
+    for key, (label, caption) in captions.items():
+        view = proof["views"][key]
+        movie = available_media(out, ROOT / view["clip"], f"r355-{key}-engines.mp4")
+        cover = available_media(out, ROOT / view["poster"], f"r355-{key}-engines.jpg")
+        if movie:
+            figure = page.figure(movie, label, " · " + caption)
+            body += figure.replace("<video ", f'<video poster="{page.esc(cover)}" ', 1) if cover else figure
+        else:
+            body += f"<p>The {label} recording is unavailable locally.</p>"
+    section += decide.info_thread("aquila-direction-r355-flight", "Watch the engines under load", body,
+                                  short="See the Windows duel")
+    section += decide.whats_next("aquila-direction-r355-next",
+        "Watch Delta engines gives you a stern view. Cut Delta engines lets you watch it coast.",
+        short="Try the engine cutoff", follows="aquila-direction-r354-next")
+    return page.entry(355, "The engines fly both carriers", section, when="2026-12-10")
+
+
+def carrier_motion_direction(out):
+    shutil.copyfile(HERE / "carrier-motion.html", out / "carrier-motion.html")
+    section = decide.recap(
+        "The turret test holds both ships still. A moving duel should show the carriers coast, turn and brake.",
+        [("Coast", "A ship keeps moving when its engines go dark."),
+         ("Hold position", "Two ships matching speed and direction can look parked beside each other."),
+         ("Turn", "Side jets can swing the bow while the ship continues along its old path."),
+         ("Change course", "A main engine burn bends that path. Opposing thrust can slow the approach."),
+         ("Observer", "A wide view shows how the ships’ spacing changes.")],
+        dict(did="Recorded your turret review and sketched how the carriers could move.",
+             why="The current exchange makes the ships look parked while the turrets fire.",
+             working="The fixed close-up makes turret damage easy to compare.",
+             not_working="That test gives the observer no hull turns or engine burns to watch.",
+             next="Try a wider Windows duel where both ships enter already moving."))
+    body = ('<p>Follow Delta at the start. Both ships share a velocity, so Glacier appears to hang beside it.</p>'
+            '<p>When Glacier’s side jets turn its bow, watch the dotted trail. Its path bends during the main burn.</p>'
+            '<iframe src="carrier-motion.html" title="Interactive overhead sketch of both carriers" loading="lazy" '
+            'style="display:block;width:100%;height:clamp(290px,52vw,460px);border:0;border-radius:8px"></iframe>'
+            '<p><a href="carrier-motion.html" class="qref">Open the motion sketch</a></p>'
+            '<p>The sketch illustrates the proposed motion. The Windows turret test still uses Hold.</p>'
+            '<p><a href="https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/">NASA on coasting between burns</a></p>')
+    section += decide.info_thread("aquila-direction-r354-motion", "Why the ships look parked", body, short="Watch the motion sketch")
+    section += decide.whats_next("aquila-direction-r354-next",
+        "For the next duel, let Glacier turn across Delta’s view, then let Delta change course under its own power.",
+        short="Proposed moving duel")
+    return page.entry(354, "Let the carriers coast between burns", section, when="2026-12-10")
+
+
+def carrier_duel_power_test(out, proof):
+    section = decide.recap(
+        "Watch the next volley. A hole through empty casing leaves both barrels firing. A power hit silences both.",
+        [("Casing hit", "The opening exposes a bright power unit. Both barrels fire again."),
+         ("Power hit", "Blue sparks flicker inside the damaged housing. The barrels stay still."),
+         ("Nearby gun", "The second turret keeps firing through both exchanges."),
+         ("Camera", "Each pair uses the same view at normal speed."),
+         ("Replay", "Replay duel starts the selected exchange again.")],
+        dict(did="Built both hits into the Windows duel on Glacier Tongue and Delta Tree.",
+             why="The next volley shows which gun still works.",
+             working="The shot’s path through the turret determines whether it keeps firing.",
+             not_working="This test covers one twin turret per ship. Ammunition damage still belongs to the cutaway.",
+             next="Use Watch casing hit or Watch power hit to compare. The ship button changes carriers."))
+    body = "<p>In each scene the left turret takes the hit. Its neighbor on the right keeps firing.</p>"
+    for key, name in (("glacier", "Glacier Tongue"), ("delta", "Delta Tree")):
+        take = proof["ships"][key]
+        movie = available_media(out, ROOT / take["clip"]["path"], "r353-" + key + "-receiver.mp4")
+        cover = available_media(out, ROOT / take["poster"]["path"], "r353-" + key + "-receiver.jpg")
+        if movie:
+            figure = page.figure(movie, name, " · Casing hit on the left. Power hit on the right. Both at normal speed.")
+            body += figure.replace("<video ", f'<video poster="{page.esc(cover)}" ', 1) if cover else figure
+        else:
+            body += f"<p>The {name} comparison is unavailable locally.</p>"
+    section += decide.info_thread("aquila-direction-r353-exchanges", "Watch both turrets after impact", body, short="Compare the next volley")
+    section += decide.whats_next("aquila-direction-r353-next",
+        "Open Aquila Turret Power Test to watch Glacier. Choose Watch Delta Tree to see the other ship.",
+        short="Play the power test", follows="aquila-direction-r352-next")
+    return page.entry(353, "A power hit silences both barrels", section, when="2026-12-10")
+
+
+def carrier_duel_power_proposal(out, proof):
+    section = decide.recap(
+        "I’d bring turret power damage into the regular duel next, starting with one twin turret on each ship.",
+        [("Today", "A broken barrel already falls silent while its twin can keep firing."),
+         ("Power hit", "The wiring should spark inside the opening and both barrels should stop."),
+         ("Casing hit", "A hole that misses the parts inside should leave both barrels firing."),
+         ("Nearby guns", "An undamaged neighbor should still return fire."),
+         ("Observer", "Watch the next volley at normal speed to see which guns still work.")],
+        dict(did="Checked how the regular duel and the turret cutaway handle damage.",
+             why="The next volley should tell you what broke without needing a health bar.",
+             working="The cutaway already ties the electrical sparks and lost gunfire to a damaged power unit.",
+             not_working="The regular duel can break a barrel. Power loss still belongs to the cutaway.",
+             next="Compare a power hit with a casing hit on Glacier Tongue and Delta Tree."))
+    source = ROOT / proof["media"]["wiring"]["path"]
+    movie = available_media(out, source, "r341-" + source.name)
+    body = "<p>The cutaway shows what a damaged power unit looks like after the impact flash fades.</p>"
+    if movie:
+        body += page.figure(movie, "Existing turret test", " · Delta Tree on the left. Glacier Tongue on the right.")
+    else:
+        body += '<p><a href="#h341">Earlier turret test and results</a></p>'
+    section += decide.info_thread("aquila-direction-r352-power", "Power loss in the cutaway", body, short="Current power damage")
+    section += decide.question("aquila-direction-r352-build", "Should I bring turret power damage into the regular duel on both ships?",
+        [("build", "Build the duel (my recommendation)"), ("wait", "Leave it for later")], short="Next playable test")
+    section += decide.whats_next("aquila-direction-r352-next",
+        "With your go-ahead, I’d set up the two hits from the same camera and open the duel for you.",
+        short="Compare the next volley")
+    return page.entry(352, "Turret power damage in the next duel", section, when="2026-12-10")
+
+
+def carrier_impact_approval():
+    section = decide.recap(
+        "Jake accepted the finished impact effects on Glacier Tongue and Delta Tree.",
+        [("Shield stop", "A blue-white flash marks the spot where the shield catches a round."),
+         ("Hull hit", "Orange sparks and pieces of plating fly out from the strike."),
+         ("Phase crossing", "A thin cyan ring opens and the shot keeps going."),
+         ("Distance", "The close and wide views use the same gun for each pair of hits."),
+         ("Playback", "The comparisons run at normal speed.")],
+        dict(did="Recorded Jake’s approval from chat.",
+             why="An observer can tell which surface took the hit.",
+             working="Both carriers show all three effects in the Windows duel.",
+             not_working="Delta’s raised ribs can hide a strike from a low side view.",
+             next="Keep the accepted duel as the reference for future effects."))
+    section += decide.info_thread("aquila-direction-r351-approval", "Jake’s review",
+        '<blockquote>Yes, that looks good.</blockquote>'
+        '<p><a href="#h350">Revisit the impact comparisons on both ships</a></p>',
+        short="Accepted effects")
+    section += decide.whats_next("aquila-direction-r351-next", "This impact review is complete.",
+        short="Review complete")
+    return page.entry(351, "Impact effects approved on both ships", section, when="2026-12-10")
+
+
+def carrier_impact_color_review(out, proof):
+    section = decide.recap(
+        "Shield stops flash blue-white. Hull hits throw orange sparks and pieces of plating.",
+        [("Shield", "A bright spot marks contact. A dim wave follows the ship’s outline."),
+         ("Hull", "The flash pushes outward, carrying sparks and painted metal."),
+         ("Phase", "A thin cyan ring opens. The shot keeps flying and can strike metal farther in."),
+         ("Wide view", "Both colors remain visible with both ships in frame."),
+         ("Playback", "The paired hits arrive together at normal speed.")],
+        dict(did="Gave the observer a different color and motion for each kind of hit.",
+             why="Both impacts used to look like fire on the hull.",
+             working="Both Windows duels show the shield catching a round and the plating taking damage.",
+             not_working="Delta’s raised deck ribs can hide a hit from low on its side.",
+             next="Replay duel restarts Glacier’s exchange with its forward turret in view."))
+    body = "<p>Left, a charged shield catches the shot. Right, the same gun hits exposed plating from the same camera.</p>"
+    def player(clip, poster, title, caption):
+        source = ROOT / clip["path"]
+        movie = available_media(out, source, "r350-" + source.name)
+        still = ROOT / poster["path"]
+        cover = available_media(out, still, "r350-" + still.name)
+        if not movie:
+            return f"<p>The {title} comparison is unavailable locally.</p>"
+        figure = page.figure(movie, title, caption)
+        return figure.replace("<video ", f'<video poster="{page.esc(cover)}" ', 1) if cover else figure
+    for view in ("close", "wide"):
+        for key, name in (("glacier", "Glacier Tongue"), ("delta", "Delta Tree")):
+            item = proof["views"][view]["media"][key]
+            caption = " · Close view. Shield on the left. Hull on the right." if view == "close" else (
+                " · Wide view. Watch Glacier on the left of each scene." if key == "glacier" else
+                " · Wide view. Watch Delta on the right of each scene.")
+            body += player(item["clip"], item["poster"], name, caption)
+    body += "<p>Phase rounds cross the shield. The later orange flash marks the barrel taking the hit.</p>"
+    body += player(proof["phase"]["clip"], proof["phase"]["poster"], "Phase crossings",
+                   " · Glacier on the left. Delta on the right. Normal speed.")
+    section += decide.info_thread("aquila-direction-r350-compare", "Watch the hits side by side", body, short="Compare the impacts")
+    section += decide.whats_next("aquila-direction-r350-next",
+        "Aquila Turret Duel opens Glacier’s forward turret. Aquila Combat Simulator opens the full fight.",
+        short="Play the duel", follows="aquila-direction-r349-next")
+    return page.entry(350, "Shield stops flash blue-white. Hull hits burst orange.", section, when="2026-12-10")
+
+
+def carrier_impact_colors():
+    section = decide.recap(
+        "Yes. I’d give a stopped round a blue-white shield flash. A hit on metal would throw orange sparks.",
+        [("Today", "Shield and hull hits both have a warm center."),
+         ("Shield", "The contact point could flash blue-white while a dim wave spreads across the field."),
+         ("Hull", "An orange burst could throw sparks outward from the struck plate."),
+         ("Phase", "The existing thin cyan ring shows the round passing through."),
+         ("Distance", "The direction the light travels gives the observer a second cue.")],
+        dict(did="Compared the current shield and hull bursts.",
+             why="In a volley, both warm flashes can look like damage to the ship.",
+             working="The shield already follows the hull and reacts where a round crosses it.",
+             not_working="The flash from a stopped round still shares the hull’s fire colors.",
+             next="I’d compare the proposed effects from the same camera at normal speed."))
+    def swatch(name, colors):
+        return (f'<span aria-hidden="true" style="display:inline-block;width:2em;height:.8em;'
+                f'vertical-align:baseline;margin-right:.4em;border-radius:.2em;background:linear-gradient(90deg,{colors})"></span>{name}')
+    body = table(("What happened", "Suggested color", "What you’d see"), [
+        ("Shield stops the shot", swatch("Blue-white", "#347dff,#e1f5ff"), "Bright contact point. A dim wave runs along the shield."),
+        ("Round damages the hull", swatch("Hot orange", "#ff812d,#f5ad44"), "Sparks and metal fragments fly out of the struck plate."),
+        ("Phase round crosses", swatch("Cyan", "#24c7cd,#74f3ed"), "A thin ring opens and the tracer keeps going."),
+    ])
+    section += decide.info_thread("aquila-direction-r349-palette", "Proposed colors and motion", body, short="Hit effects")
+    section += decide.whats_next("aquila-direction-r349-next",
+        "The next visual check would be whether you can tell what took the hit from the wide duel view.",
+        short="Wide view")
+    return page.entry(349, "Different colors for shield and hull hits", section, when="2026-12-10")
+
+
+def carrier_conforming_shields(out, proof):
+    section = decide.recap(
+        "Both shields follow their ships again. An old duel setting forced the oval every time the fight started.",
+        [("Cause", "The turret duel selected the old oval on launch and replay."),
+         ("Glacier Tongue", "The field follows Glacier’s stepped bow, domes and stern."),
+         ("Delta Tree", "The field follows Delta’s deck, arches and engine housings."),
+         ("Phase rounds", "A cyan ripple opens on the hull-shaped field while the bullet continues."),
+         ("Replay", "Replay duel restores the same shield and starting camera.")],
+        dict(did="Restored each carrier’s hull-shaped shield.",
+             why="I missed the old duel override when I checked the new ripple.",
+             working="Both ships show the crossing in the Windows game.",
+             not_working="The previous round showed the retired oval.",
+             next="The desktop turret duel opens with Glacier’s forward gun in view."))
+    body = "<p>I left an old comparison setting in the turret duel. Its launch and replay forced the oval.</p>"
+    for key, title in (("glacier", "Glacier Tongue"), ("delta", "Delta Tree")):
+        ship = proof["ships"][key]
+        for asset, caption in ((ship["profile"], " · Powered shield along the whole hull."),
+                               (ship["clip"], " · Half-speed replay of the crossing and barrel strike.")):
+            source = ROOT / asset
+            src = available_media(out, source, "r348-" + source.name)
+            if src:
+                body += page.figure(src, title, caption, look=key=="glacier" and asset==ship["profile"])
+            else:
+                body += f"<p>The {title} view is unavailable locally.</p>"
+    section += decide.info_thread("aquila-direction-r348-hulls", "Both carrier shields", body, short="Hull shapes")
+    section += decide.whats_next("aquila-direction-r348-next",
+        "Aquila Turret Duel opens Glacier’s exchange. Replay duel brings the opening shot back.", short="Play the duel")
+    return page.entry(348, "Both shields follow the hull again", section, when="2026-12-10")
+
+
+def carrier_shield_passage(out, proof):
+    section = decide.recap(
+        "A small cyan ring opens where a phase round enters the shield. The round keeps flying toward the turret.",
+        [("Shield", "The ring appears on the surface the round crosses."),
+         ("Bullet", "The tracer continues through the middle."),
+         ("Timing", "The ring spreads and fades in under half a second."),
+         ("Charge", "The shield keeps its charge."),
+         ("Turret", "The later strike on the barrel still gives off a flash.")],
+        dict(did="Added a shield crossing to phase rounds on both carriers.",
+             why="Jake wanted to see that the shot had passed through an active shield.",
+             working="The Windows duel shows each round crossing before the barrel breaks.",
+             not_working="The ring is brief at normal speed.",
+             next="Replay duel repeats the shot from the wider view."))
+    body = "<p>Follow the tracer through the cyan ring. The orange flash comes later, at the turret.</p>"
+    for ship, title in (("glacier", "Glacier Tongue"), ("delta", "Delta Tree")):
+        asset = ROOT / proof["ships"][ship]["clip"]
+        src = available_media(out, asset, "r347-" + asset.name)
+        if src:
+            body += page.figure(src, title, " · Half-speed replay from the Windows duel.", look=ship=="glacier")
+        else:
+            body += f"<p>The {title} replay is unavailable locally.</p>"
+    section += decide.info_thread("aquila-direction-r347-passage", "Watch the crossing", body, short="Shield entry")
+    section += decide.whats_next("aquila-direction-r347-next",
+        "Aquila Turret Duel opens with Glacier’s shield edge and forward turret in view.", short="Play again")
+    return page.entry(347, "Phase rounds ripple the shield as they pass", section, when="2026-12-10")
+
+
+def carrier_duel_direct_start(reopened=False):
+    number = 346 if reopened else 345
+    section = decide.recap(
+        "A fresh duel opened in front. Glacier Tongue’s forward twin is in view." if reopened else
+        "Glacier Tongue’s duel started with the camera on its forward turret. Both ships fire automatically.",
+        [("Start", "The desktop shortcut opens this exchange directly."),
+         ("Camera", "The first view frames Glacier’s twin barrels."),
+         ("Speed", "The fight runs at normal speed."),
+         ("Replay", "Replay duel restarts the fight from the same view."),
+         ("Saves", "Both campaign journals matched after startup.")],
+        dict(did="Opened one playable game window inside the duel.",
+             why="Jake wanted to see the exchange without finding the right menu buttons.",
+             working="Both ships fired in the Windows launch checks.",
+             not_working="The ships hold position during this encounter.",
+             next="Watch Glacier’s surviving barrel after the first hit."))
+    section += decide.info_thread(f"aquila-direction-r{number}-game", "The game window",
+        "<p>Windows reported one responsive Aquila window in front.</p>" if reopened else
+        "<p>Aquila Turret Duel now opens the same view as choosing Glacier Tongue and Watch turret duel.</p>",
+        short="Direct launch")
+    section += decide.whats_next(f"aquila-direction-r{number}-next",
+        "The fight starts on its own. Replay duel shows the opening again.", short="Watch Glacier")
+    title = "Glacier’s duel reopened for play" if reopened else "Glacier’s turret duel starts on launch"
+    return page.entry(number, title, section, when="2026-12-10")
+
+
+def carrier_helm_sightlines():
+    section = decide.recap(
+        "Yes. If Glacier’s deck keeps most of its working guns from seeing Delta, the helm should turn or change height.",
+        [("Today", "The turret duel holds both ships in place."),
+         ("Keep course", "One blocked turret can wait while the others have a clear view."),
+         ("Move", "A lasting obstruction should prompt a gradual change in course."),
+         ("Fire", "Each gun can fire as soon as its own barrel clears."),
+         ("Orders", "A player’s Hold or Withdraw order takes priority.")],
+        dict(did="Checked how the helm and turret duel work today.",
+             why="The turret can see its own deck even when the other ship is within range.",
+             working="Each barrel already checks for a clear shot.",
+             not_working="The helm does not yet use those checks to choose a course.",
+             next="Start a future test with Delta hidden behind Glacier’s raised deck."))
+    section += decide.info_thread("aquila-direction-r344-helm", "What the current duel does",
+        "<p>The turret duel starts with both ships holding position. The combat-range order elsewhere steers by distance.</p>"
+        '<p><a href="#round342">See both ships hold a blocked shot</a></p>', short="Current behavior")
+    section += decide.whats_next("aquila-direction-r344-next",
+        "A first test would let Glacier find a clear view on its own, then repeat with Delta.",
+        short="Proposed helm test")
+    return page.entry(344, "When the helm should move for a clear shot", section, when="2026-12-10")
+
+
+def carrier_sightlines_opened():
+    section = decide.recap(
+        "Aquila opened on Ship fitting. Choose Glacier Tongue, then Watch turret duel.",
+        [("Window", "One game window opened."),
+         ("Carrier", "Delta Tree is the starting selection."),
+         ("Glacier", "Choose Glacier Tongue to follow its forward turret."),
+         ("Duel", "Both ships fire automatically once the exchange starts."),
+         ("Saves", "Both campaign journals matched after startup.")],
+        dict(did="Opened the tested Windows build.",
+             why="Jake wanted to watch the turret in the game.",
+             working="The simulator reached Ship fitting.",
+             not_working="The duel waits for the player’s start click.",
+             next="Watch the forward turret as it tracks Delta Tree."))
+    section += decide.info_thread("aquila-direction-r343-launch", "Game window",
+        "<p>Watch turret duel sits below Turret damage trial.</p>"
+        '<p><a href="#round342">See the two deck clearance replays</a></p>', short="Find the button")
+    section += decide.whats_next("aquila-direction-r343-next",
+        "Select Glacier Tongue, then Watch turret duel.", short="Watch Glacier")
+    return page.entry(343, "Aquila opened for the turret duel", section, when="2026-12-10")
+
+
+def carrier_sightlines(out, proof):
+    section = decide.recap(
+        "Glacier Tongue holds fire when its own deck blocks Delta Tree. The same gun fires once Delta clears the edge.",
+        [("Deck", "The game checks the path from each barrel across its own ship."),
+         ("Covered", "A blocked shot spends no ammunition and gives off no flash."),
+         ("Twin barrels", "One barrel can fire while its neighbor stays covered."),
+         ("Duel", "Both carriers can still exchange fire from their new starting positions."),
+         ("Wreckage", "Saved for later. All ships should leave debris. Large ships should leave torn hull sections.")],
+        dict(did="Fixed the forward gun firing through Glacier Tongue.",
+             why="Jake saw the gun shoot across its own hull at Delta Tree.",
+             working="Both carriers hold behind cover and resume when the target clears.",
+             not_working="Whole-ship wreckage remains on the backlog.",
+             next="Open Aquila Turret Duel to replay the exchange."))
+    body = "<p>Watch the same gun as the other ship rises past its deck.</p>"
+    for key, title in (("glacier", "Glacier Tongue"), ("delta", "Delta Tree")):
+        asset = ROOT / proof["media"][key]["path"]
+        src = available_media(out, asset, "r342-" + asset.name)
+        if src:
+            body += page.figure(src, title, " · " + proof["ships"][key]["caption"], look=key=="glacier")
+        else:
+            body += f"<p>{title} replay unavailable locally.</p>"
+    section += decide.info_thread("aquila-direction-r342-clearance", "Watch the deck block a shot", body, short="Gun sightlines")
+    section += decide.whats_next("aquila-direction-r342-next",
+        "The desktop duel is ready to play. The wreckage pass will cover debris and recognizable pieces of the larger hulls.",
+        short="Play the duel")
+    return page.entry(342, "Guns hold fire behind their own hull", section, when="2026-12-10")
+
+
+def carrier_damage_effects(out, proof):
+    section = decide.recap(
+        "A broken barrel gives off a lick of flame and a thin wisp of smoke. The torn metal glows as it cools.",
+        [("Barrel", "The flame starts inside the broken end."),
+         ("Smoke", "A gray wisp curls away after the flame dies."),
+         ("Metal", "Heat fades from the jagged rim. The bore stays dark."),
+         ("Wiring", "A damaged power unit gives off short blue-white arcs inside the breach."),
+         ("Other barrel", "Its twin keeps firing until a separate hit breaks it.")],
+        dict(did="Added heat and smoke to broken barrels on Delta Tree and Glacier Tongue.",
+             why="Jake wanted to see what broke after the first flash cleared.",
+             working="Both ships show the barrel cooling and the exposed wiring sparking in the Windows build.",
+             not_working="A power-unit hit can be viewed in the turret trial only.",
+             next="Open the duel for barrel damage or the turret trial for wiring."))
+    body = "<p>Watch the broken end between shots from the working barrel.</p>"
+    for item, name, caption in (
+        ("comparison", "Barrel and power damage", "Delta Tree above. Glacier Tongue below."),
+        ("delta_duel", "Delta Tree", "Watch the nearer barrel after its tip breaks."),
+        ("glacier_duel", "Glacier Tongue", "The torn rim stays warm after the flame dies."),
+        ("wiring", "Exposed wiring on both ships", "Delta Tree on the left. Glacier Tongue on the right. Watch inside the opening.")):
+        asset = ROOT / proof["media"][item]["path"]
+        src = available_media(out, asset, "r341-" + asset.name)
+        if src:
+            body += page.figure(src, name, " · " + caption, look=item=="comparison")
+        else:
+            body += f"<p>{name} is unavailable locally.</p>"
+    section += decide.info_thread("aquila-direction-r341-damage", "See the heat and smoke", body, short="After the hit")
+    section += decide.whats_next("aquila-direction-r341-next",
+        "Open Aquila Turret Duel. Choose Watch turret duel for barrels. In Turret damage trial, press Next until Shared power appears.",
+        short="Replay either effect")
+    return page.entry(341, "A broken barrel smokes as the rim cools", section, when="2026-12-10")
+
+
+def carrier_barrel_fracture(out, proof):
+    section = decide.recap(
+        "The struck barrel splits. Pieces of the tube and its painted sleeve fly away, leaving a jagged opening.",
+        [("Impact", "Three curved pieces break off the front of the barrel."),
+         ("Sleeve", "Two chips lift from the paint beside the break."),
+         ("Afterward", "Bare metal catches the light around the dark opening."),
+         ("Delta Tree", f"The other barrel fired {proof['ships']['delta']['survivor_shots']} more shots."),
+         ("Glacier Tongue", f"The other barrel fired {proof['ships']['glacier']['survivor_shots']} more shots.")],
+        dict(did="Split each carrier’s fitted twin barrels along uneven edges.",
+             why="Jake wanted visible cracks and metal breaking away around the hit.",
+             working="Both Windows duels show the missing barrel tip after the flash clears.",
+             not_working="Only the twin barrels have this damage in ordinary duels.",
+             next="The desktop shortcut opens the tested duel."))
+    body = "<p>Compare the two mouths after the flash. One keeps its smooth rim. The other has a torn lip.</p>"
+    sheet = available_media(out, ROOT / proof["comparison"]["path"], "r339-barrel-fracture.jpg")
+    if sheet:
+        body += page.figure(sheet, "The first hit on each ship", " · Delta Tree above. Glacier Tongue below.", look=True)
+    else:
+        body += "<p>The local comparison is unavailable.</p>"
+    for key, title in (("delta", "Delta Tree"), ("glacier", "Glacier Tongue")):
+        clip = available_media(out, ROOT / proof["ships"][key]["clip"]["path"], f"r339-{key}-barrel.mp4")
+        if clip:
+            body += page.figure(clip, title, " · The first hit breaks one barrel. The second hit breaks its twin.")
+        else:
+            body += f"<p>The local {title} recording is unavailable.</p>"
+        end = available_media(out, ROOT / proof["ships"][key]["end_detail"]["path"], f"r339-{key}-torn-end.jpg")
+        if end:
+            body += page.figure(end, title + " after the first hit", " · Look at the missing rim and chipped sleeve.")
+        else:
+            body += f"<p>The local {title} close view is unavailable.</p>"
+    section += decide.info_thread("aquila-direction-r339-break", "Watch the barrel break", body, short="Barrel and sleeve damage")
+    section += decide.whats_next("aquila-direction-r339-next",
+        "For a closer look, open Aquila Turret Duel. Choose a carrier, then Watch turret duel.",
+        short="Replay either carrier")
+    return page.entry(339, "Barrels crack and shed metal", section, when="2026-12-09")
+
+
+def carrier_turret_trial(out, proof):
+    section = decide.recap(
+        "Delta Tree’s twin turret now draws ammunition from a shipboard magazine in the Windows Combat Simulator.",
+        [("Feed", "A round travels through the tube. The gun reloads and fires on its own."),
+         ("Interruption", "Both loaded rounds fire. The turret waits until the feed brings another round."),
+         ("Breach", "A hole through empty space leaves both barrels working. A broken barrel leaves its twin firing."),
+         ("Power", "A hit on the shared power unit silences both barrels."),
+         ("Ammunition", "Two rounds spill or ignite at the gun. All 12 rounds in the magazine stay aboard.")],
+        dict(did="Built eight repeatable cases on one of Delta’s fitted twin turrets.",
+             why="Watch which parts still work after the initial flash clears.",
+             working="Shield and armor stops protect the equipment. The simulation counts the shots each surviving barrel fires.",
+             not_working="Ordinary duels still apply damage to the whole ship. Glacier’s turrets still use those rules.",
+             next="Check the damaged Delta turret at ordinary battle distance."))
+    body = ("<p>On your Windows desktop, open <strong>Aquila Delta Turret Trial</strong>. The tour plays automatically.</p>"
+            "<p>Choose <strong>Stay on this case</strong> and <strong>Replay</strong> to watch one outcome again.</p>"
+            "<p><strong>Inspect turret</strong> centers the housing. Right-drag to orbit. Scroll to zoom.</p>")
+    for key, title, caption in (
+        ("feed", "Follow a round from storage", "Watch the loaded gun finish firing, wait, then reload from the magazine."),
+        ("damage", "Seven damage cases on one turret", "Each case starts fresh. Practice shots show the effect of each kind of contact."),
+        ("controls", "The playable cutaway", "Pause anywhere. Use Interrupt feed and Restore feed to try your own timing."),
+        ("deck", "The same turret aboard Delta Tree", "The sagging barrel stays visible when you switch back to the carrier deck."),
+    ):
+        asset = Path(proof["media"][key]["path"])
+        src = available_media(out, ROOT / asset, asset.name)
+        if src:
+            body += page.figure(src, title, " · " + caption, look=key == "feed")
+    section += decide.info_thread("aquila-direction-r332-trial", "Watch the Windows trial", body,
+                                  short="Playable Delta turret")
+    section += decide.whats_next("aquila-direction-r332-next",
+        "Next, bring one working turret into a regular Delta duel. Magazine capacity and ignition odds remain open.",
+        short="One turret in a duel", follows="aquila-direction-r331-next")
+    return page.entry(332, "Delta Tree’s first playable turret damage trial", section, when="2026-12-09")
+
+
+def carrier_magazine_feed():
+    section = decide.recap(
+        "A magazine inside the ship stores spare rounds. A feed carries them to the turret so it can reload automatically.",
+        [("Room", "The ship carries its reserve in an ammunition room."),
+         ("Connection", "In a cutaway, you should be able to follow the feed from the room to the turret."),
+         ("At the gun", "A breach can spill the rounds that have reached the turret."),
+         ("Interrupted feed", "I’d let a working barrel fire a round it already holds. Then it waits for another delivery."),
+         ("Delivery resumes", "With rounds in storage, the next delivery lets the turret reload automatically.")],
+        dict(did="Added the ship’s magazine and its feed to the Delta Tree turret plan.",
+             why="The gun can run out of rounds while its ship still has ammunition aboard.",
+             working="The current game remembers which ammunition each gun fires.",
+             not_working="The room, feed and automatic deliveries are still design work.",
+             next="Test one ammunition room supplying one twin turret in the Combat Simulator."))
+    body = ("<p>The room holds the reserve. The tube connects it to the gun. Only rounds at the turret can spill from it.</p>"
+            "<p>For Delta’s first test, keep the turret powered and leave rounds in the magazine during the interruption.</p>")
+    body += table(["Feed in the test", "What the observer should see"], [
+        ("Connected", "A round travels from the room to the turret. The gun reloads automatically."),
+        ("Interrupted", "Under the proposed rule, a loaded barrel can finish its shot. The next reload waits."),
+        ("Restored", "A fresh round arrives and the working turret can fire again."),
+    ])
+    section += decide.info_thread("aquila-direction-r331-supply", "How rounds reach the gun", body,
+                                  short="Magazine and feed")
+    section += decide.whats_next("aquila-direction-r331-next", "Start with one room and one gun on Delta. Magazine capacity and sharing can wait.",
+                                 short="Delta supply test", follows="aquila-direction-r330-next")
+    return page.entry(331, "How the ship supplies its automated turrets", section, when="2026-12-08")
+
+
+def carrier_turret_prototype_plan():
+    section = decide.recap(
+        "Build one playable twin turret on Delta Tree. Watch what it can still do after each kind of hit.",
+        [("Model", "Put the power unit and ammunition supply inside the shell alongside the existing barrels."),
+         ("Contact", "Let a shot open the shell and reach only the parts in its path."),
+         ("Firing", "Use each part’s condition to determine which barrel can fire and whether it can reload."),
+         ("Observer", "At normal battle speed, check what still fires after the sparks and fragments clear."),
+         ("Second ship", "Once Delta passes, fit the same working turret to Glacier Tongue with Glacier’s finish.")],
+        dict(did="Wrote the build order and the checks for the first playable turret.",
+             why="One turret lets us compare several outcomes from the same starting condition.",
+             working="Delta’s twin turret already has two barrels that recoil separately.",
+             not_working="The playable game still applies incoming damage to the ship as a whole.",
+             next="Build the internal parts on Delta’s existing twin turret for the Combat Simulator."))
+    body = ("<p>I recommend one Delta Tree twin turret in the Combat Simulator.</p>"
+            "<p>Keep each internal part and its hit area together as the turret turns and tilts.</p>")
+    body += table(["Repeatable test", "What should happen"], [
+        ("Shield or armor stops the shot", "The protected parts stay intact. Both barrels can still fire."),
+        ("Shot opens the shell through empty space", "The hole stays open. Both barrels keep firing."),
+        ("One barrel breaks", "That barrel stops firing and recoiling. Its twin keeps firing."),
+        ("Shared power fails", "Sparks mark the damage. Both barrels fall silent, even if loaded."),
+        ("Ammunition spills", "Loose rounds leave the breach. The turret can no longer reload from that supply."),
+        ("Ammunition ignites", "A larger second burst leaves the affected parts visibly broken."),
+    ])
+    body += ("<p>Run the two ammunition outcomes separately so the first review can show both.</p>"
+             "<p>Watch from the usual observer distance, then look through the breach to confirm what broke.</p>"
+             "<p>Later, a phase gun can use that same condition to tell whether its chosen turret can still return fire.</p>")
+    section += decide.info_thread("aquila-direction-r330-prototype", "One turret in the Combat Simulator", body,
+                                  short="Playable test plan")
+    section += decide.whats_next("aquila-direction-r330-next", "Start with Delta’s twin turret. Repeat the test on Glacier once the damage is clear from the observer’s seat.",
+                                 short="First playable turret", follows="aquila-direction-r329-next")
+    return page.entry(330, "The first playable turret damage test", section, when="2026-12-08")
+
+
+def carrier_turret_interior(out, study):
+    section = decide.recap(
+        "Both ships have a turret housing and separate barrels. The power supply and ammunition still need models a shot can hit.",
+        [("Shell", "A shot that stops at the shell leaves the parts behind it intact."),
+         ("Empty space", "A shot can open the shell, miss the equipment inside and leave the gun firing."),
+         ("Contact", "A shot that breaks an internal part should change that same part inside the model."),
+         ("After the hit", "The player should see the broken piece through the opening after the flash clears."),
+         ("Current game", "Incoming shots still register against the ship as a whole.")],
+        dict(did="Checked the fitted twin gun on Delta Tree and Glacier Tongue, plus the game’s hit rules.",
+             why="The player should see why a breached gun kept firing or fell silent.",
+             working="Both fitted guns have a housing and two barrels that recoil separately.",
+             not_working="Shots cannot yet damage individual turret parts in the playable build.",
+             next="Compare a shot that crosses empty space with one that breaks a visible part."))
+    body = ("<p>Both guns have separate barrels. The power supply and ammunition still need individual models inside the shell.</p>"
+            "<p>A breach can expose a working power supply. If a shot tears through it, both barrels should fall silent.</p>")
+    if study:
+        still = Path(study["stills"]["path"])
+        src = available_media(out, ROOT / still, still.name)
+        if src:
+            body += page.figure(src, "Earlier Delta Tree damage study",
+                                " · The housing opens and a barrel breaks away. The power and ammunition parts are still to be built.",
+                                look=True)
+        else:
+            body += "<p>The earlier Delta Tree damage study is missing locally.</p>"
+    section += decide.info_thread("aquila-direction-r329-inside", "Inside the protective shell", body,
+                                  short="Turret interior")
+    section += decide.whats_next("aquila-direction-r329-next", "Model the internal parts and check that visible hits and misses agree with what still fires.",
+                                 short="Internal parts", follows="aquila-direction-r328-next")
+    return page.entry(329, "What a hole in the turret reveals", section, when="2026-12-08")
+
+
+def carrier_component_damage():
+    section = decide.recap(
+        "A turret needs power, ammunition and a working barrel. Which part breaks determines what it can still do.",
+        [("One barrel", "Its twin can keep firing while the broken barrel hangs still."),
+         ("Power", "A burst of sparks can leave both barrels silent with rounds still loaded."),
+         ("Lost ammunition", "Loose rounds spill through torn metal. The gun loses its supply for reloading."),
+         ("Ignition", "Ammunition can also ignite in a larger second burst."),
+         ("Health", "The game can track those parts directly. The turret needs no overall health score.")],
+        dict(did="Recorded how the struck part changes a twin turret’s behavior.",
+             why="A silent gun can have two intact barrels. The player should see why it stopped.",
+             working="One working, loaded barrel can still return fire while the turret has power.",
+             not_working="Power and ammunition failures are still design work.",
+             next="A playable check would show each failure on the same turret at normal battle speed."))
+    body = "<p>Give each barrel its own condition. Both depend on power and ammunition.</p>"
+    body += table(["What failed", "What the observer sees", "What still works"], [
+        ("One barrel", "One barrel sags. Its twin flashes and recoils.", "The intact barrel can keep firing."),
+        ("Shared power", "Sparks jump from the turret. Both guns fall still.", "The barrels can remain intact and loaded."),
+        ("Ammunition spills", "Loose rounds and torn metal drift through the opening.",
+         "The turret could still turn under power. It cannot reload from the lost supply."),
+        ("Ammunition ignites", "A larger second burst tears open the housing.",
+         "Further failures depend on which other parts the burst breaks."),
+    ])
+    section += decide.info_thread("aquila-direction-r328-parts", "What the observer can tell", body,
+                                  short="Power, ammunition and barrels")
+    section += decide.whats_next("aquila-direction-r328-next", "The part that breaks determines what happens. The conditions for ammunition to ignite remain open.",
+                                 short="Ammunition outcomes", follows="aquila-direction-r327-next")
+    return page.entry(328, "Which parts of the turret still work", section, when="2026-12-08")
+
+
+def carrier_visible_damage(out, study):
+    section = decide.recap(
+        "The player reads damage from torn metal and how the gun moves. Any health tracking stays behind the scenes.",
+        [("Working", "Both barrels are straight and fire."),
+         ("Damaged", "A hole opens through the housing. One barrel sags while the other still fires."),
+         ("Disabled", "The mount tears open. A barrel breaks away with metal fragments and the gun falls silent."),
+         ("After the flash", "The missing barrel and torn housing remain visible."),
+         ("Camera", "Each view uses the same angle so the torn housing is easy to compare.")],
+        dict(did="Revised the damage study on Delta Tree’s fitted twin turret.",
+             why="A player watching the fight should recognize a failing gun before it goes silent.",
+             working="The same lines of sight that hit the intact housing pass through the new opening.",
+             not_working="These poses and effects belong to a local design study. The playable build still uses the earlier combat art.",
+             next="Check these cues from the usual observer distance when they enter the game."))
+    body = ""
+    for key, title, caption in (
+        ("stills", "Reading the turret after the flash", "Intact, still firing with a breach, then broken."),
+        ("film", "The same turret under fire", "Watch the surviving barrel fire until the mount breaks. The wreck stays in view."),
+    ):
+        art = study[key]
+        src = available_media(out, ROOT / art["path"], Path(art["path"]).name)
+        body += page.figure(src, title, " · " + caption, look=key == "stills") if src else f"<p>{title} missing locally.</p>"
+    section += decide.info_thread("aquila-direction-r327-visible-damage", "Damage the observer can see", body,
+                                  short="Revised turret study")
+    section += decide.whats_next("aquila-direction-r327-next", "The player-facing rule is settled. The exact breakup and internal damage rules remain open.",
+                                 short="Damage direction", follows="aquila-direction-r326-next")
+    return page.entry(study["round"], "Seeing when a turret is failing", section, when=study["local_date"])
+
+
+def carrier_turret_damage_study(out, study):
+    section = decide.recap(
+        "Give each turret its own health. Stronger hits can knock it out sooner. Damage stays visible between shots.",
+        [("Target", "A gun with phase rounds could prioritize an active turret it can damage."),
+         ("Armor", "If the armor stops a round, a small spark marks the deflection. Turret health stays the same."),
+         ("Impact", "Equal hits make similar flashes. Scorch marks and loose plating show damage building up."),
+         ("Breakup", "At zero health, a burst about as wide as the turret throws a barrel clear."),
+         ("Afterward", "That turret stops firing. The attacker can switch to another active gun.")],
+        dict(did="Drew the hit sequence on Delta Tree’s twin turret using example damage values.",
+             why="An observer should see the gun getting closer to failure with each damaging hit.",
+             working="An earlier game test verified that phase rounds can reach plating through a fully charged shield.",
+             not_working="The playable build still tracks hull health shipwide. Turret damage and debris are design work.",
+             next="Judge hit count, blast size and flying parts together in a future normal-speed playtest."))
+    art = study["illustration"]
+    src = available_media(out, ROOT / art["path"], Path(art["path"]).name)
+    body = page.figure(src, "One turret under phase fire", " · Design sketch using the fitted Delta Tree turret.", look=True) if src else "<p>Local design sketch missing.</p>"
+    body += "<p>All examples start at 18 turret health. Damage shown is what reaches the turret after armor.</p>"
+    rows = [(str(item["damage"]), str(item["hits"]) if item["hits"] is not None else "Armor blocks every shot")
+            for item in study["examples"]]
+    body += table(["Damage per hit", "Hits to disable this turret"], rows)
+    section += decide.info_thread("aquila-direction-r326-turret-damage", "How much a hit does", body,
+                                  short="Hit sequence", follows="aquila-direction-r325-ammunition")
+    section += decide.whats_next("aquila-direction-r326-next", "The figures and breakup are proposed. The sketch covers one turret on a working carrier.",
+                                 short="Design example", follows="aquila-direction-r325-next")
+    return page.entry(study["round"], "What happens when a turret takes a hit", section, when=study["local_date"])
+
+
+def carrier_ammunition_direction():
+    section = decide.recap(
+        "Each gun should aim at something its ammunition can damage. The impact should show which round hit and what it reached.",
+        [("Shared shield", "Ordinary rounds can aim near center. A hit anywhere draws from the same shield."),
+         ("Shield bypass", "Phase rounds pass through an active shield without draining it."),
+         ("Focused fire", "Guns loaded with phase rounds could pick one visible enemy turret at a time."),
+         ("Armor", "Reinforced armor can stop a phase round after it passes the shield."),
+         ("Impact effects", "A shield hit flares outside. A phase hit throws sparks or explodes at the part it strikes.")],
+        dict(did="Checked your example against the existing ammunition rules.",
+             why="Guns on the same ship can have different targets during the same volley.",
+             working="An earlier phase hit took hull from 100 to 94 while the shield stayed at 100.",
+             not_working="Current guns aim at ship center. Damage to an individual turret is still a design example.",
+             next="Define the impact and damage result for each round against each kind of protection."))
+    body = ("<p>Picture one volley from Delta Tree at Glacier Tongue. Standard rounds light up Glacier’s shield near the bow.</p>"
+            "<p>Phase rounds cross that shield cleanly. The damaging burst belongs on the turret they hit. A round stopped by armor throws a deflection spark.</p>")
+    section += decide.info_thread("aquila-direction-r325-ammunition", "One volley, two targets", body,
+                                  short="Mixed ammunition", follows="aquila-direction-r324-gun-bank")
+    section += decide.whats_next("aquila-direction-r325-next", "Set the damage and impact cues for each round. Turret durability remains open.",
+                                 short="Damage design", follows="aquila-direction-r324-next")
+    return page.entry(325, "What each round can hit", section, when="2026-12-08")
+
+
+def carrier_targeting_design(out, design, effects):
+    section = decide.recap(
+        "Concentrated fire makes sense when a ship can disable something. Ordinary volleys should land across a wider patch.",
+        [("Today", "Each offensive turret aims at the other ship’s center. The kinetic cannon also leads a moving ship."),
+         ("Shields", "Any shot the shield catches drains the same pool, whether it hits the bow or the stern."),
+         ("General fire", "Give groups of guns different visible areas to aim at. Keep shots from one burst near each other."),
+         ("Focused fire", "Once a gun bank is exposed, hold aim there while it can still return fire."),
+         ("Local damage", "Only penetrating hits on that bank would knock its guns out. The other banks would keep firing.")],
+        dict(did="Checked aim and damage in the game and drew both patterns on the fitted decks.",
+             why="Convergence looks odd when every gun picks the same spot without a tactical reason.",
+             working="The game already knows where each projectile struck and whether armor stopped it.",
+             not_working="The hull shares one health pool. Hitting a turret currently has the same effect as hitting nearby plating.",
+             next="Test an exposed gun bank on each carrier and watch whether its return fire drops."))
+    diagram = design["diagram"]["sketch"]
+    src = available_media(out, ROOT / diagram["path"], Path(diagram["path"]).name)
+    body = page.figure(src, "General fire and focused fire", " · Proposed aim points on both decks. Actual shots can miss.", look=True) if src else "<p>Local targeting sketch missing.</p>"
+    body += ("<p>Separate barrels and ship motion shift today’s impacts slightly. The volleys still converge near each bow.</p>"
+             "<p>Let range and target motion widen the group. Keep real shots, misses and deflections visible.</p>"
+             "<p>The ship chooses automatically. It can switch targets when the bank goes quiet or the hull hides it.</p>")
+    clip = effects["footage"]["fleet"]
+    movie = available_media(out, ROOT / clip["path"], clip["report_file"])
+    body += page.figure(movie, "Current Windows volley", " · The lower view shows the shots concentrating near each bow.") if movie else "<p>Local Windows volley missing.</p>"
+    section += decide.info_thread("aquila-direction-r324-targeting", "Why shots bunch up", body,
+                                  short="Targeting sketch", follows="aquila-direction-r323-impact")
+    section += decide.question("aquila-direction-r324-gun-bank", "Should the first test let penetrating hits disable an exposed gun bank?",
+                               [("bank", "Test gun bank damage (my recommendation)"), ("spread", "Test aim spread only")],
+                               short="First damage test", why="A silenced bank gives the observer a visible reason for focused fire.")
+    section += decide.whats_next("aquila-direction-r324-next", "With your choice, test general fire and focused fire on both ships.",
+                                 short="First test", follows="aquila-direction-r323-next")
+    return page.entry(design["round"], "Where the guns aim and why", section, when=design["local_date"])
+
+
+def carrier_hit_effects(out, proof):
+    bows = proof["visual_measurements"]["fleet"]["bows"]
+    reductions = sorted(round(bow["reduction_percent"]) for bow in bows.values())
+    section = decide.recap(
+        "All four gun types recoil farther on both ships. Shield hits burst into fire inside a smaller blue ripple.",
+        [("Twin turret", "The two barrels kick back separately."),
+         ("Kinetic cannon", "The heavy barrel has the longest stroke and the widest muzzle blast."),
+         ("Energy guns", "The caster’s forks and repeater’s emitters slide back on their mounts."),
+         ("Armor", "Gold sparks mark a deflection."),
+         ("Hull", "A damaged plate glows orange as fragments fly off.")],
+        dict(did="Tuned all four guns and the hit effects on both carriers.",
+             why="You wanted more force at the gun barrel and more fire where the shot lands.",
+             working=f"Across 48 matched frames, bright blue covered {reductions[0]}–{reductions[-1]}% less area at the two bows.",
+             not_working="Individual shots can still overlap in a full volley.",
+             next="Compare the full volley at normal speed."))
+    body = ""
+    for key, title, caption in (
+        ("fleet", "Full volley before and after", "Earlier effects above. Current effects below. Both run at the same speed."),
+        ("delta-guns", "Delta Tree firing", "Twin turret, kinetic cannon, plasma caster, then pulse repeater."),
+        ("glacier-guns", "Glacier Tongue firing", "Watch the moving barrels and emitters against the fixed mounts."),
+        ("delta-hits", "Hits on Delta Tree", "One shot each against shield, armor and exposed hull."),
+        ("glacier-hits", "Hits on Glacier Tongue", "The camera holds the same angle for all three outcomes."),
+    ):
+        shot = proof["footage"][key]
+        src = available_media(out, ROOT / shot["path"], shot["report_file"])
+        body += page.figure(src, title, " · " + caption, look=key == "fleet") if src else f"<p>{title} footage missing locally.</p>"
+    section += decide.info_thread("aquila-direction-r323-impact", "Stronger recoil and focused hits", body,
+                                  short="Both ships", follows="aquila-direction-r322-impact-pass")
+    section += decide.whats_next("aquila-direction-r323-next", "The firing and impact pass is ready for review.",
+                                 short="Review ready", follows="aquila-direction-r322-next")
+    return page.entry(proof["round"], "Stronger gun recoil and fire at the hit", section, when=proof["local_date"])
+
+
+def carrier_hit_review(out, review, proof):
+    section = decide.recap(
+        "Next, make shield hits, armor deflections and hull damage easier to tell apart during a full volley.",
+        [("Shield", "Blue flashes cover both bows when many shots land together."),
+         ("Armor", "A short gold spark marks a shot that bounces."),
+         ("Hull", "A hot orange mark shows which plate took damage."),
+         ("Camera", "Watch each outcome from the same exterior angle at normal speed."),
+         ("Test", "Repeat with 60 guns per ship and the combat panel hidden.")],
+        dict(did="Compared the two-gun exchange with the full volley.",
+             why="An observer should see when a shot gets through.",
+             working="Both ships already show a ripple where a shot meets the shield.",
+             not_working="Overlapping flashes make the bow plating hard to see.",
+             next="Start with a single hit on each surface, then tune the full volley."))
+    figures = ""
+    for key, title, caption in (
+        ("fleet", "Both full batteries", "Around four seconds, the blue flashes merge across both bows."),
+        ("duel", "One gun per ship", "The gap between shots makes each shield contact easier to follow."),
+    ):
+        shot = proof["footage"][key]
+        src = available_media(out, ROOT / shot["path"], shot["report_file"])
+        figures += page.figure(src, title, " · " + caption, look=key == "fleet") if src else f"<p>{title} footage missing locally.</p>"
+    section += decide.info_thread("aquila-direction-r322-current", "What hits look like today",
+                                  "<p>Both views come from the same Windows build.</p>" + figures,
+                                  short="Current impacts", follows="aquila-direction-r321-feedback")
+    section += decide.question("aquila-direction-r322-impact-pass", "Should I tune the hit effects on both ships?",
+                               [("tune", "Tune the hit effects (my recommendation)"), ("keep", "Keep the current effects")],
+                               short="Hit effects", why="The firing guns read clearly. The next gap is seeing what took the hit.")
+    section += decide.whats_next("aquila-direction-r322-next",
+                                 "With your go-ahead, compare shield, armor and hull hits on Delta Tree and Glacier Tongue.",
+                                 short="Impact review", follows="aquila-direction-r321-next")
+    return page.entry(review["round"], "Make hits easier to read", section, when=review["local_date"])
+
+
+def carrier_energy_feedback(out, feedback, proof):
+    section = decide.recap(
+        "You approved the plasma caster and pulse repeater effects on Delta Tree and Glacier Tongue.",
+        [("Caster", "A violet ring opens between the forks."),
+         ("Repeater", "Three emitters flash together for one mint bolt."),
+         ("Pace", "The plasma globe travels more slowly than the pulse bolt."),
+         ("Decks", "Delta keeps its bronze fittings. Glacier keeps its silver fittings."),
+         ("Duel", "Each opening shot reached the opposite shield in the Windows test.")],
+        dict(did="Recorded your verdict on both ships.",
+             why="The two guns should be easy to tell apart.",
+             working="Each gun has its own shape, color and firing rhythm.",
+             not_working="Some shots overlap when both full batteries fire.",
+             next="Keep the reviewed effects."))
+    still = proof["comparison"]
+    source = available_media(out, ROOT / still["path"], still["report_file"])
+    body = f'<blockquote>{escape(feedback["quote"])}</blockquote>'
+    if source:
+        body += page.figure(source, "Approved firing effects", " · Plasma casters on the left. Pulse repeaters on the right.", look=True)
+    else:
+        body += "<p>The deck comparison is missing locally.</p>"
+    section += decide.info_thread("aquila-direction-r321-feedback", "Your review", body,
+                                  short="Energy effects approved", follows="aquila-direction-r320-energy")
+    section += decide.whats_next("aquila-direction-r321-next", "The energy weapon review is complete.",
+                                 short="Review complete", follows="aquila-direction-r320-next")
+    return page.entry(feedback["round"], "Energy weapon effects approved", section, when=feedback["local_date"])
+
+
+def carrier_energy_firing(out, proof):
+    section = decide.recap(
+        "The plasma caster fires a violet globe. The pulse repeater sends a narrow mint bolt from three emitters.",
+        [("Caster", "An expanding ring marks the shot between the forks."),
+         ("Repeater", "Three short flashes meet in front of the gun."),
+         ("At range", "The faster mint bolts pass the slower violet globes."),
+         ("Rhythm", "Each close view catches two caster shots and four repeater shots."),
+         ("Fittings", "Each carrier has ten casters and ten repeaters in its 60-gun battery.")],
+        dict(did="Added both effects to Delta Tree and Glacier Tongue.",
+             why="You can tell which gun fired from the deck or across the gap.",
+             working="Both ships fired from their fitted mounts in the Windows game.",
+             not_working="Some shots overlap when both full batteries fire.",
+             next="All four gun types now have their own firing cues."))
+    still = proof["comparison"]
+    source = available_media(out, ROOT / still["path"], still["report_file"])
+    figures = page.figure(source, "At the moment of firing", " · Four close views from the game.") if source else ""
+    captions = (
+        ("delta", "Delta Tree", "Watch the violet ring between the bronze forks, then the three mint flashes."),
+        ("glacier", "Glacier Tongue", "The same two guns fire from Glacier’s silver deck."),
+        ("duel", "One gun on each ship", "Follow Delta’s violet globe and Glacier’s mint bolt to the opposite shields."),
+        ("fleet", "Both full batteries", "All four gun types share the same field of view."),
+    )
+    for key, title, caption in captions:
+        shot = proof["footage"][key]
+        source = available_media(out, ROOT / shot["path"], shot["report_file"])
+        figures += page.figure(source, title, " · " + caption, look=key == "delta") if source else f"<p>{title} footage missing locally.</p>"
+    section += decide.info_thread("aquila-direction-r320-energy", "Energy weapons at normal speed",
+                                  "<p>Four clips from the Windows simulator. The cameras hold still.</p>" + figures,
+                                  short="Firing review", follows="aquila-direction-r319-firing")
+    section += decide.whats_next("aquila-direction-r320-next",
+                                 "The first firing pass covers all four gun types on both carriers. No decision needed.",
+                                 short="Firing pass complete", follows="aquila-direction-r319-next")
+    return page.entry(proof["round"], "Plasma caster and pulse repeater fire", section, when=proof["local_date"])
+
+
+def carrier_firing(out, proof):
+    section = decide.recap(
+        "Delta Tree and Glacier Tongue now show which barrel fired. The heavy cannon kicks farther and takes longer to settle.",
+        [("Twin turret", "Four shots alternate between two barrels."),
+         ("Kinetic cannon", "The center barrel slides back and takes four tenths of a second to return."),
+         ("Close view", "A brief flash stays with the firing muzzle."),
+         ("Across the gap", "Follow the gold and pink rounds to the opposite shields."),
+         ("Full batteries", "The last clip shows all 60 mounts fitted on each ship.")],
+        dict(did="Added muzzle flashes and moving barrels to both carriers.",
+             why="You can see which gun fired before the shield lights up.",
+             working="Both gun types fired, recoiled and returned to rest in the Windows game.",
+             not_working="Individual shots overlap during a full volley.",
+             next="The plasma caster and pulse repeater still use their earlier firing effects."))
+    figures = ""
+    captions = (
+        ("delta", "Delta Tree", "Twin burst first. The heavy cannon follows."),
+        ("glacier", "Glacier Tongue", "Same two gun types in Glacier’s silver and blue finish."),
+        ("crossfire", "From muzzle to shield", "One twin turret on Delta Tree exchanges fire with one kinetic cannon on Glacier Tongue."),
+        ("fleet", "Both full batteries", "Watch the two shield surfaces light up as the volleys arrive."),
+    )
+    for key, title, caption in captions:
+        shot = proof["footage"][key]
+        source = available_media(out, ROOT / shot["path"], shot["report_file"])
+        figures += page.figure(source, title, " · " + caption, look=key == "delta") if source else f"<p>{title} footage missing locally.</p>"
+    section += decide.info_thread("aquila-direction-r319-firing", "Both carriers firing",
+                                  "<p>Windows game at normal speed. Each camera holds its position.</p>" + figures,
+                                  short="Firing review", follows="aquila-direction-r318-current")
+    section += decide.whats_next("aquila-direction-r319-next",
+                                 "The next combat-art pass would give the plasma caster and pulse repeater distinct firing cues.",
+                                 short="Remaining gun types", follows="aquila-direction-r318-next")
+    return page.entry(proof["round"], "Twin turret and kinetic cannon fire", section, when=proof["local_date"])
+
+
+def carrier_volley_review(out, review):
+    section = decide.recap(
+        "Next, give the firing barrel a visible kick and a brief flash.",
+        [("Twin turret", "A short kick on each shot should make its burst easy to see."),
+         ("Kinetic cannon", "A heavier kick and slower return should distinguish its single shot."),
+         ("Timing", "The flash belongs on the barrel that fired, as the round leaves."),
+         ("Camera", "Compare both ships from a fixed exterior view at normal speed."),
+         ("Test", "Follow a shot from ship to shield without reading the combat panel.")],
+        dict(did="Checked the current turret motion and the Windows duel.",
+             why="The shield hit draws the eye. The firing gun is harder to pick out.",
+             working="Rounds travel between the ships, and the shield lights up at contact.",
+             not_working="The new barrels aim and deploy, but have no recoil when a shot leaves.",
+             next="Compare one twin turret burst with one kinetic cannon shot before judging a full volley."))
+    clip = ROOT / review["shield_capture"]["path"]
+    mount = review["mount_view"]
+    movie = available_media(out, clip, clip.name)
+    still = available_media(out, ROOT / mount["path"], mount["report_file"])
+    if movie:
+        comparison = page.figure(movie, "Shield hit from the exterior camera",
+                                 " · Existing Windows shield test at eight times speed.", look=True)
+    else:
+        comparison = "<p>The shield test clip is missing locally.</p>"
+    if still:
+        comparison += page.figure(still, "Delta Tree during a volley", " · Close view from the separate duel with 60 guns per ship.")
+    else:
+        comparison += "<p>The close view from the full duel is missing locally.</p>"
+    section += decide.info_thread("aquila-direction-r318-current", "What firing looks like today",
+                                  comparison, short="Current duel")
+    section += decide.whats_next("aquila-direction-r318-next",
+                                 "Compare the firing ship, the traveling round and the point of impact in one steady view.",
+                                 short="First volley", follows="aquila-direction-r317-next")
+    return page.entry(review["round"], "Make each shot easier to follow", section, when=review["local_date"])
+
+
+def carrier_stowing_feedback(feedback, proof):
+    section = decide.recap(
+        "You approved the retracting turrets on Delta Tree and Glacier Tongue.",
+        [("Cruise", "The deck plating covers all 60 guns on each ship."),
+         ("Deployment", "Hatches open and the guns rise before firing."),
+         ("Between volleys", "The guns stay up."),
+         ("After combat", "The guns fold into the hull and the hatches close."),
+         ("Fitting", "The guns stay visible for inspection.")],
+        dict(did="Recorded your verdict on both ships.",
+             why="You wanted clear decks while cruising.",
+             working="Both ships deployed, fired and stowed their guns in the Windows test.",
+             not_working="No change requested.",
+             next="Keep this animation for both ships."))
+    links = [f'<a href="{escape(ship["viewer"], quote=True)}">Fly around {escape(ship["name"])}</a>'
+             for ship in proof["ships"].values()]
+    section += decide.info_thread(
+        "aquila-direction-r317-feedback", "Your review",
+        f'<blockquote>{escape(feedback["quote"])}</blockquote>'
+        + '<nav aria-label="Fly around the ships"><p>' + ' &nbsp; · &nbsp; '.join(links) + '</p></nav>',
+        short="Turrets approved", follows="aquila-direction-r316-stow")
+    section += decide.whats_next(
+        "aquila-direction-r317-next", "This turret review is complete.",
+        short="Review complete", follows="aquila-direction-r316-next")
+    return page.entry(feedback["round"], "Retracting turrets approved", section, when=feedback["local_date"])
+
+
+def carrier_stowing(out, proof):
+    section = decide.recap(
+        "Both ships hide their turrets under the deck while cruising.",
+        [("Cruising", "Each closed hatch carries its original patch of hull plating."),
+         ("Opening", "Hatches slide aside before the turrets rise."),
+         ("Firing", "The first shot waits until the turrets finish rising. They stay up between volleys."),
+         ("Closing", "When an engagement ends, the turrets fold down and the deck closes."),
+         ("Fitting", "The fitting screen keeps every mounted gun visible for inspection.")],
+        dict(did="Added moving hatches to all 60 mounts on each battleship.",
+             why="Jake wants clear decks while the ships cruise.",
+             working="Each gun keeps its swivel and separate barrel hinge.",
+             not_working="A parked gun needs 1.5 seconds to clear the deck.",
+             next="Pick Cruise or Deployed to hold either view. Play turrets shows the whole cycle."))
+    links, photos = [], []
+    for ship in proof["ships"].values():
+        name = escape(ship["name"])
+        link = escape(ship["viewer"], quote=True)
+        links.append(f'<a href="{link}">Fly around {name}</a>')
+        media = {key: available_media(out, ROOT / item["path"], item["report_file"])
+                 for key, item in ship["media"].items()}
+        photos.append(page.grid(page.figure(media["cruise"], name + " cruising", look=True),
+                                page.figure(media["opening"], name + " opening its hatches"),
+                                page.figure(media["firing"], name + " ready to fire")))
+    section += '<nav aria-label="Fly around the ships"><p>' + ' &nbsp; · &nbsp; '.join(links) + '</p></nav>'
+    proof_text = "<p>The left picture holds the cruising angle. Fly around the model on the right.</p>"
+    if proof.get("windows", {}).get("combat", {}).get("stowed_after_duel"):
+        proof_text += "<p>Both ships fired from all 60 mounts in Windows. All 120 turrets retracted after the ships left range.</p>"
+    section += decide.info_thread("aquila-direction-r316-decks", "Cruising, opening and firing",
+                                  proof_text + "".join(photos), short="Deck views")
+    windows = proof.get("windows", {}).get("combat", {}).get("frames", {})
+    if windows:
+        images = []
+        for slug, states in windows.items():
+            name = escape(proof["ships"][slug]["name"])
+            pictures = [page.figure(available_media(out, ROOT / states[key]["path"], states[key]["report_file"]),
+                                    name + caption) for key, caption in (("firing", " firing"), ("cruise", " after leaving range"))]
+            images.append(page.grid(*pictures))
+        section += decide.info_thread("aquila-direction-r316-windows", "In the Windows game",
+                                      "".join(images), short="Windows views")
+    section += decide.question("aquila-direction-r316-stow", "Does the change from cruising to firing look right on both ships?",
+                               [("keep","Keep both"),("delta","Adjust Delta Tree"),("glacier","Adjust Glacier Tongue")],
+                               short="Retracting turrets", follows="aquila-direction-r315-flush")
+    section += decide.whats_next("aquila-direction-r316-next", "Both decks are ready to inspect from any angle.",
+                                 short="Inspect either ship", follows="aquila-direction-r315-next")
+    return page.entry(316, "Cruise and firing positions", section, when=proof["local_date"])
+
+
+def carrier_flush(out, proof):
+    section = decide.recap(
+        "Both battleships carry their turrets flush with the deck.",
+        [("Mounts", "The columns and raised bases are gone."),
+         ("Rotation", "Each turret turns a full circle. Its barrels can flip a full circle on their own hinge."),
+         ("Deck", "Flat covers open beneath a dipping barrel and close as it rises."),
+         ("Finish", "Each cover matches the plating around its mount."),
+         ("Comparison", "The left pane shows the old columns. Fly around the current ship on the right.")],
+        dict(did="Seated all 120 swappable turrets on their local deck plates.",
+             why="The tall columns stood out against the hull.",
+             working="All four gun types fit each ship and clear neighboring mounts.",
+             not_working="The lower mounts no longer rise over adjacent deck structures.",
+             next="Select Full joint travel to watch both rotations separately."))
+    links, photos = [], []
+    for ship in proof["ships"].values():
+        name = escape(ship["name"])
+        link = escape(ship["viewer"], quote=True)
+        links.append(f'<a href="{link}">Fly around {name}</a>')
+        media = {key: available_media(out, ROOT / item["path"], item["report_file"])
+                 for key, item in ship["media"].items()}
+        photos.append(page.grid(page.figure(media["before"], name + " with columns"),
+                                page.figure(media["inspection"], name + " flush with the deck", look=True),
+                                page.figure(media["turned"], name + " after a turn")))
+    section += '<nav aria-label="Fly around the ships"><p>' + ' &nbsp; · &nbsp; '.join(links) + '</p></nav>'
+    proof_text = "<p>Both hinges stay fixed in place while the turrets turn.</p>"
+    if proof.get("windows", {}).get("combat", {}).get("state") == "Success":
+        proof_text += "<p>The Windows duel checked both rotations and the barrel tips on all 120 mounts.</p>"
+    section += decide.info_thread("aquila-direction-r315-decks","Deck fit on both ships",
+                                  proof_text + "".join(photos),short="Deck fit")
+    section += decide.question("aquila-direction-r315-flush","Do the turrets sit close enough to the decks now?",
+                               [("keep","Keep both"),("delta","Adjust Delta Tree"),("glacier","Adjust Glacier Tongue")],
+                               short="Flush turrets",follows="aquila-direction-r314-motion")
+    section += decide.whats_next("aquila-direction-r315-next","Use the free camera to inspect either deck from the side.",
+                                 short="Inspect either deck",follows="aquila-direction-r314-next")
+    return page.entry(315,"Flush turret mounts on both ships",section,when=proof["local_date"])
+
+
+def carrier_articulation(out, proof):
+    section=decide.recap(
+        "Fly around either ship and watch its mounts rise, turn and tip.",
+        [("Camera", "Fly the right pane. The picture on the left stays still."),
+         ("Column", "One column rises while its partner lowers as their guns turn."),
+         ("Hinge", "The barrels can tip straight up, pass over the center and point backward."),
+         ("Finish", "Delta wears ivory and bronze. Glacier wears silver and indigo."),
+         ("Motion", "Choose Full joint travel to see the two turns separately.")],
+        dict(did="Gave all 120 turrets a moving column and an independent barrel hinge.",
+             why="A gun in a recess needs room to turn above the next mount.",
+             working="Both ships keep the same four swappable gun shapes.",
+             not_working="Camera feel and finishes await your eye.",
+             next="Click the right model and fly between the mounts."))
+    links=[]
+    pictures=[]
+    for ship in proof["ships"].values():
+        name=escape(ship["name"])
+        parent=223 if ship["slug"]=="delta-tree" else 216
+        link=escape(f'hull-review.html?ship={ship["slug"]}&round={parent}&reference=turret-motion&view=working',quote=True)
+        links.append(f'<a href="{link}">Fly around {name}</a>')
+        paths={k:available_media(out,ROOT/v["path"],v["report_file"]) for k,v in ship["media"].items()}
+        pictures.append(page.grid(page.figure(paths["before"],name+" before"),
+                                  page.figure(paths["inspection"],name+" with moving mounts",look=True),
+                                  page.figure(paths["turned"],name+" after a turn")))
+    section+='<nav aria-label="Fly around the ships"><p>'+' &nbsp; · &nbsp; '.join(links)+'</p></nav>'
+    body=("<p>Click the right model to capture the mouse. Drag to look if capture is unavailable.</p>"
+          "<table><thead><tr><th>Control</th><th>Action</th></tr></thead><tbody>"
+          "<tr><td>Mouse or arrow keys</td><td>Look around.</td></tr>"
+          "<tr><td>W A S D</td><td>Fly forward, left, backward or right.</td></tr>"
+          "<tr><td>Q and E</td><td>Descend and climb.</td></tr>"
+          "<tr><td>Shift</td><td>Fly faster.</td></tr>"
+          "<tr><td>Wheel</td><td>Move forward or back.</td></tr>"
+          "<tr><td>Esc</td><td>Release the mouse.</td></tr>"
+          "<tr><td>Home or Reset view</td><td>Return to the comparison angle.</td></tr>"
+          "<tr><td>Pause turrets</td><td>Hold the current pose while you fly.</td></tr></tbody></table>")
+    if all("travel" in ship for ship in proof["ships"].values()):
+        body+="<p>The moving heads and forks clear neighboring mounts through both turns.</p>"
+        body+="<p>Level barrels cleared their paired gun from both directions across 1,920 equipment combinations.</p>"
+    if proof.get("windows",{}).get("combat",{}).get("state")=="Success":
+        body+="<p>The Windows duel checked the moving hinges, lifts and barrel tips on every mount.</p>"
+    section+=decide.info_thread("aquila-direction-r314-controls","Camera and turret controls",body+"".join(pictures),short="Controls and deck views")
+    section+=decide.question("aquila-direction-r314-motion","How do the moving mounts look when you fly around them?",
+        [("keep","Keep both"),("delta","Adjust Delta Tree"),("glacier","Adjust Glacier Tongue"),("camera","Adjust the camera")],
+        short="Moving mounts",follows="aquila-direction-r313-columns")
+    section+=decide.whats_next("aquila-direction-r314-next","Both ships open at deck level. Choose Gallery angle for the whole ship.",
+        short="Fly around either ship",follows="aquila-direction-r313-next")
+    return page.entry(314,"Free flight and moving turret mounts",section,when=proof["local_date"])
+
+
+def carrier_columns(out, proof):
+    section = decide.recap(
+        "Round columns lift the recessed turrets to the height of the neighboring deck.",
+        [("Delta Tree", "Columns lift the guns in the branching courtyards and aft recesses."),
+         ("Glacier Tongue", "The lower gallery mounts now stand level with the nearby deck."),
+         ("Mounts", "Each battleship keeps 60 swappable guns in 30 mirrored pairs."),
+         ("Fit", "Each foot follows the floor beneath it. A round shaft supports the mounting ring."),
+         ("Comparison", "The before and after views use the same camera.")],
+        dict(did="Raised the sunken guns on round columns.",why="The surrounding deck hid some barrels.",
+             working="The lowest barrel now clears the nearby rim at every mount.",
+             not_working="Final column proportions await your eye.",next="Rotate either ship to inspect the columns from deck level."))
+    links, threads = [], []
+    for ship in proof["ships"].values():
+        media = {k:available_media(out,ROOT / v["path"],v["report_file"]) for k,v in ship["media"].items()}
+        name = escape(ship["name"])
+        link = escape(ship["viewer"],quote=True)
+        links.append(f'<a href="{link}">Rotate {name}</a>')
+        body = f'<p>{ship["raised"]} turrets now stand on columns.</p>'
+        body += page.grid(*(page.figure(media[k],label,look=k=="inspection") for k,label in
+                            (("before","Before"),("inspection","Raised mounts"),("opposite","From the opposite side"))))
+        threads.append(decide.info_thread("aquila-direction-r313-"+ship["slug"],name,body,short=name))
+    section += '<nav aria-label="Rotating ship models"><p>'+' &nbsp; · &nbsp; '.join(links)+'</p></nav>'+''.join(threads)
+    if proof.get("windows",{}).get("combat",{}).get("state")=="Success":
+        section += decide.info_thread("aquila-direction-r313-windows","In the Windows game",
+            "<p>All 120 sockets matched the models. Both ships fired from every fitted gun.</p>",short="Windows duel")
+    section += decide.question("aquila-direction-r313-columns","Do the columns look the right height on both ships?",
+        [("keep","Keep both"),("delta","Adjust Delta Tree"),("glacier","Adjust Glacier Tongue"),("both","Adjust both")],
+        short="Column height",follows="aquila-direction-r312-fit")
+    section += decide.whats_next("aquila-direction-r313-next","The rotating models open beside the raised mounts.",
+                                 short="Inspect the columns",follows="aquila-direction-r312-next")
+    return page.entry(313,"Round columns under the recessed turrets",section,when=proof["local_date"])
+
+
+def carrier_batteries(out, proof):
+    section = decide.recap(
+        "Each battleship carries 60 swappable turrets. Two modular burst turrets now occupy Delta’s old bow positions.",
+        [("Delta Tree", "Both fixed bow assemblies came off down to the deck."),
+         ("Glacier Tongue", "Guns sit on either side of the survey domes and arch."),
+         ("Symmetry", "Each ship has 30 mirrored pairs with matching weapons, heights and angles."),
+         ("Fit", "Low collars follow the deck under each turret."),
+         ("Fitting room", "Choose a numbered mount to change one gun independently.")],
+        dict(did="Equipped both upper decks with complete batteries.",
+             why="You wanted battleships with replaceable guns, including the bow pair.",
+             working="All four gun models clear their neighbors in every position.",
+             not_working="Deck spacing still awaits your visual review.",
+             next="Rotate the ships to judge their spacing."))
+    links, cards = [], []
+    for key, ship in proof["ships"].items():
+        media = {k: available_media(out, ROOT / v["path"], v["report_file"]) for k,v in ship["media"].items()}
+        links.append(f'<a href="{escape(ship["viewer"], quote=True)}">Rotate {escape(ship["name"])}</a>')
+        cards.append(decide.info_thread(f"aquila-direction-r312-{key}", ship["name"],
+            f'<p>{escape(ship["note"])}</p>' + page.grid(*[page.figure(media[k], label, look=k=="top") for k,label in
+                (("top","Full upper deck"),("bow","Forward pair"),("reverse","From astern")) if media[k]]), short=ship["name"]))
+    section += '<nav aria-label="Rotating ship models"><p>' + ' &nbsp; · &nbsp; '.join(links) + '</p></nav>'
+    section += ''.join(cards)
+    if proof.get("windows",{}).get("combat",{}).get("state")=="Success":
+        section += decide.info_thread("aquila-direction-r312-duel","In the Windows game",
+            "<p>Both bow pairs could be refitted. All 120 turrets fired automatically.</p>" +
+            page.grid(*(page.figure("media/"+v["media"]["game"]["report_file"],v["name"]+" in the duel")
+                for v in proof["ships"].values() if "game" in v["media"])),short="Windows duel")
+    section += decide.question("aquila-direction-r312-fit","Do the bow replacements and deck spacing look right on both ships?",
+        [("keep","Keep both layouts"),("delta","Adjust Delta Tree"),("glacier","Adjust Glacier Tongue"),("both","Adjust both")],
+        short="Deck layout",follows="aquila-direction-r311-fit")
+    section += decide.whats_next("aquila-direction-r312-next","The rotating models open above the upper decks.",
+        short="Inspect both batteries",follows="aquila-direction-r311-next")
+    return page.entry(312,"Sixty turrets on each battleship",section,when=proof["local_date"])
+
+
+def carrier_combat_fittings(out, proof):
+    section = decide.recap(
+        "Delta’s twin turrets sit on opposite foredeck shoulders. Glacier’s cannon sits ahead of the survey domes.",
+        [("Delta Tree", "Both starter turrets sit on the broad outer rim."),
+         ("Glacier Tongue", "The starter cannon follows the slope of the forward armor."),
+         ("Fitting", "Each carrier keeps 30 numbered positions."),
+         ("Clearance", "All four gun models fit every position with their bases touching the hull."),
+         ("In combat", "Both ships fired automatically in the Windows duel.")],
+        dict(did="Mounted the existing guns on both current carrier models.",
+             why="The combat simulator still used the earlier hulls.",
+             working="The guns use the same positions in fitting, boarding and combat.",
+             not_working="Your visual review of these positions is open.",
+             next="Rotate either ship to inspect its mounting rings."))
+    links, threads = [], []
+    for key, ship in proof["ships"].items():
+        media = {}
+        for suffix, item in ship["media"].items():
+            media[suffix] = available_media(out, ROOT / item["path"], item["report_file"])
+        link = escape(ship["viewer"], quote=True)
+        links.append(f'<a href="{link}">Rotate {escape(ship["name"])}</a>')
+        views = [page.figure(media[k], caption, look=k=="mounted") for k, caption in
+                 (("gallery", "Whole ship"), ("mounted", ship["caption"]), ("reverse", "From the other side"))
+                 if media[k]]
+        body = f'<p>{escape(ship["landmarks"])}</p>' + page.grid(*views)
+        threads.append(decide.info_thread(f"aquila-direction-r311-{key}", ship["name"], body, short=ship["name"]))
+    section += '<nav aria-label="Rotating ship models"><p>' + ' &nbsp; · &nbsp; '.join(links) + '</p></nav>'
+    section += ''.join(threads)
+    section += decide.info_thread(
+        "aquila-direction-r311-windows", "Mounted guns in the Windows duel",
+        '<p>The game checked all 60 mounting rings against the decks. Both ships then fired from their fitted guns.</p>'
+        + page.grid(*(page.figure("media/" + ship["media"]["game"]["report_file"], ship["name"] + " in combat")
+                      for ship in proof["ships"].values() if (out / "media" / ship["media"]["game"]["report_file"]).is_file())),
+        short="Windows duel")
+    section += decide.question("aquila-direction-r311-fit", "Do the gun positions look right on both ships?",
+                               [("keep", "Keep both"), ("delta", "Adjust Delta"), ("glacier", "Adjust Glacier"), ("both", "Adjust both")],
+                               short="Gun positions")
+    section += decide.whats_next("aquila-direction-r311-next", "The close views open on the fitted guns. Drag to orbit.",
+                                 short="Review the mounts", follows="aquila-direction-r310-next")
+    return page.entry(311, "Guns on the new carriers", section, when=proof["local_date"])
+
+
+def crew_walk_feedback(feedback):
+    section = decide.recap(
+        "Automatic walking stays the default during carrier visits.",
+        [("Character", "Walks from the hangar to the assigned post."),
+         ("Player", "Controls the camera throughout the walk."),
+         ("Delta Tree", "The first post is at the branch junction."),
+         ("Glacier Tongue", "The first post is at the lift lobby."),
+         ("Manual walking", "Press M to take over. Press it again to return to duty.")],
+        dict(did="Recorded your playtest feedback.",
+             why="You want to watch your character go places.",
+             working="You confirmed the automatic walk works in play.",
+             not_working="The first assignment ends at the post.",
+             next="Keep this behavior for carrier visits."))
+    section += decide.info_thread(
+        "aquila-direction-r310-feedback", "Your playtest feedback",
+        f'<blockquote>{escape(feedback["quote"])}</blockquote>',
+        short="Crew walk accepted", follows="aquila-direction-r309-duty")
+    section += decide.whats_next(
+        "aquila-direction-r310-next", "This walking playtest is complete.",
+        short="Review complete", follows="aquila-direction-r309-next")
+    return page.entry(feedback["round"], "Automatic crew walking accepted", section, when=feedback["local_date"])
+
+
+def automatic_crew_walk(out, proof):
+    section = decide.recap(
+        "The character walks to their duty station automatically. You control the camera.",
+        [("Delta Tree", "The route ends at the first branch junction."),
+         ("Glacier Tongue", "The route ends at the lift lobby."),
+         ("Along the way", "The character walks down Peregrine’s ramp and through the crew airlock."),
+         ("Camera", "You can orbit, zoom or detach while the character walks."),
+         ("Optional control", "Press M on foot to take over. Press M again to resume the assignment.")],
+        dict(did="Made walking automatic by default during carrier visits.",
+             why="You want to observe your character as they go places.",
+             working="Both characters reached their stations without movement input.",
+             not_working="This first assignment ends when the character takes station.",
+             next="Watch from the ramp. R replays the walk, and N switches carriers."))
+    views = []
+    for carrier in proof["carriers"]:
+        shot = carrier["station_view"]
+        media = available_media(out, ROOT / shot["path"], shot["report_file"])
+        caption = carrier["name"] + " at the " + carrier["destination"]
+        views.append(page.figure(media, caption, look=True) if media else f"<p>{escape(caption)}. View unavailable here.</p>")
+    section += decide.info_thread("aquila-direction-r309-duty", "Where your character goes",
+                                  "<p>The character also follows the assignment after stepping from the passenger seat onto the marked deck.</p>"
+                                  + page.grid(*views), short="Automatic walking", follows="aquila-direction-r308-feedback")
+    section += decide.whats_next("aquila-direction-r309-next", "The open game follows the character. You can leave the movement keys alone.",
+                                 short="Observe the walk", follows="aquila-direction-r308-next")
+    return page.entry(309, "Your character walks to duty", section, when=proof["local_date"])
+
+
+def walking_mouse_axes(proof):
+    section = decide.recap(
+        "Moving the mouse up raises the walking view. Moving it down lowers the view.",
+        [("Camera", "Third person on foot."),
+         ("Horizontal", "Left turns left. Right turns right."),
+         ("Focus", "The camera turns around the standing character."),
+         ("Window", "Aquila - Hangar Walk."),
+         ("Start", f"Peregrine’s ramp on {proof['starting_carrier']}.")],
+        dict(did="Reversed vertical mouse movement in the walking view.",
+             why="Moving the mouse up had aimed the view down.",
+             working="Both carriers passed all four direction checks.",
+             not_working="Your verdict on the new vertical control is pending.",
+             next="Move the mouse up and down from the ramp."))
+    rows = [(ship["name"], f'{ship["up_degrees"]:g}° up', f'{abs(ship["down_degrees"]):g}° down')
+            for ship in proof["carriers"]]
+    section += decide.info_thread("aquila-direction-r308-turn", "Vertical turns on both carriers",
+                                  "<p>Equal movements up and down returned the camera to its starting view.</p>"
+                                  + table(["Carrier", "Mouse up", "Mouse down"], rows),
+                                  short="Vertical direction", follows="aquila-direction-r307-turn")
+    section += decide.question("aquila-direction-r308-feedback", "Does moving the mouse up and down feel right now?",
+                               [("yes", "Yes"), ("reversed", "Still reversed")], short="Try the tilt",
+                               follows="aquila-direction-r307-feedback")
+    section += decide.whats_next("aquila-direction-r308-next", "Try the corrected tilt in the open game.",
+                                 short="Playtest", follows="aquila-direction-r307-next")
+    return page.entry(308, "Walking camera up and down", section, when=proof["local_date"])
+
+
+def walking_mouse_direction(proof):
+    section = decide.recap(
+        "Moving the mouse left now turns the walking view left. Moving it right turns the view right.",
+        [("View", "Third person on foot."),
+         ("Focus", "Your character stays centered during the turn."),
+         ("Start", f"Your game opens on {proof['starting_carrier']}."),
+         ("Place", "You start on Peregrine’s ramp."),
+         ("Test", "Move the mouse left, then move it right the same distance.")],
+        dict(did="Reversed sideways mouse movement in the walking view.",
+             why="You found that moving the mouse left turned the view right.",
+             working="Both carriers turned in the requested direction and returned to the starting view.",
+             not_working="The earlier test missed the reversed direction.",
+             next="Try a left and right turn from the ramp."))
+    rows = [(ship["name"], f'{abs(ship["left_degrees"]):g}° left', f'{ship["right_degrees"]:g}° right')
+            for ship in proof["carriers"]]
+    section += decide.info_thread("aquila-direction-r307-turn", "Both directions in the Windows game",
+                                  "<p>I sent equal mouse movements in opposite directions and measured how the view turned.</p>"
+                                  + table(["Carrier", "Mouse left", "Mouse right"], rows),
+                                  short="Mouse direction", follows="aquila-direction-r306-walk")
+    section += decide.question("aquila-direction-r307-feedback", "Does the walking camera now turn the way you expect?",
+                               [("yes", "Yes"), ("reversed", "Still reversed")],
+                               short="Try the turn", follows="aquila-direction-r306-feedback")
+    section += decide.whats_next("aquila-direction-r307-next", "Use the open Hangar Walk window to try the corrected turn.",
+                                 short="Playtest", follows="aquila-direction-r306-next")
+    return page.entry(307, "Walking camera mouse direction", section, when=proof["local_date"])
+
+
+def walking_camera_playtest(out, proof):
+    section = decide.recap(
+        "The walking trial starts behind your character on Peregrine’s ramp.",
+        [("Window", "Aquila - Hangar Walk"),
+         ("Start", "Delta Tree. The yellow mannequin marks your character."),
+         ("Orbit", "Move the mouse around your character. Stop moving it to hold your angle."),
+         ("Zoom", "The wheel covers 1.5 to 10 metres on foot."),
+         ("Second carrier", "N starts the same walk on Glacier Tongue.")],
+        dict(did="Added an optional third-person view on foot.", why="You wanted to see your character while exploring.",
+             working="The packaged game walked through both airlocks and back onto both decks.",
+             not_working="The character uses a trial mannequin. Your verdict on the camera is open.",
+             next="Try a turn on deck and another inside the doorway."))
+    route = table(["Where", "What to do", "What to look for"], [
+        ("Ramp", "Hold W to walk down.", "The camera follows your character."),
+        ("Ramp foot", "Face down the ramp. Hold A to reach the broken blue line.", "Find the line beside the shuttle."),
+        ("Blue line", "Turn toward the rear wall. Follow the marks around the berth to CREW / AIRLOCK.", "Walk through the doorway."),
+        ("Doorway", "Scroll down. Turn the camera toward a wall, then head back outside.", "The camera clears the wall and regains its distance."),
+        ("Either deck", "P switches between first and third person. C brings the orbit behind you.", "R starts the walk again.")
+    ])
+    section += decide.info_thread("aquila-direction-r306-walk", "Walk from the shuttle to the crew airlock",
+                                  route + '<p><a href="carrier-controls.html#walking">Walking controls</a></p>',
+                                  short="Walking route", follows="aquila-direction-r305-walk")
+    images = []
+    for ship in proof["carriers"]:
+        for shot in ship["views"]:
+            media = available_media(out, ROOT / shot["path"], shot["report_file"])
+            if media:
+                images.append(page.figure(media, shot["caption"], look=True))
+    section += decide.info_thread("aquila-direction-r306-views", "The ramp and the airlock on each carrier",
+                                  page.grid(*images), short="Views from the game")
+    section += decide.question("aquila-direction-r306-feedback", "How did the walking camera feel at the airlock?",
+                               [("good", "Worked well"), ("wall", "Saw inside a wall"), ("focus", "Lost sight of my character"),
+                                ("controls", "Movement felt wrong")], short="Your playtest",
+                               follows="aquila-direction-r305-choice")
+    section += decide.whats_next("aquila-direction-r306-next", "Your playtest decides whether the walking view needs another change.",
+                                 short="Walking feedback", follows="aquila-direction-r305-next")
+    return page.entry(306, "Walk the carrier hangars", section, when=proof["local_date"])
+
+
+def walking_camera_recommendation():
+    section = decide.recap(
+        "I recommend an optional third-person camera for walking around the hangar.",
+        [("Focus", "Your character would stay in view as you walk."),
+         ("Orbit", "You could turn the camera a full circle around your character."),
+         ("Zoom", "The wheel would move your view closer or farther away."),
+         ("Heading", "Turning your character would leave the camera at the angle you chose."),
+         ("First test", "Walk down the ramp and through an airlock on each carrier.")],
+        dict(did="Checked which view is missing when you leave Peregrine.",
+             why="The hangar overlook stays in one place when you walk away.",
+             working="You said Peregrine’s revised outside camera works better.",
+             not_working="The walking player has no third-person orbit yet.",
+             next="Try the walking view on Delta Tree and Glacier Tongue after your go-ahead."))
+    section += decide.info_thread("aquila-direction-r305-walk", "A view for the walk off the shuttle",
+                                  "<p>First person would still be available. The trial would check walls, low ceilings and doorways.</p>",
+                                  short="On-foot view", follows="aquila-direction-r304-feedback")
+    section += decide.question("aquila-direction-r305-choice", "Should I build the walking camera next?",
+                               [("build", "Build the walking camera"), ("wait", "Leave it for later")],
+                               short="Walking camera", why="I recommend it so you can watch your character after stepping off Peregrine.")
+    section += decide.whats_next("aquila-direction-r305-next",
+                                 "With your go-ahead, build the view and test it in both hangars.",
+                                 short="Next playtest", follows="aquila-direction-r304-next")
+    return page.entry(305, "A camera for walking in the hangar", section, when="2026-12-07")
+
+
+def passenger_clearance_feedback(feedback):
+    section = decide.recap(
+        "You said Peregrine’s outside camera works better near the carrier.",
+        [("Playtest", "You tried the corrected Windows build."),
+         ("Focus", "The camera orbits Peregrine as it flies."),
+         ("Hull contact", "A turn toward the carrier stops outside its hull."),
+         ("Wider turn", "Scrolling out gives the camera room to pass."),
+         ("Status", "This version stays in place.")],
+        dict(did="Recorded your playtest feedback.", why="The old camera could turn into the carrier.",
+             working="The revised turn felt better in play.", not_working="You reported no further issue.",
+             next="Keep the current outside camera."))
+    section += decide.info_thread("aquila-direction-r304-feedback", "Your note after the flight",
+                                  f'<blockquote>{escape(feedback["quote"])}</blockquote>',
+                                  short="Playtest feedback", follows="aquila-direction-r303-departure")
+    section += decide.whats_next("aquila-direction-r304-next", "No further camera change requested.",
+                                 short="Review complete", follows="aquila-direction-r303-next")
+    return page.entry(feedback["round"], "Peregrine orbit playtest", section, when=feedback["local_date"])
+
+
+def passenger_carrier_clearance(out, proof):
+    section = decide.recap(
+        "The earlier relaunch used the same camera. This build stops Peregrine’s outside view at the whole carrier.",
+        [("Cause", "Turning could carry the camera between outer plates and into the ship."),
+         ("At departure", "The outside camera keeps the same protection as Peregrine leaves the hangar."),
+         ("At contact", "Reverse to back away. Scroll down for a wider turn."),
+         ("In open space", "Peregrine stays at the center. The ship can cross your view without changing your zoom."),
+         ("Play window", "Use Aquila - Peregrine Orbit.")],
+        dict(did="Protected the camera around the hull, roof and fittings on both carriers.",
+             why="The previous check left gaps between visible pieces of the ship.",
+             working="The camera stayed outside both carriers across six passenger flights.",
+             not_working="Narrow recesses between outer plates leave too little room for this camera.",
+             next="The corrected passenger ride is open."))
+    rows = []
+    images = []
+    for carrier in proof["carriers"]:
+        old, new = carrier["earlier"], carrier["corrected"]
+        rows.append((carrier["name"], f'{old["rendered_mesh_crossings"]:,}', f'{new["rendered_mesh_crossings"]:,}',
+                     f'{new["frames"]:,}'))
+        shot = carrier["views"]["stop"]
+        media = available_media(out, ROOT / shot["path"], shot["report_file"])
+        label = carrier["name"] + " at the turn limit"
+        images.append(page.figure(media, label, look=True) if media else f'<p>{escape(label)} · unavailable here.</p>')
+    body = ("<p>I replayed level, diagonal and vertical turns as the shuttle left, flew its survey and returned.</p>"
+            "<p>Each crossing counts one camera movement through the visible ship mesh.</p>"
+            + table(["Carrier", "Earlier crossings", "Current crossings", "Views checked"], rows)
+            + "<p>The check also covered the camera’s four front corners and the path between recorded views.</p>"
+            + page.grid(*images))
+    section += decide.info_thread("aquila-direction-r303-departure", "The same flights in both builds", body,
+                                  short="Before and after", follows="aquila-direction-r302-window")
+    section += decide.whats_next("aquila-direction-r303-next",
+                                 "Press V as Peregrine leaves. Scroll down and rotate back toward the carrier.",
+                                 short="Passenger ride", follows="aquila-direction-r302-next")
+    return page.entry(proof["round"], "Peregrine’s camera at the carrier", section, when=proof["local_date"])
+
+
+def carrier_orbit_relaunch(proof):
+    section = decide.recap(
+        "The corrected Delta Tree game is open in one window.",
+        [("Window title", proof["title"]), ("Game windows", str(proof["game_windows_now"])),
+         ("Your ride", "Peregrine departs automatically."), ("Outside view", "Press V after departure."),
+         ("Wider orbit", "Scroll down to get around the carrier.")],
+        dict(did="Started the passenger ride for you.", why="Two versions were open during the earlier test.",
+             working="Windows shows one responsive game window.", not_working="No launch issue found.",
+             next="The ride is ready."))
+    section += decide.info_thread("aquila-direction-r302-window", "Corrected game opened",
+                                  "<p>The running game matches the build tested on both carriers.</p>",
+                                  short="Launch check", follows="aquila-direction-r301-stop")
+    section += decide.whats_next("aquila-direction-r302-next", "Use the open game window. The shuttle flies itself.",
+                                 short="Play", follows="aquila-direction-r301-next")
+    return page.entry(proof["round"], "One game window", section, when=proof["local_date"])
+
+
+def carrier_orbit_stop(out, proof):
+    section = decide.recap(
+        "Turning Peregrine’s outside camera into the carrier now stops the turn at the hull.",
+        [("At contact", "Holding the turn keeps the camera on your side of the ship."),
+         ("To get past", "Scroll down for a wider orbit, then keep turning."),
+         ("To back away", "Reverse the mouse or arrow. The camera responds on the first movement."),
+         ("While following", "Peregrine stays at the center as it flies."),
+         ("In front of you", "The carrier can hide Peregrine while your camera stays at its chosen distance.")],
+        dict(did="Checked the path the camera travels during a turn.",
+             why="The previous camera could jump across the hull to find a clear distance.",
+             working="Both carriers stopped a held turn during departure. A wider orbit passed the same angle.",
+             not_working="A close orbit can run out of room on the carrier side.",
+             next="The corrected passenger ride is open."))
+    rows = []
+    for carrier in proof["carriers"]:
+        pictures = []
+        for key, caption in (("stop", "At the hull"), ("wide", "After scrolling out")):
+            shot = carrier["views"][key]
+            media = available_media(out, ROOT / shot["path"], shot["report_file"])
+            label = f'{caption} · {shot["metres"]:,.0f} m from Peregrine'
+            pictures.append(page.figure(media, label, look=True) if media else f'<p>{escape(label)}</p>')
+        rows.append(f'<h3>{escape(carrier["name"])}</h3>' + page.grid(*pictures))
+    body = ("<p>The test followed the departing shuttle and turned into the side of each carrier.</p>"
+            "<p>Holding the turn kept its distance. Reversing moved it immediately.</p>"
+            "<p>At 3 km, the same turn went 45° beyond the contact angle.</p>" + "".join(rows)
+            + '<p><a href="carrier-controls.html">Open the camera controls</a></p>')
+    section += decide.info_thread("aquila-direction-r301-stop", "Turning at two distances", body,
+                                  short="See both carriers", follows="aquila-direction-r300-hull")
+    section += decide.whats_next("aquila-direction-r301-next",
+                                 "From the window seat, press V after departure. Turn toward the carrier, then scroll down.",
+                                 short="Try it in flight", follows="aquila-direction-r300-next")
+    return page.entry(proof["round"], "Orbit stops at the carrier hull", section, when=proof["local_date"])
+
+
+def carrier_orbit_clearance(out, proof):
+    section = decide.recap(
+        "Peregrine’s orbit camera now stays out of the carrier body as you rotate.",
+        [("The cause", "The old check detected the skin but missed a camera already inside the hull."),
+         ("At the hull", "The camera moves along your chosen viewing angle until it clears solid material."),
+         ("In the hangar", "From outside, the camera can enter the flight deck through the open gate. A closed door blocks it."),
+         ("At a distance", "A carrier crossing your view can hide Peregrine while your zoom holds."),
+         ("When clear", "The camera returns to the distance you picked.")],
+        dict(did="Added a check for the solid body inside the carrier skin.",
+             why="Rotating the camera put your viewpoint inside the main ship.",
+             working="Both ships passed full rotations at berth and during departure.",
+             not_working="A nearby solid can temporarily limit the available camera distance.",
+             next="The corrected passenger build is ready for play."))
+    rows = []
+    for item in proof["carriers"]:
+        images = []
+        for key, label in (("previous", "Previous view"), ("corrected", "Corrected view")):
+            shot = item["captures"][key]
+            media = available_media(out, ROOT / shot["path"], shot["report_file"])
+            caption = f'{label} · {shot["eye_metres"]:.1f} m from Peregrine'
+            images.append(page.figure(media, caption, look=True) if media else f'<p>{escape(caption)} unavailable in this checkout.</p>')
+        rows.append(f'<h3>{escape(item["name"])}</h3>' + page.grid(*images))
+    comparison = ("<p>Each pair uses the same angle and zoom. The corrected view fits below the hangar roof.</p>"
+                  f'<p>The previous camera landed inside the pressure hull {proof["previous_inside"]} times across {proof["samples"]:,} sampled positions.</p>'
+                  "<p>Every corrected position cleared both the pressure hull and the space needed by the lens.</p>"
+                  "<p>Both open gates admitted the camera. Closing either gate kept it outside.</p>"
+                  + "".join(rows) + '<p><a href="carrier-controls.html">Open the camera controls</a></p>')
+    section += decide.info_thread("aquila-direction-r300-hull", "The same rotations now clear both carriers.", comparison,
+                                  short="Compare the views", follows="aquila-direction-r299-default")
+    section += decide.whats_next("aquila-direction-r300-next", "Press V near the carrier and rotate through the angle that clipped.",
+                                 short="Try the corrected orbit", follows="aquila-direction-r299-next")
+    return page.entry(proof["round"], "Camera clearance around the carrier", section, when=proof["local_date"])
+
+
+def shuttle_orbit_default(out, proof):
+    section = decide.recap(
+        "Full vertical orbit is now Peregrine’s default outside view on both carriers.",
+        [("From the seat", "Press V. Use the mouse or arrow keys to circle over the roof and under the keel."),
+         ("Let go", "The shuttle stays centered. Your viewing angle holds while it turns."),
+         ("Get upright", "Press C for a level view behind Peregrine at your chosen distance."),
+         ("Zoom", "Use the wheel to move between 48 m and 3 km in open space."),
+         ("Return", "Press V again to look through the cabin windows.")],
+        dict(did="Set full vertical rotation for normal passenger launches.",
+             why="You chose the outside view that lets you keep rotating.",
+             working="The first outside view crossed the roof on separate Delta Tree and Glacier Tongue starts.",
+             not_working="A carrier can hide the shuttle when it crosses your view.",
+             next="The normal passenger ride is ready to play."))
+    figures = []
+    for item in proof["default_starts"]:
+        shot = item["capture"]
+        picture = available_media(out, ROOT / shot["path"], shot["report_file"])
+        caption = f'{item["carrier"]} · {shot["label"]}'
+        figures.append(page.figure(picture, caption, look=True) if picture else f'<p>{escape(caption)} unavailable in this checkout.</p>')
+    body = ('<p>Each carrier opened from a fresh game. Neither launch needed a special camera setting.</p>'
+            '<p>The camera held its angle through the shuttle’s 180° turn. Both automatic rides landed and parked.</p>'
+            + page.grid(*figures) + '<p><a href="carrier-controls.html">Open the camera controls</a></p>')
+    section += decide.info_thread("aquila-direction-r299-default", "Both passenger launches passed.", body,
+                                  short="Checks on both carriers", follows="aquila-direction-r298-orbit-default")
+    section += decide.whats_next("aquila-direction-r299-next", "Board either carrier for the same outside view.",
+                                 short="Ready to play", follows="aquila-direction-r298-next")
+    return page.entry(proof["round"], "Peregrine’s default outside orbit", section, when=proof["local_date"])
+
+
+def shuttle_orbit_default_recommendation():
+    section = decide.recap(
+        "I recommend full vertical orbit as Peregrine’s default outside view.",
+        [("Why", "It gives you the continuous rotation you asked for."),
+         ("Full orbit", "You can move over the roof, under the keel and around again."),
+         ("Level view", "Press C to return upright behind the shuttle at your chosen zoom."),
+         ("Current default", "The standard outside view stops at 85° up or down."),
+         ("Next check", "If you choose full orbit, I’ll verify the normal passenger launch on each carrier.")],
+        dict(did="Checked which camera choice is still open after your zoom playtest.",
+             why="The outside camera should start with the rotation you prefer.",
+             working="Both orbit settings use the zoom behavior you approved.",
+             not_working="The standard setting still stops before the camera crosses directly overhead.",
+             next="Choose the default for Peregrine’s outside view."))
+    section += decide.question(
+        "aquila-direction-r298-orbit-default", "Should full vertical orbit become Peregrine’s default outside view?",
+        [("full","Use full vertical orbit (my recommendation)"),("upright","Keep the 85° upright limit"),("testing","Decide later")],
+        short="Default outside orbit", why="You liked how the trial rotates. C gives you an upright view whenever you want one.",
+        follows="aquila-direction-r297-orbit-default")
+    section += decide.whats_next(
+        "aquila-direction-r298-next", "If you choose full orbit, I’ll set the default and check it on Delta Tree and Glacier Tongue.",
+        short="Verify the default", follows="aquila-direction-r297-next")
+    return page.entry(298, "Recommended shuttle orbit", section, when="2026-12-07")
+
+
+def orbit_obstruction_feedback(feedback):
+    section = decide.recap(
+        "You confirmed that the zoom fix works.",
+        [("Zoom", "Keep your chosen distance when a ship crosses the view."),
+         ("Contact", "The camera moves clear when something reaches its own position."),
+         ("Return", "Your zoom returns when that spot opens."),
+         ("Playtest", "You confirmed the behavior in the Windows game."),
+         ("Orbit", "The default vertical rotation is still your choice.")],
+        dict(did="Recorded your playtest feedback.",
+             why="You wanted a passing ship to leave your camera where you put it.",
+             working="The outside view holds its distance through an obstruction.",
+             not_working="A passing ship can briefly hide Peregrine.",
+             next="Keep this zoom behavior in both orbit settings."))
+    section += decide.info_thread(
+        "aquila-direction-r297-zoom-feedback", "Your note about the zoom fix",
+        f'<blockquote>{escape(feedback["quote"])}</blockquote>', short="Playtest feedback",
+        follows="aquila-direction-r296-clearance")
+    section += decide.question(
+        "aquila-direction-r297-orbit-default", "Which vertical orbit would you like as the default?",
+        [("full","Use the full vertical orbit"),("upright","Keep the upright limit"),("testing","Decide later")],
+        short="Preferred shuttle orbit", why="Both settings use the zoom you approved.",
+        follows="aquila-direction-r296-orbit-default")
+    section += decide.whats_next(
+        "aquila-direction-r297-next", "The zoom review is complete. You can choose the default orbit whenever you want.",
+        short="Zoom review complete",follows="aquila-direction-r296-next")
+    return page.entry(feedback["round"], "Shuttle zoom playtest", section, when=feedback["local_date"])
+
+
+def orbit_obstructions(out, proof):
+    section = decide.recap(
+        "Passing objects can hide Peregrine without pulling your camera forward.",
+        [("Cause", "The old camera stopped at the first surface between you and the shuttle."),
+         ("Distance", "Both carriers held the chosen 3 km with the hangar roof in the way."),
+         ("Contact", "If an object reaches the camera itself, the camera moves clear of that surface."),
+         ("Recovery", "Your chosen distance returns when that spot opens."),
+         ("Try it", "Press V from the seat, scroll out and orbit until the carrier crosses your view.")],
+        dict(did="Changed where the camera checks for contact.",
+             why="A clear camera position should hold while an object passes in front.",
+             working="A survey buoy crossed the view at two distances. The camera stayed still.",
+             not_working="A solid object can briefly hide the shuttle from the angle you picked.",
+             next="Keep your zoom set while the carrier passes between you and Peregrine."))
+    body = ("<p>A buoy crossed the view at 1.2 km and 3 km. Neither crossing moved the camera.</p>"
+            "<p>A panel touching the camera shifted it between 1.02 m and 2.62 m. Removing it restored the chosen zoom.</p>"
+            "<p>Each pair uses the same orbit angle and the same requested distance at the berth.</p>")
+    for item in proof["carriers"]:
+        body += f'<h3>{escape(item["name"])}</h3>'
+        figures = []
+        for key,label in (("previous","Previous camera"),("current","Corrected camera")):
+            shot=item["captures"][key]
+            pic=available_media(out,ROOT/shot["path"],shot["report_file"])
+            caption=f'{label} · {shot["eye_metres"]:g} m from Peregrine'
+            figures.append(page.figure(pic,caption,look=True) if pic else f'<p>{escape(caption)} unavailable in this checkout.</p>')
+        body += page.grid(*figures)
+    body += '<p><a href="carrier-controls.html">Open the camera controls</a></p>'
+    section += decide.info_thread(
+        "aquila-direction-r296-clearance","The hangar roof used to pull a 3 km view down to 22.9 m.",body,
+        short="Compare the same orbit",follows="aquila-direction-r295-focus")
+    section += decide.question(
+        "aquila-direction-r296-orbit-default","Once you have tried the zoom fix, which outside orbit would you like as the default?",
+        [("full","Use the full vertical orbit"),("upright","Keep the upright limit"),("testing","Keep trying the camera")],
+        short="Preferred shuttle orbit",why="Both settings use the corrected zoom.",
+        follows="aquila-direction-r295-orbit-default")
+    section += decide.whats_next(
+        "aquila-direction-r296-next","Watch the distance readout while the carrier crosses your view.",
+        short="Try the zoom",follows="aquila-direction-r295-next")
+    return page.entry(proof["round"],"Hold zoom through an obstruction",section,when=proof["local_date"])
+
+
+def shuttle_focus_and_windows(out, proof):
+    section = decide.recap(
+        "The outside camera circles the selected shuttle’s body. The seat back is gone.",
+        [("Cause", "The old camera aimed four metres behind the middle of Peregrine’s body."),
+         ("Outside", "Press V from the seat and rotate over or under Peregrine."),
+         ("Inside", "Press V again and turn around to look through the rear window."),
+         ("Sightline", "The cabin sits above the hull. The seat and blue glazing sit below the windows."),
+         ("Selection", "From free flight, click a parked shuttle to orbit that ship.")],
+        dict(did="Moved the pivot onto the selected ship and opened the rear window.",
+             why="The orbit felt off center, and the seat back filled the rear window.",
+             working="Peregrine stays centered while flying, turning and crossing overhead.",
+             not_working="Inside the hangar, walls and the ceiling still shorten the outside view.",
+             next="Try looking aft, then switch outside and turn while Peregrine flies."))
+    body = "<p>The raised cabin gives a clear view through each window, including six degrees below the horizon.</p>"
+    for pair in (("old_aft", "new_aft"), ("roof", "keel")):
+        figures = []
+        for key in pair:
+            item = proof["media"][key]
+            url = available_media(out, ROOT / item["path"], item["report_file"])
+            figures.append(page.figure(url, item["label"], look=True) if url else
+                           f'<p>{escape(item["label"])} unavailable in this checkout.</p>')
+        body += page.grid(*figures)
+    body += table(["Carrier", "Largest shift from screen center", "Clear horizon checks"], [
+        [row["name"], f'{row["worst_pixels"]:.5f} pixels', f'{row["clear_horizons"]} of 20']
+        for row in proof["carriers"]])
+    body += '<p><a href="carrier-controls.html">Open the carrier controls</a></p>'
+    section += decide.info_thread(
+        "aquila-direction-r295-focus", "Peregrine stays centered on both carriers.", body,
+        short="Compare the cabin and orbit", follows="aquila-direction-r294-crossings")
+    section += decide.question(
+        "aquila-direction-r295-orbit-default", "With the pivot on Peregrine, which outside orbit would you like as the default?",
+        [("full", "Use the full vertical orbit"), ("upright", "Keep the upright limit"), ("testing", "Keep trying the camera")],
+        short="Preferred shuttle orbit", why="Choose once you have tried the corrected view in flight.",
+        follows="aquila-direction-r294-orbit-default")
+    section += decide.whats_next(
+        "aquila-direction-r295-next", "Check the rear window during flight, then press V and circle the shuttle.",
+        short="Try the corrected ride", follows="aquila-direction-r294-next")
+    return page.entry(proof["round"], "Peregrine pivot and cabin windows", section, when=proof["local_date"])
+
+
+def shuttle_vertical_orbit_trial(out, proof):
+    section = decide.recap(
+        "Peregrine’s trial camera goes over the roof, underneath the shuttle and back around.",
+        [("Try it", "Press V from the window seat once Peregrine is outside."),
+         ("Turn", "Hold Up or Down, or move the mouse vertically. Let go wherever you want to watch."),
+         ("Recover", "Press C to return to an upright stern view at your chosen distance."),
+         ("Other carrier", "Press N to ride on Glacier Tongue."),
+         ("Comparison", "The standard game keeps its 85° vertical limit.")],
+        dict(did="Built your full vertical orbit trial and tested it on both carriers.",
+             why="You wanted to see how it feels when the camera passes straight overhead.",
+             working="The shuttle turned 180° at the buoy while the camera held its inverted view.",
+             not_working="The ship can look upside down after you pass the roof or keel.",
+             next="Try the crossing during a ride and choose which orbit you prefer."))
+    rows = [[item["name"], f'{item["mouse_degrees_each_way"]:.1f}°', f'{item["shuttle_turn_degrees"]:g}°',
+             f'{item["held_view_drift_degrees"]:.6f}°'] for item in proof["carriers"]]
+    body = table(["Carrier", "Mouse travel each way", "Shuttle turn after release", "Camera turn after release"], rows)
+    body += "<p>Both cameras start at the same stern quarter. The first pair shows what happens after the same upward input.</p>"
+    labels = {"upright": "Standard orbit after 180° of input", "inverted": "Trial after 180° of input",
+              "roof": "Trial over the roof", "keel": "Trial below the keel"}
+    for item in proof["carriers"]:
+        body += f'<h3>{escape(item["name"])}</h3>'
+        for pair in (("upright", "inverted"), ("roof", "keel")):
+            figures = []
+            for key in pair:
+                source = ROOT / item["captures"][key]["path"]
+                pic = available_media(out, source, "r294-" + source.name)
+                label = labels[key]
+                figures.append(page.figure(pic, label, look=True) if pic else f'<p>{escape(label)} unavailable in this checkout.</p>')
+            body += page.grid(*figures)
+    body += '<p><a href="carrier-controls.html">Open the carrier controls</a></p>'
+    section += decide.info_thread(
+        "aquila-direction-r294-crossings", "Both carriers passed the roof and keel checks.", body,
+        short="Compare the two orbits", follows="aquila-direction-r292-feedback")
+    section += decide.question(
+        "aquila-direction-r294-orbit-default", "After trying the crossing, which shuttle orbit would you like as the default?",
+        [("full", "Use the full vertical orbit"), ("upright", "Keep the upright limit")],
+        short="Preferred shuttle orbit", why="Pick the one that feels easier to control through the top of a turn.",
+        follows="aquila-direction-r293-orbit-choice")
+    section += decide.whats_next(
+        "aquila-direction-r294-next", "You can judge it from the window seat during Peregrine’s automatic flight.",
+        short="Try the crossing", follows="aquila-direction-r293-next")
+    return page.entry(proof["round"], "Full vertical orbit trial", section, when=proof["local_date"])
+
+
+def next_ship_orbit_trial():
+    section = decide.recap(
+        "I recommend a separate playtest for the vertical stop you felt.",
+        [("Today", "Peregrine’s outside view stops five degrees short of straight overhead or underneath."),
+         ("Try", "Drag from the stern over the roof to the bow, then reverse."),
+         ("Watch", "The ship may appear upside down after you cross the top."),
+         ("Release", "Let go halfway. The angle and zoom should hold as the shuttle turns."),
+         ("Recover", "In the trial, C would restore an upright view at the distance you chose.")],
+        dict(did="Checked the remaining camera proposals against your playtest feedback.",
+             why="Crossing straight overhead would address the stop you first noticed.",
+             working="You liked how the follow camera holds its angle while the shuttle turns.",
+             not_working="The current outside view stops at 85° in either vertical direction.",
+             next="Compare the current orbit with one that crosses the roof and keel."))
+    section += decide.question(
+        "aquila-direction-r293-orbit-choice", "Would you like to try a shuttle camera that can cross the roof and keel?",
+        [("try", "Try the full vertical orbit"), ("keep", "Keep the upright limit")], short="Vertical orbit playtest",
+        why="I recommend trying a separate build so you can judge how the inverted view feels.")
+    section += decide.whats_next(
+        "aquila-direction-r293-next", "If you choose the trial, I’ll check both crossings on Delta Tree and Glacier Tongue.",
+        info="<p>The next separate camera proposal follows your character after you step onto the hangar floor.</p>",
+        short="Next camera pass", follows="aquila-direction-r292-next")
+    return page.entry(293, "Next shuttle camera playtest", section, when="2026-12-07")
+
+
+def player_follow_feedback(feedback):
+    section = decide.recap(
+        "You said the follow camera feels right. We’ll keep it.",
+        [("Follow", "The camera travels with Peregrine."),
+         ("Angle", "The shuttle can turn beneath the view you picked."),
+         ("Zoom", "Your chosen distance holds in open space."),
+         ("Flight", "Peregrine returned to berth 01 on Delta Tree."),
+         ("Saves", "Both campaign journals matched after the game closed.")],
+        dict(did="Recorded your feedback from the carrier playtest.",
+             why="You want to choose where to watch from while Peregrine flies.",
+             working="The ship can turn without swinging your view around.",
+             not_working="Vertical tilt still stops at 85°.",
+             next="Keep this follow behavior."))
+    section += decide.info_thread(
+        "aquila-direction-r292-feedback", "Your note after the playtest",
+        f'<blockquote>{escape(feedback["quote"])}</blockquote>', short="Player feedback", follows="aquila-direction-r291-follow")
+    section += decide.whats_next(
+        "aquila-direction-r292-next", "This camera pass is complete.", short="Camera review complete",
+        follows="aquila-direction-r291-next")
+    return page.entry(feedback["round"], "Follow camera playtest", section, when=feedback["local_date"])
+
+
+def player_follow_camera(out, proof, controls, vertical_trial=False, focused_shuttle=False, default_orbit=False):
+    keys = [[key, "Recenter the current angle. Keep your chosen zoom." if key == "C" else riding, free]
+            for key, riding, free in controls["keys"]]
+    note = "<p>Your view travels with Peregrine. Your angle and zoom hold through its turns.</p>"
+    if default_orbit:
+        note += ("<p>Press <kbd>V</kbd> for Peregrine’s full vertical orbit. The mouse and arrows turn over the roof and under the keel. "
+                 "Press <kbd>C</kbd> for a level view behind the shuttle at the same zoom.</p>")
+    elif vertical_trial:
+        note += ("<p><strong>Full vertical orbit trial</strong> · From the seat, press <kbd>V</kbd>. "
+                 "Hold Up or Down to pass over Peregrine’s roof or beneath its keel. Release to hold the view. "
+                 "Press <kbd>C</kbd> for an upright stern view at your selected distance.</p>")
+    if focused_shuttle:
+        note += ("<p>Inside the cabin, turn at eye level to look through any window. "
+                 "Outside, the selected ship’s fuselage stays at screen center as you orbit.</p>")
+    carrier_controls_guide(out, dict(controls, keys=keys), note, default_orbit=default_orbit)
+    section = decide.recap(
+        "The ship can turn beneath you. Your camera keeps the angle and zoom you chose.",
+        [("Orbit", "Press V from the seat. Aim at a distant star and release the controls."),
+         ("Window seat", "The seat rides with the shuttle. Your view keeps pointing toward the same part of space."),
+         ("Zoom", "Scroll to set the distance. A hangar wall can bring the camera closer until the view clears."),
+         ("Recenter", "Press C to reset the angle at your chosen zoom."),
+         ("Spectator", "Press G to detach and park the camera in space.")],
+        dict(did="Changed the attached camera on both carriers and in the match and duel.",
+             why="You want to choose where you watch from while the ship flies itself.",
+             working="Both shuttles turned around at the buoy while the observer held the chosen view.",
+             not_working="Vertical tilt still stops at 85°.",
+             next="Try the turnaround from your own favorite angle."))
+    rows = [[sample["carrier"], f'{sample["hull_degrees"]:g}°', f'{sample["camera_drift_degrees"]:.6f}°',
+             f'{sample["range_drift_m"] * 1000.:.3f} mm'] for sample in proof["turns"]]
+    body = table(["Carrier", "Shuttle turn", "Camera turn", "Zoom drift"], rows)
+    body += "<p>The pictures show the same starfield before and after each turn. Watch where the shuttle nose points.</p>"
+    for carrier in proof["turns"]:
+        pair = []
+        for capture in proof["captures"]:
+            if capture["carrier"] != carrier["carrier"]:
+                continue
+            label = capture["label"]
+            picture = available_media(out, ROOT / capture["path"], "r291-" + Path(capture["path"]).name)
+            pair.append(page.figure(picture, label, look=True) if picture else f"<p>{escape(label)} unavailable in this checkout.</p>")
+        body += page.grid(*pair)
+    body += '<p><a class="look" href="carrier-controls.html">Open the controls table</a></p>'
+    section += decide.info_thread(
+        "aquila-direction-r291-follow", "Both carriers completed the same hands-off camera check.",
+        body, short="Before and after the turn", follows="aquila-direction-r290-orbit")
+    section += decide.whats_next(
+        "aquila-direction-r291-next", "For a quick check, press V during the ride and leave the camera alone at the buoy.",
+        short="Try the buoy turn", follows="aquila-direction-r290-next")
+    return page.entry(proof["round"], "The ship turns beneath your camera", section, when=proof["local_date"])
+
+
+def third_person_camera_research(study):
+    section = decide.recap(
+        "I recommend an attached ship camera that holds your chosen angle through a turn and lets you cross the roof.",
+        [("The stop you felt", "The current camera stops five degrees short of straight up or down."),
+         ("Ship turns", "Peregrine’s current orbit also turns with its nose, even when you leave the mouse alone."),
+         ("Over the top", "Keep the ship in frame through a vertical orbit. Give C a predictable return to a level stern view."),
+         ("On foot", "A separate camera centered on the walker would keep the person in view."),
+         ("Hangar", "Let walls shorten the view and restore the chosen distance once clear.")],
+        dict(did="Compared the packaged camera code with a space game and four developer references.",
+             why="You want to ride along and choose where to watch from.",
+             working="The current game already follows the shuttle, zooms to 3 km and pulls in at hangar walls.",
+             not_working="The current orbit stops at 85° and swings through the shuttle’s turnaround.",
+             next="Test the proposed exterior orbit at the buoy and through the hangar doors."))
+
+    def linked(item):
+        return f'<a href="{escape(item["url"], quote=True)}">{escape(item["title"])}</a>'
+
+    body = '<p>Jake felt the stop when looking up or down near vertical.</p>'
+    body += '<h3>In the running build</h3>' + table(["Action", "Current behavior"], study["current"])
+    body += '<h3>Camera references</h3>' + table(["Source", "What it shows"], [
+        [linked(source), escape(source["finding"])] for source in study["references"]])
+    body += ('<p>Drag vertically through the top in both examples. Watch how each handles the horizon.</p><p>' +
+             ' · '.join(linked(example) for example in study["examples"]) + '</p>')
+    body += '<h3>Recommended controls</h3>' + table(["View or action", "Proposed behavior"], study["recommendations"])
+    body += '<h3>Checks for a comparison build</h3>' + table(["Moment", "What to watch"], study["playtest"])
+    section += decide.info_thread(
+        "aquila-direction-r290-orbit", "Following a moving ship can leave the viewing angle in your hands.",
+        body, short="Third-person camera research", follows="aquila-direction-r289-controls")
+    section += decide.whats_next(
+        "aquila-direction-r290-next", "First playtest the ship turning beneath a stationary viewing angle and a continuous drag over its roof.",
+        short="Ship orbit playtest", follows="aquila-direction-r289-next")
+    return page.entry(study["round"], "Third-person cameras for ships and people", section, when=study["local_date"])
+
+
+def carrier_controls_guide(out, proof, follow_note="", *, default_orbit=False):
+    def controls_table(headers, rows, key_column=None):
+        return table(headers, [
+            [f"<kbd>{escape(cell)}</kbd>" if column == key_column else escape(cell)
+             for column, cell in enumerate(row)]
+            for row in rows
+        ])
+
+    key_rows = [list(row) for row in proof["keys"]]
+    view_rows = [list(row) for row in proof["cameras"]]
+    crew = (ROOT / "Docs/Testing/native-automatic-crew-walk.json").is_file()
+    if crew:
+        for row in key_rows:
+            if row[0] == "W / S · A / D":
+                row[1] = "On foot, M enables manual walking. Use these keys to steer."
+        for row in view_rows:
+            if row[0] == "Hangar floor and overlook":
+                row[2] = "The character walks to duty. The overlook stays in place while you turn or zoom."
+            elif row[0] == "Crew areas":
+                row[2] = "Observe from your station. C levels your first-person view. M enables manual walking."
+    keys = controls_table(["Control", "Riding or on deck", "Detached camera"], key_rows, 0)
+    views = controls_table(["Camera", "How to get there", "How to use it"], view_rows)
+    other = controls_table(["Mode", "Controls", "What they do"], proof["other_modes"], 1)
+    horizon = ("Peregrine’s outside view crosses both poles. The cabin, carrier and parked craft keep an upright horizon."
+               if default_orbit else "In the standard game, heading turns through 360°. Tilt reaches 85° up or down. The horizon stays level.")
+    clearance = ("If your viewpoint meets a surface or enters solid hull material, the camera moves clear. "
+                 "It returns to your chosen zoom as soon as there’s room. From outside, the hangar camera position requires an open gate."
+                 if default_orbit and (ROOT / "Docs/Testing/native-carrier-orbit-clearance.json").is_file()
+                 else "Only contact at the camera moves it clear.")
+    if (ROOT / "Docs/Testing/native-carrier-orbit-stop.json").is_file():
+        clearance = ("When Peregrine is outside, turning into the carrier stops your orbit at the hull. "
+                     "Scroll down to clear it or reverse the turn to back away.")
+    if (ROOT / "Docs/Testing/native-carrier-passenger-clearance.json").is_file():
+        clearance = ("The camera stops outside the hull and its fittings. Reverse to back away. "
+                     "Scroll down for a wider orbit around the carrier.")
+    guide = (
+        '<p>To see Peregrine from outside, press <kbd>V</kbd> and scroll down. '
+        'Press <kbd>Home</kbd> if you lose sight of it.</p>'
+        + follow_note + '<h2>Carrier controls</h2>' + keys +
+        '<h2>Camera views</h2><p>' + horizon + '</p>'
+        '<p>A wall or ship can pass through your view while your zoom holds. '
+        + clearance + ' The upper-right readout shows your distance.</p>' + views +
+        '<details><summary>Other Windows modes and test controls</summary>' + other + '</details>'
+    )
+    if (ROOT / "Docs/Testing/native-walking-orbit.json").is_file():
+        movement = ([("M", "Take manual control on foot. Press M again to resume your assignment."),
+                     ("W / A / S / D", "Walk relative to the camera while manual control is active.")] if crew else
+                    [("W / A / S / D", "Walk forward, left, back or right relative to the camera.")])
+        walking = controls_table(["Control", "On foot"], movement + [
+            ("P", "Switch between first person and an orbit around your character."),
+            ("Mouse", "Move left to turn the view left. Move right to turn right. Move up to look up and down to look down."),
+            ("Arrow keys", "Orbit your character. Release to hold your angle."),
+            ("Wheel", "Scroll down to zoom out. Scroll up to zoom in. Range is 1.5 to 10 metres."),
+            ("C", "Bring the walking camera behind your character."),
+            ("R / N", "In the walking trial, restart on this ramp or switch to the other carrier.")
+        ], 0)
+        duty = "<p>Your character walks to the duty station without movement input. You control the view.</p>" if crew else ""
+        guide = '<h2 id="walking">Walking camera</h2>' + duty + walking + guide
+    (out / "carrier-controls.html").write_text(
+        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        '<title>Aquila carrier controls</title><style>'
+        ':root{color-scheme:light dark;font:100%/1.5 system-ui,sans-serif}body{max-width:66rem;margin:auto;padding:1rem}'
+        'h1,h2{line-height:1.2}h2{margin-top:2rem}table{width:100%;border-collapse:collapse}'
+        'td,th{text-align:left;vertical-align:top;padding:.5rem;border-bottom:1px solid GrayText}'
+        'th,summary{font-weight:650}td:first-child{font-weight:550}kbd{font:inherit;font-weight:650}'
+        'summary{padding:1rem 0;cursor:pointer}@media(max-width:40rem){td,th{padding:.3rem;font-size:.9rem}}'
+        '</style></head><body><main><h1>Aquila carrier controls</h1>' + guide + '</main></body></html>',
+        encoding="utf-8")
+    return guide
+
+
+def carrier_play_controls(out, proof):
+    guide = carrier_controls_guide(out, proof)
+    link = '<a class="look" href="carrier-controls.html">Open the controls table</a>'
+    section = decide.recap(
+        "Peregrine opened on Delta Tree. You can ride, walk the hangar or fly the camera.",
+        [("Ride", "The shuttle takes off, samples the buoy and lands by itself."),
+         ("Step out", "Press F while parked to walk onto the hangar deck."),
+         ("Go outside", "Press V from the seat to orbit the shuttle. Scroll down to pull back."),
+         ("Fly the camera", "Press G to detach. Right-drag to aim and use the movement keys to fly."),
+         ("Switch ships", "Press N to start the ride on the other carrier.")],
+        dict(did="Opened the Windows carrier game on Delta Tree and checked the controls against the game source.",
+             why="You wanted to play and see what each key does in each view.",
+             working="The first survey returned to berth 01 with its ramp down. Both campaign journals matched after launch.",
+             not_working="Inside the hangar, walls and ceilings shorten some orbit angles.",
+             next="Keep the controls table open while you play."))
+    section += decide.info_thread(
+        "aquila-direction-r289-controls", "Delta Tree completed its first trip with a passenger aboard.",
+        '<p>' + link + '</p>' + guide, short="Keys and camera views", follows="aquila-direction-r288-check")
+    section += decide.whats_next(
+        "aquila-direction-r289-next", "The carrier ride is ready for you to play.", info=link,
+        short="Play the carriers", follows="aquila-direction-r288-next")
+    return page.entry(proof["round"], "Carrier playtest and camera controls", section, when=proof["local_date"])
+
+
+def carrier_workstation_check(out, proof):
+    files = proof["integrity"]
+    section = decide.recap(
+        "Both ships can still be edited, rendered and flown. Epic’s launcher has an empty installation list.",
+        [("Files", f"All {files['matched_files']:,} checked files matched their recorded hashes."),
+         ("Ship art", "Both hulls rendered with their textures. Fresh exports matched the accepted models byte for byte."),
+         ("Windows", "A fresh build passed the passenger, camera and manual docking tests on both carriers."),
+         ("Browser", "The browser game opened. The rotating viewer loaded both accepted ships and switched between them."),
+         ("Launcher", "The standard engine check stops because Epic’s installation list is empty.")],
+        dict(did="Rebuilt the carrier game from source and ran it with separate saves.",
+             why="You wanted to know whether the recent file loss affected work on the ships.",
+             working="Glacier’s saved build also completed a survey and parked without input.",
+             not_working="The launcher cannot confirm which engines are installed.",
+             next="Ship art and Windows carrier work can continue through the tested tools."))
+    body = (f"<p>All {files['saved_package_files']} files in the saved Windows package matched the earlier build record.</p>"
+            f"<p>The previous report still had all {files['report_media']} linked media files.</p>"
+            "<p>Both campaign journals matched after testing. The game closed.</p>")
+    for key, label, caption in (
+        ("delta-tree", "Delta Tree", "Rendered from the accepted model with its packed textures."),
+        ("glacier-tongue", "Glacier Tongue", "Rendered from the accepted model using the painting camera."),
+        ("glacier-flight", "Glacier’s passenger view", "Captured during the fresh Windows build’s return flight."),
+    ):
+        source = proof["captures"][key]
+        filename = "r288-" + key + ".png"
+        pic = available_media(out, ROOT / source["path"], filename)
+        body += page.figure(pic, label, " · " + caption, look=True) if pic else f"<p>{label} unavailable in this checkout.</p>"
+    viewers = proof["viewer"]["links"]
+    body += (f'<nav aria-label="Rotating ship models"><a href="{escape(viewers["Delta"], quote=True)}">Rotate Delta Tree</a> · '
+             f'<a href="{escape(viewers["Glacier"], quote=True)}">Rotate Glacier Tongue</a></nav>'
+             '<p><a href="carrier-workstation-check.json">Read the test results</a></p>')
+    section += decide.info_thread(
+        "aquila-direction-r288-check", "The fresh build imported 437 ship assets and passed all three Windows suites.",
+        body, short="Workstation checks", follows="aquila-direction-r287-wrap")
+    section += decide.whats_next(
+        "aquila-direction-r288-next", "The carrier tools are ready. The launcher’s installation list remains a separate repair.",
+        short="Carrier tools ready", follows="aquila-direction-r287-next")
+    return page.entry(proof["round"], "Workstation check for both ships", section, when=proof["local_date"])
 
 
 def carrier_session_publication(out, receipt):
@@ -10755,6 +14019,271 @@ def main(output):
     publication = ROOT / "Docs/Testing/native-carrier-session-publication.json"
     if publication.is_file():
         rounds = carrier_session_publication(out, json.loads(publication.read_bytes())) + rounds
+    workstation = ROOT / "Docs/Testing/carrier-workstation-check.json"
+    if workstation.is_file():
+        (out / "carrier-workstation-check.json").write_bytes(workstation.read_bytes())
+        rounds = carrier_workstation_check(out, json.loads(workstation.read_bytes())) + rounds
+    play_controls = ROOT / "Docs/Testing/carrier-play-controls.json"
+    if play_controls.is_file():
+        rounds = carrier_play_controls(out, json.loads(play_controls.read_bytes())) + rounds
+    camera_research = ROOT / "Docs/Research/carrier-third-person-camera.json"
+    if camera_research.is_file():
+        rounds = third_person_camera_research(json.loads(camera_research.read_bytes())) + rounds
+    vertical_trial = ROOT / "Docs/Testing/native-shuttle-vertical-orbit.json"
+    default_orbit = ROOT / "Docs/Testing/native-default-shuttle-orbit.json"
+    shuttle_windows = ROOT / "Docs/Testing/native-shuttle-focus-cabin.json"
+    player_follow = ROOT / "Docs/Testing/native-player-follow-camera.json"
+    if player_follow.is_file():
+        rounds = player_follow_camera(out, json.loads(player_follow.read_bytes()), json.loads(play_controls.read_bytes()),
+                                     vertical_trial.is_file(), shuttle_windows.is_file(), default_orbit.is_file()) + rounds
+    follow_feedback = ROOT / "Docs/Testing/native-player-follow-camera-feedback.json"
+    if follow_feedback.is_file():
+        rounds = player_follow_feedback(json.loads(follow_feedback.read_bytes())) + rounds
+        rounds = next_ship_orbit_trial() + rounds
+    if vertical_trial.is_file():
+        rounds = shuttle_vertical_orbit_trial(out, json.loads(vertical_trial.read_bytes())) + rounds
+    if shuttle_windows.is_file():
+        rounds = shuttle_focus_and_windows(out, json.loads(shuttle_windows.read_bytes())) + rounds
+    obstruction_check = ROOT / "Docs/Testing/native-orbit-obstructions.json"
+    if obstruction_check.is_file():
+        rounds = orbit_obstructions(out, json.loads(obstruction_check.read_bytes())) + rounds
+    zoom_feedback = ROOT / "Docs/Testing/native-orbit-obstructions-feedback.json"
+    if zoom_feedback.is_file():
+        rounds = orbit_obstruction_feedback(json.loads(zoom_feedback.read_bytes())) + rounds
+        rounds = shuttle_orbit_default_recommendation() + rounds
+    if default_orbit.is_file():
+        rounds = shuttle_orbit_default(out, json.loads(default_orbit.read_bytes())) + rounds
+    hull_clearance = ROOT / "Docs/Testing/native-carrier-orbit-clearance.json"
+    if hull_clearance.is_file():
+        rounds = carrier_orbit_clearance(out, json.loads(hull_clearance.read_bytes())) + rounds
+    turn_stop = ROOT / "Docs/Testing/native-carrier-orbit-stop.json"
+    if turn_stop.is_file():
+        rounds = carrier_orbit_stop(out, json.loads(turn_stop.read_bytes())) + rounds
+    relaunch = ROOT / "Docs/Testing/native-carrier-orbit-relaunch.json"
+    if relaunch.is_file():
+        rounds = carrier_orbit_relaunch(json.loads(relaunch.read_text(encoding="utf-8-sig"))) + rounds
+    passenger_clearance = ROOT / "Docs/Testing/native-carrier-passenger-clearance.json"
+    if passenger_clearance.is_file():
+        rounds = passenger_carrier_clearance(out, json.loads(passenger_clearance.read_bytes())) + rounds
+    passenger_feedback = ROOT / "Docs/Testing/native-carrier-passenger-clearance-feedback.json"
+    if passenger_feedback.is_file():
+        rounds = passenger_clearance_feedback(json.loads(passenger_feedback.read_bytes())) + rounds
+        rounds = walking_camera_recommendation() + rounds
+    walking = ROOT / "Docs/Testing/native-walking-orbit.json"
+    if walking.is_file():
+        rounds = walking_camera_playtest(out, json.loads(walking.read_bytes())) + rounds
+    walking_mouse = ROOT / "Docs/Testing/native-walking-mouse-direction.json"
+    if walking_mouse.is_file():
+        rounds = walking_mouse_direction(json.loads(walking_mouse.read_bytes())) + rounds
+    walking_axes = ROOT / "Docs/Testing/native-walking-mouse-axes.json"
+    if walking_axes.is_file():
+        rounds = walking_mouse_axes(json.loads(walking_axes.read_bytes())) + rounds
+    crew = ROOT / "Docs/Testing/native-automatic-crew-walk.json"
+    if crew.is_file():
+        rounds = automatic_crew_walk(out, json.loads(crew.read_bytes())) + rounds
+    crew_feedback = ROOT / "Docs/Testing/native-automatic-crew-walk-feedback.json"
+    if crew_feedback.is_file():
+        rounds = crew_walk_feedback(json.loads(crew_feedback.read_bytes())) + rounds
+    combat_fittings = ROOT / "Docs/Testing/native-carrier-combat-mounts.json"
+    if combat_fittings.is_file():
+        rounds = carrier_combat_fittings(out, json.loads(combat_fittings.read_bytes())) + rounds
+    batteries = ROOT / "Docs/Testing/native-carrier-batteries.json"
+    if batteries.is_file():
+        rounds = carrier_batteries(out,json.loads(batteries.read_bytes())) + rounds
+    columns = ROOT / "Docs/Testing/native-carrier-turret-columns.json"
+    if columns.is_file():
+        rounds = carrier_columns(out,json.loads(columns.read_bytes())) + rounds
+    articulation = ROOT / "Docs/Testing/native-carrier-articulation.json"
+    if articulation.is_file():
+        rounds = carrier_articulation(out,json.loads(articulation.read_bytes())) + rounds
+    flush = ROOT / "Docs/Testing/native-carrier-flush-turrets.json"
+    if flush.is_file():
+        rounds = carrier_flush(out,json.loads(flush.read_bytes())) + rounds
+    stowing = ROOT / "Docs/Testing/native-carrier-stowing-turrets.json"
+    if stowing.is_file():
+        rounds = carrier_stowing(out, json.loads(stowing.read_bytes())) + rounds
+        feedback = ROOT / "Docs/Testing/native-carrier-stowing-turrets-feedback.json"
+        if feedback.is_file():
+            rounds = carrier_stowing_feedback(json.loads(feedback.read_bytes()), json.loads(stowing.read_bytes())) + rounds
+    volley = ROOT / "Docs/Testing/native-carrier-volley-review.json"
+    if volley.is_file():
+        rounds = carrier_volley_review(out, json.loads(volley.read_bytes())) + rounds
+    firing = ROOT / "Docs/Testing/native-carrier-firing.json"
+    if firing.is_file():
+        rounds = carrier_firing(out, json.loads(firing.read_bytes())) + rounds
+    visible_study_path = ROOT / "Docs/Plans/ShipHulls/carrier-visible-damage-study.json"
+    visible_study = json.loads(visible_study_path.read_bytes()) if visible_study_path.is_file() else None
+    energy = ROOT / "Docs/Testing/native-carrier-energy-firing.json"
+    if energy.is_file():
+        proof = json.loads(energy.read_bytes())
+        rounds = carrier_energy_firing(out, proof) + rounds
+        feedback = ROOT / "Docs/Testing/native-carrier-energy-firing-feedback.json"
+        if feedback.is_file():
+            rounds = carrier_energy_feedback(out, json.loads(feedback.read_bytes()), proof) + rounds
+        impact_review = ROOT / "Docs/Testing/native-carrier-hit-readability-review.json"
+        if impact_review.is_file():
+            rounds = carrier_hit_review(out, json.loads(impact_review.read_bytes()), proof) + rounds
+        impacts = ROOT / "Docs/Testing/native-carrier-impact-effects.json"
+        if impacts.is_file():
+            effects = json.loads(impacts.read_bytes())
+            rounds = carrier_hit_effects(out, effects) + rounds
+            design = ROOT / "Docs/Testing/native-carrier-targeting-review.json"
+            if design.is_file():
+                rounds = carrier_targeting_design(out, json.loads(design.read_bytes()), effects) + rounds
+                rounds = carrier_ammunition_direction() + rounds
+                study = ROOT / "Docs/Plans/ShipHulls/carrier-turret-damage-study.json"
+                if study.is_file():
+                    rounds = carrier_turret_damage_study(out, json.loads(study.read_bytes())) + rounds
+                    if visible_study:
+                        rounds = carrier_visible_damage(out, visible_study) + rounds
+    rounds = carrier_component_damage() + rounds
+    rounds = carrier_turret_interior(out, visible_study) + rounds
+    rounds = carrier_turret_prototype_plan() + rounds
+    rounds = carrier_magazine_feed() + rounds
+    trial = ROOT / "Docs/Testing/native-carrier-turret-trial.json"
+    if trial.is_file():
+        rounds = carrier_turret_trial(out, json.loads(trial.read_bytes())) + rounds
+    art = ROOT / "Docs/Plans/ShipHulls/carrier-turret-art-sources.json"
+    if art.is_file():
+        rounds = carrier_turret_design(out, json.loads(art.read_bytes())) + rounds
+    combat_art = ROOT / "Docs/Testing/native-carrier-turret-art.json"
+    if combat_art.is_file():
+        rounds = carrier_turret_fittings(out, json.loads(combat_art.read_bytes())) + rounds
+        rounds = carrier_turret_visual_approval() + rounds
+    duel_contact = ROOT / "Docs/Testing/native-carrier-spatial-duel.json"
+    if duel_contact.is_file():
+        rounds = carrier_spatial_duel(out, json.loads(duel_contact.read_bytes())) + rounds
+    impact_depth = ROOT / "Docs/Testing/native-carrier-impact-depth.json"
+    if impact_depth.is_file():
+        impact = json.loads(impact_depth.read_bytes())
+        rounds = carrier_impact_depth(out, impact) + rounds
+        if impact.get("manual_play"):
+            rounds = carrier_duel_opened() + rounds
+    fracture = ROOT / "Docs/Testing/native-carrier-barrel-fracture.json"
+    if fracture.is_file():
+        barrel = json.loads(fracture.read_bytes())
+        rounds = carrier_barrel_fracture(out, barrel) + rounds
+        if isinstance(barrel.get("manual_play"), dict) and barrel["manual_play"].get("report_round")==340:
+            rounds = carrier_duel_opened(fractures=True, started=bool(barrel["manual_play"].get("later_duel_started_utc"))) + rounds
+    damage_effects = ROOT / "Docs/Testing/native-carrier-damage-effects.json"
+    if damage_effects.is_file():
+        rounds = carrier_damage_effects(out, json.loads(damage_effects.read_bytes())) + rounds
+    sightlines = ROOT / "Docs/Testing/native-carrier-sightlines.json"
+    if sightlines.is_file():
+        clearance = json.loads(sightlines.read_bytes())
+        rounds = carrier_sightlines(out, clearance) + rounds
+        if isinstance(clearance.get("manual_play"), dict) and clearance["manual_play"].get("report_round") == 343:
+            rounds = carrier_sightlines_opened() + rounds
+    rounds = carrier_helm_sightlines() + rounds
+    duel_start = ROOT / "Docs/Testing/native-carrier-duel-start.json"
+    if duel_start.is_file():
+        rounds = carrier_duel_direct_start() + rounds
+        if json.loads(duel_start.read_bytes()).get("reopened", {}).get("round") == 346:
+            rounds = carrier_duel_direct_start(reopened=True) + rounds
+    passage = ROOT / "Docs/Testing/native-carrier-shield-passage.json"
+    if passage.is_file():
+        rounds = carrier_shield_passage(out, json.loads(passage.read_bytes())) + rounds
+    shields = ROOT / "Docs/Testing/native-carrier-conforming-shields.json"
+    if shields.is_file():
+        rounds = carrier_conforming_shields(out, json.loads(shields.read_bytes())) + rounds
+    rounds = carrier_impact_colors() + rounds
+    impact_colors = ROOT / "Docs/Testing/native-carrier-impact-colors.json"
+    if impact_colors.is_file():
+        rounds = carrier_impact_color_review(out, json.loads(impact_colors.read_bytes())) + rounds
+        rounds = carrier_impact_approval() + rounds
+        if damage_effects.is_file():
+            rounds = carrier_duel_power_proposal(out, json.loads(damage_effects.read_bytes())) + rounds
+    receiver_test = ROOT / "Docs/Testing/native-carrier-turret-power.json"
+    if receiver_test.is_file():
+        rounds = carrier_duel_power_test(out, json.loads(receiver_test.read_bytes())) + rounds
+        rounds = carrier_motion_direction(out) + rounds
+    propulsion = ROOT / "Docs/Testing/native-carrier-propulsion.json"
+    if propulsion.is_file():
+        rounds = carrier_propulsion(out, json.loads(propulsion.read_bytes())) + rounds
+    propulsion_launch = ROOT / "Docs/Testing/native-carrier-propulsion-launch.json"
+    if propulsion_launch.is_file() and json.loads(propulsion_launch.read_bytes())["duel_started"]:
+        rounds = carrier_propulsion_opened() + rounds
+    propulsion_reopen = ROOT / "Docs/Testing/native-carrier-propulsion-reopened.json"
+    if propulsion_reopen.is_file() and json.loads(propulsion_reopen.read_bytes())["duel_started"]:
+        rounds = carrier_propulsion_opened(reopened=True) + rounds
+    combat_helm = ROOT / "Docs/Testing/native-carrier-combat-helm.json"
+    if combat_helm.is_file():
+        rounds = carrier_combat_helm(out, json.loads(combat_helm.read_bytes())) + rounds
+    rounds = carrier_ai_core_room(out) + rounds
+    intercom = ROOT / "Docs/Testing/native-carrier-intercom.json"
+    if intercom.is_file():
+        rounds = carrier_ship_intercom(out, json.loads(intercom.read_bytes())) + rounds
+    rounds = carrier_voice_design() + rounds
+    voice_quote = ROOT / "Docs/Testing/carrier-voice-casting-quote.json"
+    if voice_quote.is_file():
+        rounds = carrier_voice_account(json.loads(voice_quote.read_bytes())) + rounds
+    voice_auditions = ROOT / "Docs/Testing/carrier-voice-auditions.json"
+    if voice_auditions.is_file():
+        originals = json.loads(voice_auditions.read_bytes())
+        rounds = carrier_voice_auditions(out, originals) + rounds
+        voice_expansion = ROOT / "Docs/Testing/carrier-voice-expansion-quote.json"
+        if voice_expansion.is_file():
+            rounds = carrier_voice_expansion(out, json.loads(voice_expansion.read_bytes()), originals) + rounds
+    expanded_auditions = ROOT / "Docs/Testing/carrier-voice-expanded-auditions.json"
+    if expanded_auditions.is_file():
+        rounds = carrier_expanded_auditions(out, json.loads(expanded_auditions.read_bytes())) + rounds
+    presence_auditions = ROOT / "Docs/Testing/carrier-voice-ethereal-audition.json"
+    if presence_auditions.is_file():
+        rounds = carrier_voice_presence(out, json.loads(presence_auditions.read_bytes())) + rounds
+    younger_auditions = ROOT / "Docs/Testing/carrier-voice-younger-auditions.json"
+    if younger_auditions.is_file():
+        rounds = carrier_younger_voices(out, json.loads(younger_auditions.read_bytes())) + rounds
+    voice_age_picks = ROOT / "Docs/Testing/carrier-voice-age-picks.json"
+    if voice_age_picks.is_file():
+        rounds = carrier_voice_cast_pair(out, json.loads(voice_age_picks.read_bytes())) + rounds
+    recordings = ROOT / "Docs/Testing/carrier-voice-recordings.json"
+    if recordings.is_file():
+        voice_library = json.loads(recordings.read_bytes())
+        rounds = carrier_recorded_dialogue(out, voice_library) + rounds
+        rounds = carrier_battle_personalities(out, voice_library) + rounds
+    contact_readings = ROOT / "Docs/Testing/carrier-first-contact-readings.json"
+    if contact_readings.is_file():
+        rounds = carrier_first_contact_readings(out, json.loads(contact_readings.read_bytes())) + rounds
+    cast_intercom = ROOT / "Docs/Testing/native-carrier-cast-intercom.json"
+    if cast_intercom.is_file():
+        rounds = carrier_cast_intercom(out, json.loads(cast_intercom.read_bytes())) + rounds
+    endurance = ROOT / "Docs/Testing/native-carrier-endurance.json"
+    if endurance.is_file():
+        rounds = carrier_endurance(out, json.loads(endurance.read_bytes())) + rounds
+    deployables = ROOT / "Docs/Testing/native-carrier-deployables.json"
+    if deployables.is_file():
+        rounds = carrier_deployables(out, json.loads(deployables.read_bytes())) + rounds
+    surface_breakup = ROOT / "Docs/Testing/native-carrier-surface-breakup.json"
+    if surface_breakup.is_file():
+        rounds = carrier_surface_breakup(out, json.loads(surface_breakup.read_bytes())) + rounds
+    wreckage = ROOT / "Docs/Testing/native-carrier-wreckage.json"
+    if wreckage.is_file():
+        rounds = carrier_wreckage(out, json.loads(wreckage.read_bytes())) + rounds
+    wreck_feedback = ROOT / "Docs/Testing/native-carrier-wreckage-feedback.json"
+    if wreck_feedback.is_file():
+        rounds = carrier_wreck_feedback(json.loads(wreck_feedback.read_bytes())) + rounds
+        rounds = carrier_fighter_wing_proposal() + rounds
+    fighter_art = ROOT / "Docs/Plans/ShipHulls/carrier-fighter-art-sources.json"
+    if fighter_art.is_file():
+        fighter_proof = ROOT / "Docs/Testing/native-carrier-fighter-wings.json"
+        rounds = carrier_fighter_wings(out, json.loads(fighter_art.read_bytes()),
+            json.loads(fighter_proof.read_bytes()) if fighter_proof.is_file() else None) + rounds
+        fighter_models = ROOT / "Docs/Testing/native-carrier-fighter-models.json"
+        if fighter_models.is_file():
+            rounds = carrier_fighter_models(out, json.loads(fighter_art.read_bytes()),json.loads(fighter_models.read_bytes())) + rounds
+        fighter_launch = ROOT / "Docs/Testing/native-carrier-fighter-launch.json"
+        if fighter_launch.is_file():
+            rounds = carrier_fighter_launch(json.loads(fighter_launch.read_bytes())) + rounds
+        fighter_routes = ROOT / "Docs/Testing/native-carrier-fighter-routes.json"
+        if fighter_routes.is_file():
+            rounds = carrier_fighter_routes(out,json.loads(fighter_routes.read_bytes())) + rounds
+        fighter_swarm = ROOT / "Docs/Testing/native-carrier-fighter-swarm.json"
+        if fighter_swarm.is_file():
+            rounds = carrier_fighter_swarm(out,json.loads(fighter_swarm.read_bytes())) + rounds
+        swarm_feedback = ROOT / "Docs/Testing/native-carrier-fighter-swarm-feedback.json"
+        if swarm_feedback.is_file():
+            rounds = carrier_fighter_swarm_feedback(json.loads(swarm_feedback.read_bytes())) + rounds
+            rounds = carrier_fighter_hangar_proposal() + rounds
     (out / "live-fitting-checks.json").write_bytes((ROOT / "Docs/Testing/native-live-fitting.json").read_bytes())
     (out / "clear-fitting-checks.json").write_bytes((ROOT / "Docs/Testing/native-clear-fitting.json").read_bytes())
     (out / "round-model-checks.json").write_bytes((ROOT / "Docs/Testing/native-round-models.json").read_bytes())
@@ -10815,9 +14344,20 @@ def main(output):
             data = data.replace(b"countermeasures, automatic evasion, upgrades", b"countermeasures, upgrades")
         (out / name).write_bytes(data)
     doc = page.document("Aquila game and website direction", "<main>" + rounds + "</main>", "aquila-game-direction", folder=HERE)
+    if expanded_auditions.is_file():
+        cast_style = (HERE / "voice-shortlist.css").read_text(encoding="utf8")
+        cast_controls = (HERE / "voice-shortlist.js").read_text(encoding="utf8")
+        doc = doc.replace("</head>", f"<style>{cast_style}</style></head>", 1)
+        doc = doc.replace("</body>", f"<script>{cast_controls}</script></body>", 1)
     decide.require_ok(doc, root=out)
     decide.save_questions(doc, folder=HERE)
-    (out / "index.html").write_text(doc, encoding="utf-8", newline="\n")
+    # Windows can keep the served page mapped while a viewer is open.
+    with tempfile.NamedTemporaryFile(dir=out, suffix=".html.tmp", delete=False) as pending:
+        pending.write(doc.encode("utf-8"))
+    try:
+        Path(pending.name).replace(out / "index.html")
+    finally:
+        Path(pending.name).unlink(missing_ok=True)
     print(out / "index.html")
 
 

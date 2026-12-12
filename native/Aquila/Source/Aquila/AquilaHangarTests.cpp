@@ -2,6 +2,8 @@
 #include "AquilaBoarding.h"
 #include "AquilaBoardingBay.h"
 #include "AquilaCarrierLayout.h"
+#include "AquilaGameMode.h"
+#include "AquilaGunRig.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/StaticMesh.h"
@@ -77,8 +79,38 @@ public:
                 && Walk->IsFlyingShuttle() && Delta==Walk->IsDeltaTree())) return true;
             Test.TestEqual(TEXT("Five stored survey, escort and support craft"),Bay.StoredShips.Num(),5);
             Test.TestTrue(TEXT("No exterior landing structure"),Bay.BerthStructure->GetAttachChildren().IsEmpty());
-            Test.TestEqual(TEXT("Assigned material slots"),Bay.ExteriorMesh->GetNumMaterials(),Delta?102:95);
+            Test.TestEqual(TEXT("Assigned material slots"),Bay.ExteriorMesh->GetNumMaterials(),AquilaHulls::Layout(!Delta).NumGuns==60 ? (Delta?104:97) : (Delta?102:95));
             Test.TestTrue(TEXT("Port sill on reviewed hull"),Bay.ExteriorMesh->GetSocketLocation(TEXT("BoardingDock")).Equals({0,Y*100.,0},1.));
+            if (AquilaHulls::Layout(!Delta).bReviewed)
+            {
+                const auto& Fit=Bay.GetWorld()->GetAuthGameMode<AAquilaGameMode>()->Campaign.Loadout.ForShip(!Delta);
+                const auto& Layout=AquilaHulls::Layout(!Delta);
+                int32 Mounted=0;
+                for (const USceneComponent* Child : Bay.ExteriorMesh->GetAttachChildren())
+                {
+                    if (!Child->ComponentHasTag(TEXT("FittedTurret"))) continue;
+                    if (Layout.bRetractable)
+                    {
+                        const auto* Rig=Cast<UAquilaGunRig>(Child);
+                        Test.TestTrue(TEXT("Cruising hangar carrier shows the deck paint and hides its guns"),
+                            Rig && Rig->Hatch->IsVisible() && !Rig->Head->IsVisible() && !Rig->Well->IsVisible() &&
+                            Rig->Hatch->GetCollisionEnabled()!=ECollisionEnabled::NoCollision &&
+                            Rig->Head->GetCollisionEnabled()==ECollisionEnabled::NoCollision);
+                    }
+                    ++Mounted;
+                }
+                const int32 Count=Fit.Rack ? Fit.Rack->Stock.Num() : Fit.StarterCount();
+                Test.TestEqual(TEXT("Boarding shows the entire equipped battery"),Mounted,Count);
+                for (int32 I=0; I<Count; ++I)
+                {
+                    const auto Gun=Fit.Rack ? Fit.Rack->Stock[I] : Fit.Starter(I);
+                    const auto* Child=Bay.ExteriorMesh->GetAttachChildren().FindByPredicate([&](const auto& Part) {
+                        return Part->ComponentHasTag(AquilaHulls::GunSocket(Gun.Mount));
+                    });
+                    Test.TestTrue(TEXT("Boarding uses the identical fitting and combat pose"),Child &&
+                        ((*Child)->GetRelativeTransform()*Layout.MeshToShip).Equals(Gun.MountedPose(!Delta),.001));
+                }
+            }
             Test.AddInfo(FString::Printf(TEXT("Reviewed hull has %d triangles. World origin %s and bounds %s, visible %d."),
                 Bay.ExteriorMesh->GetStaticMesh()->GetNumTriangles(0),*Bay.ExteriorMesh->GetComponentLocation().ToString(),
                 *Bay.ExteriorMesh->Bounds.BoxExtent.ToString(),int32(Bay.ExteriorMesh->IsVisible())));

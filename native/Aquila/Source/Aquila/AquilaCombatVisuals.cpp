@@ -1,5 +1,7 @@
 #include "AquilaFlightPawn.h"
+#include "AquilaDuelContact.h"
 #include "AquilaSimulation.h"
+#include "AquilaGameMode.h"
 #include "Camera/CameraComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
@@ -8,6 +10,7 @@
 namespace
 {
 constexpr float ShieldSeconds = 0.68f;
+constexpr float ShieldFlashSeconds = 0.24f;
 constexpr float ArmorSeconds = 0.44f;
 constexpr float HullSeconds = 0.78f;
 constexpr float DestructionSeconds = 2.45f;
@@ -35,64 +38,39 @@ bool SphereContact(FVector Point, FVector Direction, double Radius, FVector& Con
 }
 }
 
-FAquilaShieldEnvelope FAquilaShieldEnvelope::Fit(TConstArrayView<FBox> Parts)
+void FAquilaPhaseRipple::Apply(UMaterialInstanceDynamic* Material, TConstArrayView<FAquilaPhaseRipple> Ripples,
+    const FTransform& WorldFromShip, double Radius)
 {
-    FAquilaShieldEnvelope Shell;
-    if (Parts.IsEmpty()) return Shell;
-    FBox Bounds(ForceInit);
-    for (const FBox& Part : Parts) Bounds += Part;
-    Shell.Center = Bounds.GetCenter();
-    Shell.Radii = Bounds.GetExtent() + FVector(48);
-    // Scale the oval just enough to enclose each part's furthest corner, including off-center wings and turrets.
-    double Expansion = 1;
-    for (const FBox& Part : Parts)
+    static const FName Points[] = {TEXT("PassA"), TEXT("PassB"), TEXT("PassC")};
+    FVector Ages(1.);
+    for (int32 I = 0; I < FMath::Min(Ripples.Num(), 3); ++I)
     {
-        const FVector Corner = (Part.GetCenter() - Shell.Center).GetAbs() + Part.GetExtent();
-        Expansion = FMath::Max(Expansion, (Corner / Shell.Radii).Size());
+        const FVector Point = WorldFromShip.TransformPosition(Ripples[I].Point);
+        Material->SetVectorParameterValue(Points[I], FLinearColor(Point.X, Point.Y, Point.Z));
+        Ages[I] = Ripples[I].Age / Seconds;
     }
-    Shell.Radii *= Expansion * 1.08;
-    return Shell;
-}
-
-FVector FAquilaShieldEnvelope::Contact(FVector Point, FVector Direction, FVector& Normal) const
-{
-    const FVector UnitPoint = (Point - Center) / Radii;
-    const FVector UnitDirection = (Direction / Radii).GetSafeNormal();
-    FVector Surface;
-    if (!SphereContact(UnitPoint, UnitDirection, 1, Surface))
-    {
-        // A grazing hit on the simulation sphere can pass above a flat ship. Anchor it at the nearest silhouette.
-        Surface = (UnitPoint - UnitDirection * FVector::DotProduct(UnitPoint, UnitDirection)).GetSafeNormal();
-    }
-    Normal = (Surface / Radii).GetSafeNormal();
-    return Center + Radii * Surface;
+    Material->SetVectorParameterValue(TEXT("PassAges"), FLinearColor(Ages.X, Ages.Y, Ages.Z));
+    Material->SetScalarParameterValue(TEXT("PassRadius"), Radius * WorldFromShip.GetScale3D().GetAbsMax());
 }
 
 void AAquilaFlightPawn::BuildCombatVisuals()
 {
-    auto* Shell = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Foundation/M_ShieldContact.M_ShieldContact"));
     auto* Flare = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Foundation/M_CombatBurst.M_CombatBurst"));
-    if (!ensureMsgf(Shell && Flare, TEXT("Prepare the Aquila combat materials before packaging."))) return;
-    for (int32 I = 0; I < 2; ++I)
-    {
-        ShieldMaterials[I] = UMaterialInstanceDynamic::Create(Shell, this);
-        auto* Mesh = NewObject<UStaticMeshComponent>(this, I ? TEXT("SentinelShield") : TEXT("ResoluteShield"));
-        Mesh->SetupAttachment(RootComponent);
-        Mesh->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere")));
-        Mesh->SetMaterial(0, ShieldMaterials[I]);
-        Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-        Mesh->SetCastShadow(false);
-        ShieldEnvelopes[I] = FAquilaShieldEnvelope::Fit(HullParts[I]);
-        Mesh->SetRelativeScale3D(ShieldEnvelopes[I].Radii / 50.);
-        const FVector Axes = ShieldEnvelopes[I].Radii / ShieldEnvelopes[I].Radii.GetMax();
-        ShieldMaterials[I]->SetVectorParameterValue(TEXT("Axes"), FLinearColor(Axes.X, Axes.Y, Axes.Z, 1));
-        Mesh->SetVisibility(false);
-        Mesh->RegisterComponent();
-        ShieldShells[I] = Mesh;
-    }
+    auto* Volume = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Foundation/M_ImpactVolume.M_ImpactVolume"));
+    if (!ensureMsgf(Flare && Volume, TEXT("Prepare the Aquila combat materials before packaging."))) return;
+    BuildHullShields();
     HotFragments = Instances(Materials[5], TEXT("/Engine/BasicShapes/Sphere.Sphere"));
-    BurstSprites = Instances(Flare, TEXT("/Engine/BasicShapes/Plane.Plane"));
-    BurstSprites->SetNumCustomDataFloats(3);
+    for (int32 Side=0; Side<2; ++Side)
+        if (AquilaHulls::Layout(Side!=0).bStudyGun[int32(EAquilaWeapon::TwinTurrets)])
+            if (auto* Chip=AquilaHulls::LoadRigPart(Side!=0,TEXT("ChipA0"),TEXT("Fracture")))
+                HullChips[Side]=Instances(nullptr,Chip);
+    DestructionFlares = Instances(Flare, TEXT("/Engine/BasicShapes/Plane.Plane"));
+    DestructionFlares->SetNumCustomDataFloats(3);
+    ImpactVolumes = Instances(Volume, TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+    ImpactVolumes->SetNumCustomDataFloats(3);
+    CoreVents = Instances(Volume, TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+    CoreVents->SetNumCustomDataFloats(3);
+    BuildCarrierWrecks(Volume);
 }
 
 void AAquilaFlightPawn::BuildHullShields()
@@ -104,17 +82,30 @@ void AAquilaFlightPawn::BuildHullShields()
         if (HullShieldRoots[I]) continue;
         auto* Shell = NewObject<USceneComponent>(this);
         Shell->SetupAttachment(RootComponent);
-        Shell->SetRelativeScale3D(FVector(HullShieldScale));
+        Shell->SetRelativeScale3D(FVector(AquilaHulls::ShieldScale));
         Shell->RegisterComponent();
         HullShieldRoots[I] = Shell;
         auto* Surface = UMaterialInstanceDynamic::Create(Material, this);
         HullShieldMaterials[I] = Surface;
-        Surface->SetScalarParameterValue(TEXT("Reach"), ShieldEnvelopes[I].Radii.GetMax());
-
         // Expanding a gun about the ship's pivot would leave a second gun hovering away from its mount.
         auto* Skin = NewObject<UStaticMeshComponent>(this);
         Skin->SetupAttachment(Shell);
-        Skin->SetStaticMesh(HullBodies[I]->GetStaticMesh());
+        UStaticMesh* ShieldHull=AquilaHulls::LoadShieldMesh(I!=0);
+        checkf(ShieldHull, TEXT("Missing carrier shield surface on side %d"), I);
+        if (AquilaHulls::Layout(I!=0).bRetractable)
+        {
+            auto* Query=NewObject<UStaticMeshComponent>(this);
+            Query->SetupAttachment(HullBodies[I]);
+            Query->SetStaticMesh(ShieldHull);
+            Query->SetCollisionResponseToAllChannels(ECR_Ignore);
+            Query->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+            Query->SetGenerateOverlapEvents(false);
+            Query->SetVisibility(false);
+            Query->SetCastShadow(false);
+            Query->RegisterComponent();
+            ClosedShieldHulls[I]=Query;
+        }
+        Skin->SetStaticMesh(ShieldHull);
         Skin->SetRelativeTransform(HullBodies[I]->GetRelativeTransform());
         for (int32 Slot = 0; Slot < Skin->GetNumMaterials(); ++Slot) Skin->SetMaterial(Slot, Surface);
         Skin->SetCollisionEnabled(ECollisionEnabled::NoCollision);
@@ -124,17 +115,11 @@ void AAquilaFlightPawn::BuildHullShields()
     }
 }
 
-void AAquilaFlightPawn::SetDuelMeshShield(bool bMesh)
-{
-    bDuelMeshShield = bMesh;
-    RenderCampaign(0);
-}
-
 FVector AAquilaFlightPawn::HullContact(int32 Side,FVector RayPoint,FVector Direction,FVector& Normal,bool bShield,bool bHullOnly) const
 {
     const auto* Root=(Side ? EnemyRoot : ShipRoot).Get();
     const auto& WorldFromShip=Root->GetComponentTransform();
-    const double Scale=bShield ? HullShieldScale : 1.;
+    const double Scale=bShield ? AquilaHulls::ShieldScale : 1.;
     const FVector Middle=(RayPoint-Direction*RayPoint.Dot(Direction))/Scale;
     const FCollisionQueryParams Query(SCENE_QUERY_STAT(AquilaHullContact),true);
     // A grazing simulation hit can cross an open arch. Search parallel rays toward the body for the nearest visible contact.
@@ -145,8 +130,9 @@ FVector AAquilaFlightPawn::HullContact(int32 Side,FVector RayPoint,FVector Direc
         FHitResult First;
         for (USceneComponent* Child : Root->GetAttachChildren())
         {
-            auto* Part=Cast<UStaticMeshComponent>(Child);
-            if (!Part || Part==PortUpgradeGlow || ((bHullOnly || bShield) && Part!=HullBodies[Side]) ||
+            auto* Part=(bShield && Child==HullBodies[Side] && ClosedShieldHulls[Side]) ?
+                ClosedShieldHulls[Side].Get() : Cast<UStaticMeshComponent>(Child);
+            if (!Part || Part==PortUpgradeGlow || ((bHullOnly || bShield) && Child!=HullBodies[Side]) ||
                 !FMath::LineBoxIntersection(Part->Bounds.GetBox(),Start,End,End-Start)) continue;
             FHitResult Hit;
             if (Part->LineTraceComponent(Hit,Start,End,Query) && Hit.Time<First.Time) First=Hit;
@@ -168,102 +154,107 @@ FVector AAquilaFlightPawn::HullContact(int32 Side,FVector RayPoint,FVector Direc
     return Nearest->GetLocation()*Scale;
 }
 
-FVector AAquilaFlightPawn::RenderRoundPosition(const FAquilaCampaign& C, const FAquilaRound& R, const FVector& Origin, bool bMeshShield) const
+FVector AAquilaFlightPawn::RenderRoundPosition(const FAquilaCampaign& C, const FAquilaRound& R, const FVector& Origin) const
 {
     const FVector Center = R.bEnemy ? C.ShipPosition : C.EnemyPosition;
     const FVector Raw = (R.Position - Origin) * ExteriorScale;
+    if (R.bMeshFlight) return Raw;
     const FVector Offset = (R.Position - Center) * ExteriorScale;
     if (Offset.SizeSquared() > FMath::Square(1600.) || (R.bEnemy ? C.Hull : C.EnemyHull) <= 0) return Raw;
-    const FRotator Facing(0, R.bEnemy ? FMath::RadiansToDegrees(C.Heading) : 180., 0);
+    const FRotator Facing=C.HullFacing(!R.bEnemy);
     const FVector Point = Facing.UnrotateVector(Offset);
     const FVector Direction = Facing.UnrotateVector(R.Velocity.GetSafeNormal());
     const bool bShield = R.HitsShield(R.bEnemy ? C.Shield : C.EnemyShield);
     const int32 TargetIndex = R.bEnemy ? 0 : 1;
-    FVector Entry, Surface, Normal;
-    if (!SphereContact(Point, Direction, (bShield ? C.ShieldRadius : C.HullRadius) * ExteriorScale, Entry)) return Raw;
-    const double Remaining = FVector::DotProduct(Entry - Point, Direction);
-    if (Remaining < 0 || Remaining >= 1200) return Raw;
-    if (bShield && !bMeshShield)
-        Surface = ShieldEnvelopes[TargetIndex].Contact(Point, Direction, Normal);
-    else
-        Surface = HullContact(TargetIndex,Point,Direction,Normal,bShield);
-    // The trail reaches the visible plating or bubble on the same tick the model resolves damage.
-    return Raw + Facing.RotateVector(Surface - Entry) * (1 - Remaining / 1200.);
+    return Raw + Facing.RotateVector(ProjectRoundToSurface(TargetIndex, Point, Direction, bShield) - Point);
 }
 
-void AAquilaFlightPawn::RenderShieldShells(const FAquilaCampaign& C, const FVector* Centers, const FQuat* Rotations,
-    bool bMeshShield, bool bFitting)
+FVector AAquilaFlightPawn::ProjectRoundToSurface(int32 TargetIndex, FVector Point, FVector Direction,
+    bool bShield, bool bStopped) const
 {
-    for (int32 I = 0; I < 2; ++I)
+    FVector Entry, Surface, Normal;
+    if (bStopped) return HullContact(TargetIndex, Point, Direction, Normal);
+    if (!SphereContact(Point, Direction, (bShield ? FAquilaCampaign::ShieldRadius : FAquilaCampaign::HullRadius) * ExteriorScale, Entry)) return Point;
+    const double Remaining = FVector::DotProduct(Entry - Point, Direction);
+    if (Remaining < 0 || Remaining >= 1200) return Point;
+    Surface = HullContact(TargetIndex, Point, Direction, Normal, bShield);
+    // Bring the tracer to the visible plating or field on the damage tick.
+    return Point + (Surface - Entry) * (1 - Remaining / 1200.);
+}
+
+void AAquilaFlightPawn::UpdatePhaseRipples(const FAquilaCampaign& C, float Seconds)
+{
+    for (auto& Ripples : PhaseRipples)
     {
-        const auto& Envelope = ShieldEnvelopes[I];
-        FVector Waves[3] = {FVector::ZeroVector, FVector::ZeroVector, FVector::ZeroVector};
-        FVector MeshHits[3] = {FVector::ZeroVector, FVector::ZeroVector, FVector::ZeroVector};
-        FVector Ages(1);
+        for (auto& Ripple : Ripples) Ripple.Age += Seconds;
+        Ripples.RemoveAll([](const auto& Ripple) { return Ripple.Age >= FAquilaPhaseRipple::Seconds; });
+    }
+    auto& Paths = Game()->PhasePaths;
+    for (const auto& Pair : Paths)
+    {
+        if (CrossedShields.Contains(Pair.Key)) continue;
+        const auto& Path = Pair.Value;
+        const int32 Side = int32(Path.bTargetEnemy);
+        const FVector Direction = (Path.End - Path.Start).GetSafeNormal();
+        const FVector Start = Path.bMeshFlight ? Path.Start : ProjectRoundToSurface(Side, Path.Start, Direction, false);
+        const FVector End = Path.bMeshFlight ? Path.End : ProjectRoundToSurface(Side, Path.End, Direction, false, Path.bStopped);
+        AquilaDuelContact::FSurface Hit;
+        if (!AquilaDuelContact::ShieldEntry(Path.bTargetEnemy, Start, End, Hit)) continue;
+        auto& List = PhaseRipples[Side];
+        if (List.Num() == 3) List.RemoveAt(0, 1, EAllowShrinking::No);
+        List.Add({Hit.Point, 0.f, Pair.Key});
+        CrossedShields.Add(Pair.Key);
+    }
+    Paths.Reset();
+    for (auto It = CrossedShields.CreateIterator(); It; ++It)
+        if (!C.Rounds.ContainsByPredicate([Id=*It](const auto& Round) { return Round.Id == Id; })) It.RemoveCurrent();
+}
+
+void AAquilaFlightPawn::RenderShieldShells(const FAquilaCampaign& C, const FVector* Centers, const FQuat* Rotations, bool bFitting)
+{
+    static const FName Hits[] = {TEXT("HitA"), TEXT("HitB"), TEXT("HitC")};
+    for (int32 Side = 0; Side < 2; ++Side)
+    {
+        auto* Shell = HullShieldRoots[Side].Get();
+        if (!Shell) continue;
+        auto* Surface = HullShieldMaterials[Side].Get();
+        const FTransform WorldFromShip = FTransform(Rotations[Side], Centers[Side]) * RootComponent->GetComponentTransform();
+        FVector Ages(1.), LastPoint = FVector::ZeroVector;
+        float LastAge = 0.f;
         int32 Count = 0;
-        float LastAge = -1;
-        for (int32 K = bFitting ? INDEX_NONE : Bursts.Num() - 1; K >= 0 && Count < 3; --K)
+        for (int32 K = bFitting ? INDEX_NONE : Bursts.Num()-1; K >= 0 && Count < 3; --K)
         {
             const auto& B = Bursts[K];
-            if (B.Kind != EAquilaBurst::Shield || int32(B.bEnemy) != I) continue;
-            const FVector OnSphere = (B.Point - Envelope.Center) / Envelope.Radii;
-            const FVector MeshHit = bMeshShield ? RootComponent->GetComponentTransform().TransformPosition(
-                Centers[I] + Rotations[I].RotateVector(B.MeshPoint)) : FVector::ZeroVector;
-            const bool bNearby = Count > 0 && (bMeshShield ? FVector::DistSquared(MeshHit, MeshHits[Count-1]) < FMath::Square(35.*GetActorScale3D().X) :
-                FVector::DotProduct(Waves[Count-1].GetSafeNormal(), OnSphere) > 0.98);
-            if (bNearby && B.Age - LastAge < 0.10f) continue;
+            if (B.Kind != EAquilaBurst::Shield || int32(B.bEnemy) != Side) continue;
+            if (Count && FVector::DistSquared(B.Point, LastPoint) < FMath::Square(35.) && B.Age-LastAge < .10f) continue;
             LastAge = B.Age;
-            if (bMeshShield)
-            {
-                MeshHits[Count] = MeshHit;
-                Ages[Count] = B.Age / ShieldSeconds;
-            }
-            Waves[Count++] = OnSphere * (2 - B.Age / ShieldSeconds);
+            LastPoint = B.Point;
+            const FVector P = WorldFromShip.TransformPosition(B.Point);
+            Surface->SetVectorParameterValue(Hits[Count], FLinearColor(P.X, P.Y, P.Z));
+            Ages[Count++] = B.Age / ShieldSeconds;
         }
-        auto* Shell = ShieldShells[I].Get();
-        Shell->SetRelativeLocationAndRotation(Centers[I] + Rotations[I].RotateVector(Envelope.Center), Rotations[I]);
-        const bool bShipVisible = (I ? EnemyRoot : ShipRoot)->IsVisible();
-        const bool bPowered = (I ? C.EnemyShield : C.Shield) > 0;
-        const bool bVisible = bShipVisible && C.Loadout.ForShip(I != 0).bShield &&
-            (bFitting ? SelectedPart == ShieldPart : bPowered || Count > 0);
-        // Keep a powered oval ready at zero opacity so a paused switch restores its rim and current hit together.
-        Shell->SetVisibility(bVisible);
-        ShieldMaterials[I]->SetScalarParameterValue(TEXT("ShellStrength"), bMeshShield ? 0.f : 1.f);
-        if (auto* MeshShell = HullShieldRoots[I].Get())
-        {
-            const bool bShowMesh = bVisible && bMeshShield;
-            if (MeshShell->IsVisible() != bShowMesh) MeshShell->SetVisibility(bShowMesh, true);
-            if (bShowMesh) MeshShell->SetRelativeLocationAndRotation(Centers[I], Rotations[I]);
-        }
+        const auto& Passes = PhaseRipples[Side];
+        const bool bPowered = (Side ? C.EnemyShield : C.Shield) > 0;
+        const bool bVisible = (Side ? EnemyRoot : ShipRoot)->IsVisible() && C.Loadout.ForShip(Side!=0).bShield &&
+            (bFitting ? SelectedPart == ShieldPart : bPowered || Count || !Passes.IsEmpty());
+        if (Shell->IsVisible() != bVisible) Shell->SetVisibility(bVisible, true);
         if (!bVisible) continue;
-        const FVector EyeLocal = Shell->GetComponentQuat().UnrotateVector(Camera->GetComponentLocation() - Shell->GetComponentLocation())
-            / (Envelope.Radii.GetMax()*GetActorScale3D().X);
-        ShieldMaterials[I]->SetVectorParameterValue(TEXT("Eye"), FLinearColor(EyeLocal.X, EyeLocal.Y, EyeLocal.Z, 1));
-        if (bMeshShield)
-        {
-            HullShieldMaterials[I]->SetScalarParameterValue(TEXT("Reach"), Envelope.Radii.GetMax()*GetActorScale3D().X);
-            HullShieldMaterials[I]->SetVectorParameterValue(TEXT("Ages"), FLinearColor(Ages.X, Ages.Y, Ages.Z, 1));
-        }
-        static const FName Names[] = {TEXT("HitA"), TEXT("HitB"), TEXT("HitC")};
-        for (int32 K = 0; K < 3; ++K)
-        {
-            const FVector& Wave = Waves[K];
-            ShieldMaterials[I]->SetVectorParameterValue(Names[K], FLinearColor(Wave.X, Wave.Y, Wave.Z, 1));
-            if (bMeshShield)
-            {
-                const FVector& Hit = MeshHits[K];
-                HullShieldMaterials[I]->SetVectorParameterValue(Names[K], FLinearColor(Hit.X, Hit.Y, Hit.Z, 1));
-            }
-        }
+        Shell->SetRelativeLocationAndRotation(Centers[Side], Rotations[Side]);
+        Surface->SetScalarParameterValue(TEXT("Reach"), AquilaHulls::KeelLength * .5 * AquilaHulls::ShieldScale * GetActorScale3D().X);
+        Surface->SetVectorParameterValue(TEXT("Ages"), FLinearColor(Ages.X, Ages.Y, Ages.Z));
+        FAquilaPhaseRipple::Apply(Surface, bFitting ? TConstArrayView<FAquilaPhaseRipple>() : TConstArrayView<FAquilaPhaseRipple>(Passes),
+            WorldFromShip, 32.);
     }
 }
 
-void AAquilaFlightPawn::RenderCombatVisuals(const FAquilaCampaign& C, const FVector& Origin, float Seconds, bool bMeshShield)
+void AAquilaFlightPawn::RenderCombatVisuals(const FAquilaCampaign& C, const FVector& Origin, float Seconds)
 {
-    if (!BurstSprites) return;
+    if (!ImpactVolumes) return;
     if (SeenEncounter != C.EncounterGeneration || VisualCampaignId != C.CampaignId)
     {
         Bursts.Reset();
+        CrossedShields.Reset();
+        for (auto& List : PhaseRipples) List.Reset();
         SeenImpact = 0;
         SeenEncounter = C.EncounterGeneration;
         VisualCampaignId = C.CampaignId;
@@ -287,41 +278,59 @@ void AAquilaFlightPawn::RenderCombatVisuals(const FAquilaCampaign& C, const FVec
         const int32 TargetIndex = Hit.bTargetEnemy ? 1 : 0;
         if (Hit.bShield)
         {
-            FVector Normal;
-            const FVector Surface = ShieldEnvelopes[TargetIndex].Contact(Contact, Hit.LocalDirection, Normal);
-            auto& Burst = Add(EAquilaBurst::Shield, Surface, Normal);
-            if (HullShieldRoots[TargetIndex])
-                Burst.MeshPoint = HullContact(TargetIndex,Contact,Hit.LocalDirection,Burst.MeshNormal,true);
+            FVector Normal=Hit.SurfaceNormal;
+            const FVector Surface=Normal.IsNearlyZero() ? HullContact(TargetIndex,Contact,Hit.LocalDirection,Normal,true) : Contact;
+            const bool AlreadyLit=Bursts.ContainsByPredicate([&](const FAquilaVisualBurst& B) {
+                return B.Kind==EAquilaBurst::Shield && B.bEnemy==Hit.bTargetEnemy && B.bContactFlame && B.Age<.19f &&
+                    FVector::DistSquared(B.Point, Surface) < FMath::Square(44.);
+            });
+            auto& Burst=Add(EAquilaBurst::Shield,Surface,Normal);
+            Burst.bContactFlame=!AlreadyLit;
         }
         if (Hit.bBlocked || Hit.bHull)
         {
-            FVector Normal;
-            const FVector Plating = HullContact(TargetIndex,Contact,Hit.LocalDirection,Normal);
-            Add(Hit.bBlocked ? EAquilaBurst::Armor : EAquilaBurst::Hull, Plating, Normal);
+            FVector Normal=Hit.SurfaceNormal;
+            const FVector Plating=Normal.IsNearlyZero() || Hit.bShield ? HullContact(TargetIndex,Contact,Hit.LocalDirection,Normal) : Contact;
+            auto& Burst=Add(Hit.bBlocked ? EAquilaBurst::Armor : EAquilaBurst::Hull, Plating, Normal);
+            const auto* Twin=C.DuelTwin(Hit.bTargetEnemy);
+            if (Hit.StruckMount!=INDEX_NONE || Twin)
+            {
+                const int32 Mount=Hit.StruckMount!=INDEX_NONE ? Hit.StruckMount : Twin->Mount;
+                const auto Seat=FAquilaTurret{Mount}.MountedPose(Hit.bTargetEnemy);
+                // A shell landing beside a broken barrel should produce a flash on the same scale.
+                // Blend back to the fleet-size hit across the surrounding deck, in fitting coordinates.
+                const double Distance=Seat.InverseTransformPosition(Plating).Size();
+                const double DeckBlend=Hit.StruckMount!=INDEX_NONE ? 0. : FMath::SmoothStep(110.,260.,Distance);
+                Burst.SizeScale=FMath::Lerp(Seat.GetScale3D().X*.45,1.,DeckBlend);
+            }
         }
         if (Hit.bDestroyed) Add(EAquilaBurst::Destruction, FVector::ZeroVector, FVector::UpVector);
     }
 
+    UpdatePhaseRipples(C, Seconds);
     const FVector Centers[] = {(C.ShipPosition - Origin) * ExteriorScale, (C.EnemyPosition - Origin) * ExteriorScale};
     const FQuat Rotations[] = {ShipRoot->GetRelativeRotation().Quaternion(), EnemyRoot->GetRelativeRotation().Quaternion()};
-    RenderShieldShells(C, Centers, Rotations, bMeshShield);
+    RenderShieldShells(C, Centers, Rotations);
 
-    BurstSprites->ClearInstances();
+    DestructionFlares->ClearInstances();
+    ImpactVolumes->ClearInstances();
     HotFragments->ClearInstances();
+    for (auto& Chips : HullChips) if (Chips) Chips->ClearInstances();
+    RenderCoreFailure(C,Centers,Rotations);
+    RenderCarrierWrecks(C,Origin,true);
     const FQuat Billboard = RootComponent->GetComponentQuat().Inverse() *
         FRotationMatrix::MakeFromXY(Camera->GetRightVector(), Camera->GetUpVector()).ToQuat();
-    auto Flare = [&](FVector Position, double Diameter, float Phase, EAquilaBurst Kind, float Seed, bool bSecondary = false)
+    auto DestructionFlare = [&](FVector Position, double Diameter, float Phase, float Seed, bool bSecondary = false)
     {
-        const int32 Index = BurstSprites->AddInstance(FTransform(Billboard, Position, FVector(Diameter / 100.)));
-        const float Data[] = {Phase, float(Kind) + (bSecondary ? 1.f : 0.f), Seed};
-        BurstSprites->SetCustomData(Index, MakeArrayView(Data));
+        const int32 Index = DestructionFlares->AddInstance(FTransform(Billboard, Position, FVector(Diameter / 100.)));
+        const float Data[] = {Phase, float(EAquilaBurst::Destruction) + (bSecondary ? 1.f : 0.f), Seed};
+        DestructionFlares->SetCustomData(Index, MakeArrayView(Data));
     };
     for (const auto& B : Bursts)
     {
         const int32 I = int32(B.bEnemy);
-        const bool bMeshHit = bMeshShield && B.Kind == EAquilaBurst::Shield;
-        const FVector Normal = Rotations[I].RotateVector(bMeshHit ? B.MeshNormal : B.Normal);
-        const FVector P = Centers[I] + Rotations[I].RotateVector(bMeshHit ? B.MeshPoint : B.Point);
+        const FVector Normal = Rotations[I].RotateVector(B.Normal);
+        const FVector P = Centers[I] + Rotations[I].RotateVector(B.Point);
         const float Phase = B.Age / Lifetime(B.Kind);
         const bool bDeath = B.Kind == EAquilaBurst::Destruction;
         FRandomStream Random(int32(B.Serial * 7919u + uint32(B.Kind) * 397u));
@@ -329,30 +338,62 @@ void AAquilaFlightPawn::RenderCombatVisuals(const FAquilaCampaign& C, const FVec
         if (bDeath)
         {
             // Secondary detonations open along the keel, inside one larger expanding shock front.
-            Flare(P, 3700., Phase, B.Kind, Seed);
+            // The first shock lights the silhouette, then clears so its separating plates stay visible.
+            if (Phase<.42f) DestructionFlare(P, 2300., Phase/.42f, Seed);
             for (int32 K = 0; K < 5; ++K)
             {
                 const float Delay = 0.035f + K * 0.047f;
                 const FVector Offset(-530 + K * 260, Random.FRandRange(-135,135), Random.FRandRange(-50,90));
-                const float Size = Random.FRandRange(750, 1320);
+                const float Size = Random.FRandRange(420, 780);
                 if (Phase > Delay)
-                    Flare(P + Rotations[I].RotateVector(Offset), Size, (Phase - Delay) / (1 - Delay), B.Kind, Seed + K + 1, true);
+                {
+                    const float GasAge=(Phase-Delay)/(1.f-Delay);
+                    if (GasAge<.48f) DestructionFlare(P + Rotations[I].RotateVector(Offset),Size,GasAge/.48f,Seed+K+1,true);
+                    const double Diameter=Size*(.32+.9*(1.-FMath::Exp(-5.*GasAge)));
+                    const int32 Gas=ImpactVolumes->AddInstance(FTransform(Rotations[I],P+Rotations[I].RotateVector(Offset),
+                        FVector(Diameter,Diameter*.87,Diameter*1.1)/100.));
+                    const float Cloud[]={GasAge,float(EAquilaBurst::Hull),Seed+K};
+                    ImpactVolumes->SetCustomData(Gas,MakeArrayView(Cloud));
+                }
             }
         }
-        else
+        else if (B.Kind!=EAquilaBurst::Shield || (B.bContactFlame && B.Age<ShieldFlashSeconds))
         {
-            const double Size = B.Kind == EAquilaBurst::Hull ? 330. : (B.Kind == EAquilaBurst::Armor ? 205. : 225.);
-            Flare(P + Normal * 6, Size, Phase, B.Kind, Seed);
+            const float Life = B.Kind==EAquilaBurst::Shield ? B.Age/ShieldFlashSeconds : Phase;
+            const double Diameter = (B.Kind==EAquilaBurst::Hull ? 155. : B.Kind==EAquilaBurst::Armor ? 104. : 144.) * B.SizeScale;
+            const double Width = Diameter * (.45 + .55 * (1.-FMath::Exp(-9.*Life)));
+            const double Height = Width * (B.Kind==EAquilaBurst::Shield ? .55 : B.Kind==EAquilaBurst::Armor ? .74 : 1.12);
+            const FQuat Face = Rotations[I] * FRotationMatrix::MakeFromZ(B.Normal).ToQuat();
+            const FQuat Orientation = Face * FQuat(FVector::UpVector,Seed);
+            const FVector Center = P + Normal * (Height*(.13+.10*Life));
+            const int32 Index = ImpactVolumes->AddInstance(FTransform(Orientation,Center,FVector(Width,Width,Height)/100.));
+            const float Data[] = {Life,float(B.Kind),Seed};
+            ImpactVolumes->SetCustomData(Index,MakeArrayView(Data));
         }
         if (B.Kind == EAquilaBurst::Shield) continue;
         const int32 Pieces = bDeath ? 36 : (B.Kind == EAquilaBurst::Hull ? 9 : 5);
         for (int32 K = 0; K < Pieces; ++K)
         {
             const FVector Dir = bDeath ? Random.VRand() : (Normal * 1.25 + Random.VRand()).GetSafeNormal();
-            const double Speed = Random.FRandRange(0.48f, 1.f) * (bDeath ? 1150 : 420);
-            const double Span = (bDeath ? 90. : 36.) * (1 - Phase) * Random.FRandRange(0.5f, 1.f);
+            const double Speed = Random.FRandRange(0.48f, 1.f) * (bDeath ? 1150 : 420) * B.SizeScale;
+            const double Span = (bDeath ? 90. : 36.) * (1 - Phase) * Random.FRandRange(0.5f, 1.f) * B.SizeScale;
             const FVector Travel = Dir * (Speed * B.Age * (1 - 0.35 * Phase));
             HotFragments->AddInstance(FTransform(Dir.Rotation(), P + Travel, FVector(Span, Span * 0.12, Span * 0.12) / 100.));
+        }
+        if (B.Kind==EAquilaBurst::Hull && HullChips[I])
+        {
+            const auto Bounds=HullChips[I]->GetStaticMesh()->GetBounds();
+            for (int32 K=0; K<3; ++K)
+            {
+                const FVector Dir=(Normal*1.1 + Random.VRand()).GetSafeNormal();
+                const double Radius=Random.FRandRange(3.5f,6.5f)*B.SizeScale;
+                const double Scale=Radius/FMath::Max(1.,Bounds.SphereRadius)*(1.-FMath::SmoothStep(.72,1.,double(Phase)));
+                const FVector Center=P+Dir*(Radius+B.Age*B.SizeScale*Random.FRandRange(100.f,190.f));
+                const FVector Axis=Random.VRand();
+                const FQuat Spin(Axis,K*2.1 + B.Age*Random.FRandRange(6.f,11.f));
+                // The authored chip has a mount-relative origin. Spin it about its own metal center.
+                HullChips[I]->AddInstance(FTransform(Spin,Center-Spin.RotateVector(Bounds.Origin)*Scale,FVector(Scale)));
+            }
         }
     }
 }

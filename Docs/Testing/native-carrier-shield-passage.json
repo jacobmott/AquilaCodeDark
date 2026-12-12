@@ -1,0 +1,95 @@
+{
+  "round": 347,
+  "verified_utc": "2026-12-10T08:10:27.690242+00:00",
+  "engine": "Unreal 5.8.4, packaged Windows Development",
+  "game": {
+    "path": ".runtime/carrier-phase-passage-r347/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "bytes": 333404672,
+    "sha256": "23ef1a6d657189665158a52c0e3157c519700d3b437cd5696def5217e7956b82"
+  },
+  "source_shader": {
+    "path": "native/Aquila/Shaders/ShieldPassage.ush",
+    "bytes": 1037,
+    "sha256": "dc04bc1b6200afa5e7a1c4b8526a312186a258cde6c891c47de60958a8c12ef3"
+  },
+  "package_log": ".runtime/carrier-phase-passage-r347/package.log",
+  "passage": {
+    "duration_seconds": 0.42,
+    "surface": "First inward crossing of the chosen visible shell on a powered target",
+    "event": "Cosmetic only. Phase flight, interception, charge, tallies and the later armor or barrel strike retain their original rules.",
+    "shapes": "Normal duel footage uses the fitted oval. Both carriers also passed a cooked hull triangle and shader-state check.",
+    "preview": "Fitting-range phase passage and payload controls covered by editor tests."
+  },
+  "ships": {
+    "delta": {
+      "entry_s": 6.1833,
+      "barrel_s": 7.0667,
+      "shield_charge_after": 100,
+      "entry_to_barrel_display_units": 621.19,
+      "clip": ".runtime/carrier-phase-passage-r347/verify-passage/20261210T080926403712Z/delta-shield-passage.mp4",
+      "clip_sha256": "595110ca7176d95c8c47da551eac5c4d0a3b0e166f8c9adb16655050105e8906",
+      "pixels": {
+        "cyan_pixels": 655,
+        "control": "delta-control-028.png",
+        "lit": "delta-028.png",
+        "frames": 95
+      },
+      "same_round_continues": true
+    },
+    "glacier": {
+      "entry_s": 6.5167,
+      "barrel_s": 7.3167,
+      "shield_charge_after": 100,
+      "entry_to_barrel_display_units": 553.06,
+      "clip": ".runtime/carrier-phase-passage-r347/verify-passage/20261210T080926403712Z/glacier-shield-passage.mp4",
+      "clip_sha256": "638891c9e8018fbad30f411757241057e6dcbb39446375fa756c90da06298817",
+      "pixels": {
+        "cyan_pixels": 1360,
+        "control": "glacier-control-028.png",
+        "lit": "glacier-028.png",
+        "frames": 90
+      },
+      "same_round_continues": true
+    }
+  },
+  "capture": {
+    "real_simulated_fps": 60,
+    "clip_fps": 30,
+    "viewport": [
+      1280,
+      720
+    ],
+    "controls": "Same frozen scene and camera with only the passage ring hidden.",
+    "report": ".runtime/carrier-phase-passage-r347/verify-passage/20261210T080926403712Z/report/index.json"
+  },
+  "editor": {
+    "passed": 17,
+    "report": ".runtime/carrier-phase-passage-r347/editor/20261210T080818048755Z/report/index.json"
+  },
+  "direct_launch_and_replay": {
+    "DeltaTree": ".runtime/carrier-phase-passage-r347/verify-turret-duel/20261210T081001419785Z/report/index.json",
+    "GlacierTongue": ".runtime/carrier-phase-passage-r347/verify-turret-duel/20261210T080952860210Z/report/index.json"
+  },
+  "shortcut": ".runtime/carrier-phase-passage-r347/shortcut.json",
+  "journals": {
+    "revision": 151681,
+    "parent": 151680,
+    "matched": true,
+    "isolated_writes": 0,
+    "before": ".runtime/carrier-phase-passage-r347/verify-passage/20261210T080926403712Z/journals-before.json",
+    "after": ".runtime/carrier-phase-passage-r347/verify-passage/20261210T080926403712Z/journals-after.json"
+  },
+  "player_window": {
+    "utc": "20261210T081215046636Z",
+    "checked_utc": "2026-12-10T08:12:21.9664673Z",
+    "ship": "Glacier Tongue",
+    "pid": 28652,
+    "windows": 1,
+    "responding": true,
+    "input_sent": false,
+    "frame_shield_passage": true,
+    "journals_match": true,
+    "isolated_writes": 0,
+    "receipt": ".runtime/carrier-phase-passage-r347/play/20261210T081215046636Z/launch.json"
+  }
+}

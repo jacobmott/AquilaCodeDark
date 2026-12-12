@@ -1,0 +1,16 @@
+{
+  "round": 322,
+  "local_date": "2026-12-08",
+  "status": "recommendation",
+  "reviewed_evidence": "Docs/Testing/native-carrier-energy-firing.json",
+  "reviewed_approval": "Docs/Testing/native-carrier-energy-firing-feedback.json",
+  "source_clips": {
+    "duel": { "seconds_reviewed": [3.2] },
+    "fleet": { "seconds_reviewed": [2.4, 4.1, 5.3] }
+  },
+  "observation": "During the full volley, overlapping blue shield flashes cover both bows. The two-gun exchange leaves more space between shots.",
+  "existing_effects": "The game already draws a shield ripple, gold armor deflection sparks and orange heat and fragments on a struck hull plate.",
+  "recommendation": "Review and tune these three impact cues on both carriers, starting with the overlapping shield flashes.",
+  "acceptance_check": "Watch one impact of each kind, then a full volley at normal speed from the same exterior angle. Identify what took the hit without reading the combat panel.",
+  "evidence_scope": "Reviewed existing Windows footage and the current impact renderer. The proposed work covers visual feedback only."
+}

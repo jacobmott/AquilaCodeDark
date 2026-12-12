@@ -6,7 +6,7 @@
 namespace
 {
 constexpr double BoardingSeconds=12., SampleSeconds=4., TurnSeconds=4.;
-constexpr double SurveyRange=480., ClimbStart=105.;
+const FVector CabinFloor(0.,66.,15.12); // Metres, above the broadest part of the fuselage.
 }
 
 FTransform AAquilaBoardingBay::SurveyBoardingPoint() const
@@ -108,13 +108,13 @@ void AAquilaBoardingBay::FlySurveyCourse(double Seconds)
 
 FVector AAquilaBoardingBay::SurveySeatPosition() const
 {
-    return ShuttleFrame->GetComponentTransform().TransformPosition(FVector(0,8800,1480));
+    return ShuttleFrame->GetComponentTransform().TransformPosition((CabinFloor+FVector(0,0,1.48))*100.);
 }
 
 void AAquilaBoardingBay::PassengerCamera(FMinimalViewInfo& View,const FRotator& Look) const
 {
     View.Location=SurveySeatPosition();
-    View.Rotation=FRotator(Look.Pitch,CraftYaw+90.+Look.Yaw,0.);
+    View.Rotation=Look;
     View.FOV=78.;
 }
 
@@ -144,22 +144,24 @@ FString AAquilaBoardingBay::SurveyHint(FVector WalkerLocation,bool bSeated) cons
 
 void AAquilaBoardingBay::BuildSurveyFittings()
 {
-    // A low window seat fits inside the tested 16 m height of the original shuttle.
+    // Mount the observation cabin above the hull crown. Only the slim corner posts cross eye height.
     auto SeatPart=[&](FVector At,FVector Size,EFinish Finish)
-    { Part(At,Size,Finish,false,FRotator::ZeroRotator,BoxShape,ShuttleFrame); };
-    SeatPart({0,87.8,15.91},{6.3,5.65,.18},Rib);
-    SeatPart({0,88.0,13.62},{6.2,5.9,.25},Rib);
-    SeatPart({0,90.67,13.80},{6.24,.31,.38},GatePlate);
-    SeatPart({0,90.48,13.91},{5.80,.07,.07},Ice);
+    { Part(CabinFloor+At,Size,Finish,false,FRotator::ZeroRotator,BoxShape,ShuttleFrame); };
+    SeatPart({0,0,-.50},{6.,5.65,.92},GatePlate);
+    SeatPart({0,-.20,2.72},{6.3,5.65,.16},Rib);
+    SeatPart({0,0,0},{6.2,5.9,.25},Rib);
+    SeatPart({0,2.67,.18},{6.24,.31,.38},GatePlate);
+    SeatPart({0,2.48,.29},{5.80,.07,.07},Ice);
     for (double Side : {-1.,1.})
     {
-        SeatPart({Side*3.,88.0,13.92},{.24,5.6,.55},GatePlate);
-        SeatPart({Side*3.,88.0,15.73},{.25,5.65,.30},Rib);
-        for (double Along : {85.2,90.48})
-            SeatPart({Side*2.95,Along,14.83},{.21,.24,2.12},Rib);
+        SeatPart({Side*3.,0,.30},{.24,5.6,.55},GatePlate);
+        SeatPart({Side*3.,0,2.62},{.20,5.65,.14},Rib);
+        for (double Along : {-2.80,2.48})
+            SeatPart({Side*2.95,Along,1.39},{.17,.18,2.60},Rib);
     }
-    SeatPart({0,85.9,14.18},{1.55,1.35,.24},Rib);
-    SeatPart({0,85.2,14.66},{1.55,.23,1.12},GatePlate);
+    // The backless seat and pedestal sit directly beneath the passenger, clear of the windows.
+    SeatPart({0,0,.19},{.82,.70,.18},GatePlate);
+    SeatPart({0,0,.37},{1.34,1.05,.18},Rib);
 
     const FVector Pad=SurveyBoardingPoint().GetLocation()/100.;
     for (double Side : {-1.,1.})

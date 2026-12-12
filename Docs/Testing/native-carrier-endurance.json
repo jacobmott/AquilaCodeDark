@@ -1,0 +1,148 @@
+{
+  "round": 373,
+  "verified_utc": "2026-12-11T05:12:54.855336+00:00",
+  "scope": "Regular moving Windows carrier simulator, normal speed, 60 fitted turrets per ship. Campaign acquisition and persistent sector wear remain open.",
+  "pace": {
+    "before_seconds": 34.97,
+    "after_seconds": 120.33,
+    "first_impact_seconds": 4.33,
+    "first_structural_damage_seconds": 19.77,
+    "without_delta_upgrades_seconds": 70.07,
+    "previous_impacts": 1000,
+    "current_impacts": 4644,
+    "winner": "Glacier Tongue",
+    "surviving_hull": 97.71,
+    "before": ".runtime/carrier-endurance-r373/baseline/report/index.json",
+    "after": ".runtime/carrier-endurance-r373/suite/20261211T050955836853Z/report/index.json"
+  },
+  "protection": {
+    "belt": {
+      "delta": "port",
+      "glacier": "starboard",
+      "reinforcement_capacity": 140
+    },
+    "base_plate": {
+      "bow": 95,
+      "stern": 55,
+      "port": 80,
+      "starboard": 80
+    },
+    "recharge": {
+      "pulse": 20,
+      "under_pressure_per_second": 1.25,
+      "quiet_after_seconds": 4,
+      "quiet_per_second": 3
+    },
+    "delta": {
+      "pulses": 7,
+      "presentations": 4,
+      "best_alignment": 1.0,
+      "hits_on_presented_plate": 563
+    },
+    "glacier": {
+      "pulses": 7,
+      "presentations": 3,
+      "best_alignment": 1.0,
+      "hits_on_presented_plate": 204
+    }
+  },
+  "conversation": {
+    "start_seconds": 37.02,
+    "end_seconds": 67.47,
+    "impacts": 1110,
+    "delta_hull": 83.78,
+    "glacier_hull": 99.58,
+    "replies": [
+      "Conversation reply 1 | Delta | 37.05 to 40.95 | recording 3.75 s | I'm here, Captain. You've got my full attention.",
+      "Conversation reply 2 | Delta | 42.49 to 47.43 | recording 4.79 s | My own hull was blocking my guns. I turned to give them a view.",
+      "Conversation reply 3 | Delta | 48.97 to 51.76 | recording 2.63 s | I'm glad it's you out there, Captain.",
+      "Conversation reply 4 | Glacier | 53.30 to 56.71 | recording 3.26 s | I'm listening, Captain. What are you thinking?",
+      "Conversation reply 5 | Glacier | 58.24 to 62.62 | recording 4.22 s | They hit my hull there. I turned the damaged side away.",
+      "Conversation reply 6 | Glacier | 64.14 to 67.47 | recording 3.18 s | Then stay a while. I like the company."
+    ],
+    "frame": ".runtime/carrier-endurance-r373/talk/20261211T051048322870Z/frames/intercom.png",
+    "proof": "Slate intercom buttons, regular game ticks, stereo cast PCM at 44100 Hz and a playing audio component. Six answers ran to completion."
+  },
+  "checks": {
+    "suite": {
+      "passed": 22,
+      "report": ".runtime/carrier-endurance-r373/suite/20261211T050955836853Z/report/index.json",
+      "journals_before": ".runtime/carrier-endurance-r373/suite/20261211T050955836853Z/journals-before.json",
+      "journals_after": ".runtime/carrier-endurance-r373/suite/20261211T050955836853Z/journals-after.json"
+    },
+    "talk": {
+      "passed": 1,
+      "report": ".runtime/carrier-endurance-r373/talk/20261211T051048322870Z/report/index.json",
+      "journals_before": ".runtime/carrier-endurance-r373/talk/20261211T051048322870Z/journals-before.json",
+      "journals_after": ".runtime/carrier-endurance-r373/talk/20261211T051048322870Z/journals-after.json"
+    },
+    "fit": {
+      "passed": 1,
+      "report": ".runtime/carrier-endurance-r373/fit/20261211T051123458344Z/report/index.json",
+      "journals_before": ".runtime/carrier-endurance-r373/fit/20261211T051123458344Z/journals-before.json",
+      "journals_after": ".runtime/carrier-endurance-r373/fit/20261211T051123458344Z/journals-after.json"
+    },
+    "helm": {
+      "passed": 1,
+      "report": ".runtime/carrier-endurance-r373/helm/20261211T051059179207Z/report/index.json",
+      "journals_before": ".runtime/carrier-endurance-r373/helm/20261211T051059179207Z/journals-before.json",
+      "journals_after": ".runtime/carrier-endurance-r373/helm/20261211T051059179207Z/journals-after.json"
+    },
+    "fixed": {
+      "passed": 1,
+      "report": ".runtime/carrier-endurance-r373/fixed/20261211T051131942798Z/report/index.json",
+      "journals_before": ".runtime/carrier-endurance-r373/fixed/20261211T051131942798Z/journals-before.json",
+      "journals_after": ".runtime/carrier-endurance-r373/fixed/20261211T051131942798Z/journals-after.json"
+    },
+    "barrels": {
+      "passed": 1,
+      "report": ".runtime/carrier-endurance-r373/barrels/20261211T051140514837Z/report/index.json",
+      "journals_before": ".runtime/carrier-endurance-r373/barrels/20261211T051140514837Z/journals-before.json",
+      "journals_after": ".runtime/carrier-endurance-r373/barrels/20261211T051140514837Z/journals-after.json"
+    },
+    "intercom": {
+      "passed": 1,
+      "report": ".runtime/carrier-endurance-r373/intercom/20261211T051048323171Z/report/index.json",
+      "journals_before": ".runtime/carrier-endurance-r373/intercom/20261211T051048323171Z/journals-before.json",
+      "journals_after": ".runtime/carrier-endurance-r373/intercom/20261211T051048323171Z/journals-after.json"
+    }
+  },
+  "package": {
+    "executable": ".runtime/carrier-endurance-r373/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "e18a2329bfc780e3ebc891ee3912d2969f7cb50ab25072b9618c4c0c59f5db37"
+  },
+  "playtest": {
+    "opened_utc": "2026-12-11T05:12:38.3294430Z",
+    "pid": 33000,
+    "title": "Aquila (64-bit Development PCD3D_SM5) ",
+    "executable": ".runtime/carrier-endurance-r373/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "mode": "Simulator",
+    "launch": "Aquila Combat Simulator desktop shortcut",
+    "duel_started": true,
+    "visible_responsive_windows": 1,
+    "input_sent": false,
+    "report_url": "http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc",
+    "log": ".runtime/carrier-endurance-r373/simulator-player/User/Saved/Logs/Aquila.log"
+  },
+  "journals": {
+    "live_count": 151681,
+    "live_inventory": "1ac8f2ed95baab6e94035c163d63a423fb7ff197d0a8a9fda8d8baa6cb4eca6d",
+    "revision": 151681,
+    "parent": 151680,
+    "linked": true,
+    "tip_sha256": "f52f3ea0d9bfa957aced3415d6ce677b495ef598fa7d1020f39c4414882e303b",
+    "parent_sha256": "8dc85d4ba7e4d4adc0a19fd2e11c2d22a8ada62a42d7d6cdae5258490e9bf43f",
+    "phase": 6,
+    "helm": 0,
+    "desktop": {
+      "5369BBDE-4C9D-A499-0D35-51AFD0E018CA.json": "a1bb38ddd7e8948b47986afcb015173507c38ffa5873bcd79e8d934ea9d88086",
+      "8001696F-4678-2C18-B686-7FA40DEAA7D3.json": "039adf91378defa8403c722ffd2260b3d82351448a26c2314557e83d52fa872b",
+      "AC55FDEC-47AC-AEB5-78F6-8B998E45A5C3.json": "a9ba65631bc184c83269f33c41bd4e84562158e87e7b2bff0a40fbf8b06d16cc"
+    }
+  },
+  "desktop_shortcuts": [
+    "Aquila Combat Simulator",
+    "Aquila Turret Power Test",
+    "Aquila Turret Duel"
+  ]
+}

@@ -1,0 +1,851 @@
+{
+  "round": 323,
+  "local_date": "2026-12-08",
+  "owner_reply": "I think the guns need more explosion when they shoot at the gun barrel. They need more like recoil. The shields don't need to be as bright when they're getting hit, but the point where they get hit, there needs to be more like fire explosion.",
+  "decision": {
+    "question": "aquila-direction-r322-impact-pass",
+    "choice": "tune",
+    "receipt": {
+      "path": "reports/game-direction/inbox/20261209T034150Z.json",
+      "sha256": "29bafbe9a21d9467ae18abccc1c672ce3fb40482d8db2a8d429d7d182c3caeac",
+      "bytes": 602
+    }
+  },
+  "scope": "Muzzle blast, recoil, quieter shields and fire at each real contact on Delta Tree and Glacier Tongue. Local art and game verification. Owner has not yet reviewed round 323.",
+  "effects": {
+    "units": "Mounted mesh units and simulation seconds. Stroke is travel along the firing axis. Hinge and swivel stay fixed.",
+    "recoil": {
+      "twin": {
+        "peak": 16,
+        "return_seconds": 0.26,
+        "muzzle_seconds": 0.15
+      },
+      "kinetic": {
+        "peak": 27,
+        "return_seconds": 0.52,
+        "muzzle_seconds": 0.25
+      },
+      "plasma": {
+        "peak": 13,
+        "return_seconds": 0.42,
+        "muzzle_seconds": 0.25
+      },
+      "pulse": {
+        "peak": 12,
+        "return_seconds": 0.24,
+        "muzzle_seconds": 0.15
+      }
+    },
+    "measured_maxima_at_24_fps": {
+      "delta": {
+        "twin": 14.89,
+        "kinetic": 25.71,
+        "plasma": 12.78,
+        "pulse": 11.67
+      },
+      "glacier": {
+        "kinetic": 25.71,
+        "twin": 14.89,
+        "pulse": 11.67,
+        "plasma": 12.78
+      }
+    },
+    "shield_fire_seconds": 0.408,
+    "heat_mark_seconds": 0.78,
+    "shield": "Both hull-following shield and optional oval have local fire and a smaller blue ripple. Near-simultaneous strikes at the same spot share the fire bloom.",
+    "armor": "Gold spark and outgoing fragments after a blocked shot.",
+    "hull": "Orange flash, fragments and local cooling plate after penetrating damage.",
+    "color": "Caster retains violet, repeater retains mint, and twins alternate barrels. Tracers launch from each real shot."
+  },
+  "art": {
+    "original_textured_triangle_and_uv_comparison": {
+      "delta-tree": {
+        "HeadPlasmaCaster": 884,
+        "HeadPulseRepeater": 910
+      },
+      "glacier-tongue": {
+        "HeadPlasmaCaster": 884,
+        "HeadPulseRepeater": 910
+      }
+    },
+    "split_faces": {
+      "caster": {
+        "fixed": 682,
+        "slide": 202
+      },
+      "repeater": {
+        "fixed": 658,
+        "slide": 252
+      }
+    },
+    "native_receipts": [
+      {
+        "path": "Assets/ShipConcepts/carrier-impacts-r323/delta-tree/unreal-parts.json",
+        "sha256": "b1b284e7c840a8fdb10981961ee9ae35fa4c85a99f60700f7ef361a57362aead",
+        "bytes": 1273
+      },
+      {
+        "path": "Assets/ShipConcepts/carrier-impacts-r323/glacier-tongue/unreal-parts.json",
+        "sha256": "0e721bb09cfe7eb30d8adb810ca191a51bba939500989d68f8163e5a15fbab54",
+        "bytes": 1305
+      }
+    ]
+  },
+  "windows": {
+    "impacts": {
+      "path": ".runtime/carrier-impacts-r323/verify-impacts/20261209T035832658867Z",
+      "test": "Aquila.Input.CarrierVolley.Impacts",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "frames": 272,
+      "measurements": [
+        "Impact delta-shield | frame 9 | pixel 724.2 423.7 | shield 100.0000 to 99.6500 | hull 100.0000 to 100.0000",
+        "Impact delta-armor | frame 9 | pixel 720.0 405.0 | shield 0.0000 to 0.0000 | hull 100.0000 to 100.0000",
+        "Impact delta-hull | frame 9 | pixel 720.0 405.0 | shield 0.0000 to 0.0000 | hull 100.0000 to 99.6500",
+        "Impact glacier-shield | frame 9 | pixel 747.6 427.5 | shield 100.0000 to 99.6500 | hull 100.0000 to 100.0000",
+        "Impact glacier-armor | frame 9 | pixel 720.0 405.0 | shield 0.0000 to 0.0000 | hull 100.0000 to 100.0000",
+        "Impact glacier-hull | frame 9 | pixel 720.0 405.0 | shield 0.0000 to 0.0000 | hull 100.0000 to 99.6500",
+        "Impact delta-oval | frame 9 | pixel 720.0 405.0 | shield 100.0000 to 99.6500 | hull 100.0000 to 100.0000",
+        "Impact glacier-oval | frame 9 | pixel 720.0 405.0 | shield 100.0000 to 99.6500 | hull 100.0000 to 100.0000"
+      ],
+      "report": {
+        "path": ".runtime/carrier-impacts-r323/verify-impacts/20261209T035832658867Z/report/index.json",
+        "sha256": "e656ed367466d28ec11b28bc340a0b030b17b499285e3dfc5ec69637c26eb6ca",
+        "bytes": 3974
+      }
+    },
+    "volley": {
+      "path": ".runtime/carrier-impacts-r323/verify-volley/20261209T035921474567Z",
+      "test": "Aquila.Input.CarrierVolley.BothShips",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "frames": 441,
+      "measurements": [
+        "Volley delta-twin | frames 36 | peak stroke 14.89 | flashes 1 1 | shield hits 0 0",
+        "Volley glacier-kinetic | frames 40 | peak stroke 25.71 | flashes 1 0 | shield hits 0 0",
+        "Volley delta-kinetic | frames 40 | peak stroke 25.71 | flashes 1 0 | shield hits 0 0",
+        "Volley glacier-twin | frames 36 | peak stroke 14.89 | flashes 1 1 | shield hits 0 0",
+        "Volley crossfire | frames 151 | peak stroke 0.00 | flashes 0 0 | shield hits 1 1",
+        "Volley fleet | frames 138 | peak stroke 0.00 | flashes 0 0 | shield hits 1 1"
+      ],
+      "report": {
+        "path": ".runtime/carrier-impacts-r323/verify-volley/20261209T035921474567Z/report/index.json",
+        "sha256": "e111cb6257117bb2f33de33a03441b9eb2774ad59ab3052a51a722f0cbf1d225",
+        "bytes": 3126
+      }
+    },
+    "energy": {
+      "path": ".runtime/carrier-impacts-r323/verify-energy/20261209T040023604407Z",
+      "test": "Aquila.Input.CarrierVolley.Energy",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "frames": 598,
+      "measurements": [
+        "Energy delta-plasma | emitters 1 | discharges 2 | glowing frames 9",
+        "Volley delta-plasma | frames 52 | peak stroke 12.78 | flashes 0 0 | shield hits 0 1",
+        "Energy glacier-pulse | emitters 3 | discharges 4 | glowing frames 12",
+        "Volley glacier-pulse | frames 52 | peak stroke 11.67 | flashes 0 0 | shield hits 0 1",
+        "Energy delta-pulse | emitters 3 | discharges 4 | glowing frames 12",
+        "Volley delta-pulse | frames 52 | peak stroke 11.67 | flashes 0 0 | shield hits 1 0",
+        "Energy glacier-plasma | emitters 1 | discharges 2 | glowing frames 9",
+        "Volley glacier-plasma | frames 52 | peak stroke 12.78 | flashes 0 0 | shield hits 1 0",
+        "Volley energy-duel | frames 252 | peak stroke 0.00 | flashes 0 0 | shield hits 1 1",
+        "Volley energy-fleet | frames 138 | peak stroke 0.00 | flashes 0 0 | shield hits 1 1"
+      ],
+      "report": {
+        "path": ".runtime/carrier-impacts-r323/verify-energy/20261209T040023604407Z/report/index.json",
+        "sha256": "82d92ddc1b590ee5870b82f800b5d79e2821f3b0b514745708141e12ff6a5d37",
+        "bytes": 4416
+      }
+    },
+    "combat": {
+      "path": ".runtime/carrier-impacts-r323/verify-combat/20261209T040143428725Z",
+      "test": "Aquila.Input.DuelBridge.Window",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "frames": 6,
+      "measurements": [],
+      "report": {
+        "path": ".runtime/carrier-impacts-r323/verify-combat/20261209T040143428725Z/report/index.json",
+        "sha256": "1d9e59e19cf101cefb6ae97ee50b6aa1869dd5fcbbd6021392497dea207bd378",
+        "bytes": 41864
+      }
+    }
+  },
+  "editor_combat": {
+    "path": ".runtime/carrier-impacts-r323/rules-editor",
+    "passed": [
+      "Aquila.Combat.BothShipLoadouts",
+      "Aquila.Combat.CarrierBarrelShots",
+      "Aquila.Combat.CarrierEnergyShots",
+      "Aquila.Combat.CarrierHatchCycle",
+      "Aquila.Combat.FittedShieldGeometry",
+      "Aquila.Combat.FittingPreview",
+      "Aquila.Combat.FrameRateAndHold",
+      "Aquila.Combat.ImpactSurfacesAndDestruction",
+      "Aquila.Combat.InterceptionAfterDestruction",
+      "Aquila.Combat.LiveFitting",
+      "Aquila.Combat.MountInventoryAndInterception",
+      "Aquila.Combat.PhaseRounds",
+      "Aquila.Combat.ReserveCapacitor",
+      "Aquila.Combat.SwitchWithRoundsInFlight",
+      "Aquila.Combat.TravelAndArmor"
+    ],
+    "errors": 0,
+    "warnings": 0
+  },
+  "playback": {
+    "fps": 24,
+    "fixed_steps_per_frame": 5,
+    "simulation_hz": 120,
+    "speed": 1,
+    "dimensions": [
+      1440,
+      810
+    ],
+    "audio": false,
+    "contact_takes": "One normal fitted kinetic cannon against the specified carrier. First real hit replayed from a fixed view per take. Direct shield, armor and hull footage in each close-up film; optional oval tested separately.",
+    "fleet": "Full standard batteries, sixty per ship, identical simulation timestamps. Top and bottom panels cropped to the same region."
+  },
+  "visual_measurements": {
+    "fleet": {
+      "method": "At each bow count pixels turning bright blue relative to the same frame 4 idle view. Mean across synchronized frames 83 through 130 at 24 fps. RGB thresholds: green above red by 12, blue above red by 22, blue at least 150, green above idle by 24.",
+      "bows": {
+        "left": {
+          "rectangle": [
+            300,
+            362,
+            492,
+            515
+          ],
+          "before": 10315.21,
+          "after": 624.19,
+          "reduction_percent": 93.9
+        },
+        "right": {
+          "rectangle": [
+            920,
+            307,
+            1056,
+            425
+          ],
+          "before": 4458.33,
+          "after": 309.48,
+          "reduction_percent": 93.1
+        }
+      }
+    },
+    "contacts": {
+      "method": "Warm pixels within 105 pixels of the projected real contact. Red exceeds green by 18 and blue by 32, red exceeds 115, and red minus blue increases by 24 over the same view four frames before the strike.",
+      "captures": {
+        "delta-shield": {
+          "frame": 9,
+          "center": [
+            724,
+            424
+          ],
+          "shield": [
+            100.0,
+            99.65
+          ],
+          "hull": [
+            100.0,
+            100.0
+          ],
+          "peak_warm_pixels": 12742,
+          "peak_warm_frame": 15,
+          "last_warm_pixels": 0
+        },
+        "delta-armor": {
+          "frame": 9,
+          "center": [
+            720,
+            405
+          ],
+          "shield": [
+            0.0,
+            0.0
+          ],
+          "hull": [
+            100.0,
+            100.0
+          ],
+          "peak_warm_pixels": 703,
+          "peak_warm_frame": 15,
+          "last_warm_pixels": 0
+        },
+        "delta-hull": {
+          "frame": 9,
+          "center": [
+            720,
+            405
+          ],
+          "shield": [
+            0.0,
+            0.0
+          ],
+          "hull": [
+            100.0,
+            99.65
+          ],
+          "peak_warm_pixels": 12514,
+          "peak_warm_frame": 15,
+          "last_warm_pixels": 0
+        },
+        "glacier-shield": {
+          "frame": 9,
+          "center": [
+            748,
+            428
+          ],
+          "shield": [
+            100.0,
+            99.65
+          ],
+          "hull": [
+            100.0,
+            100.0
+          ],
+          "peak_warm_pixels": 35102,
+          "peak_warm_frame": 15,
+          "last_warm_pixels": 0
+        },
+        "glacier-armor": {
+          "frame": 9,
+          "center": [
+            720,
+            405
+          ],
+          "shield": [
+            0.0,
+            0.0
+          ],
+          "hull": [
+            100.0,
+            100.0
+          ],
+          "peak_warm_pixels": 3244,
+          "peak_warm_frame": 12,
+          "last_warm_pixels": 0
+        },
+        "glacier-hull": {
+          "frame": 9,
+          "center": [
+            720,
+            405
+          ],
+          "shield": [
+            0.0,
+            0.0
+          ],
+          "hull": [
+            100.0,
+            99.65
+          ],
+          "peak_warm_pixels": 23551,
+          "peak_warm_frame": 16,
+          "last_warm_pixels": 0
+        },
+        "delta-oval": {
+          "frame": 9,
+          "center": [
+            720,
+            405
+          ],
+          "shield": [
+            100.0,
+            99.65
+          ],
+          "hull": [
+            100.0,
+            100.0
+          ],
+          "peak_warm_pixels": 34938,
+          "peak_warm_frame": 15,
+          "last_warm_pixels": 0
+        },
+        "glacier-oval": {
+          "frame": 9,
+          "center": [
+            720,
+            405
+          ],
+          "shield": [
+            100.0,
+            99.65
+          ],
+          "hull": [
+            100.0,
+            100.0
+          ],
+          "peak_warm_pixels": 35293,
+          "peak_warm_frame": 15,
+          "last_warm_pixels": 0
+        }
+      }
+    }
+  },
+  "footage": {
+    "delta-guns": {
+      "path": "Assets/ShipConcepts/carrier-impacts-r323/normal-speed/r323-delta-guns.mp4",
+      "report_file": "r323-delta-guns.mp4",
+      "sha256": "858adc6c4bab77f2c94faab9b0dc130829c2802d3d5a2e8f121b3004dbba0ca5",
+      "bytes": 1012296,
+      "video": {
+        "width": 1440,
+        "height": 810,
+        "avg_frame_rate": "24/1",
+        "duration": "7.500000",
+        "nb_read_frames": "180"
+      },
+      "source_takes": [
+        {
+          "take": "delta-twin",
+          "captured": 36,
+          "frames": 36,
+          "first": "delta-twin-000.png",
+          "last": "delta-twin-035.png",
+          "first_sha256": "e1428b20a7111e150b33e846a0062fa3fce0ba913bab608e9d324ca7434f23ac",
+          "last_sha256": "7c57291bc38580856271b5aee85202641abd3092591de8921fe852e5665fbc5f"
+        },
+        {
+          "take": "delta-kinetic",
+          "captured": 40,
+          "frames": 40,
+          "first": "delta-kinetic-000.png",
+          "last": "delta-kinetic-039.png",
+          "first_sha256": "a8f2821ed0c3c1e385ee510307ed271cf7b915b1b36120daf7afaae25c5d2b16",
+          "last_sha256": "f305b087edcb8c9cede072ed6db0e0f8eedec144ec9155d4fbea02f978693e46"
+        },
+        {
+          "take": "delta-plasma",
+          "captured": 52,
+          "frames": 52,
+          "first": "delta-plasma-000.png",
+          "last": "delta-plasma-051.png",
+          "first_sha256": "03b8ee5f34421c63de4c0e29abd83b821f4d3fdc048def702f6783211a34d14a",
+          "last_sha256": "c2ee587d6292eab65435447b31a112fb3bddca1d6e09b0c2f8ba0ebe2d261d07"
+        },
+        {
+          "take": "delta-pulse",
+          "captured": 52,
+          "frames": 52,
+          "first": "delta-pulse-000.png",
+          "last": "delta-pulse-051.png",
+          "first_sha256": "749f589fbf7ca1c7ba027e5d032feb54a6d2c0331d017879c8052dc67b002fa3",
+          "last_sha256": "d3cf1f4828f8a85cc31c5565cfd0424674a026b1ad3b2fef3d5c92a9c422d7bb"
+        }
+      ]
+    },
+    "delta-hits": {
+      "path": "Assets/ShipConcepts/carrier-impacts-r323/normal-speed/r323-delta-hits.mp4",
+      "report_file": "r323-delta-hits.mp4",
+      "sha256": "2bff6f01560fdfe0025b8213a907d6f0a05a8df2be0a4daab91944011228a639",
+      "bytes": 522713,
+      "video": {
+        "width": 1440,
+        "height": 810,
+        "avg_frame_rate": "24/1",
+        "duration": "4.250000",
+        "nb_read_frames": "102"
+      },
+      "source_takes": [
+        {
+          "take": "delta-shield",
+          "captured": 34,
+          "frames": 34,
+          "first": "delta-shield-000.png",
+          "last": "delta-shield-033.png",
+          "first_sha256": "77e7dc563b527d2ba5580f925632e5fa2336a36a84c9c5c7d474bd93144206b9",
+          "last_sha256": "f30c258712301d8ca02451648375167e3dae62582485dcea66fe198ed773fba8"
+        },
+        {
+          "take": "delta-armor",
+          "captured": 34,
+          "frames": 34,
+          "first": "delta-armor-000.png",
+          "last": "delta-armor-033.png",
+          "first_sha256": "f9f0f2726475e4c0ba0c16ebfc8ea0506de23470c34e3916d50b6a33cfda8684",
+          "last_sha256": "15dc8f39019b841afb8555f6a9a94d8cd51bf5044bbd54b67e715d54b638a217"
+        },
+        {
+          "take": "delta-hull",
+          "captured": 34,
+          "frames": 34,
+          "first": "delta-hull-000.png",
+          "last": "delta-hull-033.png",
+          "first_sha256": "fbc487b94f62dbf85e2571162a257e890aa180c45a43839d0fdfc44a713f6d6c",
+          "last_sha256": "45cf298c34bb1321f477773c5375cb62443eefd158a647e66e01bf4b57102f2b"
+        }
+      ]
+    },
+    "glacier-guns": {
+      "path": "Assets/ShipConcepts/carrier-impacts-r323/normal-speed/r323-glacier-guns.mp4",
+      "report_file": "r323-glacier-guns.mp4",
+      "sha256": "b5592542a742c6022e94bb9b4d2c35c77b3f9b084b40a007a9fcf66dfb2a236f",
+      "bytes": 1102432,
+      "video": {
+        "width": 1440,
+        "height": 810,
+        "avg_frame_rate": "24/1",
+        "duration": "7.500000",
+        "nb_read_frames": "180"
+      },
+      "source_takes": [
+        {
+          "take": "glacier-twin",
+          "captured": 36,
+          "frames": 36,
+          "first": "glacier-twin-000.png",
+          "last": "glacier-twin-035.png",
+          "first_sha256": "38876361b35713b6f373e9375b9794b2d36c1837dea6d4b7a843d0a33892351c",
+          "last_sha256": "527b611e6271061024c6aa104b9290f35a742b997b695f00a92098c2aca2e85b"
+        },
+        {
+          "take": "glacier-kinetic",
+          "captured": 40,
+          "frames": 40,
+          "first": "glacier-kinetic-000.png",
+          "last": "glacier-kinetic-039.png",
+          "first_sha256": "c95722c6ff22837af49983eae1d3f3c86bcc67f691b2559bffec82fc8ead8d19",
+          "last_sha256": "6e983434823214c5a751da968c15f9159a7cfe0a52af243fb14927592e0ae6af"
+        },
+        {
+          "take": "glacier-plasma",
+          "captured": 52,
+          "frames": 52,
+          "first": "glacier-plasma-000.png",
+          "last": "glacier-plasma-051.png",
+          "first_sha256": "2d4dc28af4b695a02233e7f76c32ed8bba47180b6157e5548e36ffd42db8ccca",
+          "last_sha256": "a1bc66421fb2fb921e1b12859c239f5b8ee3f7db25ec275adbcd8c89d44a108e"
+        },
+        {
+          "take": "glacier-pulse",
+          "captured": 52,
+          "frames": 52,
+          "first": "glacier-pulse-000.png",
+          "last": "glacier-pulse-051.png",
+          "first_sha256": "d366ed83f5fa83b5aed04ce346c8caecda48ec4a239441d130e0f02f0953d467",
+          "last_sha256": "e672c106cc21b3f7bb845fb3ba9858489f78151563965bcf19faef58d81bbd86"
+        }
+      ]
+    },
+    "glacier-hits": {
+      "path": "Assets/ShipConcepts/carrier-impacts-r323/normal-speed/r323-glacier-hits.mp4",
+      "report_file": "r323-glacier-hits.mp4",
+      "sha256": "cfc10fabc6044e0c9af13a231c1c3402ac3edab9fc986d1d4dfd0ca5a4ff7c01",
+      "bytes": 573647,
+      "video": {
+        "width": 1440,
+        "height": 810,
+        "avg_frame_rate": "24/1",
+        "duration": "4.250000",
+        "nb_read_frames": "102"
+      },
+      "source_takes": [
+        {
+          "take": "glacier-shield",
+          "captured": 34,
+          "frames": 34,
+          "first": "glacier-shield-000.png",
+          "last": "glacier-shield-033.png",
+          "first_sha256": "29c9678fe6482dc9c81a5b63801f429abf22229d604b2a69b1188495c6f5486c",
+          "last_sha256": "0104da33beb1aaa709b935e9522e7629708ce951ef7bd9c16770f523b3e2fd2e"
+        },
+        {
+          "take": "glacier-armor",
+          "captured": 34,
+          "frames": 34,
+          "first": "glacier-armor-000.png",
+          "last": "glacier-armor-033.png",
+          "first_sha256": "7326d5ac74afaf7360ad95cf6d02ee88978aeb38e05fc9dfef2bfbe9fc056617",
+          "last_sha256": "36bd86589257f18ff4c2a74fc1fae64b6bd8ee956516d88b692f98ffa6aa31bb"
+        },
+        {
+          "take": "glacier-hull",
+          "captured": 34,
+          "frames": 34,
+          "first": "glacier-hull-000.png",
+          "last": "glacier-hull-033.png",
+          "first_sha256": "40204171ad24965755135646afbce4d64241ed12d541a3cbd2ce0f1256ace665",
+          "last_sha256": "0e0912ae62b1e79bce1c4346c21c0556c6737e79145e7145e352ca019cf6584c"
+        }
+      ]
+    },
+    "fleet": {
+      "path": "Assets/ShipConcepts/carrier-impacts-r323/normal-speed/r323-full-volley.mp4",
+      "report_file": "r323-full-volley.mp4",
+      "sha256": "6ddb316d986b2f76b2f685d033dd2c668be688b633e83c1d3eeb59365c6439cf",
+      "bytes": 1875192,
+      "video": {
+        "width": 1440,
+        "height": 810,
+        "avg_frame_rate": "24/1",
+        "duration": "5.750000",
+        "nb_read_frames": "138"
+      },
+      "source_takes": [
+        {
+          "path": "../../../../.runtime/carrier-energy-r320/verify-energy/20261209T030405422364Z/frames/energy-fleet-000.png",
+          "role": "Earlier Windows volley"
+        },
+        {
+          "path": "../../../../.runtime/carrier-impacts-r323/verify-energy/20261209T040023604407Z/frames/energy-fleet-000.png",
+          "role": "Current Windows volley"
+        }
+      ]
+    }
+  },
+  "decoded_pixel_comparison": {
+    "delta-guns": [
+      {
+        "take": "twin",
+        "frame": 9,
+        "mean_absolute_rgb_error": 1.491
+      },
+      {
+        "take": "kinetic",
+        "frame": 45,
+        "mean_absolute_rgb_error": 1.572
+      },
+      {
+        "take": "plasma",
+        "frame": 85,
+        "mean_absolute_rgb_error": 1.356
+      },
+      {
+        "take": "pulse",
+        "frame": 137,
+        "mean_absolute_rgb_error": 1.364
+      }
+    ],
+    "delta-hits": [
+      {
+        "take": "shield",
+        "frame": 12,
+        "mean_absolute_rgb_error": 1.553
+      },
+      {
+        "take": "armor",
+        "frame": 46,
+        "mean_absolute_rgb_error": 1.044
+      },
+      {
+        "take": "hull",
+        "frame": 80,
+        "mean_absolute_rgb_error": 1.066
+      }
+    ],
+    "glacier-guns": [
+      {
+        "take": "twin",
+        "frame": 9,
+        "mean_absolute_rgb_error": 1.587
+      },
+      {
+        "take": "kinetic",
+        "frame": 45,
+        "mean_absolute_rgb_error": 1.591
+      },
+      {
+        "take": "plasma",
+        "frame": 85,
+        "mean_absolute_rgb_error": 1.5
+      },
+      {
+        "take": "pulse",
+        "frame": 137,
+        "mean_absolute_rgb_error": 1.402
+      }
+    ],
+    "glacier-hits": [
+      {
+        "take": "shield",
+        "frame": 12,
+        "mean_absolute_rgb_error": 1.474
+      },
+      {
+        "take": "armor",
+        "frame": 46,
+        "mean_absolute_rgb_error": 1.186
+      },
+      {
+        "take": "hull",
+        "frame": 80,
+        "mean_absolute_rgb_error": 1.248
+      }
+    ],
+    "fleet": [
+      {
+        "frame": 98,
+        "panel": "earlier",
+        "mean_absolute_rgb_error": 1.051
+      },
+      {
+        "frame": 98,
+        "panel": "current",
+        "mean_absolute_rgb_error": 0.918
+      }
+    ]
+  },
+  "production": {
+    "package": {
+      "path": ".runtime/carrier-impacts-r323/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "sha256": "b0cb956d9a8923d06893314cad80df7c32fc0f24d378fa92bfaa835fb2496bb4",
+      "bytes": 333195776
+    },
+    "bootstrap": {
+      "path": ".runtime/carrier-impacts-r323/package/Windows/Aquila.exe",
+      "sha256": "b4ff849eeca265764669f570a56d9f64907a26a48319e6dbf72e2856427aade9",
+      "bytes": 171520
+    },
+    "game_content": {
+      "path": ".runtime/carrier-impacts-r323/package/Windows/Aquila/Content/Paks/Aquila-Windows.utoc",
+      "sha256": "a83b4da8fdc01de4e8e7fbfb3765cc0ee5aa1cb18d19258b5da6a59324926a8e",
+      "bytes": 337684
+    },
+    "shaders": [
+      {
+        "path": "native/Aquila/Shaders/M_CarrierEnergy.ush",
+        "sha256": "1764293b5ea92dc7d0e5bc6cc8bebb89b1fe8f74ef64bd508e4871b7670dbf53",
+        "bytes": 3571
+      },
+      {
+        "path": "native/Aquila/Shaders/M_CombatBurst.ush",
+        "sha256": "33d164c727e912e2572df38da1c0eebaf651a6ca9e82150d5811f22098d5afef",
+        "bytes": 3863
+      },
+      {
+        "path": "native/Aquila/Shaders/M_ShieldContact.ush",
+        "sha256": "dfc55e636889938a0d4cbfefeb93ecea43455569b9bdaa7c18a532f241464ab1",
+        "bytes": 1787
+      },
+      {
+        "path": "native/Aquila/Shaders/M_HullShield.ush",
+        "sha256": "8fd3e9e4c0c26f052b88320222dae2e4c6160d95a60da35f1d6ba6fa85dd3662",
+        "bytes": 1043
+      }
+    ],
+    "materials": [
+      {
+        "path": "native/Aquila/Content/Foundation/M_CarrierEnergy.uasset",
+        "sha256": "691af644fa2f3f1c954941dcbf2c3935f9c5bf04e285c082b2dec59f6b9f30b3",
+        "bytes": 14390
+      },
+      {
+        "path": "native/Aquila/Content/Foundation/M_CombatBurst.uasset",
+        "sha256": "366c3f611f89871312fe9a87a84607eac5499b78239300bee4ead55cf2729fa4",
+        "bytes": 10435
+      },
+      {
+        "path": "native/Aquila/Content/Foundation/M_ShieldContact.uasset",
+        "sha256": "b625669f016bd2e019ad289e0dc4e12738f0f28974ba1045eb0f6e565d1f9ce9",
+        "bytes": 11372
+      },
+      {
+        "path": "native/Aquila/Content/Foundation/M_HullShield.uasset",
+        "sha256": "6e12e2b1780384e092e88b21d88fc2d6a4afe4370cfdb5929923b4f62d298854",
+        "bytes": 10573
+      }
+    ],
+    "launcher": "scripts/ship-art-review/hangar_run.py"
+  },
+  "local_catalog": [
+    "Assets/ShipConcepts/carrier-impacts-r323/normal-speed/delta-guns.ledger-record.json",
+    "Assets/ShipConcepts/carrier-impacts-r323/normal-speed/delta-hits.ledger-record.json",
+    "Assets/ShipConcepts/carrier-impacts-r323/normal-speed/full-volley.ledger-record.json",
+    "Assets/ShipConcepts/carrier-impacts-r323/normal-speed/glacier-guns.ledger-record.json",
+    "Assets/ShipConcepts/carrier-impacts-r323/normal-speed/glacier-hits.ledger-record.json",
+    "Assets/ShipConcepts/carrier-impacts-r323/parts-20261209T034551454398Z.ledger-record.json"
+  ],
+  "journals": {
+    "unchanged": true,
+    "reference": {
+      "live_count": 151681,
+      "live_inventory": "1ac8f2ed95baab6e94035c163d63a423fb7ff197d0a8a9fda8d8baa6cb4eca6d",
+      "revision": 151681,
+      "parent": 151680,
+      "linked": true,
+      "tip_sha256": "f52f3ea0d9bfa957aced3415d6ce677b495ef598fa7d1020f39c4414882e303b",
+      "parent_sha256": "8dc85d4ba7e4d4adc0a19fd2e11c2d22a8ada62a42d7d6cdae5258490e9bf43f",
+      "phase": 6,
+      "helm": 0,
+      "desktop": {
+        "5369BBDE-4C9D-A499-0D35-51AFD0E018CA.json": "a1bb38ddd7e8948b47986afcb015173507c38ffa5873bcd79e8d934ea9d88086",
+        "8001696F-4678-2C18-B686-7FA40DEAA7D3.json": "039adf91378defa8403c722ffd2260b3d82351448a26c2314557e83d52fa872b",
+        "AC55FDEC-47AC-AEB5-78F6-8B998E45A5C3.json": "a9ba65631bc184c83269f33c41bd4e84562158e87e7b2bff0a40fbf8b06d16cc"
+      }
+    },
+    "isolated_game_saves": 0
+  },
+  "report_delivery": {
+    "port": 8953,
+    "live_round": 323,
+    "inbox_choice_in_history": "tune",
+    "active_questions": 0,
+    "live_file_sha256_matched": 5,
+    "workspace_browser": [
+      {
+        "file": "r323-full-volley.mp4",
+        "width": 1440,
+        "height": 810,
+        "ready": 4,
+        "playback_rate": 1,
+        "seconds": 5.75,
+        "error": 0
+      },
+      {
+        "file": "r323-delta-guns.mp4",
+        "width": 1440,
+        "height": 810,
+        "ready": 4,
+        "playback_rate": 1,
+        "seconds": 7.5,
+        "error": 0
+      },
+      {
+        "file": "r323-glacier-guns.mp4",
+        "width": 1440,
+        "height": 810,
+        "ready": 4,
+        "playback_rate": 1,
+        "seconds": 7.5,
+        "error": 0
+      },
+      {
+        "file": "r323-delta-hits.mp4",
+        "width": 1440,
+        "height": 810,
+        "ready": 4,
+        "playback_rate": 1,
+        "seconds": 4.25,
+        "error": 0
+      },
+      {
+        "file": "r323-glacier-hits.mp4",
+        "width": 1440,
+        "height": 810,
+        "ready": 4,
+        "playback_rate": 1,
+        "seconds": 4.25,
+        "error": 0
+      }
+    ]
+  },
+  "startup_check": {
+    "sizes": {
+      "AGENTS.md": 5104,
+      "Docs/TaskRoutes.md": 1615,
+      "HANDOFF.md": 472,
+      "Docs\\Handoffs\\HANDOFF_2026-11-15_game-direction.md": 6604
+    },
+    "failures": [
+      "Broken link in Docs\\Plans\\ShipHulls\\README.md: C:/Users/jacob/Downloads/AI_Concept_Exploration_Generator.md"
+    ],
+    "proves": "local files and routes only"
+  }
+}

@@ -1,0 +1,301 @@
+{
+  "round": 319,
+  "local_date": "2026-12-08",
+  "scope": "Per-shot game visuals on both reviewed carriers",
+  "approval": "Jake approved the round 318 recommendation in chat. No verdict on the finished effects yet.",
+  "ships": {
+    "delta-tree": {
+      "input": {
+        "path": "Assets/ShipConcepts/carrier-flush-r315/delta-tree/DeltaFlush.glb",
+        "sha256": "92cdd65a8707b085019a65ddb2aa7ed520728b06e50e2c3113ad9d629cde9d20",
+        "bytes": 538600
+      },
+      "moving_parts": {
+        "path": "Assets/ShipConcepts/carrier-volley-r319/delta-tree/DeltaVolley.glb",
+        "sha256": "6494cc354a8a3338168f8d08ee7bc4e5ed14fbc8d4f17d3bca986a87942d5e71",
+        "bytes": 263636
+      },
+      "native_parts": {
+        "path": "Assets/ShipConcepts/carrier-volley-r319/delta-tree/unreal-parts.json",
+        "sha256": "9d274728605bfda2855c6a8aba8d6fb196e42c234ea0ec30929e5add3c6f66ea",
+        "bytes": 1975
+      },
+      "finish": "/Game/Foundation/CarrierRig/Delta/DeltaFlush/Materials/DeltaFinish.DeltaFinish",
+      "original_faces_with_identical_positions_normals_and_uvs": {
+        "HeadBurstTurret": 1224,
+        "HeadKineticCannon": 906
+      },
+      "fitted": {
+        "twin": 20,
+        "kinetic": 20,
+        "plasma": 10,
+        "pulse": 10
+      }
+    },
+    "glacier-tongue": {
+      "input": {
+        "path": "Assets/ShipConcepts/carrier-flush-r315/glacier-tongue/GlacierFlush.glb",
+        "sha256": "fdf09275e2798a89d787a625f208deb3445cf7e2626cfa6c26a65836710cecd8",
+        "bytes": 604632
+      },
+      "moving_parts": {
+        "path": "Assets/ShipConcepts/carrier-volley-r319/glacier-tongue/GlacierVolley.glb",
+        "sha256": "6494cc354a8a3338168f8d08ee7bc4e5ed14fbc8d4f17d3bca986a87942d5e71",
+        "bytes": 263636
+      },
+      "native_parts": {
+        "path": "Assets/ShipConcepts/carrier-volley-r319/glacier-tongue/unreal-parts.json",
+        "sha256": "1099a4f72c95a9c3bce5f919a7a2550d17fb1ffb973ad651cef6da4b647ec991",
+        "bytes": 2015
+      },
+      "finish": "/Game/Foundation/CarrierRig/Glacier/GlacierFlush/Materials/GlacierFinish.GlacierFinish",
+      "original_faces_with_identical_positions_normals_and_uvs": {
+        "HeadBurstTurret": 1224,
+        "HeadKineticCannon": 906
+      },
+      "fitted": {
+        "twin": 20,
+        "kinetic": 20,
+        "plasma": 10,
+        "pulse": 10
+      }
+    }
+  },
+  "footage": {
+    "delta": {
+      "path": "Assets/ShipConcepts/carrier-volley-r319/normal-speed/r319-delta.mp4",
+      "report_file": "r319-delta.mp4",
+      "sha256": "b5633f1db92786ee131aec099f0c160136182de94254470c335e8e7aa4da70b3",
+      "bytes": 395249,
+      "video": {
+        "width": 1440,
+        "height": 810,
+        "avg_frame_rate": "24/1",
+        "duration": "2.833333",
+        "nb_read_frames": "68"
+      },
+      "source_takes": [
+        {
+          "take": "delta-twin",
+          "captured": 36,
+          "frames": 36,
+          "first": "delta-twin-000.png",
+          "last": "delta-twin-035.png",
+          "first_sha256": "ab9e0fe25d9baa3fe179119e422f7bc84f2f778116c7c461c82fd61296821291",
+          "last_sha256": "e1428b20a7111e150b33e846a0062fa3fce0ba913bab608e9d324ca7434f23ac"
+        },
+        {
+          "take": "delta-kinetic",
+          "captured": 40,
+          "frames": 32,
+          "first": "delta-kinetic-000.png",
+          "last": "delta-kinetic-031.png",
+          "first_sha256": "bd2ef5378c43832a538a0f788e85977d21edb49a28524a320eb62fc307808d4f",
+          "last_sha256": "8ad2803efd7d819d4abdac49035b1e2b586be419580f81424aa48122d214acf8"
+        }
+      ]
+    },
+    "glacier": {
+      "path": "Assets/ShipConcepts/carrier-volley-r319/normal-speed/r319-glacier.mp4",
+      "report_file": "r319-glacier.mp4",
+      "sha256": "e0eed13f89c5635d0e15004db10923142aba559e8107a6b8d291ae3cf4bc5cb2",
+      "bytes": 404256,
+      "video": {
+        "width": 1440,
+        "height": 810,
+        "avg_frame_rate": "24/1",
+        "duration": "2.833333",
+        "nb_read_frames": "68"
+      },
+      "source_takes": [
+        {
+          "take": "glacier-twin",
+          "captured": 36,
+          "frames": 36,
+          "first": "glacier-twin-000.png",
+          "last": "glacier-twin-035.png",
+          "first_sha256": "38876361b35713b6f373e9375b9794b2d36c1837dea6d4b7a843d0a33892351c",
+          "last_sha256": "527b611e6271061024c6aa104b9290f35a742b997b695f00a92098c2aca2e85b"
+        },
+        {
+          "take": "glacier-kinetic",
+          "captured": 40,
+          "frames": 32,
+          "first": "glacier-kinetic-000.png",
+          "last": "glacier-kinetic-031.png",
+          "first_sha256": "fcf53727ad95281d0c8ff8cdbc09442194fb12000162b4e42e40ddba57df817a",
+          "last_sha256": "3be2c4c6633573b7e10fdfc3f8decee3f32d96a3820b03f9e96d03c610688c56"
+        }
+      ]
+    },
+    "crossfire": {
+      "path": "Assets/ShipConcepts/carrier-volley-r319/normal-speed/r319-crossfire.mp4",
+      "report_file": "r319-crossfire.mp4",
+      "sha256": "5d25c42650d7e210cfd8f1c3570309c82959c0f5feab056d8a81b290a58402bb",
+      "bytes": 180817,
+      "video": {
+        "width": 1440,
+        "height": 810,
+        "avg_frame_rate": "24/1",
+        "duration": "6.291667",
+        "nb_read_frames": "151"
+      },
+      "source_takes": [
+        {
+          "take": "crossfire",
+          "captured": 151,
+          "frames": 151,
+          "first": "crossfire-000.png",
+          "last": "crossfire-150.png",
+          "first_sha256": "41a044573c1fe760335bc2c4a7dbfeaa33d910c66fd432a1dfc380f2f9537cb3",
+          "last_sha256": "60e0df9f36e1a757c676a0b53bf4eb5966456468f6a6f6f11179359f01dcbe0f"
+        }
+      ]
+    },
+    "fleet": {
+      "path": "Assets/ShipConcepts/carrier-volley-r319/normal-speed/r319-fleet.mp4",
+      "report_file": "r319-fleet.mp4",
+      "sha256": "028320624401ba48c8d6e0f952db3e5498e47600fae101329e2b5996cb804c3e",
+      "bytes": 867498,
+      "video": {
+        "width": 1440,
+        "height": 810,
+        "avg_frame_rate": "24/1",
+        "duration": "5.750000",
+        "nb_read_frames": "138"
+      },
+      "source_takes": [
+        {
+          "take": "fleet",
+          "captured": 138,
+          "frames": 138,
+          "first": "fleet-000.png",
+          "last": "fleet-137.png",
+          "first_sha256": "370d408d671214d3d9d6c5a56d8280443bf32dcc3ff11a2557494a7444ec0448",
+          "last_sha256": "724060bdb15f3825079ef1ca6c27806c03329a3445af9efb83b3415e719e9f10"
+        }
+      ]
+    }
+  },
+  "windows": {
+    "volley": {
+      "path": ".runtime/carrier-volley-r319/verify-volley/20261209T024246282931Z",
+      "test": "Aquila.Input.CarrierVolley.BothShips",
+      "state": "Success",
+      "warnings": 0,
+      "frames": 441,
+      "measurements": [
+        "Volley delta-twin | frames 36 | peak stroke 8.33 | flashes 1 1 | shield hits 0 0",
+        "Volley glacier-kinetic | frames 40 | peak stroke 15.54 | flashes 1 0 | shield hits 0 0",
+        "Volley delta-kinetic | frames 40 | peak stroke 15.54 | flashes 1 0 | shield hits 0 0",
+        "Volley glacier-twin | frames 36 | peak stroke 8.33 | flashes 1 1 | shield hits 0 0",
+        "Volley crossfire | frames 151 | peak stroke 0.00 | flashes 0 0 | shield hits 1 1",
+        "Volley fleet | frames 138 | peak stroke 0.00 | flashes 0 0 | shield hits 1 1"
+      ]
+    },
+    "combat": {
+      "path": ".runtime/carrier-volley-r319/verify-combat/20261209T024355396208Z",
+      "test": "Aquila.Input.DuelBridge.Window",
+      "state": "Success",
+      "warnings": 0,
+      "frames": 6,
+      "measurements": [
+        "Both carrier liveries, fixed mount centers, independent full turns and muzzle sockets checked on all 120 fittings.",
+        "Both carriers stow all 60 heads, open their original painted hatches and raise before turning.",
+        "Delta and Glacier hulls: 120 seats, 3840 rim probes, largest signed foot gap 0.036 arena units."
+      ]
+    },
+    "manual": {
+      "path": ".runtime/carrier-volley-r319/verify-manual/20261209T023705584981Z",
+      "test": "Aquila.Boarding.LowerHangar.BothShips",
+      "state": "Success",
+      "warnings": 0,
+      "frames": 16,
+      "measurements": []
+    },
+    "camera": {
+      "path": ".runtime/carrier-volley-r319/verify-camera/20261209T023905583198Z",
+      "test": "Aquila.Boarding.SurveyCameras.BothCarriers",
+      "state": "Success",
+      "warnings": 0,
+      "frames": 50,
+      "measurements": []
+    }
+  },
+  "editor_combat": {
+    "Aquila.Combat.BothShipLoadouts": "Success",
+    "Aquila.Combat.CarrierBarrelShots": "Success",
+    "Aquila.Combat.CarrierHatchCycle": "Success",
+    "Aquila.Combat.FittedShieldGeometry": "Success",
+    "Aquila.Combat.FittingPreview": "Success",
+    "Aquila.Combat.FrameRateAndHold": "Success",
+    "Aquila.Combat.ImpactSurfacesAndDestruction": "Success",
+    "Aquila.Combat.InterceptionAfterDestruction": "Success",
+    "Aquila.Combat.LiveFitting": "Success",
+    "Aquila.Combat.MountInventoryAndInterception": "Success",
+    "Aquila.Combat.PhaseRounds": "Success",
+    "Aquila.Combat.ReserveCapacitor": "Success",
+    "Aquila.Combat.SwitchWithRoundsInFlight": "Success",
+    "Aquila.Combat.TravelAndArmor": "Success"
+  },
+  "package": {
+    "path": ".runtime/carrier-volley-r319/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "efa729b1ff696d81063d6abe07f12dcfe646840580dc52e3129534932f58aef4",
+    "bytes": 333170688
+  },
+  "playback": {
+    "game_speed": 1,
+    "capture_fps": 24,
+    "playback_fps": 24,
+    "simulation_steps_per_frame": 5,
+    "simulation_hz": 120,
+    "locked_exterior_views": true,
+    "first_shot_from_each_side_linked_to_shield_contact": true
+  },
+  "effect": {
+    "twin": {
+      "barrels": 2,
+      "kick": 9.0,
+      "return_seconds": 0.19,
+      "flash_seconds": 0.085
+    },
+    "kinetic": {
+      "barrels": 1,
+      "kick": 16.0,
+      "return_seconds": 0.4,
+      "flash_seconds": 0.14
+    },
+    "units": "Mesh-local units before fitting scale",
+    "event_source": "Actual attacking or intercepting emission at the physical fitting",
+    "projectile_tail": "The tip stays on the rendered flight path. Its tail grows as the shot moves and stays legible at range."
+  },
+  "verification_notes": [
+    "The final capture rejects a black loading frame before advancing the simulation.",
+    "Hangar and observer regressions ran on the same production code before the final capture-only readiness check."
+  ],
+  "journals": {
+    "unchanged": true,
+    "revision": 151681,
+    "parent": 151680,
+    "expedition": "defeat",
+    "helm": "Hold"
+  },
+  "local_catalog": {
+    "muzzle": "req_4fae187067604cdab7d1bf1977a76c71",
+    "recoil": "req_57a59ed0c496497698042b2bb4588548",
+    "applicability": "No directly applicable ship firing effect. Used existing game geometry, simulation and render tests."
+  },
+  "report": {
+    "port": 8953,
+    "round": 319,
+    "http_200_and_sha256_match_all_four": true,
+    "workspace_tab_verified": true,
+    "workspace_video_metadata": {
+      "count": 4,
+      "width": 1440,
+      "height": 810,
+      "playback_rate": 1,
+      "media_errors": 0
+    }
+  }
+}

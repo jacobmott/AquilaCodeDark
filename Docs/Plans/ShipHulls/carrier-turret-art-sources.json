@@ -1,0 +1,850 @@
+{
+  "round": 333,
+  "date": "2026-12-09",
+  "scope": "A separate design for each of four game turret families on each carrier. Mounted instances reuse their family design.",
+  "approval": {
+    "per_model_studio_credits": 60,
+    "total_studio_credits": 600,
+    "max_models": 10,
+    "first_pass_models": 8,
+    "owner_starting_balance_reported": 25000,
+    "website_starting_balance": 25060,
+    "source": "Jake, December 9 chat. Scope is Tripo Studio credits for Aquila turret studies only."
+  },
+  "studio": {
+    "provider": "Tripo Studio website",
+    "jobs": 8,
+    "per_model_actual": 55,
+    "total_actual": 440,
+    "site_wallet_before": 25060,
+    "site_wallet_after": 24620,
+    "all_originals_archived": true,
+    "all_eight_fitted": true,
+    "native_proof": "Docs/Testing/native-carrier-turret-art.json",
+    "playable": "Eight game fittings fired in the packaged simulator. Both twins passed nine supply and damage cases. The exercise maps real duel hits to two marked locations. Ordinary fleet damage remains shipwide."
+  },
+  "ships": {
+    "delta-tree": {
+      "name": "Delta Tree",
+      "original": {
+        "path": "Assets/ShipConcepts/sunburst-r144/58-delta-tree.png",
+        "sha256": "6628ed15b22fbf2990729eb8417b9babcb66cc8ebcb5635dad57c8776efeeac3",
+        "bytes": 1647935,
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      "accepted_hull": {
+        "path": "Assets/ShipConcepts/delta-clean-finish-r270/final/close.png",
+        "sha256": "35d466aba08e48b2f9e8f4a4ced66c8662dd00f4178d561499d2abdef1962867",
+        "bytes": 996711,
+        "size": [
+          1100,
+          610
+        ]
+      },
+      "families": {
+        "twin-burst": {
+          "name": "Twin burst turret",
+          "concept": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/concept.png",
+            "sha256": "85ed8d35bb662b9b038f26e0126a1e2fe633017f8dec02728ad6103bb7412975",
+            "bytes": 1843432,
+            "size": [
+              1536,
+              1024
+            ]
+          },
+          "sheet": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/orthographic.png",
+            "sha256": "dd038d0f16ee350fb167f9c52c706a546f40efb7aecdf1bde59f15c635f86d71",
+            "bytes": 1310824,
+            "size": [
+              1254,
+              1254
+            ]
+          },
+          "studio_registration": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/studio/registration.json",
+            "sha256": "4875978d236728787e8d829d959837434d934d70f42d270581dc35d65e0ae7c8",
+            "bytes": 729
+          },
+          "sources": [
+            "Assets/ShipConcepts/turret-design-r333/delta-tree/concept.ledger-record.json",
+            "Assets/ShipConcepts/turret-design-r333/delta-tree/guides.ledger-record.json"
+          ],
+          "studio_intake": "Three scaled drawings: front, left, back.",
+          "fitting": {
+            "blend": {
+              "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/fitting-study.blend",
+              "sha256": "669864f6aae8f7a8cbb614b82b762c67389544eec434d0cac8bcde8875d5868a",
+              "bytes": 6048808
+            },
+            "glb": {
+              "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/fitting-study.glb",
+              "sha256": "df04cfb0ab2932c9f7c747bc0fe752d9a0bceafa11cc04ddaf35bf524e3af63c",
+              "bytes": 1140776
+            },
+            "render": {
+              "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/blender-review.png",
+              "sha256": "461a867b07b2ac18e6fe3cdebde2e0a126f7cb63e43980e7404bdaf9b9770859",
+              "bytes": 832995,
+              "size": [
+                1050,
+                700
+              ]
+            },
+            "checks": {
+              "blend": {
+                "shell_faces": 19456,
+                "separate_barrels": true,
+                "independent_recoil": true,
+                "stationary_collar": true,
+                "moving_pivots": true,
+                "registered_finish": true
+              },
+              "glb": {
+                "shell_faces": 38656,
+                "separate_barrels": true,
+                "independent_recoil": true,
+                "stationary_collar": true,
+                "moving_pivots": true,
+                "registered_finish": true
+              }
+            }
+          },
+          "submission": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/studio/submission.json",
+            "sha256": "c0abcbf92faf6c3a9d0c45782ac70831efe20066926e3d14e14c569978e18ff9",
+            "bytes": 1051
+          },
+          "joint_checks": {
+            "blend": {
+              "hinge_and_yaw": true,
+              "stationary_collar": true,
+              "recoil": true,
+              "emitter_count": 2,
+              "moving_parts": 2,
+              "textured_head_faces": 20193
+            },
+            "glb": {
+              "hinge_and_yaw": true,
+              "stationary_collar": true,
+              "recoil": true,
+              "emitter_count": 2,
+              "moving_parts": 2,
+              "textured_head_faces": 40210
+            }
+          },
+          "game_parts": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/studio/unreal-fittings.json",
+            "sha256": "b717f6d5981eb454af65955c0fdefa1653e94a69904681b7e981a168189c5ed2",
+            "bytes": 3559
+          },
+          "studio_model": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/studio/model.glb",
+            "sha256": "a5be271fa29566eb3eb1e65634f45b9dcf1d1afc1692c9f874fc326915fa3169",
+            "bytes": 64046060
+          },
+          "studio_receipt": "Assets/ShipConcepts/turret-design-r333/delta-tree/studio/model.ledger-record.json",
+          "studio_review": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/studio/review.glb",
+            "sha256": "91fa3a025a0fc33e9f1a8d07f6acbbc04d5467a502d2d2e395ca04149b499ac4",
+            "bytes": 2922312
+          },
+          "studio_fitted": {
+            "glb": {
+              "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/studio/fitted.glb",
+              "sha256": "58f376f29d30c870143f1f8a58f8fe4cce1c5ae2221ef8be83e3bcd0b38526c9",
+              "bytes": 1315620
+            },
+            "blend": {
+              "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/studio/fitted.blend",
+              "sha256": "8ac21a19a5ce2c7b22c9dcbc85d7958d783f3f4ba572723c8822e9192fd67736",
+              "bytes": 9861980
+            },
+            "game_parts": {
+              "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/studio/combat-parts.glb",
+              "sha256": "9c782a00bd236fa568310add0b0bb67a216fda94eae8b96889f6d319289b52ac",
+              "bytes": 2284136
+            }
+          }
+        },
+        "kinetic-cannon": {
+          "name": "Kinetic cannon",
+          "concept": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/kinetic-cannon/concept.png",
+            "sha256": "c975588ac4296fbd65cd0a546fedb7bcb47ac5f3c730d025d05f0e3fb810f1ac",
+            "bytes": 1748319,
+            "size": [
+              1774,
+              887
+            ]
+          },
+          "sheet": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/kinetic-cannon/orthographic.png",
+            "sha256": "c97bb15a120321ac0d3ef7034c44770bf51bd9a22b8d8579307700cbf4198760",
+            "bytes": 1187647,
+            "size": [
+              1254,
+              1254
+            ]
+          },
+          "studio_registration": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/kinetic-cannon/studio/registration.json",
+            "sha256": "de7c1ec734205bb30ac7168848ed0c44f8a415edc99a85f7d5443c50e6c786c9",
+            "bytes": 729
+          },
+          "sources": [
+            "Assets/ShipConcepts/turret-design-r333/delta-tree/kinetic-cannon/concept.ledger-record.json",
+            "Assets/ShipConcepts/turret-design-r333/delta-tree/kinetic-cannon/orthographic.ledger-record.json"
+          ],
+          "studio_intake": "Three scaled drawings: front, left, back.",
+          "submission": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/kinetic-cannon/studio/submission.json",
+            "sha256": "2a8f6b9bf6aa2d9b2c3af277f1dfce8f43d08a25ea95cee7869911595344bea8",
+            "bytes": 894
+          },
+          "joint_checks": {
+            "blend": {
+              "hinge_and_yaw": true,
+              "stationary_collar": true,
+              "recoil": true,
+              "emitter_count": 1,
+              "moving_parts": 1,
+              "textured_head_faces": 47432
+            },
+            "glb": {
+              "hinge_and_yaw": true,
+              "stationary_collar": true,
+              "recoil": true,
+              "emitter_count": 1,
+              "moving_parts": 1,
+              "textured_head_faces": 47668
+            }
+          },
+          "game_parts": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/kinetic-cannon/studio/unreal-fittings.json",
+            "sha256": "adc41f931fbf042cbe908bb00e72793dcd58e3c135149294b58dab70ddc6a347",
+            "bytes": 1913
+          },
+          "studio_model": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/kinetic-cannon/studio/model.glb",
+            "sha256": "7d5bc10eb9eca816ea8013014de50994d103a89bd049f0037ed57a2c3a5f5fbc",
+            "bytes": 66040612
+          },
+          "studio_receipt": "Assets/ShipConcepts/turret-design-r333/delta-tree/kinetic-cannon/studio/model.ledger-record.json",
+          "studio_review": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/kinetic-cannon/studio/review.glb",
+            "sha256": "50e6df8eed7b9caa42cde4dddab2d31cd321dfa34c54a943dd9f980ecf6c3c2c",
+            "bytes": 2926000
+          },
+          "studio_fitted": {
+            "glb": {
+              "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/kinetic-cannon/studio/fitted.glb",
+              "sha256": "91cdef9503ea3b3915412b24bb453b664c16d2be122e918ed6dec2c7adfaffa2",
+              "bytes": 2417756
+            },
+            "blend": {
+              "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/kinetic-cannon/studio/fitted.blend",
+              "sha256": "ffccf88c100177406ce55f4244547b3bd4634f6424f5718c2fe0aac773ceac1e",
+              "bytes": 10572902
+            },
+            "game_parts": {
+              "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/kinetic-cannon/studio/combat-parts.glb",
+              "sha256": "2da9be89498d97a1ed6a53a201c1e6e3aa82bdb2d538d9eb291887a83ced04cd",
+              "bytes": 2417584
+            }
+          }
+        },
+        "plasma-caster": {
+          "name": "Plasma caster",
+          "concept": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/plasma-caster/concept.png",
+            "sha256": "de4c9a4fdc49a44e71a0256d075aecddaa973b8d34f3d693dfc58e029a190ca2",
+            "bytes": 1801500,
+            "size": [
+              1536,
+              1024
+            ]
+          },
+          "sheet": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/plasma-caster/orthographic.png",
+            "sha256": "e15ef4f8d910766c765a3a0b5e4b2d0e16550434e4ab48edfee436e597b6fb26",
+            "bytes": 1438579,
+            "size": [
+              1254,
+              1254
+            ]
+          },
+          "studio_registration": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/plasma-caster/studio/registration.json",
+            "sha256": "afb07e3112652878fbfc551028be41360b75ef6f9e04474d4ff915b92408f2cc",
+            "bytes": 729
+          },
+          "sources": [
+            "Assets/ShipConcepts/turret-design-r333/delta-tree/plasma-caster/concept.ledger-record.json",
+            "Assets/ShipConcepts/turret-design-r333/delta-tree/plasma-caster/orthographic.ledger-record.json"
+          ],
+          "studio_intake": "Use the original concept alone. The angled fork views give different readings of the opening.",
+          "submission": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/plasma-caster/studio/submission.json",
+            "sha256": "2e386eb915e0c77a7b028f4324e67107d6d6750dfb07da04705134f1b7f0d973",
+            "bytes": 870
+          },
+          "joint_checks": {
+            "blend": {
+              "hinge_and_yaw": true,
+              "stationary_collar": true,
+              "recoil": true,
+              "emitter_count": 1,
+              "moving_parts": 1,
+              "textured_head_faces": 20769
+            },
+            "glb": {
+              "hinge_and_yaw": true,
+              "stationary_collar": true,
+              "recoil": true,
+              "emitter_count": 1,
+              "moving_parts": 1,
+              "textured_head_faces": 21228
+            }
+          },
+          "game_parts": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/plasma-caster/studio/unreal-fittings.json",
+            "sha256": "1d48db1e37cb849482a66b5dbcf48881c97d31d9fecd3d390762f90d4da4354c",
+            "bytes": 1898
+          },
+          "studio_model": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/plasma-caster/studio/model.glb",
+            "sha256": "d2f2726e4f80628dac38b76e935c8cd60685e261588d763e6f03c8c036539b21",
+            "bytes": 64883156
+          },
+          "studio_receipt": "Assets/ShipConcepts/turret-design-r333/delta-tree/plasma-caster/studio/model.ledger-record.json",
+          "studio_review": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/plasma-caster/studio/review.glb",
+            "sha256": "ec9f9b38f57b304442449f3be151f6f2ce3fbaaa01befc32421de423ec9e37f6",
+            "bytes": 2642940
+          },
+          "studio_fitted": {
+            "glb": {
+              "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/plasma-caster/studio/fitted.glb",
+              "sha256": "e7f3be4c0f8331932ec24780c24a9e87951517ef57b565e73121f38d37b7c3cf",
+              "bytes": 2271424
+            },
+            "blend": {
+              "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/plasma-caster/studio/fitted.blend",
+              "sha256": "482b5660d7e9e15a398010f8392b4537e22b41f25a0b868d90829cedd18ecbfb",
+              "bytes": 10695349
+            },
+            "game_parts": {
+              "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/plasma-caster/studio/combat-parts.glb",
+              "sha256": "27d0a6e768c121fd0c1328cef1884f65ba41ed3e5ba2ec476d89276ecd2321d5",
+              "bytes": 2271256
+            }
+          }
+        },
+        "pulse-repeater": {
+          "name": "Pulse repeater",
+          "concept": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/pulse-repeater/concept.png",
+            "sha256": "bae5c1730ca8b03d21ee2cbc5c1f3d33dcbb60108d1e048bd6c3fbee8541c5fc",
+            "bytes": 1832042,
+            "size": [
+              1536,
+              1024
+            ]
+          },
+          "sheet": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/pulse-repeater/orthographic.png",
+            "sha256": "59638302c8ee1bfe16ea8d557453de4dab99912a1450376d90d700fb70970ac0",
+            "bytes": 1417269,
+            "size": [
+              1254,
+              1254
+            ]
+          },
+          "studio_registration": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/pulse-repeater/studio/registration.json",
+            "sha256": "8436e55ccb954ceda5bfa56488d016dead153f7858d475b532c23aee64a59afe",
+            "bytes": 729
+          },
+          "sources": [
+            "Assets/ShipConcepts/turret-design-r333/delta-tree/pulse-repeater/concept.ledger-record.json",
+            "Assets/ShipConcepts/turret-design-r333/delta-tree/pulse-repeater/orthographic.ledger-record.json"
+          ],
+          "studio_intake": "Three scaled drawings: front, left, back.",
+          "submission": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/pulse-repeater/studio/submission.json",
+            "sha256": "cd8404260be9e6b6c007cde2e21c389b2174cd3a9f756c9455e9e8d159b1e05e",
+            "bytes": 894
+          },
+          "joint_checks": {
+            "blend": {
+              "hinge_and_yaw": true,
+              "stationary_collar": true,
+              "recoil": true,
+              "emitter_count": 3,
+              "moving_parts": 1,
+              "textured_head_faces": 23587
+            },
+            "glb": {
+              "hinge_and_yaw": true,
+              "stationary_collar": true,
+              "recoil": true,
+              "emitter_count": 3,
+              "moving_parts": 1,
+              "textured_head_faces": 23913
+            }
+          },
+          "game_parts": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/pulse-repeater/studio/unreal-fittings.json",
+            "sha256": "8188938d57ad9d7ddd1b2bb607eb50516bad1f2bfba0101d2e69d31736822055",
+            "bytes": 2205
+          },
+          "studio_model": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/pulse-repeater/studio/model.glb",
+            "sha256": "b5d2f6534e6173888958fb90b7c89134fb69665efe699bc432f488cc737bf40d",
+            "bytes": 64967632
+          },
+          "studio_receipt": "Assets/ShipConcepts/turret-design-r333/delta-tree/pulse-repeater/studio/model.ledger-record.json",
+          "studio_review": {
+            "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/pulse-repeater/studio/review.glb",
+            "sha256": "da1de35db48e265749513b46537dbbe24ad91f3bcc45e6e4fea8d920e7ab5ec5",
+            "bytes": 3002876
+          },
+          "studio_fitted": {
+            "glb": {
+              "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/pulse-repeater/studio/fitted.glb",
+              "sha256": "ffaa6784148a8529a81a898efd5bd421dc05f7461264aaba724796cdd046b092",
+              "bytes": 2486212
+            },
+            "blend": {
+              "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/pulse-repeater/studio/fitted.blend",
+              "sha256": "536d9e9f00527f251081ff445a771d8a12d22a7ea538f83dab60b943f0100bbd",
+              "bytes": 10997199
+            },
+            "game_parts": {
+              "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/pulse-repeater/studio/combat-parts.glb",
+              "sha256": "f48c6068a55d8aad01b075c3248628c8db3e0827e015d721fa1091f7ffc3fc6c",
+              "bytes": 2485844
+            }
+          }
+        }
+      }
+    },
+    "glacier-tongue": {
+      "name": "Glacier Tongue",
+      "original": {
+        "path": "Assets/ShipConcepts/sunburst-r144/41-glacier-tongue.png",
+        "sha256": "827baa1d6127c91fd36b21e0998ad7b013ddd7c8e7b109059bad03c61e86f0d1",
+        "bytes": 1410461,
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      "accepted_hull": {
+        "path": "Assets/ShipConcepts/glacier-smooth-r269/final/owner.png",
+        "sha256": "ca020a5e10725278684a9a78a0942f70e10dbc1abea3fbfdb7d03f29da8e34fa",
+        "bytes": 1022776,
+        "size": [
+          1040,
+          808
+        ]
+      },
+      "families": {
+        "twin-burst": {
+          "name": "Twin burst turret",
+          "concept": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/concept.png",
+            "sha256": "db5ff4fa848dd90edd1d3f2cf1b1950905f0ebfe2634359b7bca563c245792a7",
+            "bytes": 1692424,
+            "size": [
+              1672,
+              941
+            ]
+          },
+          "sheet": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/orthographic.png",
+            "sha256": "96b3205eb5b2ba89fbb2f4f1fa7deb914d347ac8c9149e8a3ab20638cb0a5dff",
+            "bytes": 1227985,
+            "size": [
+              1254,
+              1254
+            ]
+          },
+          "studio_registration": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/studio/registration.json",
+            "sha256": "c41a445164ccd2e623c70a27d3766a503ead17a76f37f13ca81646f8c5d7e5d4",
+            "bytes": 729
+          },
+          "sources": [
+            "Assets/ShipConcepts/turret-design-r333/glacier-tongue/concept.ledger-record.json",
+            "Assets/ShipConcepts/turret-design-r333/glacier-tongue/guides.ledger-record.json"
+          ],
+          "studio_intake": "Three scaled drawings: front, left, back.",
+          "fitting": {
+            "blend": {
+              "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/fitting-study.blend",
+              "sha256": "128b4d3392e7d63743081cbdb8d8e7a8efdd37a58e23f76e0e81a810412df6a2",
+              "bytes": 5570316
+            },
+            "glb": {
+              "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/fitting-study.glb",
+              "sha256": "c651c1920b3c509dc838c79ec02e722e0a5802f9dbbc39cdc5b1c0a81111b946",
+              "bytes": 1128144
+            },
+            "render": {
+              "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/blender-review.png",
+              "sha256": "dd714cd1769615412a459c962c93998a90bbbbfa7013255bb40efcd192501af5",
+              "bytes": 797210,
+              "size": [
+                1050,
+                700
+              ]
+            },
+            "checks": {
+              "blend": {
+                "shell_faces": 19456,
+                "separate_barrels": true,
+                "independent_recoil": true,
+                "stationary_collar": true,
+                "moving_pivots": true,
+                "registered_finish": true
+              },
+              "glb": {
+                "shell_faces": 38656,
+                "separate_barrels": true,
+                "independent_recoil": true,
+                "stationary_collar": true,
+                "moving_pivots": true,
+                "registered_finish": true
+              }
+            }
+          },
+          "submission": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/studio/submission.json",
+            "sha256": "71d38dba5637a8fb6c824740a65f040205e773083aa4af8b1b3c08b86d07ecf1",
+            "bytes": 894
+          },
+          "joint_checks": {
+            "blend": {
+              "hinge_and_yaw": true,
+              "stationary_collar": true,
+              "recoil": true,
+              "emitter_count": 2,
+              "moving_parts": 2,
+              "textured_head_faces": 20497
+            },
+            "glb": {
+              "hinge_and_yaw": true,
+              "stationary_collar": true,
+              "recoil": true,
+              "emitter_count": 2,
+              "moving_parts": 2,
+              "textured_head_faces": 40834
+            }
+          },
+          "game_parts": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/studio/unreal-fittings.json",
+            "sha256": "5e9122d211d0cbf42ce62696348368fecd71cc1b53b740f6dce9eb845b019aad",
+            "bytes": 3629
+          },
+          "studio_model": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/studio/model.glb",
+            "sha256": "cac56b8464c296266654c7836fc55f12dfdab48a99dffce34f06700247f72738",
+            "bytes": 65465036
+          },
+          "studio_receipt": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/studio/model.ledger-record.json",
+          "studio_review": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/studio/review.glb",
+            "sha256": "ba08ca6111914e827e94e7fe70a286e2dc8c43724e3e64e9b63df31481abaced",
+            "bytes": 2926484
+          },
+          "studio_fitted": {
+            "glb": {
+              "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/studio/fitted.glb",
+              "sha256": "7b9ef557c62d4605f0c610c55f57adfe10cb8c9eff7d45e0cfe1495f27a73e14",
+              "bytes": 1141064
+            },
+            "blend": {
+              "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/studio/fitted.blend",
+              "sha256": "9faea6c01fd7115e49b0f9aa8b1505f10695c597a3293df86bbcc3004dbc7e9b",
+              "bytes": 9344355
+            },
+            "game_parts": {
+              "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/studio/combat-parts.glb",
+              "sha256": "e871f968e4b3f9f1ee6ac3aa0c908a763248fab29423e43052d3ed8e1976d232",
+              "bytes": 1873112
+            }
+          }
+        },
+        "kinetic-cannon": {
+          "name": "Kinetic cannon",
+          "concept": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/kinetic-cannon/concept.png",
+            "sha256": "1ff7fd23f72bff017bcd790976c92e724527ddab1e7ecc346773add95c9c64ff",
+            "bytes": 1608291,
+            "size": [
+              1774,
+              887
+            ]
+          },
+          "sheet": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/kinetic-cannon/orthographic.png",
+            "sha256": "b84d09e3917c63384b88378539adf0db164c0d4d2465e8e657a7061d5a16f01e",
+            "bytes": 1157927,
+            "size": [
+              1254,
+              1254
+            ]
+          },
+          "studio_registration": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/kinetic-cannon/studio/registration.json",
+            "sha256": "4940fd684dc57ed007691baf028e7218f749a75f4f9dcff9c6e2e981e31ffd82",
+            "bytes": 729
+          },
+          "sources": [
+            "Assets/ShipConcepts/turret-design-r333/glacier-tongue/kinetic-cannon/concept.ledger-record.json",
+            "Assets/ShipConcepts/turret-design-r333/glacier-tongue/kinetic-cannon/orthographic.ledger-record.json"
+          ],
+          "studio_intake": "Three scaled drawings: front, left, back.",
+          "submission": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/kinetic-cannon/studio/submission.json",
+            "sha256": "6605be0db44e346bc8473208ed7fdbc23af012753585b3bd749dacf0b4c6ad23",
+            "bytes": 894
+          },
+          "joint_checks": {
+            "blend": {
+              "hinge_and_yaw": true,
+              "stationary_collar": true,
+              "recoil": true,
+              "emitter_count": 1,
+              "moving_parts": 1,
+              "textured_head_faces": 39994
+            },
+            "glb": {
+              "hinge_and_yaw": true,
+              "stationary_collar": true,
+              "recoil": true,
+              "emitter_count": 1,
+              "moving_parts": 1,
+              "textured_head_faces": 40267
+            }
+          },
+          "game_parts": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/kinetic-cannon/studio/unreal-fittings.json",
+            "sha256": "dddd03ca697d9aa6486dbc05a2b55d9b34d3bdde570ef6149b1b65e61d0e61c7",
+            "bytes": 1954
+          },
+          "studio_model": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/kinetic-cannon/studio/model.glb",
+            "sha256": "1606661d6743cf1e3b8d8153d3be27c463d349260c5d0a3641b96bb56e1dd732",
+            "bytes": 63538024
+          },
+          "studio_receipt": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/kinetic-cannon/studio/model.ledger-record.json",
+          "studio_review": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/kinetic-cannon/studio/review.glb",
+            "sha256": "3ca365b4fefb8f1d7b35d63db09c24a207dd11a970961d9afd879f323626976d",
+            "bytes": 2532908
+          },
+          "studio_fitted": {
+            "glb": {
+              "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/kinetic-cannon/studio/fitted.glb",
+              "sha256": "3d418392a3aaad94cc450c440d4dbb21f0e7bf2378ca5a2c527eb4b868bbff93",
+              "bytes": 2075620
+            },
+            "blend": {
+              "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/kinetic-cannon/studio/fitted.blend",
+              "sha256": "5fbbdcbfb800d1b7d88863907d1b8a485d6987f546174c2f4eb3aead63a28dac",
+              "bytes": 9564729
+            },
+            "game_parts": {
+              "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/kinetic-cannon/studio/combat-parts.glb",
+              "sha256": "a6ca00ecfa1836f17e1affc51623eb2cd904670ab20078a91d6ab8cb34d42dc9",
+              "bytes": 2075472
+            }
+          }
+        },
+        "plasma-caster": {
+          "name": "Plasma caster",
+          "concept": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/plasma-caster/concept.png",
+            "sha256": "ae11dbc7e122b324632aa6b3b5d0915ea4272ead7af1e0e12c01f4ce74b455cc",
+            "bytes": 1651191,
+            "size": [
+              1672,
+              941
+            ]
+          },
+          "sheet": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/plasma-caster/orthographic.png",
+            "sha256": "de6c594ca1125a3c84a1eab57feaba4801d8ef12d1b0b94bf995361b106c6c6e",
+            "bytes": 1288278,
+            "size": [
+              1254,
+              1254
+            ]
+          },
+          "studio_registration": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/plasma-caster/studio/registration.json",
+            "sha256": "1dad9e41ba90fbd0fe13fdcd64479ab9d33ccd7836455c56f9d8924699d7e460",
+            "bytes": 729
+          },
+          "sources": [
+            "Assets/ShipConcepts/turret-design-r333/glacier-tongue/plasma-caster/concept.ledger-record.json",
+            "Assets/ShipConcepts/turret-design-r333/glacier-tongue/plasma-caster/orthographic.ledger-record.json"
+          ],
+          "studio_intake": "Use the original concept alone. The angled fork views give different readings of the opening.",
+          "submission": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/plasma-caster/studio/submission.json",
+            "sha256": "a12d58afb501539a13d427ab3b43d1dc1e2c3765d78b15f4651861d95d532880",
+            "bytes": 870
+          },
+          "joint_checks": {
+            "blend": {
+              "hinge_and_yaw": true,
+              "stationary_collar": true,
+              "recoil": true,
+              "emitter_count": 1,
+              "moving_parts": 1,
+              "textured_head_faces": 19363
+            },
+            "glb": {
+              "hinge_and_yaw": true,
+              "stationary_collar": true,
+              "recoil": true,
+              "emitter_count": 1,
+              "moving_parts": 1,
+              "textured_head_faces": 19707
+            }
+          },
+          "game_parts": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/plasma-caster/studio/unreal-fittings.json",
+            "sha256": "209d79e284079afaf89d831b3d9d7911693bc47150cb18c874b7cf066cf14996",
+            "bytes": 1946
+          },
+          "studio_model": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/plasma-caster/studio/model.glb",
+            "sha256": "c879efe95977bca19e0d9e3e2ecf48010b670d7308c4bc267634e3964045c9d6",
+            "bytes": 62537436
+          },
+          "studio_receipt": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/plasma-caster/studio/model.ledger-record.json",
+          "studio_review": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/plasma-caster/studio/review.glb",
+            "sha256": "39fcf671eede46e09de4593ee3f98eecdb847ceded4876c712001cb9f7989bf9",
+            "bytes": 2445704
+          },
+          "studio_fitted": {
+            "glb": {
+              "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/plasma-caster/studio/fitted.glb",
+              "sha256": "a3ce1920a3ad5c4e03108c5473b42330441344b9cc6d0ddcbb5eb759e6acc9fc",
+              "bytes": 2062544
+            },
+            "blend": {
+              "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/plasma-caster/studio/fitted.blend",
+              "sha256": "221bc72c443b4d296616d87b80422ddcb015d02d8700fa1bd84115cb36f2c99d",
+              "bytes": 9672560
+            },
+            "game_parts": {
+              "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/plasma-caster/studio/combat-parts.glb",
+              "sha256": "094aa697d0abe309ba354e96d966f1b81db6bc706ac53aaf4624686a18ea8bf3",
+              "bytes": 2062376
+            }
+          }
+        },
+        "pulse-repeater": {
+          "name": "Pulse repeater",
+          "concept": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/pulse-repeater/concept.png",
+            "sha256": "2cfd6c679cf07673939609d2e2b3e68a9c3814ba25dd540aec2af5db342f59f6",
+            "bytes": 1670977,
+            "size": [
+              1672,
+              941
+            ]
+          },
+          "sheet": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/pulse-repeater/orthographic.png",
+            "sha256": "8897e8142094245a379c741d4c7fe03070f4e3d61e43ade511b12138becb655d",
+            "bytes": 1223309,
+            "size": [
+              1254,
+              1254
+            ]
+          },
+          "studio_registration": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/pulse-repeater/studio/registration.json",
+            "sha256": "a170e46d063f8c337fa650b9b21ea5c28895db176ce6c5bb6a8056ddc240b4c1",
+            "bytes": 729
+          },
+          "sources": [
+            "Assets/ShipConcepts/turret-design-r333/glacier-tongue/pulse-repeater/concept.ledger-record.json",
+            "Assets/ShipConcepts/turret-design-r333/glacier-tongue/pulse-repeater/orthographic.ledger-record.json"
+          ],
+          "studio_intake": "Three scaled drawings: front, left, back.",
+          "submission": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/pulse-repeater/studio/submission.json",
+            "sha256": "202a57b653343b4883bca8bc8c5b1e82dd6bda86e793c5e89e76d52648180142",
+            "bytes": 894
+          },
+          "joint_checks": {
+            "blend": {
+              "hinge_and_yaw": true,
+              "stationary_collar": true,
+              "recoil": true,
+              "emitter_count": 3,
+              "moving_parts": 1,
+              "textured_head_faces": 21198
+            },
+            "glb": {
+              "hinge_and_yaw": true,
+              "stationary_collar": true,
+              "recoil": true,
+              "emitter_count": 3,
+              "moving_parts": 1,
+              "textured_head_faces": 21469
+            }
+          },
+          "game_parts": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/pulse-repeater/studio/unreal-fittings.json",
+            "sha256": "c3369157d7e9f9963328d63132b580734b6968326f7ed23dc1a810cf7f7e2417",
+            "bytes": 2241
+          },
+          "studio_model": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/pulse-repeater/studio/model.glb",
+            "sha256": "5649a89e0a0e45df3f683c14e96e89c0933de4dcc17b7fad2e2063883b520b3b",
+            "bytes": 64342612
+          },
+          "studio_receipt": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/pulse-repeater/studio/model.ledger-record.json",
+          "studio_review": {
+            "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/pulse-repeater/studio/review.glb",
+            "sha256": "a012d52aae6fb84c4dc916406305dd3742569e3b652d35759e8f414234575994",
+            "bytes": 2576784
+          },
+          "studio_fitted": {
+            "glb": {
+              "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/pulse-repeater/studio/fitted.glb",
+              "sha256": "e1a831a9b8e5b4de9c970bb961e28de16ec6cbe72b9f2c312c8c03b17b883558",
+              "bytes": 2172124
+            },
+            "blend": {
+              "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/pulse-repeater/studio/fitted.blend",
+              "sha256": "85f22d0bd386f37cb0ec49c6af213f17c950dd9d840927a9064ff93d8da5e94d",
+              "bytes": 9772721
+            },
+            "game_parts": {
+              "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/pulse-repeater/studio/combat-parts.glb",
+              "sha256": "b57fc3cadc96533f48c5d2fea73dd8f4ac702d87a8d6db39b3a6d1964b30a9c1",
+              "bytes": 2171756
+            }
+          }
+        }
+      }
+    }
+  },
+  "playable": "Eight game fittings fired in the packaged simulator. Both twins passed nine supply and damage cases. The exercise maps real duel hits to two marked locations. Ordinary fleet damage remains shipwide.",
+  "native_proof": "Docs/Testing/native-carrier-turret-art.json"
+}

@@ -1,4 +1,7 @@
 #include "AquilaFlightPawn.h"
+#include "AquilaGunRig.h"
+#include "AquilaTurretTrial.h"
+#include "AquilaEnergyVisuals.h"
 #include "AquilaBoarding.h"
 #include "AquilaBoardingBay.h"
 #include "AquilaGameMode.h"
@@ -119,7 +122,6 @@ UStaticMeshComponent* AAquilaFlightPawn::Shape(USceneComponent* Parent, const TC
         AquilaHulls::Surface(false,Material==0 ? TEXT("Island") : TEXT("Hardware")) : Materials[Material].Get());
     if (Parent == ShipRoot || Parent == EnemyRoot)
     {
-        HullParts[Parent == EnemyRoot ? 1 : 0].Emplace(Position - Size * 0.5, Position + Size * 0.5);
         Mesh->SetCollisionResponseToAllChannels(ECR_Ignore);
         Mesh->SetCollisionResponseToChannel(ECC_Visibility, ECR_Overlap);
         Mesh->SetGenerateOverlapEvents(false);
@@ -135,10 +137,15 @@ UStaticMeshComponent* AAquilaFlightPawn::Shape(USceneComponent* Parent, const TC
 
 UInstancedStaticMeshComponent* AAquilaFlightPawn::Instances(UMaterialInterface* Material, const TCHAR* MeshPath)
 {
+    return Instances(Material, LoadObject<UStaticMesh>(nullptr, MeshPath));
+}
+
+UInstancedStaticMeshComponent* AAquilaFlightPawn::Instances(UMaterialInterface* Material, UStaticMesh* Asset)
+{
     auto* Mesh = NewObject<UInstancedStaticMeshComponent>(this);
     Mesh->SetupAttachment(RootComponent);
-    Mesh->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, MeshPath));
-    Mesh->SetMaterial(0, Material);
+    Mesh->SetStaticMesh(Asset);
+    if (Material) Mesh->SetMaterial(0, Material);
     Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     Mesh->SetCastShadow(false);
     Mesh->RegisterComponent();
@@ -158,11 +165,7 @@ UStaticMeshComponent* AAquilaFlightPawn::BuildShip(USceneComponent* Parent, bool
     Hull->SetCollisionEnabled(bFlight ? ECollisionEnabled::QueryOnly : ECollisionEnabled::NoCollision);
     Hull->SetCastShadow(false);
     Hull->RegisterComponent();
-    if (bFlight)
-    {
-        HullBodies[int32(bEnemy)]=Hull;
-        HullParts[int32(bEnemy)].Add(Hull->GetStaticMesh()->GetBoundingBox().TransformBy(Hull->GetRelativeTransform()));
-    }
+    if (bFlight) HullBodies[int32(bEnemy)]=Hull;
     return Hull;
 }
 
@@ -205,28 +208,29 @@ void AAquilaFlightPawn::RefreshHardpoints(const FAquilaDuelLoadout& Fittings)
         auto* Root = (Side ? EnemyRoot : ShipRoot).Get();
         const auto Old = Root->GetAttachChildren();
         for (USceneComponent* Part : Old)
-            if (Part->ComponentHasTag(TEXT("FittedTurret")) || Part->ComponentHasTag(TEXT("FittedDefense"))) Part->DestroyComponent();
-        HullParts[Side].SetNum(BaseHullParts[Side]);
+            if (Part->ComponentHasTag(TEXT("FittedTurret")) || Part->ComponentHasTag(TEXT("FittedDefense")) || Part->ComponentHasTag(TEXT("TurretHatch"))) Part->DestroyComponent();
+        MountedRigs[Side].Reset();
         FitDefenseModels(Side, Fit);
         for (int32 I = 0; I < Count; ++I)
         {
             const auto T = Fit.Rack ? Fit.Rack->Stock[I] : Fit.Starter(I);
             if (T.Mount == INDEX_NONE) continue;
-            auto* Model = TurretModel(Root, T.Weapon, T.bIntercept);
+            UAquilaGunRig* Rig=nullptr;
+            if (AquilaHulls::Layout(Side!=0).bArticulated)
+            {
+                Rig=UAquilaGunRig::Create(this,Root,T,Side!=0,T.MountedPose(Side!=0),false);
+                MountedRigs[Side].Add(Rig);
+            }
+            auto* Model=Rig ? static_cast<UStaticMeshComponent*>(Rig) : TurretModel(Root,T.Weapon,T.bIntercept);
             Model->SetRelativeTransform(T.MountedPose(Side!=0));
             Model->ComponentTags.Add(TEXT("FittedTurret"));
             Model->ComponentTags.Add(AquilaHulls::GunSocket(T.Mount));
-            HullParts[Side].Add(Model->GetStaticMesh()->GetBoundingBox().TransformBy(Model->GetRelativeTransform()));
         }
-        if (ShieldShells[Side])
-        {
-            const auto Shell = FAquilaShieldEnvelope::Fit(HullParts[Side]);
-            ShieldEnvelopes[Side] = Shell;
-            ShieldShells[Side]->SetRelativeScale3D(Shell.Radii / 50.);
-            const FVector Axes = Shell.Radii / Shell.Radii.GetMax();
-            ShieldMaterials[Side]->SetVectorParameterValue(TEXT("Axes"), FLinearColor(Axes.X, Axes.Y, Axes.Z, 1));
-            if (HullShieldMaterials[Side]) HullShieldMaterials[Side]->SetScalarParameterValue(TEXT("Reach"), Shell.Radii.GetMax());
-        }
+        if (AquilaHulls::Layout(Side!=0).bRetractable)
+            for (int32 Mount=0; Mount<AquilaHulls::Layout(Side!=0).NumGuns; ++Mount)
+                if (!Desired[Mount])
+                    UAquilaGunRig::ClosedHatch(this,Root,Mount,Side!=0,FAquilaTurret{Mount}.MountedPose(Side!=0),false);
+
     }
 }
 
@@ -256,11 +260,18 @@ void AAquilaFlightPawn::BeginPlay()
     const FTransform Upgrade=FAquilaTurret{6,EAquilaWeapon::TwinTurrets}.MountedPose(false);
     PortUpgradeGlow = Shape(ShipRoot,Cube,Upgrade.TransformPosition(FVector(-23,0,26)),FVector(4,6,1),2);
     PortUpgradeGlow->SetRelativeRotation(Upgrade.GetRotation());
-    for (int32 I = 0; I < 2; ++I) BaseHullParts[I] = HullParts[I].Num();
     RefreshHardpoints(Game()->Campaign.Loadout);
     FriendlyRounds = Instances(Materials[3], Sphere);
     HostileRounds = Instances(Materials[4], Sphere);
     DefensiveBolts = Instances(Materials[2], Sphere);
+    if (auto* Energy=AquilaEnergy::Material())
+        for (int32 Side=0;Side<2;++Side)
+            for (int32 Family=0;Family<2;++Family)
+            {
+                auto* Batch=Instances(Energy,Sphere);
+                AquilaEnergy::Style(*Batch,Family ? EAquilaWeapon::PulseRepeater : EAquilaWeapon::PlasmaCaster,true,Side!=0);
+                EnergyRounds[Side*2+Family]=Batch;
+            }
     BuildCombatVisuals();
     Stars = Instances(Materials[7], Sphere);
     FRandomStream Random(7142);
@@ -288,15 +299,28 @@ void AAquilaFlightPawn::BeginPlay()
         PC->SetInputMode(Input);
     }
     BuildOverlay();
+    AddShipIntercom();
     bStartAboard=Game() && Game()->Session()==EAquilaSession::Simulator && FParse::Param(FCommandLine::Get(),TEXT("AquilaDuelAboard"));
+    bStartTurretTrial=Game() && Game()->Session()==EAquilaSession::Simulator && FParse::Param(FCommandLine::Get(),TEXT("AquilaTurretTrial"));
     FString Demo;
     if (FParse::Value(FCommandLine::Get(), TEXT("AquilaDemo="), Demo))
     {
         bBridge = Demo == TEXT("bridge");
         if (Demo == TEXT("combat") && Game()) Game()->Command(4);
     }
+    FString WatchedShip;
+    if (!bStartAboard && !bStartTurretTrial && FParse::Value(FCommandLine::Get(),TEXT("AquilaWatchTurretDuel="),WatchedShip))
+    {
+        const bool bShowPassage = FParse::Param(FCommandLine::Get(), TEXT("AquilaFrameShieldPassage"));
+        FString Case;
+        FParse::Value(FCommandLine::Get(),TEXT("AquilaReceiverTest="),Case);
+        const auto Aim=Case.Equals(TEXT("Power"),ESearchCase::IgnoreCase) ? EAquilaTwinAim::Power :
+            Case.Equals(TEXT("Casing"),ESearchCase::IgnoreCase) ? EAquilaTwinAim::Casing : EAquilaTwinAim::Barrel;
+        if (WatchedShip.Equals(TEXT("GlacierTongue"),ESearchCase::IgnoreCase)) WatchTwinDuel(true,bShowPassage,Aim);
+        else if (WatchedShip.Equals(TEXT("DeltaTree"),ESearchCase::IgnoreCase)) WatchTwinDuel(false,bShowPassage,Aim);
+    }
     UpdateCursor();
-    UpdateCamera(0);
+    UpdateCamera();
     RenderCampaign();
 }
 
@@ -336,7 +360,12 @@ void AAquilaFlightPawn::BuildMatchScene()
 
 void AAquilaFlightPawn::ResetSessionView()
 {
+    BeforeCore.Reset();
+    ReturnToCoreSide.Reset();
+    ReturnToCorePose.Reset();
     LastDuelViewFrame=MAX_uint64;
+    WatchedTwinOnGlacier.Reset();
+    bFrameShieldPassage = false;
     bOnGlacier=false;
     for (auto& Footing : DuelFooting) Footing.Reset();
     for (auto& Deck : DuelDecks)
@@ -349,6 +378,7 @@ void AAquilaFlightPawn::ResetSessionView()
     bMoveHere = false;
     CameraTarget = EAquilaCameraTarget::Free;
     OrbitDistance = 4800;
+    MinimumOrbitDistance = 1000.;
     OrbitPitch = 38;
     TouchWalk = FVector2D::ZeroVector;
     if (Planet)
@@ -372,13 +402,24 @@ void AAquilaFlightPawn::RenderCampaign(float Seconds)
         ToggleBridge();
         OrbitDistance = 3300;
         FrameFreeView(C.ShipPosition);
-        UpdateCamera(0);
+        UpdateCamera();
     }
     const FVector Origin = DuelVisitor && bOnGlacier ? C.EnemyPosition : (bBridge || DuelVisitor ? C.ShipPosition : ObserverOrigin);
     const bool bMatch = G->Session() == EAquilaSession::Match;
-    const bool bSimulator = G->Session() == EAquilaSession::Simulator;
     const bool bFitting = G->bFittingOpen;
     RefreshHardpoints(C.Loadout);
+    for (int32 Side=0; Side<2; ++Side)
+        for (const auto& Part : MountedRigs[Side])
+            if (auto* Rig=Part.Get())
+            {
+                const auto& Rack=C.Loadout.ForShip(Side!=0).Rack;
+                const int32 Item=C.DuelStats && C.DuelStats->bSpatialTwins && Rack ? Rack->At(Rig->Gun.Mount) : INDEX_NONE;
+                // A live ammunition change keeps the mesh but can change what the gun tracks.
+                const auto& Gun=Item==INDEX_NONE ? Rig->Gun : Rack->Stock[Item];
+                Rig->SetOperationalPose(bFitting ? Rig->DisplayPose(GetWorld()->GetTimeSeconds()) :
+                    FAquilaRigPose::Tracking(C,Gun,Side!=0), bFitting ? 1. : C.Guns[Side].Deployment);
+                Rig->ShowShots(C,Side!=0,!bFitting);
+            }
 #if PLATFORM_WINDOWS
     // The arena uses a miniature hull. Fitting and the human-scale bridge both need its close-up maps.
     const int32 CloseShip=bFitting ? int32(bFitEnemy) : DuelVisitor ? int32(bOnGlacier) : INDEX_NONE;
@@ -392,24 +433,30 @@ void AAquilaFlightPawn::RenderCampaign(float Seconds)
         if (bClose) Hull->PrestreamTextures(3.f,false);
     }
 #endif
-    if (bSimulator && !HullShieldRoots[0]) BuildHullShields();
-    const bool bMeshShield = bSimulator && bDuelMeshShield && HullShieldRoots[0];
     if (bMatch && !Planet) BuildMatchScene();
     SignalRoot->SetVisibility(bMatch && C.ExpeditionActive(),true);
     SignalRoot->SetRelativeLocation(((C.Expedition == EAquilaExpedition::Salvage ? C.EnemyPosition : C.SignalPosition) - Origin) * ExteriorScale);
-    ShipRoot->SetVisibility(bFitting ? !bFitEnemy : !bBridge && C.Hull > 0, true);
+    // Whole-ship visibility must preserve the independent hatch and turret states.
+    const bool bShowShip = bFitting ? !bFitEnemy : !bBridge && C.HullPresent(false) && !(BeforeCore && !bOnGlacier);
+    ShipRoot->SetVisibility(bShowShip, false);
+    ShipRoot->SetHiddenInGame(!bShowShip, true);
     ShipRoot->SetRelativeLocation((C.ShipPosition - Origin) * ExteriorScale);
     PortUpgradeGlow->SetVisibility(C.PortTurretLevel > 0 && !bBridge && C.Hull > 0);
     RoomRoot->SetVisibility(bBridge, true);
-    EnemyRoot->SetVisibility(bFitting ? bFitEnemy : C.bBattle && C.EnemyHull > 0, true);
-    ShipRoot->SetRelativeRotation(FRotator(0, FMath::RadiansToDegrees(C.Heading), 0));
+    const bool bShowEnemy = bFitting ? bFitEnemy : C.bBattle && C.HullPresent(true) && !(BeforeCore && bOnGlacier);
+    EnemyRoot->SetVisibility(bShowEnemy, false);
+    EnemyRoot->SetHiddenInGame(!bShowEnemy, true);
+    ShipRoot->SetRelativeRotation(C.HullFacing(false));
     EnemyRoot->SetRelativeLocation((C.EnemyPosition - Origin) * ExteriorScale);
-    EnemyRoot->SetRelativeRotation(FRotator(0, 180, 0));
+    EnemyRoot->SetRelativeRotation(C.HullFacing(true));
+    RenderEngines();
+    RenderCarrierStores(Origin);
     if (bMatch) Planet->SetRelativeLocation((FVector(180000,0,-30000) - Origin) * ExteriorScale);
     Stars->SetRelativeLocation(Camera->GetRelativeLocation());
     FriendlyRounds->ClearInstances();
     HostileRounds->ClearInstances();
     DefensiveBolts->ClearInstances();
+    for (const auto& Batch : EnergyRounds) if (Batch) Batch->ClearInstances();
     UpdateTurretPreviews(bFitting, Seconds);
     for (int32 Side = 0; Side < 2; ++Side)
         if (auto* Cell = MountedReserve[Side].Get())
@@ -419,19 +466,38 @@ void AAquilaFlightPawn::RenderCampaign(float Seconds)
                 Materials[1].Get() : DefenseLights[int32(EAquilaDefense::ReserveCapacitor)].Get();
             if (Cell->GetMaterial(Slot) != Light) Cell->SetMaterial(Slot, Light);
         }
-    for (auto* Effect : {BurstSprites.Get(), HotFragments.Get()}) if (Effect) Effect->SetVisibility(!bFitting);
+    for (auto* Effect : {ImpactVolumes.Get(), CoreVents.Get(), DestructionFlares.Get(), HotFragments.Get(), HullChips[0].Get(), HullChips[1].Get()})
+        if (Effect) Effect->SetVisibility(!bFitting);
     if (bFitting)
     {
+        RenderCarrierWrecks(C,Origin,false);
         const FVector Centers[] = {ShipRoot->GetRelativeLocation(), EnemyRoot->GetRelativeLocation()};
         const FQuat Rotations[] = {ShipRoot->GetRelativeRotation().Quaternion(), EnemyRoot->GetRelativeRotation().Quaternion()};
-        RenderShieldShells(C, Centers, Rotations, bMeshShield, true);
+        RenderShieldShells(C, Centers, Rotations, true);
         return;
     }
+    auto DrawEnergy=[&](EAquilaWeapon Weapon,bool bEnemy,const FVector& Tip,const FVector& Direction,double Travel,double Age)
+    {
+        if (!FAquilaTurret::IsPlasma(Weapon)) return false;
+        auto* Batch=EnergyRounds[int32(bEnemy)*2+int32(Weapon==EAquilaWeapon::PulseRepeater)].Get();
+        if (!Batch) return false;
+        if (Travel>UE_SMALL_NUMBER)
+            Batch->AddInstance(AquilaEnergy::BoltPose(Weapon,Tip,Direction.GetSafeNormal(),
+                FVector::Dist(Tip,Camera->GetRelativeLocation()),Travel,Age));
+        return true;
+    };
     if (C.DuelStats)
     {
         for (const auto& Bolt : C.DuelStats->ScreenShots)
-            DefensiveBolts->AddInstance(FTransform((Bolt.Position - Bolt.Origin).Rotation(),
-                (Bolt.Position - Origin) * ExteriorScale, FVector(.95, .22, .22)));
+        {
+            const FVector Path=Bolt.Position-Bolt.Origin;
+            const FVector Tip=(Bolt.Position-Origin)*ExteriorScale;
+            if (!DrawEnergy(Bolt.Weapon,Bolt.bEnemy,Tip,Path,Path.Size()*ExteriorScale,Bolt.Time))
+            {
+                const double Length=FMath::Min(95.,Path.Size()*ExteriorScale);
+                DefensiveBolts->AddInstance(FTransform(Path.Rotation(),Tip-Path.GetSafeNormal()*(Length*.5),FVector(Length,22.,22.)/100.));
+            }
+        }
         for (const auto& Flash : C.DuelStats->Flashes)
         {
             const FVector Point = (Flash.Position - Origin) * ExteriorScale;
@@ -442,19 +508,33 @@ void AAquilaFlightPawn::RenderCampaign(float Seconds)
     }
     for (const auto& R : C.Rounds)
     {
-        const auto Weapon = R.Turret == INDEX_NONE ? C.Loadout.ForShip(R.bEnemy).Weapon : R.Weapon;
-        FVector Size(0.6, 0.055, 0.055);
-        if (Weapon == EAquilaWeapon::PlasmaCaster) Size = FVector(0.55, 0.38, 0.38);
-        if (Weapon == EAquilaWeapon::PulseRepeater) Size = FVector(0.95, 0.14, 0.14);
-        const FTransform Transform(R.Velocity.Rotation(), RenderRoundPosition(C, R, Origin, bMeshShield), Size);
+        if (R.bEchoSeeker) continue;
+        const auto Weapon = R.Turret == INDEX_NONE && !R.bFighterGun ? C.Loadout.ForShip(R.bEnemy).Weapon : R.Weapon;
+        FVector Point=RenderRoundPosition(C,R,Origin);
+        if (DrawEnergy(Weapon,R.bEnemy,Point,R.Velocity,R.Velocity.Size()*R.Age*ExteriorScale,R.Age)) continue;
+        FVector Size=Weapon==EAquilaWeapon::PlasmaCaster ? FVector(.55,.38,.38) : FVector(.95,.14,.14);
+        if (Weapon==EAquilaWeapon::TwinTurrets || Weapon==EAquilaWeapon::KineticCannon)
+        {
+            // A close observer can see the true bore. Distant trails need a readable screen width.
+            const bool Heavy=Weapon==EAquilaWeapon::KineticCannon;
+            const double Distance=FVector::Dist(Point,Camera->GetRelativeLocation());
+            const double Width=FMath::Clamp(Distance*.0019,Heavy ? 1.35 : .8,Heavy ? 9. : 7.2);
+            const double Reach=FMath::Clamp(Distance*.014,Heavy ? 14. : 9.,Heavy ? 64. : 52.);
+            // Keep the tip at the simulated point. The new trail cannot reach behind its muzzle.
+            const double Length=FMath::Min(Reach,R.Age*R.Velocity.Size()*ExteriorScale);
+            Point-=R.Velocity.GetSafeNormal()*(Length*.5);
+            Size=FVector(Length,Width,Width)/100.;
+        }
+        const FTransform Transform(R.Velocity.Rotation(),Point,Size);
         (R.bEnemy ? HostileRounds : FriendlyRounds)->AddInstance(Transform);
     }
-    RenderCombatVisuals(C, Origin, (G->bPaused || G->bFittingOpen) ? 0.f : Seconds, bMeshShield);
+    RenderCombatVisuals(C, Origin, (G->bPaused || G->bFittingOpen) ? 0.f : Seconds);
 }
 
 void AAquilaFlightPawn::Tick(float Seconds)
 {
     Super::Tick(Seconds);
+    UpdateIntercom(Seconds);
     if (DuelVisitor)
     {
         RenderDuelBridge(Seconds);
@@ -463,6 +543,22 @@ void AAquilaFlightPawn::Tick(float Seconds)
     auto* G = Game();
     auto* PC = Cast<APlayerController>(GetController());
     if (!G || !PC) return;
+    if (bStartTurretTrial)
+    {
+        bStartTurretTrial=false;
+        bFitEnemy=FParse::Param(FCommandLine::Get(),TEXT("AquilaGlacierTurretTrial"));
+        OpenTurretTrial();
+    }
+    if (TrialStation)
+    {
+        if (PC->WasInputKeyJustPressed(EKeys::Escape)) CloseTurretTrial();
+        else
+        {
+            TrialStation->UpdateView(*PC,Seconds);
+            TrialStation->Advance(Seconds);
+        }
+        return;
+    }
     if (bStartAboard)
     {
         bStartAboard=false;
@@ -486,7 +582,8 @@ void AAquilaFlightPawn::Tick(float Seconds)
             FramingPoint = (G->Campaign.ShipPosition + G->Campaign.EnemyPosition) * 0.5;
             OrbitYaw = 100;
         }
-        FrameFreeView(FramingPoint);
+        if (G->Campaign.DuelStats && G->Campaign.DuelStats->Flight) FrameCarrierFlight(EAquilaCameraTarget::Free);
+        else FrameFreeView(FramingPoint);
         bObserverPlaced = true;
         UpdateCursor();
     }
@@ -523,7 +620,7 @@ void AAquilaFlightPawn::Tick(float Seconds)
         }
     }
     else TouchWalk = FVector2D::ZeroVector;
-    UpdateCamera(Seconds);
+    UpdateCamera();
     RenderCampaign(Seconds);
     FString Capture;
     if (!bCaptured && AliveTime > 12 && FParse::Value(FCommandLine::Get(), TEXT("AquilaCapture="), Capture))
@@ -834,6 +931,11 @@ void AAquilaFlightPawn::BuildTouchOverlay()
 
 void AAquilaFlightPawn::EndPlay(const EEndPlayReason::Type Reason)
 {
+    CancelShipSpeech();
+    if (IntercomOverlay && GEngine && GEngine->GameViewport)
+        GEngine->GameViewport->RemoveViewportWidgetContent(IntercomOverlay.ToSharedRef());
+    IntercomOverlay.Reset();
+    if (TrialStation) CloseTurretTrial();
     if (IsValid(DuelVisitor)) DuelVisitor->Destroy();
     for (auto& Deck : DuelDecks) if (IsValid(Deck)) Deck->Destroy();
     if (Overlay && GEngine && GEngine->GameViewport) GEngine->GameViewport->RemoveViewportWidgetContent(Overlay.ToSharedRef());

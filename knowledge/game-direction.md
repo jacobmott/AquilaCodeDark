@@ -1,5 +1,7 @@
 # Game and website direction
 
+The player primarily observes and rides along. Crew members go to their destinations automatically. Keep manual character controls available as an optional override. On the two carriers, the first on-foot assignment runs through the crew airlock to the branch junction or lift lobby. The player controls the camera throughout. Jake accepted this behavior in play. [Playable assignment](../Docs/Testing/native-automatic-crew-walk.json) · [Playtest feedback](../Docs/Testing/native-automatic-crew-walk-feedback.json).
+
 Discussion began 2026-11-15 UTC (2026-11-14 local). The owner subsequently approved the shared world and glass interface build.
 
 The carrier review can rebuild its closed Glacier choices from the decision log. The bow trial records the earlier edge positions. The whole-ship review records the doorway offset. Together they preserve the comparison when the private submission files are absent. [Stern choice](../reports/game-direction/DECISIONS.md#round-250-adopted-glaciers-larger-outlet-faces) · [Bow measurements](../Docs/Testing/research-battleship-glacier-bow-fitting.json) · [Doorway measurement](../Docs/Testing/research-battleship-glacier-whole-review.json).
@@ -358,6 +360,34 @@ Descent is still a controlled camera/craft transition, not unrestricted seamless
 Knowledge Hub follow-up used Aquila's OpenAI identity and read the permitted terrain source excerpt.
 It informed separate checks for topology and normals; no external course text or implementation was copied.
 Evidence stays local in the Hub receipt; independently authored game source and actual browser tests establish this implementation.
+
+## The ship’s AI core room
+
+Jake cast Delta 5 for Delta Tree and Glacier 6 for Glacier Tongue after hearing both as adults in their twenties. Their voices should be sexy, smooth and inviting, with a hint of another world. Delta draws the captain closer through curiosity. Glacier has quiet confidence and warmth in private conversation. Keep each speaker’s natural pitch, pace and faint ship-specific harmony. The Windows intercom plays 19 local recordings per carrier. Ten captions occur on both ships, each with its own performance. Both voices are saved in ElevenLabs. The two shuttle auditions remain in the listening library. [Packaged voices](../Docs/Testing/native-carrier-cast-intercom.json) · [Cast recordings](../Docs/Testing/carrier-voice-recordings.json) · [Jake’s age picks](../Docs/Testing/carrier-voice-age-picks.json) · [Audition mixes](../Docs/Testing/carrier-voice-younger-auditions.json).
+
+Jake wanted about 20 distinct voices per ship before choosing its speaker. All 42 numbered voices read one passage, including each ship’s three originals and its alternate. The 4,014-credit pass is spent. Earlier auditions account for 1,946 booked credits. All 40 speech requests reported their own charges, totaling 2,068. Connecting the recordings to the intercom used zero credits. [Playable casting roster](../Docs/Testing/carrier-voice-expanded-auditions.json) · [Final recording receipts](../Docs/Testing/carrier-voice-recordings.json) · [Account and runner route](integrations.md#generated-assets).
+
+Jake wants each ship to sound human and remain recognizable on any new sentence. Audition original speakers with one shared line read calmly, under threat and in relief. Then give each an unseen sentence containing a ship name and a number. Listen without speaker labels. Qwen documents building a reusable speaker from an original voice design. ElevenLabs saves the selected ship voices and supports directed delivery. The intercom uses local Windows speech for a new line without a cast recording. [Qwen’s reusable voice guide](https://github.com/QwenLM/Qwen3-TTS#voice-design-then-clone) · [ElevenLabs Voice Design](https://elevenlabs.io/docs/eleven-creative/voices/voice-design) · [ElevenLabs delivery controls](https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/how-do-audio-tags-work-with-eleven-v3-and-v4).
+
+Jake wants a ship with a living, almost conscious intelligence. You should be able to visit it, see what it knows and bring it new abilities. Delta Tree and Glacier Tongue keep all existing helm behaviors during testing. Finding abilities and plugging them into the ship is proposed progression. The starter loadout and unlock rules remain open.
+
+Jake wants to hear the ship as a character anywhere in a fight. Ships can feel fear or excitement, and their temperaments can differ under identical conditions. The Windows simulator gives each carrier one encounter memory shared by its intercom, bridge and core hologram. Incoming fire, hull condition, relative advantage and the end of danger prompt their lines. Delta admits fear and celebrates; Glacier remains composed and thinks about its crew. The observer can stay silent throughout.
+
+- **Talk to the ship.** The intercom takes three replies in the Windows game. Ask how the ship feels, ask why it turned, or reassure it. Each ship can recall reassurance until the next encounter. Its explanation comes from its last meaningful helm decision. The bridge and the exterior keep the same conversation. Each Windows voice runs offline and carries captions.
+- **Install a skill.** A recovered module names a situation the ship can recognize and a response it can make. Inspect it, choose an empty socket, install it and hear the AI explain what changed. Removing it returns the item and leaves the ship’s identity intact. Navigation, collision safety and obeying the captain belong to the core. Clearing blocked guns, sheltering damage and approaching a known opening are the initial installed examples. Later survey modules could add behaviors outside combat.
+- **Configure equipment.** At the weapons table, select a physical mount, choose a compatible turret and ammunition, or fit a turret upgrade. The in-game room should open the selected ship’s existing fitting inventory. Interception chips belong to individual guns. Future upgrades should show what changes before the player confirms. Magazines and feed lines stay at their physical locations below deck.
+
+The Windows duel has two walkable core rooms. K takes the observer between the selected hologram and command bridge. F at the weapons table opens that carrier’s real fitting inventory and returns to the same spot. Both racks show the three current helm abilities and one spare socket. The earlier browser study lets one recovered survey module move between ships. Campaign discovery, final capacity, upgrade costs, automatic walking to the room and final interior art are open. [Windows intercom proof](../Docs/Testing/native-carrier-intercom.json) · [Interactive skill study](http://127.0.0.1:8953/ai-core-room.html) · [Observed helm decisions](../Docs/Testing/native-carrier-combat-helm.json).
+
+### How the ships sound in battle
+
+Jake wants the approach to a fight to bring out each ship’s temperament. A ship can sound happy, speak faster and raise its voice. Another can hesitate or turn to the captain for reassurance. The performance changes again as the fight goes its way or its hull takes damage.
+
+Jake accepted three starting personalities. Eager Delta Tree sounds delighted at first contact and can still admit fear after a bad hit. Protective Glacier Tongue projects a short, clear call, then softens when addressing the captain. A wary future ship pauses on sighting an enemy, then rushes its words when firing starts. That ship and its voice are uncast.
+
+Jake wants a dying ship to sense impending breakup and speak according to its personality. During the moving duel, Delta reaches for the captain and Glacier offers company. A fear response can include a scream in a future performance. The first playable calls use the existing cast. [Final transmissions](../Docs/Testing/native-carrier-deployables.json).
+
+The listening study uses one temporary voice saying “There they are, Captain” three ways. The reel and individual readings are playable at matched volume. The cast speakers already have recorded reactions for gaining ground and hull failure. Their first-contact recordings and the encounter cue remain open. [First-contact acting study](../Docs/Testing/carrier-first-contact-readings.json) · [Cast recordings](../Docs/Testing/carrier-voice-recordings.json) · [Current feeling triggers](../native/Aquila/Source/Aquila/AquilaShipMind.cpp).
 
 ## Research battleship and walkable bridge, 2026-11-15 UTC
 

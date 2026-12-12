@@ -1,0 +1,8 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Carrier firing and hit effects, round 323.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/). Last real inbox read: reports/game-direction/inbox/20261209T034150Z.json.
+Jake requested stronger muzzle blasts and recoil, dimmer shield flashes and more fire at the strike. Both carriers now have these effects. The report shows four gun families and three impact outcomes per ship, plus the full volley before and after. Jake has not reviewed this pass. No open report question.
+The isolated Windows game and 15 editor combat tests passed. The local launcher uses .runtime/carrier-impacts-r323/package/Windows/Aquila.exe. Source, films and package stay local. See Docs/Testing/native-carrier-impact-effects.json.
+Keep the accepted turret layout, crew, internal hangars and observer controls. The ordinary expedition stayed closed. Last verified defeat, helm Hold, revision 151681, parent 151680. Preserve both journals. Recheck before an authorized ordinary launch. Launch without injected input.
+Report 8953 holds the firing and hit review. Research Console last answered on 8776. Sheet, Tripo and session Git approvals are spent. D&B stays paused.
+Do not start any of this. Read, say where things stand, then wait.

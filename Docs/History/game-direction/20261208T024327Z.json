@@ -1,0 +1,8 @@
+{
+  "source": "Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md",
+  "archive": "Docs/History/game-direction/20261208T024327Z.md",
+  "saved_at_utc": "2026-12-08T02:43:27.359649+00:00",
+  "bytes": 8586,
+  "sha256": "1b3f53c401d4e711c8c0f27e2e02ef8c201332ef82acc9571295ed4f46828632",
+  "reason": "Exact round 298 checkpoint before applying Jake's default orbit choice."
+}

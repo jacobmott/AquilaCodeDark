@@ -1,0 +1,379 @@
+{
+  "round": 314,
+  "local_date": "2026-12-08",
+  "source": {
+    "path": "Docs/Plans/ShipHulls/carrier-turret-articulation.json",
+    "sha256": "7a02e5a10a9ea8bdc4c75da7f2517c4e6c136b2767ede94cf309d21fae87c572",
+    "bytes": 11164
+  },
+  "ships": {
+    "delta-tree": {
+      "name": "Delta Tree",
+      "slug": "delta-tree",
+      "viewer": "hull-review.html?ship=delta-tree&round=223&reference=turret-motion&view=working",
+      "skin": {
+        "path": "Assets/ShipConcepts/carrier-articulation-r314/delta-tree/livery.png",
+        "sha256": "e3e7fcfaff64bdae719d39de785099be9ab8c2389930da3970f61e9631cc5291",
+        "bytes": 54095
+      },
+      "skin_sources": [
+        "ivory-color",
+        "drive-case-color"
+      ],
+      "editable": {
+        "path": "Assets/ShipConcepts/carrier-articulation-r314/delta-tree/delta-tree.blend",
+        "sha256": "397da4ea80c938b47dd12c65262bfcce97a8c694666ad8bb63282a5941a3a959",
+        "bytes": 39970886
+      },
+      "level_swap_checks": 960,
+      "min_level_swap_gap_m": 1.2981,
+      "adaptive_lifts": 16,
+      "min_upper_scale": 0.66316,
+      "min_neighbor_gap_m": 1.24,
+      "all_neighbor_pairs": 1770,
+      "kit": {
+        "path": "Assets/ShipConcepts/carrier-articulation-r314/delta-tree/DeltaRig.glb",
+        "sha256": "1ae5655dd470476e9fb7822913b12ce9aad74acd92605ea034d481d5f0e0cba2",
+        "bytes": 629556
+      },
+      "unchanged_hull_buffer": "82f56d27b49bb56cb6ed1332c9a9222baa011e7c8145090e27330086ed6d460a",
+      "clips": {
+        "Deck tracking": {
+          "seconds": 16,
+          "channels": 360,
+          "heads": 60,
+          "lifts": 60,
+          "opposed_pairs": 30
+        },
+        "Full joint travel": {
+          "seconds": 16,
+          "channels": 360,
+          "heads": 60,
+          "lifts": 60,
+          "opposed_pairs": 30
+        }
+      },
+      "packed_textures": true,
+      "media": {
+        "model": {
+          "path": "Assets/ShipConcepts/carrier-articulation-r314/delta-tree/delta-tree.glb",
+          "sha256": "8c09f543bbe5712ae586ceee00448f9b332953d778d5fc245441deffaa1c33f7",
+          "bytes": 39823340,
+          "report_file": "r314-delta-tree.glb"
+        },
+        "detail": {
+          "path": "Assets/ShipConcepts/carrier-articulation-r314/delta-tree/detail.json",
+          "sha256": "10e60814960b89525d9be27e5e9bb3744df690cde1ba9ad10a1a1bebdcc8ae40",
+          "bytes": 910,
+          "report_file": "r314-delta-tree-detail.json"
+        },
+        "gallery": {
+          "path": "Assets/ShipConcepts/carrier-articulation-r314/delta-tree/gallery.webp",
+          "sha256": "9286f4757143ceae320aeb0f8647b5eaa323b8555c49934b8f89eae4351da65a",
+          "bytes": 102322,
+          "report_file": "r314-delta-tree-gallery.webp"
+        },
+        "before": {
+          "path": "Assets/ShipConcepts/carrier-articulation-r314/delta-tree/before.webp",
+          "sha256": "72a0e6379e3d195de7a7591483233bb2303f63fe22da53fc571267781e1eff09",
+          "bytes": 102268,
+          "report_file": "r314-delta-tree-before.webp"
+        },
+        "inspection": {
+          "path": "Assets/ShipConcepts/carrier-articulation-r314/delta-tree/inspection.webp",
+          "sha256": "adeb0152978bb28c4fccbc245d592a02414b8afa35d7226079b2a9236359906a",
+          "bytes": 107678,
+          "report_file": "r314-delta-tree-inspection.webp"
+        },
+        "turned": {
+          "path": "Assets/ShipConcepts/carrier-articulation-r314/delta-tree/turned.webp",
+          "sha256": "44ae481f4dac89e65941a44dd175670d5ea560dbadcfff108b9a444a7d473359",
+          "bytes": 114084,
+          "report_file": "r314-delta-tree-turned.webp"
+        }
+      },
+      "travel": {
+        "Deck tracking": {
+          "poses": 41,
+          "heads": 60,
+          "possible_neighbors": 35,
+          "neighbor_checks": 1435,
+          "overlaps": 0,
+          "smallest_platform_gap_m": 0.4493
+        },
+        "Full joint travel": {
+          "poses": 41,
+          "heads": 60,
+          "possible_neighbors": 35,
+          "neighbor_checks": 1435,
+          "overlaps": 0,
+          "smallest_platform_gap_m": 0.4493
+        },
+        "level_pass": {
+          "directions": 60,
+          "smallest_gap_m": 1.2981
+        }
+      }
+    },
+    "glacier-tongue": {
+      "name": "Glacier Tongue",
+      "slug": "glacier-tongue",
+      "viewer": "hull-review.html?ship=glacier-tongue&round=216&reference=turret-motion&view=working",
+      "skin": {
+        "path": "Assets/ShipConcepts/carrier-articulation-r314/glacier-tongue/livery.png",
+        "sha256": "cdfd48b3bc4106f147d8cabdd38b20b0e66caf9c10f6de034ca97c25124c13e1",
+        "bytes": 136717
+      },
+      "skin_sources": [
+        "glacier-silver",
+        "bayarmor-color"
+      ],
+      "editable": {
+        "path": "Assets/ShipConcepts/carrier-articulation-r314/glacier-tongue/glacier-tongue.blend",
+        "sha256": "a60cf9421db235306574025cc2ac375b72b75b1d119926eea9c5fdc8e70df1cd",
+        "bytes": 75695771
+      },
+      "level_swap_checks": 960,
+      "min_level_swap_gap_m": 1.3024,
+      "adaptive_lifts": 14,
+      "min_upper_scale": 0.6206,
+      "min_neighbor_gap_m": 1.1607,
+      "all_neighbor_pairs": 1770,
+      "kit": {
+        "path": "Assets/ShipConcepts/carrier-articulation-r314/glacier-tongue/GlacierRig.glb",
+        "sha256": "5482683266bb0e47dc817d90a30520bfbb824885600782028144cf72bbdd3cf4",
+        "bytes": 712196
+      },
+      "unchanged_hull_buffer": "af66c051311f5f19bfec52a0ed777e15cbbdc0774e846312e07193a25bcb26ac",
+      "clips": {
+        "Deck tracking": {
+          "seconds": 16,
+          "channels": 360,
+          "heads": 60,
+          "lifts": 60,
+          "opposed_pairs": 30
+        },
+        "Full joint travel": {
+          "seconds": 16,
+          "channels": 360,
+          "heads": 60,
+          "lifts": 60,
+          "opposed_pairs": 30
+        }
+      },
+      "packed_textures": true,
+      "media": {
+        "model": {
+          "path": "Assets/ShipConcepts/carrier-articulation-r314/glacier-tongue/glacier-tongue.glb",
+          "sha256": "09d590067854d92806a55eafce9edf35889c935fa784fbe6592903223ad80247",
+          "bytes": 62682932,
+          "report_file": "r314-glacier-tongue.glb"
+        },
+        "detail": {
+          "path": "Assets/ShipConcepts/carrier-articulation-r314/glacier-tongue/detail.json",
+          "sha256": "6b6c66719f5187b6222ad777aa0ef668d795bae466798023910b36b1980d0b7e",
+          "bytes": 888,
+          "report_file": "r314-glacier-tongue-detail.json"
+        },
+        "gallery": {
+          "path": "Assets/ShipConcepts/carrier-articulation-r314/glacier-tongue/gallery.webp",
+          "sha256": "33a2fee771b9de13c4c96dbaa02ed3351ba29938b9b4d2aa9aa829fe8dc1dc50",
+          "bytes": 73230,
+          "report_file": "r314-glacier-tongue-gallery.webp"
+        },
+        "before": {
+          "path": "Assets/ShipConcepts/carrier-articulation-r314/glacier-tongue/before.webp",
+          "sha256": "508f3117a853ef79798a908e4b208cbb7f866ff95f44d41667b52cd077ee23f7",
+          "bytes": 106218,
+          "report_file": "r314-glacier-tongue-before.webp"
+        },
+        "inspection": {
+          "path": "Assets/ShipConcepts/carrier-articulation-r314/glacier-tongue/inspection.webp",
+          "sha256": "1c4f05bb0e2397de0e210317dc33397d49a9f7e435173d935e1fede945454721",
+          "bytes": 112604,
+          "report_file": "r314-glacier-tongue-inspection.webp"
+        },
+        "turned": {
+          "path": "Assets/ShipConcepts/carrier-articulation-r314/glacier-tongue/turned.webp",
+          "sha256": "d6c1f7cb4a32816cbcc205dc28fb516b6db7b94ad4038353c196a0308e0fdc5d",
+          "bytes": 115628,
+          "report_file": "r314-glacier-tongue-turned.webp"
+        }
+      },
+      "travel": {
+        "Deck tracking": {
+          "poses": 41,
+          "heads": 60,
+          "possible_neighbors": 65,
+          "neighbor_checks": 2665,
+          "overlaps": 0,
+          "smallest_platform_gap_m": 0.4205
+        },
+        "Full joint travel": {
+          "poses": 41,
+          "heads": 60,
+          "possible_neighbors": 65,
+          "neighbor_checks": 2665,
+          "overlaps": 0,
+          "smallest_platform_gap_m": 0.4205
+        },
+        "level_pass": {
+          "directions": 60,
+          "smallest_gap_m": 2.747
+        }
+      }
+    }
+  },
+  "windows": {
+    "combat": {
+      "state": "Success",
+      "test": "Aquila.Input.DuelBridge.Window",
+      "errors": 0,
+      "warnings": 0,
+      "run": ".runtime/carrier-articulation-r314/verify-combat/20261208T092949553021Z",
+      "movement": "Both carrier liveries, independent pivot turns, lift endpoints and muzzle sockets checked on all 120 fittings.",
+      "firing": "Both ships fired from all 60 distinct mounted turrets. The full duel reached a visible impact.",
+      "refits": [
+        "Delta bow Mount 27 swapped and restored independently.",
+        "Delta bow Mount 07 swapped and restored independently.",
+        "Glacier bow Mount 19 swapped and restored independently.",
+        "Glacier bow Mount 15 swapped and restored independently."
+      ]
+    },
+    "manual": {
+      "state": "Success",
+      "test": "Aquila.Boarding.LowerHangar.BothShips",
+      "errors": 0,
+      "warnings": 0,
+      "run": ".runtime/carrier-articulation-r314/verify-manual/20261208T093001846272Z"
+    },
+    "camera": {
+      "state": "Success",
+      "test": "Aquila.Boarding.SurveyCameras.BothCarriers",
+      "errors": 0,
+      "warnings": 0,
+      "run": ".runtime/carrier-articulation-r314/verify-camera/20261208T093145351201Z"
+    }
+  },
+  "shared_geometry": {
+    "DeckFoot": "a8ef307bcf741bf22cd7bd4135607029cf6778362d530e857cc090d8bee823fc",
+    "LiftSleeve": "6f4230cb578d960ac53e11842d0af07b41ce42cdca6f22c2c5a5265c5cb3d46d",
+    "BearingCap": "7a87295322b59628a093020ea157a2bf175a12ebad0b1841dc7948110b495c7a",
+    "OpenFork": "dea8414e250c8a37ddc4b686c4e8e08761907cb19b6ceabb4be4648df3b2fafd",
+    "HeadPlasmaCaster": "52f602e381cf8676503b766c59af8d588891f2a7a6b21ebb506143713985fc4b",
+    "HeadBurstTurret": "519aa0121ede682d0218ae524153a9298311140005a3fef79d18749dd2f2018d",
+    "HeadKineticCannon": "09752312095df69e7a9d2b031379d69f092a2a4e5f88cfec1782bb76cbda2d2f",
+    "HeadPulseRepeater": "cb955dce92cc431f7496c276c4d47c3333eaffab4c6551fc2ec9c742c79cead1"
+  },
+  "workspace": {
+    "url": "http://127.0.0.1:8953/",
+    "report_tab_found": true,
+    "navigation_acknowledged": true,
+    "snapshot_verified": true,
+    "host_status": "connected",
+    "local_model_links": "both passed in Chrome",
+    "round": 314,
+    "links": [
+      "Fly around Delta Tree",
+      "Fly around Glacier Tongue"
+    ]
+  },
+  "editor_combat": [
+    "Aquila.Combat.BothShipLoadouts",
+    "Aquila.Combat.FittedShieldGeometry",
+    "Aquila.Combat.FittingPreview",
+    "Aquila.Combat.FrameRateAndHold",
+    "Aquila.Combat.ImpactSurfacesAndDestruction",
+    "Aquila.Combat.InterceptionAfterDestruction",
+    "Aquila.Combat.LiveFitting",
+    "Aquila.Combat.MountInventoryAndInterception",
+    "Aquila.Combat.PhaseRounds",
+    "Aquila.Combat.ReserveCapacitor",
+    "Aquila.Combat.SwitchWithRoundsInFlight",
+    "Aquila.Combat.TravelAndArmor"
+  ],
+  "browser": {
+    "errors": [],
+    "ships": {
+      "delta-tree": {
+        "model_sha256": "8c09f543bbe5712ae586ceee00448f9b332953d778d5fc245441deffaa1c33f7",
+        "free_flight": true,
+        "drag_look": true,
+        "pointer_lock": true,
+        "keyboard": true,
+        "dolly": true,
+        "left_fixed": true,
+        "reset_matched": true,
+        "orbit": true,
+        "animation": [
+          "Deck tracking",
+          "Full joint travel"
+        ],
+        "pause": true
+      },
+      "glacier-tongue": {
+        "model_sha256": "09d590067854d92806a55eafce9edf35889c935fa784fbe6592903223ad80247",
+        "free_flight": true,
+        "drag_look": true,
+        "pointer_lock": true,
+        "keyboard": true,
+        "dolly": true,
+        "left_fixed": true,
+        "reset_matched": true,
+        "orbit": true,
+        "animation": [
+          "Deck tracking",
+          "Full joint travel"
+        ],
+        "pause": true
+      }
+    },
+    "touch_flight": true,
+    "mode_switch_kept_pose": true
+  },
+  "package": {
+    "path": ".runtime/carrier-articulation-r314/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "f37fa5c74f383a5be2ff2591ccac17fd803a73608b9a14ef7070cc5825191238",
+    "bytes": 333118976
+  },
+  "imported": {
+    "Delta": {
+      "parts": {
+        "BearingCap": "/Game/Foundation/CarrierRig/Delta/DeltaRig/StaticMeshes/BearingCap.BearingCap",
+        "DeckFoot": "/Game/Foundation/CarrierRig/Delta/DeltaRig/StaticMeshes/DeckFoot.DeckFoot",
+        "HeadBurstTurret": "/Game/Foundation/CarrierRig/Delta/DeltaRig/StaticMeshes/HeadBurstTurret.HeadBurstTurret",
+        "HeadKineticCannon": "/Game/Foundation/CarrierRig/Delta/DeltaRig/StaticMeshes/HeadKineticCannon.HeadKineticCannon",
+        "HeadPlasmaCaster": "/Game/Foundation/CarrierRig/Delta/DeltaRig/StaticMeshes/HeadPlasmaCaster.HeadPlasmaCaster",
+        "HeadPulseRepeater": "/Game/Foundation/CarrierRig/Delta/DeltaRig/StaticMeshes/HeadPulseRepeater.HeadPulseRepeater",
+        "LiftSleeve": "/Game/Foundation/CarrierRig/Delta/DeltaRig/StaticMeshes/LiftSleeve.LiftSleeve",
+        "OpenFork": "/Game/Foundation/CarrierRig/Delta/DeltaRig/StaticMeshes/OpenFork.OpenFork"
+      },
+      "textures": [
+        "/Game/Foundation/CarrierRig/Delta/DeltaRig/Textures/DeltaPlating.DeltaPlating",
+        "/Game/Foundation/CarrierRig/Delta/DeltaRig/Textures/DeltaSurface.DeltaSurface"
+      ],
+      "material": "/Game/Foundation/CarrierRig/Delta/DeltaRig/Materials/DeltaFinish.DeltaFinish",
+      "paired": 60
+    },
+    "Glacier": {
+      "parts": {
+        "BearingCap": "/Game/Foundation/CarrierRig/Glacier/GlacierRig/StaticMeshes/BearingCap.BearingCap",
+        "DeckFoot": "/Game/Foundation/CarrierRig/Glacier/GlacierRig/StaticMeshes/DeckFoot.DeckFoot",
+        "HeadBurstTurret": "/Game/Foundation/CarrierRig/Glacier/GlacierRig/StaticMeshes/HeadBurstTurret.HeadBurstTurret",
+        "HeadKineticCannon": "/Game/Foundation/CarrierRig/Glacier/GlacierRig/StaticMeshes/HeadKineticCannon.HeadKineticCannon",
+        "HeadPlasmaCaster": "/Game/Foundation/CarrierRig/Glacier/GlacierRig/StaticMeshes/HeadPlasmaCaster.HeadPlasmaCaster",
+        "HeadPulseRepeater": "/Game/Foundation/CarrierRig/Glacier/GlacierRig/StaticMeshes/HeadPulseRepeater.HeadPulseRepeater",
+        "LiftSleeve": "/Game/Foundation/CarrierRig/Glacier/GlacierRig/StaticMeshes/LiftSleeve.LiftSleeve",
+        "OpenFork": "/Game/Foundation/CarrierRig/Glacier/GlacierRig/StaticMeshes/OpenFork.OpenFork"
+      },
+      "textures": [
+        "/Game/Foundation/CarrierRig/Glacier/GlacierRig/Textures/GlacierPlating.GlacierPlating",
+        "/Game/Foundation/CarrierRig/Glacier/GlacierRig/Textures/GlacierSurface.GlacierSurface"
+      ],
+      "material": "/Game/Foundation/CarrierRig/Glacier/GlacierRig/Materials/GlacierFinish.GlacierFinish",
+      "paired": 60
+    }
+  },
+  "journals_unchanged": true,
+  "hub_search": "req_4c0fd350bc3c4f439ddede3f969ce8fa"
+}

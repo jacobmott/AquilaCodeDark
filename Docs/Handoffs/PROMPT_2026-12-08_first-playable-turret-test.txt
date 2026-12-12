@@ -1,0 +1,9 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. First playable turret test plan, round 330.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/). Last real inbox read: reports/game-direction/inbox/20261209T034150Z.json. Later damage direction came through chat.
+Jake wants modeled power and ammunition inside a breachable turret shell. A shot can miss everything inside. When a part breaks, show that damage through the hole and change what the turret can do. Each barrel needs power and a loaded round to fire. No overall turret health total is needed.
+Round 330 recommends one fitted Delta Tree twin turret in the Combat Simulator. Check stopped shots, empty-space breaches, one broken barrel, power loss, ammunition spills and ignition. Watch at normal speed and observer distance. Reuse the working turret on Glacier Tongue with its finish. Ignition odds and already loaded rounds after feed loss remain open.
+This is a plan. Both fitted models already have two moving barrels. Round 327 was an offline Delta visual study. The Windows build still resolves incoming damage shipwide. Shield strength is shared and reinforced armor can stop phase rounds.
+Latest tested Windows build: .runtime/carrier-impacts-r323/package/Windows/Aquila.exe. Preserve the accepted crew, camera, hangars and turret layout. Ordinary Windows 172 was last verified at defeat, helm Hold, revision 151681, parent 151680. Preserve both journals. Recheck before an authorized ordinary launch. Launch without injected input.
+Report 8953 serves the plan. Research Console last answered on 8776. No open report question. Sheet, Tripo and session Git approvals are spent. D&B stays paused.
+Do not start any of this. Read, say where things stand, then wait.

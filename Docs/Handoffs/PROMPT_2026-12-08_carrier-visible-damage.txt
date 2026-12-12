@@ -1,0 +1,8 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Player-visible turret damage, round 327.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/). Last real inbox read: reports/game-direction/inbox/20261209T034150Z.json. Jake clarified the damage direction in chat.
+Players read condition from the physical damage and behavior of the gun. Health or integrity may be tracked internally. Keep those values hidden. The current Delta Tree study shows an intact turret, a real hole through its housing with one barrel still firing, and a torn mount with detached metal. The revised stills and short film carry no health numbers, bars or status labels.
+This is a local Blender design study, not a game change. Round 326’s hit counts were examples only. Internal state, final balance and precise breakup remain open. Shield strength is uniform. Standard rounds can aim near center. Compatible phase guns could prioritize one working enemy turret at a time through an active shield. Reinforced armor can still block a phase round.
+Latest tested Windows build: .runtime/carrier-impacts-r323/package/Windows/Aquila.exe. Keep the accepted crew, camera, hangars and turret layout. Ordinary Windows 172 was last verified at defeat, helm Hold, revision 151681, parent 151680. Preserve both journals. Recheck before an authorized ordinary launch. Launch without injected input.
+Report 8953 holds the visual study. Research Console last answered on 8776. No open report question. Sheet, Tripo and session Git approvals are spent. D&B stays paused.
+Do not start any of this. Read, say where things stand, then wait.

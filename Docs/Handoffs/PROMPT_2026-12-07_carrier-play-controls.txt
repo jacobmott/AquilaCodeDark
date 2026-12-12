@@ -1,0 +1,9 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Carrier playtest and controls, round 289.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/). Controls table: http://127.0.0.1:8953/carrier-controls.html
+Last genuine inbox read was reports/game-direction/inbox/20261129T041449Z.json. Later direction came through chat.
+On December 7, the Windows carrier game opened on Delta Tree with separate saves and no injected input. Peregrine surveyed and parked. Both real journals matched. The game stayed open for Jake. Check the current window before launching or closing anything.
+Glacier 269 and Delta 270, their hangars and observer cameras remain accepted. Round 288 verified the workstation and both carrier builds. Epic’s launcher registration and the missing concept guide remain separate.
+The regular Windows 172 expedition still awaits approval. Last verified defeat, helm Hold, revision 151681, parent 151680. Recheck the journals before an authorized launch.
+Rounds 288 and 289 remain local. Git, sheet and Tripo approvals are spent. D&B remains paused.
+Do not start any of this. Read, say where things stand, then wait.

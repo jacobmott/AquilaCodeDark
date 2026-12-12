@@ -1,0 +1,123 @@
+{
+  "round": 348,
+  "verified_utc": "2026-12-10T08:35:23.667407+00:00",
+  "engine": "Unreal 5.8.4, packaged Windows Development",
+  "game": {
+    "path": ".runtime/carrier-conforming-shields-r348/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "bytes": 333387264,
+    "sha256": "bdca4c731305d074bb094389c6db9a4c61757785409c083780fe5448ba09e395"
+  },
+  "package_log": ".runtime/carrier-conforming-shields-r348/package.log",
+  "cause": "The direct turret duel forced the legacy comparison oval on launch and replay. Round 347's two player clips used that override.",
+  "field": {
+    "mesh": "One uncut carrier-specific hull at the ship pivot",
+    "uniform_scale": 1.08,
+    "open_hatches": "Covered by the continuous hull skin",
+    "fittings": "No duplicate mounted guns",
+    "views": [
+      "turret duel",
+      "replay",
+      "regular simulator",
+      "fitting",
+      "firing preview",
+      "campaign"
+    ],
+    "passage_seconds": 0.42,
+    "passage_rule": "First inward triangle crossed by the displayed phase projectile. The round continues."
+  },
+  "ships": {
+    "delta": {
+      "entry_s": 7.0167,
+      "barrel_s": 7.2,
+      "shield_charge_after": 100,
+      "entry_to_barrel_display_units": 124.36,
+      "clip": ".runtime/carrier-conforming-shields-r348/verify-passage/20261210T083310668909Z/delta-shield-passage.mp4",
+      "clip_sha256": "194c5b01548f19a59feeb16d8f63ba3bde2cefb6f79f4ac3a19c17755711c0e2",
+      "pixels": {
+        "cyan_pixels": 11416,
+        "control": "delta-control-028.png",
+        "lit": "delta-028.png",
+        "frames": 67,
+        "profile": "delta-profile.png",
+        "profile_control": "delta-profile-off.png",
+        "profile_blue_pixels": 150302
+      },
+      "same_round_continues": true,
+      "profile": ".runtime/carrier-conforming-shields-r348/verify-passage/20261210T083310668909Z/frames/delta-profile.png",
+      "profile_sha256": "1aa63bdb026d2700a80f9166facc2b30afdb97329af151a388f54e1556b68d63",
+      "profile_control": ".runtime/carrier-conforming-shields-r348/verify-passage/20261210T083310668909Z/frames/delta-profile-off.png"
+    },
+    "glacier": {
+      "entry_s": 7.25,
+      "barrel_s": 7.3,
+      "shield_charge_after": 100,
+      "entry_to_barrel_display_units": 34.17,
+      "clip": ".runtime/carrier-conforming-shields-r348/verify-passage/20261210T083310668909Z/glacier-shield-passage.mp4",
+      "clip_sha256": "34efac9584933557d3628c1d1ae2423086285ff3a96afaa0ee7df201408c5ee4",
+      "pixels": {
+        "cyan_pixels": 13141,
+        "control": "glacier-control-028.png",
+        "lit": "glacier-028.png",
+        "frames": 67,
+        "profile": "glacier-profile.png",
+        "profile_control": "glacier-profile-off.png",
+        "profile_blue_pixels": 146311
+      },
+      "same_round_continues": true,
+      "profile": ".runtime/carrier-conforming-shields-r348/verify-passage/20261210T083310668909Z/frames/glacier-profile.png",
+      "profile_sha256": "27df1537b7ae1edf01345d55f3468e89fa41a6145eedb820e2827a711b23d05e",
+      "profile_control": ".runtime/carrier-conforming-shields-r348/verify-passage/20261210T083310668909Z/frames/glacier-profile-off.png"
+    }
+  },
+  "capture": {
+    "viewport": [
+      1280,
+      720
+    ],
+    "simulated_fps": 60,
+    "clip_fps": 30,
+    "report": ".runtime/carrier-conforming-shields-r348/verify-passage/20261210T083310668909Z/report/index.json",
+    "controls": "Each profile was repeated from the same camera with its field hidden. Each crossing was repeated with only its ripple hidden."
+  },
+  "editor": {
+    "passed": 17,
+    "report": ".runtime/carrier-conforming-shields-r348/editor/20261210T083136382169Z/report/index.json"
+  },
+  "direct_launch_and_replay": {
+    "DeltaTree": ".runtime/carrier-conforming-shields-r348/verify-turret-duel/20261210T083354927879Z/report/index.json",
+    "GlacierTongue": ".runtime/carrier-conforming-shields-r348/verify-turret-duel/20261210T083347043197Z/report/index.json"
+  },
+  "player_view_checks": {
+    "feedback": {
+      "test": "Aquila.Input.CombatFeedback.BothShips",
+      "report": ".runtime/carrier-conforming-shields-r348/feedback/20261210T083336099712Z/report/index.json"
+    },
+    "match": {
+      "test": "Aquila.Input.CarrierShieldViews.Match",
+      "report": ".runtime/carrier-conforming-shields-r348/match/20261210T083326775201Z/report/index.json"
+    },
+    "fitting": {
+      "test": "Aquila.Input.CarrierShieldViews.Simulator",
+      "report": ".runtime/carrier-conforming-shields-r348/fitting/20261210T083310533517Z/report/index.json"
+    }
+  },
+  "shortcuts": [
+    ".runtime/carrier-conforming-shields-r348/shortcut.json",
+    ".runtime/carrier-conforming-shields-r348/simulator-shortcut.json"
+  ],
+  "journals": {
+    "revision": 151681,
+    "parent": 151680,
+    "matched": true,
+    "isolated_writes": 0,
+    "before": ".runtime/carrier-conforming-shields-r348/verify-passage/20261210T083310668909Z/journals-before.json",
+    "after": ".runtime/carrier-conforming-shields-r348/verify-passage/20261210T083310668909Z/journals-after.json"
+  },
+  "player_launch": {
+    "receipt": ".runtime/carrier-conforming-shields-r348/play/20261210T0836535761420Z/launch.json",
+    "opened_at_utc": "2026-12-10T08:36:57.5858011Z",
+    "ship": "Glacier Tongue",
+    "visible_windows": 1,
+    "sent_input": false
+  }
+}

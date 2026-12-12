@@ -195,10 +195,13 @@ bool FAquilaObserverTest::RunTest(const FString& Parameters)
             (EyeMeters() - BeforeZoom).Equals(Camera->GetForwardVector() * 9600.,0.05));
     }
     TestTrue(TEXT("Free movement translates the eye while paused"), !EyeMeters().Equals(BeforePan,1.));
+    const FRotator LookBeforePick=Camera->GetComponentRotation();
+    const double RangeBeforePick=Pawn->OrbitDistance;
     if (!TestTrue(TEXT("Flagship can be picked on screen"), ClickShip(Ship))) return false;
+    TestTrue(TEXT("Choosing a target preserves the player's world angle and selected distance"),
+        Camera->GetComponentRotation().Equals(LookBeforePick,.01) && Pawn->OrbitDistance==RangeBeforePick);
     if (!bTouch)
     {
-        const FRotator Chase = Camera->GetRelativeRotation();
         const FVector BeforeOrbit = EyeMeters();
         Drag(FVector2D(160,0), EKeys::RightMouseButton);
         TestTrue(TEXT("Follow orbits the selected ship at the same radius"),
@@ -213,12 +216,27 @@ bool FAquilaObserverTest::RunTest(const FString& Parameters)
         TestTrue(TEXT("Turning immediately after release keeps the new free eye fixed"), EyeMeters().Equals(BeforeRelease,0.05));
         Drag(FVector2D(160,0), EKeys::RightMouseButton);
         if (!TestTrue(TEXT("The flagship can be followed again"), ClickShip(Ship))) return false;
-        Drag(FVector2D(160,0), EKeys::RightMouseButton);
-        G->bPaused = false;
-        for (int32 I=0; I<220; ++I) Frame();
-        G->bPaused = true;
-        TestTrue(TEXT("Follow eases behind the selected ship after release"), Camera->GetRelativeRotation().Equals(Chase,0.15));
+        Drag(FVector2D(160,-24), EKeys::RightMouseButton);
     }
+    const FRotator HeldLook=Camera->GetComponentRotation();
+    const FVector HeldOffset=EyeMeters()-C.ShipPosition;
+    const double HeldRange=Pawn->OrbitDistance;
+    double WorstOffset=0.,WorstAngle=0.;
+    G->bPaused=false;
+    for (int32 I=0; I<220; ++I)
+    {
+        C.Heading+=UE_PI/220.;
+        C.ShipPosition+=FVector(12.,-4.,.25);
+        Frame();
+        WorstOffset=FMath::Max(WorstOffset,FVector::Dist(EyeMeters()-C.ShipPosition,HeldOffset));
+        WorstAngle=FMath::Max(WorstAngle,FMath::RadiansToDegrees(
+            Camera->GetComponentQuat().AngularDistance(HeldLook.Quaternion())));
+    }
+    G->bPaused=true;
+    TestTrue(TEXT("Following a translating and turning ship holds the chosen offset, facing, and zoom after release"),
+        WorstOffset<.05 && WorstAngle<.01 && Pawn->OrbitDistance==HeldRange);
+    AddInfo(FString::Printf(TEXT("Observer follow | 180 deg turn | 220 idle samples | position error %.6f m | angle error %.6f deg"),
+        WorstOffset,WorstAngle));
     FVector Eye = EyeMeters();
     const FVector Travel(2100, -450, 0);
     C.ShipPosition += Travel;

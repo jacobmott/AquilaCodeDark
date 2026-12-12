@@ -1,0 +1,192 @@
+{
+  "round": 353,
+  "recorded_utc": "2026-12-10T10:13:26.412590+00:00",
+  "scope": "One watched twin per carrier in the normal, isolated Windows simulator.",
+  "entry": "Aquila Turret Power Test opens Glacier Tongue, power case, at 1×. Replay keeps ship and case. The two buttons switch case or ship.",
+  "contact": "The regular simulated round reaches the first fitted mesh. After a penetrating casing contact, its path is tested against the power unit in the posed turret. A casing hole alone leaves firing intact.",
+  "controls": "Both comparisons use identical loadouts, initial ship positions and observer camera for each carrier. The left side is the empty casing and the right side is the power hit. Time is normal on both.",
+  "package": {
+    "path": ".runtime/carrier-turret-power-r353/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "bytes": 333423616,
+    "sha256": "810bc3177a391ddceb7e66a5cd2865150f07bd452882f1ef44155219a5f64ea6"
+  },
+  "capture": ".runtime/carrier-turret-power-r353/verify-power/20261210T100958974157Z",
+  "automation": ".runtime/carrier-turret-power-r353/verify-power/20261210T100958974157Z/report/index.json",
+  "ships": {
+    "delta": {
+      "casing": {
+        "hit_seconds": 7.0833,
+        "before": [
+          6.35,
+          6.4917
+        ],
+        "after": [
+          10.5167,
+          10.6583
+        ],
+        "neighbor_after": [
+          10.7667,
+          10.9083
+        ],
+        "checked_at": 11.625
+      },
+      "power": {
+        "hit_seconds": 7.0833,
+        "before": [
+          6.35,
+          6.4917
+        ],
+        "after": [
+          6.35,
+          6.4917
+        ],
+        "neighbor_after": [
+          10.7667,
+          10.9083
+        ],
+        "checked_at": 11.625
+      },
+      "arc_frame": 54,
+      "spark_pixels": 270,
+      "clip": {
+        "path": ".runtime/carrier-turret-power-r353/verify-power/20261210T100958974157Z/delta-receiver.mp4",
+        "bytes": 988255,
+        "sha256": "a2ba1161098589e3aaa3e71200eada4523ef815f381aa13bbb8af42c9442e9a5"
+      },
+      "poster": {
+        "path": ".runtime/carrier-turret-power-r353/verify-power/20261210T100958974157Z/delta-receiver.jpg",
+        "bytes": 196850,
+        "sha256": "3fc25a3b517aa78fb6d7d5e4664146db969ff5641fb829962663bb79272371ee"
+      },
+      "video": {
+        "width": 2560,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "duration": "6.000000",
+        "nb_frames": "144"
+      },
+      "watched_mount": 6,
+      "neighbor_mount": 19
+    },
+    "glacier": {
+      "casing": {
+        "hit_seconds": 7.3333,
+        "before": [
+          6.35,
+          6.4917
+        ],
+        "after": [
+          10.5167,
+          10.6583
+        ],
+        "neighbor_after": [
+          10.7667,
+          10.9083
+        ],
+        "checked_at": 11.875
+      },
+      "power": {
+        "hit_seconds": 7.3333,
+        "before": [
+          6.35,
+          6.4917
+        ],
+        "after": [
+          6.35,
+          6.4917
+        ],
+        "neighbor_after": [
+          10.7667,
+          10.9083
+        ],
+        "checked_at": 11.875
+      },
+      "arc_frame": 54,
+      "spark_pixels": 75,
+      "clip": {
+        "path": ".runtime/carrier-turret-power-r353/verify-power/20261210T100958974157Z/glacier-receiver.mp4",
+        "bytes": 968536,
+        "sha256": "c20904b7a4f83150de068c8120399bf150a0a02774249ff59491f8304fe95e4a"
+      },
+      "poster": {
+        "path": ".runtime/carrier-turret-power-r353/verify-power/20261210T100958974157Z/glacier-receiver.jpg",
+        "bytes": 156339,
+        "sha256": "c80adf279e4427aa6069a30e412149dc433cedd743616772d39b3ec63de69236"
+      },
+      "video": {
+        "width": 2560,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "duration": "6.000000",
+        "nb_frames": "144"
+      },
+      "watched_mount": 6,
+      "neighbor_mount": 16
+    }
+  },
+  "journals": {
+    "matched": true,
+    "isolated_files": 0,
+    "before": ".runtime/carrier-turret-power-r353/verify-power/20261210T100958974157Z/journals-before.json",
+    "after": ".runtime/carrier-turret-power-r353/verify-power/20261210T100958974157Z/journals-after.json",
+    "live_revision": 151681,
+    "live_parent": 151680,
+    "phase": "defeat",
+    "helm": "Hold",
+    "desktop_files": 3
+  },
+  "review": "Jake said the turret test looked good. In round 354 he requested visible movement and engine use from the carriers.",
+  "editor_combat": {
+    "passed": 17,
+    "report": ".runtime/carrier-turret-power-r353/editor/20261210T100514241432Z/report/index.json"
+  },
+  "cutaways": {
+    "delta": {
+      "cases": 9,
+      "pixels": {
+        "arc_pixels": 452,
+        "smoke_pixels": 3177
+      },
+      "report": ".runtime/carrier-turret-power-r353/delta/verify/20261210T101018112729Z/report/index.json"
+    },
+    "glacier": {
+      "cases": 9,
+      "pixels": {
+        "arc_pixels": 740,
+        "smoke_pixels": 3225
+      },
+      "report": ".runtime/carrier-turret-power-r353/glacier/verify/20261210T101018121435Z/report/index.json"
+    }
+  },
+  "barrel_entries": [
+    ".runtime/carrier-turret-power-r353/verify-turret-duel/20261210T101131379926Z/report/index.json",
+    ".runtime/carrier-turret-power-r353/verify-turret-duel/20261210T101140517536Z/report/index.json"
+  ],
+  "phase": [
+    ".runtime/carrier-turret-power-r353/verify-passage/20261210T101150613343Z/report/index.json"
+  ],
+  "manual_play": {
+    "ship": "Glacier Tongue",
+    "case": "power",
+    "utc": "2026-12-10T10:13:10.6011488Z",
+    "windows": 1,
+    "responding": true,
+    "input_sent": false,
+    "isolated_writes": 0,
+    "receipt": ".runtime/carrier-turret-power-r353/play/20261210T1013054623374Z/launch.json"
+  },
+  "desktop": [
+    {
+      "name": "Aquila Turret Duel",
+      "receipt": ".runtime/carrier-turret-power-r353/shortcut.json"
+    },
+    {
+      "name": "Aquila Combat Simulator",
+      "receipt": ".runtime/carrier-turret-power-r353/simulator-shortcut.json"
+    },
+    {
+      "name": "Aquila Turret Power Test",
+      "receipt": ".runtime/carrier-turret-power-r353/power-shortcut.json"
+    }
+  ]
+}

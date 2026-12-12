@@ -10,6 +10,11 @@ class UStaticMesh;
 class UStaticMeshComponent;
 class UTextRenderComponent;
 
+struct FAquilaCameraSection
+{
+    double Limits[16];
+};
+
 UCLASS()
 class AAquilaBoardingBay : public AActor
 {
@@ -24,6 +29,8 @@ public:
     void SelectShip(bool bDelta, bool bManual) { bDeltaTree=bDelta; bManualBridge=bManual; }
     void SelectDuelDeck(bool bGlacier) { bDeltaTree=!bGlacier; bDuelDeck=true; }
     void UpdateDuelInstruments(const FAquilaCampaign& Duel);
+    FTransform CoreArrival() const;
+    void AnimateCore(double Clock,bool bSpeaking);
     bool IsDeltaTree() const { return bDeltaTree; }
     bool UsesReviewedExterior() const { return bReviewedExterior; }
     bool HasHangar() const { return bHangar; }
@@ -44,7 +51,13 @@ public:
     bool CanBoardSurvey(FVector WalkerLocation) const;
     void PassengerCamera(FMinimalViewInfo& View,const FRotator& Look) const;
     FVector SurveyOrbitFocus(const USceneComponent* Target) const;
-    void SurveyOrbit(FMinimalViewInfo& View,const FRotator& Look,double Distance,const USceneComponent* Target=nullptr) const;
+    void SurveyOrbit(FMinimalViewInfo& View,const FRotator& Look,double Distance,const USceneComponent* Target=nullptr,bool ExteriorEye=false) const;
+    bool InCameraHangar(const FVector& Point) const;
+    bool OrbitEyeBlocked(const FVector& Eye,const FVector& Focus,bool ExteriorEye=false) const;
+    double CarrierEnvelopeTravel(const FVector& Start,const FVector& End,FVector* Normal=nullptr) const;
+    double OrbitTravel(const FVector& Start,const FVector& End,const FVector& Focus,FVector* Normal=nullptr) const;
+    FRotator TurnOutsideOrbit(const FVector& Focus,const FRotator& Look,double Radius,double Yaw,double Pitch) const;
+    FVector ZoomOutsideOrbit(const FVector& Focus,const FVector& Eye,double Radius,const FVector& Retreat) const;
     USceneComponent* PickSurveyShip(FVector Start,FVector Direction) const;
     const USceneComponent* ActiveSurveyCraft() const { return ShuttleFrame.Get(); }
     FString SurveyShipName(const USceneComponent* Target) const;
@@ -76,6 +89,7 @@ private:
     UPROPERTY() TObjectPtr<UStaticMesh> Sphere;
     UPROPERTY() TObjectPtr<UStaticMesh> Cylinder;
     UPROPERTY() TObjectPtr<UStaticMeshComponent> ExteriorMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> CameraPressureHull;
     UPROPERTY() TObjectPtr<USceneComponent> HullFrame;
     UPROPERTY() TObjectPtr<USceneComponent> ShuttleFrame;
     UPROPERTY() TObjectPtr<USceneComponent> ShuttleRamp;
@@ -84,12 +98,17 @@ private:
     UPROPERTY() TArray<TObjectPtr<USceneComponent>> DoorSlats;
     UPROPERTY() TArray<TObjectPtr<USceneComponent>> StoredShips;
     FCollisionQueryParams FlightQuery(const USceneComponent* IgnoreCraft=nullptr) const;
+    TMap<int32,FAquilaCameraSection> CameraSections;
+    void BuildCameraSections();
+    bool InsideCarrierBody(const FVector& Eye,const FVector& Focus) const;
+    double ClearOrbitRadius(const FVector& Focus,const FVector& Outward,double Requested,bool ExteriorEye) const;
     bool bHangar = false;
     bool bAutomaticFlight=false, bWaitingForWalker=false;
     ESurveyLeg SurveyLeg=ESurveyLeg::Boarding;
     double SurveyClock=0., SurveySpeed=0., BuoyRange=0.;
     int32 SurveyTrips=0;
     static constexpr double StandDepth=137., Hover=5.5;
+    static constexpr double SurveyRange=480., ClimbStart=105.;
     EFlight Flight = EFlight::Flying;
     FVector Craft = FVector::ZeroVector, LiftStart = FVector::ZeroVector;
     double DoorOpening = 0., DoorDelay = 0., ManeuverTime = 0., CraftYaw = 180.;
@@ -101,6 +120,7 @@ private:
     void FlySurveyCourse(double Seconds);
     void StartManeuver(EFlight Next);
     void PoseDoor();
+    FTransform ShuttlePoseAt(FVector Position) const;
     void PoseShuttle(double Ramp = 0.);
     bool MoveShuttle(FVector Destination);
     bool AtStand() const;
@@ -121,12 +141,16 @@ private:
     UTextRenderComponent* Sign(const TCHAR* Text, FVector Position, double Height, FColor Color, double Yaw = 90,
         USceneComponent* Parent = nullptr);
     void Exterior();
+    TArray<TWeakObjectPtr<class UAquilaGunRig>> DeckRigs;
+    void FitCarrierGuns(UStaticMeshComponent* Hull);
     void GlacierExteriorLights();
     void DeltaTerminal();
     void DeltaPassage();
     void DeltaBridge();
     void CommandRoom();
     void GlacierCommandRoom();
+    void BuildAICore();
+    UPROPERTY() TObjectPtr<USceneComponent> CoreFigure;
     void TrainingRange();
     USceneComponent* BridgeFrame(USceneComponent* Parent,FVector Position);
     UPROPERTY() TObjectPtr<USceneComponent> LiftCar;

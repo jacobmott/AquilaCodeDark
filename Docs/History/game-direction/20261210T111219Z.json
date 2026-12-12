@@ -1,0 +1,8 @@
+{
+  "source": "Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md",
+  "archive": "Docs/History/game-direction/20261210T111219Z.md",
+  "saved_at_utc": "2026-12-10T11:12:19.688482+00:00",
+  "sha256": "63e9138643ce6cc10c7ccb1b013bb3aff785679512b74db43c1907cff3eba68c",
+  "bytes": 8985,
+  "reason": "Preserve the verified moving duel before its player launch."
+}

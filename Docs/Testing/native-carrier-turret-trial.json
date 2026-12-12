@@ -1,0 +1,283 @@
+{
+  "round": 332,
+  "local_date": "2026-12-09",
+  "verified_utc": "2026-12-09T06:28:50.096734+00:00",
+  "scope": "One independent Delta Tree twin turret in the native Windows Combat Simulator. A second model and regular local damage in whole-ship duels remain open.",
+  "controls": {
+    "entry": "Turret damage trial in fitting, or use the dedicated Windows shortcut.",
+    "transport": "Plays automatically. Previous, Replay, Next, Pause, Stay on this case, and Play all cases.",
+    "inspection": "Inspect turret or Wide view; right-drag or arrow keys to orbit; wheel to zoom. Show carrier deck or Show cutaway.",
+    "feed": "Interrupt feed or Restore feed in the magazine case.",
+    "exit": "Back to fitting restores the previous duel."
+  },
+  "build": {
+    "engine": "Unreal Engine 5.8 Windows Development",
+    "bootstrap": {
+      "path": ".runtime/carrier-turret-trial-r332/package/Windows/Aquila.exe",
+      "bytes": 171520,
+      "sha256": "b4ff849eeca265764669f570a56d9f64907a26a48319e6dbf72e2856427aade9"
+    },
+    "runtime": {
+      "path": ".runtime/carrier-turret-trial-r332/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "bytes": 333268480,
+      "sha256": "46873b6c0887fee43f168bc87561409427656c7c13d499edecdd8eb691b3834c"
+    },
+    "package_log": ".runtime/carrier-turret-trial-r332/package.log",
+    "shortcut": ".runtime/carrier-turret-trial-r332/package/Windows/Play Delta Turret Trial.lnk",
+    "desktop_shortcut": "Aquila Delta Turret Trial",
+    "save_scope": ".runtime/carrier-turret-trial-r332/player/Campaign",
+    "visible_game_launched": false,
+    "window_input_injected": false
+  },
+  "geometry": {
+    "source": "Assets/ShipConcepts/carrier-volley-r319/delta-tree/DeltaVolley.glb",
+    "open_shell": {
+      "path": "Assets/ShipConcepts/carrier-turret-trial-r332/TrialReceiver.glb",
+      "bytes": 55516,
+      "sha256": "bb6126e1ec71affdbe30a2be97993b9917288a13f31e98ee2b735e02dbb5be33"
+    },
+    "original_material_and_both_muzzle_sockets_retained": true,
+    "mesh_depth_probes_passed": 3,
+    "fitting_number": 7,
+    "other_deck_panels_closed": 59,
+    "receipt": "Assets/ShipConcepts/carrier-turret-trial-r332/receiver.ledger-record.json"
+  },
+  "exercise": {
+    "cases": {
+      "feed": {
+        "contact": "none",
+        "end_reserve": 7,
+        "deliveries": 4,
+        "shots_from_each_barrel": [
+          3,
+          1
+        ],
+        "local_rounds_lost": 0,
+        "target_hits": 4
+      },
+      "shield": {
+        "contact": "shield",
+        "end_reserve": 6,
+        "deliveries": 6,
+        "shots_from_each_barrel": [
+          6,
+          2
+        ],
+        "local_rounds_lost": 0,
+        "target_hits": 6
+      },
+      "armor": {
+        "contact": "armor",
+        "end_reserve": 6,
+        "deliveries": 6,
+        "shots_from_each_barrel": [
+          6,
+          2
+        ],
+        "local_rounds_lost": 0,
+        "target_hits": 6
+      },
+      "breach": {
+        "contact": "empty space",
+        "end_reserve": 6,
+        "deliveries": 6,
+        "shots_from_each_barrel": [
+          6,
+          2
+        ],
+        "local_rounds_lost": 0,
+        "target_hits": 6
+      },
+      "barrel": {
+        "contact": "first barrel",
+        "end_reserve": 7,
+        "deliveries": 5,
+        "shots_from_each_barrel": [
+          3,
+          4
+        ],
+        "local_rounds_lost": 0,
+        "target_hits": 5
+      },
+      "power": {
+        "contact": "shared power",
+        "end_reserve": 9,
+        "deliveries": 2,
+        "shots_from_each_barrel": [
+          3,
+          1
+        ],
+        "local_rounds_lost": 0,
+        "target_hits": 4
+      },
+      "spill": {
+        "contact": "local loader or loaded rounds",
+        "end_reserve": 12,
+        "deliveries": 0,
+        "shots_from_each_barrel": [
+          0,
+          0
+        ],
+        "local_rounds_lost": 2,
+        "target_hits": 0
+      },
+      "ignition": {
+        "contact": "local loader or loaded rounds",
+        "end_reserve": 12,
+        "deliveries": 0,
+        "shots_from_each_barrel": [
+          0,
+          0
+        ],
+        "local_rounds_lost": 2,
+        "target_hits": 0
+      }
+    },
+    "case_logic": "Registered shield, armor or hull contact from a staged practice shot. On hull contact the trial checks the posed parts along its displayed path.",
+    "readable_state": "Physical opening, dropped barrel, dark power unit, loose rounds and separate secondary burst. Actual firing is gated per barrel.",
+    "trial_choices": [
+      "12 reserve rounds.",
+      "An interrupted feed can finish previously loaded ammunition.",
+      "Spill and ignition use separate repeatable presets and have no assigned odds."
+    ],
+    "limits": [
+      "A fixed trial turret and a common breached housing. Normal duel aiming and shipwide damage are unchanged.",
+      "No shared magazines or failure propagation across other mounts."
+    ]
+  },
+  "verification": {
+    "packaged_trial": {
+      "passed": 1,
+      "tests": [
+        "Aquila.Input.TurretDamageTrial"
+      ],
+      "report": ".runtime/carrier-turret-trial-r332/verify/20261209T062557263294Z/report/index.json",
+      "log": ".runtime/carrier-turret-trial-r332/verify/20261209T062557263294Z/game.log",
+      "journal_checks": [
+        ".runtime/carrier-turret-trial-r332/verify/20261209T062557263294Z/journals-before.json",
+        ".runtime/carrier-turret-trial-r332/verify/20261209T062557263294Z/journals-after.json"
+      ]
+    },
+    "regular_bridge_and_fitting": {
+      "passed": 1,
+      "tests": [
+        "Aquila.Input.DuelBridge.Window"
+      ],
+      "report": ".runtime/carrier-turret-trial-r332/verify-combat/20261209T062644234642Z/report/index.json",
+      "log": ".runtime/carrier-turret-trial-r332/verify-combat/20261209T062644234642Z/game.log",
+      "journal_checks": [
+        ".runtime/carrier-turret-trial-r332/verify-combat/20261209T062644234642Z/journals-before.json",
+        ".runtime/carrier-turret-trial-r332/verify-combat/20261209T062644234642Z/journals-after.json"
+      ]
+    },
+    "editor_combat": {
+      "passed": 16,
+      "tests": [
+        "Aquila.Combat.BothShipLoadouts",
+        "Aquila.Combat.CarrierBarrelShots",
+        "Aquila.Combat.CarrierEnergyShots",
+        "Aquila.Combat.CarrierHatchCycle",
+        "Aquila.Combat.FittedShieldGeometry",
+        "Aquila.Combat.FittingPreview",
+        "Aquila.Combat.FrameRateAndHold",
+        "Aquila.Combat.ImpactSurfacesAndDestruction",
+        "Aquila.Combat.InterceptionAfterDestruction",
+        "Aquila.Combat.LiveFitting",
+        "Aquila.Combat.MountInventoryAndInterception",
+        "Aquila.Combat.PhaseRounds",
+        "Aquila.Combat.ReserveCapacitor",
+        "Aquila.Combat.SwitchWithRoundsInFlight",
+        "Aquila.Combat.TravelAndArmor",
+        "Aquila.Combat.TurretFeedContinuity"
+      ],
+      "report": ".runtime/carrier-turret-trial-r332/editor-rules-delivery/report/index.json",
+      "log": ".runtime/carrier-turret-trial-r332/editor-rules-delivery/game.log",
+      "journal_checks": [
+        ".runtime/carrier-turret-trial-r332/editor-rules-delivery/journals-before.json",
+        ".runtime/carrier-turret-trial-r332/editor-rules-delivery/journals-after.json"
+      ]
+    },
+    "before_after_journals_identical": true,
+    "ordinary_expedition": {
+      "revision": 151681,
+      "parent": 151680,
+      "phase": "defeat",
+      "helm": "Hold",
+      "live_journal_sha256": "f52f3ea0d9bfa957aced3415d6ce677b495ef598fa7d1020f39c4414882e303b",
+      "parent_journal_sha256": "8dc85d4ba7e4d4adc0a19fd2e11c2d22a8ada62a42d7d6cdae5258490e9bf43f"
+    },
+    "viewport_frames": {
+      "count": 953,
+      "captures_per_case": [
+        167,
+        112,
+        112,
+        112,
+        112,
+        112,
+        112,
+        112
+      ],
+      "other": [
+        "carrier-deck.png",
+        "cutaway-controls.png"
+      ],
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "source": ".runtime/carrier-turret-trial-r332/verify/20261209T062557263294Z/frames"
+    }
+  },
+  "media": {
+    "feed": {
+      "path": "Assets/ShipConcepts/carrier-turret-trial-r332/r332-feed.mp4",
+      "bytes": 188159,
+      "sha256": "86e6b577e41d47c8526479b56228a9da650820c169d28174e547e4d5732042eb",
+      "duration_seconds": 6.958333,
+      "frames": 167,
+      "fps": 24,
+      "width": 1280,
+      "height": 810,
+      "viewport_height": 720,
+      "cases": [
+        "feed"
+      ]
+    },
+    "damage": {
+      "path": "Assets/ShipConcepts/carrier-turret-trial-r332/r332-damage.mp4",
+      "bytes": 2667000,
+      "sha256": "1db8527b0d429a719911bdbffad96a0d8e525cf9910c903628a143052a56391f",
+      "duration_seconds": 32.666667,
+      "frames": 784,
+      "fps": 24,
+      "width": 1280,
+      "height": 810,
+      "viewport_height": 720,
+      "cases": [
+        "shield",
+        "armor",
+        "breach",
+        "barrel",
+        "power",
+        "spill",
+        "ignition"
+      ]
+    },
+    "deck": {
+      "path": "Assets/ShipConcepts/carrier-turret-trial-r332/r332-deck.png",
+      "bytes": 872972,
+      "sha256": "c010afd914d9dcb00e3e3edeee928836b7eeff5692589c43c85b162a0212c364",
+      "width": 1280,
+      "height": 720
+    },
+    "controls": {
+      "path": "Assets/ShipConcepts/carrier-turret-trial-r332/r332-controls.png",
+      "bytes": 308686,
+      "sha256": "31f56ebb3264fb5a1be839ab288eff79fce110d70b870f640ef509bc904d26ed",
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "media_receipt": "Assets/ShipConcepts/carrier-turret-trial-r332/trial-views.ledger-record.json",
+  "owner_playtest": "Open. No owner verdict recorded for the playable trial."
+}

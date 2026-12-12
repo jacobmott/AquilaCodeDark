@@ -296,11 +296,20 @@ bool FAquilaSimulatorTest::RunTest(const FString& ModeName)
         Redraw();
         return AquilaUITest::ClickText(*this,Window,Text,Scope);
     };
+    auto ChooseMount=[&](int32 Index) {
+        const FString Label=FString::Printf(TEXT("Mount %02d"),Index+1);
+        return Click(TEXT("Choose mount")) && Click(*Label);
+    };
     const bool bMenu = ModeName.Equals(TEXT("Menu"), ESearchCase::IgnoreCase);
     if (bMenu && !TestTrue(TEXT("Menu precedes match loading"), Game->Session() == EAquilaSession::Menu && Game->Campaign.Sequence == 0))
         return false;
     if (bMenu && !Click(TEXT("Combat Simulator"))) return false;
     if (!TestTrue(TEXT("Duel active"), Game->Session() == EAquilaSession::Simulator)) return false;
+    // This fixture compares the original sparse expedition loadout with the simulator, then equips a whole carrier.
+    // The full carrier preset itself is exercised by the rendered duel bridge test.
+    Game->StartDuel(FAquilaDuelLoadout{});
+    const int32 Available=AquilaHulls::Layout(false).NumGuns;
+    const FString StoredText=FString::Printf(TEXT("0 installed  ·  %d in stock"),Available);
     if (!Click(TEXT("Replay duel")) || !Click(TEXT("Speed 8×"))) return false;
     if (!TestFalse(TEXT("Real-time speed selected"), Game->bFastDuel)) return false;
     for (bool bPiercing : {false, true, true})
@@ -308,8 +317,8 @@ bool FAquilaSimulatorTest::RunTest(const FString& ModeName)
         const auto ExpectedAmmo = bPiercing ? EAquilaAmmo::Piercing : EAquilaAmmo::Standard;
         if (ExpectedAmmo != Game->Campaign.Loadout.Resolute.Rack->Stock[0].Ammo)
         {
-            if (!Click(TEXT("Configure ship")) || !Click(TEXT("07")) || !Click(TEXT("Piercing")) ||
-                !Click(TEXT("27")) || !Click(TEXT("Piercing")) || !Click(TEXT("Start duel"))) return false;
+            if (!Click(TEXT("Configure ship")) || !ChooseMount(6) || !Click(TEXT("Piercing")) ||
+                !ChooseMount(26) || !Click(TEXT("Piercing")) || !Click(TEXT("Start duel"))) return false;
         }
         else if (!Click(TEXT("Replay duel"))) return false;
         const auto& Duel = Game->Campaign;
@@ -352,18 +361,11 @@ bool FAquilaSimulatorTest::RunTest(const FString& ModeName)
     auto* Flight = Cast<AAquilaFlightPawn>(Game->GetWorld()->GetFirstPlayerController()->GetPawn());
     if (!TestNotNull(TEXT("Shield comparison pawn"), Flight)) return false;
     const FString Frozen = FAquilaSave::Encode(Game->Campaign);
-    if (!Click(TEXT("Oval"))) return false;
-    TestTrue(TEXT("Oval button shows only the two bubbles"), !Flight->bDuelMeshShield &&
-        Flight->ShieldShells[0]->IsVisible() && Flight->ShieldShells[1]->IsVisible() &&
-        Flight->ShieldMaterials[0]->K2_GetScalarParameterValue(TEXT("ShellStrength")) == 1 &&
-        Flight->ShieldMaterials[1]->K2_GetScalarParameterValue(TEXT("ShellStrength")) == 1 &&
-        !Flight->HullShieldRoots[0]->IsVisible() && !Flight->HullShieldRoots[1]->IsVisible());
-    if (!Click(TEXT("Ship mesh"))) return false;
-    TestTrue(TEXT("Ship mesh button restores the two ship-shaped shields"), Flight->bDuelMeshShield &&
-        Flight->HullShieldRoots[0]->IsVisible() && Flight->HullShieldRoots[1]->IsVisible() &&
-        Flight->ShieldMaterials[0]->K2_GetScalarParameterValue(TEXT("ShellStrength")) == 0 &&
-        Flight->ShieldMaterials[1]->K2_GetScalarParameterValue(TEXT("ShellStrength")) == 0);
-    TestTrue(TEXT("Both shape switches preserve pause and every serialized combat value"),
+    Flight->RenderCampaign(0);
+    TestTrue(TEXT("Both powered fields follow the ships after replay and pause"),
+        Flight->HullShieldRoots[0]->IsVisible() && Flight->HullShieldRoots[1]->IsVisible());
+    TestFalse(TEXT("The retired oval control is absent"), FindText(Window, TEXT("Oval")).IsValid());
+    TestTrue(TEXT("Refreshing the fields preserves the paused duel"),
         Game->bPaused && Frozen == FAquilaSave::Encode(Game->Campaign));
     auto CaptureLab = [&](const TCHAR* Name)
     {
@@ -434,6 +436,7 @@ bool FAquilaSimulatorTest::RunTest(const FString& ModeName)
             Body->GetMaterial(Body->GetMaterialIndex(TEXT("Spine")))!=Plate && MatchingTiles==1);
     };
     auto PickPort = [&](int32 Part) {
+        if (Part>=0 && Flight->SelectedPart>=0) return ChooseMount(Part);
         Redraw();
         return ClickAt(Flight->MountCanvas->GetCachedGeometry().LocalToAbsolute(Flight->FittingPin(Part)), TEXT("physical port"));
     };
@@ -698,8 +701,8 @@ bool FAquilaSimulatorTest::RunTest(const FString& ModeName)
     TestTrue(TEXT("Changing ships discards the placement tool and leaves opposing gear intact"), !Flight->PlacementWeapon.IsSet() &&
         Game->Campaign.Loadout.Sentinel.Rack->Stock[0].Weapon == EAquilaWeapon::KineticCannon);
     if (!Click(TEXT("Delta Tree")) || !PickModel(EAquilaWeapon::KineticCannon)) return false;
-    if (!Click(TEXT("Done placing")) || !Click(TEXT("30")) || !Click(TEXT("Move a turret here")) ||
-        !Click(TEXT("07")) || !Click(TEXT("Cancel"))) return false;
+    if (!Click(TEXT("Done placing")) || !ChooseMount(29) || !Click(TEXT("Move a turret here")) ||
+        !ChooseMount(6) || !Click(TEXT("Cancel"))) return false;
     Redraw();
     TestTrue(TEXT("Cancel exits with the moved cannon and the same paused encounter"), Game->bPaused && !Game->bFittingOpen &&
         Game->Campaign.BattleTime==EditingTime && FirstRack.At(29)==0 && FirstRack.Stock[0].Weapon==EAquilaWeapon::KineticCannon &&
@@ -707,16 +710,15 @@ bool FAquilaSimulatorTest::RunTest(const FString& ModeName)
     if (!CheckFinish(false, EAquilaDefense::PrismPlate)) return false;
     if (!Click(TEXT("Configure ship")) || !PickPort(6) || !Click(TEXT("Move a turret here")) || !PickPort(29)) return false;
     const auto& Fitting = Game->Campaign.Loadout;
-    for (int32 I = 0; I < 30; ++I)
+    for (int32 I = 0; I < Available; ++I)
     {
-        const FString Pin = FString::Printf(TEXT("%02d"), I+1);
-        if (!Click(*Pin) || !TestEqual(TEXT("Click selects the matching physical mount"), Flight->SelectedPart, I)) return false;
+        if (!ChooseMount(I) || !TestEqual(TEXT("Click selects the matching physical mount"), Flight->SelectedPart, I)) return false;
     }
     Slate.ForceRedrawWindow(Window);
     TestTrue(TEXT("Last empty mount remains inspectable with all stock installed"),
-        FindText(Window,TEXT("Empty mount · No spare turrets")).IsValid() && Fitting.Resolute.Rack->At(29) == INDEX_NONE);
-    if (!Click(TEXT("07")) || !Click(TEXT("Fit interception chip")) || !Click(TEXT("30")) ||
-        !Click(TEXT("Move a turret here")) || !Click(TEXT("07"))) return false;
+        FindText(Window,TEXT("Empty mount · No spare turrets")).IsValid() && Fitting.Resolute.Rack->At(Available-1) == INDEX_NONE);
+    if (!ChooseMount(6) || !Click(TEXT("Fit interception chip")) || !ChooseMount(29) ||
+        !Click(TEXT("Move a turret here")) || !ChooseMount(6)) return false;
     TestTrue(TEXT("Moving carries the chip and consumes no extra inventory"), Fitting.Resolute.Rack->At(6) == INDEX_NONE &&
         Fitting.Resolute.Rack->At(29) == 0 && Fitting.Resolute.Rack->Stock[0].bIntercept && Fitting.Resolute.Rack->Installed() == 2);
     if (!PickModel(EAquilaWeapon::PulseRepeater) || !PickPort(29)) return false;
@@ -740,7 +742,7 @@ bool FAquilaSimulatorTest::RunTest(const FString& ModeName)
     TestTrue(TEXT("Replay retains the relocated chip and resets counters"), Duel.Loadout.Resolute.Rack->At(29) == 0 &&
         Duel.Loadout.Resolute.Rack->Stock[0].bIntercept && Duel.DuelStats->Shots[0].Intercepted == 0);
     if (!Click(TEXT("Configure ship")) || !Click(TEXT("Delta Tree")) || !PickModel(EAquilaWeapon::TwinTurrets) || !PickPort(29) ||
-        !Click(TEXT("Phase")) || !Click(TEXT("27")) || !Click(TEXT("Phase")) ||
+        !Click(TEXT("Phase")) || !ChooseMount(26) || !Click(TEXT("Phase")) ||
         !Click(TEXT("Armor")) || !Click(TEXT("Light plating")) || !Click(TEXT("Shield")) || !PickDefense(EAquilaDefense::ShieldEmitter) ||
         !Click(TEXT("Glacier Tongue")) || !PickModel(EAquilaWeapon::KineticCannon) || !PickPort(14) || !Click(TEXT("Phase")) ||
         !Click(TEXT("Armor")) || !Click(TEXT("Light plating")) || !Click(TEXT("Shield")) || !PickDefense(EAquilaDefense::ShieldEmitter) ||
@@ -819,13 +821,12 @@ bool FAquilaSimulatorTest::RunTest(const FString& ModeName)
         TestTrue(TEXT("Later standard fire reaches the hull with the reserve exhausted"), Duel.Shield == 0 && Duel.Hull < 100);
     }
     if (!Click(TEXT("Configure ship")) || !Click(TEXT("Borrow full lab stock")) || !PickModel(EAquilaWeapon::TwinTurrets)) return false;
-    for (int32 I = 0; I < 30; ++I)
+    for (int32 I = 0; I < Available; ++I)
     {
-        const FString Pin = FString::Printf(TEXT("%02d"), I+1);
-        if (!Click(*Pin)) return false;
+        if (!ChooseMount(I)) return false;
     }
     if (!Click(TEXT("Start duel"))) return false;
-    TestEqual(TEXT("All thirty player-fitted mounts start the duel"), Duel.Loadout.Resolute.Rack->Installed(), 30);
+    TestEqual(TEXT("All player-fitted mounts start the duel"), Duel.Loadout.Resolute.Rack->Installed(), Available);
     TestEqual(TEXT("Borrowing on one ship leaves the opposing stock intact"), Duel.Loadout.Sentinel.Rack->Stock.Num(), 1);
     auto BareShip = [&](bool bEnemy, int32 Bodies) {
         const int32 Side = bEnemy ? 1 : 0;
@@ -854,11 +855,11 @@ bool FAquilaSimulatorTest::RunTest(const FString& ModeName)
     CaptureLab(TEXT("full-fitting.png"));
     if (!PickModel(EAquilaWeapon::KineticCannon) || !PickAmmo(EAquilaAmmo::Phase) || !Click(TEXT("Clear fitting"))) return false;
     Redraw();
-    if (!TestTrue(TEXT("Clear strips all thirty mounts and active tools from only Delta Tree"), BareShip(false,30) &&
+    if (!TestTrue(TEXT("Clear strips every mount and active tools from only Delta Tree"), BareShip(false,Available) &&
         Duel.Shield==0 && Duel.EnemyShield==100 && Duel.Loadout.Resolute.Rack->Installed()==0 && Duel.CampaignId==EncounterId &&
         !Flight->PlacementWeapon && !Flight->PlacementAmmo && !Flight->FiringPreview && AmmoHidden() &&
         Game->Campaign.Loadout.Sentinel.Rack->Installed()==1 && Game->Campaign.Loadout.Sentinel.bReserveCapacitor &&
-        FindText(Window,TEXT("0 installed  ·  30 in stock")).IsValid())) return false;
+        FindText(Window,*StoredText).IsValid())) return false;
     CaptureLab(TEXT("clear-fitting.png"));
     if (!Click(TEXT("Clear fitting")) || !PickPort(29) || !PickModel(EAquilaWeapon::KineticCannon) || !PickPort(29)) return false;
     if (!TestTrue(TEXT("A returned body can be refitted with clean ammunition and no chip"), Flight->FittedTurret() &&
@@ -869,7 +870,7 @@ bool FAquilaSimulatorTest::RunTest(const FString& ModeName)
         Flight->MountedReserve[0] && Flight->HullShieldRoots[0]->IsVisible());
     if (!Click(TEXT("Clear fitting"))) return false;
     Redraw();
-    TestTrue(TEXT("Clear also strips shield hardware from the open shield view"), BareShip(false,30));
+    TestTrue(TEXT("Clear also strips shield hardware from the open shield view"), BareShip(false,Available));
     if (!Click(TEXT("Cancel"))) return false;
     Redraw();
     if (!TestTrue(TEXT("Cancel closes fitting without rolling back Clear or starting a duel"), Game->bPaused && !Game->bFittingOpen &&
@@ -881,8 +882,8 @@ bool FAquilaSimulatorTest::RunTest(const FString& ModeName)
     CaptureLab(TEXT("closed-after-clear.png"));
     if (!Click(TEXT("Configure ship"))) return false;
     Redraw();
-    if (!TestTrue(TEXT("Reopening shows the same bare ship and all thirty spares"), BareShip(false,30) &&
-        FindText(Window,TEXT("0 installed  ·  30 in stock")).IsValid())) return false;
+    if (!TestTrue(TEXT("Reopening shows the same bare ship and all stored turrets"), BareShip(false,Available) &&
+        FindText(Window,*StoredText).IsValid())) return false;
     CaptureLab(TEXT("reopened-after-clear.png"));
     if (!PickModel(EAquilaWeapon::TwinTurrets) || !PickPort(6) || !PickPort(Flight->ShieldPart) ||
         !PickDefense(EAquilaDefense::ShieldEmitter) || !PickDefense(EAquilaDefense::ReserveCapacitor) ||
@@ -929,7 +930,7 @@ bool FAquilaSimulatorTest::RunTest(const FString& ModeName)
     if (!Click(TEXT("Configure ship")) || !Click(TEXT("Delta Tree")) || !Click(TEXT("Clear fitting")) || !Click(TEXT("Cancel")) ||
         !Click(TEXT("Configure ship")) || !Click(TEXT("Delta Tree"))) return false;
     Redraw();
-    if (!TestTrue(TEXT("A defeated ship stays cleared on reentry without reviving or restarting either side"), BareShip(false,30) &&
+    if (!TestTrue(TEXT("A defeated ship stays cleared on reentry without reviving or restarting either side"), BareShip(false,Available) &&
         Duel.CampaignId==IdleEncounter && Duel.BattleTime==FinishedTime && Duel.Expedition==FinishedStage && Duel.Hull==0 &&
         Duel.EnemyHull==100 && Duel.DuelStats->Shots[1].Hits==EnemyHits && Duel.Loadout.Sentinel.Rack->Installed()==1)) return false;
     if (!Click(TEXT("Cancel"))) return false;

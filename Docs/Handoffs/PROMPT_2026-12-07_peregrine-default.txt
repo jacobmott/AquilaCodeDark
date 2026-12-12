@@ -1,0 +1,9 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Peregrine’s default outside orbit, round 299.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/).
+Last genuine inbox read was reports/game-direction/inbox/20261208T005146Z.json. Jake approved the round 298 recommendation in chat.
+Peregrine’s ordinary outside view now crosses both poles. V leaves the seat. C restores an upright stern view at the same zoom. The fuselage stays centered. The shuttle’s turns and foreground objects leave the chosen camera angle and distance alone. Contact at the camera can move it clear.
+Both carriers passed from separate cold starts. Both normal passenger windows opened. The temporary Delta launch closed. Glacier Tongue opened for play with no injected input. Check its process before launching again. Both journals matched. See Docs/Testing/native-default-shuttle-orbit.json.
+Glacier 269 and Delta 270 remain accepted. The on-foot orbit is a proposal. The regular Windows 172 expedition awaits separate review. Its last verified state was defeat, helm Hold, revision 151681, parent 151680. Preserve both journals. Recheck before any authorized launch.
+Rounds 288 through 299 stay local. Git, sheet and Tripo approvals are spent. D&B stays paused.
+Do not start any of this. Read, say where things stand, then wait.

@@ -1,0 +1,87 @@
+{
+  "round": 368,
+  "verified_utc": "2026-12-11T02:56:08.899782+00:00",
+  "receipt": {
+    "file": "reports/game-direction/inbox/20261211T025353Z.json",
+    "sha256": "60abb55f7d800b5991a8880b2ee3b247799aff1a646fe0890d52c0ae6919ca18",
+    "submitted_at": "20261211T025353Z"
+  },
+  "decision": "Jake confirmed that both voices sound the right age. Final casting remains open.",
+  "accepted_age_picks": {
+    "delta": {
+      "name": "Delta Tree",
+      "number": 5,
+      "submitted_choice": "Delta 5 sounds right",
+      "response_question": "aquila-direction-r367-delta",
+      "profile": "natural",
+      "full_performance": {
+        "audio": ".runtime/ship-voices-r367/delta-5-full.mp3",
+        "sha256": "e2997b65604db870d43032aecf05b5f4d17ff577a9ab53205ad6bfae2d346b9f",
+        "seconds": 10.815,
+        "lufs": -19.26
+      },
+      "source_and_preview_id_match": true
+    },
+    "glacier": {
+      "name": "Glacier Tongue",
+      "number": 6,
+      "submitted_choice": "Glacier 6 sounds right",
+      "response_question": "aquila-direction-r367-glacier",
+      "profile": "natural",
+      "full_performance": {
+        "audio": ".runtime/ship-voices-r367/glacier-6-full.mp3",
+        "sha256": "bcd4f912cac0341d53a0921b7806c21f936654611d76c517c24215544dea4aa5",
+        "seconds": 10.724,
+        "lufs": -19.26
+      },
+      "source_and_preview_id_match": true
+    }
+  },
+  "final_cast": {},
+  "provider_calls_this_round": 0,
+  "credits_spent_this_round": 0,
+  "approved_full_pass": 4014,
+  "auditions_booked": 1946,
+  "remaining_approved_credits": 2068,
+  "test_sentence": "Peregrine is back with six people aboard.",
+  "stages": {
+    "delta": {
+      "reading": {
+        "takes": 1,
+        "estimated_credits": 41,
+        "draft": ".runtime/ship-voices-r368/delta/reading/job.draft.json"
+      },
+      "game": {
+        "takes": 19,
+        "estimated_credits": 973,
+        "draft": ".runtime/ship-voices-r368/delta/game/job.draft.json"
+      }
+    },
+    "glacier": {
+      "reading": {
+        "takes": 1,
+        "estimated_credits": 41,
+        "draft": ".runtime/ship-voices-r368/glacier/reading/job.draft.json"
+      },
+      "game": {
+        "takes": 19,
+        "estimated_credits": 1013,
+        "draft": ".runtime/ship-voices-r368/glacier/game/job.draft.json"
+      }
+    }
+  },
+  "dialogue_source": "native/Aquila/Source/Aquila/AquilaShipMind.cpp",
+  "dialogue_sha256": "af0c46fe67ec6f82e6a51e2b7be3c2f8921cfc533a73d0bd34913e22be442d57",
+  "dry_run_runner_sha256": "f0e48bf2da81f32af6a8c6d24003abb9bac07d12e7407c96d1c5d780c1939c21",
+  "report_checks": {
+    "paseo_round_visible": 368,
+    "verified_playback": [
+      "delta-5",
+      "glacier-6"
+    ],
+    "hashes_match_age_auditions": true,
+    "simultaneous_players_max": 1,
+    "mobile_width_px": 390,
+    "user_submission_made": false
+  }
+}

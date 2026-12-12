@@ -14,6 +14,7 @@ struct FAquilaFiringPreview
     FString Description;
     double ShieldCapacity = 0, HullCapacity = 0;
     double DescriptionAge = 0, TimeSinceResult = -1, ShieldBreakHold = 0;
+    double PhasePassAge = 1.;
     int32 Pass = 0;
     bool bSentIncoming = false;
     void Advance(double Seconds);

@@ -1,6 +1,7 @@
 #pragma once
 #include "GameFramework/GameModeBase.h"
 #include "AquilaSimulation.h"
+#include "AquilaShipMind.h"
 #include "AquilaGameMode.generated.h"
 
 enum class EAquilaSession : uint8 { Menu, Match, Simulator, Boarding };
@@ -18,13 +19,15 @@ public:
     bool Save();
     void PlayMatch();
     void TravelToBoarding(bool bEnter);
-    void StartDuel(FAquilaDuelLoadout Loadout = {});
+    void StartDuel(FAquilaDuelLoadout Loadout = FAquilaDuelLoadout::Carriers(), bool bFly=false);
     bool ReturnToMenu();
     EAquilaSession Session() const { return ActiveSession; }
     void Background();
     void Foreground();
     void Command(int32 CommandId);
     FAquilaCampaign Campaign;
+    FAquilaShipMind ShipMinds[2];
+    FAquilaPhasePaths PhasePaths;
     bool bFittingOpen = false;
     FString SaveStatus;
     bool bPaused = false;

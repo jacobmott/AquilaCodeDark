@@ -1,0 +1,75 @@
+// Integrate the exposed part of a contact cloud once, on the sphere's exit face.
+// The eye and surface point share the mesh instance's coordinates, even on moving carriers.
+if (FaceSign > 0) return 0;
+float3 exitPoint = SpherePosition / 50.;
+float3 sight = exitPoint - EyePosition / 50.;
+float eyeDistance = length(sight);
+float3 ray = sight / max(eyeDistance, 0.0001);
+float nearEnd = min(eyeDistance, 2. * dot(exitPoint, ray));
+float farEnd = max(0., (1. - OpaqueDepth / max(ExitDepth, 0.001)) * eyeDistance);
+if (nearEnd <= farEnd) return 0;
+
+struct ImpactNoise
+{
+    float4 hash4(float4 h)
+    {
+        h = frac(h * 0.1031);
+        h *= h + 33.33;
+        return frac(h * (h + h));
+    }
+    float sample3(float3 p)
+    {
+        float3 i = floor(p), f = frac(p);
+        f = f*f*(3.-2.*f);
+        float4 h = dot(i, float3(1, 57, 113)) + float4(0, 57, 113, 170);
+        float4 x = lerp(hash4(h), hash4(h + 1.), f.x);
+        return lerp(lerp(x.x, x.y, f.y), lerp(x.z, x.w, f.y), f.z);
+    }
+};
+ImpactNoise noise;
+float age = saturate(Settings.x);
+bool shield = Settings.y < .5;
+bool armor = !shield && Settings.y < 1.5;
+float seed = Settings.z;
+float3 offset = float3(seed, .73 * seed, 1.71 * seed);
+float fade = 1. - smoothstep(armor ? .18 : .29, 1., age);
+const int steps = 16;
+float stride = (nearEnd - farEnd) / steps;
+float3 p = exitPoint - (nearEnd - .5 * stride) * ray;
+float3 light = 0.;
+float transmittance = 1.;
+for (int i = 0; i < steps; ++i, p += ray * stride)
+{
+    // Overlapping lobes give the plume a broken silhouette and a hotter base at the contact.
+    float body = length((p - float3(-.06,.03,-.13)) * float3(1.10,1.19,1.22)) - .57;
+    float crest = length((p - float3(.19,-.12,.25)) * float3(1.14,1.07,.94)) - .37;
+    float curl = length((p - float3(-.31,.16,.15)) * float3(1.02,1.14,1.04)) - .29;
+    float shape = min(body, min(crest, curl));
+    if (shape > .20) continue;
+    float3 q = p*3.1 + offset - float3(.48,-.22,1.5)*age;
+    float coarse = noise.sample3(q);
+    float detail = noise.sample3(q*2.45 + 2.4*coarse);
+    float billow = .68*coarse + .32*detail;
+    float depth = -shape + .48*(billow - .49);
+    float density = smoothstep(-.065,.17,depth) * (2.0 + 4.5*billow);
+    float alpha = 1. - exp(-density * stride * fade);
+    float core = saturate(1. - 2.25*length(p - float3(0,0,-.23)));
+    float heat = saturate(.27 + .95*depth + 1.22*(billow-.47) + .67*core - .49*age);
+    float3 gas;
+    if (shield)
+    {
+        gas = lerp(float3(.009,.025,.12), float3(.045,.22,1.35), smoothstep(.06,.49,heat));
+        gas = lerp(gas, float3(.32,.86,2.55), smoothstep(.41,.76,heat));
+        gas = lerp(gas, float3(2.20,2.62,3.20), smoothstep(.70,.98,heat));
+    }
+    else
+    {
+        gas = lerp(float3(.067,.017,.012), float3(.97,.087,.009), smoothstep(.06,.49,heat));
+        gas = lerp(gas, float3(2.14,.66,.05), smoothstep(.41,.76,heat));
+        gas = lerp(gas, float3(2.85,1.88,.84), smoothstep(.70,.98,heat));
+        if (armor) gas *= float3(1.,1.40,1.29);
+    }
+    light += transmittance * alpha * gas;
+    transmittance *= 1.-alpha;
+}
+return float4(light, 1.-transmittance);

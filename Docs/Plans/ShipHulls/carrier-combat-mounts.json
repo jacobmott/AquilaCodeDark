@@ -1,0 +1,1536 @@
+{
+  "ships": {
+    "Delta": {
+      "model": "delta-tree",
+      "seats": [
+        {
+          "name": "Gun01",
+          "xy": [
+            -308,
+            67
+          ],
+          "yaw": 18,
+          "surface": {
+            "name": "Common aft engine bed",
+            "z": 132.12277,
+            "normal": [
+              -0.07784454,
+              0.06969211,
+              0.99452657
+            ],
+            "forward": [
+              0.94827741,
+              0.31310749,
+              0.05228326
+            ],
+            "max_foot_gap_m": -0.7998
+          }
+        },
+        {
+          "name": "Gun02",
+          "xy": [
+            -107,
+            125
+          ],
+          "yaw": 18,
+          "surface": {
+            "name": "Recessed deck between branches",
+            "z": 131.04507,
+            "normal": [
+              0.17945376,
+              0.05818466,
+              0.98204422
+            ],
+            "forward": [
+              0.93397266,
+              0.3034898,
+              -0.18865073
+            ],
+            "max_foot_gap_m": -0.7695
+          }
+        },
+        {
+          "name": "Gun03",
+          "xy": [
+            -48,
+            129
+          ],
+          "yaw": 18,
+          "surface": {
+            "name": "Recessed deck between branches",
+            "z": 120.43646,
+            "normal": [
+              0.18641263,
+              0.05814989,
+              0.98074925
+            ],
+            "forward": [
+              0.93260884,
+              0.30350462,
+              -0.19525772
+            ],
+            "max_foot_gap_m": -0.7654
+          }
+        },
+        {
+          "name": "Gun04",
+          "xy": [
+            47,
+            155
+          ],
+          "yaw": 18,
+          "surface": {
+            "name": "Recessed deck between branches",
+            "z": 96.23755,
+            "normal": [
+              0.23066549,
+              0.06755207,
+              0.97068542
+            ],
+            "forward": [
+              0.92266297,
+              0.30162182,
+              -0.24024436
+            ],
+            "max_foot_gap_m": -0.7874
+          }
+        },
+        {
+          "name": "Gun05",
+          "xy": [
+            139,
+            137
+          ],
+          "yaw": 18,
+          "surface": {
+            "name": "Recessed deck between branches",
+            "z": 80.63391,
+            "normal": [
+              0.16562477,
+              0.06858032,
+              0.98380142
+            ],
+            "forward": [
+              0.93653423,
+              0.30161646,
+              -0.1786928
+            ],
+            "max_foot_gap_m": -0.7762
+          }
+        },
+        {
+          "name": "Gun06",
+          "xy": [
+            -173,
+            93
+          ],
+          "yaw": 18,
+          "surface": {
+            "name": "Recessed deck between branches",
+            "z": 150.79593,
+            "normal": [
+              -0.00067737,
+              0.1494032,
+              0.98877615
+            ],
+            "forward": [
+              0.95207441,
+              0.30252922,
+              -0.04505967
+            ],
+            "max_foot_gap_m": -0.6672
+          }
+        },
+        {
+          "name": "Gun07",
+          "xy": [
+            405,
+            126
+          ],
+          "yaw": 18,
+          "surface": {
+            "name": "Foredeck perimeter · continuous plating and stepped sills",
+            "z": 57.5578,
+            "normal": [
+              0.0901486,
+              -0.11038044,
+              0.98979259
+            ],
+            "forward": [
+              0.94766611,
+              0.31513587,
+              -0.05116824
+            ],
+            "max_foot_gap_m": -0.6564
+          }
+        },
+        {
+          "name": "Gun08",
+          "xy": [
+            321,
+            79
+          ],
+          "yaw": 18,
+          "surface": {
+            "name": "Recessed deck between branches",
+            "z": 59.25708,
+            "normal": [
+              0.15074667,
+              0.06066143,
+              0.98670942
+            ],
+            "forward": [
+              0.93904001,
+              0.30319357,
+              -0.16210374
+            ],
+            "max_foot_gap_m": -0.737
+          }
+        },
+        {
+          "name": "Gun09",
+          "xy": [
+            226,
+            118
+          ],
+          "yaw": 18,
+          "surface": {
+            "name": "Recessed deck between branches",
+            "z": 68.66922,
+            "normal": [
+              0.11514298,
+              0.06539328,
+              0.99119419
+            ],
+            "forward": [
+              0.94409704,
+              0.30309525,
+              -0.12966838
+            ],
+            "max_foot_gap_m": -0.7662
+          }
+        },
+        {
+          "name": "Gun10",
+          "xy": [
+            505,
+            54
+          ],
+          "yaw": 18,
+          "surface": {
+            "name": "Recessed deck between branches",
+            "z": 55.35376,
+            "normal": [
+              0.08565566,
+              0.10673003,
+              0.99059159
+            ],
+            "forward": [
+              0.94747901,
+              0.29876533,
+              -0.11411782
+            ],
+            "max_foot_gap_m": -0.6437
+          }
+        },
+        {
+          "name": "Gun11",
+          "xy": [
+            -308,
+            -23
+          ],
+          "yaw": 0,
+          "surface": {
+            "name": "Common aft engine bed",
+            "z": 135.46692,
+            "normal": [
+              -0.07336938,
+              -0.06971627,
+              0.99486512
+            ],
+            "forward": [
+              0.99730486,
+              -0.00512886,
+              0.07318989
+            ],
+            "max_foot_gap_m": -0.7998
+          }
+        },
+        {
+          "name": "Gun12",
+          "xy": [
+            233,
+            -42
+          ],
+          "yaw": 0,
+          "surface": {
+            "name": "Recessed deck between branches",
+            "z": 71.70004,
+            "normal": [
+              0.10208022,
+              -0.02194238,
+              0.99453413
+            ],
+            "forward": [
+              0.99477619,
+              0.00225165,
+              -0.10205539
+            ],
+            "max_foot_gap_m": -0.7914
+          }
+        },
+        {
+          "name": "Gun13",
+          "xy": [
+            -86,
+            -126
+          ],
+          "yaw": 0,
+          "surface": {
+            "name": "Recessed deck between branches",
+            "z": 128.22314,
+            "normal": [
+              0.16422677,
+              -0.05094935,
+              0.98510599
+            ],
+            "forward": [
+              0.9864226,
+              0.00848242,
+              -0.16400757
+            ],
+            "max_foot_gap_m": -0.7624
+          }
+        },
+        {
+          "name": "Gun14",
+          "xy": [
+            37,
+            64
+          ],
+          "yaw": 0,
+          "surface": {
+            "name": "Recessed deck between branches",
+            "z": 103.29614,
+            "normal": [
+              0.24777256,
+              0.02919857,
+              0.96837819
+            ],
+            "forward": [
+              0.96881819,
+              -0.00746745,
+              -0.24766001
+            ],
+            "max_foot_gap_m": -0.7977
+          }
+        },
+        {
+          "name": "Gun15",
+          "xy": [
+            63,
+            -67
+          ],
+          "yaw": 0,
+          "surface": {
+            "name": "Recessed deck between branches",
+            "z": 97.63345,
+            "normal": [
+              0.19626455,
+              -0.02683875,
+              0.98018354
+            ],
+            "forward": [
+              0.98055106,
+              0.00537198,
+              -0.19619103
+            ],
+            "max_foot_gap_m": -0.7797
+          }
+        },
+        {
+          "name": "Gun16",
+          "xy": [
+            109,
+            -6
+          ],
+          "yaw": 0,
+          "surface": {
+            "name": "Recessed deck between branches",
+            "z": 90.37015,
+            "normal": [
+              0.1585142,
+              0.00090545,
+              0.98735631
+            ],
+            "forward": [
+              0.98735672,
+              -0.00014536,
+              -0.15851414
+            ],
+            "max_foot_gap_m": -0.7804
+          }
+        },
+        {
+          "name": "Gun17",
+          "xy": [
+            216,
+            26
+          ],
+          "yaw": 0,
+          "surface": {
+            "name": "Recessed deck between branches",
+            "z": 73.69296,
+            "normal": [
+              0.11759206,
+              0.01643299,
+              0.992926
+            ],
+            "forward": [
+              0.99306196,
+              -0.00194589,
+              -0.11757596
+            ],
+            "max_foot_gap_m": -0.7717
+          }
+        },
+        {
+          "name": "Gun18",
+          "xy": [
+            296,
+            -75
+          ],
+          "yaw": 0,
+          "surface": {
+            "name": "Recessed deck between branches",
+            "z": 63.67758,
+            "normal": [
+              0.13847631,
+              -0.04631643,
+              0.98928213
+            ],
+            "forward": [
+              0.99036568,
+              0.00647612,
+              -0.1383248
+            ],
+            "max_foot_gap_m": -0.7663
+          }
+        },
+        {
+          "name": "Gun19",
+          "xy": [
+            393,
+            34
+          ],
+          "yaw": 0,
+          "surface": {
+            "name": "Recessed deck between branches",
+            "z": 50.177,
+            "normal": [
+              0.13178821,
+              0.02946615,
+              0.9908399
+            ],
+            "forward": [
+              0.99127787,
+              -0.00391746,
+              -0.13172998
+            ],
+            "max_foot_gap_m": -0.7569
+          }
+        },
+        {
+          "name": "Gun20",
+          "xy": [
+            445,
+            42
+          ],
+          "yaw": 0,
+          "surface": {
+            "name": "Recessed deck between branches",
+            "z": 44.86642,
+            "normal": [
+              0.04039353,
+              0.05088437,
+              0.99788731
+            ],
+            "forward": [
+              0.99918389,
+              -0.00205708,
+              -0.04034112
+            ],
+            "max_foot_gap_m": -0.7833
+          }
+        },
+        {
+          "name": "Gun21",
+          "xy": [
+            -304,
+            -101
+          ],
+          "yaw": -18,
+          "surface": {
+            "name": "Common aft engine bed",
+            "z": 126.93054,
+            "normal": [
+              -0.11064676,
+              -0.34830871,
+              0.93082666
+            ],
+            "forward": [
+              0.95132506,
+              -0.30818126,
+              -0.00223584
+            ],
+            "max_foot_gap_m": -0.4186
+          }
+        },
+        {
+          "name": "Gun22",
+          "xy": [
+            -171,
+            -113
+          ],
+          "yaw": -18,
+          "surface": {
+            "name": "Recessed deck between branches",
+            "z": 149.61176,
+            "normal": [
+              0.00036854,
+              -0.25531444,
+              0.96685803
+            ],
+            "forward": [
+              0.95402771,
+              -0.28969517,
+              -0.07686233
+            ],
+            "max_foot_gap_m": -0.7982
+          }
+        },
+        {
+          "name": "Gun23",
+          "xy": [
+            -44,
+            -139
+          ],
+          "yaw": -18,
+          "surface": {
+            "name": "Recessed deck between branches",
+            "z": 120.05722,
+            "normal": [
+              0.1901435,
+              -0.05614676,
+              0.98014945
+            ],
+            "forward": [
+              0.93185669,
+              -0.30391788,
+              -0.19818455
+            ],
+            "max_foot_gap_m": -0.7653
+          }
+        },
+        {
+          "name": "Gun24",
+          "xy": [
+            41,
+            -165
+          ],
+          "yaw": -18,
+          "surface": {
+            "name": "Recessed deck between branches",
+            "z": 97.98328,
+            "normal": [
+              0.24391288,
+              -0.06523968,
+              0.96760029
+            ],
+            "forward": [
+              0.91925681,
+              -0.30233562,
+              -0.2521112
+            ],
+            "max_foot_gap_m": -0.7842
+          }
+        },
+        {
+          "name": "Gun25",
+          "xy": [
+            133,
+            -141
+          ],
+          "yaw": -18,
+          "surface": {
+            "name": "Recessed deck between branches",
+            "z": 82.26663,
+            "normal": [
+              0.16470231,
+              -0.0625269,
+              0.98435944
+            ],
+            "forward": [
+              0.93669045,
+              -0.30273828,
+              -0.17595643
+            ],
+            "max_foot_gap_m": -0.7483
+          }
+        },
+        {
+          "name": "Gun26",
+          "xy": [
+            -267,
+            -137
+          ],
+          "yaw": -18,
+          "surface": {
+            "name": "Recessed deck between branches",
+            "z": 127.29495,
+            "normal": [
+              -0.33018261,
+              -0.05546993,
+              0.94228584
+            ],
+            "forward": [
+              0.89330679,
+              -0.34085253,
+              0.29295495
+            ],
+            "max_foot_gap_m": -0.7936
+          }
+        },
+        {
+          "name": "Gun27",
+          "xy": [
+            405,
+            -126
+          ],
+          "yaw": -18,
+          "surface": {
+            "name": "Foredeck perimeter · continuous plating and stepped sills",
+            "z": 57.49359,
+            "normal": [
+              0.08273698,
+              0.10849582,
+              0.99064785
+            ],
+            "forward": [
+              0.94828755,
+              -0.3142373,
+              -0.04478383
+            ],
+            "max_foot_gap_m": -0.741
+          }
+        },
+        {
+          "name": "Gun28",
+          "xy": [
+            333,
+            -93
+          ],
+          "yaw": -18,
+          "surface": {
+            "name": "Recessed deck between branches",
+            "z": 57.02347,
+            "normal": [
+              0.15849294,
+              -0.06600171,
+              0.98515171
+            ],
+            "forward": [
+              0.93776709,
+              -0.30217969,
+              -0.17111462
+            ],
+            "max_foot_gap_m": -0.7465
+          }
+        },
+        {
+          "name": "Gun29",
+          "xy": [
+            226,
+            -118
+          ],
+          "yaw": -18,
+          "surface": {
+            "name": "Recessed deck between branches",
+            "z": 69.29568,
+            "normal": [
+              0.11246467,
+              -0.06042099,
+              0.99181706
+            ],
+            "forward": [
+              0.94441003,
+              -0.30383351,
+              -0.12559846
+            ],
+            "max_foot_gap_m": -0.7859
+          }
+        },
+        {
+          "name": "Gun30",
+          "xy": [
+            517,
+            -54
+          ],
+          "yaw": -18,
+          "surface": {
+            "name": "Recessed deck between branches",
+            "z": 54.01584,
+            "normal": [
+              0.13479543,
+              -0.11621224,
+              0.98403502
+            ],
+            "forward": [
+              0.94170278,
+              -0.29393053,
+              -0.16370918
+            ],
+            "max_foot_gap_m": -0.5783
+          }
+        },
+        {
+          "name": "Armor",
+          "xy": [
+            -342,
+            1
+          ],
+          "yaw": 0,
+          "surface": {
+            "name": "Recessed drive service channels",
+            "z": 147.35657,
+            "normal": [
+              -0.01434144,
+              -0.01726145,
+              0.99974817
+            ],
+            "forward": [
+              0.99989718,
+              -0.00024758,
+              0.01433931
+            ],
+            "max_foot_gap_m": 0.2945
+          }
+        },
+        {
+          "name": "Shield",
+          "xy": [
+            -374,
+            30
+          ],
+          "yaw": 0,
+          "surface": {
+            "name": "Recessed drive service channels",
+            "z": 146.9769,
+            "normal": [
+              -0.00718472,
+              0.0506099,
+              0.99869269
+            ],
+            "forward": [
+              0.99997425,
+              0.00036363,
+              0.00717551
+            ],
+            "max_foot_gap_m": 0.3192
+          }
+        },
+        {
+          "name": "Reserve",
+          "xy": [
+            97,
+            66
+          ],
+          "yaw": 0,
+          "surface": {
+            "name": "Recessed deck between branches",
+            "z": 91.13367,
+            "normal": [
+              0.16491391,
+              0.03282495,
+              0.98576152
+            ],
+            "forward": [
+              0.98630792,
+              -0.00548844,
+              -0.16482253
+            ],
+            "max_foot_gap_m": -0.7906
+          }
+        }
+      ],
+      "hull_sha256": "8139942c8a112ead46deef1dae9dfdc9ab54f7e6c3fefa29f4462689ff82b432",
+      "length_m": 1279.69995
+    },
+    "Glacier": {
+      "model": "glacier-tongue",
+      "seats": [
+        {
+          "name": "Gun01",
+          "xy": [
+            -488,
+            90
+          ],
+          "yaw": 18,
+          "surface": {
+            "name": "Layered shell and recessed port wall",
+            "z": 148.05133,
+            "normal": [
+              -0.29177314,
+              0.25092235,
+              0.92298782
+            ],
+            "forward": [
+              0.91111505,
+              0.366593,
+              0.18835846
+            ],
+            "max_foot_gap_m": -0.6767
+          }
+        },
+        {
+          "name": "Gun02",
+          "xy": [
+            -363,
+            109
+          ],
+          "yaw": 18,
+          "surface": {
+            "name": "Layered shell and recessed port wall",
+            "z": 171.66025,
+            "normal": [
+              0.12881951,
+              0.18530223,
+              0.97420156
+            ],
+            "forward": [
+              0.94326591,
+              0.28027037,
+              -0.17803891
+            ],
+            "max_foot_gap_m": -0.471
+          }
+        },
+        {
+          "name": "Gun03",
+          "xy": [
+            -272,
+            132
+          ],
+          "yaw": 18,
+          "surface": {
+            "name": "Layered shell and recessed port wall",
+            "z": 162.66452,
+            "normal": [
+              -0.00010533,
+              0.3223882,
+              0.94660753
+            ],
+            "forward": [
+              0.95581239,
+              0.27831364,
+              -0.09467953
+            ],
+            "max_foot_gap_m": -0.287
+          }
+        },
+        {
+          "name": "Gun04",
+          "xy": [
+            -158,
+            124
+          ],
+          "yaw": 18,
+          "surface": {
+            "name": "Layered shell and recessed port wall",
+            "z": 142.80167,
+            "normal": [
+              0.04710213,
+              0.03822386,
+              0.99815851
+            ],
+            "forward": [
+              0.94991332,
+              0.30734605,
+              -0.05659512
+            ],
+            "max_foot_gap_m": -0.7791
+          }
+        },
+        {
+          "name": "Gun05",
+          "xy": [
+            -43,
+            115
+          ],
+          "yaw": 18,
+          "surface": {
+            "name": "Layered shell and recessed port wall",
+            "z": 137.46161,
+            "normal": [
+              0.18067509,
+              0.09587356,
+              0.97885895
+            ],
+            "forward": [
+              0.93380374,
+              0.29576656,
+              -0.20132756
+            ],
+            "max_foot_gap_m": -0.3037
+          }
+        },
+        {
+          "name": "Gun06",
+          "xy": [
+            81,
+            106
+          ],
+          "yaw": 18,
+          "surface": {
+            "name": "Layered shell and recessed port wall",
+            "z": 123.99823,
+            "normal": [
+              0.26927632,
+              0.14760464,
+              0.9516843
+            ],
+            "forward": [
+              0.91232783,
+              0.27741066,
+              -0.30116642
+            ],
+            "max_foot_gap_m": -0.5992
+          }
+        },
+        {
+          "name": "Gun07",
+          "xy": [
+            192,
+            76
+          ],
+          "yaw": 18,
+          "surface": {
+            "name": "Overlapping foredeck plate 1",
+            "z": 151.28033,
+            "normal": [
+              -0.26614153,
+              0.03922212,
+              0.96313566
+            ],
+            "forward": [
+              0.91385227,
+              0.32814088,
+              0.23916015
+            ],
+            "max_foot_gap_m": -0.7028
+          }
+        },
+        {
+          "name": "Gun08",
+          "xy": [
+            300,
+            43
+          ],
+          "yaw": 18,
+          "surface": {
+            "name": "Forward observation gallery · pressure belt and overhanging roof",
+            "z": 162.49963,
+            "normal": [
+              0.01093347,
+              0.21072015,
+              0.9774853
+            ],
+            "forward": [
+              0.95295191,
+              0.29394391,
+              -0.07402563
+            ],
+            "max_foot_gap_m": -0.6264
+          }
+        },
+        {
+          "name": "Gun09",
+          "xy": [
+            396,
+            42
+          ],
+          "yaw": 18,
+          "surface": {
+            "name": "Forward observation gallery · pressure belt and overhanging roof",
+            "z": 144.06372,
+            "normal": [
+              0.24539769,
+              0.33237922,
+              0.91066134
+            ],
+            "forward": [
+              0.92222756,
+              0.2094918,
+              -0.32497618
+            ],
+            "max_foot_gap_m": -0.6799
+          }
+        },
+        {
+          "name": "Gun10",
+          "xy": [
+            429,
+            16
+          ],
+          "yaw": 18,
+          "surface": {
+            "name": "Forward observation gallery · pressure belt and overhanging roof",
+            "z": 145.09888,
+            "normal": [
+              0.33634987,
+              0.26154378,
+              0.90468973
+            ],
+            "forward": [
+              0.89093357,
+              0.22289108,
+              -0.39567283
+            ],
+            "max_foot_gap_m": -0.4246
+          }
+        },
+        {
+          "name": "Gun11",
+          "xy": [
+            -417,
+            5
+          ],
+          "yaw": 0,
+          "surface": {
+            "name": "Inhabited crown · pressure galleries",
+            "z": 192.00595,
+            "normal": [
+              -0.1688118,
+              0.0279843,
+              0.98525095
+            ],
+            "forward": [
+              0.98564821,
+              0.00479286,
+              0.16874373
+            ],
+            "max_foot_gap_m": -0.3599
+          }
+        },
+        {
+          "name": "Gun12",
+          "xy": [
+            -342,
+            -46
+          ],
+          "yaw": 0,
+          "surface": {
+            "name": "Inhabited crown · pressure galleries",
+            "z": 183.13416,
+            "normal": [
+              0.15402144,
+              -0.31013414,
+              0.9381333
+            ],
+            "forward": [
+              0.98806757,
+              0.04834418,
+              -0.14623763
+            ],
+            "max_foot_gap_m": -0.768
+          }
+        },
+        {
+          "name": "Gun13",
+          "xy": [
+            -184,
+            80
+          ],
+          "yaw": 0,
+          "surface": {
+            "name": "Layered shell and recessed port wall",
+            "z": 145.37439,
+            "normal": [
+              0.07564521,
+              0.02340122,
+              0.99686015
+            ],
+            "forward": [
+              0.99713486,
+              -0.00177528,
+              -0.07562438
+            ],
+            "max_foot_gap_m": -0.5821
+          }
+        },
+        {
+          "name": "Gun14",
+          "xy": [
+            -44,
+            -91
+          ],
+          "yaw": 0,
+          "surface": {
+            "name": "Layered shell and recessed port wall",
+            "z": 140.35898,
+            "normal": [
+              0.03536839,
+              2.052e-05,
+              0.99937433
+            ],
+            "forward": [
+              0.99937439,
+              -7.3e-07,
+              -0.03536839
+            ],
+            "max_foot_gap_m": -0.7992
+          }
+        },
+        {
+          "name": "Gun15",
+          "xy": [
+            333,
+            8
+          ],
+          "yaw": 0,
+          "surface": {
+            "name": "Forward observation gallery · pressure belt and overhanging roof",
+            "z": 162.3924,
+            "normal": [
+              0.18357338,
+              0.09609919,
+              0.97829729
+            ],
+            "forward": [
+              0.983006,
+              -0.01794623,
+              -0.18269403
+            ],
+            "max_foot_gap_m": -0.5431
+          }
+        },
+        {
+          "name": "Gun16",
+          "xy": [
+            78,
+            62
+          ],
+          "yaw": 0,
+          "surface": {
+            "name": "Overlapping foredeck plate 1",
+            "z": 128.52466,
+            "normal": [
+              0.21693066,
+              1.55e-06,
+              0.97618699
+            ],
+            "forward": [
+              0.97618705,
+              -3.4e-07,
+              -0.21693066
+            ],
+            "max_foot_gap_m": -0.8
+          }
+        },
+        {
+          "name": "Gun17",
+          "xy": [
+            192,
+            0
+          ],
+          "yaw": 0,
+          "surface": {
+            "name": "Overlapping foredeck plate 3",
+            "z": 153.47159,
+            "normal": [
+              -0.40822661,
+              0.01580328,
+              0.91274387
+            ],
+            "forward": [
+              0.9128806,
+              0.00706699,
+              0.40816545
+            ],
+            "max_foot_gap_m": -0.1912
+          }
+        },
+        {
+          "name": "Gun18",
+          "xy": [
+            254,
+            -18
+          ],
+          "yaw": 0,
+          "surface": {
+            "name": "Forward observation gallery · pressure belt and overhanging roof",
+            "z": 170.16769,
+            "normal": [
+              0.00329821,
+              -0.21973677,
+              0.97555363
+            ],
+            "forward": [
+              0.99999458,
+              0.00072474,
+              -0.00321759
+            ],
+            "max_foot_gap_m": -0.375
+          }
+        },
+        {
+          "name": "Gun19",
+          "xy": [
+            415,
+            -24
+          ],
+          "yaw": 0,
+          "surface": {
+            "name": "Forward observation gallery · pressure belt and overhanging roof",
+            "z": 146.85641,
+            "normal": [
+              0.2437962,
+              -0.33538052,
+              0.90999085
+            ],
+            "forward": [
+              0.96982646,
+              0.08430837,
+              -0.22875462
+            ],
+            "max_foot_gap_m": -0.3963
+          }
+        },
+        {
+          "name": "Gun20",
+          "xy": [
+            -100,
+            127
+          ],
+          "yaw": 0,
+          "surface": {
+            "name": "Layered shell and recessed port wall",
+            "z": 140.22955,
+            "normal": [
+              0.04240584,
+              0.05264314,
+              0.99771261
+            ],
+            "forward": [
+              0.99910051,
+              -0.00223439,
+              -0.04234693
+            ],
+            "max_foot_gap_m": -0.7459
+          }
+        },
+        {
+          "name": "Gun21",
+          "xy": [
+            -490,
+            -100
+          ],
+          "yaw": -18,
+          "surface": {
+            "name": "Layered shell and recessed port wall",
+            "z": 127.88782,
+            "normal": [
+              -0.21610966,
+              -0.28993943,
+              0.93232602
+            ],
+            "forward": [
+              0.93228829,
+              -0.34495768,
+              0.10882426
+            ],
+            "max_foot_gap_m": -0.5896
+          }
+        },
+        {
+          "name": "Gun22",
+          "xy": [
+            -417,
+            -127
+          ],
+          "yaw": -18,
+          "surface": {
+            "name": "Layered shell and recessed port wall",
+            "z": 129.28345,
+            "normal": [
+              -0.11095271,
+              -0.37894702,
+              0.91874301
+            ],
+            "forward": [
+              0.95240504,
+              -0.30464968,
+              -0.01063863
+            ],
+            "max_foot_gap_m": -0.6576
+          }
+        },
+        {
+          "name": "Gun23",
+          "xy": [
+            -272,
+            -132
+          ],
+          "yaw": -18,
+          "surface": {
+            "name": "Layered shell and recessed port wall",
+            "z": 138.1185,
+            "normal": [
+              -0.03958049,
+              -0.22916616,
+              0.97258228
+            ],
+            "forward": [
+              0.95289397,
+              -0.30158085,
+              -0.03228119
+            ],
+            "max_foot_gap_m": -0.3085
+          }
+        },
+        {
+          "name": "Gun24",
+          "xy": [
+            -158,
+            -124
+          ],
+          "yaw": -18,
+          "surface": {
+            "name": "Layered shell and recessed port wall",
+            "z": 138.49921,
+            "normal": [
+              -0.00540085,
+              -0.19373469,
+              0.98103905
+            ],
+            "forward": [
+              0.95278019,
+              -0.29886171,
+              -0.05377365
+            ],
+            "max_foot_gap_m": -0.7439
+          }
+        },
+        {
+          "name": "Gun25",
+          "xy": [
+            -45,
+            -131
+          ],
+          "yaw": -18,
+          "surface": {
+            "name": "Layered shell and recessed port wall",
+            "z": 138.36444,
+            "normal": [
+              -0.00581159,
+              -0.1645918,
+              0.9863447
+            ],
+            "forward": [
+              0.952299,
+              -0.30186564,
+              -0.04476148
+            ],
+            "max_foot_gap_m": -0.6671
+          }
+        },
+        {
+          "name": "Gun26",
+          "xy": [
+            81,
+            -106
+          ],
+          "yaw": -18,
+          "surface": {
+            "name": "Layered shell and recessed port wall",
+            "z": 127.85797,
+            "normal": [
+              0.21693064,
+              5e-08,
+              0.97618699
+            ],
+            "forward": [
+              0.92622775,
+              -0.3158114,
+              -0.20582856
+            ],
+            "max_foot_gap_m": -0.8
+          }
+        },
+        {
+          "name": "Gun27",
+          "xy": [
+            192,
+            -80
+          ],
+          "yaw": -18,
+          "surface": {
+            "name": "Overlapping foredeck plate 1",
+            "z": 148.58414,
+            "normal": [
+              -0.3322235,
+              -0.02429184,
+              0.94288784
+            ],
+            "forward": [
+              0.89207917,
+              -0.33273467,
+              0.30574894
+            ],
+            "max_foot_gap_m": -0.7233
+          }
+        },
+        {
+          "name": "Gun28",
+          "xy": [
+            296,
+            -77
+          ],
+          "yaw": -18,
+          "surface": {
+            "name": "Overlapping foredeck plate 1",
+            "z": 146.58603,
+            "normal": [
+              0.06987103,
+              -0.16031387,
+              0.98459005
+            ],
+            "forward": [
+              0.94936001,
+              -0.29239559,
+              -0.11497967
+            ],
+            "max_foot_gap_m": -0.4059
+          }
+        },
+        {
+          "name": "Gun29",
+          "xy": [
+            378,
+            -44
+          ],
+          "yaw": -18,
+          "surface": {
+            "name": "Forward observation gallery · pressure belt and overhanging roof",
+            "z": 146.87943,
+            "normal": [
+              0.26550892,
+              -0.28084338,
+              0.92229712
+            ],
+            "forward": [
+              0.91526437,
+              -0.22720517,
+              -0.33266929
+            ],
+            "max_foot_gap_m": -0.5369
+          }
+        },
+        {
+          "name": "Gun30",
+          "xy": [
+            133,
+            -132
+          ],
+          "yaw": -18,
+          "surface": {
+            "name": "Layered shell and recessed port wall",
+            "z": 124.73993,
+            "normal": [
+              -0.09935689,
+              -0.08044907,
+              0.99179441
+            ],
+            "forward": [
+              0.94643527,
+              -0.31538454,
+              0.06923056
+            ],
+            "max_foot_gap_m": -0.7431
+          }
+        },
+        {
+          "name": "Armor",
+          "xy": [
+            -303,
+            90
+          ],
+          "yaw": 0,
+          "surface": {
+            "name": "Layered shell and recessed port wall",
+            "z": 172.72208,
+            "normal": [
+              -0.10321098,
+              0.28722799,
+              0.95228541
+            ],
+            "forward": [
+              0.99465948,
+              0.02980425,
+              0.09881403
+            ],
+            "max_foot_gap_m": -0.5892
+          }
+        },
+        {
+          "name": "Shield",
+          "xy": [
+            -406,
+            -46
+          ],
+          "yaw": 0,
+          "surface": {
+            "name": "Inhabited crown · pressure galleries",
+            "z": 188.50232,
+            "normal": [
+              -6.69e-06,
+              -0.1916122,
+              0.98147076
+            ],
+            "forward": [
+              1.0,
+              -1.28e-06,
+              6.57e-06
+            ],
+            "max_foot_gap_m": -0.5306
+          }
+        },
+        {
+          "name": "Reserve",
+          "xy": [
+            -220,
+            -91
+          ],
+          "yaw": 0,
+          "surface": {
+            "name": "Layered shell and recessed port wall",
+            "z": 146.76535,
+            "normal": [
+              0.0067151,
+              -0.2049502,
+              0.97874933
+            ],
+            "forward": [
+              0.99997753,
+              0.00137629,
+              -0.00657255
+            ],
+            "max_foot_gap_m": -0.4405
+          }
+        }
+      ],
+      "hull_sha256": "bf88062dec82b4d940b9d31bb1d0a66e8fbb9a083e671818b944ae675956172c",
+      "length_m": 1280.0
+    }
+  }
+}

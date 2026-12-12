@@ -1,0 +1,246 @@
+{
+  "round": 380,
+  "scope": "One fighter design per carrier. All berths of that carrier reuse its design.",
+  "image_tool": "Codex built-in image generation",
+  "blender": "5.3.0",
+  "tripo_jobs": 2,
+  "ships": {
+    "delta-tree": {
+      "name": "Delta Tree",
+      "parent_painting": {
+        "path": "Assets/ShipConcepts/sunburst-r144/58-delta-tree.png",
+        "sha256": "6628ed15b22fbf2990729eb8417b9babcb66cc8ebcb5635dad57c8776efeeac3",
+        "bytes": 1647935,
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      "parent_detail": {
+        "path": "Assets/ShipConcepts/delta-clean-finish-r270/final/close.png",
+        "sha256": "35d466aba08e48b2f9e8f4a4ced66c8662dd00f4178d561499d2abdef1962867",
+        "bytes": 996711,
+        "size": [
+          1100,
+          610
+        ]
+      },
+      "concept": {
+        "path": "Assets/ShipConcepts/fighter-design-r379/delta-tree/concept.png",
+        "sha256": "03a1a4ce3685f04fa5ae65422a29969bfc23b78243868e18f042afdffa00e117",
+        "bytes": 1896633
+      },
+      "sheet": {
+        "path": "Assets/ShipConcepts/fighter-design-r379/delta-tree/sheet.png",
+        "sha256": "16b4528e32207d69f6a07d80b73508113f0db405874bc6759debb1987278d037",
+        "bytes": 1521640
+      },
+      "blend": {
+        "path": "Assets/ShipConcepts/fighter-design-r379/delta-tree/fighter-references.blend",
+        "sha256": "4c55a414921fecfeae65e62ea39f7c1d315ca33ea57101fb6fec41ca975cd7e0",
+        "bytes": 4060462
+      },
+      "registration": {
+        "path": "Assets/ShipConcepts/fighter-design-r379/delta-tree/studio/registration.json",
+        "sha256": "2e493403e350dc75560c65424bdd7562b6ff27b1d33d4ee641f1d483b3e221c1",
+        "bytes": 1261
+      },
+      "receipts": [
+        "Assets/ShipConcepts/fighter-design-r379/delta-tree/concept.ledger-record.json",
+        "Assets/ShipConcepts/fighter-design-r379/delta-tree/sheet.ledger-record.json",
+        "Assets/ShipConcepts/fighter-design-r379/delta-tree/studio/model.ledger-record.json",
+        "Assets/ShipConcepts/fighter-design-r379/delta-tree/studio/review.ledger-record.json",
+        "Assets/ShipConcepts/fighter-design-r379/delta-tree/studio/fitted.ledger-record.json"
+      ],
+      "studio_inputs": [
+        {
+          "path": "Assets/ShipConcepts/fighter-design-r379/delta-tree/studio/front.png",
+          "sha256": "f77447868b14c5492c5e47c970c3e0de0d35c5731a6af7d35e0ec5db46aba8c6",
+          "bytes": 191909
+        },
+        {
+          "path": "Assets/ShipConcepts/fighter-design-r379/delta-tree/studio/left.png",
+          "sha256": "79b980ff504a07ce884fd2f25f9c0bff0bec2a4b30c446eb8056b4fdaa912ff5",
+          "bytes": 159130
+        },
+        {
+          "path": "Assets/ShipConcepts/fighter-design-r379/delta-tree/studio/back.png",
+          "sha256": "d5232dbca8b95831512b93f66e04c4101eec9f62d777654dc3b43c45dace550f",
+          "bytes": 118488
+        }
+      ],
+      "view_caveat": "The front drawing shows some upper surface. Use the top for width and port for height.",
+      "studio": {
+        "task": "eb6d5a12-c7f4-4d80-8a88-e5c5a6488ec5",
+        "credits": 55,
+        "before": 24620,
+        "after": 24565,
+        "submission": {
+          "path": "Assets/ShipConcepts/fighter-design-r379/delta-tree/studio/submission.json",
+          "sha256": "e6f023dd88f9689dbad89cd07bd1d9f1173f685e0a2507bffb767f9849ce78da",
+          "bytes": 931
+        },
+        "original": {
+          "path": "Assets/ShipConcepts/fighter-design-r379/delta-tree/studio/model.glb",
+          "sha256": "a0f8c4aefab8d1291495b0f0b69a54e034cbf53fea73951ce4313759ae94e333",
+          "bytes": 66976908
+        },
+        "original_triangles": 1969725,
+        "fitted_triangles": 17919,
+        "fitted": {
+          "path": "Assets/ShipConcepts/fighter-design-r379/delta-tree/studio/fitted.glb",
+          "sha256": "4eca5299ccb3df6db17212e6d5c69c2400364c3896313bc8b96c6b2f7d477a72",
+          "bytes": 3847560
+        },
+        "editable": {
+          "path": "Assets/ShipConcepts/fighter-design-r379/delta-tree/studio/fitted.blend",
+          "sha256": "fbbb9cafb02596cceab8ad74333079a8c343b125d3bffb8c7384dc145fa60837",
+          "bytes": 8867354
+        },
+        "parts": {
+          "path": "Assets/ShipConcepts/fighter-design-r379/delta-tree/studio/DeltaFighter.glb",
+          "sha256": "7451d21bd6a59942a36b9f3d6d1625ffa0e61a96e08a506ae493f6f841cb942b",
+          "bytes": 4486360
+        },
+        "registration": {
+          "path": "Assets/ShipConcepts/fighter-design-r379/delta-tree/studio/fit.json",
+          "sha256": "9f912495ba5ed14ffa1db91c13638ff15bc011ca132cd0c29d7bc3fe3470913f",
+          "bytes": 905
+        },
+        "length_m": 38,
+        "beam_m": 35.63299663299663,
+        "height_m": 12.254071661237784,
+        "unreal": {
+          "path": "Assets/ShipConcepts/fighter-design-r379/delta-tree/studio/unreal.json",
+          "sha256": "7af9a88232b7b4b7be2174850ce345bb1556f564b98edd0ee537e7ae40d0b06f",
+          "bytes": 2724
+        }
+      }
+    },
+    "glacier-tongue": {
+      "name": "Glacier Tongue",
+      "parent_painting": {
+        "path": "Assets/ShipConcepts/sunburst-r144/41-glacier-tongue.png",
+        "sha256": "827baa1d6127c91fd36b21e0998ad7b013ddd7c8e7b109059bad03c61e86f0d1",
+        "bytes": 1410461,
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      "parent_detail": {
+        "path": "Assets/ShipConcepts/glacier-smooth-r269/final/owner.png",
+        "sha256": "ca020a5e10725278684a9a78a0942f70e10dbc1abea3fbfdb7d03f29da8e34fa",
+        "bytes": 1022776,
+        "size": [
+          1040,
+          808
+        ]
+      },
+      "concept": {
+        "path": "Assets/ShipConcepts/fighter-design-r379/glacier-tongue/concept.png",
+        "sha256": "3588adcc23fc335d527dc84ab19005e496e024c4d1d16751287debec5496da31",
+        "bytes": 1808913
+      },
+      "sheet": {
+        "path": "Assets/ShipConcepts/fighter-design-r379/glacier-tongue/sheet.png",
+        "sha256": "7e44e7e78b769a7c5e4f612b50797d9a566ea7359652bbff6228acccd6b76c3a",
+        "bytes": 1493493
+      },
+      "blend": {
+        "path": "Assets/ShipConcepts/fighter-design-r379/glacier-tongue/fighter-references.blend",
+        "sha256": "c1730b57addfbca7c25489cf3849bee6b0d6caad3151fad5369cba2e21b1c21a",
+        "bytes": 3595471
+      },
+      "registration": {
+        "path": "Assets/ShipConcepts/fighter-design-r379/glacier-tongue/studio/registration.json",
+        "sha256": "c2cc3f08eb7317e189f942f8cab6b9e1b2674d1318a7bde12a24e1733ca14b79",
+        "bytes": 1262
+      },
+      "receipts": [
+        "Assets/ShipConcepts/fighter-design-r379/glacier-tongue/concept.ledger-record.json",
+        "Assets/ShipConcepts/fighter-design-r379/glacier-tongue/sheet.ledger-record.json",
+        "Assets/ShipConcepts/fighter-design-r379/glacier-tongue/studio/model.ledger-record.json",
+        "Assets/ShipConcepts/fighter-design-r379/glacier-tongue/studio/review.ledger-record.json",
+        "Assets/ShipConcepts/fighter-design-r379/glacier-tongue/studio/fitted.ledger-record.json"
+      ],
+      "studio_inputs": [
+        {
+          "path": "Assets/ShipConcepts/fighter-design-r379/glacier-tongue/studio/front.png",
+          "sha256": "c2b7c545f33eb133390079985c75e67014047889f0591f9c45faa07053e1d254",
+          "bytes": 108969
+        },
+        {
+          "path": "Assets/ShipConcepts/fighter-design-r379/glacier-tongue/studio/left.png",
+          "sha256": "825397a88cb0f92bf1ffb2efdd7993dcf07b2898fe27e597012cd85836dc8c9a",
+          "bytes": 112476
+        },
+        {
+          "path": "Assets/ShipConcepts/fighter-design-r379/glacier-tongue/studio/back.png",
+          "sha256": "0e008c0a7c33307b6c899c9093fa51355036216e22aac90ca818fa1aa484465e",
+          "bytes": 80383
+        }
+      ],
+      "view_caveat": "The front drawing shows some upper surface. Use the top for width and port for height.",
+      "studio": {
+        "task": "27f16f67-392b-44a7-ba2a-98f096271233",
+        "credits": 55,
+        "before": 24565,
+        "after": 24510,
+        "submission": {
+          "path": "Assets/ShipConcepts/fighter-design-r379/glacier-tongue/studio/submission.json",
+          "sha256": "f9755c65d916abf23a4955d0424463b8796acd30df3b215c350000a44cc30f86",
+          "bytes": 935
+        },
+        "original": {
+          "path": "Assets/ShipConcepts/fighter-design-r379/glacier-tongue/studio/model.glb",
+          "sha256": "25b295806e71943e597e161b210a6a06f93b7834923bc8db39ce1084bccb5071",
+          "bytes": 65553816
+        },
+        "original_triangles": 1971218,
+        "fitted_triangles": 17961,
+        "fitted": {
+          "path": "Assets/ShipConcepts/fighter-design-r379/glacier-tongue/studio/fitted.glb",
+          "sha256": "fc55c00767832bf815ea3aa7263eff620302ccfd698dfb9ee30c3eb333911d58",
+          "bytes": 3441500
+        },
+        "editable": {
+          "path": "Assets/ShipConcepts/fighter-design-r379/glacier-tongue/studio/fitted.blend",
+          "sha256": "b94e1217e23e570d2b38460538b5895c874cd5fffa16e7d03becf6fdb15a6a40",
+          "bytes": 7900106
+        },
+        "parts": {
+          "path": "Assets/ShipConcepts/fighter-design-r379/glacier-tongue/studio/GlacierFighter.glb",
+          "sha256": "5ddc6ad582a853930d7620b287e63dcfbcd0b6ce5067bddd702781e50cf7d528",
+          "bytes": 4176196
+        },
+        "registration": {
+          "path": "Assets/ShipConcepts/fighter-design-r379/glacier-tongue/studio/fit.json",
+          "sha256": "ea319ed6713c0a196d9a9f4d091a0a62e04dfb46c60b3001a63801cdfb02aa3b",
+          "bytes": 902
+        },
+        "length_m": 41,
+        "beam_m": 22.225589225589225,
+        "height_m": 9.882736156351791,
+        "unreal": {
+          "path": "Assets/ShipConcepts/fighter-design-r379/glacier-tongue/studio/unreal.json",
+          "sha256": "a5cf2aea4dcb8b8747f321a74df608b995d3999b62710591e3e38272135d5cb7",
+          "bytes": 2777
+        }
+      }
+    }
+  },
+  "concept_round": 379,
+  "studio": {
+    "provider": "Signed-in Tripo Studio",
+    "model": "H3.1",
+    "privacy": "Private",
+    "approved_jobs": 2,
+    "cap_per_model": 60,
+    "cap_total": 120,
+    "cost_total": 110,
+    "starting_balance": 24620,
+    "ending_balance": 24510,
+    "authority": "Jake's December 11 reply in chat: Approve both models. Both job slots consumed."
+  }
+}

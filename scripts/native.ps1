@@ -65,12 +65,18 @@ switch ($Action) {
         & $blender -b --factory-startup --python-exit-code 1 -P "$PSScriptRoot/glacier-boarding-hull.py" -- "$repoPath/Assets/ShipConcepts/modeling-references-r150/delta-tree/blender-guides/proportion-study.blend" "$repoPath/native/Aquila/Saved/Boarding/delta.obj" --ship delta
         if ($LASTEXITCODE -ne 0) { throw 'Delta Tree mesh preparation failed.' }
         & $commandletPath $projectPath -run=AquilaContent -unattended -NullRHI -stdout -FullStdOutLogOutput
+        if ($LASTEXITCODE -ne 0) { throw 'Foundation content preparation failed.' }
+        & py -3.14 -B -X utf8 "$PSScriptRoot/ship-art-review/hangar_run.py" prepare
+        if ($LASTEXITCODE -ne 0) { throw 'Carrier content preparation failed.' }
+        if ($Platform -eq 'Win64') {
+            & py -3.14 -B -X utf8 "$PSScriptRoot/ship-art-review/cast_intercom.py" prepare --optional
+        }
     }
     'Run' {
         & $editorPath $projectPath /Engine/Maps/Entry -game -windowed -ResX=1600 -ResY=900 -NoSplash "-AquilaMode=$Mode"
     }
     'Package' {
-        foreach ($asset in 'M_Hull','M_Glow','M_Planet','M_ShieldContact','M_CombatBurst','M_HullShield',
+        foreach ($asset in 'M_Hull','M_Glow','M_Planet','M_ShieldContact','M_CombatBurst','M_HullShield','M_CarrierEnergy',
             'SM_BurstTurret','SM_KineticCannon','SM_PlasmaCaster','SM_PulseRepeater',
             'SM_LightPlate','SM_ReinforcedPlate','SM_PrismPlate','SM_ShieldEmitter','SM_ReserveCapacitor','SM_EmptyShieldSocket',
             'SM_StandardRound','SM_PiercingRound','SM_PhaseRound','SM_GlacierBoardingHull','SM_DeltaBoardingHull',

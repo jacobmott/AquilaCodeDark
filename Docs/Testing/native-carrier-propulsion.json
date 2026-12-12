@@ -1,0 +1,114 @@
+{
+  "round": 355,
+  "recorded_utc": "2026-12-10T10:59:38.372046+00:00",
+  "scope": "Planar translation and yaw in the unsaved Windows combat simulator. Each outlet has its own delivered thrust.",
+  "helm": "Automatic position-based course legs, velocity and heading feedback. Delta engine cut disables force and torque. Replay restores both drives.",
+  "checks": {
+    "suite": {
+      "passed": 18,
+      "report": ".runtime/carrier-engine-duel-r355/suite/20261210T105410243983Z/report/index.json",
+      "journals_matched": true
+    },
+    "player": {
+      "passed": 1,
+      "report": ".runtime/carrier-engine-duel-r355/player/20261210T105729519279Z/report/index.json",
+      "journals_matched": true
+    },
+    "fixed": {
+      "passed": 1,
+      "report": ".runtime/carrier-engine-duel-r355/fixed/20261210T105823836621Z/report/index.json",
+      "journals_matched": true
+    },
+    "barrels": {
+      "passed": 1,
+      "report": ".runtime/carrier-engine-duel-r355/barrels/20261210T105831989067Z/report/index.json",
+      "journals_matched": true
+    },
+    "bridge": {
+      "passed": 1,
+      "report": ".runtime/carrier-engine-duel-r355/bridge/20261210T105850245890Z/report/index.json",
+      "journals_matched": true
+    }
+  },
+  "views": {
+    "wide": {
+      "frames": 240,
+      "fps": 24,
+      "size": [
+        1280,
+        720
+      ],
+      "seconds": 10.0,
+      "clip": ".runtime/carrier-engine-duel-r355/player/20261210T105729519279Z/wide.mp4",
+      "sha256": "b66bd2fef84cc4b38322eaa35c9a69c9f891761b02a35cee16ac50ea050c2e3a",
+      "poster": ".runtime/carrier-engine-duel-r355/player/20261210T105729519279Z/wide.jpg"
+    },
+    "delta": {
+      "frames": 240,
+      "fps": 24,
+      "size": [
+        1280,
+        720
+      ],
+      "seconds": 10.0,
+      "clip": ".runtime/carrier-engine-duel-r355/player/20261210T105729519279Z/delta.mp4",
+      "sha256": "796d4a6a6ef2afa98e3e579b35a728c57ed7934276daca643c6e0190ed504b76",
+      "poster": ".runtime/carrier-engine-duel-r355/player/20261210T105729519279Z/delta.jpg"
+    },
+    "glacier": {
+      "frames": 72,
+      "fps": 24,
+      "size": [
+        1280,
+        720
+      ],
+      "seconds": 3.0,
+      "clip": ".runtime/carrier-engine-duel-r355/player/20261210T105729519279Z/glacier.mp4",
+      "sha256": "896bd5ef74d24110e18d798a93e9e5f77e5c3345ab771f3cfb05570961ada315",
+      "poster": ".runtime/carrier-engine-duel-r355/player/20261210T105729519279Z/glacier.jpg"
+    }
+  },
+  "cut_seconds": 3,
+  "restore_seconds": 7,
+  "coast": {
+    "speed_mps": 790.56,
+    "travel_m": 3162.242,
+    "yaw_deg_s": 6.072,
+    "glacier_travel_m": 3020.534
+  },
+  "journals": {
+    "revision": 151681,
+    "parent": 151680,
+    "capture": ".runtime/carrier-engine-duel-r355/player/20261210T105729519279Z/journals-before.json",
+    "after": ".runtime/carrier-engine-duel-r355/player/20261210T105729519279Z/journals-after.json",
+    "candidate_files": 0
+  },
+  "binary": {
+    "path": ".runtime/carrier-engine-duel-r355/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "0541ebf72e00dfb65eede7d5585101e918c2fbfd5287bfd7f763651a7408b878"
+  },
+  "mounts": {
+    "delta-tree": {
+      "stern": 6,
+      "bow": 2,
+      "side": 4,
+      "source": "reports/game-direction/site/media/r316-delta-tree.glb",
+      "sha256": "d688f827e8775e53dc9cd771f4bafc023182bb94540c946d3b57bd436359cff1",
+      "placement": "Normalized hull space. Main outlets use the rear faces of Delta's recessed amber cores or Glacier's aft housings. Maneuver outlets use the outermost triangle at each station."
+    },
+    "glacier-tongue": {
+      "stern": 7,
+      "bow": 2,
+      "side": 4,
+      "source": "reports/game-direction/site/media/r316-glacier-tongue.glb",
+      "sha256": "1145dcef4c6f052a8a4cbdb2aaa12c8545ecf4108c6183403ce43c6fa238ce69",
+      "placement": "Normalized hull space. Main outlets use the rear faces of Delta's recessed amber cores or Glacier's aft housings. Maneuver outlets use the outermost triangle at each station."
+    }
+  },
+  "shortcuts": [
+    "Aquila Combat Simulator",
+    "Aquila Turret Power Test",
+    "Aquila Turret Duel"
+  ],
+  "review": "Packaged gameplay and individual exhaust views checked locally. Jake's review of the moving duel is pending."
+}

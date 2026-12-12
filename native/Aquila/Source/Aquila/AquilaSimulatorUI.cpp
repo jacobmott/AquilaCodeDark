@@ -1,7 +1,11 @@
 #include "AquilaFlightPawn.h"
 #include "AquilaGameMode.h"
+#include "AquilaGunRig.h"
+#include "AquilaDuelContact.h"
+#include "Camera/CameraComponent.h"
 #include "Styling/CoreStyle.h"
 #include "Widgets/Input/SButton.h"
+#include "Widgets/Layout/SUniformGridPanel.h"
 #include "Widgets/Notifications/SProgressBar.h"
 #include "Brushes/SlateColorBrush.h"
 #include "Widgets/Layout/SBorder.h"
@@ -29,6 +33,13 @@ const TCHAR* ArmorName(EAquilaArmor Armor)
 {
     const auto Plate = AquilaDefenses::Plate(Armor);
     return Plate ? AquilaDefenses::Models[int32(Plate.GetValue())].Name : TEXT("Bare hull");
+}
+
+FString SideTitle(EAquilaHullSide Side)
+{
+    FString Name=AquilaArmorSections::Name(Side);
+    Name[0]=FChar::ToUpper(Name[0]);
+    return Name;
 }
 
 FString BatterySummary(const FAquilaShipLoadout& Fit)
@@ -77,7 +88,7 @@ TSharedRef<SWidget> AAquilaFlightPawn::BuildModeMenu()
                 }))]
             + SVerticalBox::Slot().AutoHeight().Padding(0, 10, 0, 0)[Action(INVTEXT("Combat Simulator"),
                 FOnClicked::CreateLambda([this]() {
-                    Game()->StartDuel();
+                    Game()->StartDuel(FAquilaDuelLoadout::Carriers(),true);
                     ResetSessionView();
                     return FReply::Handled();
                 }))]
@@ -94,16 +105,6 @@ TSharedRef<SWidget> AAquilaFlightPawn::BuildDuelPanel()
         .SetBackgroundImage(FSlateColorBrush(FLinearColor(0.012f,0.024f,0.036f)))
         .SetFillImage(FSlateColorBrush(FLinearColor::White));
     static const FNumberFormattingOptions PercentFormat = FNumberFormattingOptions().SetMaximumFractionalDigits(1);
-    auto ShieldShape = [this](bool bMesh)
-    {
-        return SNew(SButton).ContentPadding(FMargin(10, 4)).HAlign(HAlign_Center)
-            .ButtonColorAndOpacity_Lambda([this, bMesh]() -> FSlateColor {
-                return bDuelMeshShield == bMesh ? FLinearColor(0.17f, 0.66f, 0.73f) : FLinearColor(0.10f, 0.22f, 0.27f);
-            })
-            .ToolTipText(bMesh ? INVTEXT("The ship’s own mesh, scaled to 108%.") : INVTEXT("A smooth oval around the whole ship."))
-            .OnClicked_Lambda([this, bMesh]() { SetDuelMeshShield(bMesh); return FReply::Handled(); })
-            [Label(bMesh ? INVTEXT("Ship mesh") : INVTEXT("Oval"), 14)];
-    };
     auto Health = [this](bool bSentinel)
     {
         auto Meter = [this, bSentinel](bool bShield)
@@ -127,6 +128,16 @@ TSharedRef<SWidget> AAquilaFlightPawn::BuildDuelPanel()
         };
         return SNew(SVerticalBox)
             + SVerticalBox::Slot().AutoHeight()[Label(bSentinel ? INVTEXT("Glacier Tongue") : INVTEXT("Delta Tree"), 15, true)]
+            + SVerticalBox::Slot().AutoHeight()[SNew(SBox)
+                .Visibility_Lambda([this](){ const auto* G=Game(); return G && G->Campaign.DuelStats && G->Campaign.DuelStats->Flight ?
+                    EVisibility::Visible : EVisibility::Collapsed; })
+                [Label(TAttribute<FText>::CreateLambda([this,bSentinel](){
+                    const auto* G=Game();
+                    if (!G || !G->Campaign.DuelStats || !G->Campaign.DuelStats->Flight) return FText::GetEmpty();
+                    const auto& Flight=G->Campaign.DuelStats->Flight.GetValue();
+                    const FString Reason=Flight.Drives[int32(bSentinel)].bPowered ? Flight.Helms[int32(bSentinel)].Description() : TEXT("Engines cut");
+                    return FText::FromString(TEXT("Helm · ")+Reason);
+                }),14,true)]]
             + SVerticalBox::Slot().AutoHeight()[Label(TAttribute<FText>::CreateLambda([this, bSentinel]() {
                 if (!Game()) return FText::GetEmpty();
                 const auto& Fit = Game()->Campaign.Loadout.ForShip(bSentinel);
@@ -141,6 +152,47 @@ TSharedRef<SWidget> AAquilaFlightPawn::BuildDuelPanel()
                     Shield = Stats->bReserveSpent[bSentinel] ? TEXT("Shield · Reserve spent") : TEXT("Shield · Reserve ready");
                 return FText::FromString(FString::Printf(TEXT("%s  ·  %s"), ArmorName(Fit.Armor), Shield));
             }), 13)]
+            + SVerticalBox::Slot().AutoHeight()[SNew(SBox)
+                .Visibility_Lambda([this]() {
+                    const auto* G=Game();
+                    return G && G->Campaign.DuelStats && G->Campaign.DuelStats->Flight ? EVisibility::Visible : EVisibility::Collapsed;
+                })
+                [Label(TAttribute<FText>::CreateLambda([this,bSentinel]() {
+                    const auto* G=Game();
+                    if (!G || !G->Campaign.DuelStats || !G->Campaign.DuelStats->Flight) return FText::GetEmpty();
+                    const auto& C=G->Campaign;
+                    const auto& Fit=C.Loadout.ForShip(bSentinel);
+                    const auto& Guard=C.DuelStats->Flight->Protection[int32(bSentinel)];
+                    FString Status=TEXT("No reinforced belt");
+                    if (Fit.ReinforcedSide!=EAquilaHullSide::None)
+                        Status=FString::Printf(TEXT("%s belt %s"),*SideTitle(Fit.ReinforcedSide),
+                            Guard.BeltCondition());
+                    if (Fit.bShieldRecharger && (bSentinel ? C.EnemyHull : C.Hull)>0.)
+                    {
+                        if (C.BattleTime-Guard.LastPulse<1.5) Status+=TEXT("  ·  Shield pulse");
+                        else if ((bSentinel ? C.EnemyShield : C.Shield)<100. && C.bBattle) Status+=TEXT("  ·  Recharging");
+                    }
+                    return FText::FromString(Status);
+                }),13)]]
+            + SVerticalBox::Slot().AutoHeight()[SNew(SBox).Visibility_Lambda([this]() {
+                const auto* G=Game();
+                return G && G->Campaign.DuelStats && G->Campaign.DuelStats->Flight ? EVisibility::Visible : EVisibility::Collapsed;
+            })[Label(TAttribute<FText>::CreateLambda([this,bSentinel]() {
+                const auto* G=Game();
+                if (!G || !G->Campaign.DuelStats || !G->Campaign.DuelStats->Flight) return FText::GetEmpty();
+                const auto& C=G->Campaign;
+                const auto& Flight=C.DuelStats->Flight.GetValue();
+                const auto& Store=Flight.Stores[int32(bSentinel)];
+                const auto& Plate=Flight.Protection[int32(bSentinel)];
+                const auto& Fit=C.Loadout.ForShip(bSentinel);
+                if (Store.CoreFailing()) return INVTEXT("Core failing · final transmission");
+                if (C.BattleTime-Store.LastDecoyHit<3.) return INVTEXT("Echo decoy drew off a seeker");
+                if (C.BattleTime-Plate.LastPlateAt<5.)
+                    return FText::FromString(FString::Printf(TEXT("Reserve plate deployed · %s"),AquilaArmorSections::Name(Plate.LastPlateSide)));
+                return FText::FromString(FString::Printf(TEXT("%s  ·  %d plates  ·  %d decoys"),
+                    Fit.bEscort ? *Store.Status(Fit.EmbarkedFighters()) : TEXT("No fighters fitted"),Fit.bReservePlates ? Plate.SpareCount-Plate.PlatesUsed : 0,
+                    Fit.bEchoDecoys ? Store.DecoyCapacity-Store.DecoysUsed : 0));
+            }),13)]]
             + SVerticalBox::Slot().AutoHeight().Padding(0,2)[Meter(true)]
             + SVerticalBox::Slot().AutoHeight()[Meter(false)]
             + SVerticalBox::Slot().AutoHeight().Padding(0,3,0,0)[Label(TAttribute<FText>::CreateLambda([this, bSentinel]() {
@@ -156,20 +208,21 @@ TSharedRef<SWidget> AAquilaFlightPawn::BuildDuelPanel()
         [SNew(SBox).MinDesiredWidth(770)[SNew(SVerticalBox)
             + SVerticalBox::Slot().AutoHeight()[SNew(SHorizontalBox)
                 + SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)[Label(INVTEXT("Combat Simulator"), 18, true)]
-                + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0,0,6,0)[Label(INVTEXT("Shield shape"), 14)]
-                + SHorizontalBox::Slot().AutoWidth().Padding(0,0,3,0)[ShieldShape(true)]
-                + SHorizontalBox::Slot().AutoWidth()[ShieldShape(false)]
                 + SHorizontalBox::Slot().FillWidth(1).HAlign(HAlign_Right).VAlign(VAlign_Center)[Label(TAttribute<FText>::CreateLambda([this]() {
                     if (!Game()) return FText::GetEmpty();
                     const auto& C = Game()->Campaign;
                     return FText::FromString(FString::Printf(TEXT("%.0f s"), C.BattleTime));
                 }), 14)]]
             + SVerticalBox::Slot().AutoHeight().Padding(0, 6)[SNew(SHorizontalBox)
+                .Visibility_Lambda([this](){ return WatchingReceiver() ? EVisibility::Collapsed : EVisibility::Visible; })
                 + SHorizontalBox::Slot().FillWidth(1).Padding(0,0,22,0)[Health(false)]
                 + SHorizontalBox::Slot().FillWidth(1)[Health(true)]]
             + SVerticalBox::Slot().AutoHeight()[Label(TAttribute<FText>::CreateLambda([this]() {
                 if (!Game()) return FText::GetEmpty();
                 const auto& C = Game()->Campaign;
+                if (C.CoreFailing(false) && C.CoreFailing(true)) return INVTEXT("Both cores are failing.");
+                if (C.CoreFailing(false)) return INVTEXT("Delta Tree is breaking apart.");
+                if (C.CoreFailing(true)) return INVTEXT("Glacier Tongue is breaking apart.");
                 if (C.Hull <= 0 && C.EnemyHull <= 0) return INVTEXT("Both ships destroyed.");
                 if (C.Hull <= 0 || C.EnemyHull <= 0)
                 {
@@ -199,6 +252,9 @@ TSharedRef<SWidget> AAquilaFlightPawn::BuildDuelPanel()
                     return FText::FromString(FString::Printf(TEXT("%s stops %s’s %s."),
                         ArmorName(C.Loadout.ForShip(!Enemy).Armor), Shooter, *Ammo));
                 }
+                if (WatchingReceiver())
+                    return FText::Format(INVTEXT("{0} · {1}"),bFitEnemy ? INVTEXT("Glacier Tongue") : INVTEXT("Delta Tree"),
+                        C.DuelStats->TwinAim==EAquilaTwinAim::Power ? INVTEXT("Power hit") : INVTEXT("Casing hit"));
                 return INVTEXT("Both ships engaging.");
             }), 14)]
             + SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0)[SNew(SHorizontalBox)
@@ -217,8 +273,7 @@ TSharedRef<SWidget> AAquilaFlightPawn::BuildDuelPanel()
                     return FReply::Handled();
                 }))]
                 + SHorizontalBox::Slot().AutoWidth().Padding(0,0,5,0)[Action(INVTEXT("Replay duel"), FOnClicked::CreateLambda([this]() {
-                    Game()->StartDuel(Game()->Campaign.Loadout);
-                    ResetSessionView();
+                    ReplayDuel();
                     return FReply::Handled();
                 }))]
                 + SHorizontalBox::Slot().AutoWidth().Padding(0,0,5,0)[Action(TAttribute<FText>::CreateLambda([this]() {
@@ -230,6 +285,78 @@ TSharedRef<SWidget> AAquilaFlightPawn::BuildDuelPanel()
                 + SHorizontalBox::Slot().AutoWidth()[Action(INVTEXT("Main menu"), FOnClicked::CreateLambda([this]() {
                     Game()->ReturnToMenu();
                     ResetSessionView();
+                    return FReply::Handled();
+                }))]]
+            + SVerticalBox::Slot().AutoHeight().Padding(0,5,0,0)[SNew(SHorizontalBox)
+                .Visibility_Lambda([this](){ return Game() && Game()->Campaign.DuelStats && Game()->Campaign.DuelStats->Flight ?
+                    EVisibility::Visible : EVisibility::Collapsed; })
+                + SHorizontalBox::Slot().AutoWidth().Padding(0,0,8,0)[Action(TAttribute<FText>::CreateLambda([this](){
+                    const auto& Lab=Game()->Campaign.DuelStats;
+                    return Lab && Lab->Flight && !Lab->Flight->Drives[0].bPowered ? INVTEXT("Restore Delta engines") : INVTEXT("Cut Delta engines");
+                }),FOnClicked::CreateLambda([this](){ ToggleDeltaDrive(); return FReply::Handled(); }),
+                    INVTEXT("Cut all thrust on Delta Tree. Its current drift and turn continue."))]
+                + SHorizontalBox::Slot().AutoWidth().Padding(0,0,8,0)[Action(TAttribute<FText>::CreateLambda([this](){
+                    return CameraTarget==EAquilaCameraTarget::Free ? INVTEXT("Watch Delta engines") :
+                        CameraTarget==EAquilaCameraTarget::Resolute ? INVTEXT("Watch Glacier engines") : INVTEXT("Frame both ships");
+                }),FOnClicked::CreateLambda([this](){
+                    FrameCarrierFlight(CameraTarget==EAquilaCameraTarget::Free ? EAquilaCameraTarget::Resolute :
+                        CameraTarget==EAquilaCameraTarget::Resolute ? EAquilaCameraTarget::Sentinel : EAquilaCameraTarget::Free);
+                    return FReply::Handled();
+                }))]
+                + SHorizontalBox::Slot().AutoWidth().Padding(0,0,8,0)[Action(TAttribute<FText>::CreateLambda([this](){
+                    if (CameraTarget==EAquilaCameraTarget::DeltaFighter) return INVTEXT("Watch Glacier fighter");
+                    if (CameraTarget==EAquilaCameraTarget::GlacierFighter) return INVTEXT("Leave fighter view");
+                    return INVTEXT("Watch Delta fighter");
+                }),FOnClicked::CreateLambda([this](){
+                    if (CameraTarget==EAquilaCameraTarget::GlacierFighter) FrameCarrierFlight(EAquilaCameraTarget::Free);
+                    else WatchEscort(CameraTarget==EAquilaCameraTarget::DeltaFighter);
+                    return FReply::Handled();
+                }))]
+                + SHorizontalBox::Slot().AutoWidth().Padding(0,0,8,0)[SNew(SBox).Visibility_Lambda([this](){
+                    const bool Watching=CameraTarget==EAquilaCameraTarget::DeltaFighter || CameraTarget==EAquilaCameraTarget::GlacierFighter;
+                    return Watching && Game()->Campaign.Loadout.ForShip(CameraTarget==EAquilaCameraTarget::GlacierFighter).EmbarkedFighters()>1 ?
+                        EVisibility::Visible : EVisibility::Collapsed;
+                })[Action(TAttribute<FText>::CreateLambda([this](){
+                    return FText::FromString(FString::Printf(TEXT("Fighter %d · Next"),WatchedFighter+1));
+                }),FOnClicked::CreateLambda([this](){
+                    const bool Glacier=CameraTarget==EAquilaCameraTarget::GlacierFighter;
+                    const int32 Count=Game()->Campaign.Loadout.ForShip(Glacier).EmbarkedFighters();
+                    if (Count>0) WatchEscort(Glacier,(WatchedFighter+1)%Count);
+                    return FReply::Handled();
+                }))]]
+                + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Label(TAttribute<FText>::CreateLambda([this](){
+                    const auto& Campaign=Game()->Campaign;
+                    const auto& Lab=Campaign.DuelStats;
+                    if (!Lab || !Lab->Flight) return FText::GetEmpty();
+                    if (CameraTarget==EAquilaCameraTarget::DeltaFighter || CameraTarget==EAquilaCameraTarget::GlacierFighter)
+                    {
+                        const bool Glacier=CameraTarget==EAquilaCameraTarget::GlacierFighter;
+                        const auto& F=Lab->Flight->Stores[int32(Glacier)].Fighters[WatchedFighter];
+                        return FText::FromString(FString::Printf(TEXT("%s %d · %s"),Glacier ? TEXT("Glacier") : TEXT("Delta"),
+                            WatchedFighter+1,*F.Activity(Glacier,Campaign.BattleTime,(Glacier ? Campaign.EnemyHull : Campaign.Hull)>0.)));
+                    }
+                    return FText::FromString(FString::Printf(TEXT("Delta %.0f m/s   ·   Glacier %.0f m/s"),
+                        Lab->Flight->Drives[0].Velocity.Size(),Lab->Flight->Drives[1].Velocity.Size()));
+                }),13)]]
+            + SVerticalBox::Slot().AutoHeight().Padding(0,5,0,0)[SNew(SHorizontalBox)
+                .Visibility_Lambda([this](){ return WatchedTwinOnGlacier.IsSet() ? EVisibility::Visible : EVisibility::Collapsed; })
+                + SHorizontalBox::Slot().AutoWidth()[Action(INVTEXT("Watch moving duel"),FOnClicked::CreateLambda([this](){
+                    ReleaseDuelHelms(); return FReply::Handled();
+                }),INVTEXT("Release both helms into the current fight. Damage and rounds in flight carry over."))]]
+            + SVerticalBox::Slot().AutoHeight().Padding(0,5,0,0)[SNew(SHorizontalBox)
+                .Visibility_Lambda([this](){ return WatchingReceiver() ? EVisibility::Visible : EVisibility::Collapsed; })
+                + SHorizontalBox::Slot().AutoWidth().Padding(0,0,5,0)[Action(TAttribute<FText>::CreateLambda([this](){
+                    return WatchingReceiver() && Game()->Campaign.DuelStats->TwinAim==EAquilaTwinAim::Power ?
+                        INVTEXT("Watch casing hit") : INVTEXT("Watch power hit");
+                }),FOnClicked::CreateLambda([this](){
+                    if (WatchingReceiver()) WatchTwinDuel(WatchedTwinOnGlacier.GetValue(),false,
+                        Game()->Campaign.DuelStats->TwinAim==EAquilaTwinAim::Power ? EAquilaTwinAim::Casing : EAquilaTwinAim::Power);
+                    return FReply::Handled();
+                }))]
+                + SHorizontalBox::Slot().AutoWidth()[Action(TAttribute<FText>::CreateLambda([this](){
+                    return WatchedTwinOnGlacier.Get(false) ? INVTEXT("Watch Delta Tree") : INVTEXT("Watch Glacier Tongue");
+                }),FOnClicked::CreateLambda([this](){
+                    if (WatchingReceiver()) WatchTwinDuel(!WatchedTwinOnGlacier.GetValue(),false,Game()->Campaign.DuelStats->TwinAim);
                     return FReply::Handled();
                 }))]]]];
 }
@@ -262,6 +389,7 @@ FVector2D AAquilaFlightPawn::FittingPin(int32 Part) const
     if (!PC || !MountCanvas || !EditingShip()) return FVector2D(-1000);
     const auto* Root = bFitEnemy ? EnemyRoot.Get() : ShipRoot.Get();
     const auto& Layout=AquilaHulls::Layout(bFitEnemy);
+    if (Part >= Layout.NumGuns) return FVector2D(-1000);
     const FVector Local=(Part>=0 ? Layout.Guns[Part] : Part==ArmorPart ? Layout.Armor : Layout.Shield).GetLocation();
     FVector2D Pixel;
     int32 Width, Height;
@@ -296,6 +424,168 @@ void AAquilaFlightPawn::SelectPart(int32 Part)
             }
         });
     }
+}
+
+bool AAquilaFlightPawn::WatchingReceiver() const
+{
+    const auto* G=Game();
+    return WatchedTwinOnGlacier.IsSet() && G && G->Campaign.DuelStats && G->Campaign.DuelStats->TwinAim!=EAquilaTwinAim::Barrel;
+}
+
+void AAquilaFlightPawn::WatchTwinDuel(bool bGlacier, bool bShowPassage, EAquilaTwinAim Aim)
+{
+    auto* G=Game();
+    if (!G || G->Session()!=EAquilaSession::Simulator) return;
+    FAquilaDuelLoadout Fit;
+    auto& Defender=Fit.ForShip(bGlacier);
+    Defender.Rack.Emplace().Stock.Add({6,EAquilaWeapon::TwinTurrets});
+    const bool bReceiver=Aim!=EAquilaTwinAim::Barrel;
+    if (bReceiver) Defender.Rack->Stock.Add({bGlacier ? 16 : 19,EAquilaWeapon::TwinTurrets});
+    Defender.Armor=EAquilaArmor::Light;
+    auto& Opponent=Fit.ForShip(!bGlacier);
+    Opponent.Rack.Emplace().Stock.Add({bGlacier ? 9 : 14,EAquilaWeapon::KineticCannon,EAquilaAmmo::Phase});
+    Opponent.Armor=EAquilaArmor::Light;
+    Opponent.bReserveCapacitor=true;
+    G->StartDuel(Fit);
+    bRadioGlacier=bGlacier;
+    G->bFastDuel=false;
+    auto& C=G->Campaign;
+    C.DuelStats->TwinAim=Aim;
+    C.Order=EAquilaOrder::Hold;
+    // Keep the same fittings in view. Both ships have an open line across these two approaches.
+    const FVector Approach = bShowPassage ? FRotator(bGlacier ? -10. : 5., bGlacier ? -20. : 20., 0.).Vector()*38000. :
+        FVector(35000.,bGlacier ? -12000. : 12000.,bGlacier ? -9000. : 3500.);
+    C.EnemyPosition=C.ShipPosition+Approach;
+    C.DuelStats->Axis=(C.EnemyPosition-C.ShipPosition).GetSafeNormal();
+    C.DuelStats->Sideways=FVector::CrossProduct(FVector::UpVector,C.DuelStats->Axis).GetSafeNormal();
+    ResetSessionView();
+    bFitEnemy=bGlacier;
+    WatchedTwinOnGlacier=bGlacier;
+    bFrameShieldPassage=bShowPassage;
+    if (const auto* Gun=C.DuelTwin(bGlacier))
+    {
+        const FRotator Facing=C.HullFacing(bGlacier);
+        const auto Head=FAquilaRigPose::Tracking(C,*Gun,bGlacier).HeadToShip(*Gun,bGlacier,1.);
+        const auto Center=bGlacier ? C.EnemyPosition : C.ShipPosition;
+        OrbitYaw=(C.EnemyPosition-C.ShipPosition).Rotation().Yaw+(bGlacier ? 51. : 231.);
+        OrbitPitch=42.;
+        OrbitDistance=bGlacier ? 40. : 52.;
+        MinimumOrbitDistance=20.;
+        FVector Focus=Head.TransformPosition(FVector(7,0,0));
+        if (bReceiver)
+        {
+            const auto& Neighbor=Defender.Rack->Stock[1];
+            const auto Other=FAquilaRigPose::Tracking(C,Neighbor,bGlacier).HeadToShip(Neighbor,bGlacier,1.).GetLocation();
+            // Put the two guns side by side above the player's bottom control panel.
+            Focus=FMath::Lerp(Head.TransformPosition(AquilaReceiver::PowerAt),Other,.5);
+            OrbitYaw=Facing.RotateVector(Other-Head.GetLocation()).Rotation().Yaw-90.;
+            OrbitPitch=55.;
+            OrbitDistance=FMath::Max(75.,FVector::Distance(Head.GetLocation(),Other)*1.45);
+            Focus-=Facing.UnrotateVector(ObserverRotation().RotateVector(FVector::UpVector))*OrbitDistance*.11;
+            UE_LOG(LogTemp,Display,TEXT("Aquila receiver duel: %s, %s, neighbor mount %d."),
+                bGlacier ? TEXT("Glacier Tongue") : TEXT("Delta Tree"),Aim==EAquilaTwinAim::Power ? TEXT("power") : TEXT("casing"),Neighbor.Mount);
+        }
+        else if (bShowPassage)
+        {
+            // Place the observer once. Both the entry ring and the turret fit without following the shot.
+            FAquilaCampaign Raised=C;
+            Raised.Guns[0].Deployment=Raised.Guns[1].Deployment=1.;
+            AquilaDuelContact::AimAtTwin(Raised,bGlacier,Focus);
+            const FRotator ShooterFacing=C.HullFacing(!bGlacier);
+            const FVector Shooter=bGlacier ? C.ShipPosition : C.EnemyPosition;
+            const FVector Tip=ShooterFacing.RotateVector(Raised.MountedMuzzle(Opponent.Rack->Stock[0],!bGlacier));
+            const FVector Start=Facing.UnrotateVector((Shooter-Center)*ExteriorScale+Tip);
+            AquilaDuelContact::FSurface Entry;
+            if (AquilaDuelContact::ShieldEntry(bGlacier,Start,Focus,Entry))
+            {
+                const FVector Normal=Facing.RotateVector(Entry.Normal);
+                const FVector Tangent=FVector::VectorPlaneProject(-ObserverRotation().Vector(),Normal).GetSafeNormal();
+                const FRotator View=(-(.84*Tangent+.54*Normal)).Rotation();
+                OrbitYaw=View.Yaw;
+                OrbitPitch=-View.Pitch;
+                OrbitDistance=FMath::Max(140.,FVector::Distance(Entry.Point,Focus)*1.35);
+                Focus=FMath::Lerp(Focus,Entry.Point,.47);
+            }
+        }
+        FrameFreeView(Center+Facing.RotateVector(Focus)/ExteriorScale);
+        bObserverPlaced=true;
+        UpdateCamera();
+        UE_LOG(LogTemp,Display,TEXT("Aquila turret duel framed %s, mount %d, at normal speed."),bGlacier ? TEXT("Glacier Tongue") : TEXT("Delta Tree"),Gun->Mount);
+    }
+}
+
+void AAquilaFlightPawn::ReplayDuel()
+{
+    if (WatchedTwinOnGlacier.IsSet())
+        WatchTwinDuel(WatchedTwinOnGlacier.GetValue(),bFrameShieldPassage,Game()->Campaign.DuelStats->TwinAim);
+    else if (auto* G=Game())
+    {
+        G->StartDuel(G->Campaign.Loadout,G->Campaign.DuelStats && G->Campaign.DuelStats->Flight.IsSet());
+        ResetSessionView();
+    }
+}
+
+void AAquilaFlightPawn::ToggleDeltaDrive()
+{
+    auto& Lab=Game()->Campaign.DuelStats;
+    if (Lab && Lab->Flight)
+    {
+        auto& Drive=Lab->Flight->Drives[0];
+        Drive.bPowered=!Drive.bPowered;
+        if (!Drive.bPowered) for (double& Output : Drive.Output) Output=0.;
+    }
+}
+
+void AAquilaFlightPawn::ReleaseDuelHelms()
+{
+    auto* G=Game();
+    if (!G || G->Session()!=EAquilaSession::Simulator || !G->Campaign.DuelStats) return;
+    auto& C=G->Campaign;
+    if (!C.bBattle || C.Hull<=0. || C.EnemyHull<=0.) G->StartDuel(C.Loadout,true);
+    else if (!C.DuelStats->Flight)
+    {
+        auto& Flight=C.DuelStats->Flight.Emplace(C.ShipPosition,C.EnemyPosition);
+        // Both ships were held in the comparison. Releasing the helm adds no free velocity.
+        for (auto& Drive : Flight.Drives) Drive.Velocity=FVector::ZeroVector;
+        C.Order=EAquilaOrder::CombatRange;
+    }
+    G->bFastDuel=false;
+    G->bPaused=false;
+    ResetSessionView();
+    FrameCarrierFlight(EAquilaCameraTarget::Free);
+}
+
+void AAquilaFlightPawn::FrameCarrierFlight(EAquilaCameraTarget Target)
+{
+    const auto& C=Game()->Campaign;
+    if (Target==EAquilaCameraTarget::Free)
+    {
+        const double HalfSpan=FVector::Dist(C.ShipPosition,C.EnemyPosition)*ExteriorScale*.5+AquilaHulls::KeelLength*.75;
+        OrbitDistance=1.10*HalfSpan/FMath::Tan(FMath::DegreesToRadians(Camera->FieldOfView*.5));
+        OrbitPitch=21.f;
+        OrbitYaw=116.f;
+        FVector Focus=(C.ShipPosition+C.EnemyPosition)*.5;
+        const FVector Span=C.EnemyPosition-C.ShipPosition;
+        if (FMath::Abs(Span.Z)>1.)
+        {
+            // Fixed turret comparisons start at different heights. Leave the lower screen clear for both helm readouts.
+            const double Slope=FMath::Abs(Span.Z)/FMath::Max(Span.Size2D(),1.);
+            OrbitDistance*=1.+FMath::Min(.4,1.5*Slope);
+            Focus-=ObserverRotation().RotateVector(FVector::UpVector)*(.13*OrbitDistance/ExteriorScale);
+        }
+        FrameFreeView(Focus);
+    }
+    else
+    {
+        const bool bGlacier=Target==EAquilaCameraTarget::Sentinel;
+        if ((bGlacier ? C.EnemyHull : C.Hull)<=0.) { FrameCarrierFlight(EAquilaCameraTarget::Free); return; }
+        Follow(Target);
+        OrbitDistance=1590.;
+        OrbitPitch=18.f;
+        OrbitYaw=FRotator::NormalizeAxis(C.HullFacing(bGlacier).Yaw+32.);
+    }
+    bObserverPlaced=true;
+    UpdateCamera();
 }
 
 TSharedRef<SWidget> AAquilaFlightPawn::BuildFittingView()
@@ -391,13 +681,34 @@ TSharedRef<SWidget> AAquilaFlightPawn::BuildFittingView()
                 return F && F->Rack && Part >= 0 && F->Rack->At(Part) != INDEX_NONE ? Equipped : Idle;
             })[Label(Name, 14)]);
         MountCanvas->AddSlot().Position_Lambda([this, Part]() { return FittingPin(Part); })
-            .Size(Part >= 0 ? FVector2D(48,52) : FVector2D(78,44)).HAlign(HAlign_Center).VAlign(VAlign_Center)[Pin];
+            .Size(Part >= 0 ? FVector2D(30,30) : FVector2D(72,38)).HAlign(HAlign_Center).VAlign(VAlign_Center)[Pin];
+    }
+    auto MountMenu = Action(INVTEXT("Choose mount"),FOnClicked::CreateLambda([this]() {
+        bMountListOpen=!bMountListOpen;
+        return FReply::Handled();
+    }));
+    auto MountList=SNew(SUniformGridPanel).Visibility_Lambda([this]() {
+        return bMountListOpen && SelectedPart>=0 ? EVisibility::Visible : EVisibility::Collapsed;
+    });
+    for (int32 I=0; I<AquilaHulls::GunCount; ++I)
+    {
+        auto Button=Action(FText::FromString(FString::Printf(TEXT("Mount %02d"),I+1)),
+            FOnClicked::CreateLambda([this,I]() {
+                bMountListOpen=false;
+                SelectPart(I);
+                return FReply::Handled();
+            }));
+        Button->SetVisibility(TAttribute<EVisibility>::CreateLambda([this,I]() {
+            return I<AquilaHulls::Layout(bFitEnemy).NumGuns ? EVisibility::Visible : EVisibility::Collapsed;
+        }));
+        MountList->AddSlot(I%6,I/6)[Button];
     }
     auto ShipTab = [this, Equipped, Idle](bool bEnemy) {
         return SNew(SButton).ContentPadding(FMargin(14,6))
             .ButtonColorAndOpacity_Lambda([this,bEnemy,Equipped,Idle]() -> FSlateColor { return bFitEnemy == bEnemy ? Equipped : Idle; })
             .OnClicked_Lambda([this,bEnemy]() {
                 bFitEnemy = bEnemy;
+                bMountListOpen = false;
                 SelectedPart = bEnemy ? 14 : 6;
                 ClearFiringSelection();
                 bMoveHere = false;
@@ -411,10 +722,11 @@ TSharedRef<SWidget> AAquilaFlightPawn::BuildFittingView()
         return FReply::Handled();
     }), INVTEXT("Immediately strip this ship to its bare hull and return its turret bodies to stock."));
     auto Borrow = Action(INVTEXT("Borrow full lab stock"), FOnClicked::CreateLambda([this]() {
-        EditFitting([](FAquilaShipLoadout& Ship) { Ship.Rack->Stock.SetNum(FAquilaTurret::MountCount); });
+        const int32 Count=AquilaHulls::Layout(bFitEnemy).NumGuns;
+        EditFitting([Count](FAquilaShipLoadout& Ship) { Ship.Rack->Stock.SetNum(Count); });
         return FReply::Handled();
-    }), INVTEXT("Give this ship 30 test turrets in total."));
-    Borrow->SetEnabled(TAttribute<bool>::CreateLambda([this]() { auto* F = EditingShip(); return F && F->Rack && F->Rack->Stock.Num() < FAquilaTurret::MountCount; }));
+    }), INVTEXT("Supply enough turret bodies for every mount on this ship."));
+    Borrow->SetEnabled(TAttribute<bool>::CreateLambda([this]() { auto* F = EditingShip(); return F && F->Rack && F->Rack->Stock.Num() < AquilaHulls::Layout(bFitEnemy).NumGuns; }));
 
     auto Details = SNew(SVerticalBox);
     Details->AddSlot().AutoHeight()[Label(TAttribute<FText>::CreateLambda([this]() {
@@ -495,6 +807,55 @@ TSharedRef<SWidget> AAquilaFlightPawn::BuildFittingView()
     Turrets->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]() { return SelectedPart < 0 ? EVisibility::Visible : EVisibility::Collapsed; }));
     auto Done = Action(INVTEXT("Done placing"), FOnClicked::CreateLambda([this]() { ClearFiringSelection(); return FReply::Handled(); }));
     Done->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]() { return PlacementWeapon ? EVisibility::Visible : EVisibility::Collapsed; }));
+    auto BeltGrid=SNew(SUniformGridPanel).SlotPadding(FMargin(2));
+    int32 Cell=0;
+    for (const auto Side : AquilaArmorSections::Sides)
+    {
+        auto Button=Action(FText::FromString(SideTitle(Side)),FOnClicked::CreateLambda([this,Side]() {
+            EditFitting([Side](FAquilaShipLoadout& Ship) {
+                Ship.ReinforcedSide=Ship.ReinforcedSide==Side ? EAquilaHullSide::None : Side;
+            });
+            return FReply::Handled();
+        }),INVTEXT("Move the belt to this side. Select the fitted side again to remove it."));
+        Button->SetBorderBackgroundColor(TAttribute<FSlateColor>::CreateLambda([this,Side,Equipped,Idle]() -> FSlateColor {
+            const auto* Fit=EditingShip();
+            return Fit && Fit->ReinforcedSide==Side ? Equipped : Idle;
+        }));
+        BeltGrid->AddSlot(Cell%2,Cell/2)[Button];
+        ++Cell;
+    }
+    auto Recharger=Action(TAttribute<FText>::CreateLambda([this]() {
+        const auto* Fit=EditingShip();
+        return Fit && Fit->bShieldRecharger ? INVTEXT("Remove recharger") : INVTEXT("Fit recharger");
+    }), FOnClicked::CreateLambda([this]() {
+        EditFitting([](FAquilaShipLoadout& Ship) { Ship.bShieldRecharger=Ship.bShield && !Ship.bShieldRecharger; });
+        return FReply::Handled();
+    }),INVTEXT("Restores shield charge in pulses. Charges faster between hits."));
+    Recharger->SetEnabled(TAttribute<bool>::CreateLambda([this]() { const auto* Fit=EditingShip(); return Fit && Fit->bShield; }));
+    auto StoreButton=[this](bool FAquilaShipLoadout::* Flag,FText Equip,FText Remove) {
+        return Action(TAttribute<FText>::CreateLambda([this,Flag,Equip,Remove]() {
+            const auto* Ship=EditingShip();
+            return Ship && Ship->*Flag ? Remove : Equip;
+        }),FOnClicked::CreateLambda([this,Flag]() {
+            EditFitting([Flag](FAquilaShipLoadout& Ship) { Ship.*Flag=!(Ship.*Flag); });
+            return FReply::Handled();
+        }));
+    };
+    auto FighterButton=[this](int32 Change) {
+        auto Button=Action(Change>0 ? INVTEXT("Embark fighter") : INVTEXT("Remove fighter"),FOnClicked::CreateLambda([this,Change]() {
+            EditFitting([Change](FAquilaShipLoadout& Ship) {
+                const int32 Count=FMath::Clamp(Ship.EmbarkedFighters()+Change,0,FAquilaCarrierStores::MaxFighters);
+                Ship.bEscort=Count>0;
+                Ship.FighterBerths=FMath::Max(1,Count);
+            });
+            return FReply::Handled();
+        }));
+        Button->SetEnabled(TAttribute<bool>::CreateLambda([this,Change]() {
+            const auto* Ship=EditingShip();
+            return Ship && (Change>0 ? Ship->EmbarkedFighters()<FAquilaCarrierStores::MaxFighters : Ship->EmbarkedFighters()>0);
+        }));
+        return Button;
+    };
     return SNew(SOverlay).Visibility_Lambda([this]() { return EditingShip() ? EVisibility::SelfHitTestInvisible : EVisibility::Collapsed; })
         + SOverlay::Slot()[MountCanvas.ToSharedRef()]
         + SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(24,14)[SNew(SVerticalBox)
@@ -502,7 +863,16 @@ TSharedRef<SWidget> AAquilaFlightPawn::BuildFittingView()
             + SVerticalBox::Slot().AutoHeight().Padding(0,5)[SNew(SHorizontalBox)
                 + SHorizontalBox::Slot().AutoWidth().Padding(0,0,4,0)[ShipTab(false)]
                 + SHorizontalBox::Slot().AutoWidth()[ShipTab(true)]
-                + SHorizontalBox::Slot().AutoWidth().Padding(10,0,0,0)[Clear]]]
+                + SHorizontalBox::Slot().AutoWidth().Padding(10,0,0,0)[Clear]]
+            + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Left).Padding(0,3)[Action(INVTEXT("Turret damage trial"),
+                FOnClicked::CreateLambda([this]() { OpenTurretTrial(); return FReply::Handled(); }),
+                INVTEXT("Inspect the selected ship’s twin turret in a working cutaway."))]
+            + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Left).Padding(0,3)[Action(INVTEXT("Watch turret duel"),
+                FOnClicked::CreateLambda([this]() { WatchTwinDuel(bFitEnemy); return FReply::Handled(); }),
+                INVTEXT("Watch the selected twin trade fire in the arena."))]
+            + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Left).Padding(0,3)[Action(INVTEXT("Watch power test"),
+                FOnClicked::CreateLambda([this]() { WatchTwinDuel(bFitEnemy,false,EAquilaTwinAim::Power); return FReply::Handled(); }),
+                INVTEXT("Compare a casing hit and a power hit while the nearby gun keeps firing."))]]
         + SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(0,14)[SNew(SVerticalBox)
             + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[SNew(SHorizontalBox)
             + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0,0,8,0)[Label(TAttribute<FText>::CreateLambda([this]() {
@@ -520,14 +890,47 @@ TSharedRef<SWidget> AAquilaFlightPawn::BuildFittingView()
             + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0,4)[SNew(SHorizontalBox)
                 + SHorizontalBox::Slot().AutoWidth().Padding(0,0,4,0)[Turrets]
                 + SHorizontalBox::Slot().AutoWidth().Padding(0,0,4,0)[Action(INVTEXT("Start duel"), FOnClicked::CreateLambda([this]() {
-                    Game()->StartDuel(Game()->Campaign.Loadout); ResetSessionView(); return FReply::Handled();
+                    Game()->StartDuel(Game()->Campaign.Loadout,true); ResetSessionView(); return FReply::Handled();
                 }))]
                 + SHorizontalBox::Slot().AutoWidth().Padding(0,0,4,0)[Action(INVTEXT("Start duel aboard"), FOnClicked::CreateLambda([this]() {
                     StartDuelAboard(); return FReply::Handled();
                 }), INVTEXT("Start at Delta Tree’s windows. N switches to Glacier Tongue. Tab shows the arena."))]
-                + SHorizontalBox::Slot().AutoWidth()[Action(INVTEXT("Cancel"), FOnClicked::CreateLambda([this]() {
-                    Game()->bFittingOpen = false; ClearFiringSelection(); bMoveHere = false; return FReply::Handled();
+                + SHorizontalBox::Slot().AutoWidth()[Action(TAttribute<FText>::CreateLambda([this]() {
+                    return ReturnToCoreSide ? INVTEXT("Return to AI core") : INVTEXT("Cancel");
+                }), FOnClicked::CreateLambda([this]() {
+                    CloseDuelFittings(); return FReply::Handled();
                 }), INVTEXT("Leave fitting and keep this duel and its equipment."))]]]
+        + SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Top).Padding(24,14)[SNew(SVerticalBox)
+            .Visibility_Lambda([this]() {
+                const auto* G=Game();
+                return SelectedPart<0 && G && G->Campaign.DuelStats && G->Campaign.DuelStats->Flight ?
+                    EVisibility::Visible : EVisibility::Collapsed;
+            })
+            + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right)[Label(TAttribute<FText>::CreateLambda([this]() {
+                if (SelectedPart==ShieldPart) return INVTEXT("Shield recharger");
+                const auto* Fit=EditingShip();
+                if (!Fit || Fit->Armor==EAquilaArmor::BareHull) return INVTEXT("Fit hull plating first");
+                return Fit->ReinforcedSide==EAquilaHullSide::None ? INVTEXT("Choose a side to reinforce") :
+                    FText::FromString(FString::Printf(TEXT("Reinforced belt · %s"),AquilaArmorSections::Name(Fit->ReinforcedSide)));
+            }),16,true)]
+            + SVerticalBox::Slot().AutoHeight().Padding(0,4)[SNew(SBox)
+                .Visibility_Lambda([this]() { return SelectedPart==ArmorPart ? EVisibility::Visible : EVisibility::Collapsed; })
+                .IsEnabled_Lambda([this]() { const auto* Fit=EditingShip(); return Fit && Fit->Armor!=EAquilaArmor::BareHull; })[BeltGrid]]
+            + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right)[SNew(SBox)
+                .Visibility_Lambda([this]() { return SelectedPart==ShieldPart ? EVisibility::Visible : EVisibility::Collapsed; })[Recharger]]
+            + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right).Padding(0,3)[SNew(SBox)
+                .Visibility_Lambda([this]() { return SelectedPart==ArmorPart ? EVisibility::Visible : EVisibility::Collapsed; })
+                [StoreButton(&FAquilaShipLoadout::bReservePlates,INVTEXT("Fit spare plates"),INVTEXT("Remove spare plates"))]]
+            + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right).Padding(0,3)[SNew(SBox)
+                .Visibility_Lambda([this]() { return SelectedPart==ShieldPart ? EVisibility::Visible : EVisibility::Collapsed; })
+                [StoreButton(&FAquilaShipLoadout::bEchoDecoys,INVTEXT("Fit echo decoys"),INVTEXT("Remove echo decoys"))]]
+            + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right).Padding(0,3)[Label(TAttribute<FText>::CreateLambda([this]() {
+                const auto* Ship=EditingShip();
+                return FText::FromString(FString::Printf(TEXT("Fighter berths  %d / %d"),Ship ? Ship->EmbarkedFighters() : 0,FAquilaCarrierStores::MaxFighters));
+            }),14)]
+            + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right)[SNew(SHorizontalBox)
+                + SHorizontalBox::Slot().AutoWidth().Padding(0,0,4,0)[FighterButton(-1)]
+                + SHorizontalBox::Slot().AutoWidth()[FighterButton(1)]]]
         + SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Top).Padding(24,14)[SNew(SVerticalBox)
             .Visibility_Lambda([this]() { return SelectedPart >= 0 ? EVisibility::Visible : EVisibility::Collapsed; })
             + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right)[Label(TAttribute<FText>::CreateLambda([this]() {
@@ -536,5 +939,8 @@ TSharedRef<SWidget> AAquilaFlightPawn::BuildFittingView()
                 const int32 N = F->Rack->Installed();
                 return FText::FromString(FString::Printf(TEXT("%d installed  ·  %d in stock"),N,F->Rack->Stock.Num()-N));
             }), 16)]
-            + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right).Padding(0,4)[Borrow]];
+            + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right).Padding(0,4)[SNew(SHorizontalBox)
+                + SHorizontalBox::Slot().AutoWidth().Padding(0,0,4,0)[MountMenu]
+                + SHorizontalBox::Slot().AutoWidth()[Borrow]]
+            + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right)[MountList]];
 }

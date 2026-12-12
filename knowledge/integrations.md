@@ -18,6 +18,9 @@ settings, provider IDs and outputs. Music, voice and sound effects use its audio
 The record-files layout watches `Assets` and `Docs`; initial ownership maps them to `aquila-code-dark-game`.
 Raw records stay ignored. Outputs can remain at their existing repo locations; do not duplicate media for the catalog.
 Declare a new task's ownership explicitly when it should have a separate ledger project.
+
+For original ship voices, use Content Automation’s budgeted voice audition runner at <code>D:/OtherProjects/content-automation/scripts/voice-audition.mjs</code>. Its own configuration loads Jake’s ElevenLabs account. Production Tools’ shared ElevenLabs implementation generates sound effects. Aquila’s <code>scripts/ship-art-review/quote_ship_voices.py</code> resolves each carrier’s actual dialogue, prepares separate Aquila drafts and runs the shared tool in dry-run mode. No credential belongs in the game or an Aquila manifest. Generate once per saved speaker and exact performance, then package the approved audio for offline playback. Keep generated preview IDs distinct from the permanent voice IDs returned when saving the selected speakers. Request-specific credit caps and the current account read belong with the batch. [First ship voice quote and checks](../Docs/Testing/carrier-voice-casting-quote.json).
+Two live ship designs returned three playable previews each. Their responses omitted both request IDs and debit amounts. Link each job to its local dispatch ID and retain the returned preview IDs for casting. [Aquila auditions and accounting](../Docs/Testing/carrier-voice-auditions.json).
 Service health and capture visibility are not proof of a real generation. No synthetic provider job is inserted during setup.
 
 ## Research

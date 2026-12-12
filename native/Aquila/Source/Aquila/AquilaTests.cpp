@@ -1,10 +1,137 @@
 #include "AquilaSave.h"
+#include "AquilaGameMode.h"
+#include "AquilaEnergyVisuals.h"
+#include "Engine/Engine.h"
+#include "Engine/GameViewportClient.h"
 #include "Misc/AutomationTest.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "HAL/FileManager.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
+#include "AquilaCombatTestView.h"
+#include "AquilaDuelContact.h"
+#include "AquilaGunRig.h"
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAquilaEnergyShotTest,"Aquila.Combat.CarrierEnergyShots",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FAquilaEnergyShotTest::RunTest(const FString&)
+{
+    for (auto Weapon : {EAquilaWeapon::PlasmaCaster,EAquilaWeapon::PulseRepeater})
+    {
+        FAquilaDuelLoadout Fit;
+        Fit.Resolute.Rack.Emplace().Stock.Add({2,Weapon});
+        FAquilaCampaign C;
+        C.BeginDuel(Fit);
+        AquilaCombatTestView::FaceOpenSky(C,false,2);
+        auto Fire=[&](bool Ready) { C.FireBattery(false,FVector::ZeroVector,35000.,2.,Ready); };
+        C.BattleTime=2.;
+        Fire(false);
+        C.bHoldFire=true; Fire(true);
+        TestTrue(TEXT("Travel and Hold keep energy emitters dark"),C.Rounds.IsEmpty() && C.Guns[0].LastMuzzleTime.IsEmpty());
+        C.bHoldFire=false; Fire(true);
+        if (!TestTrue(TEXT("One emission makes one typed bolt"),C.Rounds.Num()==1 && C.Rounds[0].Weapon==Weapon &&
+            C.Guns[0].LastMuzzleTime.FindRef(2)==FVector2D(2.,-1.))) return false;
+        const FVector Tip(120,50,13), Axis=FVector(5,3,4).GetSafeNormal();
+        const auto Pose=AquilaEnergy::BoltPose(Weapon,Tip,Axis,6500.,1.5,.2);
+        TestTrue(TEXT("New bolt extends back only as far as its launch point"),
+            Pose.TransformPosition(FVector(50,0,0)).Equals(Tip,.001) &&
+            Pose.TransformPosition(FVector(-50,0,0)).Equals(Tip-Axis*1.5,.001));
+        C.Loadout.Resolute.Rack->Stock[0].bIntercept=true;
+        auto& Incoming=C.Rounds.AddDefaulted_GetRef();
+        Incoming.Position=AquilaCombatTestView::AboveMount(C,false,2,9000.); Incoming.bEnemy=true; Incoming.Id=87;
+        C.BattleTime=4.; Fire(true);
+        if (!TestTrue(TEXT("One defensive emission retains the fitted weapon and target"),C.DuelStats->ScreenShots.Num()==1 &&
+            C.DuelStats->ScreenShots[0].Weapon==Weapon && C.DuelStats->ScreenShots[0].TargetId==87 &&
+            C.Guns[0].LastMuzzleTime.FindRef(2)==FVector2D(4.,-1.))) return false;
+        C.EditDuelShip(false,[](auto& Ship){ Ship.Rack->Stock[0].Weapon=EAquilaWeapon::TwinTurrets; });
+        TestTrue(TEXT("Refit clears the muzzle while flying bolts keep their original appearance"),
+            !C.Guns[0].LastMuzzleTime.Contains(2) && C.Rounds[0].Weapon==Weapon && C.DuelStats->ScreenShots[0].Weapon==Weapon);
+    }
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAquilaBarrelShotTest,"Aquila.Combat.CarrierBarrelShots",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FAquilaBarrelShotTest::RunTest(const FString&)
+{
+    FAquilaCampaign C;
+    FAquilaDuelLoadout Fit;
+    auto& Stock=Fit.Resolute.Rack.Emplace().Stock;
+    Stock.Add({2,EAquilaWeapon::TwinTurrets});
+    Stock.Add({1,EAquilaWeapon::KineticCannon});
+    C.BeginDuel(Fit);
+    AquilaCombatTestView::FaceOpenSky(C,false,2);
+    auto& Bank=C.Guns[0];
+    auto Fire=[&](bool Ready=true) { C.FireBattery(false,FVector::ZeroVector,35000.,2.,Ready); };
+    C.BattleTime=2.;
+    Fire(false);
+    C.bHoldFire=true; Fire();
+    TestTrue(TEXT("Travel and Hold Fire cannot create a flash"),Bank.LastMuzzleTime.IsEmpty() && C.Rounds.IsEmpty());
+    C.bHoldFire=false; Fire();
+    if (!TestTrue(TEXT("Emissions follow the physical station even with reordered inventory"),
+        Bank.LastMuzzleTime.Contains(2) && Bank.LastMuzzleTime.Contains(1) && C.Rounds.Num()==2)) return false;
+    TestTrue(TEXT("First twin and central heavy muzzle have independent clocks"),
+        Bank.LastMuzzleTime[2]==FVector2D(2.,-1.) && Bank.LastMuzzleTime[1]==FVector2D(2.,-1.));
+    C.BattleTime=2.2; Fire();
+    TestTrue(TEXT("Next twin shot switches barrel"),Bank.LastMuzzleTime[2]==FVector2D(2.,2.2));
+    C.EditDuelShip(false,[](auto& Ship){ Ship.Rack->Stock[0].Mount=INDEX_NONE; });
+    TestFalse(TEXT("Removing a turret clears its visual event"),Bank.LastMuzzleTime.Contains(2));
+    C.Guns[0].Clock[1]=0.; C.Loadout.Resolute.Rack->Stock[1].bIntercept=true;
+    C.Rounds.Reset();
+    auto& Incoming=C.Rounds.AddDefaulted_GetRef();
+    Incoming.Position=AquilaCombatTestView::AboveMount(C,false,1,9000.); Incoming.bEnemy=true; Incoming.Id=99;
+    C.BattleTime=3.; Fire();
+    TestTrue(TEXT("A defensive shot flashes at the actual intercepting muzzle"),C.DuelStats->ScreenShots.Num()==1 &&
+        Bank.LastMuzzleTime[1]==FVector2D(3.,-1.));
+    C.BeginDuel(Fit);
+    TestTrue(TEXT("A replay starts without an old shot"),C.Guns[0].LastMuzzleTime.IsEmpty());
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAquilaStowingBatteryTest,"Aquila.Combat.CarrierHatchCycle",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FAquilaStowingBatteryTest::RunTest(const FString&)
+{
+    if (!AquilaHulls::Layout(false).bRetractable || !AquilaHulls::Layout(true).bRetractable)
+    {
+        AddInfo(TEXT("Retracting carrier assets are optional in a foundation-only checkout."));
+        return true;
+    }
+    FAquilaCampaign C;
+    C.Loadout=FAquilaDuelLoadout::Carriers();
+    C.BeginEncounter();
+    auto Advance=[&](int32 Steps){ for (int32 I=0;I<Steps;++I) C.Advance(.125); };
+    Advance(6);
+    TestTrue(TEXT("Both carriers open together; no projectile leaves a hidden gun"),C.Rounds.IsEmpty() &&
+        FMath::IsNearlyEqual(C.Guns[0].Deployment,.5,.001) && FMath::IsNearlyEqual(C.Guns[1].Deployment,.5,.001));
+    FAquilaCampaign Restored; FString Error;
+    C.Sequence=1;
+    C.RevisionId=FGuid::NewGuid().ToString();
+    const bool Loaded=FAquilaSave::Decode(FAquilaSave::Encode(C),Restored,Error);
+    TestTrue(TEXT("Mid-stroke save preserves both deck states"),Loaded &&
+        FMath::IsNearlyEqual(Restored.Guns[0].Deployment,.5,.001) && FMath::IsNearlyEqual(Restored.Guns[1].Deployment,.5,.001));
+    C.bHoldFire=true;
+    Advance(7);
+    TestTrue(TEXT("Hold fire reverses the player hatch while the other carrier finishes opening"),
+        C.Guns[0].Deployment==0. && C.Guns[1].Deployment==1.);
+    C.bHoldFire=false;
+    Advance(13);
+    TestTrue(TEXT("Player battery is open before its first shot"),C.Guns[0].Deployment==1. &&
+        !C.Rounds.ContainsByPredicate([](const FAquilaRound& R){return !R.bEnemy;}));
+    Advance(8);
+    TestTrue(TEXT("Open batteries can fire on both sides"),C.Rounds.ContainsByPredicate([](const FAquilaRound& R){return !R.bEnemy;}) &&
+        C.Rounds.ContainsByPredicate([](const FAquilaRound& R){return R.bEnemy;}));
+    C.EnemyPosition=C.ShipPosition+FVector(100000,0,0);
+    Advance(13);
+    TestTrue(TEXT("Leaving range stows both batteries"),C.Guns[0].Deployment==0. && C.Guns[1].Deployment==0.);
+    C.EnemyPosition=C.ShipPosition+FVector(35000,0,0);
+    Advance(4);
+    C.bBattle=false;
+    Advance(13);
+    TestTrue(TEXT("Returning to cruise finishes an interrupted opening"),C.Guns[0].Deployment==0. && C.Guns[1].Deployment==0.);
+    return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAquilaLoadoutTest, "Aquila.Combat.BothShipLoadouts",
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FAquilaLoadoutTest::RunTest(const FString&)
@@ -24,6 +151,7 @@ bool FAquilaLoadoutTest::RunTest(const FString&)
         Target.bShield = bShield;
         C.BeginExpeditionBattle();
         C.Order = EAquilaOrder::Hold;
+        AquilaCombatTestView::FaceOpenSky(C,bShooterEnemy,Shooter.Starter(0).Mount);
         C.Shield = C.Loadout.Resolute.bShield ? 100 : 0;
         const FVector Center = bShooterEnemy ? C.ShipPosition : C.EnemyPosition;
         auto& Cycle = C.Guns[bShooterEnemy ? 1 : 0];
@@ -75,6 +203,7 @@ bool FAquilaLiveFittingTest::RunTest(const FString&)
         FAquilaDuelLoadout Fitting;
         Fitting.ForShip(bEnemy).bReserveCapacitor = true;
         Duel.BeginDuel(Fitting);
+        AquilaCombatTestView::FaceOpenSky(Duel,bEnemy,Duel.Loadout.ForShip(bEnemy).Rack->Stock[0].Mount);
         const auto& Ship = Duel.Loadout.ForShip(bEnemy);
         const int32 Bodies = Ship.Rack->Stock.Num();
         const int32 OpponentGuns = Duel.Loadout.ForShip(!bEnemy).Rack->Installed();
@@ -105,6 +234,7 @@ bool FAquilaLiveFittingTest::RunTest(const FString&)
         });
         TestTrue(TEXT("Returned gear can fire again without restoring the spent reserve"), Charge==100. && Hull==73. &&
             Duel.DuelStats->bReserveSpent[Side] && Ship.Rack->Installed()==1 && Duel.Guns[Side].Burst[0]==0);
+        AquilaCombatTestView::FaceOpenSky(Duel,bEnemy,29);
         Duel.FireBattery(bEnemy, FVector::ZeroVector, 35000., 3.);
         TestTrue(TEXT("The first new round uses the refitted cannon"), Duel.Rounds.Num()==2 && Duel.Rounds.Last().Weapon==EAquilaWeapon::KineticCannon);
         Hull = 0.;
@@ -159,21 +289,34 @@ bool FAquilaMountTest::RunTest(const FString&)
         Rack.At(29) == 0 && Rack.Stock[0].bIntercept && Rack.Stock[0].Ammo == EAquilaAmmo::Piercing && !Rack.Place(1,29));
     TestTrue(TEXT("Returning a turret retains it in inventory"), Rack.Place(0,INDEX_NONE) && Rack.Installed() == 1 &&
         Rack.Fit(9,EAquilaWeapon::PulseRepeater) && Rack.Stock[0].bIntercept);
-    Rack.Stock.SetNum(30);
-    for (int32 I = 0; I < 30; ++I) TestTrue(TEXT("Every physical mount accepts a turret"), Rack.Fit(I,EAquilaWeapon::TwinTurrets));
-    TestTrue(TEXT("Thirty unique mounts and no spare"), Rack.Installed() == 30 && Rack.At(INDEX_NONE) == INDEX_NONE);
+    const int32 Mounts=AquilaHulls::Layout(false).NumGuns;
+    Rack.Stock.SetNum(Mounts);
+    for (int32 I = 0; I < Mounts; ++I) TestTrue(TEXT("Every physical mount accepts a turret"), Rack.Fit(I,EAquilaWeapon::TwinTurrets));
+    TestTrue(TEXT("Every mount is unique and no spare remains"), Rack.Installed() == Mounts && Rack.At(INDEX_NONE) == INDEX_NONE);
     FAquilaCampaign Full;
     Full.BeginDuel(Fit);
+    Full.Guns[0].Deployment=1.;
     for (auto& Clock : Full.Guns[0].Clock) Clock = 0;
     Full.FireBattery(false, FVector::ZeroVector, 35000, .01);
     TSet<int32> GunIds;
     for (const auto& R : Full.Rounds)
     {
         GunIds.Add(R.Turret);
-        TestTrue(TEXT("Launch comes from the installed physical mount"),
-            R.Position.Equals(Rack.Stock[R.Turret].Muzzle(false)*10.,.01));
+        const auto& Gun=Rack.Stock[R.Turret];
+        TestTrue(TEXT("Launch comes from an outlet of the installed physical mount"),
+            R.Position.Equals(Full.MountedMuzzle(Gun,false,0)*10.,.01) || R.Position.Equals(Full.MountedMuzzle(Gun,false,1)*10.,.01));
     }
-    TestEqual(TEXT("All 30 guns launch"), GunIds.Num(), 30);
+    for (int32 I=0;I<Mounts;++I)
+    {
+        const auto& Gun=Rack.Stock[I];
+        const auto Pose=FAquilaRigPose::Tracking(Full,Gun,false);
+        const auto Head=Pose.HeadToShip(Gun,false,1.);
+        const auto End=(Full.EnemyPosition-Full.ShipPosition)*AquilaHulls::DuelScale;
+        const bool Clear=!AquilaHulls::Layout(false).bArticulated ||
+            AquilaDuelContact::ClearDeparture(Full,false,Gun,0,Head,Pose.Muzzle(Gun,false,0),End) ||
+            AquilaDuelContact::ClearDeparture(Full,false,Gun,1,Head,Pose.Muzzle(Gun,false,1),End);
+        TestEqual(TEXT("Every fitted gun with a clear barrel launches"),GunIds.Contains(I),Clear);
+    }
     for (bool bEnemy : {false, true})
     for (const auto Defense : {EAquilaWeapon::TwinTurrets, EAquilaWeapon::KineticCannon, EAquilaWeapon::PlasmaCaster, EAquilaWeapon::PulseRepeater})
     for (const auto Threat : {EAquilaWeapon::KineticCannon, EAquilaWeapon::PlasmaCaster})
@@ -190,6 +333,8 @@ bool FAquilaMountTest::RunTest(const FString&)
             Def.Rack->Stock[0].bIntercept = bChip;
             FAquilaCampaign C;
             C.BeginDuel(Setup);
+            AquilaCombatTestView::FaceOpenSky(C,bEnemy,6);
+            C.Guns[bEnemy].Deployment=1.; // Incoming shot already faces an active screen.
             C.Order = EAquilaOrder::Hold;
             for (auto& Gun : C.Guns[!bEnemy].Clock) Gun = 100;
             const FVector Ship = bEnemy ? C.EnemyPosition : C.ShipPosition;
@@ -227,12 +372,14 @@ bool FAquilaMountTest::RunTest(const FString&)
     FAquilaCampaign Late;
     Mixed.Resolute.Rack->Stock[0].bIntercept = Mixed.Resolute.Rack->Stock[1].bIntercept = true;
     Late.BeginDuel(Mixed);
+    Late.Guns[0].Deployment=1.;
     Late.Guns[0].Clock[0] = Late.Guns[0].Clock[1] = 0;
     auto& Close = Late.Rounds.AddDefaulted_GetRef();
     Close.Id = ++Late.DuelStats->NextRoundId;
     Close.bEnemy = true;
-    Close.Position = FVector(Late.ShieldRadius + 260, 0, 0);
-    Close.Velocity = FVector(-8500, 0, 0);
+    AquilaCombatTestView::FaceOpenSky(Late,false,6);
+    Close.Position = Late.ShipPosition+FVector::UpVector*(Late.ShieldRadius+260);
+    Close.Velocity = -FVector::UpVector*8500.;
     Late.Advance(1./120);
     TestEqual(TEXT("Two chips cannot claim one threat twice"), Late.DuelStats->ScreenShots.Num(), 1);
     Late.Advance(.2);
@@ -316,7 +463,7 @@ bool FAquilaTravelTest::RunTest(const FString& Parameters)
 {
     FAquilaCampaign C;
     C.StartPractice();
-    for (int32 I=0; I<120; ++I) C.Advance(1.0/120);
+    for (int32 I=0; I<300; ++I) C.Advance(1.0/120);
     TestEqual(TEXT("No instant damage"), C.EnemyShield, 100.0);
     TestTrue(TEXT("Visible rounds in flight"), C.Rounds.Num() > 0);
     for (int32 I=0; I<1800; ++I) C.Advance(1.0/120);
@@ -364,7 +511,7 @@ bool FAquilaAmmoSwitchTest::RunTest(const FString& Parameters)
     FAquilaCampaign Restored;
     Restored.StartPractice(); Restored.SetPiercing(true); Restored.bArmorBlocked=true;
     TestFalse(TEXT("Restored piercing loadout has no incorrect refit instruction"),Restored.CombatStatus().Contains(TEXT("FIT PIERCING")));
-    for(int I=0; I<120; ++I) Restored.Advance(1.0/120);
+    for(int I=0; I<300; ++I) Restored.Advance(1.0/120);
     TestTrue(TEXT("Restored piercing loadout launches new rounds"),Restored.Rounds.ContainsByPredicate([](const FAquilaRound& R){return !R.bEnemy && R.Ammo == EAquilaAmmo::Piercing;}));
     return true;
 }
@@ -380,7 +527,7 @@ bool FAquilaTimingTest::RunTest(const FString& Parameters)
     TestEqual(TEXT("30/60 Hz projectile parity"), A.Rounds.Num(),B.Rounds.Num());
     FAquilaCampaign Held;
     Held.StartPractice();
-    for(int I=0; I<120; ++I) Held.Advance(1.0/120);
+    for(int I=0; I<300; ++I) Held.Advance(1.0/120);
     Held.bHoldFire=true;
     for(int I=0; I<600; ++I) Held.Advance(1.0/120);
     TestTrue(TEXT("Hold does not erase launched shots"),Held.EnemyShield<100);
@@ -434,6 +581,55 @@ bool FAquilaCodecTest::RunTest(const FString& Parameters)
     TestTrue(TEXT("Version 1 migrates"),FAquilaSave::Decode(Old,Loaded,Error));
     TestEqual(TEXT("Version 1 migration begins with empty rounds"),Loaded.Rounds.Num(),0);
     return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAquilaBatterySaveTest,"Aquila.Save.CarrierBatteries",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FAquilaBatterySaveTest::RunTest(const FString&)
+{
+    if (AquilaHulls::Layout(false).NumGuns!=60 || AquilaHulls::Layout(true).NumGuns!=60) return true;
+    if (auto* World=GEngine && GEngine->GameViewport ? GEngine->GameViewport->GetWorld() : nullptr)
+    {
+        const auto* Game=World->GetAuthGameMode<AAquilaGameMode>();
+        if (Game && Game->Session()==EAquilaSession::Match && Game->Campaign.Sequence==0)
+        {
+            for (int32 Side=0;Side<2;++Side)
+            {
+                const auto& Ship=Game->Campaign.Loadout.ForShip(Side!=0);
+                if (!TestTrue(TEXT("Fresh playable campaign opens with all 60 guns on each carrier"),
+                    Ship.Rack && Ship.Rack->Installed()==60)) return false;
+            }
+        }
+    }
+    FAquilaCampaign Original,Loaded;
+    Original.Loadout=FAquilaDuelLoadout::Carriers();
+    Original.StartPractice();
+    Original.SetPiercing(true);
+    Original.RevisionId=FGuid::NewGuid().ToString();
+    Original.Sequence=1;
+    for (int32 I=0; I<230; ++I) Original.Advance(1./120);
+    FString Error;
+    if (!TestTrue(TEXT("New carrier campaign survives a save during a full volley"),
+            FAquilaSave::Decode(FAquilaSave::Encode(Original),Loaded,Error))) return false;
+    for (int32 Side=0; Side<2; ++Side)
+    {
+        const auto& A=Original.Loadout.ForShip(Side!=0).Rack.GetValue();
+        const auto& B=Loaded.Loadout.ForShip(Side!=0).Rack.GetValue();
+        if (!TestEqual(TEXT("All mounted items restored"),B.Installed(),60)) return false;
+        for (int32 I=0; I<60; ++I)
+            if (!TestTrue(TEXT("Socket, model, ammunition and firing cycle restored"),A.Stock[I].Mount==B.Stock[I].Mount &&
+                A.Stock[I].Weapon==B.Stock[I].Weapon && A.Stock[I].Ammo==B.Stock[I].Ammo &&
+                Original.Guns[Side].Clock[I]==Loaded.Guns[Side].Clock[I] && Original.Guns[Side].Burst[I]==Loaded.Guns[Side].Burst[I]))
+                return false;
+    }
+    if (!TestTrue(TEXT("Full battery rounds are present after loading"),!Loaded.Rounds.IsEmpty() && Loaded.Rounds.Num()==Original.Rounds.Num()))
+        return false;
+    for (int32 I=0; I<Loaded.Rounds.Num(); ++I)
+        if (!TestTrue(TEXT("Each flying round remembers its firing turret and model"),
+            Loaded.Rounds[I].Turret==Original.Rounds[I].Turret && Loaded.Rounds[I].Weapon==Original.Rounds[I].Weapon)) return false;
+    for (int32 I=0; I<360; ++I) {Original.Advance(1./120);Loaded.Advance(1./120);}
+    return TestTrue(TEXT("Resumed batteries produce the same subsequent combat state"),
+        FAquilaSave::Encode(Original)==FAquilaSave::Encode(Loaded));
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAquilaJournalTest, "Aquila.Save.InterruptionAndConflict", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)

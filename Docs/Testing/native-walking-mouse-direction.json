@@ -1,0 +1,65 @@
+{
+  "round": 307,
+  "local_date": "2026-12-08",
+  "feedback": {
+    "source": "Jake in chat",
+    "text": "The rotation is messed up. When I rotate, when I move the mouse left, it rotates right. When I move the mouse right, it rotates left. You need to reverse that."
+  },
+  "scope": "Third-person walking view. Reverse horizontal mouse input relative to round 306. Keep existing mouse gain, keyboard turns and vertical controls.",
+  "earlier_test": "Round 306 checked that mouse input moved the view. It did not assert the direction.",
+  "native_build": "Unreal Engine 5.8.4, Win64 Development. New native executable staged with the preceding verified cooked content.",
+  "binary_sha256": "f6714fe0b09a2ec3d836c09b8d1ac598b0328703bd5eb5ba6e6aeaf543ecea69",
+  "previous_binary_sha256": "24f51a9b1a81aaf3309978b0d0da4b7e0cd6485f935e34ca9d7fa07837c06086",
+  "matching_cooked_files": 5,
+  "packaged_test": {
+    "test": "Aquila.Boarding.WalkingOrbit.BothCarriers",
+    "run": ".runtime/walking-mouse-r307/verify-walking/20261208T061208006898Z",
+    "state": "Success",
+    "errors": 0,
+    "warnings": 0,
+    "frames": 8,
+    "input": "MouseX -12 then +12 through UE player input. Signed changes measured from the player camera manager during the offscreen route."
+  },
+  "carriers": [
+    {
+      "name": "Delta Tree",
+      "left_degrees": -2.464,
+      "right_degrees": 2.464,
+      "equal_input_restores_view": true,
+      "pivot_and_facing_held": true,
+      "route_samples": 6547
+    },
+    {
+      "name": "Glacier Tongue",
+      "left_degrees": -2.464,
+      "right_degrees": 2.464,
+      "equal_input_restores_view": true,
+      "pivot_and_facing_held": true,
+      "route_samples": 7952
+    }
+  ],
+  "starting_carrier": "Delta Tree",
+  "live_window": {
+    "title": "Aquila - Hangar Walk",
+    "pid": 47932,
+    "checked_utc": "2026-12-08T06:13:31.3320639Z",
+    "path": ".runtime/walking-mouse-r307/play/20261208T061328441480Z",
+    "visible_window_count": 1,
+    "responding": true,
+    "injected_input": false
+  },
+  "journals": {
+    "both_matched": true,
+    "isolated_campaign_empty": true,
+    "sequence": 151681,
+    "parent": 151680
+  },
+  "owner_verdict": "Awaiting the player’s judgment on the corrected direction.",
+  "local_report": {
+    "round": 307,
+    "served_http": true,
+    "controls_verified": true,
+    "paseo_snapshot": false,
+    "paseo_detail": "No browser host connected. Verified the live round and guide over local HTTP."
+  }
+}

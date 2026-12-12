@@ -5,6 +5,8 @@
 #include "AquilaDefenses.h"
 #include "AquilaAmmunition.h"
 #include "AquilaHullLayout.h"
+#include "AquilaTurretSupply.h"
+#include "AquilaPropulsion.h"
 
 // Simulation positions and velocities are meters and meters/second, independent of rendering and device quality.
 enum class EAquilaOrder : uint8 { Hold, Approach, CombatRange, Withdraw, Signal, Recover };
@@ -43,15 +45,21 @@ struct FAquilaShipLoadout
     bool bWeave = false;
     TOptional<FAquilaTurretRack> Rack;
     bool bReserveCapacitor = false;
+    bool bShieldRecharger = false;
+    EAquilaHullSide ReinforcedSide = EAquilaHullSide::None;
+    bool bReservePlates=false, bEchoDecoys=false, bEscort=false;
+    int32 FighterBerths=2;
+    int32 EmbarkedFighters() const { return bEscort ? FMath::Clamp(FighterBerths,1,FAquilaCarrierStores::MaxFighters) : 0; }
     bool UsesPlasma() const { return FAquilaTurret::IsPlasma(Weapon); }
     int32 StarterCount() const { return Weapon == EAquilaWeapon::TwinTurrets ? 2 : 1; }
     FAquilaTurret Starter(int32 Item) const;
-    void PrepareRack();
+    void PrepareRack(int32 Available=FAquilaTurret::MountCount);
     void ClearFitting();
 };
 
 struct FAquilaDuelLoadout
 {
+    static FAquilaDuelLoadout Carriers();
     FAquilaShipLoadout Resolute;
     FAquilaShipLoadout Sentinel{EAquilaWeapon::KineticCannon, false, EAquilaArmor::Reinforced, true};
     FAquilaShipLoadout& ForShip(bool bEnemy) { return bEnemy ? Sentinel : Resolute; }
@@ -74,6 +82,7 @@ struct FAquilaScreenShot
     FVector Position;
     double Time = 0;
     double Duration;
+    EAquilaWeapon Weapon=EAquilaWeapon::TwinTurrets;
 };
 
 struct FAquilaInterceptFlash
@@ -84,6 +93,8 @@ struct FAquilaInterceptFlash
 
 struct FAquilaDuelStats
 {
+    TOptional<FAquilaCarrierFlight> Flight;
+    FAquilaHelmReports HelmReports[2];
     FVector Axis;
     FVector Sideways;
     FAquilaShotTally Shots[2];
@@ -91,6 +102,10 @@ struct FAquilaDuelStats
     uint64 NextRoundId = 0;
     TArray<FAquilaScreenShot> ScreenShots;
     TArray<FAquilaInterceptFlash> Flashes;
+    // Stable inventory indices, one instrumented twin on each fitted carrier.
+    bool bSpatialTwins = false;
+    int32 TwinItem[2] = {INDEX_NONE, INDEX_NONE};
+    EAquilaTwinAim TwinAim = EAquilaTwinAim::Barrel;
 };
 
 struct FAquilaFiringCycle
@@ -98,6 +113,13 @@ struct FAquilaFiringCycle
     double Clock[FAquilaTurret::MountCount] = {0.4, 0.65};
     int32 Burst[FAquilaTurret::MountCount] = {};
     bool Blocked[FAquilaTurret::MountCount] = {};
+    uint8 BrokenBarrels[FAquilaTurret::MountCount] = {}; // Two bits per inventory item, encounter-local.
+    TMap<int32,FVector2D> BarrelBreakTimes; // Inventory item, then barrel. Rebuilding a view must not reheat old damage.
+    TMap<int32,FAquilaReceiverDamage> Receivers; // Follows the fitted item, including when moved to another mount.
+    double Deployment = 0;
+    // Physical fitting, then barrel. Purely visual, reset at a new encounter and never saved.
+    TMap<int32, FVector2D> LastMuzzleTime;
+    void RecordShot(const FAquilaTurret& Gun, int32 Barrel, double Time);
 };
 
 struct FAquilaRound
@@ -113,6 +135,10 @@ struct FAquilaRound
     EAquilaWeapon Weapon = EAquilaWeapon::TwinTurrets;
     uint64 Id = 0;
     bool bClaimed = false;
+    bool bMeshFlight = false;
+    bool bEchoSeeker=false, bDrawnToDecoy=false, bFighterGun=false;
+    int32 FighterTarget=INDEX_NONE;
+    FVector EchoTarget=FVector::ZeroVector;
 };
 
 struct FAquilaImpact
@@ -128,11 +154,32 @@ struct FAquilaImpact
     bool bHull = false;
     bool bDestroyed = false;
     uint64 RoundId = 0;
+    FVector SurfaceNormal = FVector::ZeroVector; // Nonzero for a contact measured on the fitted geometry.
+    int32 StruckBarrel = INDEX_NONE;
+    int32 StruckMount = INDEX_NONE;
+    EAquilaReceiverContact ReceiverContact = EAquilaReceiverContact::None;
+};
+
+// Powered-shield travel since the last presentation tick, in the target's displayed frame.
+// The final segment ends at physical contact, even when the projectile disappears this tick.
+struct FAquilaPhasePath
+{
+    FVector Start, End;
+    bool bTargetEnemy, bMeshFlight, bStopped;
+};
+using FAquilaPhasePaths = TMap<uint64, FAquilaPhasePath>;
+
+// All sections inherit this world-space pose and momentum when the live carrier breaks.
+struct FAquilaWreck
+{
+    FVector Origin = FVector::ZeroVector;
+    FVector Velocity = FVector::ZeroVector;
+    double Yaw = 0., YawRate = 0., Age = 0.; // Degrees, radians per second, simulation seconds.
 };
 
 struct FAquilaCampaign
 {
-    static constexpr int32 SchemaVersion = 3;
+    static constexpr int32 SchemaVersion = 4;
     static constexpr int32 GenerationVersion = 1;
     static constexpr int32 MaxRounds = 160;
     static constexpr int32 SalvageReward = 120;
@@ -168,6 +215,7 @@ struct FAquilaCampaign
     double StepRemainder = 0;
     FAquilaDuelLoadout Loadout;
     TOptional<FAquilaDuelStats> DuelStats; // Present only in the unsaved simulator.
+    TOptional<FAquilaTurretSupply> TrialSupply; // Only the dedicated turret exercise installs this fitting.
     FAquilaFiringCycle Guns[2] = {{}, {{1.5, 0.65}, {}}};
     EAquilaOrder Order = EAquilaOrder::Hold;
     bool bBattle = false;
@@ -176,12 +224,24 @@ struct FAquilaCampaign
     bool bEnemyArmorBlocked = false;
     TArray<FAquilaRound> Rounds;
     TArray<FAquilaImpact> Impacts; // Cosmetic; never persisted or used for damage.
+    TOptional<FAquilaWreck> Wrecks[2];
+    void AdvanceWrecks(double Seconds);
     uint64 LastImpactSerial = 0;
+    uint64 NextPhaseVisualId = 0;
     uint32 EncounterGeneration = 0;
 
+    bool CoreFailing(bool bGlacier) const;
+    bool HullPresent(bool bGlacier) const;
+    FAquilaImpact& NewImpact(bool bGlacier);
+
+    int32 RoundLimit() const;
     bool StartPractice();
     void BeginEncounter();
-    void BeginDuel(const FAquilaDuelLoadout& Fitting);
+    void BeginDuel(const FAquilaDuelLoadout& Fitting, bool bSpatialTwins=false);
+    FRotator HullFacing(bool bGlacier) const;
+    void StepCarrierFlight(double Seconds, bool bManeuver);
+    void SelectDuelTwin(bool bEnemy);
+    const FAquilaTurret* DuelTwin(bool bEnemy) const;
     void EditDuelShip(bool bEnemy, TFunctionRef<void(FAquilaShipLoadout&)> Edit);
     void BeginExpeditionBattle();
     bool StartExpedition();
@@ -195,9 +255,16 @@ struct FAquilaCampaign
     FString ExpeditionStatus() const;
     FString UpgradeStatus() const;
     FString OrderStatus() const;
-    void Advance(double Seconds);
-    void Step(double Seconds);
-    void FireBattery(bool bEnemy, const FVector& TargetVelocity, double Range, double Seconds);
+    void Advance(double Seconds, FAquilaPhasePaths* PhasePaths = nullptr);
+    void Step(double Seconds, FAquilaPhasePaths* PhasePaths = nullptr);
+    // Standalone practice scenes use their own fixed display prop.
+    bool bFixedRangeProp = false;
+    FVector MountedMuzzle(const FAquilaTurret& Gun,bool bEnemy,int32 Barrel=0) const;
+    static constexpr double BatteryTravelSeconds = 1.5;
+    bool WantsBattery(bool bEnemy, double Range) const;
+    void StowBatteries(double Seconds);
+    // Emit from a ready battery. The simulation clock handles deployment before calling this.
+    void FireBattery(bool bEnemy, const FVector& TargetVelocity, double Range, double Seconds, bool bReady=true);
     void AdvanceScreenShots(double Seconds);
     void SetPiercing(bool bEnabled);
     FString CombatStatus() const;

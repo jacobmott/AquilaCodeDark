@@ -1,0 +1,512 @@
+{
+  "round": 316,
+  "local_date": "2026-12-08",
+  "travel_seconds": 1.5,
+  "ships": {
+    "delta-tree": {
+      "name": "Delta Tree",
+      "slug": "delta-tree",
+      "viewer": "hull-review.html?ship=delta-tree&round=223&reference=stowing-turrets&view=working",
+      "editable": {
+        "path": "Assets/ShipConcepts/carrier-stow-r316/delta-tree/delta-tree.blend",
+        "sha256": "dc90db321bb8d30fc752ece820e7e1102f33fd9da082f2fc6eb4225fea349328",
+        "bytes": 53117425
+      },
+      "deck": {
+        "path": "Assets/ShipConcepts/carrier-stow-r316/delta-tree/deck.glb",
+        "sha256": "a1153ae8da6a6c355f3e7d5625827c6c9de2ff4ced498a49e7bef801e261af35",
+        "bytes": 40177984
+      },
+      "panels": {
+        "path": "Assets/ShipConcepts/carrier-stow-r316/delta-tree/DeltaPanels.glb",
+        "sha256": "903056cc1ed01121c00954bf3525033bc5f892d68af6398a5721dfd972b30208",
+        "bytes": 2508864
+      },
+      "wells": {
+        "path": "Assets/ShipConcepts/carrier-stow-r316/delta-tree/DeltaWells.glb",
+        "sha256": "ad277d639fa498ab9b96b01efecd41ea27901aa7da2633b6f0c076cd608aa424",
+        "bytes": 4942452
+      },
+      "source": {
+        "path": "Assets/ShipConcepts/carrier-batteries-r312/delta-tree/deck.glb",
+        "sha256": "d37b7559ab4ec413b4bb788460ce0bd6d2fb8e5df1240c758fdb8bc1f0a0c0cf",
+        "bytes": 34862908
+      },
+      "restored_surface": {
+        "original_m2": 7092261.303296973,
+        "outside_m2": 6917051.24296449,
+        "hatches_m2": 175210.05877590785,
+        "error_fraction": 2.1947511041710144e-10,
+        "hatches": 60
+      },
+      "blender_states": {
+        "cruise": {
+          "hatches": [
+            1.0,
+            1.0
+          ],
+          "interiors": [
+            0.0,
+            0.0
+          ],
+          "carriages": [
+            -0.68,
+            -0.68
+          ]
+        },
+        "opening": {
+          "hatches": [
+            0.0,
+            0.0
+          ],
+          "interiors": [
+            1.0,
+            1.0
+          ],
+          "carriages": [
+            -0.12025,
+            -0.12025
+          ]
+        },
+        "firing": {
+          "hatches": [
+            0.0,
+            0.0
+          ],
+          "interiors": [
+            1.0,
+            1.0
+          ],
+          "carriages": [
+            0.0,
+            0.0
+          ]
+        },
+        "returned": {
+          "hatches": [
+            1.0,
+            1.0
+          ],
+          "interiors": [
+            0.0,
+            0.0
+          ],
+          "carriages": [
+            -0.68,
+            -0.68
+          ]
+        }
+      },
+      "render_differences_from_cruise": {
+        "original": {
+          "mean_absolute_rgb_0_255": 0.07635,
+          "fraction_above_8": 0.001051
+        },
+        "opening": {
+          "mean_absolute_rgb_0_255": 7.33561,
+          "fraction_above_8": 0.160189
+        },
+        "firing": {
+          "mean_absolute_rgb_0_255": 7.78595,
+          "fraction_above_8": 0.185931
+        },
+        "returned": {
+          "mean_absolute_rgb_0_255": 4e-05,
+          "fraction_above_8": 0.0
+        }
+      },
+      "clips": [
+        "Cruise to combat",
+        "Deck tracking",
+        "Full joint travel"
+      ],
+      "times_seconds": {
+        "start_open": 2,
+        "fully_open": 3.5,
+        "start_stow": 10.5,
+        "fully_stowed": 12
+      },
+      "media": {
+        "model": {
+          "path": "Assets/ShipConcepts/carrier-stow-r316/delta-tree/delta-tree.glb",
+          "sha256": "d688f827e8775e53dc9cd771f4bafc023182bb94540c946d3b57bd436359cff1",
+          "bytes": 50854364,
+          "report_file": "r316-delta-tree.glb"
+        },
+        "detail": {
+          "path": "Assets/ShipConcepts/carrier-stow-r316/delta-tree/detail.json",
+          "sha256": "e64e7bd570e1c1f4c378c70c9a82030a49ed22c5b0bc50d121ad50d3e25bd699",
+          "bytes": 920,
+          "report_file": "r316-delta-tree-detail.json"
+        },
+        "gallery": {
+          "path": "Assets/ShipConcepts/carrier-stow-r316/delta-tree/gallery.webp",
+          "sha256": "6dfbbdcb9e9a3754659814a64ae47f51a71c87dc93e568e7e49219dc1c0dc514",
+          "bytes": 87532,
+          "report_file": "r316-delta-tree-gallery.webp"
+        },
+        "cruise": {
+          "path": "Assets/ShipConcepts/carrier-stow-r316/delta-tree/cruise.webp",
+          "sha256": "00ba666b7c7352cebaee64d2a012075d996d8bddedcd77072e50756b2a11d176",
+          "bytes": 73020,
+          "report_file": "r316-delta-tree-cruise.webp"
+        },
+        "opening": {
+          "path": "Assets/ShipConcepts/carrier-stow-r316/delta-tree/opening.webp",
+          "sha256": "7455c420a23acb152860318532ca9bcfe344893ff0d501cec9ce05ef7e675413",
+          "bytes": 104802,
+          "report_file": "r316-delta-tree-opening.webp"
+        },
+        "firing": {
+          "path": "Assets/ShipConcepts/carrier-stow-r316/delta-tree/firing.webp",
+          "sha256": "f29f54f0ba5bf0e71fa2ed15f57c4606ecba5b88e554f6b656e9f7ecd17539fc",
+          "bytes": 107080,
+          "report_file": "r316-delta-tree-firing.webp"
+        }
+      },
+      "receipts": [
+        "Assets/ShipConcepts/carrier-stow-r316/delta-tree/stowing-turrets.ledger-record.json"
+      ],
+      "continuous_shield": {
+        "path": "Assets/ShipConcepts/carrier-stow-r316/delta-tree/DeltaShield.glb",
+        "sha256": "e271ebe341726e98de0fcb2aba2e55149eeb7ba9b9104ecf0e16246ffa756b7b",
+        "bytes": 16300688
+      }
+    },
+    "glacier-tongue": {
+      "name": "Glacier Tongue",
+      "slug": "glacier-tongue",
+      "viewer": "hull-review.html?ship=glacier-tongue&round=216&reference=stowing-turrets&view=working",
+      "editable": {
+        "path": "Assets/ShipConcepts/carrier-stow-r316/glacier-tongue/glacier-tongue.blend",
+        "sha256": "90aae8fb7bac52f5a8d52e8fcd61660656397d9ed021188a35bad09884ce18a2",
+        "bytes": 115506654
+      },
+      "deck": {
+        "path": "Assets/ShipConcepts/carrier-stow-r316/glacier-tongue/deck.glb",
+        "sha256": "e44b2b0708f3e774123e36fee44e27ac2443d5e691ee875812635d6a6bc6bb6d",
+        "bytes": 64675900
+      },
+      "panels": {
+        "path": "Assets/ShipConcepts/carrier-stow-r316/glacier-tongue/GlacierPanels.glb",
+        "sha256": "b9d29ef5c055047a1e1a9d989f0e65d5d3a264cb9e83efe5dcc21b15e2cd523a",
+        "bytes": 2851656
+      },
+      "wells": {
+        "path": "Assets/ShipConcepts/carrier-stow-r316/glacier-tongue/GlacierWells.glb",
+        "sha256": "907d205a9b17a72a88472121cbafab4a74ed770f4c395e24a809a429d679d1e4",
+        "bytes": 5166364
+      },
+      "source": {
+        "path": "Assets/ShipConcepts/glacier-smooth-r269/final/glacier-tongue.glb",
+        "bytes": 58089736,
+        "sha256": "bf88062dec82b4d940b9d31bb1d0a66e8fbb9a083e671818b944ae675956172c"
+      },
+      "restored_surface": {
+        "original_m2": 4984466.12245439,
+        "outside_m2": 4812171.69243288,
+        "hatches_m2": 172294.42716124194,
+        "error_fraction": 5.738362982382269e-10,
+        "hatches": 60
+      },
+      "blender_states": {
+        "cruise": {
+          "hatches": [
+            1.0,
+            1.0
+          ],
+          "interiors": [
+            0.0,
+            0.0
+          ],
+          "carriages": [
+            -0.68,
+            -0.68
+          ]
+        },
+        "opening": {
+          "hatches": [
+            0.0,
+            0.0
+          ],
+          "interiors": [
+            1.0,
+            1.0
+          ],
+          "carriages": [
+            -0.12025,
+            -0.12025
+          ]
+        },
+        "firing": {
+          "hatches": [
+            0.0,
+            0.0
+          ],
+          "interiors": [
+            1.0,
+            1.0
+          ],
+          "carriages": [
+            0.0,
+            0.0
+          ]
+        },
+        "returned": {
+          "hatches": [
+            1.0,
+            1.0
+          ],
+          "interiors": [
+            0.0,
+            0.0
+          ],
+          "carriages": [
+            -0.68,
+            -0.68
+          ]
+        }
+      },
+      "render_differences_from_cruise": {
+        "original": {
+          "mean_absolute_rgb_0_255": 0.74706,
+          "fraction_above_8": 0.023882
+        },
+        "opening": {
+          "mean_absolute_rgb_0_255": 9.65224,
+          "fraction_above_8": 0.18894
+        },
+        "firing": {
+          "mean_absolute_rgb_0_255": 10.16597,
+          "fraction_above_8": 0.213183
+        },
+        "returned": {
+          "mean_absolute_rgb_0_255": 5e-05,
+          "fraction_above_8": 0.0
+        }
+      },
+      "clips": [
+        "Cruise to combat",
+        "Deck tracking",
+        "Full joint travel"
+      ],
+      "times_seconds": {
+        "start_open": 2,
+        "fully_open": 3.5,
+        "start_stow": 10.5,
+        "fully_stowed": 12
+      },
+      "media": {
+        "model": {
+          "path": "Assets/ShipConcepts/carrier-stow-r316/glacier-tongue/glacier-tongue.glb",
+          "sha256": "1145dcef4c6f052a8a4cbdb2aaa12c8545ecf4108c6183403ce43c6fa238ce69",
+          "bytes": 75984808,
+          "report_file": "r316-glacier-tongue.glb"
+        },
+        "detail": {
+          "path": "Assets/ShipConcepts/carrier-stow-r316/glacier-tongue/detail.json",
+          "sha256": "7b44375c20ea1fd128cb78d2aa5c457c8bfb9378b1ef50d2449da237e4d9eab2",
+          "bytes": 898,
+          "report_file": "r316-glacier-tongue-detail.json"
+        },
+        "gallery": {
+          "path": "Assets/ShipConcepts/carrier-stow-r316/glacier-tongue/gallery.webp",
+          "sha256": "1036785fb4e2ebe6569bc55f3573123c126e9776606b5ba7b45ea377f25f76b5",
+          "bytes": 58906,
+          "report_file": "r316-glacier-tongue-gallery.webp"
+        },
+        "cruise": {
+          "path": "Assets/ShipConcepts/carrier-stow-r316/glacier-tongue/cruise.webp",
+          "sha256": "36768248536e0829f369df2f7de018299fe2628fe11f2efd6c193d5b5520b599",
+          "bytes": 88538,
+          "report_file": "r316-glacier-tongue-cruise.webp"
+        },
+        "opening": {
+          "path": "Assets/ShipConcepts/carrier-stow-r316/glacier-tongue/opening.webp",
+          "sha256": "ff2233099e78c080198e1b6e8da9d71f902c9514287f57ecf188a14fb33069a4",
+          "bytes": 117332,
+          "report_file": "r316-glacier-tongue-opening.webp"
+        },
+        "firing": {
+          "path": "Assets/ShipConcepts/carrier-stow-r316/glacier-tongue/firing.webp",
+          "sha256": "94a879f0efff2167896f2147029bccf827fd2363027bb995a69fc7b9093d08aa",
+          "bytes": 119088,
+          "report_file": "r316-glacier-tongue-firing.webp"
+        }
+      },
+      "receipts": [
+        "Assets/ShipConcepts/carrier-stow-r316/glacier-tongue/stowing-turrets.ledger-record.json"
+      ],
+      "continuous_shield": {
+        "path": "Assets/ShipConcepts/carrier-stow-r316/glacier-tongue/GlacierShield.glb",
+        "sha256": "b6b6607b5b81f5e5209252e42addd663fdc2c4bfbd1974e5eb4e73870c19e497",
+        "bytes": 13100256
+      }
+    }
+  },
+  "windows": {
+    "combat": {
+      "test": "Aquila.Input.DuelBridge.Window",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "run": ".runtime/carrier-stow-r316/verify-combat/20261209T011145664120Z",
+      "stowed_after_duel": true,
+      "checks": [
+        "Both carrier liveries, fixed mount centers, independent full turns and muzzle sockets checked on all 120 fittings.",
+        "Both carriers stow all 60 heads, open their original painted hatches and raise before turning.",
+        "Delta and Glacier hulls: 120 seats, 3840 rim probes, largest signed foot gap 0.036 arena units.",
+        "Delta bow Mount 27 swapped and restored independently.",
+        "Delta bow Mount 07 swapped and restored independently.",
+        "Glacier bow Mount 19 swapped and restored independently.",
+        "Glacier bow Mount 15 swapped and restored independently.",
+        "Both ships fired from all 60 distinct mounted turrets. The full duel reached a visible impact.",
+        "After the duel left firing range, all 120 turrets disappeared beneath the original decks."
+      ],
+      "frames": {
+        "delta-tree": {
+          "cruise": {
+            "path": "Assets/ShipConcepts/carrier-stow-r316/delta-tree/windows-cruise.webp",
+            "sha256": "78ac6e061790ebe72e15e0f2a14b0ff324ee0f614442efbd0e13d29e3113fecf",
+            "bytes": 93408,
+            "report_file": "r316-delta-tree-windows-cruise.webp"
+          },
+          "firing": {
+            "path": "Assets/ShipConcepts/carrier-stow-r316/delta-tree/windows-firing.webp",
+            "sha256": "4e1511bad13f492338c2f9e34dfb16bb8645bc9b08b141544da7a4fa2bc6855d",
+            "bytes": 124206,
+            "report_file": "r316-delta-tree-windows-firing.webp"
+          }
+        },
+        "glacier-tongue": {
+          "cruise": {
+            "path": "Assets/ShipConcepts/carrier-stow-r316/glacier-tongue/windows-cruise.webp",
+            "sha256": "b78dff6bd604b0650afb4e1e6a2ee1c28b04446a3ed7816a79d94159fa7534dc",
+            "bytes": 91616,
+            "report_file": "r316-glacier-tongue-windows-cruise.webp"
+          },
+          "firing": {
+            "path": "Assets/ShipConcepts/carrier-stow-r316/glacier-tongue/windows-firing.webp",
+            "sha256": "25026cd577869682479f4e8981bf3805bebaa0e539bc8fd5c61daabaf0429f70",
+            "bytes": 88042,
+            "report_file": "r316-glacier-tongue-windows-firing.webp"
+          }
+        }
+      }
+    },
+    "manual": {
+      "test": "Aquila.Boarding.LowerHangar.BothShips",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "run": ".runtime/carrier-stow-r316/verify-manual/20261209T010653654352Z"
+    },
+    "camera": {
+      "test": "Aquila.Boarding.SurveyCameras.BothCarriers",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "run": ".runtime/carrier-stow-r316/verify-camera/20261209T010836250522Z"
+    },
+    "shield_feedback": {
+      "state": "Success",
+      "test": "Aquila.Input.CombatFeedback.BothShips",
+      "errors": 0,
+      "warnings": 0,
+      "run": ".runtime/carrier-stow-r316/packaged-shield-feedback"
+    }
+  },
+  "imported": {
+    "Delta": {
+      "Panels": 60,
+      "Wells": 60,
+      "Shield": 1
+    },
+    "Glacier": {
+      "Panels": 60,
+      "Wells": 60,
+      "Shield": 1
+    }
+  },
+  "package": {
+    "path": ".runtime/carrier-stow-r316/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "42edf2199511061fc3f07dea40552c7607c953535e0a0b239e5949c1c9883e0f",
+    "bytes": 333136384
+  },
+  "shield_feedback": {
+    "state": "Success",
+    "path": "Aquila.Input.CombatFeedback.BothShips",
+    "errors": 0,
+    "warnings": 0
+  },
+  "editor_combat": {
+    "Aquila.Combat.BothShipLoadouts": "Success",
+    "Aquila.Combat.CarrierHatchCycle": "Success",
+    "Aquila.Combat.FittedShieldGeometry": "Success",
+    "Aquila.Combat.FittingPreview": "Success",
+    "Aquila.Combat.FrameRateAndHold": "Success",
+    "Aquila.Combat.ImpactSurfacesAndDestruction": "Success",
+    "Aquila.Combat.InterceptionAfterDestruction": "Success",
+    "Aquila.Combat.LiveFitting": "Success",
+    "Aquila.Combat.MountInventoryAndInterception": "Success",
+    "Aquila.Combat.PhaseRounds": "Success",
+    "Aquila.Combat.ReserveCapacitor": "Success",
+    "Aquila.Combat.SwitchWithRoundsInFlight": "Success",
+    "Aquila.Combat.TravelAndArmor": "Success"
+  },
+  "browser": {
+    "errors": [],
+    "ships": {
+      "delta-tree": {
+        "model_sha256": "d688f827e8775e53dc9cd771f4bafc023182bb94540c946d3b57bd436359cff1",
+        "free_flight": true,
+        "drag_look": true,
+        "pointer_lock": true,
+        "keyboard": true,
+        "dolly": true,
+        "left_fixed": true,
+        "reset_matched": true,
+        "orbit": true,
+        "presets": [
+          "Cruise",
+          "Deployed"
+        ],
+        "animation": [
+          "Cruise to combat",
+          "Deck tracking",
+          "Full joint travel"
+        ],
+        "pause": true
+      },
+      "glacier-tongue": {
+        "model_sha256": "1145dcef4c6f052a8a4cbdb2aaa12c8545ecf4108c6183403ce43c6fa238ce69",
+        "free_flight": true,
+        "drag_look": true,
+        "pointer_lock": true,
+        "keyboard": true,
+        "dolly": true,
+        "left_fixed": true,
+        "reset_matched": true,
+        "orbit": true,
+        "presets": [
+          "Cruise",
+          "Deployed"
+        ],
+        "animation": [
+          "Cruise to combat",
+          "Deck tracking",
+          "Full joint travel"
+        ],
+        "pause": true
+      }
+    }
+  },
+  "journals_unchanged": true,
+  "report_access": {
+    "report": 200,
+    "workspace_tab": "No browser automation host is connected.",
+    "headless_browser": true,
+    "agent": "75d49b37-c2d3-46e0-a76a-6cbe856b06fc"
+  },
+  "knowledge_search": "req_6c129fca3bf445aaa1e84d129b765f8b"
+}

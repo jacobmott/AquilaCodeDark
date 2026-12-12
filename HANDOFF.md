@@ -3,4 +3,4 @@
 | Task | State | Checkpoint |
 | --- | --- | --- |
 | Repository setup | Wrapped; setup commit pushed and verified; publication receipt saved; site discussion next | [Setup](Docs/Handoffs/HANDOFF_2026-11-14_setup.md) |
-| Game and website remake | Carrier art, internal hangars and 3 km spectator controls pushed. Game closed. Round 287 awaits direction. | [Remake](Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md) |
+| Game and website remake | Round 385. Two-battle hangar test proposed. Fighter swarms and smoother turns approved in round 384. Two start, ten fit, losses leave debris. Both Studio jobs complete, 110 credits. | [Remake](Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md) |

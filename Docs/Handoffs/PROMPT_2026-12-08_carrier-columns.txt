@@ -1,0 +1,7 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Raised modular turret columns, round 313.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/). Last real inbox read: reports/game-direction/inbox/20261208T005146Z.json. Later direction came through chat.
+Jake accepted the overall gun layout and asked for round supports under the recessed turrets. The new models raise 42 guns on Delta Tree and 34 on Glacier Tongue. Each ship still carries 60 swappable guns in 30 mirrored pairs. Both viewer links open at the columns. The earlier layouts are available at the same angle. The new column heights await Jake’s visual review. See Docs/Testing/native-carrier-turret-columns.json.
+The Windows duel checked the new socket heights and fired all 120 turrets. Latest checks use disposable campaigns. Preserve the accepted observer controls, crew walk, clean hulls and internal hangars. The ordinary game was closed. The regular Windows 172 expedition last ended in defeat, helm Hold, revision 151681, parent 151680. Preserve both journals. Recheck before any authorized ordinary launch. Launch without injected input.
+Models, renders, Windows package and rounds 288–313 remain local. Sheet, Tripo and session Git approvals are spent. D&B stays paused.
+Do not start any of this. Read, say where things stand, then wait.

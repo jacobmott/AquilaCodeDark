@@ -1,0 +1,262 @@
+{
+  "round": 295,
+  "local_date": "2026-12-07",
+  "platform": "Unreal Engine 5.8.4, packaged Windows Development",
+  "direction": {
+    "channel": "chat",
+    "rotation": "Jake liked the rotation.",
+    "pivot": "Orbit whichever ship the player has focused.",
+    "cabin": "Keep seats and other fittings out of the passenger windows.",
+    "default_full_orbit": "undecided",
+    "last_genuine_inbox": {
+      "path": "reports/game-direction/inbox/20261208T005146Z.json",
+      "sha256": "654d41942ec7c88fd22b1626924c59522924242cc8718d0054c5131d3ccea186"
+    }
+  },
+  "focus": {
+    "old_frame_metres": [
+      0,
+      61,
+      0
+    ],
+    "old_additional_world_up_metres": 8,
+    "new_fuselage_center_local_metres": [
+      0,
+      65,
+      8.4
+    ],
+    "method": "Project the longest rendered oval on the selected shuttle into the actual game viewport. Check rotating, moving and scaled parked craft.",
+    "world_angle_and_distance_player_owned": true,
+    "open_space_zoom_metres": [
+      48,
+      3000
+    ],
+    "stationary_turn_center": "fuselage",
+    "ordinary_launch": "upright",
+    "trial_launch": "full vertical orbit"
+  },
+  "cabin": {
+    "eye_local_metres": [
+      0,
+      66,
+      16.6
+    ],
+    "seat_top_metres": 15.58,
+    "old_seat_back_top_metres": 15.22,
+    "old_eye_metres": 14.8,
+    "old_glazing_top_metres": 16.0,
+    "glazing_top_metres": 14.8,
+    "roof_top_metres": 17.92,
+    "passenger_flight_envelope_height_metres": 18.0,
+    "method": "From the actual seat eye, intersect rendered instances including noncolliding furniture. Test 60 rays through four apertures plus 20 level and 20 downward rays out to 85 metres. Downward rays aim six degrees below the horizon."
+  },
+  "package": {
+    "path": ".runtime/ship-focus-r295/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "4cec5edcd6982af96c3b6ab004c3c16e7902b706f4a85eeb32c2c6b0d0a45287"
+  },
+  "historical_packages_verified": [
+    {
+      "path": ".runtime/player-follow-r291/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "sha256": "da9868ab81d5d66825a3a69af4183da2d27c79b4f1dd2d7d38062ab7a3fc2da2"
+    },
+    {
+      "path": ".runtime/shuttle-vertical-orbit-r294/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "sha256": "2c34b4850c0f7662f657c7de72ef13f709d48a58e4e3bc8ffb48a778312655b5"
+    }
+  ],
+  "suites": {
+    "camera-full": {
+      "suite": "Aquila.Boarding.SurveyCameras.FullVerticalOrbit",
+      "result": "Success",
+      "frames": 44,
+      "run": ".runtime/ship-focus-r295/verify-camera-full/20261208T014035386445Z",
+      "report": {
+        "path": ".runtime/ship-focus-r295/verify-camera-full/20261208T014035386445Z/report/index.json",
+        "sha256": "cab6922979e1c8c733891ed9e2e483c7e2cdaa7f64aff6444f7e9775aefcf578"
+      },
+      "image_checks": {
+        "path": ".runtime/ship-focus-r295/verify-camera-full/20261208T014035386445Z/frame-checks.json",
+        "sha256": "96589b54ad58afe0b6f64d6b3b05ca424ade40dfa4f736941e2911a17bf54612"
+      }
+    },
+    "camera": {
+      "suite": "Aquila.Boarding.SurveyCameras.BothCarriers",
+      "result": "Success",
+      "frames": 40,
+      "run": ".runtime/ship-focus-r295/verify-camera/20261208T014217461018Z",
+      "report": {
+        "path": ".runtime/ship-focus-r295/verify-camera/20261208T014217461018Z/report/index.json",
+        "sha256": "15027b3444fa26429fb2dd206271a32c8dec8eaa5d02c051e97f3e22bffe277e"
+      },
+      "image_checks": {
+        "path": ".runtime/ship-focus-r295/verify-camera/20261208T014217461018Z/frame-checks.json",
+        "sha256": "19d55ec18aed24ddd7ff08ef631679403b1ca9c046e4499e2daf11d23c5751e5"
+      }
+    },
+    "passenger": {
+      "suite": "Aquila.Boarding.PassengerSurvey.BothCarriers",
+      "result": "Success",
+      "frames": 12,
+      "run": ".runtime/ship-focus-r295/verify-passenger/20261208T013855108523Z",
+      "report": {
+        "path": ".runtime/ship-focus-r295/verify-passenger/20261208T013855108523Z/report/index.json",
+        "sha256": "373c43c42045aab79c41c2dbec5fd89f925355752965f32e18eebe9ab2aae7d6"
+      },
+      "image_checks": {
+        "path": ".runtime/ship-focus-r295/verify-passenger/20261208T013855108523Z/frame-checks.json",
+        "sha256": "40a7d5a213fe0584cc34c50b115c79ac11be694f40247ddeb5718b806bf81c3c"
+      },
+      "buoy_readings_metres": [
+        36.09,
+        36.08,
+        36.08,
+        36.08
+      ]
+    },
+    "manual": {
+      "suite": "Aquila.Boarding.LowerHangar.BothShips",
+      "result": "Success",
+      "frames": 16,
+      "run": ".runtime/ship-focus-r295/verify-manual/20261208T014401341095Z",
+      "report": {
+        "path": ".runtime/ship-focus-r295/verify-manual/20261208T014401341095Z/report/index.json",
+        "sha256": "e6f5c113480d601dbb9ecd1cf5a7f03509c952a63ae08a758489f0e06bfc98a5"
+      },
+      "image_checks": {
+        "path": ".runtime/ship-focus-r295/verify-manual/20261208T014401341095Z/frame-checks.json",
+        "sha256": "0860c995b143f297710874d35d6e747943aa0fabb74a67038a18cd84734c9266"
+      }
+    }
+  },
+  "carriers": [
+    {
+      "name": "Delta Tree",
+      "clear_apertures": 60,
+      "clear_horizons": 20,
+      "clear_downward": 20,
+      "modes": {
+        "camera-full": {
+          "samples": 1719,
+          "worst_pixels": 7e-05,
+          "turn": "ship 180.000 deg | camera 0.000003 deg | offset 0.0005 cm | range 0.000003 m | selected 79.25 m | 663 samples",
+          "picks": "moving Peregrine | actual carrier hull | 5 parked craft | empty sky | Home and G",
+          "vertical": "721.21 deg each way | 414 mouse samples | orientation 0.000005 deg | step 0.000000 deg | radius 0.000002 m"
+        },
+        "camera": {
+          "samples": 795,
+          "worst_pixels": 7e-05,
+          "turn": "ship 180.000 deg | camera 0.000003 deg | offset 0.0005 cm | range 0.000004 m | selected 79.25 m | 414 samples",
+          "picks": "moving Peregrine | actual carrier hull | 5 parked craft | empty sky | Home and G"
+        }
+      },
+      "worst_pixels": 7e-05
+    },
+    {
+      "name": "Glacier Tongue",
+      "clear_apertures": 60,
+      "clear_horizons": 20,
+      "clear_downward": 20,
+      "modes": {
+        "camera-full": {
+          "samples": 1726,
+          "worst_pixels": 9e-05,
+          "turn": "ship 180.000 deg | camera 0.000004 deg | offset 0.0005 cm | range 0.000003 m | selected 79.25 m | 620 samples",
+          "picks": "moving Peregrine | actual carrier hull | 5 parked craft | empty sky | Home and G",
+          "vertical": "721.21 deg each way | 414 mouse samples | orientation 0.000006 deg | step 0.000000 deg | radius 0.000002 m"
+        },
+        "camera": {
+          "samples": 694,
+          "worst_pixels": 7e-05,
+          "turn": "ship 180.000 deg | camera 0.000003 deg | offset 0.0005 cm | range 0.000004 m | selected 79.25 m | 382 samples",
+          "picks": "moving Peregrine | actual carrier hull | 5 parked craft | empty sky | Home and G"
+        }
+      },
+      "worst_pixels": 9e-05
+    }
+  ],
+  "media": {
+    "old_aft": {
+      "path": ".runtime/shuttle-vertical-orbit-r294/verify-camera-full/20261208T010433166219Z/frames/delta-seat-aft.png",
+      "sha256": "66dfaf28dd7f4f0ac58aa4ff933f2c57f4e152c3425240670ca0427d15e367f5",
+      "report_file": "r295-old_aft-delta-seat-aft.png",
+      "label": "Delta Tree berth · rear window before"
+    },
+    "new_aft": {
+      "path": ".runtime/ship-focus-r295/verify-camera-full/20261208T014035386445Z/frames/delta-seat-aft.png",
+      "sha256": "4526fe24625b2dbb0eb7879de7ee7283dc48b61891ba0f772a891d28949eae02",
+      "report_file": "r295-new_aft-delta-seat-aft.png",
+      "label": "Delta Tree berth · rear window now"
+    },
+    "roof": {
+      "path": ".runtime/ship-focus-r295/verify-camera-full/20261208T014035386445Z/frames/glacier-orbit-roof.png",
+      "sha256": "274a25f8325a11b414412f9625832ad2f5383ec582af0f1c9b388277101065e8",
+      "report_file": "r295-roof-glacier-orbit-roof.png",
+      "label": "Glacier Tongue flight · looking down on Peregrine"
+    },
+    "keel": {
+      "path": ".runtime/ship-focus-r295/verify-camera-full/20261208T014035386445Z/frames/glacier-orbit-keel.png",
+      "sha256": "a834c281a1d526fa43834279d078553eb2fe00a85f96b331efc6b99d2ecc2d0b",
+      "report_file": "r295-keel-glacier-orbit-keel.png",
+      "label": "Glacier Tongue flight · looking up at Peregrine"
+    }
+  },
+  "journals": {
+    "match": true,
+    "revision": 151681,
+    "parent": 151680,
+    "desktop_files": 3,
+    "live_inventory_sha256": "1ac8f2ed95baab6e94035c163d63a423fb7ff197d0a8a9fda8d8baa6cb4eca6d",
+    "tip_sha256": "f52f3ea0d9bfa957aced3415d6ce677b495ef598fa7d1020f39c4414882e303b"
+  },
+  "verification_notes": [
+    "An intermediate rear view cleared eye level but still showed much of the blue glazing. The final cabin sits above the hull crown.",
+    "An initial change moved the survey sensor to 43.28 m from the buoy. The final flight carries the fuselage between the original berth and survey positions. Four trips checked the physical buoy without changing the range test."
+  ],
+  "prepared_source_files_verified": 70,
+  "source": {
+    "AquilaBoarding.cpp": {
+      "path": "native/Aquila/Source/Aquila/AquilaBoarding.cpp",
+      "sha256": "1af63ac2dfc4eaaa578f5c08bd18c81183181d09c527c2b99dc5e6a87c78de65"
+    },
+    "AquilaBoardingBay.cpp": {
+      "path": "native/Aquila/Source/Aquila/AquilaBoardingBay.cpp",
+      "sha256": "74b837ed0f841cd8ddbc1080815ee9a02930ec749b784c0a077178cd630933e3"
+    },
+    "AquilaBoardingBay.h": {
+      "path": "native/Aquila/Source/Aquila/AquilaBoardingBay.h",
+      "sha256": "931ce22c780265039d0e197bf9448d8db9fa01558efb7ebcc9aaaecb4dc30fb6"
+    },
+    "AquilaBoardingCamera.cpp": {
+      "path": "native/Aquila/Source/Aquila/AquilaBoardingCamera.cpp",
+      "sha256": "7fb182ebb3c2335dda62542f49a8fb3579e5989553ae1814dce5bc8c9eb2a10e"
+    },
+    "AquilaHangarFlight.cpp": {
+      "path": "native/Aquila/Source/Aquila/AquilaHangarFlight.cpp",
+      "sha256": "e0ba231866cafdcdf57e3d963679f4459d5a0d516ab8041c9bb2a63a07cd5259"
+    },
+    "AquilaSurveyFlight.cpp": {
+      "path": "native/Aquila/Source/Aquila/AquilaSurveyFlight.cpp",
+      "sha256": "ee6fab4609b743aaaf82f547e6f3eb22cd54110133cab4e6d478b49e8732736a"
+    },
+    "AquilaSurveyCameraTests.cpp": {
+      "path": "native/Aquila/Source/Aquila/AquilaSurveyCameraTests.cpp",
+      "sha256": "57003dc60c2f0155afae9f0bec43a738c768a2c9600d3a8cebad61860c57d0d8"
+    }
+  },
+  "interactive": {
+    "title": "Aquila - Shuttle Focus Review",
+    "initial_carrier": "GlacierTongue",
+    "checked_utc": "2026-12-08T01:42:24.6548831Z",
+    "visible": true,
+    "responding": true,
+    "isolated": true,
+    "input_sent": false,
+    "run": ".runtime/ship-focus-r295/play/20261208T014221066521Z"
+  },
+  "local_report": {
+    "round": 295,
+    "served_http": true,
+    "all_four_media_hashes_match": true,
+    "paseo_snapshot": true
+  }
+}

@@ -16,7 +16,7 @@ namespace
 constexpr double DuelToCentimetres=2.*AAquilaBoardingBay::ReferenceLengthMetres*100./AquilaHulls::KeelLength;
 FRotator DuelHeading(const FAquilaCampaign& Duel,bool bGlacier)
 {
-    return FRotator(0,bGlacier ? 180. : FMath::RadiansToDegrees(Duel.Heading),0);
+    return Duel.HullFacing(bGlacier);
 }
 }
 
@@ -24,7 +24,7 @@ void AAquilaFlightPawn::StartDuelAboard()
 {
     auto* Mode=Game();
     if (!Mode || Mode->Session()!=EAquilaSession::Simulator) return;
-    Mode->StartDuel(Mode->Campaign.Loadout);
+    Mode->StartDuel(Mode->Campaign.Loadout,!WatchedTwinOnGlacier.IsSet());
     Mode->bFastDuel=false;
     ResetSessionView();
     EnterDuelBridge();
@@ -34,13 +34,15 @@ void AAquilaFlightPawn::EnterDuelBridge()
 {
     if (!Game() || DuelVisitor) return;
     const auto& C=Game()->Campaign;
-    const bool bLastBridgeAlive=(bOnGlacier ? C.EnemyHull : C.Hull)>0;
+    const bool bLastBridgeAlive=C.HullPresent(bOnGlacier);
     VisitDuelShip(bLastBridgeAlive ? bOnGlacier : !bOnGlacier);
 }
 
 void AAquilaFlightPawn::SwitchDuelShip()
 {
-    VisitDuelShip(!bOnGlacier);
+    const bool FromCore=BeforeCore.IsSet(), Other=!bOnGlacier;
+    VisitDuelShip(Other);
+    if (FromCore && DuelVisitor && bOnGlacier==Other) TravelToCore();
 }
 
 void AAquilaFlightPawn::VisitDuelShip(bool bGlacier)
@@ -50,10 +52,10 @@ void AAquilaFlightPawn::VisitDuelShip(bool bGlacier)
     auto* PC=Cast<APlayerController>(DuelVisitor ? DuelVisitor->GetController() : GetController());
     if (!Mode || !PC || Mode->Session()!=EAquilaSession::Simulator || Mode->bFittingOpen || LastDuelViewFrame==GFrameCounter) return;
     const auto& C=Mode->Campaign;
-    if ((bGlacier ? C.EnemyHull : C.Hull)<=0 || (DuelVisitor && bOnGlacier==bGlacier)) return;
-    const FTransform& Anchor=AquilaHulls::Layout(bGlacier).BridgeAnchor;
-    // Delta's original boarding datum is 17 m ahead of its socket. Glacier's datum sits on the crown itself.
-    const FVector Datum=bGlacier ? FVector::ZeroVector : FVector(0,-1700,0);
+    if (!C.HullPresent(bGlacier) || (DuelVisitor && bOnGlacier==bGlacier)) return;
+    const auto& Layout=AquilaHulls::Layout(bGlacier);
+    const FTransform& Anchor=Layout.BridgeAnchor;
+    const FVector Datum=bGlacier ? FVector::ZeroVector : Layout.bReviewed ? Center*100. : FVector(0,-1700,0);
     const FTransform DeckTransform(Anchor.GetRotation(),Anchor.GetLocation()*DuelToCentimetres-Anchor.GetRotation().RotateVector(Datum));
     auto& Deck=DuelDecks[int32(bGlacier)];
     if (!Deck)
@@ -73,7 +75,7 @@ void AAquilaFlightPawn::VisitDuelShip(bool bGlacier)
     Deck->SetActorEnableCollision(true);
     if (DuelVisitor)
     {
-        DuelFooting[int32(bOnGlacier)].Emplace(PC->GetControlRotation(),DuelVisitor->GetActorLocation());
+        RememberBridge(PC);
         auto* Previous=DuelDecks[int32(bOnGlacier)].Get();
         DuelVisitor->SetBase(static_cast<FMovementBaseInterfaceData*>(nullptr));
         DuelVisitor->GetCharacterMovement()->StopMovementImmediately();
@@ -100,6 +102,7 @@ void AAquilaFlightPawn::VisitDuelShip(bool bGlacier)
         PC->Possess(DuelVisitor);
     }
     bOnGlacier=bGlacier;
+    bRadioGlacier=bGlacier;
     LastDuelViewFrame=GFrameCounter;
     PC->SetControlRotation(Look);
     RenderDuelBridge(0);
@@ -109,7 +112,7 @@ void AAquilaFlightPawn::VisitDuelShip(bool bGlacier)
 void AAquilaFlightPawn::RenderDuelBridge(float Seconds)
 {
     const auto& C=Game()->Campaign;
-    if ((bOnGlacier ? C.EnemyHull : C.Hull)<=0)
+    if (!C.HullPresent(bOnGlacier))
     {
         LeaveDuelBridge();
         return;
@@ -122,6 +125,7 @@ void AAquilaFlightPawn::RenderDuelBridge(float Seconds)
     Camera->SetWorldLocationAndRotation(View.Location,View.Rotation);
     RenderCampaign(Seconds);
     DuelDecks[int32(bOnGlacier)]->UpdateDuelInstruments(C);
+    if (BeforeCore) DuelDecks[int32(bOnGlacier)]->AnimateCore(GetWorld()->GetTimeSeconds(),VoiceLeft>0.);
 }
 
 void AAquilaFlightPawn::LeaveDuelBridge()
@@ -129,7 +133,7 @@ void AAquilaFlightPawn::LeaveDuelBridge()
     auto* PC=DuelVisitor ? Cast<APlayerController>(DuelVisitor->GetController()) : nullptr;
     if (!PC || LastDuelViewFrame==GFrameCounter) return;
     LastDuelViewFrame=GFrameCounter;
-    DuelFooting[int32(bOnGlacier)].Emplace(PC->GetControlRotation(),DuelVisitor->GetActorLocation());
+    RememberBridge(PC);
     auto* Visitor=DuelVisitor.Get();
     DuelVisitor=nullptr;
     PC->Possess(this);
@@ -139,7 +143,7 @@ void AAquilaFlightPawn::LeaveDuelBridge()
     Deck->SetActorHiddenInGame(true);
     SetActorTransform(ExteriorTransform);
     const auto& C=Game()->Campaign;
-    if ((bOnGlacier ? C.EnemyHull : C.Hull)<=0)
+    if (!C.HullPresent(bOnGlacier))
     {
         CameraTarget=EAquilaCameraTarget::Free;
         OrbitDistance=3300.;
@@ -152,6 +156,72 @@ void AAquilaFlightPawn::LeaveDuelBridge()
     if (auto* Viewport=GetWorld()->GetGameViewport()) Viewport->SetMouseCaptureMode(ExteriorCapture);
     if (FSlateApplication::IsInitialized()) FSlateApplication::Get().SetUserFocusToGameViewport(0);
     UpdateCursor();
-    UpdateCamera(0);
+    UpdateCamera();
     RenderCampaign(0);
+}
+
+void AAquilaFlightPawn::RememberBridge(APlayerController* PC)
+{
+    DuelFooting[int32(bOnGlacier)]=BeforeCore.Get(FTransform(PC->GetControlRotation(),DuelVisitor->GetActorLocation()));
+    BeforeCore.Reset();
+}
+
+void AAquilaFlightPawn::TravelToCore()
+{
+    auto* G=Game();
+    if (!G || G->Session()!=EAquilaSession::Simulator || G->bFittingOpen || TrialStation) return;
+    if (!DuelVisitor) VisitDuelShip(bRadioGlacier);
+    auto* PC=DuelVisitor ? Cast<APlayerController>(DuelVisitor->GetController()) : nullptr;
+    if (!PC) return;
+    FTransform Arrival;
+    if (BeforeCore)
+    {
+        Arrival=BeforeCore.GetValue();
+        BeforeCore.Reset();
+    }
+    else
+    {
+        BeforeCore.Emplace(PC->GetControlRotation(),DuelVisitor->GetActorLocation());
+        Arrival=DuelDecks[int32(bOnGlacier)]->CoreArrival();
+    }
+    PlaceCoreVisitor(Arrival);
+    RenderDuelBridge(0.f);
+}
+
+void AAquilaFlightPawn::PlaceCoreVisitor(const FTransform& Arrival)
+{
+    DuelVisitor->SetBase(static_cast<FMovementBaseInterfaceData*>(nullptr));
+    DuelVisitor->GetCharacterMovement()->StopMovementImmediately();
+    DuelVisitor->SetActorLocationAndRotation(Arrival.GetLocation(),FRotator(0,Arrival.Rotator().Yaw,0),false,nullptr,ETeleportType::TeleportPhysics);
+    DuelVisitor->GetCharacterMovement()->SetMovementMode(MOVE_Falling);
+    DuelVisitor->GetController()->SetControlRotation(Arrival.Rotator());
+}
+
+void AAquilaFlightPawn::OpenCoreFittings()
+{
+    if (!DuelVisitor || !BeforeCore) return;
+    const bool Side=bOnGlacier;
+    const FTransform AtTable(DuelVisitor->GetController()->GetControlRotation(),DuelVisitor->GetActorLocation());
+    LeaveDuelBridge();
+    if (DuelVisitor) return;
+    ReturnToCoreSide=Side;
+    ReturnToCorePose=AtTable;
+    bFitEnemy=Side; bMoveHere=false; SelectedPart=Side ? 14 : 6;
+    ClearFiringSelection();
+    Game()->bFittingOpen=true;
+}
+
+void AAquilaFlightPawn::CloseDuelFittings()
+{
+    Game()->bFittingOpen=false;
+    ClearFiringSelection();
+    bMoveHere=false;
+    if (ReturnToCoreSide)
+    {
+        bRadioGlacier=ReturnToCoreSide.GetValue();
+        ReturnToCoreSide.Reset();
+        TravelToCore();
+        if (BeforeCore && DuelVisitor && ReturnToCorePose) PlaceCoreVisitor(ReturnToCorePose.GetValue());
+        ReturnToCorePose.Reset();
+    }
 }

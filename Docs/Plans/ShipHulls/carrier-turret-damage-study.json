@@ -1,0 +1,108 @@
+{
+  "round": 326,
+  "local_date": "2026-12-08",
+  "status": "Design sketch and example arithmetic. No gameplay changes or new game test.",
+  "owner_direction": "For an active turret targeted by shield-bypassing rounds, define how each hit affects health, firing, blast size and loose parts.",
+  "owner_chat_excerpt": "How big is the explosion? Do parts come off the turret?",
+  "proposed_rules": {
+    "initial_turret_health": 18,
+    "damage_units": "Illustrative local damage after protection. These are not final turret durability or live damage scale.",
+    "apply": "Accumulate actual penetrating damage on the individual turret. Hit location and compatibility decide what takes damage. Misses and deflections cost zero turret health.",
+    "functioning": "The gun can keep firing while damaged. When its health first reaches zero, its firing stops and its breakup plays once. Other turrets stay active.",
+    "target_selection": "A gun with compatible shield-bypassing ammunition may prioritize a live hostile turret, then choose another once it goes quiet.",
+    "stronger_hits": "A stronger hit may cross several health thresholds at once. Only one disabling event."
+  },
+  "examples": [
+    {
+      "damage": 0,
+      "hits": null,
+      "health_sequence": [
+        18,
+        18
+      ]
+    },
+    {
+      "damage": 6,
+      "hits": 3,
+      "health_sequence": [
+        18,
+        12,
+        6,
+        0
+      ]
+    },
+    {
+      "damage": 10,
+      "hits": 2,
+      "health_sequence": [
+        18,
+        8,
+        0
+      ]
+    },
+    {
+      "damage": 18,
+      "hits": 1,
+      "health_sequence": [
+        18,
+        0
+      ]
+    }
+  ],
+  "depicted_impact": {
+    "source": "Equal 6-point penetrating rounds, starting with a healthy target.",
+    "stages": [
+      {
+        "health": 18,
+        "appearance": "Complete original twin turret"
+      },
+      {
+        "health": 12,
+        "appearance": "Small localized flash and lasting scorch"
+      },
+      {
+        "health": 6,
+        "appearance": "Matching localized flash, side cover detaches, turret keeps firing"
+      },
+      {
+        "health": 0,
+        "appearance": "One burst about as wide as the turret. Barrel separates from a darkened mount and the gun stops firing."
+      }
+    ],
+    "deflection": "Brief spark with no change to local health."
+  },
+  "current_evidence": {
+    "phase_checks": "Docs/Testing/native-phase-rounds.json",
+    "prior_impact_tests": "Docs/Testing/native-carrier-impact-effects.json",
+    "aim_review": "Docs/Testing/native-carrier-targeting-review.json",
+    "distinction": "The earlier six-point result was damage to compatible hull. The game still uses shared hull health. Local gun health and breakup are proposed."
+  },
+  "illustration": {
+    "path": "Assets/ShipConcepts/carrier-turret-damage-r326/turret-damage-sequence.png",
+    "sha256": "4bd0c107b41a2f483d42857c6add233bdb047673f396a2cbe46a8332939404c2",
+    "bytes": 158606
+  },
+  "illustration_dimensions": [
+    1320,
+    774
+  ],
+  "art_inputs": [
+    {
+      "path": "Assets/ShipConcepts/carrier-flush-r315/delta-tree/DeltaFlush.glb",
+      "sha256": "92cdd65a8707b085019a65ddb2aa7ed520728b06e50e2c3113ad9d629cde9d20",
+      "bytes": 538600
+    },
+    {
+      "path": "Assets/ShipConcepts/carrier-volley-r319/delta-tree/DeltaVolley.glb",
+      "sha256": "6494cc354a8a3338168f8d08ee7bc4e5ed14fbc8d4f17d3bca986a87942d5e71",
+      "bytes": 263636
+    },
+    {
+      "path": "Docs/Plans/ShipHulls/carrier-flush-mounts.json",
+      "sha256": "6f910317bc15a061be1682b4a99092b58368026ab642687a389435d3d41626dc",
+      "bytes": 81007
+    }
+  ],
+  "local_receipt": "Assets/ShipConcepts/carrier-turret-damage-r326/turret-damage.ledger-record.json",
+  "open": "Final durability by turret type, damage values, thresholds, exact blast and debris behavior. Jake has not approved the example numbers."
+}

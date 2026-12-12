@@ -1,0 +1,620 @@
+{
+  "round": 334,
+  "local_date": "2026-12-09",
+  "unreal": "5.8.4",
+  "blender": "5.3.0",
+  "provider": "Tripo Studio H3.1, private, geometry and texture, 4K export",
+  "budget": {
+    "models": 8,
+    "model_limit": 10,
+    "credits": 440,
+    "credit_limit": 600,
+    "per_model": 55,
+    "per_model_limit": 60,
+    "start": 25060,
+    "end": 24620,
+    "reported_balance": 25000
+  },
+  "runner": "scripts/ship-art-review/turret_study_run.py",
+  "desktop_shortcut": "Aquila Ship Turret Review",
+  "package_shortcut": {
+    "path": ".runtime/carrier-turret-design-r333/finished/package/Windows/Aquila Ship Turret Review.lnk",
+    "bytes": 2452,
+    "sha256": "07ae4ad906ee80fa3dc42c711e8ccdd51df8d17d9e765ff98646e94d66675662"
+  },
+  "models": {
+    "delta-tree/twin-burst": {
+      "studio_task": "cd3110f6-f190-4e4c-8aa9-f8dea7bfb0b8",
+      "credits": 55,
+      "wallet_after": 25005,
+      "asset": {
+        "sha256": "a5be271fa29566eb3eb1e65634f45b9dcf1d1afc1692c9f874fc326915fa3169",
+        "bytes": 64046060,
+        "meshes": 1,
+        "materials": 1,
+        "embedded_images": 3,
+        "triangles": 1917242
+      },
+      "quote": 55,
+      "views": [
+        "front",
+        "left",
+        "back"
+      ],
+      "submission": "Assets/ShipConcepts/turret-design-r333/delta-tree/studio/submission.json",
+      "unreal": "Assets/ShipConcepts/turret-design-r333/delta-tree/studio/unreal-fittings.json",
+      "native_parts": [
+        "HeadBurstTurret",
+        "DeckRing",
+        "BurstBarrelA",
+        "BurstBarrelB",
+        "DamagedReceiver"
+      ],
+      "blender_checks": {
+        "blend": {
+          "hinge_and_yaw": true,
+          "stationary_collar": true,
+          "recoil": true,
+          "emitter_count": 2,
+          "moving_parts": 2,
+          "textured_head_faces": 20193
+        },
+        "glb": {
+          "hinge_and_yaw": true,
+          "stationary_collar": true,
+          "recoil": true,
+          "emitter_count": 2,
+          "moving_parts": 2,
+          "textured_head_faces": 40210
+        }
+      }
+    },
+    "glacier-tongue/twin-burst": {
+      "studio_task": "29132a4e-2255-431c-a8e8-411b0c299d0f",
+      "credits": 55,
+      "wallet_after": 24950,
+      "asset": {
+        "sha256": "cac56b8464c296266654c7836fc55f12dfdab48a99dffce34f06700247f72738",
+        "bytes": 65465036,
+        "meshes": 1,
+        "materials": 1,
+        "embedded_images": 3,
+        "triangles": 1971836
+      },
+      "quote": 55,
+      "views": [
+        "front",
+        "left",
+        "back"
+      ],
+      "submission": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/studio/submission.json",
+      "unreal": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/studio/unreal-fittings.json",
+      "native_parts": [
+        "HeadBurstTurret",
+        "DeckRing",
+        "BurstBarrelA",
+        "BurstBarrelB",
+        "DamagedReceiver"
+      ],
+      "blender_checks": {
+        "blend": {
+          "hinge_and_yaw": true,
+          "stationary_collar": true,
+          "recoil": true,
+          "emitter_count": 2,
+          "moving_parts": 2,
+          "textured_head_faces": 20497
+        },
+        "glb": {
+          "hinge_and_yaw": true,
+          "stationary_collar": true,
+          "recoil": true,
+          "emitter_count": 2,
+          "moving_parts": 2,
+          "textured_head_faces": 40834
+        }
+      }
+    },
+    "glacier-tongue/kinetic-cannon": {
+      "studio_task": "0dc729af-e121-4743-ba64-d924f78e22aa",
+      "credits": 55,
+      "wallet_after": 24840,
+      "asset": {
+        "sha256": "1606661d6743cf1e3b8d8153d3be27c463d349260c5d0a3641b96bb56e1dd732",
+        "bytes": 63538024,
+        "meshes": 1,
+        "materials": 1,
+        "embedded_images": 3,
+        "triangles": 1992506
+      },
+      "quote": 55,
+      "views": [
+        "front",
+        "left",
+        "back"
+      ],
+      "submission": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/kinetic-cannon/studio/submission.json",
+      "unreal": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/kinetic-cannon/studio/unreal-fittings.json",
+      "native_parts": [
+        "HeadKineticCannon",
+        "KineticCannonRing",
+        "KineticBarrel"
+      ],
+      "blender_checks": {
+        "blend": {
+          "hinge_and_yaw": true,
+          "stationary_collar": true,
+          "recoil": true,
+          "emitter_count": 1,
+          "moving_parts": 1,
+          "textured_head_faces": 39994
+        },
+        "glb": {
+          "hinge_and_yaw": true,
+          "stationary_collar": true,
+          "recoil": true,
+          "emitter_count": 1,
+          "moving_parts": 1,
+          "textured_head_faces": 40267
+        }
+      }
+    },
+    "glacier-tongue/plasma-caster": {
+      "studio_task": "447d5aa4-fb09-42b7-a8f6-171dd5056c06",
+      "credits": 55,
+      "wallet_after": 24730,
+      "asset": {
+        "sha256": "c879efe95977bca19e0d9e3e2ecf48010b670d7308c4bc267634e3964045c9d6",
+        "bytes": 62537436,
+        "meshes": 1,
+        "materials": 1,
+        "embedded_images": 3,
+        "triangles": 1962109
+      },
+      "quote": 55,
+      "views": [
+        "concept"
+      ],
+      "submission": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/plasma-caster/studio/submission.json",
+      "unreal": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/plasma-caster/studio/unreal-fittings.json",
+      "native_parts": [
+        "HeadPlasmaCaster",
+        "PlasmaCasterRing",
+        "PlasmaSlide"
+      ],
+      "blender_checks": {
+        "blend": {
+          "hinge_and_yaw": true,
+          "stationary_collar": true,
+          "recoil": true,
+          "emitter_count": 1,
+          "moving_parts": 1,
+          "textured_head_faces": 19363
+        },
+        "glb": {
+          "hinge_and_yaw": true,
+          "stationary_collar": true,
+          "recoil": true,
+          "emitter_count": 1,
+          "moving_parts": 1,
+          "textured_head_faces": 19707
+        }
+      }
+    },
+    "glacier-tongue/pulse-repeater": {
+      "studio_task": "764365d2-4abe-4985-9a8b-23e5d5ae4f95",
+      "credits": 55,
+      "wallet_after": 24620,
+      "asset": {
+        "sha256": "5649a89e0a0e45df3f683c14e96e89c0933de4dcc17b7fad2e2063883b520b3b",
+        "bytes": 64342612,
+        "meshes": 1,
+        "materials": 1,
+        "embedded_images": 3,
+        "triangles": 1994242
+      },
+      "quote": 55,
+      "views": [
+        "front",
+        "left",
+        "back"
+      ],
+      "submission": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/pulse-repeater/studio/submission.json",
+      "unreal": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/pulse-repeater/studio/unreal-fittings.json",
+      "native_parts": [
+        "HeadPulseRepeater",
+        "PulseRepeaterRing",
+        "PulseSlide"
+      ],
+      "blender_checks": {
+        "blend": {
+          "hinge_and_yaw": true,
+          "stationary_collar": true,
+          "recoil": true,
+          "emitter_count": 3,
+          "moving_parts": 1,
+          "textured_head_faces": 21198
+        },
+        "glb": {
+          "hinge_and_yaw": true,
+          "stationary_collar": true,
+          "recoil": true,
+          "emitter_count": 3,
+          "moving_parts": 1,
+          "textured_head_faces": 21469
+        }
+      }
+    },
+    "delta-tree/kinetic-cannon": {
+      "studio_task": "9f171dd8-7500-4487-bbec-55c88ddba4a6",
+      "credits": 55,
+      "wallet_after": 24895,
+      "asset": {
+        "sha256": "7d5bc10eb9eca816ea8013014de50994d103a89bd049f0037ed57a2c3a5f5fbc",
+        "bytes": 66040612,
+        "meshes": 1,
+        "materials": 1,
+        "embedded_images": 3,
+        "triangles": 1988920
+      },
+      "quote": 55,
+      "views": [
+        "front",
+        "left",
+        "back"
+      ],
+      "submission": "Assets/ShipConcepts/turret-design-r333/delta-tree/kinetic-cannon/studio/submission.json",
+      "unreal": "Assets/ShipConcepts/turret-design-r333/delta-tree/kinetic-cannon/studio/unreal-fittings.json",
+      "native_parts": [
+        "HeadKineticCannon",
+        "KineticCannonRing",
+        "KineticBarrel"
+      ],
+      "blender_checks": {
+        "blend": {
+          "hinge_and_yaw": true,
+          "stationary_collar": true,
+          "recoil": true,
+          "emitter_count": 1,
+          "moving_parts": 1,
+          "textured_head_faces": 47432
+        },
+        "glb": {
+          "hinge_and_yaw": true,
+          "stationary_collar": true,
+          "recoil": true,
+          "emitter_count": 1,
+          "moving_parts": 1,
+          "textured_head_faces": 47668
+        }
+      }
+    },
+    "delta-tree/plasma-caster": {
+      "studio_task": "15abf629-db46-431a-a345-a13eeb743397",
+      "credits": 55,
+      "wallet_after": 24785,
+      "asset": {
+        "sha256": "d2f2726e4f80628dac38b76e935c8cd60685e261588d763e6f03c8c036539b21",
+        "bytes": 64883156,
+        "meshes": 1,
+        "materials": 1,
+        "embedded_images": 3,
+        "triangles": 1979454
+      },
+      "quote": 55,
+      "views": [
+        "concept"
+      ],
+      "submission": "Assets/ShipConcepts/turret-design-r333/delta-tree/plasma-caster/studio/submission.json",
+      "unreal": "Assets/ShipConcepts/turret-design-r333/delta-tree/plasma-caster/studio/unreal-fittings.json",
+      "native_parts": [
+        "HeadPlasmaCaster",
+        "PlasmaCasterRing",
+        "PlasmaSlide"
+      ],
+      "blender_checks": {
+        "blend": {
+          "hinge_and_yaw": true,
+          "stationary_collar": true,
+          "recoil": true,
+          "emitter_count": 1,
+          "moving_parts": 1,
+          "textured_head_faces": 20769
+        },
+        "glb": {
+          "hinge_and_yaw": true,
+          "stationary_collar": true,
+          "recoil": true,
+          "emitter_count": 1,
+          "moving_parts": 1,
+          "textured_head_faces": 21228
+        }
+      }
+    },
+    "delta-tree/pulse-repeater": {
+      "studio_task": "d804caac-9819-4cd4-a38b-994c93a5de94",
+      "credits": 55,
+      "wallet_after": 24675,
+      "asset": {
+        "sha256": "b5d2f6534e6173888958fb90b7c89134fb69665efe699bc432f488cc737bf40d",
+        "bytes": 64967632,
+        "meshes": 1,
+        "materials": 1,
+        "embedded_images": 3,
+        "triangles": 1903213
+      },
+      "quote": 55,
+      "views": [
+        "front",
+        "left",
+        "back"
+      ],
+      "submission": "Assets/ShipConcepts/turret-design-r333/delta-tree/pulse-repeater/studio/submission.json",
+      "unreal": "Assets/ShipConcepts/turret-design-r333/delta-tree/pulse-repeater/studio/unreal-fittings.json",
+      "native_parts": [
+        "HeadPulseRepeater",
+        "PulseRepeaterRing",
+        "PulseSlide"
+      ],
+      "blender_checks": {
+        "blend": {
+          "hinge_and_yaw": true,
+          "stationary_collar": true,
+          "recoil": true,
+          "emitter_count": 3,
+          "moving_parts": 1,
+          "textured_head_faces": 23587
+        },
+        "glb": {
+          "hinge_and_yaw": true,
+          "stationary_collar": true,
+          "recoil": true,
+          "emitter_count": 3,
+          "moving_parts": 1,
+          "textured_head_faces": 23913
+        }
+      }
+    }
+  },
+  "media": {
+    "family_fire": {
+      "path": "Assets/ShipConcepts/turret-design-r333/windows/family-fire.mp4",
+      "bytes": 1439575,
+      "sha256": "c8e6b76f64e36513f97883c2f9a6bfdbf86761d45cbae5723ecc2aa3b4f67540",
+      "width": 1440,
+      "height": 810,
+      "frames": 360,
+      "seconds": 15.0
+    },
+    "fleet": {
+      "path": "Assets/ShipConcepts/turret-design-r333/windows/fleet.mp4",
+      "bytes": 676424,
+      "sha256": "c441bbd052caac72a36cbf249119511c1c3bd525b915072cbeffb3d0322e93ac",
+      "width": 1440,
+      "height": 810,
+      "frames": 138,
+      "seconds": 5.75
+    },
+    "delta_exchange": {
+      "path": "Assets/ShipConcepts/turret-design-r333/windows/delta-exchange.mp4",
+      "bytes": 609924,
+      "sha256": "1e2901af0799b34a3dbb5f4cad47365465ab556d055a4704452ccc2219c59ac9",
+      "width": 1280,
+      "height": 720,
+      "frames": 240,
+      "seconds": 10.0
+    },
+    "glacier_exchange": {
+      "path": "Assets/ShipConcepts/turret-design-r333/windows/glacier-exchange.mp4",
+      "bytes": 642142,
+      "sha256": "c7cb504e9d50df2e93dc89c737cd454db6eb98d28d8db7437bd5ef8435092f8d",
+      "width": 1280,
+      "height": 720,
+      "frames": 240,
+      "seconds": 10.0
+    }
+  },
+  "viewer": {
+    "checks": {
+      "path": ".runtime/carrier-turret-design-r333/finished/viewer-checks.log",
+      "bytes": 1060,
+      "sha256": "7377bb80f85312ddd44c1ccba8f29b3e24afc6b7c4b11eefb817c412b20790f7"
+    },
+    "loaded_combinations": 16,
+    "tested": "Eight fitted models with motion, eight raw studies; free flight, orbit and reset on all sixteen."
+  },
+  "package": {
+    "path": ".runtime/carrier-turret-design-r333/finished/package/Windows/Aquila.exe",
+    "bytes": 171520,
+    "sha256": "b4ff849eeca265764669f570a56d9f64907a26a48319e6dbf72e2856427aade9"
+  },
+  "game_binary": {
+    "path": ".runtime/carrier-turret-design-r333/finished/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "bytes": 333279744,
+    "sha256": "fdc8a83ddd4522393d74cfb9c9f730fb1bab996e2898947b9d67410d0eae48ba"
+  },
+  "tests": {
+    "delta": {
+      "report": ".runtime/carrier-turret-design-r333/finished/delta/verify/20261209T083418279636Z/report/index.json",
+      "name": "Aquila.Input.TurretDamageTrial",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0,
+      "frames": 1193,
+      "journals_matched": true,
+      "journal_before": ".runtime/carrier-turret-design-r333/finished/delta/verify/20261209T083418279636Z/journals-before.json",
+      "journal_after": ".runtime/carrier-turret-design-r333/finished/delta/verify/20261209T083418279636Z/journals-after.json",
+      "ordinary": {
+        "live_count": 151681,
+        "live_inventory": "1ac8f2ed95baab6e94035c163d63a423fb7ff197d0a8a9fda8d8baa6cb4eca6d",
+        "revision": 151681,
+        "parent": 151680,
+        "linked": true,
+        "tip_sha256": "f52f3ea0d9bfa957aced3415d6ce677b495ef598fa7d1020f39c4414882e303b",
+        "parent_sha256": "8dc85d4ba7e4d4adc0a19fd2e11c2d22a8ada62a42d7d6cdae5258490e9bf43f",
+        "phase": 6,
+        "helm": 0,
+        "desktop": {
+          "5369BBDE-4C9D-A499-0D35-51AFD0E018CA.json": "a1bb38ddd7e8948b47986afcb015173507c38ffa5873bcd79e8d934ea9d88086",
+          "8001696F-4678-2C18-B686-7FA40DEAA7D3.json": "039adf91378defa8403c722ffd2260b3d82351448a26c2314557e83d52fa872b",
+          "AC55FDEC-47AC-AEB5-78F6-8B998E45A5C3.json": "a9ba65631bc184c83269f33c41bd4e84562158e87e7b2bff0a40fbf8b06d16cc"
+        }
+      },
+      "isolated_save_files": 0,
+      "checks": [
+        "Trial feed | contact 0 | reserve 7 | delivered 4 | shots 3 1 | spilled 0 | target hits 4",
+        "Trial shield | contact 1 | reserve 6 | delivered 6 | shots 6 2 | spilled 0 | target hits 6",
+        "Trial armor | contact 2 | reserve 6 | delivered 6 | shots 6 2 | spilled 0 | target hits 6",
+        "Trial breach | contact 3 | reserve 6 | delivered 6 | shots 6 2 | spilled 0 | target hits 6",
+        "Trial barrel | contact 4 | reserve 7 | delivered 5 | shots 3 4 | spilled 0 | target hits 5",
+        "Trial power | contact 6 | reserve 9 | delivered 2 | shots 3 1 | spilled 0 | target hits 4",
+        "Trial spill | contact 7 | reserve 12 | delivered 0 | shots 0 0 | spilled 2 | target hits 0",
+        "Trial ignition | contact 7 | reserve 12 | delivered 0 | shots 0 0 | spilled 2 | target hits 0",
+        "Live turret exchange: hull hits 8 / 16; returned shots 5; spilled rounds 1"
+      ]
+    },
+    "glacier": {
+      "report": ".runtime/carrier-turret-design-r333/finished/glacier/verify/20261209T083607078320Z/report/index.json",
+      "name": "Aquila.Input.TurretDamageTrial",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0,
+      "frames": 1193,
+      "journals_matched": true,
+      "journal_before": ".runtime/carrier-turret-design-r333/finished/glacier/verify/20261209T083607078320Z/journals-before.json",
+      "journal_after": ".runtime/carrier-turret-design-r333/finished/glacier/verify/20261209T083607078320Z/journals-after.json",
+      "ordinary": {
+        "live_count": 151681,
+        "live_inventory": "1ac8f2ed95baab6e94035c163d63a423fb7ff197d0a8a9fda8d8baa6cb4eca6d",
+        "revision": 151681,
+        "parent": 151680,
+        "linked": true,
+        "tip_sha256": "f52f3ea0d9bfa957aced3415d6ce677b495ef598fa7d1020f39c4414882e303b",
+        "parent_sha256": "8dc85d4ba7e4d4adc0a19fd2e11c2d22a8ada62a42d7d6cdae5258490e9bf43f",
+        "phase": 6,
+        "helm": 0,
+        "desktop": {
+          "5369BBDE-4C9D-A499-0D35-51AFD0E018CA.json": "a1bb38ddd7e8948b47986afcb015173507c38ffa5873bcd79e8d934ea9d88086",
+          "8001696F-4678-2C18-B686-7FA40DEAA7D3.json": "039adf91378defa8403c722ffd2260b3d82351448a26c2314557e83d52fa872b",
+          "AC55FDEC-47AC-AEB5-78F6-8B998E45A5C3.json": "a9ba65631bc184c83269f33c41bd4e84562158e87e7b2bff0a40fbf8b06d16cc"
+        }
+      },
+      "isolated_save_files": 0,
+      "checks": [
+        "Trial feed | contact 0 | reserve 7 | delivered 4 | shots 3 1 | spilled 0 | target hits 4",
+        "Trial shield | contact 1 | reserve 6 | delivered 6 | shots 6 2 | spilled 0 | target hits 6",
+        "Trial armor | contact 2 | reserve 6 | delivered 6 | shots 6 2 | spilled 0 | target hits 6",
+        "Trial breach | contact 3 | reserve 6 | delivered 6 | shots 6 2 | spilled 0 | target hits 6",
+        "Trial barrel | contact 4 | reserve 7 | delivered 5 | shots 3 4 | spilled 0 | target hits 5",
+        "Trial power | contact 6 | reserve 9 | delivered 2 | shots 3 1 | spilled 0 | target hits 4",
+        "Trial spill | contact 7 | reserve 12 | delivered 0 | shots 0 0 | spilled 2 | target hits 0",
+        "Trial ignition | contact 7 | reserve 12 | delivered 0 | shots 0 0 | spilled 2 | target hits 0",
+        "Live turret exchange: hull hits 8 / 16; returned shots 5; spilled rounds 1"
+      ]
+    },
+    "volley": {
+      "report": ".runtime/carrier-turret-design-r333/finished/verify-volley/20261209T083108814315Z/report/index.json",
+      "name": "Aquila.Input.CarrierVolley.BothShips",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0,
+      "frames": 441,
+      "journals_matched": true,
+      "journal_before": ".runtime/carrier-turret-design-r333/finished/verify-volley/20261209T083108814315Z/journals-before.json",
+      "journal_after": ".runtime/carrier-turret-design-r333/finished/verify-volley/20261209T083108814315Z/journals-after.json",
+      "ordinary": {
+        "live_count": 151681,
+        "live_inventory": "1ac8f2ed95baab6e94035c163d63a423fb7ff197d0a8a9fda8d8baa6cb4eca6d",
+        "revision": 151681,
+        "parent": 151680,
+        "linked": true,
+        "tip_sha256": "f52f3ea0d9bfa957aced3415d6ce677b495ef598fa7d1020f39c4414882e303b",
+        "parent_sha256": "8dc85d4ba7e4d4adc0a19fd2e11c2d22a8ada62a42d7d6cdae5258490e9bf43f",
+        "phase": 6,
+        "helm": 0,
+        "desktop": {
+          "5369BBDE-4C9D-A499-0D35-51AFD0E018CA.json": "a1bb38ddd7e8948b47986afcb015173507c38ffa5873bcd79e8d934ea9d88086",
+          "8001696F-4678-2C18-B686-7FA40DEAA7D3.json": "039adf91378defa8403c722ffd2260b3d82351448a26c2314557e83d52fa872b",
+          "AC55FDEC-47AC-AEB5-78F6-8B998E45A5C3.json": "a9ba65631bc184c83269f33c41bd4e84562158e87e7b2bff0a40fbf8b06d16cc"
+        }
+      },
+      "isolated_save_files": 0,
+      "checks": []
+    },
+    "energy": {
+      "report": ".runtime/carrier-turret-design-r333/finished/verify-energy/20261209T083227598695Z/report/index.json",
+      "name": "Aquila.Input.CarrierVolley.Energy",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0,
+      "frames": 598,
+      "journals_matched": true,
+      "journal_before": ".runtime/carrier-turret-design-r333/finished/verify-energy/20261209T083227598695Z/journals-before.json",
+      "journal_after": ".runtime/carrier-turret-design-r333/finished/verify-energy/20261209T083227598695Z/journals-after.json",
+      "ordinary": {
+        "live_count": 151681,
+        "live_inventory": "1ac8f2ed95baab6e94035c163d63a423fb7ff197d0a8a9fda8d8baa6cb4eca6d",
+        "revision": 151681,
+        "parent": 151680,
+        "linked": true,
+        "tip_sha256": "f52f3ea0d9bfa957aced3415d6ce677b495ef598fa7d1020f39c4414882e303b",
+        "parent_sha256": "8dc85d4ba7e4d4adc0a19fd2e11c2d22a8ada62a42d7d6cdae5258490e9bf43f",
+        "phase": 6,
+        "helm": 0,
+        "desktop": {
+          "5369BBDE-4C9D-A499-0D35-51AFD0E018CA.json": "a1bb38ddd7e8948b47986afcb015173507c38ffa5873bcd79e8d934ea9d88086",
+          "8001696F-4678-2C18-B686-7FA40DEAA7D3.json": "039adf91378defa8403c722ffd2260b3d82351448a26c2314557e83d52fa872b",
+          "AC55FDEC-47AC-AEB5-78F6-8B998E45A5C3.json": "a9ba65631bc184c83269f33c41bd4e84562158e87e7b2bff0a40fbf8b06d16cc"
+        }
+      },
+      "isolated_save_files": 0,
+      "checks": [
+        "Energy delta-plasma | emitters 1 | discharges 2 | glowing frames 9",
+        "Energy glacier-pulse | emitters 3 | discharges 4 | glowing frames 12",
+        "Energy delta-pulse | emitters 3 | discharges 4 | glowing frames 12",
+        "Energy glacier-plasma | emitters 1 | discharges 2 | glowing frames 9"
+      ]
+    },
+    "bridge": {
+      "report": ".runtime/carrier-turret-design-r333/finished/verify-combat/20261209T083401969608Z/report/index.json",
+      "name": "Aquila.Input.DuelBridge.Window",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0,
+      "frames": 6,
+      "journals_matched": true,
+      "journal_before": ".runtime/carrier-turret-design-r333/finished/verify-combat/20261209T083401969608Z/journals-before.json",
+      "journal_after": ".runtime/carrier-turret-design-r333/finished/verify-combat/20261209T083401969608Z/journals-after.json",
+      "ordinary": {
+        "live_count": 151681,
+        "live_inventory": "1ac8f2ed95baab6e94035c163d63a423fb7ff197d0a8a9fda8d8baa6cb4eca6d",
+        "revision": 151681,
+        "parent": 151680,
+        "linked": true,
+        "tip_sha256": "f52f3ea0d9bfa957aced3415d6ce677b495ef598fa7d1020f39c4414882e303b",
+        "parent_sha256": "8dc85d4ba7e4d4adc0a19fd2e11c2d22a8ada62a42d7d6cdae5258490e9bf43f",
+        "phase": 6,
+        "helm": 0,
+        "desktop": {
+          "5369BBDE-4C9D-A499-0D35-51AFD0E018CA.json": "a1bb38ddd7e8948b47986afcb015173507c38ffa5873bcd79e8d934ea9d88086",
+          "8001696F-4678-2C18-B686-7FA40DEAA7D3.json": "039adf91378defa8403c722ffd2260b3d82351448a26c2314557e83d52fa872b",
+          "AC55FDEC-47AC-AEB5-78F6-8B998E45A5C3.json": "a9ba65631bc184c83269f33c41bd4e84562158e87e7b2bff0a40fbf8b06d16cc"
+        }
+      },
+      "isolated_save_files": 0,
+      "checks": [
+        "Both carrier liveries, fixed mount centers, independent full turns and muzzle sockets checked on all 120 fittings.",
+        "After the duel left firing range, all 120 turrets disappeared beneath the original decks."
+      ]
+    }
+  },
+  "fitting_counts_per_ship": {
+    "twin-burst": 20,
+    "kinetic-cannon": 20,
+    "plasma-caster": 10,
+    "pulse-repeater": 10
+  },
+  "deck": "Hinge height comes from the real collar bottom. Both horizontal deck leaves close at level pitch. Movement opens only the side intersected by the fitted moving assembly.",
+  "coverage": "All 120 mounted visuals and their firing effects in the ordinary simulator. Each carrier has a separate nine-case twin trial. Exchange contacts are actual duel hull hits mapped to two marked local sites. Ordinary fleet targeting and damage remain shipwide.",
+  "inputs": "Packaged automation isolated from the expedition. No ordinary game launch or user input injection."
+}

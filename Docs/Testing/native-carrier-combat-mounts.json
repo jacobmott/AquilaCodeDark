@@ -1,0 +1,320 @@
+{
+  "round": 311,
+  "local_date": "2026-12-08",
+  "scope": "Mount and visually review the existing game weapons on the accepted carrier exteriors. Starter inventories, saved mount indices, automation and balance retained.",
+  "plan": {
+    "path": "Docs/Plans/ShipHulls/carrier-combat-mounts.json",
+    "bytes": 35229,
+    "sha256": "a854c3e5c1ea0420eb682a29449595e8cbbbf00a0a27f2f2874e87ae9d6d9a02"
+  },
+  "ships": {
+    "delta-tree": {
+      "name": "Delta Tree",
+      "viewer": "hull-review.html?ship=delta-tree&round=223&reference=combat-mounts&view=working",
+      "caption": "Twin turret on the plated foredeck rim",
+      "landmarks": "The turrets sit outside the branching courtyards. The round landing stations and central mast stay clear.",
+      "visible_slots": [
+        7,
+        27
+      ],
+      "tested_models": [
+        "Burst turret",
+        "Kinetic cannon",
+        "Plasma caster",
+        "Pulse repeater"
+      ],
+      "geometry": {
+        "hull": "8139942c8a112ead46deef1dae9dfdc9ab54f7e6c3fefa29f4462689ff82b432",
+        "meshes": 4,
+        "seats": 30,
+        "hull_pairs": 120,
+        "neighbor_combinations": 6960,
+        "body_or_contact_failures": [],
+        "neighbor_overlaps": [],
+        "visible": [
+          "Delta Gun07 BurstTurret",
+          "Delta Gun27 BurstTurret"
+        ]
+      },
+      "blender_worst_signed_ring_gap_m": -0.4186,
+      "editable": {
+        "path": "Assets/ShipConcepts/carrier-combat-r311/delta-tree/delta-tree.blend",
+        "bytes": 38700462,
+        "sha256": "ed1c856d2c2d906966e41e0b53a900b8f893f27ce2fac752a791e0c3e39c2139"
+      },
+      "media": {
+        "gallery": {
+          "path": "Assets/ShipConcepts/carrier-combat-r311/delta-tree/gallery.webp",
+          "bytes": 85412,
+          "sha256": "d3dee9259a06b1015a8b56926d73e0e33616300d3407d01ae867f4eb3ab7f314",
+          "report_file": "r311-delta-tree-gallery.webp"
+        },
+        "mounted": {
+          "path": "Assets/ShipConcepts/carrier-combat-r311/delta-tree/mounted.webp",
+          "bytes": 37126,
+          "sha256": "711f52379b26c5b59cabb99c50f693acb59e7ce6e80fbb8f799d9222e268591f",
+          "report_file": "r311-delta-tree-mounted.webp"
+        },
+        "reverse": {
+          "path": "Assets/ShipConcepts/carrier-combat-r311/delta-tree/reverse.webp",
+          "bytes": 36414,
+          "sha256": "4cf900e4412ea5a414d0fd25ebdacde751c3cfe21e0444e8cf79d5cc6adc4b49",
+          "report_file": "r311-delta-tree-reverse.webp"
+        },
+        "bare": {
+          "path": "Assets/ShipConcepts/carrier-combat-r311/delta-tree/bare.webp",
+          "bytes": 31900,
+          "sha256": "55db3d855ad1e585b486ba33531fe0d0ac6892679c0d494fcea72af964b51b32",
+          "report_file": "r311-delta-tree-bare.webp"
+        },
+        "game": {
+          "path": "Assets/ShipConcepts/carrier-combat-r311/delta-tree/game.webp",
+          "bytes": 110876,
+          "sha256": "c1d4203301483489e583d3f7a749517a20570a1d04b9e0e2563b0d13713e8be6",
+          "report_file": "r311-delta-tree-game.webp"
+        },
+        "model": {
+          "path": "Assets/ShipConcepts/carrier-combat-r311/delta-tree/delta-tree.glb",
+          "bytes": 35347148,
+          "sha256": "a3b7d7d7700450b57630f08a936910054f2cb9d80702bef04c98bc00a8558b4e",
+          "report_file": "r311-delta-tree.glb"
+        },
+        "detail": {
+          "path": "Assets/ShipConcepts/carrier-combat-r311/delta-tree/detail.json",
+          "bytes": 915,
+          "sha256": "cfbe6fbd3041b9fbf23d26c4e5d274968024cc5125221bfd5b50d7b350671e27",
+          "report_file": "r311-delta-tree-detail.json"
+        }
+      }
+    },
+    "glacier-tongue": {
+      "name": "Glacier Tongue",
+      "viewer": "hull-review.html?ship=glacier-tongue&round=216&reference=combat-mounts&view=working",
+      "caption": "Kinetic cannon on the forward armor",
+      "landmarks": "The cannon sits ahead of the three survey domes. The port blade and hangar opening stay clear.",
+      "visible_slots": [
+        15
+      ],
+      "tested_models": [
+        "Burst turret",
+        "Kinetic cannon",
+        "Plasma caster",
+        "Pulse repeater"
+      ],
+      "geometry": {
+        "hull": "bf88062dec82b4d940b9d31bb1d0a66e8fbb9a083e671818b944ae675956172c",
+        "meshes": 4,
+        "seats": 30,
+        "hull_pairs": 120,
+        "neighbor_combinations": 6960,
+        "body_or_contact_failures": [],
+        "neighbor_overlaps": [],
+        "visible": [
+          "Glacier Gun15 KineticCannon"
+        ]
+      },
+      "blender_worst_signed_ring_gap_m": -0.1912,
+      "editable": {
+        "path": "Assets/ShipConcepts/carrier-combat-r311/glacier-tongue/glacier-tongue.blend",
+        "bytes": 74223207,
+        "sha256": "349712d0ad8c1f5557f8c3b91ee0c05d7f50600c8fda9c4a7f09c3b31cd3e903"
+      },
+      "media": {
+        "gallery": {
+          "path": "Assets/ShipConcepts/carrier-combat-r311/glacier-tongue/gallery.webp",
+          "bytes": 55328,
+          "sha256": "53e75c653f7c0eb281f46a5c781757d2255ac0ac3bfcc8e2cbbe28d41c958169",
+          "report_file": "r311-glacier-tongue-gallery.webp"
+        },
+        "mounted": {
+          "path": "Assets/ShipConcepts/carrier-combat-r311/glacier-tongue/mounted.webp",
+          "bytes": 28706,
+          "sha256": "6c8da2e13ac2247da1018ce8857e4235f8a858296184cf23ceb9c0a4e64c45c2",
+          "report_file": "r311-glacier-tongue-mounted.webp"
+        },
+        "reverse": {
+          "path": "Assets/ShipConcepts/carrier-combat-r311/glacier-tongue/reverse.webp",
+          "bytes": 29116,
+          "sha256": "57e6f2a95f9062eb34c81d5aaeab6493cc0b4845b1d7b1ee751f2fb660156a94",
+          "report_file": "r311-glacier-tongue-reverse.webp"
+        },
+        "bare": {
+          "path": "Assets/ShipConcepts/carrier-combat-r311/glacier-tongue/bare.webp",
+          "bytes": 24004,
+          "sha256": "cb714a43bd2b55ae3dcd8609704c052bf2fa644cd48ddf4294a8c503f52815b1",
+          "report_file": "r311-glacier-tongue-bare.webp"
+        },
+        "game": {
+          "path": "Assets/ShipConcepts/carrier-combat-r311/glacier-tongue/game.webp",
+          "bytes": 76896,
+          "sha256": "f8ea58fffccba3788e08b680b2733c5863bae1a199d3c73d9c717c957d42b2aa",
+          "report_file": "r311-glacier-tongue-game.webp"
+        },
+        "model": {
+          "path": "Assets/ShipConcepts/carrier-combat-r311/glacier-tongue/glacier-tongue.glb",
+          "bytes": 58127016,
+          "sha256": "db88b450f06af3878f2b92ae5392adb7bee29886c66ba0d3d2fecdbe479a98da",
+          "report_file": "r311-glacier-tongue.glb"
+        },
+        "detail": {
+          "path": "Assets/ShipConcepts/carrier-combat-r311/glacier-tongue/detail.json",
+          "bytes": 919,
+          "sha256": "dd30d5150ccb8e0370fca484c747eec6a36471972ff06d72776f5e5187173abe",
+          "report_file": "r311-glacier-tongue-detail.json"
+        }
+      }
+    }
+  },
+  "windows": {
+    "combat": {
+      "test": "Aquila.Input.DuelBridge.Window",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "run": ".runtime/carrier-guns-r311/verify-combat/20261208T072431374889Z",
+      "frames": 7,
+      "cooked_positions": [
+        "Carrier gun | Delta | Gun07 | 405.0000 126.0000 57.5578",
+        "Carrier gun | Delta | Gun27 | 405.0000 -126.0000 57.4936",
+        "Carrier gun | Glacier | Gun15 | 333.0000 8.0000 162.3924"
+      ],
+      "rim_result": "Delta and Glacier hulls: 60 seats, 1920 rim probes, largest signed foot gap -0.203 arena units.",
+      "firing": "Both batteries fired while the visitor watched. The scripted duel reached a shield impact and defeat.",
+      "shots": [
+        ".runtime/carrier-guns-r311/verify-combat/20261208T072431374889Z/frames/arena-shield.png",
+        ".runtime/carrier-guns-r311/verify-combat/20261208T072431374889Z/frames/bridge-shield.png",
+        ".runtime/carrier-guns-r311/verify-combat/20261208T072431374889Z/frames/bridge-volley.png",
+        ".runtime/carrier-guns-r311/verify-combat/20261208T072431374889Z/frames/delta-fitting.png",
+        ".runtime/carrier-guns-r311/verify-combat/20261208T072431374889Z/frames/delta-mount.png",
+        ".runtime/carrier-guns-r311/verify-combat/20261208T072431374889Z/frames/fitting.png",
+        ".runtime/carrier-guns-r311/verify-combat/20261208T072431374889Z/frames/glacier-mount.png"
+      ]
+    },
+    "manual": {
+      "test": "Aquila.Boarding.LowerHangar.BothShips",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "run": ".runtime/carrier-guns-r311/verify-manual/20261208T072449559486Z",
+      "frames": 16
+    },
+    "crew": {
+      "test": "Aquila.Boarding.CrewWalk.BothCarriers",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "run": ".runtime/carrier-guns-r311/verify-crew/20261208T072632285477Z",
+      "frames": 6
+    },
+    "camera": {
+      "test": "Aquila.Boarding.SurveyCameras.BothCarriers",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "run": ".runtime/carrier-guns-r311/verify-camera/20261208T072655151796Z",
+      "frames": 50
+    },
+    "fitting": {
+      "test": "Aquila.Input.Simulator.Simulator",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "run": ".runtime/carrier-guns-r311/verify-fitting/20261208T072643804241Z",
+      "frames": 0
+    },
+    "bridges": {
+      "test": "Aquila.Input.DuelBridges.Switch",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "run": ".runtime/carrier-guns-r311/verify-bridges/20261208T072654057079Z",
+      "frames": 4
+    }
+  },
+  "package": {
+    "path": ".runtime/carrier-guns-r311/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "bytes": 333076992,
+    "sha256": "518d293b9d80cfefc7e7878f057315a131dc90df94e9b7aa3aa2a263a749b255"
+  },
+  "journals": {
+    "unchanged": true,
+    "sequence": 151681,
+    "parent": 151680
+  },
+  "references": "Round 144 unmarked paintings and round 190 independent top and port drawings. Placement of the game guns is an art choice. Delta's earlier court placement was hidden behind a landing mast at one angle. Both starters moved onto the plated outer rim.",
+  "corpus": {
+    "query": "Aquila Glacier Tongue Delta Tree deck turret visual hardpoint review",
+    "request": "req_a8cb60efbf714aa4b2dc07e9141f1058",
+    "matches": 0
+  },
+  "local_review": "Each editable Blender scene uses the exported Unreal gun triangles and studio materials. The rotating exchange preserves the accepted hull buffer byte for byte. Windows captures show actual game materials.",
+  "native_content": {
+    "Delta": {
+      "mesh": "/Game/Foundation/BoardingReview/Delta/SM_DeltaReview/StaticMeshes/SM_DeltaReview.SM_DeltaReview",
+      "materials": 102
+    },
+    "Glacier": {
+      "mesh": "/Game/Foundation/BoardingReview/Glacier/SM_GlacierReview/StaticMeshes/SM_GlacierReview.SM_GlacierReview",
+      "materials": 95
+    }
+  },
+  "viewer_checks": {
+    "errors": [],
+    "ships": {
+      "delta-tree": {
+        "model_sha256": "a3b7d7d7700450b57630f08a936910054f2cb9d80702bef04c98bc00a8558b4e",
+        "opened_on_gun": true,
+        "rotated": true,
+        "changed_pixel_fraction": 0.7752
+      },
+      "glacier-tongue": {
+        "model_sha256": "db88b450f06af3878f2b92ae5392adb7bee29886c66ba0d3d2fecdbe479a98da",
+        "opened_on_gun": true,
+        "rotated": true,
+        "changed_pixel_fraction": 0.9323
+      }
+    },
+    "round_trip": true
+  },
+  "paseo": {
+    "served": true,
+    "snapshot": true,
+    "round": 311,
+    "verified": "Current workspace tab showed both direct rotation links and the mount verdict.",
+    "final_refresh": "The workspace browser host disconnected after the verified round 311 snapshot. The HTTP report and served model hashes still passed."
+  },
+  "native_import_notes": "The normal native project imported both exterior meshes. The two invisible camera collision meshes reported missing materials. Their packaged camera regression passed.",
+  "upper_geometry": "All four exact Unreal meshes checked on each of the 60 seats. Only the lower mounting flange intersects the hull. Every gun pair on distinct mounts was checked for mesh intersections.",
+  "editable_reopened": {
+    "Delta": [
+      {
+        "object": "Delta Gun07 BurstTurret",
+        "flange_center_error_m": 3.15e-05,
+        "visible": true
+      },
+      {
+        "object": "Delta Gun27 BurstTurret",
+        "flange_center_error_m": 0.0,
+        "visible": true
+      }
+    ],
+    "Glacier": [
+      {
+        "object": "Glacier Gun15 KineticCannon",
+        "flange_center_error_m": 5e-07,
+        "visible": true
+      }
+    ]
+  },
+  "primary_editor": {
+    "target": "AquilaEditor Win64 Development",
+    "state": "Succeeded",
+    "log": ".runtime/carrier-guns-r311/primary-editor.log",
+    "exports": [
+      "SM_BurstTurret.fbx",
+      "SM_KineticCannon.fbx",
+      "SM_PlasmaCaster.fbx",
+      "SM_PulseRepeater.fbx"
+    ]
+  }
+}

@@ -30,14 +30,12 @@ for (int i = 0; i < 3; ++i)
     float age = saturate(2 - magnitude);
     float fade = 1 - smoothstep(0.20, 1, age);
     float d = length(n - strikes[i] / magnitude);
-    float wave = 0.04 + age * 1.55;
-    float front = exp(-44 * abs(d - wave));
-    float wake = exp(-33 * abs(d - max(0, wave - 0.16)));
-    float hot = exp(-24 * d * d - 6 * age);
-    float wash = exp(-4 * d * d) * (1 - age);
-    float3 surface = float3(0.012, 0.25, 0.92) * (0.007 + 0.91 * rim + 0.18 * wash);
-    surface += float3(0.05, 0.9, 1.55) * (front + 0.20 * wake + cells * (0.30 * wash + 0.19 * front));
-    surface += float3(0.85, 1.5, 2.0) * hot;
+    float wave = 0.025 + age * 0.54;
+    float front = exp(-64 * abs(d - wave));
+    float wake = exp(-58 * abs(d - max(0, wave - 0.075)));
+    float wash = exp(-36 * d * d) * (1 - age);
+    float3 surface = float3(0.018,0.16,0.33) * (front + 0.16*wake);
+    surface += float3(0.012,0.065,0.15) * wash * (0.17 + 0.62*cells + 0.25*rim);
     light = max(light, surface * fade);
 }
-return light;
+return (FaceSign > 0 ? light : 0) + passage.light(PositionWS, PassRadius, PassAges, PassA, PassB, PassC);

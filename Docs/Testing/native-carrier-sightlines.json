@@ -1,0 +1,225 @@
+{
+  "round": 342,
+  "verified_utc": "2026-12-10T06:54:04.057255+00:00",
+  "engine": "Unreal 5.8.4",
+  "scope": "Self-occlusion on both fitted carrier models in the local Windows game.",
+  "rule": "Test the individual barrel from its seated tube to its outlet, then the outgoing path until it clears its own carrier. Use the actual deck, hatches and adjacent fittings.",
+  "hold": "A covered shot emits no flash, recoil or projectile, and keeps ammunition and burst position. A clear sibling can fire. A blocked interceptor leaves the incoming round unclaimed.",
+  "demo": "The dedicated proof moves the opposing ship from the original covered angle to open space. The playable duel uses fixed revised starting positions and the same fittings.",
+  "future": "Every destroyed ship should leave debris after its explosion. Larger ships should leave recognizable torn or mangled sections of their hull.",
+  "future_record": "Docs/BACKLOG.md",
+  "wreckage_implemented": false,
+  "editor_combat": {
+    "passed": 17,
+    "report": {
+      "path": ".runtime/carrier-sightlines-r342/editor/20261210T064608588599Z/report/index.json",
+      "bytes": 9071,
+      "sha256": "ef38836950003e8f5ab1488b46e482bc23f4b1f3fd7ade768da2bc06ef7d3fbd"
+    }
+  },
+  "packaged_rules_report": {
+    "path": ".runtime/carrier-sightlines-r342/packaged-rules/20261210T065306682244Z/report/index.json",
+    "bytes": 3042,
+    "sha256": "7b3c5bfb82f0658c883ee9021b8227d9a76a2a47543aadb8dee170c850c0dc64"
+  },
+  "regular_duel_report": {
+    "path": ".runtime/carrier-sightlines-r342/verify/20261210T064752970612Z/report/index.json",
+    "bytes": 6292,
+    "sha256": "3b6003c8069e0d3eb0929dfa3e8f079947ffd8896d66e03feb6f3080741efedb"
+  },
+  "package": {
+    "path": ".runtime/carrier-sightlines-r342/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "bytes": 333370368,
+    "sha256": "34b52410a4704648e0b92098406fd43463116706dc081fb915e9d5b57d6e3b64"
+  },
+  "container": {
+    "path": ".runtime/carrier-sightlines-r342/package/Windows/Aquila/Content/Paks/Aquila-Windows.ucas",
+    "bytes": 254806528,
+    "sha256": "7d9a662144b6c766c5d4bec82fa300d67b758c679a166d34e3a7b4f51f7dba80"
+  },
+  "package_log": {
+    "path": ".runtime/carrier-sightlines-r342/package.log",
+    "bytes": 73050,
+    "sha256": "ab7a9ffaddf6b9a10009a5b4e718fb13c5c85e845c2877f848b355c1fab3ff3e"
+  },
+  "ships": {
+    "glacier": {
+      "mount_index": 14,
+      "former_review_cannon_blocked": true,
+      "covered_frames": 25,
+      "first_firing_frame": 35,
+      "first_firing_seconds": 1.458,
+      "visible_muzzle_flash_on_first_shot": true,
+      "blocked_rounds": 0,
+      "blocked_flashes": 0,
+      "single_clear_outlet": "Partial deck cover Glacier | open mask 2 | used barrel 1",
+      "footage": {
+        "covered": {
+          "path": ".runtime/carrier-sightlines-r342/verify/20261210T064752970612Z/frames/clearance/glacier-000.png",
+          "bytes": 787350,
+          "sha256": "fa40e4a91e8284d9012c13682fa5cb6f37878767f85b06c15dd727303a8101a1"
+        },
+        "release": {
+          "path": ".runtime/carrier-sightlines-r342/verify/20261210T064752970612Z/frames/clearance/glacier-035.png",
+          "bytes": 819184,
+          "sha256": "5433e654d56a4d6c0a2e4f7bf14966333b4a23696e27b4ebdc1b3b0745393676"
+        }
+      },
+      "presentation_start_enemy_offset_metres": [
+        35000,
+        -12000,
+        -9000
+      ],
+      "ordinary_duel": {
+        "first_break_seconds": 7.3083,
+        "surviving_barrel_shots": 8,
+        "second_break_seconds": 12.1417,
+        "contact_control_warm_pixels": {
+          "quarter": 52462,
+          "side": 53227,
+          "above": 48035,
+          "behind-hull": 0,
+          "without-hull": 287
+        },
+        "damage_effect_pixels": {
+          "venting": {
+            "vent_pixels": 7888,
+            "flame_pixels": 604,
+            "hot_rim_pixels": 2660
+          },
+          "after": {
+            "vent_pixels": 10107,
+            "flame_pixels": 3,
+            "hot_rim_pixels": 2351
+          }
+        }
+      },
+      "cutaway_cases": 9,
+      "cutaway_report": {
+        "path": ".runtime/carrier-sightlines-r342/glacier/verify/20261210T065121339776Z/report/index.json",
+        "bytes": 5469,
+        "sha256": "c77d07ce31d2407a185ca99571b957cdc320432b0b514f0c59ea9a7fa412ae34"
+      },
+      "cutaway_power_pixels": {
+        "arc_pixels": 747,
+        "smoke_pixels": 3227
+      },
+      "caption": "The first muzzle flash comes 1.5 seconds into this replay."
+    },
+    "delta": {
+      "mount_index": 9,
+      "former_review_cannon_blocked": true,
+      "covered_frames": 25,
+      "first_firing_frame": 35,
+      "first_firing_seconds": 1.458,
+      "visible_muzzle_flash_on_first_shot": true,
+      "blocked_rounds": 0,
+      "blocked_flashes": 0,
+      "single_clear_outlet": "Partial deck cover Delta | open mask 1 | used barrel 0",
+      "footage": {
+        "covered": {
+          "path": ".runtime/carrier-sightlines-r342/verify/20261210T064752970612Z/frames/clearance/delta-000.png",
+          "bytes": 806661,
+          "sha256": "b00623be6cbcd2cc142d1dbeb586859a8bc9fe6e57d25e0f2a4827421567fbdc"
+        },
+        "release": {
+          "path": ".runtime/carrier-sightlines-r342/verify/20261210T064752970612Z/frames/clearance/delta-035.png",
+          "bytes": 816225,
+          "sha256": "397ae488028a9561f1549f6175b0f3621a390a922aa3cefde6c73828b1ffde86"
+        }
+      },
+      "presentation_start_enemy_offset_metres": [
+        35000,
+        12000,
+        3500
+      ],
+      "ordinary_duel": {
+        "first_break_seconds": 7.0667,
+        "surviving_barrel_shots": 8,
+        "second_break_seconds": 11.9,
+        "contact_control_warm_pixels": {
+          "quarter": 59882,
+          "side": 59980,
+          "above": 53633,
+          "behind-hull": 0,
+          "without-hull": 532
+        },
+        "damage_effect_pixels": {
+          "venting": {
+            "vent_pixels": 7248,
+            "flame_pixels": 653,
+            "hot_rim_pixels": 1845
+          },
+          "after": {
+            "vent_pixels": 9745,
+            "flame_pixels": 1,
+            "hot_rim_pixels": 1451
+          }
+        }
+      },
+      "cutaway_cases": 9,
+      "cutaway_report": {
+        "path": ".runtime/carrier-sightlines-r342/delta/verify/20261210T064922249482Z/report/index.json",
+        "bytes": 5469,
+        "sha256": "04984024929b90f12ffe2c5977b67926fd12901a58d796a6b732ced205914e3f"
+      },
+      "cutaway_power_pixels": {
+        "arc_pixels": 446,
+        "smoke_pixels": 3173
+      },
+      "caption": "The first muzzle flash comes 1.5 seconds into this replay."
+    }
+  },
+  "media": {
+    "glacier": {
+      "path": "Assets/ShipConcepts/carrier-sightlines-r342/windows/glacier-deck-clearance.mp4",
+      "bytes": 313805,
+      "sha256": "ad4845e74196f2eb0c70575e91ac900fb50e887b749d7972a69cd4e54eae4ebc",
+      "frames": 80,
+      "fps": 24
+    },
+    "delta": {
+      "path": "Assets/ShipConcepts/carrier-sightlines-r342/windows/delta-deck-clearance.mp4",
+      "bytes": 262891,
+      "sha256": "6e841c87b7139c71add3dad6a681ce6e3ed09678142f170ee43238f3de259059",
+      "frames": 80,
+      "fps": 24
+    }
+  },
+  "desktop_shortcut": "Aquila Turret Duel",
+  "journals": {
+    "unchanged": true,
+    "revision": 151681,
+    "parent": 151680,
+    "before": {
+      "path": ".runtime/carrier-sightlines-r342/verify/20261210T064752970612Z/journals-before.json",
+      "bytes": 759,
+      "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+    },
+    "after": {
+      "path": ".runtime/carrier-sightlines-r342/verify/20261210T064752970612Z/journals-after.json",
+      "bytes": 759,
+      "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+    },
+    "isolated_writes": 0
+  },
+  "paid_jobs": 0,
+  "manual_play": {
+    "report_round": 343,
+    "build_check": "Verified offscreen. Desktop shortcut updated. No player window launched.",
+    "launched_utc": "20261210T065618960329Z",
+    "checked_utc": "2026-12-10T06:57:15.6688562Z",
+    "window_count": 1,
+    "responding": true,
+    "opening_screen": "Ship fitting",
+    "initial_ship": "Delta Tree",
+    "start_button": "Watch turret duel",
+    "input_sent": false,
+    "window_receipt": ".runtime/carrier-sightlines-r342/play/20261210T065618960329Z/window-observed.json",
+    "launch_receipt": ".runtime/carrier-sightlines-r342/play/20261210T065618960329Z/launch.json",
+    "journals_at_startup": ".runtime/carrier-sightlines-r342/play/20261210T065618960329Z/journals-at-window-check.json",
+    "journals_matched_at_startup": true,
+    "revision": 151681,
+    "parent": 151680
+  }
+}

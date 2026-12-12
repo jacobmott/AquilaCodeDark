@@ -17,7 +17,6 @@ public:
     SLATE_END_ARGS()
 
     void Construct(const FArguments& Args) { OnDrag = Args._OnDrag; OnPick = Args._OnPick; OnZoom = Args._OnZoom; }
-    bool IsDragging() const { return bDragging; }
     virtual FReply OnMouseButtonDown(const FGeometry& Geometry, const FPointerEvent& Event) override;
     virtual FReply OnMouseButtonDoubleClick(const FGeometry& Geometry, const FPointerEvent& Event) override;
     virtual FReply OnMouseMove(const FGeometry& Geometry, const FPointerEvent& Event) override;

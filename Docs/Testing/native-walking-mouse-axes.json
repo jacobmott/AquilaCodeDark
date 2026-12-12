@@ -1,0 +1,69 @@
+{
+  "round": 308,
+  "local_date": "2026-12-08",
+  "feedback": {
+    "source": "Jake in chat",
+    "text": "Okay. Also, up go moving the mouse up moves the camera down. Moving the mouse down moves the camera up. That needs to be reversed. Where moving the mouse up moves the camera up, moving the mouse down moves the camera down."
+  },
+  "scope": "Third-person walking view. Reverse vertical mouse input relative to round 307. Keep its horizontal mouse direction, sensitivity and keyboard controls.",
+  "earlier_test": "Round 307 checked horizontal direction. This check covers both axes.",
+  "native_build": "Unreal Engine 5.8.4, Win64 Development. New native executable staged with the preceding verified cooked content.",
+  "binary_sha256": "d54761e982019346f6c530d4ba370197cfc9093b613d9f58026e6c48a0380ba7",
+  "previous_binary_sha256": "f6714fe0b09a2ec3d836c09b8d1ac598b0328703bd5eb5ba6e6aeaf543ecea69",
+  "matching_cooked_files": 5,
+  "packaged_test": {
+    "test": "Aquila.Boarding.WalkingOrbit.BothCarriers",
+    "run": ".runtime/walking-mouse-r308/verify-walking/20261208T061703118940Z",
+    "state": "Success",
+    "errors": 0,
+    "warnings": 0,
+    "frames": 8,
+    "input": "MouseX -12 then +12, followed by MouseY +12 then -12 through UE player input. Signed camera-manager yaw and pitch measured offscreen. No mouse events sent to the visible game."
+  },
+  "carriers": [
+    {
+      "name": "Delta Tree",
+      "left_degrees": -2.464,
+      "right_degrees": 2.464,
+      "up_degrees": 2.464,
+      "down_degrees": -2.464,
+      "equal_input_restores_view": true,
+      "pivot_and_facing_held": true,
+      "route_samples": 9661
+    },
+    {
+      "name": "Glacier Tongue",
+      "left_degrees": -2.464,
+      "right_degrees": 2.464,
+      "up_degrees": 2.464,
+      "down_degrees": -2.464,
+      "equal_input_restores_view": true,
+      "pivot_and_facing_held": true,
+      "route_samples": 9477
+    }
+  ],
+  "starting_carrier": "Delta Tree",
+  "live_window": {
+    "title": "Aquila - Hangar Walk",
+    "pid": 41500,
+    "checked_utc": "2026-12-08T06:18:25.0864947Z",
+    "path": ".runtime/walking-mouse-r308/play/20261208T061822226771Z",
+    "visible_window_count": 1,
+    "responding": true,
+    "injected_input": false
+  },
+  "journals": {
+    "both_matched": true,
+    "isolated_campaign_empty": true,
+    "sequence": 151681,
+    "parent": 151680
+  },
+  "owner_verdict": "Awaiting the player’s judgment on the corrected direction.",
+  "local_report": {
+    "round": 308,
+    "served_http": true,
+    "controls_verified": true,
+    "paseo_snapshot": true,
+    "paseo_detail": "Workspace browser snapshot showed round 308 and its vertical mouse question."
+  }
+}

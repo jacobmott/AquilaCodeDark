@@ -1,0 +1,15 @@
+{
+  "round": 317,
+  "local_date": "2026-12-08",
+  "channel": "chat",
+  "quote": "That looks good.",
+  "reviewed_round": 316,
+  "decision": "Keep the automatic turret deployment and retraction on Delta Tree and Glacier Tongue.",
+  "reviewed_evidence": "Docs/Testing/native-carrier-stowing-turrets.json",
+  "local_report": {
+    "round": 317,
+    "served_http": true,
+    "paseo_snapshot": true,
+    "both_viewer_links_http": 200
+  }
+}

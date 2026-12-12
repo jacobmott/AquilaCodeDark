@@ -1,0 +1,8 @@
+{
+  "source": "Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md",
+  "archive": "Docs/History/game-direction/20261208T001346Z.md",
+  "saved_at_utc": "2026-12-08T00:13:46.587934+00:00",
+  "bytes": 7626,
+  "sha256": "d0e713e9340cec9ce2c785ecbb4816ab4173cd082a820ca2ac0b576854b48282",
+  "reason": "Exact round 290 checkpoint before the player-controlled follow camera."
+}

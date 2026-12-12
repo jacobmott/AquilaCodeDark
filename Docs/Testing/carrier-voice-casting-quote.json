@@ -1,0 +1,81 @@
+{
+  "round": 362,
+  "checked_utc": "2026-12-11T00:56:10.961Z",
+  "provider": "ElevenLabs",
+  "unit": "elevenlabs_credits",
+  "scope": "Quote only. Two original designs, two selected-speaker readings and one take per current line per ship.",
+  "account": {
+    "read_only_methods": [
+      "GET"
+    ],
+    "subscription_http": 200,
+    "subscription_state": "active",
+    "free_voice_slots": 25,
+    "voice_name_searches": {
+      "Delta Tree": {
+        "http": 200,
+        "count": 0,
+        "more": false
+      },
+      "Glacier Tongue": {
+        "http": 200,
+        "count": 0,
+        "more": false
+      }
+    },
+    "model_listing": {
+      "http": 401,
+      "status": "missing_permissions"
+    }
+  },
+  "routes": {
+    "speech": "Content Automation scripts/voice-audition.mjs via its normal account configuration",
+    "shared_sound_effects": "Production Tools src/production_tools/generation/elevenlabs_sfx.py",
+    "voice_save": "Save selected generated_voice_id with POST /v1/text-to-voice and retain returned permanent voice_id.",
+    "dedicated_elevenlabs_mcp_in_session": false
+  },
+  "evidence": {
+    "dialogue_source": "native/Aquila/Source/Aquila/AquilaShipMind.cpp",
+    "dialogue_sha256": "af0c46fe67ec6f82e6a51e2b7be3c2f8921cfc533a73d0bd34913e22be442d57",
+    "speech_runner_sha256": "f0e48bf2da81f32af6a8c6d24003abb9bac07d12e7407c96d1c5d780c1939c21",
+    "local_drafts_and_stdout": ".runtime/ship-voices-r362",
+    "existing_game_samples_verified": 8,
+    "paid_requests_sent": 0,
+    "credits_authorized_at_quote": 0
+  },
+  "estimate": {
+    "ships": {
+      "delta": {
+        "game_lines": 19,
+        "directed_lines": 4,
+        "credits": {
+          "design": 139,
+          "reading": 41,
+          "game": 973
+        }
+      },
+      "glacier": {
+        "game_lines": 19,
+        "directed_lines": 4,
+        "credits": {
+          "design": 139,
+          "reading": 41,
+          "game": 1013
+        }
+      }
+    },
+    "design_calls": 2,
+    "expected_previews_per_call": 3,
+    "selected_voice_slots": 2,
+    "shared_new_line_takes": 2,
+    "game_line_takes": 38,
+    "design_credits": 278,
+    "full_credits": 2346,
+    "automatic_retries": 0,
+    "basis": "The shared runner parsed all six draft jobs. Its character-based quote includes the four directed game lines per ship. Actual provider charges require execution."
+  },
+  "sources": {
+    "design": "https://elevenlabs.io/docs/eleven-creative/voices/voice-design",
+    "credit_rate": "https://elevenlabs.io/pricing"
+  }
+}

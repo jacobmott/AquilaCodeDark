@@ -1,0 +1,9 @@
+{
+  "round": 384,
+  "local_date": "2026-12-11",
+  "channel": "chat",
+  "quote": "It looks good.",
+  "reviewed_round": 383,
+  "decision": "Jake accepted the sustained fighter swarms around the opposing carrier and the smoother turns in the reviewed duel.",
+  "reviewed_evidence": "Docs/Testing/native-carrier-fighter-swarm.json"
+}

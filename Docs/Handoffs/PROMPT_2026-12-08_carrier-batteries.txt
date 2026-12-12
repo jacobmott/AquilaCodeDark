@@ -1,0 +1,7 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Modular battleship turrets, round 312.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/). Last real inbox read: reports/game-direction/inbox/20261208T005146Z.json. Later direction came through chat.
+Jake required at least 60 swappable turrets on top of each battleship. Delta Tree’s two fixed bow turrets came off. Each finished ship carries 60 guns in 30 mirrored pairs. The new bow guns, deck spacing and shapes await Jake’s visual review. Both rotating models open from the report. The Windows tests use a disposable campaign. Keep the approved observer cameras, crew walk, clean finishes and internal hangars.
+Models, renders, Windows package and rounds 288–312 remain local. See Docs/Testing/native-carrier-batteries.json. No ordinary game launch this round. The regular Windows 172 expedition last ended in defeat, helm Hold, revision 151681, parent 151680. Preserve both journals. Recheck before any authorized game launch. Launch without injected input.
+Sheet, Tripo and session Git approvals are spent. D&B stays paused.
+Do not start any of this. Read, say where things stand, then wait.

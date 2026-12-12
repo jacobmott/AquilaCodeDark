@@ -1,0 +1,380 @@
+{
+  "round": 303,
+  "local_date": "2026-12-07",
+  "direction": "Jake saw the outside camera enter the carrier again while Peregrine departed. Round 302 only reopened the prior binary.",
+  "last_genuine_inbox": "reports/game-direction/inbox/20261208T005146Z.json",
+  "platform": "Unreal Engine 5.8.4, packaged Win64 Development",
+  "package": {
+    "path": ".runtime/carrier-camera-r303/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "cf1ec38f616dffa580e59d22cb5bbac401ae2fa7ef7164c2fae549eb122338dd",
+    "bytes": 333023744
+  },
+  "instrumented_previous": {
+    "path": ".runtime/carrier-camera-r303/baseline/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "a4a4f44c83cc3f68a5ccb49edec53a4045eddc64d564ce7da4aa1487b12414c9",
+    "bytes": 332999168
+  },
+  "previous_play_build": {
+    "path": ".runtime/carrier-orbit-stop-r301-final/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "93bcc337bbf894ad092939bd31b905ea7a3f20b40f2fd95542004ba88920aa6c",
+    "bytes": 332993536
+  },
+  "editor": {
+    "path": ".runtime/carrier-camera-r303/editor.log",
+    "sha256": "57ef7e2f44087f8c890dd9b387f41f66202955955215e30b33ff13b6d2680cb0",
+    "bytes": 2787
+  },
+  "windows": {
+    "path": ".runtime/carrier-camera-r303/package.log",
+    "sha256": "d9c6dbaff56c5da617e9316c06580536f44f6643b3dddf3e2442728762efc8cb",
+    "bytes": 31671
+  },
+  "reference_record": "Docs/Testing/native-lower-hangar.json",
+  "method": "Recorded the player camera manager on three automatic passenger trips per carrier. V, wheel, mouse, and C use the same input path as ordinary play. Two trips select the orbit at berth and one after departure. Turns cover level, vertical and diagonal paths. The first and second builds used the same trips. The offscreen regression additionally checks the eye, four near-plane corners, between-frame paths, and double-sided intersections with all triangles of the accepted exterior. A crossing count is the number of movement segments with at least one hit. Offshore means the shuttle origin was more than 80 m outside the sill at both samples.",
+  "boundary": "Closed 64 m cross sections enclose every accepted carrier mesh and the procedural fittings. The runtime adds 5 m of exterior camera clearance. Orbit, zoom and moving-focus travel all test the previous eye. The hangar remains usable from a fresh view of a parked shuttle. No eye-to-shuttle line-of-sight pull-in.",
+  "carriers": [
+    {
+      "name": "Delta Tree",
+      "earlier": {
+        "frames": 1815,
+        "trips": 3,
+        "visible_triangles": 358758,
+        "sections": 21,
+        "frames_turning_by_trip": [
+          654,
+          606,
+          283
+        ],
+        "exterior_flight_frames": 1068,
+        "eye_inside": 595,
+        "near_corners_inside": 2720,
+        "minimum_eye_clearance_m": -29.511004799999995,
+        "minimum_corner_clearance_m": -29.6312756212359,
+        "frame_paths": 1812,
+        "frame_paths_inside": 612,
+        "rendered_mesh_crossings": 40,
+        "crossings_with_shuttle_outside": 2,
+        "eye_inside_with_shuttle_outside": 439
+      },
+      "corrected": {
+        "frames": 1815,
+        "trips": 3,
+        "visible_triangles": 358758,
+        "sections": 21,
+        "frames_turning_by_trip": [
+          576,
+          590,
+          259
+        ],
+        "exterior_flight_frames": 1068,
+        "eye_inside": 0,
+        "near_corners_inside": 0,
+        "minimum_eye_clearance_m": 5.000129299999998,
+        "minimum_corner_clearance_m": 4.87628772625348,
+        "frame_paths": 1812,
+        "frame_paths_inside": 0,
+        "rendered_mesh_crossings": 0,
+        "crossings_with_shuttle_outside": 0,
+        "eye_inside_with_shuttle_outside": 0
+      },
+      "earlier_path": {
+        "path": ".runtime/carrier-camera-r303/baseline/verify-camera/20261208T050547878639Z/delta-passenger-orbit.csv",
+        "sha256": "aae8cfd6fd3864f1ea81b7b48f1c8b3acbd781985e060cb657548d46298059d4",
+        "bytes": 354306
+      },
+      "corrected_path": {
+        "path": ".runtime/carrier-camera-r303/verify-camera/20261208T051708040760Z/delta-passenger-orbit.csv",
+        "sha256": "fe7a5c8b52dfc03d3cff8ede2161ac782d3949cb95a5f24c7ed983c355872310",
+        "bytes": 355286
+      },
+      "at_contact": {
+        "samples": 105,
+        "turns": 60,
+        "radius_m": 423.985972,
+        "flight_m": 22.561541711693508,
+        "max_turn_radius_change_m": 3.999999989900971e-06,
+        "held_eye_motion_m": 0.0,
+        "first_reverse_deg": -3.0,
+        "wide_radius_m": 3000.000002,
+        "past_contact_deg": 45.0,
+        "eye_inside": 0,
+        "near_corners_inside": 0,
+        "between_turn_samples": 419,
+        "between_turn_inside": 0,
+        "between_wheel_samples": 1300,
+        "between_wheel_inside": 0
+      },
+      "views": {
+        "stop": {
+          "path": ".runtime/carrier-camera-r303/verify-camera/20261208T051708040760Z/frames/delta-rotation-stop.png",
+          "sha256": "e99ec807e6c947d762f2e0546f62094405651e5f8e61af35960713b37004eb67",
+          "bytes": 276936,
+          "report_file": "r303-delta-stop.png"
+        },
+        "wide": {
+          "path": ".runtime/carrier-camera-r303/verify-camera/20261208T051708040760Z/frames/delta-rotation-wide.png",
+          "sha256": "84960ee68dfaf4aef13f08c73fa0f415f12a6974e75960f22088955358b4e5aa",
+          "bytes": 134250,
+          "report_file": "r303-delta-wide.png"
+        }
+      }
+    },
+    {
+      "name": "Glacier Tongue",
+      "earlier": {
+        "frames": 1815,
+        "trips": 3,
+        "visible_triangles": 344048,
+        "sections": 21,
+        "frames_turning_by_trip": [
+          653,
+          606,
+          313
+        ],
+        "exterior_flight_frames": 1068,
+        "eye_inside": 575,
+        "near_corners_inside": 2300,
+        "minimum_eye_clearance_m": -31.957772799999987,
+        "minimum_corner_clearance_m": -31.960229087373193,
+        "frame_paths": 1812,
+        "frame_paths_inside": 592,
+        "rendered_mesh_crossings": 27,
+        "crossings_with_shuttle_outside": 3,
+        "eye_inside_with_shuttle_outside": 459
+      },
+      "corrected": {
+        "frames": 1815,
+        "trips": 3,
+        "visible_triangles": 344048,
+        "sections": 21,
+        "frames_turning_by_trip": [
+          565,
+          654,
+          280
+        ],
+        "exterior_flight_frames": 1068,
+        "eye_inside": 0,
+        "near_corners_inside": 0,
+        "minimum_eye_clearance_m": 5.002035461299101,
+        "minimum_corner_clearance_m": 4.883390591969686,
+        "frame_paths": 1812,
+        "frame_paths_inside": 0,
+        "rendered_mesh_crossings": 0,
+        "crossings_with_shuttle_outside": 0,
+        "eye_inside_with_shuttle_outside": 0
+      },
+      "earlier_path": {
+        "path": ".runtime/carrier-camera-r303/baseline/verify-camera/20261208T050547878639Z/glacier-passenger-orbit.csv",
+        "sha256": "db1720e63bf5f03eeae093809d599cc3f51776bed2c9aab580491346b69a42d1",
+        "bytes": 354771
+      },
+      "corrected_path": {
+        "path": ".runtime/carrier-camera-r303/verify-camera/20261208T051708040760Z/glacier-passenger-orbit.csv",
+        "sha256": "790ee31a92e8800cf5908930ec97d4d9c84b0ea8c420f7380eac56e17d114a6f",
+        "bytes": 356682
+      },
+      "at_contact": {
+        "samples": 101,
+        "turns": 56,
+        "radius_m": 423.985972,
+        "flight_m": 21.352654089286066,
+        "max_turn_radius_change_m": 2.999999992425728e-06,
+        "held_eye_motion_m": 0.0,
+        "first_reverse_deg": -3.0,
+        "wide_radius_m": 3000.000002,
+        "past_contact_deg": 45.0,
+        "eye_inside": 0,
+        "near_corners_inside": 0,
+        "between_turn_samples": 389,
+        "between_turn_inside": 0,
+        "between_wheel_samples": 1282,
+        "between_wheel_inside": 0
+      },
+      "views": {
+        "stop": {
+          "path": ".runtime/carrier-camera-r303/verify-camera/20261208T051708040760Z/frames/glacier-rotation-stop.png",
+          "sha256": "899aedc3019ae365e95fa1c1c2f0ff13e9d0b5ffbad1924235abb21da4beb6f5",
+          "bytes": 410839,
+          "report_file": "r303-glacier-stop.png"
+        },
+        "wide": {
+          "path": ".runtime/carrier-camera-r303/verify-camera/20261208T051708040760Z/frames/glacier-rotation-wide.png",
+          "sha256": "b595fccdfe40975f849da67a007be2d19c128ded38ff21884a1bde9e50d5461f",
+          "bytes": 134692,
+          "report_file": "r303-glacier-wide.png"
+        }
+      }
+    }
+  ],
+  "suites": {
+    "earlier": {
+      "report": {
+        "path": ".runtime/carrier-camera-r303/baseline/verify-camera/20261208T050547878639Z/report/index.json",
+        "sha256": "7821bcbd4c9fe800c5eb94df6098ef4d2ee8c51f6eed3bea353ecd0fc3f82d45",
+        "bytes": 22532
+      },
+      "state": "Success",
+      "images": 50,
+      "automation_errors": 0,
+      "warnings": [],
+      "motion_check": {
+        "path": ".runtime/carrier-camera-r303/baseline/verify-camera/20261208T050547878639Z/whole-carrier-checks.json",
+        "sha256": "bbed90d3b7ae72fa234db13107b908b634396e76424b8324b615d9972902429d",
+        "bytes": 1151
+      }
+    },
+    "full": {
+      "report": {
+        "path": ".runtime/carrier-camera-r303/verify-camera/20261208T051708040760Z/report/index.json",
+        "sha256": "24355932c5d9069f1df568fe6c23c7cddc7193b39a7511de744fb15a7dafcf0f",
+        "bytes": 22912
+      },
+      "state": "Success",
+      "images": 50,
+      "automation_errors": 0,
+      "warnings": [
+        "LogShaderLibrary: Spent 1.42 ms in a blocking wait for shader preload, NumRefs: 1, FramePreloadStarted: 9749, CurrentFrame: 9749"
+      ],
+      "motion_check": {
+        "path": ".runtime/carrier-camera-r303/verify-camera/20261208T051708040760Z/whole-carrier-checks.json",
+        "sha256": "1b3cd96a8d4b4e8a46a87319540dfa1a8abf62b6437d4db3fc356a47b10c020c",
+        "bytes": 1124
+      }
+    },
+    "upright": {
+      "report": {
+        "path": ".runtime/carrier-camera-r303/verify-camera-upright/20261208T051523602597Z/report/index.json",
+        "sha256": "faad8648f594a9fb699f7dfc33672623737b6db1655a268230dec98552dd2e2c",
+        "bytes": 21323
+      },
+      "state": "Success",
+      "images": 46,
+      "automation_errors": 0,
+      "warnings": []
+    },
+    "passenger": {
+      "report": {
+        "path": ".runtime/carrier-camera-r303/verify-passenger/20261208T051523602526Z/report/index.json",
+        "sha256": "7d900fb5131ab3be28a924350cdc50ea9e9b11bc3868451d081bd5bc18f20055",
+        "bytes": 4251
+      },
+      "state": "Success",
+      "images": 12,
+      "automation_errors": 0,
+      "warnings": []
+    },
+    "manual": {
+      "report": {
+        "path": ".runtime/carrier-camera-r303/verify-manual/20261208T051523605167Z/report/index.json",
+        "sha256": "abf290096ec7b4126565b093ce28546b77053f851fc6aece8e572ffe34362e4c",
+        "bytes": 5100
+      },
+      "state": "Success",
+      "images": 16,
+      "automation_errors": 0,
+      "warnings": []
+    }
+  },
+  "journals": {
+    "live_count": 151681,
+    "revision": 151681,
+    "parent": 151680,
+    "live_inventory": "1ac8f2ed95baab6e94035c163d63a423fb7ff197d0a8a9fda8d8baa6cb4eca6d",
+    "tip_sha256": "f52f3ea0d9bfa957aced3415d6ce677b495ef598fa7d1020f39c4414882e303b",
+    "desktop_files": 3,
+    "matched": true
+  },
+  "retry_image": {
+    "path": ".runtime/carrier-camera-r303/verified-retry.json",
+    "sha256": "8b7a7f3d04374e86b0ec0c002d5b1f86c61e35e86ff2a626070508350931a35b",
+    "bytes": 1574
+  },
+  "running_test_image": {
+    "path": ".runtime/carrier-camera-r303/verified-image.json",
+    "sha256": "f4fc73fc3120520adcd1196861da586cc32d2ef4cf094f1169ce104572e80a59",
+    "bytes": 5366
+  },
+  "source_files_matched": 73,
+  "unchanged_cooked_source_assets": 519,
+  "intermediate_checks": [
+    {
+      "run": ".runtime/carrier-camera-r303/verify-camera/20261208T050719049182Z",
+      "notes": [
+        "Expected 'Stored craft keep the upright orbit' to be true."
+      ]
+    },
+    {
+      "run": ".runtime/carrier-camera-r303/verify-camera/20261208T051210715295Z",
+      "notes": [
+        "Expected 'A clear eye stays at 3 km even with the real hangar ceiling between it and Peregrine' to be true."
+      ]
+    },
+    {
+      "run": ".runtime/carrier-camera-r303/verify-camera/20261208T051523278794Z",
+      "notes": [
+        "Expected 'Selected ship is visible away from screen center' to be true."
+      ]
+    }
+  ],
+  "static_pose_checks": {
+    "delta-berth": {
+      "samples": 648,
+      "request_inside": 158,
+      "eye_inside": 0,
+      "near_corners_inside": 0,
+      "side_wall_entries": 0
+    },
+    "delta-departure": {
+      "samples": 648,
+      "request_inside": 5,
+      "eye_inside": 0,
+      "near_corners_inside": 0,
+      "side_wall_entries": 0
+    },
+    "glacier-berth": {
+      "samples": 648,
+      "request_inside": 138,
+      "eye_inside": 0,
+      "near_corners_inside": 0,
+      "side_wall_entries": 0
+    },
+    "glacier-departure": {
+      "samples": 648,
+      "request_inside": 11,
+      "eye_inside": 0,
+      "near_corners_inside": 0,
+      "side_wall_entries": 0
+    }
+  },
+  "interactive": {
+    "ship": "DeltaTree",
+    "run": ".runtime/carrier-camera-r303/play/20261208T051608230954Z",
+    "title": "Aquila - Peregrine Orbit",
+    "pid": 46568,
+    "earlier_window_open": false,
+    "launch": {
+      "path": ".runtime/carrier-camera-r303/play/20261208T051608230954Z/launch.json",
+      "sha256": "240a1d4c7dd3b89db693928fd8193b12cb33a3cbbcadd0a202ac258abb30e59e",
+      "bytes": 174
+    },
+    "verified_window": {
+      "path": ".runtime/carrier-camera-r303/play/20261208T051608230954Z/window.json",
+      "sha256": "139dec3681add5d51197c23253ee89d4fcb188a87e5bd39645334db0b638c560",
+      "bytes": 898
+    },
+    "inventory": {
+      "path": ".runtime/carrier-camera-r303/play/20261208T051608230954Z/single-window.json",
+      "sha256": "96041dd567bde28a77ef98e23970423d84a0f5c8fbd79fbe4a106960a3e3d720",
+      "bytes": 299
+    },
+    "injected_input": false
+  },
+  "local_report": {
+    "round": 303,
+    "served_http": true,
+    "captures_matched": 2,
+    "controls_current": true,
+    "paseo_snapshot": false,
+    "paseo_status": "Existing report tab was listed. The browser host disconnected before the refresh and snapshot."
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "round": 339,
+  "verified_utc": "2026-12-10T00:11:24.651506+00:00",
+  "unreal": "5.8.4",
+  "package": {
+    "path": ".runtime/carrier-barrel-fracture-r339/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "bytes": 333337600,
+    "sha256": "75e18705d80d95bc038283b2bf9c076b1fbe480e54e269e987c047a8388ded61"
+  },
+  "container": {
+    "path": ".runtime/carrier-barrel-fracture-r339/package/Windows/Aquila/Content/Paks/Aquila-Windows.ucas",
+    "bytes": 254783936,
+    "sha256": "c2bd4f4ecb53efe16178d2b866411a7c6f80a9772aa51e200071e49cec56341e"
+  },
+  "package_log": {
+    "path": ".runtime/carrier-barrel-fracture-r339/package.log",
+    "bytes": 74795,
+    "sha256": "6ca4a1bd659dfefdc245d8fc81b1363255abcf4420bd8e30d37ab0c2cd5cd46b"
+  },
+  "runner": "scripts/ship-art-review/spatial_duel.py",
+  "desktop_shortcut": "Aquila Turret Duel",
+  "authoring": {
+    "tool": "Blender 5.3.0",
+    "generator": {
+      "path": "scripts/ship-art-review/turret_fracture_blender.py",
+      "bytes": 10006,
+      "sha256": "a9ea9f76b38927b33ed5d4c44cb3b19dd6bc6f9f5ebcfaf521274c2faff3afac"
+    },
+    "importer": {
+      "path": "scripts/ship-art-review/turret_fracture_import.py",
+      "bytes": 1606,
+      "sha256": "7ba81a5c463531c08a5952ceac59ed46bfa5039ea4e31fcd5ceedfaa234191eb"
+    },
+    "paid_jobs": 0
+  },
+  "scope": "The fitted twin barrels in the ordinary Windows duel and cutaway. Other weapon families retain their current art.",
+  "contact": "Both tip volumes disappear after fracture. The remainder still stops a crossing.",
+  "animation": "Three curved muzzle sections and two local painted chips move in the frame at contact and clear after 1.5 simulation seconds.",
+  "ships": {
+    "delta": {
+      "kit": {
+        "path": "Assets/ShipConcepts/carrier-barrel-fracture-r339/delta-tree/DeltaFracture.glb",
+        "bytes": 171096,
+        "sha256": "dd286052c53ff1918eeabaaa593a66dd300f0aef71dbce184c44d2a8f2e8b73d"
+      },
+      "fitted_source": {
+        "path": "Assets/ShipConcepts/turret-design-r333/delta-tree/studio/combat-parts.glb",
+        "bytes": 2284136,
+        "sha256": "9c782a00bd236fa568310add0b0bb67a216fda94eae8b96889f6d319289b52ac"
+      },
+      "fragments_per_break": {
+        "curved_tube_sections": 3,
+        "painted_sleeve_chips": 2
+      },
+      "first_hit_seconds": 7.5917,
+      "survivor_shots": 9,
+      "second_hit_seconds": 12.425,
+      "detail_movie_frames": [
+        16,
+        34,
+        73
+      ],
+      "captures": {
+        "before": [
+          {
+            "path": ".runtime/carrier-barrel-fracture-r339/verify/20261210T000614312543Z/frames/angles/delta-before-0.png",
+            "bytes": 852591,
+            "sha256": "700795506055dc47699467a732c5d8a45beca77e4138e7d848e71130f9b12299"
+          },
+          {
+            "path": ".runtime/carrier-barrel-fracture-r339/verify/20261210T000614312543Z/frames/angles/delta-before-1.png",
+            "bytes": 789241,
+            "sha256": "b0dbbc2695125bda56e162f0d070f4ddd0bacd974459454722df6e2050dedc40"
+          }
+        ],
+        "pieces": [
+          {
+            "path": ".runtime/carrier-barrel-fracture-r339/verify/20261210T000614312543Z/frames/angles/delta-pieces-0.png",
+            "bytes": 933589,
+            "sha256": "3e403a02bea197ec0e58da803607aa00ea37db35fd2b24f01fac68be1c6fe7e3"
+          },
+          {
+            "path": ".runtime/carrier-barrel-fracture-r339/verify/20261210T000614312543Z/frames/angles/delta-pieces-1.png",
+            "bytes": 891450,
+            "sha256": "f9eeca956be5556e107cbb30930f9c905c8df1e2013d1c4cbf14cbb64a360acc"
+          }
+        ],
+        "after": [
+          {
+            "path": ".runtime/carrier-barrel-fracture-r339/verify/20261210T000614312543Z/frames/angles/delta-after-0.png",
+            "bytes": 846812,
+            "sha256": "f575651d576be84dbbff1aad534329d8cfa753a7a96d010cdd9cb1bd590ce31b"
+          },
+          {
+            "path": ".runtime/carrier-barrel-fracture-r339/verify/20261210T000614312543Z/frames/angles/delta-after-1.png",
+            "bytes": 789659,
+            "sha256": "a890b03c4e4e1e3dfb920826e38806dc3a7be86ce48834f0076c94db5dd956c1"
+          }
+        ]
+      },
+      "clip": {
+        "path": "Assets/ShipConcepts/carrier-barrel-fracture-r339/windows/delta-duel.mp4",
+        "bytes": 1150753,
+        "sha256": "49d93e558e35d1400418c254b590769027844a721fbf0ae547a5cc818f827704",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "duration": "7.875000",
+        "nb_frames": "189"
+      },
+      "end_detail": {
+        "path": "Assets/ShipConcepts/carrier-barrel-fracture-r339/windows/delta-fractured-end.jpg",
+        "bytes": 112283,
+        "sha256": "0f46593fb2110d22d9f5ebe1b3d724c3b7aa3e1904343eac6686197fcf3e5d0c"
+      },
+      "cutaway_report": {
+        "path": ".runtime/carrier-barrel-fracture-r339/delta/verify/20261210T000712177423Z/report/index.json",
+        "bytes": 4195,
+        "sha256": "19614a632bb5fda993949c691b97fa4ccb984634bd7b14b1b0ef3d6253d2d881"
+      },
+      "cutaway_cases": 9
+    },
+    "glacier": {
+      "kit": {
+        "path": "Assets/ShipConcepts/carrier-barrel-fracture-r339/glacier-tongue/GlacierFracture.glb",
+        "bytes": 172760,
+        "sha256": "154ed4c5b05e58e5bcbb87fe24f8a7fd8c89f93cd6a88f3aaa11cd40fdea44a0"
+      },
+      "fitted_source": {
+        "path": "Assets/ShipConcepts/turret-design-r333/glacier-tongue/studio/combat-parts.glb",
+        "bytes": 1873112,
+        "sha256": "e871f968e4b3f9f1ee6ac3aa0c908a763248fab29423e43052d3ed8e1976d232"
+      },
+      "fragments_per_break": {
+        "curved_tube_sections": 3,
+        "painted_sleeve_chips": 2
+      },
+      "first_hit_seconds": 7.7,
+      "survivor_shots": 10,
+      "second_hit_seconds": 12.5333,
+      "detail_movie_frames": [
+        16,
+        34,
+        73
+      ],
+      "captures": {
+        "before": [
+          {
+            "path": ".runtime/carrier-barrel-fracture-r339/verify/20261210T000614312543Z/frames/angles/glacier-before-0.png",
+            "bytes": 888051,
+            "sha256": "d36b405d17b063da12c446f1fcf9bed669776d3dc601c997f32189f307e1b02c"
+          },
+          {
+            "path": ".runtime/carrier-barrel-fracture-r339/verify/20261210T000614312543Z/frames/angles/glacier-before-1.png",
+            "bytes": 688906,
+            "sha256": "4841b5880758025435a015b6269694256b03a22b87fa167453e69288256fbeb1"
+          }
+        ],
+        "pieces": [
+          {
+            "path": ".runtime/carrier-barrel-fracture-r339/verify/20261210T000614312543Z/frames/angles/glacier-pieces-0.png",
+            "bytes": 950313,
+            "sha256": "7b6e3852104a2b6d4ea5886305e9ac1ab1452c69f9c331a8227fac706af7330d"
+          },
+          {
+            "path": ".runtime/carrier-barrel-fracture-r339/verify/20261210T000614312543Z/frames/angles/glacier-pieces-1.png",
+            "bytes": 898323,
+            "sha256": "662cf148e6bb45e68b4d57d1740ccfd4d0869d614d19ba2796d7da4bc8595b59"
+          }
+        ],
+        "after": [
+          {
+            "path": ".runtime/carrier-barrel-fracture-r339/verify/20261210T000614312543Z/frames/angles/glacier-after-0.png",
+            "bytes": 881096,
+            "sha256": "caf6f19a364161d7fcfbcb4f7183d2578aea00486f6bad6ba1099f4aec9d65a8"
+          },
+          {
+            "path": ".runtime/carrier-barrel-fracture-r339/verify/20261210T000614312543Z/frames/angles/glacier-after-1.png",
+            "bytes": 689536,
+            "sha256": "d77b959e91dd7c7730aadc0b3d0d33979f94fa38180a01ab0ec7e5a4ef080a7e"
+          }
+        ]
+      },
+      "clip": {
+        "path": "Assets/ShipConcepts/carrier-barrel-fracture-r339/windows/glacier-duel.mp4",
+        "bytes": 998052,
+        "sha256": "e38c9c01036d734a7996aaa762f96a2625346da87fd804a7a4d40e452d3d0e99",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "duration": "7.875000",
+        "nb_frames": "189"
+      },
+      "end_detail": {
+        "path": "Assets/ShipConcepts/carrier-barrel-fracture-r339/windows/glacier-fractured-end.jpg",
+        "bytes": 89275,
+        "sha256": "715ecb59409d4538d3d2476cead02cef3bada437200e0479abb1261a2d9b92fe"
+      },
+      "cutaway_report": {
+        "path": ".runtime/carrier-barrel-fracture-r339/glacier/verify/20261210T000912018965Z/report/index.json",
+        "bytes": 4196,
+        "sha256": "895c25d8c94e15129a0bd39c746d396e04334867433fa204bdf63427e3a3ac83"
+      },
+      "cutaway_cases": 9
+    }
+  },
+  "comparison": {
+    "path": "Assets/ShipConcepts/carrier-barrel-fracture-r339/windows/barrel-fractures.jpg",
+    "bytes": 366708,
+    "sha256": "8d883236686829075030b66224b212d92d9ec49e6868dd99e45d833ed128b246"
+  },
+  "regular_duel": {
+    "path": ".runtime/carrier-barrel-fracture-r339/verify/20261210T000614312543Z/report/index.json",
+    "bytes": 4989,
+    "sha256": "a337e9a37c1fc59dc883aaf3f5979984f48889c8cdd669df0a275723065ab331"
+  },
+  "defended_impact_angles": {
+    "delta": {
+      "quarter": 61033,
+      "side": 62531,
+      "above": 51214,
+      "behind-hull": 0,
+      "without-hull": 509
+    },
+    "glacier": {
+      "quarter": 55766,
+      "side": 49304,
+      "above": 48051,
+      "behind-hull": 0,
+      "without-hull": 287
+    }
+  },
+  "editor_combat": {
+    "passed": 16,
+    "report": {
+      "path": ".runtime/carrier-barrel-fracture-r339/regressions/20261210T000630359530Z/report/index.json",
+      "bytes": 6750,
+      "sha256": "6a4e6481ae9339c94321044abb52f7979a79ec1545aa461e416bb339f65e0652"
+    }
+  },
+  "journals": {
+    "before": {
+      "path": ".runtime/carrier-barrel-fracture-r339/verify/20261210T000614312543Z/journals-before.json",
+      "bytes": 759,
+      "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+    },
+    "after": {
+      "path": ".runtime/carrier-barrel-fracture-r339/verify/20261210T000614312543Z/journals-after.json",
+      "bytes": 759,
+      "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+    },
+    "unchanged": true,
+    "revision": 151681,
+    "parent": 151680,
+    "isolated_writes": 0
+  },
+  "manual_play": {
+    "report_round": 340,
+    "launched_utc": "20261210T055213151147Z",
+    "checked_utc": "2026-12-10T05:53:01.1419470Z",
+    "window_count": 1,
+    "responding": true,
+    "opening_screen": "Ship fitting",
+    "initial_ship": "Delta Tree",
+    "start_button": "Watch turret duel",
+    "input_sent": false,
+    "window_receipt": ".runtime/carrier-barrel-fracture-r339/play/20261210T055213151147Z/window-observed.json",
+    "launch_receipt": ".runtime/carrier-barrel-fracture-r339/play/20261210T055213151147Z/launch.json",
+    "journals_at_startup": ".runtime/carrier-barrel-fracture-r339/play/20261210T055213151147Z/journals-at-window-check.json",
+    "journals_matched_at_startup": true,
+    "revision": 151681,
+    "parent": 151680,
+    "later_duel_started_utc": "2026.12.10-05.53.49:205"
+  }
+}

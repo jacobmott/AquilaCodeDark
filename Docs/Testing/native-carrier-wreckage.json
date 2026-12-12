@@ -1,0 +1,212 @@
+{
+  "round": 376,
+  "verified_utc": "2026-12-11T06:41:33.933059+00:00",
+  "scope": "Physical breakup for both carrier models. Seven painted hull sections survive until the encounter changes. Small scraps disperse, and each exposed edge burns down on its own clock.",
+  "models": {
+    "Delta": {
+      "source": ".runtime/native-carrier-prep/SM_DeltaReview.glb",
+      "source_sha256": "3027e01f358ac6a4e3af0d72ecc112746757592ef91a431074cdd3c685370c00",
+      "fractured": "Assets/ShipConcepts/carrier-wrecks/Delta/DeltaWreck.glb",
+      "sha256": "8c452b540e35bfc0721aade3256937051e3434c0876c678f9c18f136d7b7b155",
+      "sections": {
+        "PortDrive": {
+          "exterior_triangles": 56883,
+          "torn_triangles": 12049
+        },
+        "StarboardDrive": {
+          "exterior_triangles": 73971,
+          "torn_triangles": 12017
+        },
+        "AftHull": {
+          "exterior_triangles": 28687,
+          "torn_triangles": 15626
+        },
+        "Keel": {
+          "exterior_triangles": 44961,
+          "torn_triangles": 20673
+        },
+        "Bridge": {
+          "exterior_triangles": 126010,
+          "torn_triangles": 19513
+        },
+        "Foredeck": {
+          "exterior_triangles": 46805,
+          "torn_triangles": 10162
+        },
+        "Prow": {
+          "exterior_triangles": 33594,
+          "torn_triangles": 3892
+        }
+      }
+    },
+    "Glacier": {
+      "source": ".runtime/native-carrier-prep/SM_GlacierReview.glb",
+      "source_sha256": "07add9f14e8757a025b21b293a9ff85faad75f55ae1a786c3572dff1778dcac1",
+      "fractured": "Assets/ShipConcepts/carrier-wrecks/Glacier/GlacierWreck.glb",
+      "sha256": "d9d4788c2adeb56a9bbbcf772db73b4bd81cdb4e4fb7d4d7c651e2f951f3e30e",
+      "sections": {
+        "PortDrive": {
+          "exterior_triangles": 84826,
+          "torn_triangles": 15454
+        },
+        "StarboardDrive": {
+          "exterior_triangles": 162541,
+          "torn_triangles": 16618
+        },
+        "AftHull": {
+          "exterior_triangles": 36731,
+          "torn_triangles": 13902
+        },
+        "Keel": {
+          "exterior_triangles": 20279,
+          "torn_triangles": 8473
+        },
+        "Bridge": {
+          "exterior_triangles": 75543,
+          "torn_triangles": 10533
+        },
+        "Foredeck": {
+          "exterior_triangles": 27568,
+          "torn_triangles": 9370
+        },
+        "Prow": {
+          "exterior_triangles": 5003,
+          "torn_triangles": 3690
+        }
+      }
+    }
+  },
+  "clips": {
+    "delta": {
+      "video": ".runtime/carrier-wreck-r376/breakup/20261211T063902689405Z/delta-breakup.mp4",
+      "sha256": "3ad5ef5459ec60732770066f49f89c64048600f205e8a349501a4fdeb4ea726c",
+      "poster": ".runtime/carrier-wreck-r376/breakup/20261211T063902689405Z/delta-breakup.jpg",
+      "cast": ".runtime/carrier-wreck-r376/breakup/20261211T063902689405Z/frames/delta.wav",
+      "cooling": ".runtime/carrier-wreck-r376/breakup/20261211T063902689405Z/frames/delta-cooling.png",
+      "cold": ".runtime/carrier-wreck-r376/breakup/20261211T063902689405Z/frames/delta-cold.png",
+      "frames": 240,
+      "fps": 12,
+      "width": 1280,
+      "height": 720,
+      "seconds": 20,
+      "fatal": 0.67,
+      "voice": 0.75,
+      "voice_duration": 2.26,
+      "explosion": 6.67,
+      "peak_vents": 6,
+      "late_hull_hit": true,
+      "final_debris": true
+    },
+    "glacier": {
+      "video": ".runtime/carrier-wreck-r376/breakup/20261211T063902689405Z/glacier-breakup.mp4",
+      "sha256": "da5e3cb358f478f1e2912268ddccccf008bcf5de21fad3660dbabc504b8e9bf0",
+      "poster": ".runtime/carrier-wreck-r376/breakup/20261211T063902689405Z/glacier-breakup.jpg",
+      "cast": ".runtime/carrier-wreck-r376/breakup/20261211T063902689405Z/frames/glacier.wav",
+      "cooling": ".runtime/carrier-wreck-r376/breakup/20261211T063902689405Z/frames/glacier-cooling.png",
+      "cold": ".runtime/carrier-wreck-r376/breakup/20261211T063902689405Z/frames/glacier-cold.png",
+      "frames": 240,
+      "fps": 12,
+      "width": 1280,
+      "height": 720,
+      "seconds": 20,
+      "fatal": 0.58,
+      "voice": 0.67,
+      "voice_duration": 1.7,
+      "explosion": 6.58,
+      "peak_vents": 6,
+      "late_hull_hit": true,
+      "final_debris": true
+    }
+  },
+  "package": {
+    "path": ".runtime/carrier-wreck-r376/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "f4509c628c92cfc950a5987d9d336ecd28705c5e870d76b01f55da28ad1bed23"
+  },
+  "checks": {
+    "suite": {
+      "passed": 25,
+      "report": ".runtime/carrier-wreck-r376/suite/20261211T063250569268Z/report/index.json",
+      "journals": ".runtime/carrier-wreck-r376/suite/20261211T063250569268Z/journals-after.json"
+    },
+    "breakup": {
+      "passed": 1,
+      "report": ".runtime/carrier-wreck-r376/breakup/20261211T063902689405Z/report/index.json",
+      "journals": ".runtime/carrier-wreck-r376/breakup/20261211T063902689405Z/journals-after.json"
+    },
+    "windowscontacts": {
+      "passed": 1,
+      "report": ".runtime/carrier-wreck-r376/windowscontacts/20261211T063903719273Z/report/index.json",
+      "journals": ".runtime/carrier-wreck-r376/windowscontacts/20261211T063903719273Z/journals-after.json"
+    },
+    "fixed": {
+      "passed": 1,
+      "report": ".runtime/carrier-wreck-r376/fixed/20261211T063911914245Z/report/index.json",
+      "journals": ".runtime/carrier-wreck-r376/fixed/20261211T063911914245Z/journals-after.json"
+    },
+    "barrels": {
+      "passed": 1,
+      "report": ".runtime/carrier-wreck-r376/barrels/20261211T063920266572Z/report/index.json",
+      "journals": ".runtime/carrier-wreck-r376/barrels/20261211T063920266572Z/journals-after.json"
+    },
+    "passage": {
+      "passed": 1,
+      "report": ".runtime/carrier-wreck-r376/passage/20261211T063928850485Z/report/index.json",
+      "journals": ".runtime/carrier-wreck-r376/passage/20261211T063928850485Z/journals-after.json"
+    },
+    "talk": {
+      "passed": 1,
+      "report": ".runtime/carrier-wreck-r376/talk/20261211T064011916551Z/report/index.json",
+      "journals": ".runtime/carrier-wreck-r376/talk/20261211T064011916551Z/journals-after.json"
+    },
+    "tactics": {
+      "passed": 1,
+      "report": ".runtime/carrier-wreck-r376/tactics/20261211T063950695562Z/report/index.json",
+      "journals": ".runtime/carrier-wreck-r376/tactics/20261211T063950695562Z/journals-after.json"
+    }
+  },
+  "pace": {
+    "fatal": 139.03,
+    "blast": 145.07,
+    "without": 99.17
+  },
+  "geometry": [
+    "Carrier wreck | Delta | meshes 7 | burning vents 14 | first span 1056.2 | last span 2303.8",
+    "Carrier wreck | Glacier | meshes 7 | burning vents 14 | first span 1091.2 | last span 2355.2"
+  ],
+  "final_calls": [
+    "Carrier breakup | Delta | fatal 0.67 | voice 0.75 duration 2.26 | explosion 6.67 | vents 6 | late hit 1 | debris 1",
+    "Carrier breakup | Glacier | fatal 0.58 | voice 0.67 duration 1.70 | explosion 6.58 | vents 6 | late hit 1 | debris 1"
+  ],
+  "clip_method": "Twenty seconds of continuous Windows gameplay per carrier. A controlled hit triggers the final call. Only the test camera pulls back to keep the expanding wreck in frame. Stereo cast audio came from the playing component.",
+  "persistence": "Both ships keep seven moving sections at 34 and 65 seconds after the blast. Some edge fires remain at 34 seconds, none at 65. Pause, replay, coast, legacy reads and wreck save round trips were checked. The real expedition was not launched.",
+  "credits_used": 0,
+  "playtest": {
+    "opened_utc": "2026-12-11T06:41:32.9663203Z",
+    "pid": 48268,
+    "title": "Aquila (64-bit Development PCD3D_SM5) ",
+    "executable": ".runtime/carrier-wreck-r376/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "mode": "Simulator",
+    "launch": "Aquila Combat Simulator desktop shortcut",
+    "duel_started": true,
+    "visible_responsive_windows": 1,
+    "input_sent": false,
+    "report_url": "http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc",
+    "log": ".runtime/carrier-wreck-r376/simulator-player/User/Saved/Logs/Aquila.log"
+  },
+  "journals": {
+    "live_count": 151681,
+    "live_inventory": "1ac8f2ed95baab6e94035c163d63a423fb7ff197d0a8a9fda8d8baa6cb4eca6d",
+    "revision": 151681,
+    "parent": 151680,
+    "linked": true,
+    "tip_sha256": "f52f3ea0d9bfa957aced3415d6ce677b495ef598fa7d1020f39c4414882e303b",
+    "parent_sha256": "8dc85d4ba7e4d4adc0a19fd2e11c2d22a8ada62a42d7d6cdae5258490e9bf43f",
+    "phase": 6,
+    "helm": 0,
+    "desktop": {
+      "5369BBDE-4C9D-A499-0D35-51AFD0E018CA.json": "a1bb38ddd7e8948b47986afcb015173507c38ffa5873bcd79e8d934ea9d88086",
+      "8001696F-4678-2C18-B686-7FA40DEAA7D3.json": "039adf91378defa8403c722ffd2260b3d82351448a26c2314557e83d52fa872b",
+      "AC55FDEC-47AC-AEB5-78F6-8B998E45A5C3.json": "a9ba65631bc184c83269f33c41bd4e84562158e87e7b2bff0a40fbf8b06d16cc"
+    }
+  }
+}

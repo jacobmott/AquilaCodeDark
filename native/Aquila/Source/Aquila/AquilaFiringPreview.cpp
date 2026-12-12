@@ -28,6 +28,7 @@ void FAquilaFiringPreview::Restart()
     Fit.Sentinel.Rack.Emplace(); // The target has no regular battery.
     Range = FAquilaCampaign();
     Range.BeginDuel(Fit);
+    Range.bFixedRangeProp=true;
     Range.Order = EAquilaOrder::Hold;
     Range.EnemyPosition = Origin() + FVector(Distance,0,0);
     Range.DuelStats->Axis = (Range.EnemyPosition - Range.ShipPosition).GetSafeNormal();
@@ -39,6 +40,7 @@ void FAquilaFiringPreview::Restart()
     Range.EnemyHull = HullCapacity = 4. * Damage;
     TimeSinceResult = -1;
     ShieldBreakHold = 0;
+    PhasePassAge = 1.;
     bSentIncoming = false;
     ++Pass;
 }
@@ -46,6 +48,7 @@ void FAquilaFiringPreview::Restart()
 void FAquilaFiringPreview::Advance(double Seconds)
 {
     if (Seconds <= 0) return;
+    PhasePassAge += Seconds;
     DescriptionAge += Seconds;
     if (ShieldBreakHold > 0)
     {
@@ -60,7 +63,12 @@ void FAquilaFiringPreview::Advance(double Seconds)
         return !R.bEnemy && Remaining <= Range.ShieldRadius + 200 && Remaining > Range.HullRadius;
     });
     const double Before = Range.EnemyShield;
-    Range.Advance(Seconds * (bCrossing ? .40 : 1.));
+    FAquilaPhasePaths Paths;
+    Range.Advance(Seconds * (bCrossing ? .40 : 1.), &Paths);
+    // The range maps the projectile's remaining X distance onto the hull-shaped field, then onto the plate.
+    const double Surface = Range.ShieldRadius * AquilaHulls::DuelScale;
+    for (const auto& Pair : Paths)
+        if (Pair.Value.bTargetEnemy && Pair.Value.Start.X >= Surface && Pair.Value.End.X < Surface) PhasePassAge = 0.;
     if (Before > 0 && Range.EnemyShield == 0) ShieldBreakHold = .42;
     if (TimeSinceResult < 0 && (Range.DuelStats->Shots[0].Blocked || Range.EnemyHull < HullCapacity))
         TimeSinceResult = 0;

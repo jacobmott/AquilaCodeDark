@@ -1,0 +1,602 @@
+{
+  "round": 324,
+  "local_date": "2026-12-08",
+  "type": "Design review with existing game evidence",
+  "owner_chat": "Because I can just say right now it looks a little weird that all the bullets are going to one spot.",
+  "current": {
+    "shots": "Ship center from each actual firing mount. Kinetic cannon leads movement. Actual contacts can differ, and moving targets can be missed.",
+    "damage": "One shared shield pool, fitted shipwide armor and one shared hull pool. A recorded local contact locates the effect. There is no combat health state for an individual bank."
+  },
+  "source_files": [
+    {
+      "path": "native/Aquila/Source/Aquila/AquilaSimulation.cpp",
+      "sha256": "3165f9b6d59e524d3a257e3bc0bded6b9f79e306d886ce4726d04005120da160",
+      "bytes": 26850
+    },
+    {
+      "path": "native/Aquila/Source/Aquila/AquilaCombatVisuals.cpp",
+      "sha256": "325bf8887cb8ec240de21246c78b73192a42e8e5c9eb921c7a9a5b16c4ce0130",
+      "bytes": 20530
+    },
+    {
+      "path": "native/Aquila/Source/Aquila/AquilaGunRig.cpp",
+      "sha256": "c811e2a2d0d13b964a2b2c3b5a41d3af694b0c88918998dd529547081679efe4",
+      "bytes": 16301
+    }
+  ],
+  "verified_source": [
+    {
+      "file": "native/Aquila/Source/Aquila/AquilaSimulation.cpp",
+      "line": 361,
+      "fact": "target origin"
+    },
+    {
+      "file": "native/Aquila/Source/Aquila/AquilaSimulation.cpp",
+      "line": 399,
+      "fact": "shared intended aim"
+    },
+    {
+      "file": "native/Aquila/Source/Aquila/AquilaSimulation.cpp",
+      "line": 401,
+      "fact": "kinetic leads target movement"
+    },
+    {
+      "file": "native/Aquila/Source/Aquila/AquilaSimulation.cpp",
+      "line": 407,
+      "fact": "shot launched from the individual muzzle"
+    },
+    {
+      "file": "native/Aquila/Source/Aquila/AquilaSimulation.cpp",
+      "line": 518,
+      "fact": "nearest layer on a swept projectile"
+    },
+    {
+      "file": "native/Aquila/Source/Aquila/AquilaSimulation.cpp",
+      "line": 530,
+      "fact": "shared shield subtracts absorbed damage"
+    },
+    {
+      "file": "native/Aquila/Source/Aquila/AquilaSimulation.cpp",
+      "line": 540,
+      "fact": "shipwide armor uses the fitted material and round"
+    },
+    {
+      "file": "native/Aquila/Source/Aquila/AquilaSimulation.cpp",
+      "line": 541,
+      "fact": "armor can block all remaining damage"
+    },
+    {
+      "file": "native/Aquila/Source/Aquila/AquilaSimulation.cpp",
+      "line": 561,
+      "fact": "penetration subtracts from the single hull pool"
+    },
+    {
+      "file": "native/Aquila/Source/Aquila/AquilaSimulation.cpp",
+      "line": 575,
+      "fact": "local strike point retained"
+    },
+    {
+      "file": "native/Aquila/Source/Aquila/AquilaCombatVisuals.cpp",
+      "line": 316,
+      "fact": "impact fire can be shared by overlapping shield contacts"
+    },
+    {
+      "file": "native/Aquila/Source/Aquila/AquilaGunRig.cpp",
+      "line": 100,
+      "fact": "visible mounted turret tracking also points at the ship"
+    }
+  ],
+  "proposed": {
+    "general_fire": "Assign gun groups visible regions. Keep burst shots together with modest per-shot variation. Range and movement affect dispersion.",
+    "focused_fire": "Hold a group on an exposed gun bank. Use the struck surface and protection when resolving each projectile. Retarget when hidden, blocked or disabled.",
+    "first_consequence": "Penetrating damage to the selected bank silences only its guns. Return fire drops visibly. Other banks continue.",
+    "protection": "Keep the shared shield and true zero damage on a blocked shot. No local shield or armor erosion assumed.",
+    "observer": "Automatic for both ships. Aiming and the outcome belong to the simulation."
+  },
+  "open_question": {
+    "id": "aquila-direction-r324-gun-bank",
+    "choices": [
+      "bank",
+      "spread"
+    ],
+    "recommendation": "bank",
+    "selected": null
+  },
+  "current_windows_volley": {
+    "path": "Assets/ShipConcepts/carrier-impacts-r323/normal-speed/r323-full-volley.mp4",
+    "sha256": "6ddb316d986b2f76b2f685d033dd2c668be688b633e83c1d3eeb59365c6439cf",
+    "bytes": 1875192
+  },
+  "diagram": {
+    "sketch": {
+      "path": "Assets/ShipConcepts/carrier-targeting-r324/carrier-targeting-sketch.png",
+      "sha256": "beb8b7041ca3dbb37416fa7f88d905c8121dc80ed4bf4bc73ce3e2a367acbc6f",
+      "bytes": 284789
+    },
+    "inputs": [
+      {
+        "path": "Docs/Plans/ShipHulls/carrier-flush-mounts.json",
+        "sha256": "6f910317bc15a061be1682b4a99092b58368026ab642687a389435d3d41626dc",
+        "bytes": 81007
+      },
+      {
+        "path": "Assets/ShipConcepts/carrier-stow-r316/delta-tree/deck.glb",
+        "sha256": "a1153ae8da6a6c355f3e7d5625827c6c9de2ff4ced498a49e7bef801e261af35",
+        "bytes": 40177984
+      },
+      {
+        "path": "Assets/ShipConcepts/carrier-stow-r316/glacier-tongue/deck.glb",
+        "sha256": "e44b2b0708f3e774123e36fee44e27ac2443d5e691ee875812635d6a6bc6bb6d",
+        "bytes": 64675900
+      }
+    ],
+    "method": "Overhead projection of the reviewed deck triangles and all 60 measured mounts per carrier. Three sample regions share the broad pattern. A group of three adjacent fitted guns anchors the focused pattern. Points are illustrative aim points, not measured hits or implemented damage thresholds.",
+    "seed": 324,
+    "examples": {
+      "Delta": {
+        "bank": [
+          "Gun31",
+          "Gun08",
+          "Gun19"
+        ],
+        "general_centers": [
+          [
+            -150,
+            60
+          ],
+          [
+            116,
+            98
+          ],
+          [
+            355,
+            76
+          ]
+        ],
+        "focus_center": [
+          345.6666666666667,
+          70.33333333333333
+        ],
+        "general_points": [
+          [
+            -256.15,
+            121.25
+          ],
+          [
+            155.36,
+            75.82
+          ],
+          [
+            251.49,
+            137.25
+          ],
+          [
+            -108.92,
+            73.33
+          ],
+          [
+            240.25,
+            43.11
+          ],
+          [
+            361.37,
+            99.74
+          ],
+          [
+            -25.75,
+            76.94
+          ],
+          [
+            54.7,
+            80.34
+          ],
+          [
+            455.14,
+            118.32
+          ],
+          [
+            -43.31,
+            79.87
+          ],
+          [
+            240.25,
+            47.76
+          ],
+          [
+            392.97,
+            107.51
+          ],
+          [
+            -274.25,
+            95.5
+          ],
+          [
+            23.21,
+            129.23
+          ],
+          [
+            263.6,
+            47.43
+          ],
+          [
+            -119.61,
+            85.15
+          ],
+          [
+            211.3,
+            96.4
+          ],
+          [
+            462.03,
+            64.3
+          ],
+          [
+            -204.33,
+            68.1
+          ],
+          [
+            146.43,
+            70.44
+          ],
+          [
+            399.59,
+            58.06
+          ],
+          [
+            -209.15,
+            0.81
+          ],
+          [
+            125.1,
+            84.4
+          ],
+          [
+            257.81,
+            66.92
+          ]
+        ],
+        "focused_points": [
+          [
+            290.35,
+            108.83
+          ],
+          [
+            366.18,
+            56.39
+          ],
+          [
+            291.73,
+            108.83
+          ],
+          [
+            367.07,
+            78.71
+          ],
+          [
+            410.42,
+            35.83
+          ],
+          [
+            348.99,
+            85.26
+          ],
+          [
+            410.42,
+            80.98
+          ],
+          [
+            313.72,
+            59.23
+          ],
+          [
+            397.85,
+            96.93
+          ],
+          [
+            401.26,
+            82.83
+          ],
+          [
+            410.42,
+            38.75
+          ],
+          [
+            365.45,
+            90.14
+          ],
+          [
+            280.92,
+            92.65
+          ],
+          [
+            297.31,
+            89.96
+          ],
+          [
+            298.04,
+            52.38
+          ],
+          [
+            361.5,
+            86.14
+          ],
+          [
+            395.33,
+            69.33
+          ],
+          [
+            401.44,
+            62.98
+          ],
+          [
+            317.36,
+            75.42
+          ],
+          [
+            361.52,
+            53.01
+          ],
+          [
+            368.9,
+            59.06
+          ],
+          [
+            314.84,
+            33.13
+          ],
+          [
+            350.41,
+            61.79
+          ],
+          [
+            295.02,
+            64.62
+          ]
+        ]
+      },
+      "Glacier": {
+        "bank": [
+          "Gun32",
+          "Gun37",
+          "Gun17"
+        ],
+        "general_centers": [
+          [
+            -260,
+            62
+          ],
+          [
+            -40,
+            72
+          ],
+          [
+            238,
+            45
+          ]
+        ],
+        "focus_center": [
+          220.0,
+          55.0
+        ],
+        "general_points": [
+          [
+            -366.15,
+            123.25
+          ],
+          [
+            -0.64,
+            49.82
+          ],
+          [
+            134.49,
+            106.25
+          ],
+          [
+            -218.92,
+            75.33
+          ],
+          [
+            84.25,
+            17.11
+          ],
+          [
+            244.37,
+            68.74
+          ],
+          [
+            -135.75,
+            78.94
+          ],
+          [
+            -101.3,
+            54.34
+          ],
+          [
+            338.14,
+            87.32
+          ],
+          [
+            -153.31,
+            81.87
+          ],
+          [
+            84.25,
+            21.76
+          ],
+          [
+            275.97,
+            76.51
+          ],
+          [
+            -384.25,
+            97.5
+          ],
+          [
+            -132.79,
+            103.23
+          ],
+          [
+            146.6,
+            16.43
+          ],
+          [
+            -229.61,
+            87.15
+          ],
+          [
+            55.3,
+            70.4
+          ],
+          [
+            345.03,
+            33.3
+          ],
+          [
+            -314.33,
+            70.1
+          ],
+          [
+            -9.57,
+            44.44
+          ],
+          [
+            282.59,
+            27.06
+          ],
+          [
+            -319.15,
+            2.81
+          ],
+          [
+            -30.9,
+            58.4
+          ],
+          [
+            140.81,
+            35.92
+          ]
+        ],
+        "focused_points": [
+          [
+            164.68,
+            93.5
+          ],
+          [
+            240.51,
+            41.06
+          ],
+          [
+            166.06,
+            93.5
+          ],
+          [
+            241.41,
+            63.38
+          ],
+          [
+            284.75,
+            20.5
+          ],
+          [
+            223.32,
+            69.92
+          ],
+          [
+            284.75,
+            65.65
+          ],
+          [
+            188.05,
+            43.9
+          ],
+          [
+            272.19,
+            81.6
+          ],
+          [
+            275.6,
+            67.49
+          ],
+          [
+            284.75,
+            23.42
+          ],
+          [
+            239.79,
+            74.81
+          ],
+          [
+            155.25,
+            77.31
+          ],
+          [
+            171.64,
+            74.63
+          ],
+          [
+            172.37,
+            37.04
+          ],
+          [
+            235.84,
+            70.81
+          ],
+          [
+            269.67,
+            53.99
+          ],
+          [
+            275.78,
+            47.64
+          ],
+          [
+            191.69,
+            60.09
+          ],
+          [
+            235.86,
+            37.67
+          ],
+          [
+            243.24,
+            43.73
+          ],
+          [
+            189.18,
+            17.79
+          ],
+          [
+            224.74,
+            46.45
+          ],
+          [
+            169.35,
+            49.29
+          ]
+        ]
+      }
+    }
+  },
+  "ledger": "Assets/ShipConcepts/carrier-targeting-r324/targeting-sketch.ledger-record.json",
+  "authority": "Design discussion. This local sketch is illustrative. No new game run, gameplay change, spend or publication. No selected damage rules.",
+  "knowledge_search": "The permitted exact-phrase search for subsystem targeting returned no records. Current behavior comes from the local game.",
+  "verification": {
+    "source_checks": 12,
+    "local_http": "Both served asset hashes match the retained files.",
+    "workspace_browser": {
+      "round": 324,
+      "question_visible": true,
+      "choices_visible": true,
+      "sketch_size": [
+        1460,
+        656
+      ],
+      "existing_video_size": [
+        1440,
+        810
+      ],
+      "existing_video_ready": 4
+    },
+    "startup": "Current checkpoint links resolve. The existing ship-hull index still points to the missing Downloads concept guide."
+  }
+}

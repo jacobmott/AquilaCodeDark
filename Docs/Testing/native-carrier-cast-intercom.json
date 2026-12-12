@@ -1,0 +1,145 @@
+{
+  "round": 372,
+  "verified_utc": "2026-12-11T04:43:27.715147+00:00",
+  "scope": "Windows simulator and the shared intercom playback used by Match. Only the simulator was launched.",
+  "casting": "Docs/Testing/carrier-voice-recordings.json",
+  "recordings_by_ship": {
+    "delta": 19,
+    "glacier": 19
+  },
+  "shared_captions_with_distinct_takes": 10,
+  "imported_format": "Stereo 44,100 Hz, signed PCM16 from the checked PCM24 masters. Local sample precision conversion only.",
+  "package": {
+    "executable": ".runtime/carrier-cast-intercom-r372/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "3e2247831c2b395a2116a8245dfb8c34f935cb0ba7b21e6114c5992905e033d6",
+    "archive_listing": ".runtime/carrier-cast-intercom-r372/packaged-voices.log",
+    "recording_members": 38
+  },
+  "checks": {
+    "suite": {
+      "passed": 20,
+      "report": ".runtime/carrier-cast-intercom-r372/suite/20261211T043937061370Z/report/index.json",
+      "journals_before": ".runtime/carrier-cast-intercom-r372/suite/20261211T043937061370Z/journals-before.json",
+      "journals_after": ".runtime/carrier-cast-intercom-r372/suite/20261211T043937061370Z/journals-after.json"
+    },
+    "intercom": {
+      "passed": 1,
+      "report": ".runtime/carrier-cast-intercom-r372/intercom/20261211T043937143045Z/report/index.json",
+      "journals_before": ".runtime/carrier-cast-intercom-r372/intercom/20261211T043937143045Z/journals-before.json",
+      "journals_after": ".runtime/carrier-cast-intercom-r372/intercom/20261211T043937143045Z/journals-after.json"
+    },
+    "fixed": {
+      "passed": 1,
+      "report": ".runtime/carrier-cast-intercom-r372/fixed/20261211T043937060812Z/report/index.json",
+      "journals_before": ".runtime/carrier-cast-intercom-r372/fixed/20261211T043937060812Z/journals-before.json",
+      "journals_after": ".runtime/carrier-cast-intercom-r372/fixed/20261211T043937060812Z/journals-after.json"
+    },
+    "barrels": {
+      "passed": 1,
+      "report": ".runtime/carrier-cast-intercom-r372/barrels/20261211T043946226657Z/report/index.json",
+      "journals_before": ".runtime/carrier-cast-intercom-r372/barrels/20261211T043946226657Z/journals-before.json",
+      "journals_after": ".runtime/carrier-cast-intercom-r372/barrels/20261211T043946226657Z/journals-after.json"
+    }
+  },
+  "captures": {
+    "delta-outside": {
+      "caption": "Captain, I'm scared. I don't know how much more of this I can take.",
+      "seconds": 5.505,
+      "pcm_sha256": "d75592ccb4a45c51148ca92f8d84c2610267c7155703ea7249e999ba2e818148",
+      "wav": ".runtime/carrier-cast-intercom-r372/intercom/20261211T043937143045Z/frames/delta-outside.wav"
+    },
+    "delta-bridge": {
+      "caption": "Thank you. I'm still scared, but I can hear you.",
+      "seconds": 4.624,
+      "pcm_sha256": "57c7e4e7365c04f48a8ca058257a87c5f603f0b6e5b97ddb9f361c343007aab1",
+      "wav": ".runtime/carrier-cast-intercom-r372/intercom/20261211T043937143045Z/frames/delta-bridge.wav"
+    },
+    "delta-core": {
+      "caption": "They hit my hull there. I turned the damaged side away.",
+      "seconds": 4.227,
+      "pcm_sha256": "6fa0b79804d506f407a88b6841e57e15ba26f6f2752037593564ac860844b13a",
+      "wav": ".runtime/carrier-cast-intercom-r372/intercom/20261211T043937143045Z/frames/delta-core.wav"
+    },
+    "glacier-ahead": {
+      "caption": "They're losing ground. I think we can bring everyone home.",
+      "seconds": 4.217,
+      "pcm_sha256": "4378a30030dcab232c52977390d96c1ce9c03d1182470ec457f2439b23549a4c",
+      "wav": ".runtime/carrier-cast-intercom-r372/intercom/20261211T043937143045Z/frames/glacier-ahead.wav"
+    },
+    "glacier-outside": {
+      "caption": "My hull is failing. You still have my attention, Captain.",
+      "seconds": 4.773,
+      "pcm_sha256": "5b1ad453ce976c9eb0596ff71f81ba1c748a805c98d54f04f2bebedba9c09ca5",
+      "wav": ".runtime/carrier-cast-intercom-r372/intercom/20261211T043937143045Z/frames/glacier-outside.wav"
+    },
+    "glacier-bridge": {
+      "caption": "I hear you. It helps to have someone here.",
+      "seconds": 3.497,
+      "pcm_sha256": "14fd38da796d0a3207767fb89e64c78f41c6e7a585332edf2ee431206dcc91ca",
+      "wav": ".runtime/carrier-cast-intercom-r372/intercom/20261211T043937143045Z/frames/glacier-bridge.wav"
+    },
+    "glacier-core": {
+      "caption": "They hit my hull there. I turned the damaged side away.",
+      "seconds": 4.217,
+      "pcm_sha256": "c352e9b8a3f870ae4056f0e0f619c2873f67d64cabc97d14c138e4d60c00a902",
+      "wav": ".runtime/carrier-cast-intercom-r372/intercom/20261211T043937143045Z/frames/glacier-core.wav"
+    },
+    "delta-ahead": {
+      "caption": "Did you see that? We're getting the better of them!",
+      "seconds": 3.666,
+      "pcm_sha256": "b6ea29d36b3e1ecd107815e0574ea2bbab397ce5d87a30007b0bd83e0eea5e76",
+      "wav": ".runtime/carrier-cast-intercom-r372/intercom/20261211T043937143045Z/frames/delta-ahead.wav"
+    }
+  },
+  "fallback": "Unrecorded intercom | 2.20 s | 1 channels",
+  "verification": "All 38 lines resolved by ship and caption inside the package and matched cast PCM hashes. Eight gameplay samples matched the expected audio byte for byte. The playing component and selected audio hardware were checked. Automated captures used zero application volume.",
+  "control_checks": [
+    "Switch away from a pending line",
+    "Mute cancels audio and preserves captions",
+    "Both bridges and AI cores retain the tuned voice",
+    "Both recorded responses to the same helm caption have different audio",
+    "Duel emits battle calls without a prompt"
+  ],
+  "controls": {
+    "I": "Open intercom",
+    "1": "Ask how the tuned ship feels",
+    "J": "Switch ship from exterior with intercom open",
+    "M": "Mute speech",
+    "Replay duel": "Restart the unsaved fight"
+  },
+  "save_state": {
+    "revision": 151681,
+    "parent": 151680,
+    "protected_journals_matched": true
+  },
+  "limits": "No first-contact or shuttle test reading plays as a game event. No physical-speaker listening or ordinary expedition launch in QA.",
+  "new_provider_requests": 0,
+  "new_credits": 0,
+  "original_pass_spent": 4014,
+  "desktop_shortcuts": [
+    {
+      "name": "Aquila Combat Simulator",
+      "receipt": ".runtime/carrier-cast-intercom-r372/simulator-shortcut.json"
+    },
+    {
+      "name": "Aquila Turret Power Test",
+      "receipt": ".runtime/carrier-cast-intercom-r372/power-shortcut.json"
+    },
+    {
+      "name": "Aquila Turret Duel",
+      "receipt": ".runtime/carrier-cast-intercom-r372/shortcut.json"
+    }
+  ],
+  "interactive_launch": {
+    "opened_utc": "2026-12-11T04:43:03.5707112Z",
+    "pid": 7724,
+    "visible_responsive_windows": 1,
+    "title": "Aquila (64-bit Development PCD3D_SM5) ",
+    "launch": "Aquila Combat Simulator desktop shortcut",
+    "mode": "Simulator",
+    "duel_started": true,
+    "audio_hardware": "Speakers (RODECaster Pro II Main Stereo)",
+    "input_sent": false,
+    "log": ".runtime/carrier-cast-intercom-r372/simulator-player/User/Saved/Logs/Aquila.log"
+  }
+}

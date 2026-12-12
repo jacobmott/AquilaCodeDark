@@ -1,0 +1,8 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Automatic crew walking accepted, round 310.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/). Last real inbox read: reports/game-direction/inbox/20261208T005146Z.json. Later direction came through chat.
+Jake confirmed the automatic crew walk in chat: “Yep, that works.” Keep manual character controls optional. The first assignment walks from Peregrine’s ramp or the normal deck exit through the crew airlock to Delta Tree’s branch junction or Glacier Tongue’s lift lobby. The character takes station there. Both automatic routes passed. See Docs/Testing/native-automatic-crew-walk.json and Docs/Testing/native-automatic-crew-walk-feedback.json.
+Aquila - Hangar Walk opened on Delta Tree without injected input and closed normally. Mouse or arrows orbit. Wheel zooms. G detaches. P toggles first and third person. R replays the walk. N switches carriers. M permits manual walking and returns control to the character. This playtest is complete.
+Keep Peregrine’s accepted exterior orbit, three-kilometre zoom and hull clearance. Glacier 269 and Delta 270 remain accepted. Windows 172 last ended in defeat, helm Hold, revision 151681, parent 151680. Preserve both journals and recheck before any authorized expedition launch.
+Rounds 288 through 310 remain local. Git, sheet and Tripo approvals are spent. D&B stays paused.
+Do not start any of this. Read, say where things stand, then wait.

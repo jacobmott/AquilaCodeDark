@@ -1,0 +1,120 @@
+{
+  "round": 336,
+  "tested_utc": "20261209T092205497840Z",
+  "unreal": "5.8.4",
+  "runner": "scripts/ship-art-review/spatial_duel.py",
+  "desktop_shortcut": "Aquila Turret Duel",
+  "play": "Choose Delta Tree or Glacier Tongue in Ship fitting, then Watch turret duel.",
+  "package": {
+    "path": ".runtime/carrier-spatial-duel-r336/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "bytes": 333318656,
+    "sha256": "08551cd7401eb74c5ab0ddeded27e29f60168bb55140a71eb63ee26c951bdb3a"
+  },
+  "package_log": {
+    "path": ".runtime/carrier-spatial-duel-r336/package.log",
+    "bytes": 70583,
+    "sha256": "29ce3b1325adb7b67a43bc732be2196f4d79b49f42aa7be310a97ddefa528f3b"
+  },
+  "ordinary_duel": {
+    "scope": "One fitted twin on each carrier, automatically selected from the installed guns. Both exposed barrels use their fitted collision triangles and the rendered pose. Shipwide defenses and hull still govern other damage.",
+    "setup": "The observer preset fits a twin opposite a phase cannon in the standard simulator. Both ships hold position. The opposing gun starts above the deck. No placed projectile, marked hit or trial-specific damage callback drives either recorded duel.",
+    "tested": "Both disabling hits in each film are traced to normal rounds observed in flight. The surviving barrel fired between hits. The damaged meshes remained bent, their muzzle flashes stayed dark, and the impact flash used the reported contact position.",
+    "controls": [
+      "Unmodified first flight reproduced the same barrel contact.",
+      "A standard round on the same path spent shield charge without disabling a barrel.",
+      "Reinforced plating stopped a phase round.",
+      "A deflected shot missed. A line between the barrels selected neither barrel.",
+      "Opposite close paths reached the two barrel meshes independently.",
+      "The carrier hull blocked an approach from below. A stowed twin was covered.",
+      "Removing the fitting during flight prevented barrel damage. Changing ammunition retained damage. Replacing the gun cleared it.",
+      "A fresh ordinary duel restored both barrels. Close zoom moved in and returned to its starting point."
+    ],
+    "limits": "Power, loaders, ammunition and ignition remain in the isolated cutaway. Other mount types retain shipwide damage. The clips are automated Windows captures. Jake has not reviewed these duels. The expedition stayed closed."
+  },
+  "ships": {
+    "delta": {
+      "first_hit_seconds": 7.5917,
+      "survivor_shots": 9,
+      "second_barrel_hit_seconds": 12.425,
+      "separation_in_simulation_metres": 50.78,
+      "incoming_flights_seen": 10,
+      "seconds_silent_checked": 2,
+      "clip": {
+        "path": "Assets/ShipConcepts/carrier-spatial-duel-r336/windows/delta-duel.mp4",
+        "bytes": 1958564,
+        "sha256": "c9fdeb262cf301dfb00f60b1f5eb4f283fed3b5d056eee75af8a523e48ae5d82",
+        "frames": 189,
+        "seconds": 7.875,
+        "width": 1280,
+        "height": 720,
+        "fps": 24
+      }
+    },
+    "glacier": {
+      "first_hit_seconds": 7.7,
+      "survivor_shots": 10,
+      "second_barrel_hit_seconds": 12.5333,
+      "separation_in_simulation_metres": 28.79,
+      "incoming_flights_seen": 10,
+      "seconds_silent_checked": 2,
+      "clip": {
+        "path": "Assets/ShipConcepts/carrier-spatial-duel-r336/windows/glacier-duel.mp4",
+        "bytes": 1805264,
+        "sha256": "2338606e705cc28362b7989b1e64a028aeeff1afd40bf7223c0807fe9793aa2f",
+        "frames": 189,
+        "seconds": 7.875,
+        "width": 1280,
+        "height": 720,
+        "fps": 24
+      }
+    }
+  },
+  "automation": {
+    "packaged": {
+      "path": ".runtime/carrier-spatial-duel-r336/verify/20261209T092205497840Z/report/index.json",
+      "bytes": 1839,
+      "sha256": "3bc7b8f7963063a277c2a641cdd55c5fbac690363601a444c28850c151aed29b",
+      "test": "Aquila.Input.SpatialTurretDuel.BothShips",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0
+    },
+    "editor_combat": {
+      "path": ".runtime/carrier-spatial-duel-r336/regressions/20261209T092210461494Z/report/index.json",
+      "bytes": 6754,
+      "sha256": "ce7319a4ede6eb16b4e00435f124d260f33dfa2bdaac687bed3c36ee4c7eef62",
+      "passed": 16,
+      "warnings": 0,
+      "failures": 0
+    },
+    "stock_fleet": {
+      "path": ".runtime/carrier-spatial-duel-r336/fleet/20261209T092304626293Z/report/index.json",
+      "bytes": 1437,
+      "sha256": "cc823ac69781bda852fc86ccb730ea76ab417286e7aa5087e5037ee079e53d20",
+      "test": "Aquila.Input.CarrierVolley.BothShips",
+      "frames": 138,
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "journals": {
+    "before": {
+      "path": ".runtime/carrier-spatial-duel-r336/verify/20261209T092205497840Z/journals-before.json",
+      "bytes": 759,
+      "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+    },
+    "after": {
+      "path": ".runtime/carrier-spatial-duel-r336/verify/20261209T092205497840Z/journals-after.json",
+      "bytes": 759,
+      "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+    },
+    "unchanged": true,
+    "live_revisions": 151681,
+    "revision": 151681,
+    "parent": 151680,
+    "linked": true,
+    "live_tip_sha256": "f52f3ea0d9bfa957aced3415d6ce677b495ef598fa7d1020f39c4414882e303b",
+    "desktop_files": 3,
+    "isolated_campaign_writes": 0
+  }
+}

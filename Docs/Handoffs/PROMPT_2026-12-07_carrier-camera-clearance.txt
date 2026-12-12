@@ -1,0 +1,10 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Shuttle camera clearance around the carrier, round 300.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/).
+Last genuine inbox read was reports/game-direction/inbox/20261208T005146Z.json. Jake reported the carrier clipping in chat.
+Peregrine’s outside camera now checks the solid pressure hull and its visible fittings. Keep the real hangar and gate available. Clear foreground crossings hold zoom. Contact corrects along the same orbit angle, then restores the chosen distance.
+The previous camera entered carrier material at 309 of 2,592 sampled positions. The corrected camera cleared them all on Delta Tree and Glacier Tongue. Both automatic passenger and uncrewed trips passed. See Docs/Testing/native-carrier-orbit-clearance.json.
+The corrected Delta Tree game opened in an isolated passenger run with no injected input. Check the game processes before another launch. Both actual journals matched. V orbits, C restores an upright stern view at the current zoom, G detaches and N switches carriers.
+Glacier 269 and Delta 270 stay accepted. The on-foot orbit remains a proposal. The regular Windows 172 expedition awaits separate review. Last verified defeat, helm Hold, revision 151681, parent 151680. Preserve both journals and recheck before any authorized launch.
+Rounds 288 through 300 stay local. Git, sheet and Tripo approvals are spent. D&B stays paused.
+Do not start any of this. Read, say where things stand, then wait.

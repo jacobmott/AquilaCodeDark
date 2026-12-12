@@ -1,0 +1,278 @@
+{
+  "round": 300,
+  "local_date": "2026-12-07",
+  "direction": {
+    "channel": "chat",
+    "issue": "The shuttle orbit camera can enter the main ship during rotation.",
+    "last_genuine_inbox": "reports/game-direction/inbox/20261208T005146Z.json"
+  },
+  "platform": "Unreal Engine 5.8.4 packaged Windows Development",
+  "previous_playable": {
+    "path": ".runtime/peregrine-default-r299/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "0d5a40681f156c19345bf9241302040e0d28e439e64adc6de6829d0ce61bce84"
+  },
+  "previous_implementation": {
+    "path": ".runtime/carrier-camera-r300/baseline-final/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "940131a905d6c1208eb9a83bed9a77b938d2a498a6fcbbb676309ec5e171fad6"
+  },
+  "package": {
+    "path": ".runtime/carrier-camera-r300/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "2bc9b5abb36eb09e6c3989d8067ca4fe226bf8fe56dd0f7977a040d7e68e338f"
+  },
+  "implementation": "The eye checks near-plane clearance, the intact authored pressure body and the combined cooked exterior. The hangar is free space. An outside shuttle can place a hangar eye through its open gate. Only rendered radius changes.",
+  "validation": "The comparison build uses the prior camera and assembly source with the new measurement harness. The independent checker reads the accepted GLB pressure hull and authored flight-deck facets.",
+  "samples": 2592,
+  "previous_inside": 309,
+  "corrected_inside": 0,
+  "carriers": [
+    {
+      "name": "Delta Tree",
+      "pressure_hull_source": {
+        "path": "Assets/ShipConcepts/delta-clean-finish-r270/final/delta-tree.glb",
+        "bytes": 35291552,
+        "sha256": "8139942c8a112ead46deef1dae9dfdc9ab54f7e6c3fefa29f4462689ff82b432"
+      },
+      "positions": {
+        "berth": {
+          "samples": 648,
+          "previous_inside": 158,
+          "corrected_inside": 0,
+          "requested_inside": 158,
+          "previous_near_corners_inside": 632,
+          "corrected_near_corners_inside": 0,
+          "previous_side_entries": 0,
+          "corrected_side_entries": 0,
+          "previous_coordinates": {
+            "path": ".runtime/carrier-camera-r300/baseline-final/verify-camera/20261208T034538728607Z/delta-berth-orbits.csv",
+            "sha256": "21d68dcf5b8ae4733da1cb6bfb510cbe6d86416dffc7c55a52de6e12203166ed"
+          },
+          "corrected_coordinates": {
+            "path": ".runtime/carrier-camera-r300/verify-camera/20261208T035353888608Z/delta-berth-orbits.csv",
+            "sha256": "6e73a065a652022c684b7f480aa3f89f5cf54196f05d18ef35baac363db692db"
+          }
+        },
+        "departure": {
+          "samples": 648,
+          "previous_inside": 3,
+          "corrected_inside": 0,
+          "requested_inside": 5,
+          "previous_near_corners_inside": 12,
+          "corrected_near_corners_inside": 0,
+          "previous_side_entries": 0,
+          "corrected_side_entries": 0,
+          "previous_coordinates": {
+            "path": ".runtime/carrier-camera-r300/baseline-final/verify-camera/20261208T034538728607Z/delta-departure-orbits.csv",
+            "sha256": "cfee0d375223446e2b9f81d9be3b2b268607166b723313a9600e3f67b9a22a52"
+          },
+          "corrected_coordinates": {
+            "path": ".runtime/carrier-camera-r300/verify-camera/20261208T035353888608Z/delta-departure-orbits.csv",
+            "sha256": "fb04d3635a32f9adfaca2d0cb09758fd02b4cfe6af731eb3214016df769df6bd"
+          }
+        }
+      },
+      "captures": {
+        "previous": {
+          "path": ".runtime/carrier-camera-r300/baseline-final/verify-camera/20261208T034538728607Z/frames/delta-hull-contact.png",
+          "sha256": "52508c3ae7a7a6b59f33eae6ce5f2896ff9c5a4879d61da1a193292a9bc39ecf",
+          "report_file": "r300-delta-previous.png",
+          "eye_metres": 82.916,
+          "requested_metres": 82.916,
+          "event": "Carrier body contact | Delta Tree | surface clear 1 | requested 82.916 m | rendered 82.916 m | eye 12.4000 144.7000 90.3000 m"
+        },
+        "corrected": {
+          "path": ".runtime/carrier-camera-r300/verify-camera/20261208T035353888608Z/frames/delta-hull-contact.png",
+          "sha256": "6d2144d6331859ff1c4755ca7fe4a839e9d8019ae829f6083389b2fa423bd5ad",
+          "report_file": "r300-delta-corrected.png",
+          "eye_metres": 23.061,
+          "requested_metres": 82.916,
+          "event": "Carrier body contact | Delta Tree | surface clear 1 | requested 82.916 m | rendered 23.061 m | eye 3.4487 142.0290 31.1779 m"
+        }
+      }
+    },
+    {
+      "name": "Glacier Tongue",
+      "pressure_hull_source": {
+        "path": "Assets/ShipConcepts/glacier-smooth-r269/final/glacier-tongue.glb",
+        "bytes": 58089736,
+        "sha256": "bf88062dec82b4d940b9d31bb1d0a66e8fbb9a083e671818b944ae675956172c"
+      },
+      "positions": {
+        "berth": {
+          "samples": 648,
+          "previous_inside": 138,
+          "corrected_inside": 0,
+          "requested_inside": 138,
+          "previous_near_corners_inside": 552,
+          "corrected_near_corners_inside": 0,
+          "previous_side_entries": 0,
+          "corrected_side_entries": 0,
+          "previous_coordinates": {
+            "path": ".runtime/carrier-camera-r300/baseline-final/verify-camera/20261208T034538728607Z/glacier-berth-orbits.csv",
+            "sha256": "ffb232a71b25920fdb70de34ec907d66d91b50d9dc7f5233cb6364e41380820e"
+          },
+          "corrected_coordinates": {
+            "path": ".runtime/carrier-camera-r300/verify-camera/20261208T035353888608Z/glacier-berth-orbits.csv",
+            "sha256": "033c190d308e66d57e8027b7d580da7fedcdadf241c31cd2efae3717dc65cd73"
+          }
+        },
+        "departure": {
+          "samples": 648,
+          "previous_inside": 10,
+          "corrected_inside": 0,
+          "requested_inside": 11,
+          "previous_near_corners_inside": 40,
+          "corrected_near_corners_inside": 0,
+          "previous_side_entries": 0,
+          "corrected_side_entries": 0,
+          "previous_coordinates": {
+            "path": ".runtime/carrier-camera-r300/baseline-final/verify-camera/20261208T034538728607Z/glacier-departure-orbits.csv",
+            "sha256": "a816a5700bdf1f7e334a74b14f877c9735112e3ebdef6366773d1de46fc6a061"
+          },
+          "corrected_coordinates": {
+            "path": ".runtime/carrier-camera-r300/verify-camera/20261208T035353888608Z/glacier-departure-orbits.csv",
+            "sha256": "47788c1a032a46e03620cd1dacb2b666187203c65a90245fcfb954b9204f7bcc"
+          }
+        }
+      },
+      "captures": {
+        "previous": {
+          "path": ".runtime/carrier-camera-r300/baseline-final/verify-camera/20261208T034538728607Z/frames/glacier-hull-contact.png",
+          "sha256": "a9e8fe782faed7cff97684cdb786ecae6393db22894493c3977a1e4380b8fa56",
+          "report_file": "r300-glacier-previous.png",
+          "eye_metres": 82.916,
+          "requested_metres": 82.916,
+          "event": "Carrier body contact | Glacier Tongue | surface clear 1 | requested 82.916 m | rendered 82.916 m | eye 12.4000 144.7000 90.3000 m"
+        },
+        "corrected": {
+          "path": ".runtime/carrier-camera-r300/verify-camera/20261208T035353888608Z/frames/glacier-hull-contact.png",
+          "sha256": "ce6de373fce85ab11452a02caa7f5149ede56eb88f48076e9f5f847e22a1c109",
+          "report_file": "r300-glacier-corrected.png",
+          "eye_metres": 23.061,
+          "requested_metres": 82.916,
+          "event": "Carrier body contact | Glacier Tongue | surface clear 1 | requested 82.916 m | rendered 23.061 m | eye 3.4487 142.0290 31.1779 m"
+        }
+      }
+    }
+  ],
+  "suites": {
+    "previous": {
+      "result": "Fail",
+      "errors": 5,
+      "frames": 46,
+      "report": {
+        "path": ".runtime/carrier-camera-r300/baseline-final/verify-camera/20261208T034538728607Z/report/index.json",
+        "sha256": "ab4ca54a40b89039bad3ad3730aa74bab72d40431c67b47072c24dd5bf1848dc"
+      },
+      "model_check": {
+        "path": ".runtime/carrier-camera-r300/baseline-final/verify-camera/20261208T034538728607Z/carrier-volume-checks.json",
+        "sha256": "0556538ee38c0db91142db908ce6aed4caa4e24dbd893f26a5d47f048c515f04"
+      }
+    },
+    "camera": {
+      "result": "Success",
+      "errors": 0,
+      "frames": 46,
+      "report": {
+        "path": ".runtime/carrier-camera-r300/verify-camera/20261208T035353888608Z/report/index.json",
+        "sha256": "242e1f48d37ca3ef4f4d32008fd7379c44087b8ef9f12c6a4012bf26ccaeb65e"
+      },
+      "model_check": {
+        "path": ".runtime/carrier-camera-r300/verify-camera/20261208T035353888608Z/carrier-volume-checks.json",
+        "sha256": "cb51cdabf4e3443ec203118f4d4c22b613495aa219a4f4d090a66fb08119cf50"
+      }
+    },
+    "upright": {
+      "result": "Success",
+      "errors": 0,
+      "frames": 42,
+      "report": {
+        "path": ".runtime/carrier-camera-r300/verify-camera-upright/20261208T035538338352Z/report/index.json",
+        "sha256": "1d826a4199df05afa03cdd7988c901ca78e467a370bed73a3f82cd7a1e3f680b"
+      }
+    },
+    "passenger": {
+      "result": "Success",
+      "errors": 0,
+      "frames": 12,
+      "report": {
+        "path": ".runtime/carrier-camera-r300/verify-passenger/20261208T035720983006Z/report/index.json",
+        "sha256": "94034adf219045e408049d7b5e008e37c12ca965012b20f79d708ec7c028138a"
+      }
+    }
+  },
+  "journals": {
+    "match": true,
+    "revision": 151681,
+    "parent": 151680,
+    "desktop_files": 3,
+    "live_inventory_sha256": "1ac8f2ed95baab6e94035c163d63a423fb7ff197d0a8a9fda8d8baa6cb4eca6d",
+    "tip_sha256": "f52f3ea0d9bfa957aced3415d6ce677b495ef598fa7d1020f39c4414882e303b"
+  },
+  "query_mesh_import": {
+    "path": ".runtime/carrier-camera-r300/camera-hull-import.json",
+    "sha256": "075962bbb4f30dd2453c736401dd6ae005236be140f8005e4353e661a47b3b3c"
+  },
+  "first_correction": {
+    "miss": "The combined shell test missed one Glacier port-flank sample at departure. Separate intact pressure geometry corrected it.",
+    "evidence": {
+      "path": ".runtime/carrier-camera-r300/verify-camera/20261208T033810051403Z/carrier-volume-checks.json",
+      "sha256": "f1379b3a781eae53618e9eac39b1b405e4ae4d9855e14c73d3d06d76c0355223"
+    }
+  },
+  "build": {
+    "source_files_matched": 71,
+    "editor_log": {
+      "path": ".runtime/carrier-camera-r300/editor-final.log",
+      "sha256": "8a8add0c00cf227eecdd97b9f70c20b4a9ce275c0e7898303ab95ac34b0f5bb6"
+    },
+    "package_log": {
+      "path": ".runtime/carrier-camera-r300/package-final.log",
+      "sha256": "a1d868c1fd193322fcd26ce3207a6c50f796c48adb2588294bf2e61edec8073e"
+    },
+    "prior_content_files_matched": 517,
+    "query_assets": [
+      {
+        "path": ".runtime/carrier-camera-r300/Aquila/Content/Foundation/CarrierCamera/Delta/SM_CameraDelta/StaticMeshes/SM_CameraDelta.uasset",
+        "sha256": "8ef487cbf36de2267f8cec6c322569b44f468b09094d09d21ade019855eef0fe"
+      },
+      {
+        "path": ".runtime/carrier-camera-r300/Aquila/Content/Foundation/CarrierCamera/Glacier/SM_CameraGlacier/StaticMeshes/SM_CameraGlacier.uasset",
+        "sha256": "cf0b589ee6c8253f75c37e8eea93f6ea4ddee4a7ba09aee054e1368cac256891"
+      }
+    ],
+    "comparison_source": [
+      {
+        "path": ".runtime/peregrine-default-r299/Aquila/Source/Aquila/AquilaBoardingCamera.cpp",
+        "sha256": "1a8ff0f25bcc026e44f962b5f1728edb86d40cf42cd7e5cbd6b1cb8cff04f382"
+      },
+      {
+        "path": ".runtime/peregrine-default-r299/Aquila/Source/Aquila/AquilaBoardingBay.cpp",
+        "sha256": "74b837ed0f841cd8ddbc1080815ee9a02930ec749b784c0a077178cd630933e3"
+      }
+    ]
+  },
+  "gate_checks": [
+    "Hangar camera access | Glacier Tongue | open gate error 0.0000 m | closed gate correction 79.61 m | side wall correction 81.91 m",
+    "Hangar camera access | Delta Tree | open gate error 0.0000 m | closed gate correction 79.61 m | side wall correction 167.61 m"
+  ],
+  "near_corners_checked": 10368,
+  "interactive": {
+    "carrier": "DeltaTree",
+    "title": "Aquila - Spectator Camera",
+    "earlier_window_open": false,
+    "visible": true,
+    "responding": true,
+    "input_sent": false,
+    "isolated": true,
+    "run": ".runtime/carrier-camera-r300/play/20261208T035617732499Z",
+    "checked_utc": "2026-12-08T03:56:21.7760363Z"
+  },
+  "local_report": {
+    "round": 300,
+    "served_http": true,
+    "captures_matched": 4,
+    "controls_current": true,
+    "paseo_snapshot": false,
+    "paseo_status": "No browser hosts are connected."
+  }
+}

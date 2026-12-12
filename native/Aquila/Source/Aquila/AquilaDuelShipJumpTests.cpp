@@ -112,7 +112,8 @@ public:
         {
             if (!Visitor || !Visitor->GetCharacterMovement()->IsMovingOnGround()) break;
             auto* Deck=Arena->DuelDecks[1].Get();
-            const FVector Anchor=Arena->HullBodies[1]->GetSocketLocation(TEXT("CommandBridge"));
+            const FVector Anchor=Arena->HullBodies[1]->GetSocketLocation(
+                AquilaHulls::Layout(true).bReviewed ? TEXT("CarrierBridge") : TEXT("CommandBridge"));
             const FVector Eye=Visitor->GetPawnViewLocation(), Other=Arena->ShipRoot->GetComponentLocation();
             Test.TestTrue(TEXT("Glacier's floor is registered to its cooked observation crown"),!Deck->IsDeltaTree() && Deck->GetActorLocation().Equals(Anchor,2.));
             PC->PlayerCameraManager->UpdateCamera(0);

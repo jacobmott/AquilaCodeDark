@@ -1,0 +1,171 @@
+{
+  "round": 360,
+  "recorded_utc": "2026-12-11T00:28:04.710318+00:00",
+  "scope": "One intercom per carrier in the unsaved Windows duel. Delta also answers in ordinary Match.",
+  "controls": {
+    "I": "open or close intercom",
+    "1": "ask how the ship feels",
+    "2": "ask why it turned",
+    "3": "reassure the ship",
+    "J": "tune other ship from exterior",
+    "M": "toggle speech",
+    "K": "visit core or return to bridge",
+    "F": "open this core's weapons table"
+  },
+  "voices": "Authored lines, offline Windows speech, captions and three dialogue choices. Reassurance lasts one encounter.",
+  "limits": "Captured audio is the speech handed to the playing game audio component. Physical speakers were muted during QA. Skill recovery and campaign progression remain design work.",
+  "checks": {
+    "suite": {
+      "passed": 20,
+      "report": ".runtime/carrier-intercom-r360/suite/20261211T002644673749Z/report/index.json",
+      "journals_matched": true,
+      "observations": [
+        "Stock ship voices | Delta 27.33 s | Glacier 24.73 s | 725 impacts"
+      ]
+    },
+    "intercom": {
+      "passed": 1,
+      "report": ".runtime/carrier-intercom-r360/intercom/20261211T002631168926Z/report/index.json",
+      "journals_matched": true,
+      "observations": [
+        "Ship danger delta-outside | clock 29.20 | hull 24.89 | impacts 540",
+        "Core walk delta-core | 70.44 cm | grounded 1",
+        "Ship danger glacier-outside | clock 54.65 | hull 24.96 | impacts 496",
+        "Core walk glacier-core | 74.43 cm | grounded 1"
+      ]
+    },
+    "helm": {
+      "passed": 1,
+      "report": ".runtime/carrier-intercom-r360/helm/20261211T002644673436Z/report/index.json",
+      "journals_matched": true
+    },
+    "player": {
+      "passed": 1,
+      "report": ".runtime/carrier-intercom-r360/player/20261211T002713092463Z/report/index.json",
+      "journals_matched": true
+    },
+    "fixed": {
+      "passed": 1,
+      "report": ".runtime/carrier-intercom-r360/fixed/20261211T002712779905Z/report/index.json",
+      "journals_matched": true
+    },
+    "barrels": {
+      "passed": 1,
+      "report": ".runtime/carrier-intercom-r360/barrels/20261211T002704563137Z/report/index.json",
+      "journals_matched": true
+    },
+    "bridge": {
+      "passed": 1,
+      "report": ".runtime/carrier-intercom-r360/bridge/20261211T002704127220Z/report/index.json",
+      "journals_matched": true
+    }
+  },
+  "takes": {
+    "delta-outside": {
+      "text": "Captain, I'm scared. I don't know how much more of this I can take.",
+      "wav": ".runtime/carrier-intercom-r360/intercom/20261211T002631168926Z/frames/delta-outside.wav",
+      "sha256": "172f60468620f4b6f5b94d3fbc0a073191b7bd222b5ba477519d87e21e57c94a",
+      "rate_hz": 22050,
+      "sample_count": 121797,
+      "peak": 22374,
+      "seconds": 5.524,
+      "viewport": ".runtime/carrier-intercom-r360/intercom/20261211T002631168926Z/frames/delta-outside.png",
+      "screen_sha256": "74e107a70b87c55798ff576f68f622e8ba0ef8933c8c634bfcb7dae127856c81"
+    },
+    "delta-bridge": {
+      "text": "Thank you. I'm still scared, but I can hear you.",
+      "wav": ".runtime/carrier-intercom-r360/intercom/20261211T002631168926Z/frames/delta-bridge.wav",
+      "sha256": "78e27d3c80e96c5fe8e97c25679da4e9ce6dfa2ef8cc11a5ccb183d66a2a43a8",
+      "rate_hz": 22050,
+      "sample_count": 99862,
+      "peak": 18772,
+      "seconds": 4.529,
+      "viewport": ".runtime/carrier-intercom-r360/intercom/20261211T002631168926Z/frames/delta-bridge.png",
+      "screen_sha256": "aab972b87fb59e1fc82a71c2ecbdd5653c8d2a190e4d896e3645f8b21680aa24"
+    },
+    "delta-core": {
+      "text": "They hit my hull there. I turned the damaged side away.",
+      "wav": ".runtime/carrier-intercom-r360/intercom/20261211T002631168926Z/frames/delta-core.wav",
+      "sha256": "e9e5b5f557fc35cc502052f3e387ea667e2e5025145898adc70de932bb8a3432",
+      "rate_hz": 22050,
+      "sample_count": 98095,
+      "peak": 22497,
+      "seconds": 4.449,
+      "viewport": ".runtime/carrier-intercom-r360/intercom/20261211T002631168926Z/frames/delta-core.png",
+      "screen_sha256": "8bee8111ed2aa44f84c1d48f50f27eb81ae31391dbfbc327bfdfe254f73dbe18",
+      "poster": ".runtime/carrier-intercom-r360/intercom/20261211T002631168926Z/frames/delta-core.jpg"
+    },
+    "delta-ahead": {
+      "text": "Did you see that? We're getting the better of them!",
+      "wav": ".runtime/carrier-intercom-r360/intercom/20261211T002631168926Z/frames/delta-ahead.wav",
+      "sha256": "7ffdc071801eabaf0f0566a54eba8caf5e947d3a29884491447cb2b7060ecc66",
+      "rate_hz": 22050,
+      "sample_count": 86078,
+      "peak": 19309,
+      "seconds": 3.904,
+      "viewport": ".runtime/carrier-intercom-r360/intercom/20261211T002631168926Z/frames/delta-ahead.png",
+      "screen_sha256": "c38aec8b4829672431132a5fa32a371de1ae2c2d1e6757183561a4e249e4d50b"
+    },
+    "glacier-outside": {
+      "text": "My hull is failing. You still have my attention, Captain.",
+      "wav": ".runtime/carrier-intercom-r360/intercom/20261211T002631168926Z/frames/glacier-outside.wav",
+      "sha256": "2dedf4a48177a5d1b0480d314edf30a240a033efe25969823bcd8f351c98542a",
+      "rate_hz": 22050,
+      "sample_count": 123894,
+      "peak": 31995,
+      "seconds": 5.619,
+      "viewport": ".runtime/carrier-intercom-r360/intercom/20261211T002631168926Z/frames/glacier-outside.png",
+      "screen_sha256": "9147ee2d661f6fa21864326e788a5a8628c1d6b702d4212e834e78eebae28b73"
+    },
+    "glacier-bridge": {
+      "text": "I hear you. It helps to have someone here.",
+      "wav": ".runtime/carrier-intercom-r360/intercom/20261211T002631168926Z/frames/glacier-bridge.wav",
+      "sha256": "18e08bfc1f56c444be2453569520a803520a7e3ce39d37d35ad9681a46c8716f",
+      "rate_hz": 22050,
+      "sample_count": 93467,
+      "peak": 31741,
+      "seconds": 4.239,
+      "viewport": ".runtime/carrier-intercom-r360/intercom/20261211T002631168926Z/frames/glacier-bridge.png",
+      "screen_sha256": "c719b78e3dbb1806aedbfd372094c03d8ca4e1819dbecd378187c761c0241d92"
+    },
+    "glacier-core": {
+      "text": "They hit my hull there. I turned the damaged side away.",
+      "wav": ".runtime/carrier-intercom-r360/intercom/20261211T002631168926Z/frames/glacier-core.wav",
+      "sha256": "6dc6e1769a648b6cb269c5f89ad99c871fbe68ed53ede43a153196ff242efef7",
+      "rate_hz": 22050,
+      "sample_count": 108459,
+      "peak": 31269,
+      "seconds": 4.919,
+      "viewport": ".runtime/carrier-intercom-r360/intercom/20261211T002631168926Z/frames/glacier-core.png",
+      "screen_sha256": "2fdce507b0316a450cd550677a8d3abd582c5adfbf3e1c8416bed1e024cea6d1",
+      "poster": ".runtime/carrier-intercom-r360/intercom/20261211T002631168926Z/frames/glacier-core.jpg"
+    },
+    "glacier-ahead": {
+      "text": "They're losing ground. I think we can bring everyone home.",
+      "wav": ".runtime/carrier-intercom-r360/intercom/20261211T002631168926Z/frames/glacier-ahead.wav",
+      "sha256": "ef2a1c0bea4b8ba70f4d9dd0bbe9f15fa008c80d8de7b42b34852b875c58eb9c",
+      "rate_hz": 22050,
+      "sample_count": 110332,
+      "peak": 31527,
+      "seconds": 5.004,
+      "viewport": ".runtime/carrier-intercom-r360/intercom/20261211T002631168926Z/frames/glacier-ahead.png",
+      "screen_sha256": "d69c9fea949628839d739e2d592968a1a35ca8e54d2c8464a9d13ecf3b2ff279"
+    }
+  },
+  "journals": {
+    "revision": 151681,
+    "parent": 151680,
+    "before": ".runtime/carrier-intercom-r360/intercom/20261211T002631168926Z/journals-before.json",
+    "after": ".runtime/carrier-intercom-r360/intercom/20261211T002631168926Z/journals-after.json",
+    "candidate_files": 0
+  },
+  "binary": {
+    "path": ".runtime/carrier-intercom-r360/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "31c06f476c98e66e7e4688bdafa86971fd1453eb20b8f83f83d7be7af5af49ce"
+  },
+  "shortcuts": [
+    "Aquila Combat Simulator",
+    "Aquila Turret Power Test",
+    "Aquila Turret Duel"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "round": 379,
+  "state": "Initial simulator and procedural test hulls before the two authorized Studio jobs.",
+  "frames": {
+    "delta-field": ".runtime/fighter-wings-r379/frames/20261211T071526692695Z/frames/delta-field.png",
+    "delta-wreck": ".runtime/fighter-wings-r379/frames/20261211T071526692695Z/frames/delta-wreck.png",
+    "glacier-field": ".runtime/fighter-wings-r379/frames/20261211T071526692695Z/frames/glacier-field.png",
+    "glacier-wreck": ".runtime/fighter-wings-r379/frames/20261211T071526692695Z/frames/glacier-wreck.png"
+  },
+  "tests": {
+    "wing": ".runtime/fighter-wings-r379/wing/20261211T071246148050Z/report/index.json",
+    "stores": ".runtime/fighter-wings-r379/stores/20261211T071405975272Z/report/index.json",
+    "endurance": ".runtime/fighter-wings-r379/endurance/20261211T071526701972Z/report/index.json",
+    "frames": ".runtime/fighter-wings-r379/frames/20261211T071526692695Z/report/index.json",
+    "windows-wing": ".runtime/fighter-wings-r379/windows-wing/20261211T071526695117Z/report/index.json"
+  }
+}

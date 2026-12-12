@@ -1,0 +1,256 @@
+{
+  "round": 296,
+  "local_date": "2026-12-07",
+  "platform": "Unreal Engine 5.8.4, packaged Windows Development",
+  "direction": {
+    "channel": "chat",
+    "request": "Hold the selected zoom if an intervening object blocks the view while the camera itself is clear.",
+    "previous_inbox": {
+      "path": "reports/game-direction/inbox/20261208T005146Z.json",
+      "sha256": "654d41942ec7c88fd22b1626924c59522924242cc8718d0054c5131d3ccea186"
+    },
+    "default_vertical_orbit": "undecided"
+  },
+  "behavior": {
+    "clear_eye": "Keep the desired point on the orbit even if the focused ship is hidden.",
+    "occupied_eye": "An 80 cm sphere tests the requested eye. Search inward and outward on the same axis and keep the closer available contact clearance within the 3 km cap.",
+    "restoration": "Recompute from the player’s stored zoom each frame. Preserve angle, lens and target through obstruction and release."
+  },
+  "package": {
+    "path": ".runtime/orbit-clearance-r296/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "0189e79ad8693cc269828b92ff28e30a31563fb00ae35d635b85353e12e217a0"
+  },
+  "previous_package": {
+    "path": ".runtime/ship-focus-r295/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "4cec5edcd6982af96c3b6ab004c3c16e7902b706f4a85eeb32c2c6b0d0a45287"
+  },
+  "suites": {
+    "camera-full": {
+      "result": "Success",
+      "name": "Aquila.Boarding.SurveyCameras.FullVerticalOrbit",
+      "run": ".runtime/orbit-clearance-r296/verify-camera-full/20261208T021358244291Z",
+      "frames": 44,
+      "report": {
+        "path": ".runtime/orbit-clearance-r296/verify-camera-full/20261208T021358244291Z/report/index.json",
+        "sha256": "e4768fe53fac32b48073b1cc69e2204a494f4de184b732b56ce0e06ef0d602f3"
+      },
+      "frame_checks": {
+        "path": ".runtime/orbit-clearance-r296/verify-camera-full/20261208T021358244291Z/frame-checks.json",
+        "sha256": "9763597febdcf00c996a35b4b2642b144b28a096175837bc4b77926661ebc33e"
+      }
+    },
+    "camera": {
+      "result": "Success",
+      "name": "Aquila.Boarding.SurveyCameras.BothCarriers",
+      "run": ".runtime/orbit-clearance-r296/verify-camera/20261208T021540174134Z",
+      "frames": 40,
+      "report": {
+        "path": ".runtime/orbit-clearance-r296/verify-camera/20261208T021540174134Z/report/index.json",
+        "sha256": "7059e0141d723e42d736cd8b72e5a08c4314c1f1ea505dbfa08fd8e7df89a227"
+      },
+      "frame_checks": {
+        "path": ".runtime/orbit-clearance-r296/verify-camera/20261208T021540174134Z/frame-checks.json",
+        "sha256": "e6ee12481054b75cddd6c4a225b0638449ecaa1379ff7a7c9f726bf74c4fa8c0"
+      }
+    },
+    "passenger": {
+      "result": "Success",
+      "name": "Aquila.Boarding.PassengerSurvey.BothCarriers",
+      "run": ".runtime/orbit-clearance-r296/verify-passenger/20261208T021722379983Z",
+      "frames": 12,
+      "report": {
+        "path": ".runtime/orbit-clearance-r296/verify-passenger/20261208T021722379983Z/report/index.json",
+        "sha256": "80a7827f8878bb53724a202fdff0b073c5c6b3c878d36d0de51add9811757e37"
+      },
+      "frame_checks": {
+        "path": ".runtime/orbit-clearance-r296/verify-passenger/20261208T021722379983Z/frame-checks.json",
+        "sha256": "1426ffe410fc8380599d6ca72e1e7650bd3d16a2ac08834e84cbfd8c0fbd74c2"
+      }
+    }
+  },
+  "carriers": [
+    {
+      "name": "Delta Tree",
+      "requested_metres": 3000,
+      "modes": {
+        "camera-full": {
+          "ceiling_distance_metres": 23.55,
+          "eye_distance_metres": 3000.0,
+          "buoy_crossings": [
+            {
+              "requested_metres": 1200.0,
+              "crossing_samples": 9,
+              "visibly_blocked_rays": 3,
+              "max_eye_shift_cm": 0.0,
+              "panel_contact_corrections_cm": [
+                -102.0,
+                102.0
+              ]
+            },
+            {
+              "requested_metres": 3000.0,
+              "crossing_samples": 9,
+              "visibly_blocked_rays": 3,
+              "max_eye_shift_cm": 0.0,
+              "panel_contact_corrections_cm": [
+                -102.0,
+                -262.0
+              ]
+            }
+          ]
+        },
+        "camera": {
+          "ceiling_distance_metres": 23.55,
+          "eye_distance_metres": 3000.0,
+          "buoy_crossings": [
+            {
+              "requested_metres": 1200.0,
+              "crossing_samples": 9,
+              "visibly_blocked_rays": 3,
+              "max_eye_shift_cm": 0.0,
+              "panel_contact_corrections_cm": [
+                -102.0,
+                102.0
+              ]
+            },
+            {
+              "requested_metres": 3000.0,
+              "crossing_samples": 9,
+              "visibly_blocked_rays": 3,
+              "max_eye_shift_cm": 0.0,
+              "panel_contact_corrections_cm": [
+                -102.0,
+                -262.0
+              ]
+            }
+          ]
+        }
+      },
+      "captures": {
+        "previous": {
+          "path": ".runtime/ship-focus-r295/verify-camera-full/20261208T014035386445Z/frames/delta-hangar-clearance.png",
+          "sha256": "36185122056c1dfbe0f889d40102065c6b4ebb9b7396b5198fcd8ea7ea2e028f",
+          "eye_metres": 22.9,
+          "report_file": "r296-delta-previous.png"
+        },
+        "current": {
+          "path": ".runtime/orbit-clearance-r296/verify-camera-full/20261208T021358244291Z/frames/delta-hangar-clearance.png",
+          "sha256": "a1473657fc9d83b4f309ee94e4f81454dcd113bb7c8e11493bff7bfa9b79e82c",
+          "eye_metres": 3000.0,
+          "report_file": "r296-delta-current.png"
+        }
+      }
+    },
+    {
+      "name": "Glacier Tongue",
+      "requested_metres": 3000,
+      "modes": {
+        "camera-full": {
+          "ceiling_distance_metres": 23.55,
+          "eye_distance_metres": 3000.0,
+          "buoy_crossings": [
+            {
+              "requested_metres": 1200.0,
+              "crossing_samples": 9,
+              "visibly_blocked_rays": 3,
+              "max_eye_shift_cm": 0.0,
+              "panel_contact_corrections_cm": [
+                -102.0,
+                102.0
+              ]
+            },
+            {
+              "requested_metres": 3000.0,
+              "crossing_samples": 9,
+              "visibly_blocked_rays": 3,
+              "max_eye_shift_cm": 0.0,
+              "panel_contact_corrections_cm": [
+                -102.0,
+                -262.0
+              ]
+            }
+          ]
+        },
+        "camera": {
+          "ceiling_distance_metres": 23.55,
+          "eye_distance_metres": 3000.0,
+          "buoy_crossings": [
+            {
+              "requested_metres": 1200.0,
+              "crossing_samples": 9,
+              "visibly_blocked_rays": 3,
+              "max_eye_shift_cm": 0.0,
+              "panel_contact_corrections_cm": [
+                -102.0,
+                102.0
+              ]
+            },
+            {
+              "requested_metres": 3000.0,
+              "crossing_samples": 9,
+              "visibly_blocked_rays": 3,
+              "max_eye_shift_cm": 0.0,
+              "panel_contact_corrections_cm": [
+                -102.0,
+                -262.0
+              ]
+            }
+          ]
+        }
+      },
+      "captures": {
+        "previous": {
+          "path": ".runtime/ship-focus-r295/verify-camera-full/20261208T014035386445Z/frames/glacier-hangar-clearance.png",
+          "sha256": "d405ceb8759597ad018d911f1801bc66e205f4813dd2dfbe113c72df2e7a856d",
+          "eye_metres": 22.9,
+          "report_file": "r296-glacier-previous.png"
+        },
+        "current": {
+          "path": ".runtime/orbit-clearance-r296/verify-camera-full/20261208T021358244291Z/frames/glacier-hangar-clearance.png",
+          "sha256": "ba2c4cf7de19ba525c23d72637a7287a6844c083fdb0de9e3c74026827872f23",
+          "eye_metres": 3000.0,
+          "report_file": "r296-glacier-current.png"
+        }
+      }
+    }
+  ],
+  "journals": {
+    "match": true,
+    "revision": 151681,
+    "parent": 151680,
+    "desktop_files": 3,
+    "live_inventory_sha256": "1ac8f2ed95baab6e94035c163d63a423fb7ff197d0a8a9fda8d8baa6cb4eca6d",
+    "tip_sha256": "f52f3ea0d9bfa957aced3415d6ce677b495ef598fa7d1020f39c4414882e303b"
+  },
+  "prepared_source_files_verified": 70,
+  "changed_source": [
+    {
+      "path": "native/Aquila/Source/Aquila/AquilaBoardingCamera.cpp",
+      "sha256": "4242bda5a37e38849961d87a7a7294ecebd87e6769d4b051eb497b57bcd2c85f"
+    },
+    {
+      "path": "native/Aquila/Source/Aquila/AquilaSurveyCameraTests.cpp",
+      "sha256": "b622f6647e9314928c11efc2dfc8ed0fd13439788bd13008e492a5da7c8f6435"
+    },
+    {
+      "path": "native/Aquila/Source/Aquila/AquilaBoarding.cpp",
+      "sha256": "da537544366b6144e2d69e079bf9da037df4a49a9efce8515239bfb29f88714c"
+    }
+  ],
+  "interactive": {
+    "title": "Aquila - Orbit Zoom Review",
+    "checked_utc": "2026-12-08T02:16:18.9928123Z",
+    "carrier": "GlacierTongue",
+    "visible": true,
+    "responding": true,
+    "isolated": true,
+    "input_sent": false,
+    "run": ".runtime/orbit-clearance-r296/play/20261208T021615124420Z"
+  },
+  "local_report": {
+    "round": 296,
+    "served_http": true,
+    "all_four_frames_match": true,
+    "paseo_snapshot": false
+  }
+}

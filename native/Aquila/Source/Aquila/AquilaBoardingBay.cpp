@@ -1,13 +1,22 @@
 #include "AquilaBoardingBay.h"
+#include "AquilaGunRig.h"
+#include "AquilaGameMode.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/TextRenderComponent.h"
 #include "Engine/StaticMesh.h"
+#include "PhysicsEngine/BodySetup.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
+
+namespace
+{
+const FVector ShuttleBodyCenter(0.,65.,8.4); // Metres in the authored shuttle frame.
+const FVector ShuttleFootprintCenter(0.,61.,0.);
+}
 
 AAquilaBoardingBay::AAquilaBoardingBay()
 {
@@ -53,6 +62,7 @@ void AAquilaBoardingBay::BeginPlay()
     {
         if (bDeltaTree) CommandRoom();
         else GlacierCommandRoom();
+        BuildAICore();
         return;
     }
     for (int I = 0; I < 2; ++I)
@@ -74,6 +84,7 @@ void AAquilaBoardingBay::BeginPlay()
         if (bAutomaticFlight) BuildSurveyFittings();
         if (bDeltaTree) { DeltaPassage(); DeltaBridge(); }
         else Arrivals();
+        if (bAutomaticFlight && bReviewedExterior) BuildCameraSections();
         return;
     }
     if (bDeltaTree)
@@ -106,6 +117,13 @@ void AAquilaBoardingBay::Part(FVector Center, FVector Size, EFinish Finish, bool
         Batch->SetStaticMesh(Shapes[Shape]);
         Batch->SetMaterial(0,Materials[Finish]);
         Batch->SetCollisionProfileName(bSolid ? TEXT("BlockAll") : TEXT("NoCollision"));
+        if (bAutomaticFlight && !bSolid && Finish!=Star && Finish!=Exhaust)
+        {
+            // The orbit eye must clear visible fittings without changing flight or walking collision.
+            Batch->SetCollisionResponseToAllChannels(ECR_Ignore);
+            Batch->SetCollisionResponseToChannel(ECC_Camera,ECR_Block);
+            Batch->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+        }
         Batch->SetGenerateOverlapEvents(false);
         Batch->SetCastShadow(Finish < Amber || Finish >= FlightDeck);
         if (Finish < Amber && Shape == BoxShape) Batch->SetNumCustomDataFloats(3);
@@ -168,15 +186,13 @@ void AAquilaBoardingBay::Exterior()
     UStaticMesh* Mesh = nullptr;
     if (bHangar || FParse::Param(FCommandLine::Get(),TEXT("AquilaReviewedBoarding")))
     {
-        const FString Name = bDeltaTree ? TEXT("Delta") : TEXT("Glacier");
-        const FString Asset = FString::Printf(TEXT("/Game/Foundation/BoardingReview/%s/SM_%sReview/StaticMeshes/SM_%sReview.SM_%sReview"),
-            *Name,*Name,*Name,*Name);
+        const FString Asset=AquilaHulls::ReviewedPath(!bDeltaTree);
         Mesh = LoadObject<UStaticMesh>(nullptr,*Asset);
         bReviewedExterior = Mesh && Mesh->FindSocket(TEXT("BoardingDock"));
         if (!bReviewedExterior)
             UE_LOG(LogTemp,Error,TEXT("Reviewed boarding asset or port socket missing: %s"),*Asset);
     }
-    Hull->SetStaticMesh(bReviewedExterior ? Mesh : AquilaHulls::LoadMesh(!bDeltaTree));
+    Hull->SetStaticMesh(bReviewedExterior ? Mesh : AquilaHulls::LegacyMesh(!bDeltaTree));
     Hull->SetCollisionProfileName(TEXT("BlockAll"));
     if (bReviewedExterior || bDeltaTree)
     {
@@ -187,6 +203,16 @@ void AAquilaBoardingBay::Exterior()
         Hull->SetRelativeTransform(Dock.Inverse()*FTransform(FVector(0,Y,0)));
     }
     Hull->RegisterComponent();
+    if (bReviewedExterior && Mesh->FindSocket(TEXT("CarrierBridge"))) FitCarrierGuns(Hull);
+    if (bAutomaticFlight && bReviewedExterior)
+    {
+        const FString Name=bDeltaTree ? TEXT("Delta") : TEXT("Glacier");
+        const FString Asset=FString::Printf(TEXT("/Game/Foundation/CarrierCamera/%s/SM_Camera%s/StaticMeshes/SM_Camera%s.SM_Camera%s"),
+            *Name,*Name,*Name,*Name);
+        CameraPressureHull=LoadObject<UStaticMesh>(nullptr,*Asset);
+        if (CameraPressureHull && CameraPressureHull->GetBodySetup()) CameraPressureHull->GetBodySetup()->CreatePhysicsMeshes();
+        else UE_LOG(LogTemp,Error,TEXT("Missing carrier camera pressure hull: %s"),*Asset);
+    }
     if (!bDeltaTree && !bReviewedExterior) GlacierExteriorLights();
     if (bAutomaticFlight)
     {
@@ -201,6 +227,51 @@ void AAquilaBoardingBay::Exterior()
         const double Diameter = Stars.FRandRange(1.1,3.5);
         Part(Direction*Radius,FVector(Diameter),Star,false,FRotator::ZeroRotator,OvalShape,SurveyStars);
     }
+}
+
+void AAquilaBoardingBay::FitCarrierGuns(UStaticMeshComponent* Hull)
+{
+    const bool bGlacier=!bDeltaTree;
+    const auto* Game=GetWorld()->GetAuthGameMode<AAquilaGameMode>();
+    const auto& Fit=Game->Campaign.Loadout.ForShip(bGlacier);
+    const FTransform ToMesh=AquilaHulls::Layout(bGlacier).MeshToShip.Inverse();
+    const int32 Count=Fit.Rack ? Fit.Rack->Stock.Num() : Fit.StarterCount();
+    bool Occupied[AquilaHulls::GunCount]={};
+    for (int32 Index=0; Index<Count; ++Index)
+    {
+        const auto Gun=Fit.Rack ? Fit.Rack->Stock[Index] : Fit.Starter(Index);
+        if (Gun.Mount==INDEX_NONE) continue;
+        Occupied[Gun.Mount]=true;
+        if (AquilaHulls::Layout(bGlacier).bArticulated)
+        {
+            auto* Rig=UAquilaGunRig::Create(this,Hull,Gun,bGlacier,Gun.MountedPose(bGlacier)*ToMesh,true);
+            Rig->ComponentTags.Add(TEXT("FittedTurret"));
+            Rig->ComponentTags.Add(AquilaHulls::GunSocket(Gun.Mount));
+            DeckRigs.Add(Rig);
+            SetActorTickEnabled(true);
+            continue;
+        }
+        const TCHAR* Asset=AquilaWeapons::Models[int32(Gun.Weapon)].Asset;
+        auto* Part=NewObject<UStaticMeshComponent>(this);
+        Part->SetupAttachment(Hull);
+        Part->SetMobility(EComponentMobility::Movable);
+        Part->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,*FString::Printf(TEXT("/Game/Foundation/%s.%s"),Asset,Asset)));
+        Part->SetRelativeTransform(Gun.MountedPose(bGlacier)*ToMesh);
+        Part->SetMaterialByName(TEXT("Plate"),Materials[Pale]);
+        Part->SetMaterialByName(TEXT("Frame"),Materials[Graphite]);
+        Part->SetMaterialByName(TEXT("Edge"),Materials[bGlacier ? Trim : Bronze]);
+        Part->SetMaterialByName(TEXT("Emitter"),Materials[Gun.Weapon==EAquilaWeapon::KineticCannon ? Amber : Ice]);
+        Part->SetMaterialByName(TEXT("Chip"),Materials[Gun.bIntercept ? Ice : Graphite]);
+        Part->SetCollisionProfileName(TEXT("BlockAll"));
+        Part->ComponentTags.Add(TEXT("FittedTurret"));
+        Part->ComponentTags.Add(AquilaHulls::GunSocket(Gun.Mount));
+        Part->RegisterComponent();
+    }
+    if (AquilaHulls::Layout(bGlacier).bRetractable)
+        for (int32 Mount=0;Mount<AquilaHulls::Layout(bGlacier).NumGuns;++Mount)
+            if (!Occupied[Mount])
+                UAquilaGunRig::ClosedHatch(this,Hull,Mount,bGlacier,FAquilaTurret{Mount}.MountedPose(bGlacier)*ToMesh,true);
+
 }
 
 FVector AAquilaBoardingBay::HullViewCenter() const
@@ -248,6 +319,25 @@ void AAquilaBoardingBay::GlacierExteriorLights()
     }
 }
 
+FVector AAquilaBoardingBay::SurveyOrbitFocus(const USceneComponent* Target) const
+{
+    const auto* Frame=Target ? Target : ShuttleFrame.Get();
+    return Frame->GetComponentTransform().TransformPosition(ShuttleBodyCenter*100.);
+}
+
+FTransform AAquilaBoardingBay::ShuttlePoseAt(FVector Position) const
+{
+    const FQuat Facing=FRotator(0,CraftYaw,0).Quaternion();
+    if (!bAutomaticFlight) return FTransform(Facing,(Position-Facing.RotateVector(ShuttleFootprintCenter))*100.);
+    // The parked ramp and outbound sensor have opposite headings at their registered endpoints.
+    // Carry the fuselage between those positions along the climb, independent of turns at either end.
+    const FVector SensorOffset=ShuttleBodyCenter-ShuttleFootprintCenter;
+    const FVector BerthOffset=FRotator(0,180.,0).RotateVector(SensorOffset);
+    const double Along=FMath::SmoothStep(ClimbStart,SurveyRange,Position.Y-HangarDoorY());
+    const FVector Body=Position+FMath::Lerp(BerthOffset,SensorOffset,Along);
+    return FTransform(Facing,(Body-Facing.RotateVector(ShuttleBodyCenter))*100.);
+}
+
 void AAquilaBoardingBay::Shuttle(USceneComponent* Frame, const TCHAR* Name)
 {
     if (!Frame) Frame=ShuttleFrame;
@@ -266,8 +356,10 @@ void AAquilaBoardingBay::Shuttle(USceneComponent* Frame, const TCHAR* Name)
         Beam(A,B,Width,Height,Finish,bSolid,Frame);
     };
     // Parked nose-out. Wing tips span 64 m. Nose and aft sill are 68 m apart.
-    ShuttlePart({0,65,8.4},{20,60,13},Pale,true,FRotator::ZeroRotator,OvalShape);
-    ShuttlePart({0,73,13.65},{11,27,4.7},Window,true,FRotator::ZeroRotator,OvalShape);
+    ShuttlePart(ShuttleBodyCenter,{20,60,13},Pale,true,FRotator::ZeroRotator,OvalShape);
+    const bool bPassengerCabin=bAutomaticFlight && Frame==ShuttleFrame;
+    // Keep the blue glazing low around the occupied shuttle's observation cabin.
+    ShuttlePart({0,73,bPassengerCabin ? 13.4 : 13.65},{11,27,bPassengerCabin ? 2.8 : 4.7},Window,true,FRotator::ZeroRotator,OvalShape);
     ShuttlePart({0,42,7.5},{15,24,10},Armor,true,FRotator::ZeroRotator,OvalShape);
     for (double Side : {-1.,1.})
     {

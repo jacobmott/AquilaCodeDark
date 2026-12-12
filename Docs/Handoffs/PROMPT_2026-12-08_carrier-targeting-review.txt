@@ -1,0 +1,8 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Carrier targeting and damage discussion, round 324.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/). Last real inbox read: reports/game-direction/inbox/20261209T034150Z.json. The targeting question came through chat.
+Jake noticed many shots converging on one part of each ship. Offensive guns aim at the opponent’s center. Only the kinetic cannon leads a moving ship. Damage uses one shield, the fitted armor and one hull pool. The surface contact drives the visible effect.
+Round 324 compares broad aim with concentration on an exposed gun bank. The design sketch covers both decks. The current Windows volley comes from round 323. The proposed first prototype adds aim spread and lets penetrating hits silence a local gun bank. The other option tests aim spread alone. Jake has not selected either. The rules remain open. No new gameplay or game launch this round. See Docs/Testing/native-carrier-targeting-review.json.
+The last tested package is .runtime/carrier-impacts-r323/package/Windows/Aquila.exe. Preserve the accepted crew, camera, hangars and turret layout. Ordinary Windows 172 stayed closed. Last verified defeat, helm Hold, revision 151681, parent 151680. Preserve both journals. Recheck before an authorized ordinary launch. Launch without injected input.
+Report 8953 serves this discussion. Research Console last answered on 8776. Sheet, Tripo and session Git approvals are spent. D&B stays paused.
+Do not start any of this. Read, say where things stand, then wait.

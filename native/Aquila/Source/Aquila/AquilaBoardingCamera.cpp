@@ -13,31 +13,71 @@ namespace
 {
 constexpr double SurveyPitchLimit=85.;
 constexpr double SurveyRangeMetres=3000.;
-const FRotator DefaultShuttleOrbit(-17.,118.,0.);
+
+double TiltDetachedView(double Pitch,double Delta)
+{
+    // Detaching at a pole preserves that exact view. Input can always tilt back toward level.
+    return FMath::Clamp(Pitch+Delta,FMath::Min(-SurveyPitchLimit,Pitch),FMath::Max(SurveyPitchLimit,Pitch));
+}
+
+FRotator InitialShuttleOrbit(const USceneComponent& Craft)
+{
+    // Use the hull for the opening composition only. The player owns this world heading afterwards.
+    return FRotator(-17.,FRotator::NormalizeAxis(Craft.GetComponentRotation().Yaw+118.),0.);
+}
+
+FRotator FaceOrbitFocus(const FRotator& Look,const FVector& Focus,const FVector& Eye)
+{
+    const FVector Direction=(Focus-Eye).GetSafeNormal();
+    if (Look.Vector().Equals(Direction,1.e-8)) return Look;
+    FRotator Facing=Direction.Rotation();
+    if (FMath::Abs(Look.Pitch)>90.)
+    {
+        Facing.Pitch=FRotator::NormalizeAxis(180.-Facing.Pitch);
+        Facing.Yaw=FRotator::NormalizeAxis(Facing.Yaw+180.);
+    }
+    if (Direction.SizeSquared2D()<1.e-12) Facing.Yaw=Look.Yaw;
+    Facing.Roll=Look.Roll;
+    return Facing;
+}
+}
+
+bool AAquilaBoardingWalker::UsesFullShuttleOrbit() const
+{
+    return !bUprightOrbitComparison && SurveyView==ESurveyView::Shuttle && !bExterior && !ParkedCameraTarget;
 }
 
 void AAquilaBoardingWalker::ResetSurveyCameras()
 {
+    LastOutsideEye.Reset();
+    LastHangarEye.Reset();
+    LastOrbitRetreat=FVector::ZeroVector;
     LeaveSpectator();
     ParkedCameraTarget=nullptr;
     SpectatorSpeed=60.;
     SurveyView=ESurveyView::Personal;
-    SeatLook=DeckLook=FRotator::ZeroRotator;
+    SeatLook=Bay->ActiveSurveyCraft()->GetRightVector().Rotation();
+    DeckLook=FRotator::ZeroRotator;
     FMinimalViewInfo Overview;
     Bay->HangarOverview(Overview);
     GalleryLook=Overview.Rotation;
-    FollowLook=DefaultShuttleOrbit;
+    FollowLook=InitialShuttleOrbit(*Bay->ActiveSurveyCraft());
+    FullOrbitLook=FollowLook;
     SeatFov=78.;
     DeckFov=GalleryFov=82.;
     FollowRange=100.;
+    WalkRange=420.;
     SetOrbitFrame(false);
 }
 
 void AAquilaBoardingWalker::CycleSurveyView()
 {
     if (bRiding) return;
+    LastOutsideEye.Reset();
+    LastHangarEye.Reset();
     switch (SurveyView)
     {
+    case ESurveyView::Walking:
     case ESurveyView::Personal:
         SurveyView=!bAboardShuttle && Bay->OnHangarDeck(GetActorLocation()) ? ESurveyView::Hangar : ESurveyView::Shuttle;
         break;
@@ -55,13 +95,17 @@ bool AAquilaBoardingWalker::ReadSurveyTurn(APlayerController& PC,double Seconds,
     {
         return KeySpeed*Seconds*(int32(PC.IsInputKeyDown(Positive))-int32(PC.IsInputKeyDown(Negative)));
     };
-    const double Yaw=MouseX*MouseLook+KeyTurn(EKeys::Right,EKeys::Left);
-    const double Pitch=MouseY*MouseLook+KeyTurn(EKeys::Up,EKeys::Down);
+    const double MouseYaw=MouseX*MouseLook;
+    const double MousePitch=MouseY*MouseLook;
+    const double KeyYaw=KeyTurn(EKeys::Right,EKeys::Left);
+    const double KeyPitch=KeyTurn(EKeys::Up,EKeys::Down);
+    const double Yaw=MouseYaw+KeyYaw;
+    const double Pitch=MousePitch+KeyPitch;
     if (SpectatorLook)
     {
         // Slate owns mouse drags in this view. Read only the keyboard axes here.
-        SpectatorRotation.Yaw=FRotator::NormalizeAxis(SpectatorRotation.Yaw+KeyTurn(EKeys::Right,EKeys::Left));
-        SpectatorRotation.Pitch=FMath::Clamp(SpectatorRotation.Pitch+KeyTurn(EKeys::Up,EKeys::Down),-SurveyPitchLimit,SurveyPitchLimit);
+        SpectatorRotation.Yaw=FRotator::NormalizeAxis(SpectatorRotation.Yaw+KeyYaw);
+        SpectatorRotation.Pitch=TiltDetachedView(SpectatorRotation.Pitch,KeyPitch);
         MoveSpectator(PC,Seconds);
         return true;
     }
@@ -71,14 +115,40 @@ bool AAquilaBoardingWalker::ReadSurveyTurn(APlayerController& PC,double Seconds,
         OrbitPitch=FMath::Clamp(OrbitPitch+Pitch,-SurveyPitchLimit,SurveyPitchLimit);
         return true;
     }
-    const bool Orbit=SurveyView==ESurveyView::Shuttle;
+    if (SurveyView==ESurveyView::Walking)
+    {
+        WalkLook.Yaw=FRotator::NormalizeAxis(WalkLook.Yaw+MouseYaw-KeyYaw);
+        WalkLook.Pitch=FMath::Clamp(WalkLook.Pitch+MousePitch-KeyPitch,-78.,72.);
+        return false; // Continue through the normal walking movement tick.
+    }
+    if (SurveyView==ESurveyView::Shuttle)
+    {
+        const bool Full=UsesFullShuttleOrbit();
+        FRotator& Look=Full ? FullOrbitLook : FollowLook;
+        if (Yaw==0. && Pitch==0.) return true;
+        const FVector Focus=Bay->SurveyOrbitFocus(ParkedCameraTarget);
+        FMinimalViewInfo View;
+        CalcSurveyCamera(View);
+        if (!LastOutsideEye.IsSet())
+        {
+            Look.Yaw=FRotator::NormalizeAxis(Look.Yaw-Yaw);
+            Look.Pitch=Full ? FRotator::NormalizeAxis(Look.Pitch-Pitch) : FMath::Clamp(Look.Pitch-Pitch,-SurveyPitchLimit,SurveyPitchLimit);
+            return true;
+        }
+        const double Radius=FVector::Dist(View.Location,Focus);
+        const double Tilt=Full ? -Pitch : FMath::Clamp(View.Rotation.Pitch-Pitch,-SurveyPitchLimit,SurveyPitchLimit)-View.Rotation.Pitch;
+        Look=Bay->TurnOutsideOrbit(Focus,View.Rotation,Radius,-Yaw,Tilt);
+        LastOutsideEye=Focus-Look.Vector()*Radius;
+        const FVector Back=View.Location-*LastOutsideEye;
+        if (Back.SizeSquared()>1.) LastOrbitRetreat=Back.GetSafeNormal();
+        return true;
+    }
     FRotator* Look=&DeckLook;
-    if (Orbit) Look=&FollowLook;
-    else if (SurveyView==ESurveyView::Hangar) Look=&GalleryLook;
+    if (SurveyView==ESurveyView::Hangar) Look=&GalleryLook;
     else if (bAboardShuttle) Look=&SeatLook;
     // Heading wraps around world up, independent of elevation, even at the tilt limits.
-    Look->Yaw=FRotator::NormalizeAxis(Look->Yaw+(Orbit?-Yaw:Yaw));
-    Look->Pitch=FMath::Clamp(Look->Pitch+(Orbit?-Pitch:Pitch),-SurveyPitchLimit,SurveyPitchLimit);
+    Look->Yaw=FRotator::NormalizeAxis(Look->Yaw+Yaw);
+    Look->Pitch=FMath::Clamp(Look->Pitch+Pitch,-SurveyPitchLimit,SurveyPitchLimit);
     return Look!=&DeckLook;
 }
 
@@ -93,9 +163,27 @@ void AAquilaBoardingWalker::ZoomCamera(double Factor)
         return;
     }
     if (!HasSurveyFlight()) return;
+    if (SurveyView==ESurveyView::Walking)
+    {
+        WalkRange=FMath::Clamp(WalkRange*Factor,150.,1000.);
+        return;
+    }
     if (SurveyView==ESurveyView::Shuttle)
     {
-        FollowRange=FMath::Clamp(FollowRange*Factor,48.,SurveyRangeMetres);
+        const double Requested=FMath::Clamp(FollowRange*Factor,48.,SurveyRangeMetres);
+        const FVector Focus=Bay->SurveyOrbitFocus(ParkedCameraTarget);
+        FMinimalViewInfo View;
+        CalcSurveyCamera(View);
+        if (!LastOutsideEye.IsSet()) FollowRange=Requested;
+        else
+        {
+            const FVector Eye=Bay->ZoomOutsideOrbit(Focus,View.Location,Requested*100.,LastOrbitRetreat);
+            auto& Look=UsesFullShuttleOrbit() ? FullOrbitLook : FollowLook;
+            Look=FaceOrbitFocus(View.Rotation,Focus,Eye);
+            const double Reached=FVector::Dist(Focus,Eye)/100.;
+            FollowRange=FMath::IsNearlyEqual(Reached,Requested,1.e-6) ? Requested : FMath::Clamp(Reached,48.,SurveyRangeMetres);
+            LastOutsideEye=Eye;
+        }
         return;
     }
     double& Fov=SurveyView==ESurveyView::Hangar ? GalleryFov : bAboardShuttle ? SeatFov : DeckFov;
@@ -107,25 +195,33 @@ void AAquilaBoardingWalker::CenterCamera()
     if (!HasSurveyFlight() || SpectatorLook) return;
     if (bExterior)
     {
-        if (!bDroneView) SetOrbitFrame(bDockFocus);
+        if (!bDroneView) SetOrbitFrame(bDockFocus,false);
         return;
     }
     switch (SurveyView)
     {
-    case ESurveyView::Shuttle: FollowLook=DefaultShuttleOrbit; FollowRange=100.; break;
+    case ESurveyView::Walking:
+        WalkLook=FRotator(-12.,GetActorRotation().Yaw,0.);
+        break;
+    case ESurveyView::Shuttle:
+        LastOutsideEye.Reset();
+        LastHangarEye.Reset();
+        if (UsesFullShuttleOrbit())
+            FullOrbitLook=FRotator(0.,Bay->ActiveSurveyCraft()->GetRightVector().Rotation().Yaw,0.);
+        else
+            FollowLook=InitialShuttleOrbit(ParkedCameraTarget ? *ParkedCameraTarget : *Bay->ActiveSurveyCraft());
+        break;
     case ESurveyView::Hangar:
     {
         FMinimalViewInfo Overview;
         Bay->HangarOverview(Overview);
         GalleryLook=Overview.Rotation;
-        GalleryFov=82.;
         break;
     }
     case ESurveyView::Personal:
-        if (bAboardShuttle) { SeatLook=FRotator::ZeroRotator; SeatFov=78.; }
+        if (bAboardShuttle) SeatLook=Bay->ActiveSurveyCraft()->GetRightVector().Rotation();
         else if (Controller)
         {
-            DeckFov=82.;
             const FVector ToStand=Bay->BerthCenter()-GetActorLocation();
             const double Yaw=Bay->OnHangarDeck(GetActorLocation()) && ToStand.SizeSquared2D()>100. ?
                 ToStand.Rotation().Yaw : Controller->GetControlRotation().Yaw;
@@ -136,13 +232,87 @@ void AAquilaBoardingWalker::CenterCamera()
     }
 }
 
-bool AAquilaBoardingWalker::CalcSurveyCamera(FMinimalViewInfo& View) const
+bool AAquilaBoardingWalker::CalcSurveyCamera(FMinimalViewInfo& View)
 {
     switch (SurveyView)
     {
-    case ESurveyView::Shuttle:
-        Bay->SurveyOrbit(View,FollowLook,FollowRange,ParkedCameraTarget);
+    case ESurveyView::Walking:
+        CalcWalkingCamera(View);
         return true;
+    case ESurveyView::Shuttle:
+    {
+        const FVector Focus=Bay->SurveyOrbitFocus(ParkedCameraTarget);
+        auto& Look=UsesFullShuttleOrbit() ? FullOrbitLook : FollowLook;
+        const FVector Wanted=Focus-Look.Vector()*FollowRange*100.;
+        bool ExitThroughPort=false;
+        if (!LastOutsideEye.IsSet() && (ParkedCameraTarget || Bay->IsShuttleParked()) && Bay->InCameraHangar(Focus))
+        {
+            Bay->SurveyOrbit(View,Look,FollowRange,ParkedCameraTarget);
+            if (Bay->InCameraHangar(View.Location))
+            {
+                LastHangarEye=View.Location;
+                return true;
+            }
+            if (Bay->CarrierEnvelopeTravel(Wanted,Wanted)==1. && Bay->CarrierEnvelopeTravel(View.Location,View.Location)==1.)
+            {
+                LastOutsideEye=View.Location;
+                LastOutsideFocus=Focus;
+                LastHangarEye.Reset();
+                return true;
+            }
+            ExitThroughPort=true;
+        }
+        else if (!LastOutsideEye.IsSet() && Bay->InCameraHangar(Focus))
+            ExitThroughPort=Bay->OrbitEyeBlocked(Wanted,Focus,true);
+        if (ExitThroughPort || (LastHangarEye.IsSet() && (Bay->InCameraHangar(*LastHangarEye) || Bay->OrbitEyeBlocked(Wanted,Focus,true))))
+        {
+            // On leaving the bay, enter the outside orbit on the open side of the port.
+            // Starting on a rear face could trap the eye there as the shuttle flies away.
+            const FRotator Seaward=FaceOrbitFocus(Look,Focus,Focus+Bay->GetActorRightVector()*FollowRange*100.);
+            Bay->SurveyOrbit(View,Seaward,FollowRange,ParkedCameraTarget,true);
+            const double Radius=FVector::Dist(View.Location,Focus);
+            Look=Bay->TurnOutsideOrbit(Focus,Seaward,Radius,
+                FMath::FindDeltaAngleDegrees(Seaward.Yaw,Look.Yaw),FMath::FindDeltaAngleDegrees(Seaward.Pitch,Look.Pitch));
+            View.Location=Focus-Look.Vector()*Radius;
+            View.Rotation=Look;
+        }
+        else if (LastOutsideEye.IsSet() && !Bay->OrbitEyeBlocked(*LastOutsideEye,Focus,true))
+        {
+            // The moving shuttle carries the pivot. The eye can only follow across a clear path.
+            FVector Normal;
+            const double Travel=Bay->OrbitTravel(*LastOutsideEye,Wanted,Focus,&Normal);
+            View.Location=FMath::Lerp(*LastOutsideEye,Wanted,Travel);
+            if (Travel<1. && !Focus.Equals(LastOutsideFocus,.01))
+            {
+                // Follow along the near face at the shuttle's speed until its chosen offset clears.
+                const FVector Slide=FVector::VectorPlaneProject(Wanted-View.Location,Normal)
+                    .GetClampedToMaxSize(FVector::Dist(LastOutsideFocus,Focus));
+                View.Location+=Slide*Bay->OrbitTravel(View.Location,View.Location+Slide,Focus);
+            }
+            View.Rotation=FaceOrbitFocus(Look,Focus,View.Location);
+            View.FOV=70.;
+        }
+        else
+        {
+            Bay->SurveyOrbit(View,Look,FollowRange,ParkedCameraTarget,true);
+            if (LastOutsideEye.IsSet())
+            {
+                // A moving object can occupy the old eye. Its recovery must stay on this side of the carrier.
+                const FVector From=*LastOutsideEye;
+                const double Hit=Bay->CarrierEnvelopeTravel(From,View.Location);
+                if (Hit<1.)
+                {
+                    const double Gap=2./FMath::Max(1.,FVector::Dist(From,View.Location));
+                    View.Location=FMath::Lerp(From,View.Location,FMath::Max(0.,Hit-Gap));
+                    View.Rotation=FaceOrbitFocus(Look,Focus,View.Location);
+                }
+            }
+        }
+        LastHangarEye.Reset();
+        LastOutsideEye=View.Location;
+        LastOutsideFocus=Focus;
+        return true;
+    }
     case ESurveyView::Hangar:
         Bay->HangarOverview(View);
         View.Rotation=GalleryLook;
@@ -157,31 +327,14 @@ bool AAquilaBoardingWalker::CalcSurveyCamera(FMinimalViewInfo& View) const
     return false;
 }
 
-FVector AAquilaBoardingBay::SurveyOrbitFocus(const USceneComponent* Target) const
+void AAquilaBoardingBay::SurveyOrbit(FMinimalViewInfo& View,const FRotator& Look,double Distance,const USceneComponent* Target,bool ExteriorEye) const
 {
-    return (Target ? Target : ShuttleFrame.Get())->GetComponentTransform().TransformPosition(FVector(0,6100,800));
-}
-
-void AAquilaBoardingBay::SurveyOrbit(FMinimalViewInfo& View,const FRotator& Look,double Distance,const USceneComponent* Target) const
-{
-    // Start above the shuttle roof. Keep the requested lateral view when a low ceiling limits camera height.
-    const auto* Frame=Target ? Target : ShuttleFrame.Get();
-    const FTransform& Transform=Frame->GetComponentTransform();
-    const FVector Pivot=Transform.TransformPosition(FVector(0,6100,1750));
-    const FVector Focus=SurveyOrbitFocus(Frame);
-    const FRotator Aim(Look.Pitch,Frame->GetComponentRotation().Yaw+Look.Yaw,0.);
-    FVector Eye=Focus-Aim.Vector()*Distance*100.;
-    const auto Probe=FCollisionShape::MakeSphere(80.f);
-    const auto Query=FlightQuery(Frame);
-    FHitResult Hit;
-    constexpr double SurfaceClearanceCm=25.;
-    if (GetWorld()->SweepSingleByChannel(Hit,Pivot,FVector(Pivot.X,Pivot.Y,Eye.Z),FQuat::Identity,ECC_Visibility,Probe,Query))
-        Eye.Z=Hit.Location.Z+FMath::Sign(Pivot.Z-Eye.Z)*SurfaceClearanceCm;
-    if (GetWorld()->SweepSingleByChannel(Hit,Pivot,Eye,FQuat::Identity,ECC_Visibility,Probe,Query))
-        Eye=Pivot+(Eye-Pivot).GetSafeNormal()*FMath::Max(0.,static_cast<double>(Hit.Distance)-SurfaceClearanceCm);
-    View.Location=Eye;
-    // A ceiling can shorten the orbit. Preserve the requested heading when close to the roof.
-    View.Rotation=FRotator(FMath::Clamp((Focus-Eye).Rotation().Pitch,-SurveyPitchLimit,SurveyPitchLimit),Aim.Yaw,0.);
+    const FVector Focus=SurveyOrbitFocus(Target);
+    const FVector Outward=-Look.Vector();
+    // Clearance changes the rendered radius only. The next clear frame uses the player's stored distance.
+    const double Radius=ClearOrbitRadius(Focus,Outward,Distance*100.,ExteriorEye);
+    View.Location=Focus+Outward*Radius;
+    View.Rotation=Look;
     View.FOV=70.;
 }
 
@@ -197,13 +350,22 @@ FString AAquilaBoardingWalker::SurveyRangeLabel(FVector Eye) const
 FString AAquilaBoardingWalker::SurveyCameraControls() const
 {
     if (SpectatorLook) return FString::Printf(TEXT("WASD  Fly    R / F  Rise / fall    Right-drag or arrows  Look    Shift  Fast    Wheel  Speed  %.0f m/s"),SpectatorSpeed);
+    if (!bExterior && SurveyView==ESurveyView::Walking)
+        return (bManualWalk ? FString(TEXT("WASD  Walk    M  Resume duty    ")) : FString())+
+            TEXT("Mouse or arrows  Orbit    Wheel  Zoom    C  Behind    P  First person    G  Detach    R  Restart");
     FString Help=(bExterior || SurveyView==ESurveyView::Shuttle) ? TEXT("Mouse or arrows  Orbit") : TEXT("Mouse or arrows  Look");
-    Help+=TEXT("    Wheel  Zoom    C  Center    G  Detach    ");
+    if (UsesFullShuttleOrbit())
+        Help=TEXT("Mouse or arrows  Full orbit    Wheel  Zoom    C  Upright stern    G  Detach    ");
+    else
+        Help+=TEXT("    Wheel  Zoom    C  Center    G  Detach    ");
     if (bExterior) return Help+TEXT("V  Ship / doors    Tab  Return");
     if (SurveyView==ESurveyView::Shuttle) Help+=bAboardShuttle ? TEXT("V  Window seat") : TEXT("V  Back to your spot");
     else if (SurveyView==ESurveyView::Hangar || bAboardShuttle) Help+=TEXT("V  Orbit Peregrine");
-    else if (Bay->OnHangarDeck(GetActorLocation())) Help+=TEXT("WASD  Walk    V  Hangar overlook");
-    else Help+=TEXT("WASD  Walk    V  Orbit Peregrine");
+    else
+    {
+        if (bManualWalk) Help+=TEXT("WASD  Walk    M  Resume duty    ");
+        Help+=Bay->OnHangarDeck(GetActorLocation()) ? TEXT("P  Walking orbit    V  Hangar overlook") : TEXT("P  Walking orbit    V  Orbit Peregrine");
+    }
     return Help+TEXT("    Tab  Carrier    R  Restart");
 }
 
@@ -215,8 +377,12 @@ void AAquilaBoardingWalker::ToggleSpectator()
     if (!HasSurveyFlight() || !PC || !Viewport) return;
     FMinimalViewInfo View;
     CalcCamera(0.f,View);
+    LastOutsideEye.Reset();
+    LastHangarEye.Reset();
     SpectatorEye=View.Location;
     SpectatorRotation=View.Rotation;
+    if (UsesFullShuttleOrbit() && FMath::Abs(SpectatorRotation.Pitch)>90.)
+        SpectatorRotation=SpectatorRotation.GetEquivalentRotator().GetNormalized();
     SpectatorFov=View.FOV;
     GetCharacterMovement()->StopMovementImmediately();
     SAssignNew(SpectatorLook,SAquilaMouseLook)
@@ -252,6 +418,8 @@ void AAquilaBoardingWalker::FollowPeregrine()
 {
     if (!HasSurveyFlight()) return;
     LeaveSpectator();
+    LastOutsideEye.Reset();
+    LastHangarEye.Reset();
     bExterior=false;
     SurveyView=ESurveyView::Shuttle;
     ParkedCameraTarget=nullptr;
@@ -261,7 +429,7 @@ void AAquilaBoardingWalker::FollowPeregrine()
 void AAquilaBoardingWalker::DragSpectator(FVector2D Delta,FKey Button)
 {
     SpectatorRotation.Yaw=FRotator::NormalizeAxis(SpectatorRotation.Yaw+Delta.X*.375);
-    SpectatorRotation.Pitch=FMath::Clamp(SpectatorRotation.Pitch-Delta.Y*.3,-SurveyPitchLimit,SurveyPitchLimit);
+    SpectatorRotation.Pitch=TiltDetachedView(SpectatorRotation.Pitch,-Delta.Y*.3);
 }
 
 void AAquilaBoardingWalker::ChangeSpectatorSpeed(float Steps)
@@ -311,5 +479,4 @@ void AAquilaBoardingWalker::PickSpectatorShip(FVector2D ViewUV)
     if (Target==Bay->GetRootComponent()) { ToggleExterior(); return; }
     FollowPeregrine();
     if (Target!=Bay->ActiveSurveyCraft()) ParkedCameraTarget=Target;
-    CenterCamera();
 }

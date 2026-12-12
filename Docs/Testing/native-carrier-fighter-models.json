@@ -1,0 +1,216 @@
+{
+  "round": 380,
+  "checked_at_utc": "2026-12-11T07:45:38.201575+00:00",
+  "scope": "Local Windows Development simulator and editable fighter art",
+  "engine": "Unreal Engine 5.8.4",
+  "art_manifest": "Docs/Plans/ShipHulls/carrier-fighter-art-sources.json",
+  "studio_jobs": 2,
+  "studio_credits": [
+    55,
+    55
+  ],
+  "approved_credits": 120,
+  "studio_wallet": [
+    24620,
+    24565,
+    24510
+  ],
+  "default_fighters": 2,
+  "max_fighters_per_carrier": 10,
+  "wing_results": [
+    {
+      "carrier": "Delta Tree",
+      "fitted": 1,
+      "launched": 1,
+      "lost": 0,
+      "recovered": 1,
+      "surviving_returns": 1
+    },
+    {
+      "carrier": "Glacier Tongue",
+      "fitted": 1,
+      "launched": 1,
+      "lost": 0,
+      "recovered": 1,
+      "surviving_returns": 1
+    },
+    {
+      "carrier": "Delta Tree",
+      "fitted": 2,
+      "launched": 2,
+      "lost": 1,
+      "recovered": 1,
+      "surviving_returns": 1
+    },
+    {
+      "carrier": "Glacier Tongue",
+      "fitted": 2,
+      "launched": 2,
+      "lost": 1,
+      "recovered": 1,
+      "surviving_returns": 1
+    },
+    {
+      "carrier": "Delta Tree",
+      "fitted": 10,
+      "launched": 10,
+      "lost": 7,
+      "recovered": 4,
+      "surviving_returns": 3
+    },
+    {
+      "carrier": "Glacier Tongue",
+      "fitted": 10,
+      "launched": 10,
+      "lost": 6,
+      "recovered": 5,
+      "surviving_returns": 4
+    }
+  ],
+  "frames": {
+    "delta-field": ".runtime/fighter-models-r380/frames/20261211T074440931959Z/frames/delta-field.png",
+    "glacier-field": ".runtime/fighter-models-r380/frames/20261211T074440931959Z/frames/glacier-field.png",
+    "delta-wreck": ".runtime/fighter-models-r380/frames/20261211T074440931959Z/frames/delta-wreck.png",
+    "glacier-wreck": ".runtime/fighter-models-r380/frames/20261211T074440931959Z/frames/glacier-wreck.png"
+  },
+  "frame_sha256": {
+    "delta-field": "596e95b0e8aae9e89322cb14f8a0f1b9a5b3157d5479c2d143d55081ae52cb66",
+    "glacier-field": "ccd0e93dd239a30001293f5bd6e0f1c4e6462ac35e4f6728e8593308dc7a11e7",
+    "delta-wreck": "fa826d3a299542ee775f9ca3f0dd7aec2015ef62ae7050da1eefe8df7fe27a86",
+    "glacier-wreck": "bcd6fb8e7fc753fea87a4146c131eb83fa939f8ce0c4f720f3f3f26b6ae85968"
+  },
+  "tests": {
+    "Aquila.Input.SpatialTurretDuel.DirectLaunch": {
+      "run": "20261211T074513531523Z",
+      "path": ".runtime/fighter-models-r380/barrels/20261211T074513531523Z/report/index.json",
+      "name": "Aquila.Input.SpatialTurretDuel.DirectLaunch",
+      "state": "Success",
+      "evidence": []
+    },
+    "Aquila.Combat.CarrierEndurance": {
+      "run": "20261211T073734242804Z",
+      "path": ".runtime/fighter-models-r380/endurance/20261211T073734242804Z/report/index.json",
+      "name": "Aquila.Combat.CarrierEndurance",
+      "state": "Success",
+      "evidence": []
+    },
+    "Aquila.Input.CarrierDefenseFitting": {
+      "run": "20261211T074521666766Z",
+      "path": ".runtime/fighter-models-r380/fitting/20261211T074521666766Z/report/index.json",
+      "name": "Aquila.Input.CarrierDefenseFitting",
+      "state": "Success",
+      "evidence": []
+    },
+    "Aquila.Combat.CarrierSurfaceStops": {
+      "run": "20261211T074529374293Z",
+      "path": ".runtime/fighter-models-r380/fixed/20261211T074529374293Z/report/index.json",
+      "name": "Aquila.Combat.CarrierSurfaceStops",
+      "state": "Success",
+      "evidence": []
+    },
+    "Aquila.Input.ReceiverDuel.BothShips": {
+      "run": "20261211T074505317999Z",
+      "path": ".runtime/fighter-models-r380/fixed/20261211T074505317999Z/report/index.json",
+      "name": "Aquila.Input.ReceiverDuel.BothShips",
+      "state": "Success",
+      "evidence": []
+    },
+    "Aquila.Input.CarrierDeployables": {
+      "run": "20261211T074440931959Z",
+      "path": ".runtime/fighter-models-r380/frames/20261211T074440931959Z/report/index.json",
+      "name": "Aquila.Input.CarrierDeployables",
+      "state": "Success",
+      "evidence": [
+        "Wing camera | side 0 | berth 2 | wreck 0 | seconds 27.63",
+        "Wing camera | side 1 | berth 2 | wreck 0 | seconds 27.77",
+        "Wing camera | side 0 | berth 2 | wreck 1 | seconds 33.67",
+        "Wing camera | side 1 | berth 2 | wreck 1 | seconds 33.70"
+      ]
+    },
+    "Aquila.Combat.CarrierStores": {
+      "run": "20261211T073734221726Z",
+      "path": ".runtime/fighter-models-r380/stores/20261211T073734221726Z/report/index.json",
+      "name": "Aquila.Combat.CarrierStores",
+      "state": "Success",
+      "evidence": [
+        "Carrier timing | kit 1 | disabled 139.23 | exploded 145.27",
+        "Carrier timing | kit 0 | disabled 99.17 | exploded 105.17"
+      ]
+    },
+    "Windows fighter wings": {
+      "run": "20261211T074450558118Z",
+      "path": ".runtime/fighter-models-r380/windows-wing/20261211T074450558118Z/report/index.json",
+      "name": "Aquila.Combat.FighterWings",
+      "state": "Success",
+      "evidence": [
+        "Fighter wing | side 0 | fitted 1 | launched 1 | lost 0 | recovered 1 | surviving returns 1",
+        "Fighter wing | side 1 | fitted 1 | launched 1 | lost 0 | recovered 1 | surviving returns 1",
+        "Fighter wing | side 0 | fitted 2 | launched 2 | lost 1 | recovered 1 | surviving returns 1",
+        "Fighter wing | side 1 | fitted 2 | launched 2 | lost 1 | recovered 1 | surviving returns 1",
+        "Fighter wing | side 0 | fitted 10 | launched 10 | lost 7 | recovered 4 | surviving returns 3",
+        "Fighter wing | side 1 | fitted 10 | launched 10 | lost 6 | recovered 5 | surviving returns 4"
+      ]
+    },
+    "Editor fighter wings": {
+      "run": "20261211T073734268346Z",
+      "path": ".runtime/fighter-models-r380/wing/20261211T073734268346Z/report/index.json",
+      "name": "Aquila.Combat.FighterWings",
+      "state": "Success",
+      "evidence": [
+        "Fighter wing | side 0 | fitted 1 | launched 1 | lost 0 | recovered 1 | surviving returns 1",
+        "Fighter wing | side 1 | fitted 1 | launched 1 | lost 0 | recovered 1 | surviving returns 1",
+        "Fighter wing | side 0 | fitted 2 | launched 2 | lost 1 | recovered 1 | surviving returns 1",
+        "Fighter wing | side 1 | fitted 2 | launched 2 | lost 1 | recovered 1 | surviving returns 1",
+        "Fighter wing | side 0 | fitted 10 | launched 10 | lost 7 | recovered 4 | surviving returns 3",
+        "Fighter wing | side 1 | fitted 10 | launched 10 | lost 6 | recovered 5 | surviving returns 4"
+      ]
+    }
+  },
+  "stock_disabled_seconds": 139.23,
+  "stock_breakup_seconds": 145.27,
+  "saves": {
+    "unchanged": true,
+    "ordinary_revision": 151681,
+    "ordinary_parent": 151680,
+    "normal_inventory_hash": "1ac8f2ed95baab6e94035c163d63a423fb7ff197d0a8a9fda8d8baa6cb4eca6d",
+    "desktop_revision_count": 3,
+    "before": ".runtime/fighter-wings-r379/journals-before.json",
+    "after": ".runtime/fighter-models-r380/journals-after.json"
+  },
+  "windows": {
+    "binary": ".runtime/fighter-models-r380/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "e8880303f973cd39250ca1a521226213fb9df0b0c1fb3ee3b4d8824c9b454e0e",
+    "build_log": ".runtime/fighter-models-r380/package.log",
+    "shortcut": ".runtime/fighter-models-r380/simulator-shortcut.json"
+  },
+  "verified": [
+    "Both editable reference files reopened with four aligned guides and six packed images.",
+    "Each Unreal fighter has one intact textured mesh, a matching 108% shield and three shaded wreck sections with exposed alloy.",
+    "Glacier's real triangles leave the gap between its main body and outer blade open.",
+    "Each fragment's cooling glow follows a point on its own cut surface.",
+    "A normal round meets a charged fighter shield first. Phase passes through it and can stop on the hull.",
+    "The spectator captures follow normal simulator contacts. Each replays the automatic duel to the corresponding event."
+  ],
+  "open": [
+    "Owner visual review of fitted fighters.",
+    "Campaign acquisition, replacements and persistent repair."
+  ],
+  "viewer": {
+    "page": "fighter-studies.html",
+    "report_round": 380,
+    "verified_in": "Paseo workspace browser",
+    "models_loaded": [
+      "delta-tree",
+      "glacier-tongue"
+    ],
+    "navigation_checked": [
+      "free flight",
+      "orbit"
+    ],
+    "checked": [
+      "Both shipped GLBs matched the Blender SHA-256 over local HTTP.",
+      "The four served screenshots matched the packaged run.",
+      "The report snapshot showed round 380 with no outstanding question."
+    ]
+  }
+}

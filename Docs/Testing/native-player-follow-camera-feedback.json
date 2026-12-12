@@ -1,0 +1,19 @@
+{
+  "round": 292,
+  "local_date": "2026-12-07",
+  "source": "Jake in chat after the Windows carrier playtest",
+  "quote": "I think that's working good.",
+  "scope": "The position-only follow camera and player-controlled view.",
+  "build_record": "Docs/Testing/native-player-follow-camera.json",
+  "session": {
+    "run": ".runtime/player-follow-r291/play/20261208T002404788354Z",
+    "game_log_sha256": "88e59a2e41944935fd2fd922a35f5304cbfbd1b262eb72ed18648fa842a933b2",
+    "delta_tree_returned_to_berth_01": true,
+    "closed_utc": "2026-12-08T00:26:14.005Z",
+    "journals_checked_utc": "2026-12-08T00:27:50.337839+00:00",
+    "journals_matched": true,
+    "revision": 151681,
+    "parent": 151680,
+    "desktop_entries": 3
+  }
+}

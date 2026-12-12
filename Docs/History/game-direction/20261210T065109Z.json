@@ -1,0 +1,8 @@
+{
+  "source": "Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md",
+  "archive": "Docs/History/game-direction/20261210T065109Z.md",
+  "saved_at_utc": "2026-12-10T06:51:09.229980+00:00",
+  "sha256": "ba626e45215610cc3df3242441ca8484fe6c418c36a337a62b122ca27b7d6b2f",
+  "bytes": 8437,
+  "reason": "Preserve the exact damage-effects checkpoint before the sightline fix and wreckage direction."
+}

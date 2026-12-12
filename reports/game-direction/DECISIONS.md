@@ -1,5 +1,289 @@
 # Ship exterior review decisions
 
+## Round 384 accepts the fighter swarms
+
+Jake accepted the sustained attacks around the opposing carrier and the smoother turns. Keep the round 383 flight as the reference for both wings. [Jake’s review](../../Docs/Testing/native-carrier-fighter-swarm-feedback.json).
+
+## Round 383 sends the wing to the opposing carrier
+
+Jake wants the fighters to cross the battle, swarm the other ship and fight with ample ammunition. He rejected the brief sortie near home and abrupt right-angle changes. Both fighters now attack on rounded paths. The working magazine holds 120 cannon rounds per craft. [Windows duel checks](../../Docs/Testing/native-carrier-fighter-swarm.json).
+
+## Round 382 keeps fighter jobs visible during the pass
+
+Jake saw fighters waiting far from the ships and asked what they were doing. The stock lead fires at the opposing carrier. Cover fighters intercept hostile fighters. The corrected route keeps passes near the carrier and circles a busy gate. Airborne survivors regroup near the wreck when their carrier loses power. The selected fighter’s current order appears beside its camera controls. Visual review remains open. [Measured routes](../../Docs/Testing/native-carrier-fighter-routes.json).
+
+## Rounds 379–380 give each carrier its own fighter design
+
+Jake wants the wing to start with one or two fighters and grow to about ten. Each craft carries its own shield and shares the carriers’ damage rules. The simulator starts with two and supports ten per side. Jake approved one Tripo Studio model for each design, capped at 60 credits each and 120 total. Both jobs cost 55 credits. Both originals are saved locally. The fighter designs await Jake’s visual review. [Artwork and spend](../../Docs/Plans/ShipHulls/carrier-fighter-art-sources.json) · [Fighter checks](../../Docs/Testing/native-carrier-fighter-models.json).
+
+## Round 377 accepts the carrier breakup
+
+Jake approved the burning hull sections drifting apart on Delta Tree and Glacier Tongue. [Owner feedback](../../Docs/Testing/native-carrier-wreckage-feedback.json).
+
+## Round 376 leaves burning pieces of each carrier after breakup
+
+Jake wants the hull to come apart and the burning pieces to float away from one another. Each carrier now separates into seven textured sections of its own hull, including the prow, bridge and drives. Individual fires cool while the metal keeps moving. [Packaged sequences and late views](../../Docs/Testing/native-carrier-wreckage.json).
+
+## Round 375 stops rounds on the hull and shows the core failing
+
+Jake saw rounds exit a carrier and Delta go cold before the final explosion. Both complete carriers now stop incoming fire at their first solid surface, including during their final call. Regular shots hit a charged shield first. Phase shots can cross it. The six-second warning stays, with the first breach burning and further vents spreading until breakup. [Windows comparisons](../../Docs/Testing/native-carrier-surface-breakup.json).
+
+## Round 374 gives the carriers a last call and deployable defenses
+
+Jake wants each living core to sense imminent destruction and respond in character. The moving duel now gives Delta a frightened call and Glacier a protective one. Each carrier can unfold spare plating over a worn side and release a decoy against a fighter’s seeker. Each has one fighter that returns to its own hangar to rearm. Dedicated scream performances and larger fighter wings remain open. [Playable duel and separate final calls](../../Docs/Testing/native-carrier-deployables.json).
+
+## Round 373 gives carrier battles room for conversation
+
+Jake wants large ships to stay in combat long enough for a conversation. He wants upgrades and armor placement to matter enough for a ship to turn a damaged side away. The first moving-duel tuning adds a rechargeable shield, local armor wear and a configurable belt. Campaign acquisition and the final target duration remain open. [Timed duel and fitting checks](../../Docs/Testing/native-carrier-endurance.json).
+
+## Round 372 puts the cast voices on the Windows intercom
+
+Jake approved connecting the recorded dialogue to the game. The simulator now plays 19 recordings per carrier, including ten captions with distinct performances on each ship. The first-contact greeting still needs cast recordings and an encounter cue. The approved credit pass remains spent. [Packaged intercom and controls](../../Docs/Testing/native-carrier-cast-intercom.json).
+
+## Round 371 accepts the three battle personalities
+
+Jake agreed with eager Delta Tree, protective Glacier Tongue and a wary future ship. The same four words now have three local acting references. All use one stock voice at matched playback levels. The combined reel lasts 5.62 seconds. The first-contact cue and its cast recordings remain open. The listening study used zero ElevenLabs credits. [Acting study and playback checks](../../Docs/Testing/carrier-first-contact-readings.json).
+
+## Round 370 asks for more energy as battle approaches
+
+Jake wants some ships to raise their voices or sound happy approaching or fighting an enemy. Other ships can be timid. He asked how many personalities to start with. The recommendation is eager Delta, protective Glacier and a wary future ship. The count and assignments remain proposals. The report compares both cast voices when gaining ground and after serious damage. First contact has written acting directions. [Battle voice direction](../../knowledge/game-direction.md#how-the-ships-sound-in-battle).
+
+## Round 369 casts both ship voices and delivers their dialogue
+
+Jake chose “Cast both and record.” Delta Tree uses Delta 5. Glacier Tongue uses Glacier 6. Both permanent voices were saved and checked in his ElevenLabs library. Each said the Peregrine test sentence before recording 19 game lines. The 40 speech receipts total 2,068 credits. Earlier auditions used the other 1,946 booked credits. The report plays every take with its accepted mix. The offline set includes WAV masters and captions. The Windows build still uses its earlier speech. [Jake’s casting decision](inbox/20261211T030358Z.json) · [Recordings and checks](../../Docs/Testing/carrier-voice-recordings.json).
+
+## Round 368 confirms which speakers sound the right age
+
+Jake selected “Delta 5 sounds right” and “Glacier 6 sounds right” in the age check. Those two advance to final casting. Their original audition identities and full recordings match the picks. The existing reserve covers two new readings and 38 current game lines. No budget change or final casting choice came with this reply. [Submitted answers](inbox/20261211T025353Z.json) · [Audition and recording checks](../../Docs/Testing/carrier-voice-age-picks.json).
+
+## Round 367 sets the voices’ age
+
+Jake said some speakers sound too old. Both ships should sound like adults in their twenties. Keep the smooth, intimate and slightly ethereal direction. Delta 5, Glacier 6 and Glacier 18 have local comparisons using the same words. The previous leads remain playable. These examples cost zero new credits. The age check leaves final casting open. [Playable auditions and original casting directions](../../Docs/Testing/carrier-voice-younger-auditions.json).
+
+## Round 366 changes the character of the ship voices
+
+Jake asked for sexy, smooth, interesting voices with a slight ethereal quality, like a god or a being from another world. Four local auditions retain the original performers. Delta 11 and 18 carry a high harmony. Glacier 20 and 14 carry a lower one. Each has a volume-matched original for comparison. Jake has yet to select a speaker or approve new casting. [Playable voice direction](../../Docs/Testing/carrier-voice-ethereal-audition.json).
+
+## Round 365 delivers the wider voice audition
+
+Jake approved the 4,014-credit full pass in chat. The original three and 18 new voices per ship are playable. Either ship’s number 21 is eligible as the alternate. Jake chooses one speaker per ship before saving the voices and recording dialogue. The audition estimate totals 1,946, leaving 2,068 for the two fresh readings and all 38 game lines. [Casting roster and credit record](../../Docs/Testing/carrier-voice-expanded-auditions.json).
+
+## Round 364 widens the voice search
+
+Jake asked to hear about twenty different voices per ship before casting. The plan keeps the existing six. Twelve new designs would add 18 per ship, including one alternate. The twelve dry runs quote 1,668 additional credits. Keeping the two fresh readings and all 38 game lines would raise the total from 2,346 to 4,014. Jake has not chosen a revised budget. [Casting options and quote](../../Docs/Testing/carrier-voice-expansion-quote.json).
+
+## Round 363 approves the full ElevenLabs casting pass
+
+Jake chose the 2,346-credit pass in chat. It includes three auditions per ship, two new readings and 38 game lines. The report plays all six audition recordings. Jake chooses one for each ship before either speaker is saved. [Casting evidence](../../Docs/Testing/carrier-voice-auditions.json).
+
+## Round 362 checks Jake’s ElevenLabs route
+
+Jake suggested using his ElevenLabs account for original ship voices and future dialogue. Content Automation has the design and speech runner. Production Tools has the shared sound-effects runner. Read-only account checks succeeded and six draft jobs passed the shared quote. The first casting pass still needs a cap. [Aquila scope and quote](../../Docs/Testing/carrier-voice-casting-quote.json).
+
+## Round 361 calls for recognizable voices on new lines
+
+Jake wants a natural voice for each ship that can read arbitrary text. The recommendation is to audition original speakers locally first. Compare fear, relief and ordinary speech, then listen to an unfamiliar sentence. Voice casting and provider choice remain open. [Voice direction and sources](../../knowledge/game-direction.md#the-ships-ai-core-room).
+
+## Round 360 gives each ship a voice outside its core
+
+Jake approved the living ship and hologram room. He wants to speak with the ship from elsewhere and hear its feelings without prompting. Fear should depend on the ship’s personality. The first pair casts Delta as expressive and Glacier as composed. Both can remember reassurance and explain a real turn. These personalities and voices await play review. [Windows rooms and speech](../../Docs/Testing/native-carrier-intercom.json).
+
+## Round 359 gives the ship’s intelligence a home
+
+Jake wants each ship to have a living, almost conscious AI that the observer can visit. He proposed finding skills, fitting them into visible sockets and keeping all current skills enabled for testing. One AI core room with a central hologram, a logic rack and a weapons table is the design recommendation. The browser study uses sample dialogue and one recoverable survey module. A walkable game room and progression are future work. [Room design](../../knowledge/game-direction.md#the-ships-ai-core-room) · [Try the room study](http://127.0.0.1:8953/ai-core-room.html).
+
+## Round 358 gives each ship a reason to maneuver
+
+Jake accepted the engine-driven motion. He wants each carrier to move for reasons an observer can understand. His examples were clearing its guns, protecting a vulnerable part and reaching a vulnerable part of the other ship. The simulator now derives those choices from real gun reports and recent hits. Each ship names its current reason on screen. The new decisions await Jake’s play review. [Windows combat helm](../../Docs/Testing/native-carrier-combat-helm.json).
+
+## Round 355 puts the helm in control of the engines
+
+Jake wants each engine to cause the motion seen in the duel. A helm command requests thrust. Each working outlet applies its own force at its mount. The visible exhaust follows delivered thrust. Cutting power leaves the existing drift and turn intact. The normal Windows simulator now uses this on both carriers. The fixed exchanges still give repeatable comparisons of turret damage. [Windows flight and cutoff test](../../Docs/Testing/native-carrier-propulsion.json).
+
+## Round 354 calls for visible carrier movement
+
+After playing the turret power test, Jake said the turrets looked good. The ships looked like “two statues with turrets shooting at each other.” He wants to see both carriers turn, maneuver and use their engines during ordinary combat. The fixed test remains the reference for comparing damage. A moving Windows duel is the next proposed gameplay test. [Motion sketch](http://127.0.0.1:8953/carrier-motion.html).
+
+## Round 353 authorizes the turret power test
+
+Jake replied in chat, “Yes, build the test.” Compare an empty casing breach with a power hit on one twin per carrier. A nearby gun keeps firing in both cases. Use the same observer camera and normal speed. This authorizes the build. Visual review comes after play.
+
+## Round 351 accepts the finished impact effects
+
+After the Windows comparison on Glacier Tongue and Delta Tree, Jake replied in chat, “Yes, that looks good.” The accepted effects cover shield stops, hull hits and phase crossings. [Reviewed duel footage and checks](../../Docs/Testing/native-carrier-impact-colors.json).
+
+## Round 350 distinguishes a stopped round from a hull strike
+
+Jake approved blue-white at the shield contact, with a dim wave over the field. A damaging hit on metal throws hot orange sparks and fragments. A phase round leaves a thin cyan ring and keeps flying. [Windows duel comparisons](../../Docs/Testing/native-carrier-impact-colors.json).
+
+## Round 348 restores conforming shields
+
+Jake confirmed both fields should follow the ship’s shape. The previous turret duel selected the old comparison oval at launch and replay. The carrier field now uses the continuous hull in every current player view. [Profiles and Windows checks](../../Docs/Testing/native-carrier-conforming-shields.json).
+
+## Round 347 makes a phase round's shield crossing visible
+
+Jake asked for a small animation wherever a shield-ignoring bullet enters a powered shield. The bullet should travel through without exploding there. The crossing tells the observer that the shield was present. [Windows duel replays](../../Docs/Testing/native-carrier-shield-passage.json).
+
+## Round 342 keeps shots clear of the firing ship and saves the wreckage direction
+
+Jake saw a forward turret fire through Glacier Tongue toward Delta Tree. A covered barrel should hold its shot. He also wants destroyed vessels to leave debris after the explosion. Large battleships should leave recognizable, torn sections of their hull. Whole-ship wreckage is future work. [Ship wreckage backlog](../../Docs/BACKLOG.md).
+
+## Round 341 adds signs of recent damage
+
+Jake accepted the barrel fracture and surrounding chips. He wants a little smoke, a brief flame and hot metal at the break. Damage around exposed electrical parts should look different from a barrel hit. [Both ships in the Windows build](../../Docs/Testing/native-carrier-damage-effects.json).
+
+## Round 339 breaks the barrel at the hit
+
+Jake asked for the struck barrel to crack and break. He also wants pieces to come off the surrounding metal. The fitted twin leaves a jagged opening and marks on the sleeve beside it. [Windows views and replays](../../Docs/Testing/native-carrier-barrel-fracture.json).
+
+## Round 337 corrects the square at bullet impacts
+
+Jake could see the flat square when a round struck. The flash should have depth as the observer moves around it. [Windows impact comparison](../../Docs/Testing/native-carrier-impact-depth.json).
+
+## Round 336 tests the fitted twin in a regular duel
+
+Jake approved the proposed test of one twin turret’s working parts in an ordinary simulator duel. The scoped test covers the exposed barrels. [Packaged duel results](../../Docs/Testing/native-carrier-spatial-duel.json).
+
+## Round 335 accepts the turret art for both carriers
+
+Jake approved the look of all eight turret designs on Delta Tree and Glacier Tongue. His chat reply was “okay. Yeah, that looks good”. [Round 334 fittings](../../Docs/Testing/native-carrier-turret-art.json).
+
+## Rounds 333–334 give each turret family its own carrier design
+
+Jake asked for turret art based on each ship, followed by Tripo studies and editable Blender fittings. Four existing weapon families on two carriers gives eight designs. Mounts of the same family reuse that carrier’s design. Jake approved up to ten Tripo Studio models, 60 Studio credits per model and 600 total for this work. He reported about 25,000 credits. Studio displayed 25,060 before the first submission. [Artwork, references and Studio receipts](../../Docs/Plans/ShipHulls/carrier-turret-art-sources.json).
+
+## Round 332 builds the first playable Delta turret trial
+
+Jake asked whether there was enough direction to build. The Windows simulator now has one test fitting on Delta with a separate magazine, automatic delivery and visible damage to individual parts. The trial uses 12 reserve rounds and lets a loaded barrel fire while the feed is stopped. Spill and ignition are repeatable presets. These values and the finished appearance still await playtest feedback. [Playable trial and results](../../Docs/Testing/native-carrier-turret-trial.json).
+
+## Round 331 feeds automated turrets from a shipboard magazine
+
+Jake clarified that an automated turret gets ammunition from a room inside the ship. He described tubes or a similar connection carrying rounds to the gun. The ship holds the reserve. The turret carries rounds that have reached it. The Delta prototype plan now covers a delivery, a feed interruption and a fresh delivery. Allowing an already loaded round to fire after interruption is a recommendation. Jake has not set the number of rooms, their capacities or how many guns share them. [Combat design](../../knowledge/combat-design.md#how-the-turret-gets-ammunition).
+
+## Round 329 puts hittable parts inside the shell
+
+Jake clarified that the turret’s power supply and ammunition should occupy modeled space behind its protective shell. Opening the shell should reveal the actual condition of whatever lies behind the hole. The part a shot strikes should be the part the observer sees torn apart and the part whose function is lost. A shot that crosses empty space can leave internal equipment working. The current fitted models have distinct barrels, while functional power and ammunition models remain to be built. [Combat design and model inspection](../../knowledge/combat-design.md#what-a-breach-exposes).
+
+## Round 328 makes turret damage depend on which part fails
+
+Jake described tracking shared power, ammunition and each barrel independently. The turret’s ability to fire follows from the parts that still work. It needs no overall health total or player-facing meter. A broken barrel can leave its twin firing. Loss of power can leave both intact and silent. Ammunition can spill through torn metal or ignite in a larger secondary burst. Sparks, loose rounds and the behavior of the remaining gun should identify the failure. Ignition conditions and precise effects remain open. This is game design direction from chat. [Combat design](../../knowledge/combat-design.md#which-parts-still-work).
+
+## Round 327 keeps damage tracking hidden
+
+Jake clarified in chat that health may be tracked internally. Players should tell how close a gun is to failure by looking at the weapon itself. He named a large hole, destroyed metal and fragments as signs of damage. Persistent deformation, missing parts and changes in firing behavior should carry that information in the observer view. The gauges and hit counts shown in round 326 were design sketches. The internal model remains open. [Revised visual study](../../Docs/Plans/ShipHulls/carrier-visible-damage-study.json).
+
+## Round 326 defines the turret damage question
+
+Jake identified active enemy turrets as a likely priority for a gun that can shoot through shields. In chat he asked for a hit-by-hit account of turret health, hits to destruction, explosion size and pieces breaking off. The 18-health example, three-hit sequence, detachable side plate and barrel are a proposed design. Jake has not selected damage values or a breakup animation. [Turret damage study](../../Docs/Plans/ShipHulls/carrier-turret-damage-study.json).
+
+## Round 325 ties aim and hit effects to ammunition
+
+Jake clarified in chat that shield strength is shared across the ship. Guns whose rounds stop at the shield can aim near center. During the same volley, guns with shield-bypassing ammunition could concentrate on one turret at a time. Give ammunition types distinct effects that show what they reached and what damage they did. His example replaces the round 324 choice between spread and gun-bank damage. The specific consequences of damaging a turret remain open. [Combat design](../../knowledge/combat-design.md#ammunition-targets-and-hit-effects) · [Phase round behavior already tested](../../Docs/Testing/native-phase-rounds.json).
+
+## Round 323 changes muzzle blasts, recoil and shield hits
+
+Jake selected “Tune the hit effects” for both carriers. He asked for a stronger explosion at the barrel, more recoil, a dimmer shield flash and more fire where the shot hits. His reply approves the work. Review of the finished effects is open. [Jake’s exact reply](inbox/20261209T034150Z.json).
+
+## Round 321 accepts the energy weapon effects
+
+Jake approved the round 320 firing effects on Delta Tree and Glacier Tongue in chat. Keep the caster’s slow violet globe and the repeater’s single fast mint bolt from three emitters. [Owner feedback](../../Docs/Testing/native-carrier-energy-firing-feedback.json).
+
+## Round 320 gives the energy guns distinct firing effects
+
+Jake approved the round 319 recommendation in chat. The plasma caster and pulse repeater keep their fitting-range colors on both carriers. The caster forms a violet ring. The repeater’s three emitters fire one mint bolt. [Windows comparison and measurements](../../Docs/Testing/native-carrier-energy-firing.json).
+
+## Round 319 adds firing cues to both carriers
+
+Jake approved the round 318 recommendation in chat. Each twin barrel now flashes and recoils independently. The kinetic cannon has a heavier stroke and slower return. The exterior review covers both ships at normal speed. Jake’s verdict on the completed firing cues remains open. [Windows footage and measurements](../../Docs/Testing/native-carrier-firing.json).
+
+## Round 317 accepts turret deployment and retraction
+
+Jake approved the transition on Delta Tree and Glacier Tongue in chat. Keep the guns covered during cruise, raised between volleys and stowed after combat. [Owner feedback](../../Docs/Testing/native-carrier-stowing-turrets-feedback.json).
+
+## Round 316 hides the guns while cruising
+
+Jake wants the turrets to disappear into both hulls during cruise and emerge when firing starts. The 60 swappable guns on each ship retain their flush deployed positions and both rotations. The hatches carry the original deck paint. The ships control their own guns automatically. [Cruise and deployment](../../Docs/Testing/native-carrier-stowing-turrets.json).
+
+## Round 315 seats both turret batteries flush with the deck
+
+Jake removed the large bases and telescoping columns from both ships. Keep each turret's full turn and its independent barrel hinge. The four interchangeable heads retain their ship finishes. Flat deck covers make room for the barrels as they tip below the surface. Each ship keeps 60 numbered mounts in 30 mirrored pairs. [Fixed-height mount review](../../Docs/Testing/native-carrier-flush-turrets.json).
+
+## Round 314 gives both carriers moving turrets and a free review camera
+
+Jake wants an independent flying camera in the right comparison pane. The left picture stays in place. Every fitted turret needs a telescoping column, a complete horizontal turn and a full turn on a center hinge. A neighboring column can lower as its partner rises. Lower decks get enough extra travel for level barrels to clear the other fitting. Each ship keeps the same four swappable shapes with its own hull finish. Round 314 provides a deck-tracking loop and a separate joint demonstration. [Paired models and Windows checks](../../Docs/Testing/native-carrier-articulation.json).
+
+## Round 313 raises turrets out of deck recesses
+
+Jake accepted the overall modular gun layout. He wants round columns under the recessed turrets so they stand as high as neighboring guns and can see over the deck. The fitted positions, weapon types and mirrored pairs carry forward. [Deck-level comparison and checks](../../Docs/Testing/native-carrier-turret-columns.json).
+
+## Round 312 replaces fixed bow turrets and equips both battleships
+
+Jake called for at least 60 swappable turrets on top of each battleship, laid out as symmetrically as possible. This supersedes retaining Delta Tree’s sculpted bow fittings and their ten old contacts. The modular bow pair occupies the same area on a new copy of the hull. Both ships have 30 mirrored pairs. [Layouts and rotating models](../../Docs/Testing/native-carrier-batteries.json).
+
+## Round 311 fits weapons to the new carrier hulls
+
+Jake requested the artillery and cannons back on the new ship models. The placement proposed for review sets Delta’s two burst turrets on opposite plated shoulders and Glacier’s kinetic cannon on the forward armor. The combat simulator, fitting room and boarding visits use the same gun transforms. [Rotating models and Windows evidence](../../Docs/Testing/native-carrier-combat-mounts.json).
+
+## Round 310 accepts automatic crew walking
+
+Jake said “Yep, that works.” Keep automatic walking as the default on the carriers. The player controls the camera and can take over movement. [Playtest feedback](../../Docs/Testing/native-automatic-crew-walk-feedback.json).
+
+## Round 309 makes crew movement automatic
+
+Jake said the camera looked okay and clarified the player’s role. The character should travel automatically while the player observes. Keep direct character movement as a hidden option. The first assignment uses the real airlock and stops at each carrier’s crew post. [Automatic walking and controls](../../Docs/Testing/native-automatic-crew-walk.json).
+
+## Round 308 corrects vertical walking input
+
+Jake reported inverted vertical mouse movement on foot. Moving the mouse up should aim the view up. Moving it down should aim down. Both mouse axes follow this convention. [Four-direction check](../../Docs/Testing/native-walking-mouse-axes.json).
+
+## Round 307 corrects horizontal walking input
+
+Jake tried third person on foot and reported that the mouse turned the view the opposite way. Move the mouse left to turn the view left. Move it right to turn right. [Directional checks](../../Docs/Testing/native-walking-mouse-direction.json).
+
+## Round 306 opens the walking-camera trial
+
+Jake approved the optional third-person walking camera and requested a playable start and test steps. The trial starts on Peregrine’s ramp. P toggles first person. The passenger orbit keeps its accepted behavior. Jake’s verdict on walking remains open. [Walking playtest](../../Docs/Testing/native-walking-orbit.json).
+
+## Round 304 records the carrier clipping playtest
+
+Jake said, “Yes, that works better.” Keep the revised outside orbit around Peregrine as the current baseline. [Playtest feedback](../../Docs/Testing/native-carrier-passenger-clearance-feedback.json).
+
+## Round 301 stops the outside orbit at the hull
+
+Jake clarified this in chat after flying alongside the carrier. Turning Peregrine’s camera into the main ship must stop at its surface. The player chooses a wider orbit to clear it. Keep the flying shuttle as the pivot. [Departure playtest](../../Docs/Testing/native-carrier-orbit-stop.json).
+
+## Round 300 keeps the orbit eye clear of carrier material
+
+Jake reported that rotating around Peregrine could put the camera inside the main ship. Keep the focused shuttle and chosen angle. Adjust the rendered distance when the eye would enter solid material. Restore the chosen zoom in open space. [Windows comparison](../../Docs/Testing/native-carrier-orbit-clearance.json).
+
+## Round 299 sets Peregrine’s default outside orbit
+
+Jake approved the round 298 recommendation in chat. The outside follow camera can cross the roof and keel on either carrier. Press C for an upright stern view at the chosen zoom. [Packaged launch checks](../../Docs/Testing/native-default-shuttle-orbit.json).
+
+## Round 297 accepts the observer zoom
+
+Jake confirmed the zoom fix in chat after playing. Keep the selected distance when an object crosses the view. The default vertical orbit remains open. [Playtest feedback](../../Docs/Testing/native-orbit-obstructions-feedback.json).
+
+## Round 296 keeps the chosen observer zoom
+
+Jake reported that an intervening object pulled the camera toward Peregrine even when the camera itself was clear. His report came through chat. Keep the selected orbit distance through an obstruction. Allow a local clearance adjustment when the camera itself meets a surface. [Windows evidence](../../Docs/Testing/native-orbit-obstructions.json).
+
+## Round 295 centers the orbit and clears the passenger windows
+
+Jake liked the rotation and specified that the pivot belongs on whichever ship the player focuses. The cabin should offer the widest clear view. The seat must stay out of the windows. This direction came through chat. The choice of default vertical orbit stays open. [Windows evidence](../../Docs/Testing/native-shuttle-focus-cabin.json).
+
+## Round 294 trials a full vertical orbit around Peregrine
+
+Jake chose “Try the full vertical orbit.” The trial lets the player cross above the roof or below the keel and hold an inverted view. The standard upright orbit remains the default pending Jake’s comparison. [Jake’s submitted choice](inbox/20261208T005146Z.json) · [Windows comparison](../../Docs/Testing/native-shuttle-vertical-orbit.json).
+
+## Round 292 records Jake’s follow camera playtest
+
+Jake said, “I think that's working good.” Keep the follow camera that travels with the ship and holds his chosen angle and zoom. [Playtest feedback](../../Docs/Testing/native-player-follow-camera-feedback.json).
+
+## Round 291 gives the player control of the follow camera
+
+Jake said a followed vehicle can carry the camera through space. Turning, pitching or banking the vehicle must leave the player’s angle and zoom alone. The survey camera keeps those settings until the player changes them. Recenter changes the angle and keeps the selected zoom. [Windows follow checks](../../Docs/Testing/native-player-follow-camera.json).
+
 ## Round 287 closed the carrier session
 
 Jake requested this wrap, commit and push. The carrier source, art recipes and review history reached the main branch in `ad676b134b`. The next game launch awaits his direction. [Publication record](../../Docs/Testing/native-carrier-session-publication.json).

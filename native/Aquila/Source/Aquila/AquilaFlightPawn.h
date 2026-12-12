@@ -4,6 +4,9 @@
 #include "AquilaWeapons.h"
 #include "AquilaDefenses.h"
 #include "AquilaFiringPreview.h"
+#include "AquilaTurretSupply.h"
+#include "AquilaShipSpeech.h"
+#include "Async/Future.h"
 #include "AquilaFlightPawn.generated.h"
 
 class UCameraComponent;
@@ -12,8 +15,10 @@ class UStaticMesh;
 class UInstancedStaticMeshComponent;
 class UMaterialInstanceDynamic;
 class UMaterialInterface;
+class UMeshComponent;
 struct FAquilaCampaign;
 struct FAquilaRound;
+struct FAquilaFighter;
 struct FAquilaDuelLoadout;
 struct FAquilaShipLoadout;
 class SCanvas;
@@ -21,10 +26,13 @@ class SWidget;
 class SAquilaMouseLook;
 class SAquilaFiringRibbon;
 class AAquilaGameMode;
+class AAquilaTurretTrial;
 class AAquilaBoardingBay;
 class AAquilaBoardingWalker;
+class UAudioComponent;
+enum class EAquilaShipQuestion : uint8;
 
-enum class EAquilaCameraTarget : uint8 { Free, Resolute, Sentinel };
+enum class EAquilaCameraTarget : uint8 { Free, Resolute, Sentinel, DeltaFighter, GlacierFighter };
 enum class EAquilaBurst : uint8 { Shield, Armor, Hull, Destruction };
 
 struct FAquilaVisualBurst
@@ -35,16 +43,18 @@ struct FAquilaVisualBurst
     FVector Normal;
     uint64 Serial;
     float Age = 0; // Presentation seconds, independent of duel speed.
-    FVector MeshPoint = FVector::ZeroVector;
-    FVector MeshNormal = FVector::ZeroVector;
+    bool bContactFlame = true;
+    double SizeScale = 1.;
 };
 
-struct FAquilaShieldEnvelope
+struct FAquilaPhaseRipple
 {
-    FVector Center = FVector::ZeroVector;
-    FVector Radii = FVector::OneVector;
-    static FAquilaShieldEnvelope Fit(TConstArrayView<FBox> Parts);
-    FVector Contact(FVector Point, FVector Direction, FVector& Normal) const;
+    FVector Point;
+    float Age = 0;
+    uint64 RoundId = 0;
+    static constexpr float Seconds = .42f;
+    static void Apply(UMaterialInstanceDynamic* Material, TConstArrayView<FAquilaPhaseRipple> Ripples,
+        const FTransform& WorldFromShip, double Radius);
 };
 
 UCLASS()
@@ -62,12 +72,25 @@ public:
     void SwitchDuelShip();
 private:
     friend class FAquilaCombatFeedbackFrames;
+    friend class FAquilaCarrierShieldViewsTest;
+    friend class FAquilaCarrierVolleyFrames;
+    friend class FAquilaTurretTrialFrames;
+    friend class FAquilaSpatialDuelFrames;
+    friend class FAquilaSpatialDuelTest;
+    friend class FAquilaPhasePassageFrames;
+    friend class FAquilaReceiverDuelFrames;
+    friend class FAquilaReceiverDuelTest;
+    friend class FAquilaPropulsionFrames;
+    friend class FAquilaCombatHelmFrames;
+    friend class FAquilaIntercomVisit;
+    friend class FAquilaCarrierConversation;
+    friend class FAquilaDeployablesPlaytest;
+    friend class FAquilaBreakupFrames;
     friend class FAquilaSimulatorTest;
     friend class FAquilaObserverTest;
     friend class FAquilaDuelBridgeWalk;
     friend class FAquilaDuelShipJump;
-    static constexpr double ExteriorScale = 0.1;
-    static constexpr double HullShieldScale = 1.08;
+    static constexpr double ExteriorScale = AquilaHulls::DuelScale;
     UPROPERTY() TObjectPtr<UCameraComponent> Camera;
     UPROPERTY() TObjectPtr<USceneComponent> ShipRoot;
     UPROPERTY() TObjectPtr<USceneComponent> EnemyRoot;
@@ -76,14 +99,77 @@ private:
     UPROPERTY() TObjectPtr<AAquilaBoardingBay> DuelDecks[2];
     UPROPERTY() TObjectPtr<AAquilaBoardingWalker> DuelVisitor;
     TOptional<FTransform> DuelFooting[2];
+    TOptional<FTransform> BeforeCore;
+    TOptional<bool> ReturnToCoreSide;
+    TOptional<FTransform> ReturnToCorePose;
+    void PlaceCoreVisitor(const FTransform& Arrival);
+    void TravelToCore();
+    void OpenCoreFittings();
+    void CloseDuelFittings();
+    void RememberBridge(APlayerController* PC);
+    void AddShipIntercom();
+    void UpdateIntercom(float Seconds);
+    void AskShip(EAquilaShipQuestion Question);
+    void TuneIntercom();
+    bool IntercomSpeaker() const;
+    void SwitchIntercom();
+    void ToggleShipSpeech();
+    void CancelShipSpeech();
+    void PumpShipSpeech(float Seconds);
+    TSharedPtr<SWidget> IntercomOverlay;
+    UPROPERTY() TObjectPtr<UAudioComponent> ShipSpeaker;
+    TFuture<AquilaShipSpeech::FClip> RenderingVoice;
+    FString VoiceWanted, RenderingLine, RadioCampaign;
+    int32 VoiceRevision=0, RenderingRevision=0;
+    uint32 RadioEncounter=MAX_uint32, HeardLine=0;
+    double CaptionLeft=0., VoiceLeft=0.;
+    bool bRadioGlacier=false, bLastChannel=false, bIntercomOpen=false, bVoiceOn=true;
+    bool FinalCallHeard[2]={};
+#if WITH_DEV_AUTOMATION_TESTS
+    TFunction<void(bool,const FString&,const AquilaShipSpeech::FClip&)> IntercomAudioProbe;
+#endif
     bool bOnGlacier = false;
     FTransform ExteriorTransform;
     uint64 LastDuelViewFrame = MAX_uint64;
     bool bStartAboard = false;
+    bool bStartTurretTrial = false;
+    TOptional<bool> WatchedTwinOnGlacier;
+    bool bFrameShieldPassage = false;
+    UPROPERTY() TObjectPtr<AAquilaTurretTrial> TrialStation;
+    TSharedPtr<SWidget> TrialOverlay;
+    void OpenTurretTrial();
+    void CloseTurretTrial();
     EMouseCaptureMode ExteriorCapture = EMouseCaptureMode::NoCapture;
     void EnterDuelBridge();
     void VisitDuelShip(bool bGlacier);
     void StartDuelAboard();
+    void WatchTwinDuel(bool bGlacier, bool bShowPassage=false, EAquilaTwinAim Aim=EAquilaTwinAim::Barrel);
+    bool WatchingReceiver() const;
+    void ReplayDuel();
+    void ToggleDeltaDrive();
+    void ReleaseDuelHelms();
+    void FrameCarrierFlight(EAquilaCameraTarget Target);
+    void WatchEscort(bool bGlacier,int32 Berth=0);
+    int32 WatchedFighter=0;
+    TOptional<FVector> PreviousEscortEye;
+    void RenderEngines();
+    void RenderCarrierStores(const FVector& Origin);
+    void BuildFighterModel(int32 Index,bool Glacier,UMaterialInterface* Skin);
+    void RenderFighter(int32 Index,bool Glacier,const FAquilaFighter& Fighter,const FVector& Origin,double Now);
+    UPROPERTY() TArray<TObjectPtr<USceneComponent>> EscortModels;
+    UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> EscortIntact;
+    UPROPERTY() TArray<TObjectPtr<UMeshComponent>> EscortPieces;
+    UPROPERTY() TArray<TObjectPtr<UMeshComponent>> EscortShields;
+    UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> EscortFields;
+    UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> EscortSparks;
+    UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> EscortImpacts;
+    UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> EchoLights;
+    UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> SeekerLights;
+    UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> ReservePanels[2];
+    UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> PanelFrames;
+    UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> PanelLatches;
+    UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> EnginePlumes;
+    UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> ManeuverPorts;
     void RenderDuelBridge(float Seconds);
     UPROPERTY() TObjectPtr<USceneComponent> SignalRoot;
     UPROPERTY() TObjectPtr<UStaticMeshComponent> PortUpgradeGlow;
@@ -91,11 +177,19 @@ private:
     UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> FriendlyRounds;
     UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> HostileRounds;
     UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> DefensiveBolts;
+    UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> EnergyRounds[4];
     UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> HotFragments;
-    UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> BurstSprites;
-    UPROPERTY() TObjectPtr<UStaticMeshComponent> ShieldShells[2];
-    UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> ShieldMaterials[2];
+    UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> HullChips[2];
+    UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> DestructionFlares;
+    UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> ImpactVolumes;
+    UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> CoreVents;
+    UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> WreckFire;
+    UPROPERTY() TObjectPtr<UStaticMeshComponent> WreckMeshes[14];
+    FVector WreckVents[14][2] = {};
+    void BuildCarrierWrecks(UMaterialInterface* FireMaterial);
+    void RenderCarrierWrecks(const FAquilaCampaign& Campaign,const FVector& Origin,bool bShow);
     UPROPERTY() TObjectPtr<USceneComponent> HullShieldRoots[2];
+    UPROPERTY() TObjectPtr<UStaticMeshComponent> ClosedShieldHulls[2];
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> HullShieldMaterials[2];
     UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> Stars;
     UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> Materials;
@@ -106,12 +200,11 @@ private:
     bool bCommandsVisible = false;
     int32 CommandTab = 2;
     bool bBridge = false;
-    bool bDuelMeshShield = true;
     EAquilaCameraTarget CameraTarget = EAquilaCameraTarget::Free;
     bool bObserverPlaced = false;
     FVector ObserverOrigin = FVector::ZeroVector; // Simulation meters: the free eye, or the center of the followed ship.
     double OrbitDistance = 4800; // Render centimeters.
-    float RecenterDelay = 0;
+    double MinimumOrbitDistance = 1000.;
     float OrbitYaw = 32;
     float OrbitPitch = 38;
     float BridgeYaw = 0;
@@ -125,8 +218,7 @@ private:
     FVector2D TouchWalk = FVector2D::ZeroVector;
     double AliveTime = 0;
     bool bCaptured = false;
-    TArray<FBox> HullParts[2];
-    int32 BaseHullParts[2] = {};
+    TArray<TWeakObjectPtr<class UAquilaGunRig>> MountedRigs[2];
     TArray<uint8> MountedStyles[2];
     UPROPERTY() TObjectPtr<UStaticMesh> TurretMeshes[4];
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> TurretLights[4];
@@ -148,6 +240,7 @@ private:
     TOptional<EAquilaWeapon> PlacementWeapon;
     TOptional<EAquilaWeapon> HoveredWeapon;
     TOptional<EAquilaAmmo> PlacementAmmo;
+    bool bMountListOpen=false;
     bool bInspectPort = false;
     TOptional<FAquilaFiringPreview> FiringPreview;
     TSharedPtr<SAquilaFiringRibbon> FiringRibbon;
@@ -163,8 +256,9 @@ private:
     bool bMoveHere = false;
     int32 SelectedPart = 6;
     static constexpr int32 ArmorPart = -2, ShieldPart = -3;
-    FAquilaShieldEnvelope ShieldEnvelopes[2];
     TArray<FAquilaVisualBurst> Bursts;
+    TArray<FAquilaPhaseRipple> PhaseRipples[2];
+    TSet<uint64> CrossedShields;
     uint64 SeenImpact = 0;
     uint32 SeenEncounter = 0;
     FString VisualCampaignId;
@@ -185,9 +279,10 @@ private:
     void PanByPixels(FVector2D Delta);
     void ZoomObserver(float Steps);
     FRotator ObserverRotation() const;
-    void UpdateCamera(float Seconds);
+    void UpdateCamera();
     UStaticMeshComponent* Shape(USceneComponent* Parent, const TCHAR* MeshPath, FVector Position, FVector Size, int32 Material);
     UInstancedStaticMeshComponent* Instances(UMaterialInterface* Material, const TCHAR* MeshPath);
+    UInstancedStaticMeshComponent* Instances(UMaterialInterface* Material, UStaticMesh* Asset);
     UStaticMeshComponent* BuildShip(USceneComponent* Parent, bool bEnemy);
     void LoadTurretModels(UMaterialInterface* Glow);
     UStaticMeshComponent* TurretModel(USceneComponent* Parent, EAquilaWeapon Weapon, bool bChip);
@@ -229,10 +324,11 @@ private:
     void RenderCampaign(float Seconds = 0);
     void BuildCombatVisuals();
     void BuildHullShields();
-    void SetDuelMeshShield(bool bMesh);
-    void RenderShieldShells(const FAquilaCampaign& Campaign, const FVector* Centers, const FQuat* Rotations, bool bMeshShield,
-        bool bFitting = false);
-    void RenderCombatVisuals(const FAquilaCampaign& Campaign, const FVector& Origin, float Seconds, bool bMeshShield);
+    void RenderShieldShells(const FAquilaCampaign& Campaign, const FVector* Centers, const FQuat* Rotations, bool bFitting = false);
+    void RenderCombatVisuals(const FAquilaCampaign& Campaign, const FVector& Origin, float Seconds);
+    void RenderCoreFailure(const FAquilaCampaign& Campaign,const FVector* Centers,const FQuat* Rotations);
+    void UpdatePhaseRipples(const FAquilaCampaign& Campaign, float Seconds);
+    FVector ProjectRoundToSurface(int32 Side, FVector Point, FVector Direction, bool bShield, bool bStopped=false) const;
     FVector HullContact(int32 Side, FVector RayPoint, FVector Direction, FVector& Normal, bool bShield=false, bool bHullOnly=false) const;
-    FVector RenderRoundPosition(const FAquilaCampaign& Campaign, const FAquilaRound& Round, const FVector& Origin, bool bMeshShield) const;
+    FVector RenderRoundPosition(const FAquilaCampaign& Campaign, const FAquilaRound& Round, const FVector& Origin) const;
 };

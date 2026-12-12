@@ -1,0 +1,142 @@
+{
+  "delta-tree": {
+    "name": "Delta Tree",
+    "original": "media/r333-delta-tree-carrier.png",
+    "families": {
+      "twin-burst": {
+        "name": "Twin burst turret",
+        "concept": "media/r333-delta-tree-twin-burst.png",
+        "sheet": "media/r333-delta-tree-twin-burst-drawings.png",
+        "models": {
+          "fitted": {
+            "label": "Clean fitted turret",
+            "url": "media/r333-delta-tree-twin-burst-fitted.glb"
+          },
+          "studio": {
+            "label": "Tripo shape study",
+            "url": "media/r333-delta-tree-twin-burst-tripo.glb"
+          },
+          "blender": {
+            "label": "Editable Blender fit",
+            "url": "media/r333-delta-tree-twin-burst-fit.glb"
+          }
+        }
+      },
+      "kinetic-cannon": {
+        "name": "Kinetic cannon",
+        "concept": "media/r333-delta-tree-kinetic-cannon.png",
+        "sheet": "media/r333-delta-tree-kinetic-cannon-drawings.png",
+        "models": {
+          "fitted": {
+            "label": "Clean fitted turret",
+            "url": "media/r333-delta-tree-kinetic-cannon-fitted.glb"
+          },
+          "studio": {
+            "label": "Tripo shape study",
+            "url": "media/r333-delta-tree-kinetic-cannon-tripo.glb"
+          }
+        }
+      },
+      "plasma-caster": {
+        "name": "Plasma caster",
+        "concept": "media/r333-delta-tree-plasma-caster.png",
+        "sheet": "media/r333-delta-tree-plasma-caster-drawings.png",
+        "models": {
+          "fitted": {
+            "label": "Clean fitted turret",
+            "url": "media/r333-delta-tree-plasma-caster-fitted.glb"
+          },
+          "studio": {
+            "label": "Tripo shape study",
+            "url": "media/r333-delta-tree-plasma-caster-tripo.glb"
+          }
+        }
+      },
+      "pulse-repeater": {
+        "name": "Pulse repeater",
+        "concept": "media/r333-delta-tree-pulse-repeater.png",
+        "sheet": "media/r333-delta-tree-pulse-repeater-drawings.png",
+        "models": {
+          "fitted": {
+            "label": "Clean fitted turret",
+            "url": "media/r333-delta-tree-pulse-repeater-fitted.glb"
+          },
+          "studio": {
+            "label": "Tripo shape study",
+            "url": "media/r333-delta-tree-pulse-repeater-tripo.glb"
+          }
+        }
+      }
+    }
+  },
+  "glacier-tongue": {
+    "name": "Glacier Tongue",
+    "original": "media/r333-glacier-tongue-carrier.png",
+    "families": {
+      "twin-burst": {
+        "name": "Twin burst turret",
+        "concept": "media/r333-glacier-tongue-twin-burst.png",
+        "sheet": "media/r333-glacier-tongue-twin-burst-drawings.png",
+        "models": {
+          "fitted": {
+            "label": "Clean fitted turret",
+            "url": "media/r333-glacier-tongue-twin-burst-fitted.glb"
+          },
+          "studio": {
+            "label": "Tripo shape study",
+            "url": "media/r333-glacier-tongue-twin-burst-tripo.glb"
+          },
+          "blender": {
+            "label": "Editable Blender fit",
+            "url": "media/r333-glacier-tongue-twin-burst-fit.glb"
+          }
+        }
+      },
+      "kinetic-cannon": {
+        "name": "Kinetic cannon",
+        "concept": "media/r333-glacier-tongue-kinetic-cannon.png",
+        "sheet": "media/r333-glacier-tongue-kinetic-cannon-drawings.png",
+        "models": {
+          "fitted": {
+            "label": "Clean fitted turret",
+            "url": "media/r333-glacier-tongue-kinetic-cannon-fitted.glb"
+          },
+          "studio": {
+            "label": "Tripo shape study",
+            "url": "media/r333-glacier-tongue-kinetic-cannon-tripo.glb"
+          }
+        }
+      },
+      "plasma-caster": {
+        "name": "Plasma caster",
+        "concept": "media/r333-glacier-tongue-plasma-caster.png",
+        "sheet": "media/r333-glacier-tongue-plasma-caster-drawings.png",
+        "models": {
+          "fitted": {
+            "label": "Clean fitted turret",
+            "url": "media/r333-glacier-tongue-plasma-caster-fitted.glb"
+          },
+          "studio": {
+            "label": "Tripo shape study",
+            "url": "media/r333-glacier-tongue-plasma-caster-tripo.glb"
+          }
+        }
+      },
+      "pulse-repeater": {
+        "name": "Pulse repeater",
+        "concept": "media/r333-glacier-tongue-pulse-repeater.png",
+        "sheet": "media/r333-glacier-tongue-pulse-repeater-drawings.png",
+        "models": {
+          "fitted": {
+            "label": "Clean fitted turret",
+            "url": "media/r333-glacier-tongue-pulse-repeater-fitted.glb"
+          },
+          "studio": {
+            "label": "Tripo shape study",
+            "url": "media/r333-glacier-tongue-pulse-repeater-tripo.glb"
+          }
+        }
+      }
+    }
+  }
+}

@@ -25,6 +25,8 @@ class FSurveyFlightPlaytest : public IAutomationLatentCommand
     struct FTrip
     {
         double Furthest=0., Highest=0., Side=0., LeastDoor=1., WorstPositionError=0., WorstEyeError=0.;
+        TOptional<FRotator> InitialLook;
+        double WorstAngleError=0.;
         bool bDeparted=false,bClearedOut=false,bSampled=false,bSealedAway=false,bClearedIn=false,bLanding=false,bWrongRole=false;
     } Trip;
 
@@ -50,6 +52,9 @@ class FSurveyFlightPlaytest : public IAutomationLatentCommand
         Trip.bWrongRole|=Walk.IsAboardShuttle()==bDeck || Walk.GetActorEnableCollision()!=bDeck;
         FMinimalViewInfo Camera;
         Walk.CalcCamera(0.,Camera);
+        if (!Trip.InitialLook.IsSet()) Trip.InitialLook=Camera.Rotation;
+        Trip.WorstAngleError=FMath::Max(Trip.WorstAngleError,FMath::RadiansToDegrees(
+            Camera.Rotation.Quaternion().AngularDistance(Trip.InitialLook.GetValue().Quaternion())));
         if (bDeck)
         {
             const FVector Pad=Bay.SurveyBoardingPoint().GetLocation();
@@ -97,6 +102,9 @@ class FSurveyFlightPlaytest : public IAutomationLatentCommand
         Test.TestTrue(TEXT("Rider stayed in the seat or observer stayed on the physical deck"),
             !Trip.bWrongRole && Trip.WorstPositionError<5. && Trip.WorstEyeError<5.
             && (!bDeck || Walk.GetCharacterMovement()->IsMovingOnGround()));
+        Test.TestTrue(TEXT("Personal view holds its world heading throughout the complete hands-off trip"),Trip.WorstAngleError<.01);
+        Test.AddInfo(FString::Printf(TEXT("Passenger heading | %s | %s | maximum drift %.6f deg"),
+            bDelta?TEXT("Delta Tree"):TEXT("Glacier Tongue"),bDeck?TEXT("deck"):TEXT("seat"),Trip.WorstAngleError));
         Test.AddInfo(FString::Printf(TEXT("Survey proof | %s | %s | range %.2f m | buoy reading %.2f m | altitude %.2f m | gate minimum %.4f | position error %.2f cm | camera error %.2f cm | berth 01 | no flight commands"),
             bDelta?TEXT("Delta Tree"):TEXT("Glacier Tongue"),bDeck?TEXT("deck observer"):TEXT("window passenger"),
             Trip.Furthest,Bay.BuoyRange,Trip.Highest,Trip.LeastDoor,Trip.WorstPositionError,Trip.WorstEyeError));
@@ -169,6 +177,7 @@ public:
             {
                 Walk->UseLift();
                 if (!Test.TestFalse(TEXT("Passenger can step onto the deck for the next trip"),Walk->IsAboardShuttle())) return true;
+                Walk->ToggleManualWalk(); // The stationary deck observer is an explicit override.
                 bDeck=true;
             }
             bFinished=false;

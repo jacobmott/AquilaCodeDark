@@ -28,6 +28,7 @@ bool FAquilaCampaign::StartExpedition()
     }
     Expedition = EAquilaExpedition::Travel;
     ++EncounterGeneration;
+    for (auto& Wreck : Wrecks) Wreck.Reset();
     ExpeditionSeconds = SurveySeconds = RecoverySeconds = 0;
     Shield = Hull = 100;
     bBattle = bArmorBlocked = bHoldFire = false;

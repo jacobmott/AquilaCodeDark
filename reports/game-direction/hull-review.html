@@ -9,7 +9,7 @@
     *{box-sizing:border-box}body{margin:0}main{max-width:1800px;margin:auto;padding:clamp(14px,3vw,46px)}
     a{color:#b0dfe3;text-underline-offset:.22em}header,nav,.tools,.ship-nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
     header{justify-content:space-between;margin:22px 0 20px}h1{font-size:clamp(24px,4vw,48px);font-weight:560;letter-spacing:-.035em;margin:0}
-    .ship-nav a,button{font:inherit;font-size:14px;background:#19232c;color:#e0ebee;border:1px solid #405463;border-radius:6px;padding:8px 13px;text-decoration:none;cursor:pointer}
+    .ship-nav a,button,select{font:inherit;font-size:14px;background:#19232c;color:#e0ebee;border:1px solid #405463;border-radius:6px;padding:8px 13px;text-decoration:none;cursor:pointer}
     .ship-nav a[aria-current="page"],button[aria-pressed="true"]{background:#c5e8e7;color:#112829;border-color:#c5e8e7}
     button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #9ddeda;outline-offset:3px}
     .comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.2vw,20px)}
@@ -20,11 +20,19 @@
     .frame .registered-art{transform:scale(.88888889)}
     canvas{touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
     .tools{margin:14px 0;justify-content:space-between}.tools div{display:flex;flex-wrap:wrap;gap:7px}
+    .model-caption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px}
+    .model-actions{display:flex;align-items:center;flex-wrap:wrap;gap:5px}.model-actions button,.model-actions select{font-size:12px;padding:5px 8px}
+    #flight-pad{display:none;position:absolute;bottom:8px;left:8px;right:8px;z-index:2;gap:4px;pointer-events:none}
+    #flight-pad button{touch-action:none;pointer-events:auto;padding:8px;background:#172530dd}
+    @media(pointer:coarse){#flight-pad:not([hidden]){display:flex;flex-wrap:wrap}}
+    #stage[data-navigation="fly"] canvas{cursor:crosshair}
     #help{font-size:14px;color:#bdcbd0;min-height:1.3em} [hidden]{display:none!important}
     @media(min-width:661px){.comparison{max-width:min(100%,max(630px,calc(200svh - 480px)));margin-inline:auto}}
+    @media(min-width:661px){.comparison>figure{display:grid;grid-template-rows:subgrid;grid-row:span 2}.comparison{row-gap:0}.comparison figcaption{align-content:center}}
     @media(max-width:660px){main{padding:14px}header{margin:15px 0}.comparison{grid-template-columns:1fr}.frame{max-height:60svh}.tools{align-items:flex-start}}
     .manual-glacier main{display:grid;grid-template-rows:minmax(120px,1fr) auto auto;height:100dvh;box-sizing:border-box;padding:0}
-    .manual-glacier :is(main>nav,header,.comparison>figure:first-child,figcaption,#revision){display:none}
+    .manual-glacier :is(main>nav,header,.comparison>figure:first-child,#revision){display:none}
+    .manual-glacier .model-caption{display:flex}.manual-glacier .comparison figure{display:flex;flex-direction:column}.manual-glacier #stage{flex:1}
     .manual-glacier .comparison{display:block;grid-row:1;min-height:0;width:100%;max-width:none}
     .manual-glacier .comparison figure,.manual-glacier #stage{height:100%;max-height:none;aspect-ratio:auto;margin:0;border:0;border-radius:0}
     .manual-glacier .tools{grid-row:2;margin:8px 12px 3px;align-items:center;gap:8px}
@@ -45,7 +53,21 @@
     </div><a id="revision" hidden></a><a id="download" download>Download 3D model</a></div>
     <div class="comparison">
       <figure><figcaption id="art-label">Original artwork</figcaption><div class="frame"><img id="original" alt="Selected gallery artwork"></div></figure>
-      <figure><figcaption id="model-label">Revised model</figcaption><div class="frame" id="stage">
+      <figure><figcaption class="model-caption"><span id="model-label">Revised model</span>
+        <span class="model-actions" id="model-actions" hidden>
+          <button type="button" id="fly-mode" aria-pressed="true">Free flight</button>
+          <button type="button" id="orbit-mode" aria-pressed="false">Orbit</button>
+          <button type="button" id="return-view">Reset view</button>
+          <select id="turret-clip" aria-label="Turret animation" hidden></select>
+          <button type="button" id="turret-cruise" hidden>Cruise</button>
+          <button type="button" id="turret-deployed" hidden>Deployed</button>
+          <button type="button" id="turret-play" hidden>Pause turrets</button>
+        </span></figcaption><div class="frame" id="stage">
+        <div id="flight-pad" role="group" aria-label="Fly camera" hidden>
+          <button data-move="KeyW">Forward</button><button data-move="KeyS">Back</button>
+          <button data-move="KeyA">Left</button><button data-move="KeyD">Right</button>
+          <button data-move="KeyE">Up</button><button data-move="KeyQ">Down</button>
+        </div>
         <img id="fallback" alt="Revised hull seen from the gallery angle">
       </div></figure>
     </div>

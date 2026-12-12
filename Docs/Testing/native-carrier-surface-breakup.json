@@ -1,0 +1,163 @@
+{
+  "round": 375,
+  "verified_utc": "2026-12-11T06:08:35.831553+00:00",
+  "scope": "Moving carrier duel and both fixed whole-ship comparisons. Ordinary expedition retained its saved state.",
+  "before": {
+    "report": ".runtime/carrier-contacts-r375/contacts/20261211T055212212130Z/report/index.json",
+    "live_failures": 12,
+    "failing_hull_failures": 4
+  },
+  "contacts": {
+    "live": 12,
+    "failing": 4,
+    "clean_misses": 4,
+    "windows_surfaces": [
+      "Carrier surface | Delta stern | x -530.0 | shield z 140.97 | metal z 139.54",
+      "Carrier surface | Delta bow | x 530.0 | shield z 51.13 | metal z 48.26",
+      "Carrier surface | Glacier stern | x -530.0 | shield z 183.49 | metal z 164.50",
+      "Carrier surface | Glacier bow | x 530.0 | shield z 110.07 | metal z 62.55"
+    ],
+    "method": "Sweep standard and phase fire through each carrier's bow and stern in one simulation step. Check the impact point against the first charged field or nearest metal. Repeat during the final warning and with a parallel off-hull miss."
+  },
+  "pace": {
+    "fatal": 139.03,
+    "blast": 145.07,
+    "without": 99.17,
+    "previous_disable": 142.33,
+    "warning_seconds": 6,
+    "spare_plate_capacity": 210
+  },
+  "clips": {
+    "delta": {
+      "video": ".runtime/carrier-contacts-r375/breakup/20261211T060432865220Z/delta-breakup.mp4",
+      "sha256": "a41361c792422b5bb909c0bd233f5a958969154876ce2d74926c0b4fac8d457f",
+      "poster": ".runtime/carrier-contacts-r375/breakup/20261211T060432865220Z/delta-breakup.jpg",
+      "cast": ".runtime/carrier-contacts-r375/breakup/20261211T060432865220Z/frames/delta.wav",
+      "frames": 108,
+      "fps": 12,
+      "width": 1280,
+      "height": 720,
+      "seconds": 9,
+      "fatal": 0.67,
+      "voice": 0.75,
+      "voice_duration": 2.26,
+      "explosion": 6.67,
+      "peak_vents": 6,
+      "late_hull_hit": true,
+      "final_debris": true
+    },
+    "glacier": {
+      "video": ".runtime/carrier-contacts-r375/breakup/20261211T060432865220Z/glacier-breakup.mp4",
+      "sha256": "5cb4586b5d493d70982fc0696f033b91b30882104f529e720cb4a6ddb6855a4a",
+      "poster": ".runtime/carrier-contacts-r375/breakup/20261211T060432865220Z/glacier-breakup.jpg",
+      "cast": ".runtime/carrier-contacts-r375/breakup/20261211T060432865220Z/frames/glacier.wav",
+      "frames": 108,
+      "fps": 12,
+      "width": 1280,
+      "height": 720,
+      "seconds": 9,
+      "fatal": 0.58,
+      "voice": 0.67,
+      "voice_duration": 1.7,
+      "explosion": 6.58,
+      "peak_vents": 6,
+      "late_hull_hit": true,
+      "final_debris": true
+    }
+  },
+  "clip_method": "Controlled impacts on a depleted bow followed by a second shot on the stern. Each film uses 108 consecutive rendered Windows game frames and the dying core's stereo recording from the playing component. Six vents stayed visible until the single final detonation.",
+  "checks": {
+    "suite": {
+      "passed": 24,
+      "report": ".runtime/carrier-contacts-r375/suite/20261211T060231747740Z/report/index.json",
+      "journals": ".runtime/carrier-contacts-r375/suite/20261211T060231747740Z/journals-after.json"
+    },
+    "breakup": {
+      "passed": 1,
+      "report": ".runtime/carrier-contacts-r375/breakup/20261211T060432865220Z/report/index.json",
+      "journals": ".runtime/carrier-contacts-r375/breakup/20261211T060432865220Z/journals-after.json"
+    },
+    "windowscontacts": {
+      "passed": 1,
+      "report": ".runtime/carrier-contacts-r375/windowscontacts/20261211T060454944293Z/report/index.json",
+      "journals": ".runtime/carrier-contacts-r375/windowscontacts/20261211T060454944293Z/journals-after.json"
+    },
+    "fixed": {
+      "passed": 1,
+      "report": ".runtime/carrier-contacts-r375/fixed/20261211T060432736465Z/report/index.json",
+      "journals": ".runtime/carrier-contacts-r375/fixed/20261211T060432736465Z/journals-after.json"
+    },
+    "barrels": {
+      "passed": 1,
+      "report": ".runtime/carrier-contacts-r375/barrels/20261211T060503963960Z/report/index.json",
+      "journals": ".runtime/carrier-contacts-r375/barrels/20261211T060503963960Z/journals-after.json"
+    },
+    "passage": {
+      "passed": 1,
+      "report": ".runtime/carrier-contacts-r375/passage/20261211T060442017246Z/report/index.json",
+      "journals": ".runtime/carrier-contacts-r375/passage/20261211T060442017246Z/journals-after.json"
+    },
+    "talk": {
+      "passed": 1,
+      "report": ".runtime/carrier-contacts-r375/talk/20261211T060507104370Z/report/index.json",
+      "journals": ".runtime/carrier-contacts-r375/talk/20261211T060507104370Z/journals-after.json"
+    },
+    "helm": {
+      "passed": 1,
+      "report": ".runtime/carrier-contacts-r375/helm/20261211T060622978795Z/report/index.json",
+      "journals": ".runtime/carrier-contacts-r375/helm/20261211T060622978795Z/journals-after.json"
+    },
+    "tactics": {
+      "passed": 1,
+      "report": ".runtime/carrier-contacts-r375/tactics/20261211T060512401837Z/report/index.json",
+      "journals": ".runtime/carrier-contacts-r375/tactics/20261211T060512401837Z/journals-after.json"
+    },
+    "fit": {
+      "passed": 1,
+      "report": ".runtime/carrier-contacts-r375/fit/20261211T060535199478Z/report/index.json",
+      "journals": ".runtime/carrier-contacts-r375/fit/20261211T060535199478Z/journals-after.json"
+    },
+    "intercom": {
+      "passed": 1,
+      "report": ".runtime/carrier-contacts-r375/intercom/20261211T060649249043Z/report/index.json",
+      "journals": ".runtime/carrier-contacts-r375/intercom/20261211T060649249043Z/journals-after.json"
+    }
+  },
+  "conversation": [
+    "Conversation complete | 37.01 to 67.09 | 1185 more impacts | Delta hull 74.84 | Glacier hull 96.92"
+  ],
+  "package": {
+    "path": ".runtime/carrier-contacts-r375/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "114e666be8895a3555e102b59595d18b08fb13a5c303d7f3ec191e7d6c7ff835"
+  },
+  "credits_used": 0,
+  "playtest": {
+    "opened_utc": "2026-12-11T06:08:18.4000384Z",
+    "pid": 29956,
+    "title": "Aquila (64-bit Development PCD3D_SM5) ",
+    "executable": ".runtime/carrier-contacts-r375/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "mode": "Simulator",
+    "launch": "Aquila Combat Simulator desktop shortcut",
+    "duel_started": true,
+    "visible_responsive_windows": 1,
+    "input_sent": false,
+    "report_url": "http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc",
+    "log": ".runtime/carrier-contacts-r375/simulator-player/User/Saved/Logs/Aquila.log"
+  },
+  "journals": {
+    "live_count": 151681,
+    "live_inventory": "1ac8f2ed95baab6e94035c163d63a423fb7ff197d0a8a9fda8d8baa6cb4eca6d",
+    "revision": 151681,
+    "parent": 151680,
+    "linked": true,
+    "tip_sha256": "f52f3ea0d9bfa957aced3415d6ce677b495ef598fa7d1020f39c4414882e303b",
+    "parent_sha256": "8dc85d4ba7e4d4adc0a19fd2e11c2d22a8ada62a42d7d6cdae5258490e9bf43f",
+    "phase": 6,
+    "helm": 0,
+    "desktop": {
+      "5369BBDE-4C9D-A499-0D35-51AFD0E018CA.json": "a1bb38ddd7e8948b47986afcb015173507c38ffa5873bcd79e8d934ea9d88086",
+      "8001696F-4678-2C18-B686-7FA40DEAA7D3.json": "039adf91378defa8403c722ffd2260b3d82351448a26c2314557e83d52fa872b",
+      "AC55FDEC-47AC-AEB5-78F6-8B998E45A5C3.json": "a9ba65631bc184c83269f33c41bd4e84562158e87e7b2bff0a40fbf8b06d16cc"
+    }
+  }
+}

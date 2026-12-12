@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI core room · Aquila Code Dark</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:Inter,"Segoe UI",sans-serif;color:#eeeae2;background:#11151a}
+body{--hue:38;--light:hsl(var(--hue) 76% 74%);--edge:hsl(var(--hue) 22% 37%);margin:0}
+body[data-ship="glacier"]{--hue:209}
+main{max-width:1060px;margin:auto;padding:clamp(16px,3vw,34px)}
+header{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid #42474c;padding-bottom:18px}
+h1,h2,p{margin:0}
+h1{font-family:"Barlow Condensed",Barlow,"Segoe UI",sans-serif;font-size:clamp(28px,4vw,43px);font-weight:580;letter-spacing:-.035em;line-height:1.1}
+h2{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.note{color:#bac2c9;font-size:14px;line-height:1.5}
+header .note{margin-top:5px}
+.field{display:grid;gap:5px;font-size:14px;color:#d6d8dc}
+button,select{font:inherit;color:inherit}
+button,select{border:1px solid #5b646a;border-radius:5px;color:#eeeae2;background:#22292f;padding:9px 12px}
+button{cursor:pointer}
+button:hover:not(:disabled),select:hover:not(:disabled){border-color:var(--light)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:3px}
+button:disabled,select:disabled{opacity:.56;cursor:default}
+.columns{display:grid;grid-template-columns:minmax(290px,1.1fr) minmax(290px,1fr);align-items:start;gap:clamp(18px,3vw,34px);margin-top:22px}
+.plan{position:relative;isolation:isolate;height:clamp(300px,40vw,365px);overflow:hidden}
+.room,.room:before{position:absolute;inset:0;clip-path:polygon(16% 0,84% 0,100% 21%,100% 78%,83% 100%,17% 100%,0 78%,0 21%)}
+.room{background:var(--edge);pointer-events:none}
+.room:before{content:"";inset:2px;background:radial-gradient(ellipse at 50% 45%,hsl(var(--hue) 25% 17%) 0%,#191f24 51%,#13181d 83%)}
+.floor-ring{position:absolute;width:59%;height:63%;left:20.5%;top:15%;border:1px solid var(--edge);border-radius:50%;box-shadow:0 0 0 8px #161c21,0 0 0 9px #394247;pointer-events:none}
+.passage{position:absolute;bottom:0;left:29%;width:42%;padding:12px 1px 6px;text-align:center;font-size:12px;color:#bbc0c3;border-left:1px solid var(--edge);border-right:1px solid var(--edge);background:linear-gradient(0deg,#11151a,#1c2328)}
+.fixture{position:absolute;text-align:center;font-weight:600;min-height:46px;line-height:1.2;border-color:var(--edge);background:#20282c;box-shadow:0 3px 11px #080c0e66}
+.fixture[aria-pressed="true"]{border-color:var(--light);background:hsl(var(--hue) 24% 21%);color:var(--light);box-shadow:inset 0 -3px var(--light)}
+.core{left:50%;top:49%;transform:translate(-50%,-50%);width:32%;max-width:140px;padding:6px 6px 10px}
+.rack{left:3%;top:52%;width:25%}
+.table{right:3%;top:52%;width:25%}
+.rack-lights{display:flex;justify-content:center;gap:4px;margin:0 auto 7px}
+.rack-lights i{height:12px;width:7px;border-radius:2px;background:var(--light);border:1px solid var(--light)}
+.rack-lights i:last-child{background:transparent}
+.rack-lights.full i:last-child{background:var(--light)}
+.hull-plan{display:block;margin:0 auto 7px;width:44px;height:12px;background:linear-gradient(0deg,var(--edge) 46%,var(--light) 50%,var(--edge) 54%);clip-path:polygon(0 12%,49% 4%,77% 31%,100% 50%,77% 69%,49% 96%,0 88%,7% 50%)}
+.holo{display:block;width:64px;height:64px;position:relative;margin:auto;color:var(--light)}
+.holo:before{content:"";position:absolute;bottom:4px;left:5px;width:54px;height:12px;border:1px solid currentColor;border-radius:50%;box-shadow:0 2px 8px currentColor}
+.holo:after{content:"";position:absolute;bottom:10px;left:9px;width:46px;height:38px;background:linear-gradient(0deg,currentColor,transparent);opacity:.19;clip-path:polygon(0 100%,28% 0,72% 0,100% 100%)}
+.orb{position:absolute;left:16px;top:6px;width:32px;height:33px;border:1px solid currentColor;border-radius:46% 52% 48% 43%;box-shadow:inset 0 0 8px currentColor,0 0 16px currentColor;animation:breathe 4s ease-in-out infinite}
+.orb:before,.orb:after{content:"";position:absolute;inset:2px 8px;border:1px solid currentColor;border-radius:50%;transform:rotate(30deg)}
+.orb:after{transform:rotate(-48deg);inset:11px 1px}
+@keyframes breathe{50%{transform:translateY(-3px);opacity:.7}}
+@media(prefers-reduced-motion:reduce){.orb{animation:none}}
+.panel{border-top:2px solid var(--edge);padding-top:14px}
+.panel>p{font-size:15px;line-height:1.45;color:#ccd2d5;margin:8px 0 12px}
+.reply{margin:12px 0;padding:13px 14px;border-left:2px solid var(--light);background:#1d242a;line-height:1.45;color:#f1f0eb;min-height:66px}
+.actions,.fields{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{font-size:14px}
+.sockets{list-style:none;padding:0;display:grid;gap:4px;margin:7px 0 13px}
+.sockets li{background:#1b2228;border:1px solid #39434a;border-radius:4px;padding:6px 9px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:14px}
+.sockets li::after{content:"Installed";color:var(--light);font-size:12px}
+.sockets li.empty{border:1px dashed #76818a;background:transparent}
+.sockets li.empty::after{content:"Open";color:#c3cbd0}
+.fields .field{flex:1 1 135px}
+.check{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:15px}
+input{width:17px;height:17px;accent-color:var(--light)}
+#fitting-note,#module-status{color:#d7dadc;font-size:14px}
+.panel [hidden]{display:none}
+@media(max-width:700px){.columns{grid-template-columns:1fr}.plan{height:252px}.panel{padding-top:12px}.fixture{font-size:14px}}
+</style>
+</head>
+<body data-ship="delta">
+<main>
+  <header>
+    <div><h1>AI core room</h1><p class="note">Interactive floor plan. Changes last for this page visit.</p></div>
+    <div class="field"><label for="ship">Aboard</label><select id="ship"><option value="delta">Delta Tree</option><option value="glacier">Glacier Tongue</option></select></div>
+  </header>
+  <div class="columns">
+    <nav class="plan" aria-label="Choose a place in the room">
+      <div class="room"></div><div class="floor-ring"></div><div class="passage">Command passage</div>
+      <button type="button" class="fixture core" data-station="ai" aria-pressed="true" aria-controls="ai-panel"><span class="holo" aria-hidden="true"><i class="orb"></i></span>Hologram</button>
+      <button type="button" class="fixture rack" data-station="logic" aria-pressed="false" aria-controls="logic-panel"><span id="rack-lights" class="rack-lights" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Logic rack</button>
+      <button type="button" class="fixture table" data-station="weapons" aria-pressed="false" aria-controls="weapons-panel"><span class="hull-plan" aria-hidden="true"></span>Weapons table</button>
+    </nav>
+    <section id="ai-panel" class="panel" aria-labelledby="ai-heading">
+      <h2 id="ai-heading">Speak to the ship</h2>
+      <p>Ask about the last duel, or what this ship could learn.</p>
+      <div class="actions"><button id="why" type="button">Why did you turn?</button><button id="learn" type="button">What could you learn?</button></div>
+      <blockquote id="voice" class="reply" aria-live="polite"></blockquote>
+      <span class="note">The duel answer draws on Delta’s recorded bow hit. The survey skill is a proposed discovery.</span>
+    </section>
+    <section id="logic-panel" class="panel" aria-labelledby="logic-heading" hidden>
+      <h2 id="logic-heading">Logic rack</h2>
+      <p>Both test ships carry every current maneuver. The expansion socket accepts a recovered survey module.</p>
+      <ul class="sockets"><li>Clear blocked guns</li><li>Shelter a damaged side</li><li>Approach an exposed part</li><li id="slot"></li></ul>
+      <p id="module-status" aria-live="polite"></p>
+      <button id="install" type="button"></button>
+    </section>
+    <section id="weapons-panel" class="panel" aria-labelledby="weapons-heading" hidden>
+      <h2 id="weapons-heading">Weapons table</h2>
+      <p>Try a fitting on one example bow mount. Each carrier keeps its own selection here.</p>
+      <div class="fields">
+        <div class="field"><label for="turret">Turret</label><select id="turret"><option value="twin">Twin burst turret</option><option value="kinetic">Kinetic cannon</option><option value="plasma">Plasma caster</option></select></div>
+        <div class="field"><label for="ammo">Ammunition</label><select id="ammo"></select></div>
+      </div>
+      <label class="check"><input id="chip" type="checkbox">Fit interception chip</label>
+      <p id="fitting-note" aria-live="polite"></p>
+    </section>
+  </div>
+</main>
+<script>
+const get = id => document.getElementById(id);
+const shipNames = {delta: "Delta Tree", glacier: "Glacier Tongue"};
+const ships = {
+  delta: {turret: "twin", rounds: "Standard", chip: false, question: "hello"},
+  glacier: {turret: "kinetic", rounds: "Phase", chip: false, question: "hello"}
+};
+const answers = {
+  delta: "My bow turret took a hit. Both barrels still worked. I turned that side away from Glacier.",
+  glacier: "Delta’s bow turret was exposed. My phase rounds could cross its shield, so I tried to circle toward it."
+};
+const greetings = {
+  delta: "Captain, I felt that one in my bow. Both barrels still answer.",
+  glacier: "Captain. I have Delta’s last turn on record."
+};
+let surveyOwner = null;
+let station = "ai";
+function render() {
+  const id = get("ship").value;
+  const ship = ships[id];
+  document.body.dataset.ship = id;
+  for (const button of document.querySelectorAll("[data-station]")) {
+    const active = button.dataset.station === station;
+    button.setAttribute("aria-pressed", String(active));
+    get(button.getAttribute("aria-controls")).hidden = !active;
+  }
+  const installed = surveyOwner === id;
+  const elsewhere = surveyOwner !== null && !installed;
+  const lesson = installed
+    ? "I can compare Peregrine’s next survey pass with its first. If a signal moves, I can mark it for you."
+    : "Give me the survey comparison module. I could notice a signal that changed between two passes.";
+  get("voice").textContent = {hello: greetings[id], why: answers[id], learn: lesson}[ship.question];
+  get("slot").textContent = installed ? "Survey comparison" : "Expansion socket";
+  get("slot").classList.toggle("empty", !installed);
+  get("rack-lights").classList.toggle("full", installed);
+  get("module-status").textContent = installed ? "Survey comparison is online. The hologram can explain what changed."
+    : elsewhere ? "The recovered module is aboard " + shipNames[surveyOwner] + ". Remove it there to bring it here."
+    : "Recovered on survey · Compare two passes and flag a changed signal.";
+  get("install").textContent = installed ? "Remove survey module" : "Install survey module";
+  get("install").disabled = elsewhere;
+  get("learn").textContent = installed ? "What did you learn?" : "What could you learn?";
+  get("turret").value = ship.turret;
+  const plasma = ship.turret === "plasma";
+  const choices = plasma ? ["Plasma bolts"] : ["Standard", "Piercing", "Phase"];
+  get("ammo").replaceChildren(...choices.map(name => new Option(name, name)));
+  get("ammo").value = plasma ? choices[0] : ship.rounds;
+  get("ammo").disabled = plasma;
+  get("chip").checked = ship.chip;
+  get("fitting-note").textContent = (plasma ? "The caster supplies its own bolts." : "Selected rounds feed this mount.") +
+    (ship.chip ? " Its chip also lets it intercept incoming shots." : "");
+}
+for (const button of document.querySelectorAll("[data-station]")) {
+  button.addEventListener("click", () => { station = button.dataset.station; render(); });
+}
+get("ship").addEventListener("change", render);
+for (const id of ["why", "learn"]) get(id).addEventListener("click", () => { ships[get("ship").value].question = id; render(); });
+get("install").addEventListener("click", () => {
+  const id = get("ship").value;
+  if (surveyOwner === id) surveyOwner = null;
+  else if (surveyOwner === null) surveyOwner = id;
+  render();
+});
+get("turret").addEventListener("change", event => { ships[get("ship").value].turret = event.target.value; render(); });
+get("ammo").addEventListener("change", event => { ships[get("ship").value].rounds = event.target.value; render(); });
+get("chip").addEventListener("change", event => { ships[get("ship").value].chip = event.target.checked; render(); });
+render();
+</script>
+</body>
+</html>

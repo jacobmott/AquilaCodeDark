@@ -1,0 +1,110 @@
+{
+  "round": 374,
+  "verified_utc": "2026-12-11T05:44:26.448463+00:00",
+  "scope": "Moving Windows simulator. One fighter, two echo decoys and two reserve plates per fitted carrier. Campaign progression and fleet orders remain open.",
+  "pace": {
+    "fatal": 142.33,
+    "blast": 148.37,
+    "without": 108.8,
+    "previous_build": 120.33,
+    "warning_seconds": 6
+  },
+  "stock": [
+    "Carrier stores | kit 1 | Delta | sorties 4 | dockings 3 | seekers 4 | hull or shield hits 2 | decoys 2 | diverted 2 | plates 2",
+    "Carrier stores | kit 1 | Glacier | sorties 4 | dockings 4 | seekers 4 | hull or shield hits 1 | decoys 2 | diverted 2 | plates 1"
+  ],
+  "final_calls": [
+    "Carrier final | Delta | call 0.16 | voice 2.26 | breakup 6.01 | calls 1",
+    "Carrier final | Glacier | call 0.06 | voice 1.70 | breakup 6.01 | calls 1"
+  ],
+  "call_checks": "Independent fatal hits in isolated Windows duels. The captain was tuned to the opposite ship. Both cast phrases entered the playing stereo audio component.",
+  "frame_note": "The three equipment views capture actual deployments in the stock duel. The plating close-up holds the simulation while foreground impact effects finish.",
+  "conversation": [
+    "Conversation complete | 37.02 to 67.56 | 1113 more impacts | Delta hull 88.36 | Glacier hull 99.58"
+  ],
+  "media": {
+    "fighter": ".runtime/carrier-deployables-r374/tactics/20261211T054052598773Z/frames/fighter.png",
+    "plate": ".runtime/carrier-deployables-r374/tactics/20261211T054052598773Z/frames/plate.png",
+    "echo": ".runtime/carrier-deployables-r374/tactics/20261211T054052598773Z/frames/echo.png",
+    "delta": ".runtime/carrier-deployables-r374/tactics/20261211T054052598773Z/frames/delta.wav",
+    "glacier": ".runtime/carrier-deployables-r374/tactics/20261211T054052598773Z/frames/glacier.wav",
+    "delta-final": ".runtime/carrier-deployables-r374/tactics/20261211T054052598773Z/frames/delta-final.png",
+    "glacier-final": ".runtime/carrier-deployables-r374/tactics/20261211T054052598773Z/frames/glacier-final.png"
+  },
+  "checks": {
+    "suite": {
+      "passed": 23,
+      "report": ".runtime/carrier-deployables-r374/suite/20261211T054014604937Z/report/index.json",
+      "journals": ".runtime/carrier-deployables-r374/suite/20261211T054014604937Z/journals-after.json"
+    },
+    "tactics": {
+      "passed": 1,
+      "report": ".runtime/carrier-deployables-r374/tactics/20261211T054052598773Z/report/index.json",
+      "journals": ".runtime/carrier-deployables-r374/tactics/20261211T054052598773Z/journals-after.json"
+    },
+    "fit": {
+      "passed": 1,
+      "report": ".runtime/carrier-deployables-r374/fit/20261211T054115619852Z/report/index.json",
+      "journals": ".runtime/carrier-deployables-r374/fit/20261211T054115619852Z/journals-after.json"
+    },
+    "talk": {
+      "passed": 1,
+      "report": ".runtime/carrier-deployables-r374/talk/20261211T054052599056Z/report/index.json",
+      "journals": ".runtime/carrier-deployables-r374/talk/20261211T054052599056Z/journals-after.json"
+    },
+    "fixed": {
+      "passed": 1,
+      "report": ".runtime/carrier-deployables-r374/fixed/20261211T054124574944Z/report/index.json",
+      "journals": ".runtime/carrier-deployables-r374/fixed/20261211T054124574944Z/journals-after.json"
+    },
+    "barrels": {
+      "passed": 1,
+      "report": ".runtime/carrier-deployables-r374/barrels/20261211T054209701634Z/report/index.json",
+      "journals": ".runtime/carrier-deployables-r374/barrels/20261211T054209701634Z/journals-after.json"
+    },
+    "helm": {
+      "passed": 1,
+      "report": ".runtime/carrier-deployables-r374/helm/20261211T054133365932Z/report/index.json",
+      "journals": ".runtime/carrier-deployables-r374/helm/20261211T054133365932Z/journals-after.json"
+    },
+    "intercom": {
+      "passed": 1,
+      "report": ".runtime/carrier-deployables-r374/intercom/20261211T054217339254Z/report/index.json",
+      "journals": ".runtime/carrier-deployables-r374/intercom/20261211T054217339254Z/journals-after.json"
+    }
+  },
+  "package": {
+    "path": ".runtime/carrier-deployables-r374/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "367dacf33e7d12c65a98d6dde856fb147275e16cf4c7178cc7b73e47f4767adc"
+  },
+  "credits_used": 0,
+  "playtest": {
+    "opened_utc": "2026-12-11T05:43:27.8075094Z",
+    "pid": 19936,
+    "title": "Aquila (64-bit Development PCD3D_SM5) ",
+    "executable": ".runtime/carrier-deployables-r374/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "mode": "Simulator",
+    "launch": "Aquila Combat Simulator desktop shortcut",
+    "duel_started": true,
+    "visible_responsive_windows": 1,
+    "input_sent": false,
+    "report_url": "http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc",
+    "log": ".runtime/carrier-deployables-r374/simulator-player/User/Saved/Logs/Aquila.log"
+  },
+  "journals": {
+    "live_count": 151681,
+    "live_inventory": "1ac8f2ed95baab6e94035c163d63a423fb7ff197d0a8a9fda8d8baa6cb4eca6d",
+    "revision": 151681,
+    "parent": 151680,
+    "linked": true,
+    "tip_sha256": "f52f3ea0d9bfa957aced3415d6ce677b495ef598fa7d1020f39c4414882e303b",
+    "parent_sha256": "8dc85d4ba7e4d4adc0a19fd2e11c2d22a8ada62a42d7d6cdae5258490e9bf43f",
+    "phase": 6,
+    "helm": 0,
+    "desktop": {
+      "5369BBDE-4C9D-A499-0D35-51AFD0E018CA.json": "a1bb38ddd7e8948b47986afcb015173507c38ffa5873bcd79e8d934ea9d88086",
+      "8001696F-4678-2C18-B686-7FA40DEAA7D3.json": "039adf91378defa8403c722ffd2260b3d82351448a26c2314557e83d52fa872b",
+      "AC55FDEC-47AC-AEB5-78F6-8B998E45A5C3.json": "a9ba65631bc184c83269f33c41bd4e84562158e87e7b2bff0a40fbf8b06d16cc"
+    }
+  }
+}

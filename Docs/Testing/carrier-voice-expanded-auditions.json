@@ -1,0 +1,741 @@
+{
+  "round": 365,
+  "verified_utc": "2026-12-11T01:49:54.365022+00:00",
+  "provider": "ElevenLabs",
+  "approval": "Jake approved the 4,014-credit full pass in chat in response to round 364.",
+  "unit": "elevenlabs_credits",
+  "approved_cap": 4014,
+  "expansion_booked": 1668,
+  "all_auditions_booked": 1946,
+  "remaining_budget": 2068,
+  "known_debit_count": 0,
+  "expansion_account_counter_change": 973,
+  "original_voices": 6,
+  "new_voices": 36,
+  "talkers_per_ship": 21,
+  "primary_per_ship": 20,
+  "alternate_number": 21,
+  "unique_preview_ids": 42,
+  "distinct_decoded_audio": 42,
+  "successful_expansion_calls": 12,
+  "retry_requests": 0,
+  "audition_text": "Captain, I'm still here. They hit my hull there. I turned the damaged side away. I can hear the shuttle now. Take your time. I'm listening.",
+  "saved_voice_ids": 0,
+  "fresh_readings_pending": 2,
+  "game_lines_pending": 38,
+  "ships": {
+    "delta": {
+      "name": "Delta Tree",
+      "groups": [
+        {
+          "name": "Original three",
+          "delivery": "First audition",
+          "source_round": 363,
+          "clips": [
+            {
+              "number": 1,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r363/delta/takes/delta_1__audition.mp3",
+              "media_name": "r363-delta-1.mp3",
+              "seconds": 10.19,
+              "rms_dbfs": -18.83,
+              "bytes": 163048,
+              "sha256": "ad254ec9550bc1340b968ff19e66a1287409190af2bf1a185c6edc65ae198dd7",
+              "pcm_sha256": "ad8321235884343b9a5eaba12070fe468291b616c19c099703e28dd2533ba972"
+            },
+            {
+              "number": 2,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r363/delta/takes/delta_2__audition.mp3",
+              "media_name": "r363-delta-2.mp3",
+              "seconds": 10.76,
+              "rms_dbfs": -19.58,
+              "bytes": 172243,
+              "sha256": "56489ac0d2b89436426aaf5d191321b89181e50dc3953c1a749183a8cd781dde",
+              "pcm_sha256": "b6996af5d5b2f84367713dd4c8d94021747e5c92e3b92f76f866e8e1f7bfc3b8"
+            },
+            {
+              "number": 3,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r363/delta/takes/delta_3__audition.mp3",
+              "media_name": "r363-delta-3.mp3",
+              "seconds": 10.19,
+              "rms_dbfs": -18.65,
+              "bytes": 163048,
+              "sha256": "1812f2594076af345b9eecdcb6af0bfb82cab8a568115e10470e1e32b2c521c3",
+              "pcm_sha256": "953b38dc8d668eb251583110d94447a2d68a99125ae7a91f540bcb91ee1363ce"
+            }
+          ]
+        },
+        {
+          "name": "Quick scout",
+          "delivery": "Bright, high, quick",
+          "source_round": 365,
+          "clips": [
+            {
+              "number": 4,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/delta-01/takes/delta-01_1__audition.mp3",
+              "media_name": "r365-delta-4.mp3",
+              "seconds": 8.28,
+              "rms_dbfs": -18.53,
+              "bytes": 132537,
+              "sha256": "cdac764c993de027af9e4062b5df43dbc83a29bfdc7e3fba1e75bdcf24d1f507",
+              "pcm_sha256": "eba00e398e9b0ea3251ace86c685e4668d7464a0072f4aaa6a46c2fd333d8722"
+            },
+            {
+              "number": 5,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/delta-01/takes/delta-01_2__audition.mp3",
+              "media_name": "r365-delta-5.mp3",
+              "seconds": 10.19,
+              "rms_dbfs": -19.5,
+              "bytes": 163048,
+              "sha256": "42b93d00e672ff14b11256d5a47c5d657e85cf9311af193cc7f10cf521a0582c",
+              "pcm_sha256": "31a26c8aedbaadcd8c66ab26b35079fd885829a66d8ed106980847dba29c5699"
+            },
+            {
+              "number": 6,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/delta-01/takes/delta-01_3__audition.mp3",
+              "media_name": "r365-delta-6.mp3",
+              "seconds": 11.0,
+              "rms_dbfs": -20.07,
+              "bytes": 176004,
+              "sha256": "7bf723d3cbb4481fe9852cb194e4328121704dbe609e965b4f0cdea02f608903",
+              "pcm_sha256": "8722d18f2dac02c584c7998ca0ad4d52bd1e85f5c1494781f49ae6de1fb19ab7"
+            }
+          ]
+        },
+        {
+          "name": "Seasoned explorer",
+          "delivery": "Low, weathered, unhurried",
+          "source_round": 365,
+          "clips": [
+            {
+              "number": 7,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/delta-02/takes/delta-02_1__audition.mp3",
+              "media_name": "r365-delta-7.mp3",
+              "seconds": 12.67,
+              "rms_dbfs": -19.89,
+              "bytes": 202754,
+              "sha256": "a5be111ee802ad44d3ad33377a4b0713253ecf0c5cb9fcc77ccfbb3520b5248c",
+              "pcm_sha256": "34910a26142320cfcc7c5357c671d4205d5ebfe060cd8eda16f56fbe618226af"
+            },
+            {
+              "number": 8,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/delta-02/takes/delta-02_2__audition.mp3",
+              "media_name": "r365-delta-8.mp3",
+              "seconds": 14.11,
+              "rms_dbfs": -20.34,
+              "bytes": 225741,
+              "sha256": "8f51683ce5fe06e6391e86b70d1ba5955104d63c9df4f3f9f72ee7315968c491",
+              "pcm_sha256": "463aa15dd6f9088f2ce4f73f330be8da93871cca7eb4a6b9331f971a6fee8d47"
+            },
+            {
+              "number": 9,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/delta-02/takes/delta-02_3__audition.mp3",
+              "media_name": "r365-delta-9.mp3",
+              "seconds": 12.36,
+              "rms_dbfs": -18.85,
+              "bytes": 197738,
+              "sha256": "518f1b6cc3c35efeca581805d28ed9a27763dc799637ee77b5e73adff1e74bc9",
+              "pcm_sha256": "403b8358ae082e00a2dafca784e9a14fc10629a6aa681b3a469f6411fb51a93e"
+            }
+          ]
+        },
+        {
+          "name": "Quiet confidante",
+          "delivery": "Soft, lilting, intimate",
+          "source_round": 365,
+          "clips": [
+            {
+              "number": 10,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/delta-03/takes/delta-03_1__audition.mp3",
+              "media_name": "r365-delta-10.mp3",
+              "seconds": 9.17,
+              "rms_dbfs": -18.1,
+              "bytes": 146747,
+              "sha256": "9568d1385a16409593aa3e9d10958aa6687bf25c32fdfbe3d5db241e1b7f33d6",
+              "pcm_sha256": "f30e6ba153153f04778d011013544eea81c434ba31f3a5720208be5e57af62bd"
+            },
+            {
+              "number": 11,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/delta-03/takes/delta-03_2__audition.mp3",
+              "media_name": "r365-delta-11.mp3",
+              "seconds": 12.67,
+              "rms_dbfs": -18.96,
+              "bytes": 202754,
+              "sha256": "0478c1012b4dd74a393df7af14c08aea9fc973a0e875e1b813749938c96bac12",
+              "pcm_sha256": "4291e522f362e7fcf0dad98e69ba3ace0d0c5f2a327094a3a5abccd950b9aa1d"
+            },
+            {
+              "number": 12,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/delta-03/takes/delta-03_3__audition.mp3",
+              "media_name": "r365-delta-12.mp3",
+              "seconds": 10.68,
+              "rms_dbfs": -17.88,
+              "bytes": 170989,
+              "sha256": "e04d4284bd0d1ae4b90d1218174081f11c7f0a0a930bd0c7d82e70892f434b00",
+              "pcm_sha256": "b1440254ee090b4f55f887a6ecb378bb8b5286bc6ea83e198be2f249bc76b4c7"
+            }
+          ]
+        },
+        {
+          "name": "Practical engineer",
+          "delivery": "Husky, direct, clipped",
+          "source_round": 365,
+          "clips": [
+            {
+              "number": 13,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/delta-04/takes/delta-04_1__audition.mp3",
+              "media_name": "r365-delta-13.mp3",
+              "seconds": 11.39,
+              "rms_dbfs": -17.7,
+              "bytes": 182274,
+              "sha256": "6678d1b501b92bd621e56feb3e8ff3e81956a88138f8a468c4f18c3bf5a79e4d",
+              "pcm_sha256": "b40ee048a1c8cc10b93e04b8e739664e55d97462f54606b9a76aff94f134c7c1"
+            },
+            {
+              "number": 14,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/delta-04/takes/delta-04_2__audition.mp3",
+              "media_name": "r365-delta-14.mp3",
+              "seconds": 10.37,
+              "rms_dbfs": -19.05,
+              "bytes": 165973,
+              "sha256": "ca37ee4f64db379d994a8a50bc4dd4e8213eae5cffd953c53f5be1bef5012802",
+              "pcm_sha256": "1555fafa37fdd0d0131c3614011054a2d27dfbbf5df4755d7f75b855d45d23f5"
+            },
+            {
+              "number": 15,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/delta-04/takes/delta-04_3__audition.mp3",
+              "media_name": "r365-delta-15.mp3",
+              "seconds": 10.92,
+              "rms_dbfs": -19.66,
+              "bytes": 174750,
+              "sha256": "1577628d3aaf6671ad3520e56561bcb80c0a36b6c043033348e048c0c10fb0ec",
+              "pcm_sha256": "42cfd90b3b3ea4538f8a616ae8dabc183bfe837e882655c581745c3b8ddad0e2"
+            }
+          ]
+        },
+        {
+          "name": "Thoughtful scholar",
+          "delivery": "Rounded, measured, inquisitive",
+          "source_round": 365,
+          "clips": [
+            {
+              "number": 16,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/delta-05/takes/delta-05_1__audition.mp3",
+              "media_name": "r365-delta-16.mp3",
+              "seconds": 9.09,
+              "rms_dbfs": -16.65,
+              "bytes": 145493,
+              "sha256": "2cdb342afaf697dff7fc3f33867df113b8b0847af26d2abb7c4b8a77a59aa375",
+              "pcm_sha256": "9cfbb2d2c42ce5966f8b79b3e4b2c5eaba5b20a262e5bb5189984ba3a65619f4"
+            },
+            {
+              "number": 17,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/delta-05/takes/delta-05_2__audition.mp3",
+              "media_name": "r365-delta-17.mp3",
+              "seconds": 9.87,
+              "rms_dbfs": -19.25,
+              "bytes": 158032,
+              "sha256": "90aedb467a8302c6c850de4488c301ee8438076f21753da3fc8a0a1a08d63117",
+              "pcm_sha256": "e7bed3fa371acaf0a7706f12349ff8e6ab4a669929817b51baa61420e0d50e1e"
+            },
+            {
+              "number": 18,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/delta-05/takes/delta-05_3__audition.mp3",
+              "media_name": "r365-delta-18.mp3",
+              "seconds": 10.92,
+              "rms_dbfs": -18.89,
+              "bytes": 174750,
+              "sha256": "9823e2bb4c26415f6e339a468aa9b7dd0ca18175db8ad0fd36783671afb492d3",
+              "pcm_sha256": "db58772d5b90b25d6ffb239807f3d2c7dc466651bb90cb0c4aa892ebd4db6923"
+            }
+          ]
+        },
+        {
+          "name": "Bold pioneer",
+          "delivery": "Full, energetic, open",
+          "source_round": 365,
+          "clips": [
+            {
+              "number": 19,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/delta-06/takes/delta-06_1__audition.mp3",
+              "media_name": "r365-delta-19.mp3",
+              "seconds": 7.63,
+              "rms_dbfs": -17.11,
+              "bytes": 122088,
+              "sha256": "6abda1210a402103799f2f3a310dfd978808d09b26e842457a21e16c6b783345",
+              "pcm_sha256": "690912f92617632a5f1e813acd4e13b8990c61a0a1ef0fcaba38e66b2a86cf00"
+            },
+            {
+              "number": 20,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/delta-06/takes/delta-06_2__audition.mp3",
+              "media_name": "r365-delta-20.mp3",
+              "seconds": 9.4,
+              "rms_dbfs": -18.86,
+              "bytes": 150509,
+              "sha256": "d2283338aee541117f0e717f6233b3c53c942cf9825f5af72008d7cc11e0a357",
+              "pcm_sha256": "f0cdb134b8b685fc360a1789b6598be8036c60c6a298c252921f80129e0ec466"
+            },
+            {
+              "number": 21,
+              "alternate": true,
+              "audio": ".runtime/ship-voices-r365/delta-06/takes/delta-06_3__audition.mp3",
+              "media_name": "r365-delta-21.mp3",
+              "seconds": 10.92,
+              "rms_dbfs": -18.99,
+              "bytes": 174750,
+              "sha256": "c3ea6f042220aa23a28ca1fc971f035e884a0924d093b67da273d2b091913572",
+              "pcm_sha256": "3ece2cf1b162733ad64e0295873f2c9401c764a4f1ad9ec12e9adf7efa978f29"
+            }
+          ]
+        }
+      ]
+    },
+    "glacier": {
+      "name": "Glacier Tongue",
+      "groups": [
+        {
+          "name": "Original three",
+          "delivery": "First audition",
+          "source_round": 363,
+          "clips": [
+            {
+              "number": 1,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r363/glacier/takes/glacier_1__audition.mp3",
+              "media_name": "r363-glacier-1.mp3",
+              "seconds": 10.84,
+              "rms_dbfs": -19.8,
+              "bytes": 173497,
+              "sha256": "43fff2a8fd45e67c7afc1aa51bb591157c8196ee934f48d7764e746982281b42",
+              "pcm_sha256": "873f26951dd68d53e48ffe08212b2172261d7e660a5b75524a2e09749a2acc34"
+            },
+            {
+              "number": 2,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r363/glacier/takes/glacier_2__audition.mp3",
+              "media_name": "r363-glacier-2.mp3",
+              "seconds": 9.87,
+              "rms_dbfs": -20.45,
+              "bytes": 158032,
+              "sha256": "972deefd4713a3be3d0db746871fd1c3dbf606d85a380faa90bb6aff37ab84b6",
+              "pcm_sha256": "6df4baf302877768f2552321896ddc850148d169865203668d4d6eba2364610f"
+            },
+            {
+              "number": 3,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r363/glacier/takes/glacier_3__audition.mp3",
+              "media_name": "r363-glacier-3.mp3",
+              "seconds": 10.27,
+              "rms_dbfs": -19.68,
+              "bytes": 164301,
+              "sha256": "64e730922d43f5b22ce73896c06636a201bb19cce910ada9cd6d334bb289c60f",
+              "pcm_sha256": "c24268e86f2734be79512bb94eed8f0604001fe7859739ca0705535bd9d6e50d"
+            }
+          ]
+        },
+        {
+          "name": "Quiet navigator",
+          "delivery": "Light tenor, spare phrasing",
+          "source_round": 365,
+          "clips": [
+            {
+              "number": 4,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/glacier-01/takes/glacier-01_1__audition.mp3",
+              "media_name": "r365-glacier-4.mp3",
+              "seconds": 7.89,
+              "rms_dbfs": -17.08,
+              "bytes": 126267,
+              "sha256": "e79c61758fc7cb875d93c65e48edbefa11189be3970d97b8ecd751daeeb76301",
+              "pcm_sha256": "63e6e8ca8e5c9627edf42ee9cdf83cc556cd0dacfc7f72af4dc00cd2f46544e2"
+            },
+            {
+              "number": 5,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/glacier-01/takes/glacier-01_2__audition.mp3",
+              "media_name": "r365-glacier-5.mp3",
+              "seconds": 9.4,
+              "rms_dbfs": -19.79,
+              "bytes": 150509,
+              "sha256": "94469c54d6d8d841e30c8203ea1e0881a2f3ce0ca7094799f000d2a46aef1b9b",
+              "pcm_sha256": "f2efbfc7f419ae8174b948464a30ee88575d6510416e158c21e244be0b5a9141"
+            },
+            {
+              "number": 6,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/glacier-01/takes/glacier-01_3__audition.mp3",
+              "media_name": "r365-glacier-6.mp3",
+              "seconds": 9.95,
+              "rms_dbfs": -18.92,
+              "bytes": 159286,
+              "sha256": "952a9dcfa7c268ad78ae0ee5ceade23faaef665512aad200c0fa8690ebf2cf42",
+              "pcm_sha256": "4dc1a730874c705b46090a088b52022e3f21a339b2ab5f73759df3a48b13d4a8"
+            }
+          ]
+        },
+        {
+          "name": "Veteran commander",
+          "delivery": "Gravelly bass, deliberate pauses",
+          "source_round": 365,
+          "clips": [
+            {
+              "number": 7,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/glacier-02/takes/glacier-02_1__audition.mp3",
+              "media_name": "r365-glacier-7.mp3",
+              "seconds": 12.67,
+              "rms_dbfs": -20.05,
+              "bytes": 202754,
+              "sha256": "6fd658c588fef58b72333b920ce1ba3976870fb0b4e9db4ceda183d02bd8cb3c",
+              "pcm_sha256": "aa485e1b7b01ce2ae8afb34e40b173c641bf6b3e47b804d937fa501b2fa5687d"
+            },
+            {
+              "number": 8,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/glacier-02/takes/glacier-02_2__audition.mp3",
+              "media_name": "r365-glacier-8.mp3",
+              "seconds": 13.17,
+              "rms_dbfs": -19.47,
+              "bytes": 210695,
+              "sha256": "f416736a62e360b94da9a00bcaa204662f55789cd1f2c345a40e38b9551e0996",
+              "pcm_sha256": "a162550568a348b43973041c52e63eef27076f0c961c63745d80c3762c189ed8"
+            },
+            {
+              "number": 9,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/glacier-02/takes/glacier-02_3__audition.mp3",
+              "media_name": "r365-glacier-9.mp3",
+              "seconds": 13.09,
+              "rms_dbfs": -19.3,
+              "bytes": 209441,
+              "sha256": "b34711c73533ca4db084ca212a920e80d9e82e1a6e4ab7441c6a46709b1d42f4",
+              "pcm_sha256": "aba1af4c71100877aacf6e3579fe902d76ec40df39f91d3cf8b73d55eee7e97d"
+            }
+          ]
+        },
+        {
+          "name": "Precise scientist",
+          "delivery": "Bright tenor, crisp diction",
+          "source_round": 365,
+          "clips": [
+            {
+              "number": 10,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/glacier-03/takes/glacier-03_1__audition.mp3",
+              "media_name": "r365-glacier-10.mp3",
+              "seconds": 8.52,
+              "rms_dbfs": -15.66,
+              "bytes": 136298,
+              "sha256": "4db65612488ad51c6d0f0d79bc7d2760f7be5c9616e66df86b4a2cadb860ddb0",
+              "pcm_sha256": "3d510197b76bd3e948cfb5d9e2b816b58ef124d5636cf899729ee770cb1461a0"
+            },
+            {
+              "number": 11,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/glacier-03/takes/glacier-03_2__audition.mp3",
+              "media_name": "r365-glacier-11.mp3",
+              "seconds": 8.52,
+              "rms_dbfs": -18.41,
+              "bytes": 136298,
+              "sha256": "0efb112e744ce7919d1aedc7836af73d03ae6fa2e724ce4b41785db86684ffb9",
+              "pcm_sha256": "4183164c620ecd8c12511f54b8e810afced8e712411b4e2be21856bc6bdb53b5"
+            },
+            {
+              "number": 12,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/glacier-03/takes/glacier-03_3__audition.mp3",
+              "media_name": "r365-glacier-12.mp3",
+              "seconds": 10.19,
+              "rms_dbfs": -18.68,
+              "bytes": 163048,
+              "sha256": "00ccca9a7b7eefccdead36b73aa20d53192d8f2fe3689d698fae8d40641273a6",
+              "pcm_sha256": "099d1d88115d9cf76b3fcbb07232fe8e2781082757efb889d208255517ab2b6a"
+            }
+          ]
+        },
+        {
+          "name": "Patient medic",
+          "delivery": "Soft baritone, flowing phrases",
+          "source_round": 365,
+          "clips": [
+            {
+              "number": 13,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/glacier-04/takes/glacier-04_1__audition.mp3",
+              "media_name": "r365-glacier-13.mp3",
+              "seconds": 10.68,
+              "rms_dbfs": -19.72,
+              "bytes": 170989,
+              "sha256": "79cce786b33718906399f9b9e139c673621416923e55f91fd7c0af7d9d500ebc",
+              "pcm_sha256": "61613e54ede191a7a164f6c909b8c4048bcd077bc2f79177659b42d2e360e506"
+            },
+            {
+              "number": 14,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/glacier-04/takes/glacier-04_2__audition.mp3",
+              "media_name": "r365-glacier-14.mp3",
+              "seconds": 10.76,
+              "rms_dbfs": -19.23,
+              "bytes": 172243,
+              "sha256": "a4a4b2084d945db6cf27a35126fdfc5276fc6434d93a5bd40e8f7158b3f54aba",
+              "pcm_sha256": "6f4917c1e7844e2599f7508b9d7c9d91e0a3dfdc52bec6b4391c4665530c3653"
+            },
+            {
+              "number": 15,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/glacier-04/takes/glacier-04_3__audition.mp3",
+              "media_name": "r365-glacier-15.mp3",
+              "seconds": 10.27,
+              "rms_dbfs": -18.32,
+              "bytes": 164301,
+              "sha256": "67208c6996fb35d01b1a2b9178340967d8a325d392e594ffe8f84356090b5452",
+              "pcm_sha256": "cd6605b379291707cc6ae6f3897619c03e6dbabad7599aea7822d2632d277366"
+            }
+          ]
+        },
+        {
+          "name": "Dry observer",
+          "delivery": "Lean, reedy, lightly wry",
+          "source_round": 365,
+          "clips": [
+            {
+              "number": 16,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/glacier-05/takes/glacier-05_1__audition.mp3",
+              "media_name": "r365-glacier-16.mp3",
+              "seconds": 8.67,
+              "rms_dbfs": -18.95,
+              "bytes": 138806,
+              "sha256": "a33c9055047ca88164235815ea916b3d9f34b7756b9d84373c2551c213616c1b",
+              "pcm_sha256": "52145a75b269e93ddbe36d531f863c0dc0bf1d431b3ac591cf82225df064183d"
+            },
+            {
+              "number": 17,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/glacier-05/takes/glacier-05_2__audition.mp3",
+              "media_name": "r365-glacier-17.mp3",
+              "seconds": 9.56,
+              "rms_dbfs": -19.32,
+              "bytes": 153017,
+              "sha256": "6924d3cefec10037936e1f5cf9157058cf67b77e5f4ab7eb7349ce7408999e1d",
+              "pcm_sha256": "dac8e483ebeb56558f96e03a3b4da76463b850843202aec00cca94146ccd9a1d"
+            },
+            {
+              "number": 18,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/glacier-05/takes/glacier-05_3__audition.mp3",
+              "media_name": "r365-glacier-18.mp3",
+              "seconds": 9.4,
+              "rms_dbfs": -19.01,
+              "bytes": 150509,
+              "sha256": "f29a3af32d595c219fb2c32dcd447bffb8d8a0cd436ab4fdf8cf26354bbb54d7",
+              "pcm_sha256": "11e085728f49865281fe48f01ae01128372459a117824d18cdf57e4bd5f4efa0"
+            }
+          ]
+        },
+        {
+          "name": "Night watch officer",
+          "delivery": "Deep, smooth, economical",
+          "source_round": 365,
+          "clips": [
+            {
+              "number": 19,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/glacier-06/takes/glacier-06_1__audition.mp3",
+              "media_name": "r365-glacier-19.mp3",
+              "seconds": 9.8,
+              "rms_dbfs": -19.42,
+              "bytes": 156778,
+              "sha256": "02bf544bbb53d167c099156fc2dc4ae31f4edc6e0167b472caef2cea30400867",
+              "pcm_sha256": "2c3d39700ead0a86177c387ed7b04921dd2cb27128dc3bd30219e055dbe8c846"
+            },
+            {
+              "number": 20,
+              "alternate": false,
+              "audio": ".runtime/ship-voices-r365/glacier-06/takes/glacier-06_2__audition.mp3",
+              "media_name": "r365-glacier-20.mp3",
+              "seconds": 10.37,
+              "rms_dbfs": -19.91,
+              "bytes": 165973,
+              "sha256": "50f4d52bf19b8d54559fa82632ad5a6716a14573a3b98be522f2450e0c3ac83d",
+              "pcm_sha256": "650b7f102874d7208e03c723cd8b2aeba728caae0d3af51aa361fcf1f57ec8cf"
+            },
+            {
+              "number": 21,
+              "alternate": true,
+              "audio": ".runtime/ship-voices-r365/glacier-06/takes/glacier-06_3__audition.mp3",
+              "media_name": "r365-glacier-21.mp3",
+              "seconds": 10.37,
+              "rms_dbfs": -19.7,
+              "bytes": 165973,
+              "sha256": "d36177e73c0feaa8cf8b1990c0867cad61454faa459ec2b1d1c6703a725ed616",
+              "pcm_sha256": "ca8cf484c6727fd3abfe50f738fd459e305e355f820c6476af79a91c1d6af25a"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "design_costs": [
+    {
+      "ship": "delta",
+      "group": "Original three",
+      "round": 363,
+      "booked_credits": 139,
+      "provider_debit": null,
+      "basis": "preview_text_length_fallback",
+      "provider_request_id_returned": false
+    },
+    {
+      "ship": "delta",
+      "group": "Quick scout",
+      "round": 365,
+      "booked_credits": 139,
+      "provider_debit": null,
+      "basis": "preview_text_length_fallback",
+      "provider_request_id_returned": false
+    },
+    {
+      "ship": "delta",
+      "group": "Seasoned explorer",
+      "round": 365,
+      "booked_credits": 139,
+      "provider_debit": null,
+      "basis": "preview_text_length_fallback",
+      "provider_request_id_returned": false
+    },
+    {
+      "ship": "delta",
+      "group": "Quiet confidante",
+      "round": 365,
+      "booked_credits": 139,
+      "provider_debit": null,
+      "basis": "preview_text_length_fallback",
+      "provider_request_id_returned": false
+    },
+    {
+      "ship": "delta",
+      "group": "Practical engineer",
+      "round": 365,
+      "booked_credits": 139,
+      "provider_debit": null,
+      "basis": "preview_text_length_fallback",
+      "provider_request_id_returned": false
+    },
+    {
+      "ship": "delta",
+      "group": "Thoughtful scholar",
+      "round": 365,
+      "booked_credits": 139,
+      "provider_debit": null,
+      "basis": "preview_text_length_fallback",
+      "provider_request_id_returned": false
+    },
+    {
+      "ship": "delta",
+      "group": "Bold pioneer",
+      "round": 365,
+      "booked_credits": 139,
+      "provider_debit": null,
+      "basis": "preview_text_length_fallback",
+      "provider_request_id_returned": false
+    },
+    {
+      "ship": "glacier",
+      "group": "Original three",
+      "round": 363,
+      "booked_credits": 139,
+      "provider_debit": null,
+      "basis": "preview_text_length_fallback",
+      "provider_request_id_returned": false
+    },
+    {
+      "ship": "glacier",
+      "group": "Quiet navigator",
+      "round": 365,
+      "booked_credits": 139,
+      "provider_debit": null,
+      "basis": "preview_text_length_fallback",
+      "provider_request_id_returned": false
+    },
+    {
+      "ship": "glacier",
+      "group": "Veteran commander",
+      "round": 365,
+      "booked_credits": 139,
+      "provider_debit": null,
+      "basis": "preview_text_length_fallback",
+      "provider_request_id_returned": false
+    },
+    {
+      "ship": "glacier",
+      "group": "Precise scientist",
+      "round": 365,
+      "booked_credits": 139,
+      "provider_debit": null,
+      "basis": "preview_text_length_fallback",
+      "provider_request_id_returned": false
+    },
+    {
+      "ship": "glacier",
+      "group": "Patient medic",
+      "round": 365,
+      "booked_credits": 139,
+      "provider_debit": null,
+      "basis": "preview_text_length_fallback",
+      "provider_request_id_returned": false
+    },
+    {
+      "ship": "glacier",
+      "group": "Dry observer",
+      "round": 365,
+      "booked_credits": 139,
+      "provider_debit": null,
+      "basis": "preview_text_length_fallback",
+      "provider_request_id_returned": false
+    },
+    {
+      "ship": "glacier",
+      "group": "Night watch officer",
+      "round": 365,
+      "booked_credits": 139,
+      "provider_debit": null,
+      "basis": "preview_text_length_fallback",
+      "provider_request_id_returned": false
+    }
+  ],
+  "audio_verification": "All 42 MP3s decoded without errors to distinct, non-silent, mono 44.1 kHz PCM.",
+  "accounting_note": "Each design counts once against the cap. Account movement is shared, and cannot establish what an individual request cost.",
+  "local_casting_map": ".runtime/ship-voices-r365/casting-choices.json",
+  "report_checks": {
+    "served_hash_matches": 42,
+    "actual_players_advanced": 42,
+    "simultaneous_players_max": 1,
+    "oldest_numbers_stable": true,
+    "two_independent_picks": true,
+    "shortlist_filter_and_reload": true,
+    "alternate_selectable": true,
+    "mobile_audio_controls_fit_px": 390,
+    "live_submission": false
+  },
+  "catalogued_expansion_jobs": 12
+}

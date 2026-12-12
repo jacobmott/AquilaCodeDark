@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carrier motion sketch</title>
+<style>
+  :root { color-scheme:dark; font:15px/1.4 Inter,"Segoe UI",sans-serif; background:#0b1723; color:#ebf1f6 }
+  * { box-sizing:border-box }
+  body { margin:0 }
+  main { max-width:1100px; margin:auto }
+  canvas { width:100%; height:auto; display:block; background:#0b1723 }
+  footer { padding:10px 16px 13px; border-top:1px solid #294052 }
+  p { margin:0 0 9px; min-height:1.4em }
+  nav { display:flex; gap:8px; align-items:center; flex-wrap:wrap }
+  button,select { font:inherit; font-size:14px; background:#1a2d3d; color:inherit; border:1px solid #486076; border-radius:5px; padding:4px 10px }
+  button,select,input { cursor:pointer }
+  button:focus-visible,select:focus-visible,input:focus-visible { outline:2px solid #91ddf5; outline-offset:2px }
+  input { flex:1; min-width:55px; accent-color:#91ddf5 }
+  label { display:flex; align-items:center; gap:6px }
+  output { min-width:34px; color:#b9cbd8; font-variant-numeric:tabular-nums }
+</style>
+</head>
+<body><main>
+<canvas id="space" width="940" height="338" aria-label="Overhead motion sketch of Glacier Tongue and Delta Tree">
+Both ships start with matched velocity. Glacier turns as it coasts, burns to bend its path, then brakes.
+</canvas>
+<footer>
+  <p id="stage" role="status"></p>
+  <nav aria-label="Playback">
+    <button id="play" type="button">Pause</button><button id="replay" type="button">Replay</button>
+    <label>Camera <select id="camera"><option value="wide">Wide view</option><option value="delta">Follow Delta</option></select></label>
+    <input id="time" aria-label="Playback time in seconds" type="range" min="0" max="16" step="0.05" value="0">
+    <output id="clock" for="time">0 s</output>
+  </nav>
+</footer>
+</main>
+<script>
+'use strict';
+const canvas = document.getElementById('space');
+const ctx = canvas.getContext('2d');
+const play = document.getElementById('play');
+const scrub = document.getElementById('time');
+const camera = document.getElementById('camera');
+const stage = document.getElementById('stage');
+const clock = document.getElementById('clock');
+const width = 940, height = 338, duration = 16, hz = 60;
+
+// Half-widths along the two reviewed carrier hulls, sampled aft to bow.
+// These are plan-view symbols. Plumes illustrate applied thrust.
+const glacier = {
+  name:'Glacier Tongue', color:'#a6e6fa', fill:'#477c96', x:267, y:235, initial:0,
+  widths:[23,24,28,31,33,35,36,36,37,37,35,34,28,27,29,29,27,25,27,27,22,21,20,18,17,13,10,6],
+  turn:[2.3,5.4,-.91], drive:[5.8,8.0,14], brake:[11.7,13.9,9.5]
+};
+const delta = {
+  name:'Delta Tree', color:'#f4ce8f', fill:'#948065', x:552, y:94, initial:Math.PI,
+  widths:[29,32,30,30,30,30,31,33,34,34,34,35,36,36,40,41,37,40,34,37,34,29,26,22,18,15,13,10],
+  turn:[7.2,9.5,-.64], drive:[9.7,11.9,13], brake:null
+};
+const ships = [glacier, delta];
+const stages = [
+  [0,'Both ships coast at the same speed. Follow Delta to see them hold their spacing.'],
+  [2.3,'Side jets turn Glacier. Its bow swings while its path stays straight.'],
+  [5.8,'Glacier’s main engines burn. Its path begins to bend.'],
+  [8,'Glacier coasts on its new course while Delta turns.'],
+  [9.7,'Delta’s main engines light. The distance between the ships changes.'],
+  [11.7,'Glacier’s forward jets slow its drift toward Delta.'],
+  [13.9,'The engines go dark. Both ships keep moving.']
+];
+
+function burn(t, event) {
+  if (!event || t <= event[0] || t >= event[1]) return 0;
+  return Math.sin(Math.PI * (t-event[0])/(event[1]-event[0])) * event[2];
+}
+function pose(ship,t) {
+  const [start,end,angle] = ship.turn;
+  const u = Math.min(1,Math.max(0,(t-start)/(end-start)));
+  const yaw = ship.initial + angle*u*u*(3-2*u);
+  const torque = u>0 && u<1 ? Math.sign(angle)*(1-2*u) : 0;
+  return {yaw,torque,drive:burn(t,ship.drive),brake:burn(t,ship.brake)};
+}
+function path(ship) {
+  let x=ship.x, y=ship.y, vx=14, vy=0;
+  const samples=[];
+  for (let i=0; i<=duration*hz; i++) {
+    samples.push({x,y,...pose(ship,i/hz)});
+    const p=pose(ship,(i+.5)/hz);
+    const ax=Math.cos(p.yaw)*(p.drive-p.brake), ay=Math.sin(p.yaw)*(p.drive-p.brake);
+    x+=vx/hz+.5*ax/(hz*hz); y+=vy/hz+.5*ay/(hz*hz);
+    vx+=ax/hz; vy+=ay/hz;
+  }
+  return samples;
+}
+const paths=ships.map(path);
+function jet(x,y,angle,length,spread) {
+  if (length<.4) return;
+  ctx.save(); ctx.translate(x,y); ctx.rotate(angle);
+  const plume=ctx.createLinearGradient(0,0,length,0);
+  plume.addColorStop(0,'#ebfbff'); plume.addColorStop(.18,'#81deff'); plume.addColorStop(1,'#389be000');
+  ctx.fillStyle=plume; ctx.beginPath(); ctx.moveTo(0,-spread);
+  ctx.quadraticCurveTo(length*.36,-spread*.75,length,0);
+  ctx.quadraticCurveTo(length*.38,spread*.75,0,spread); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function drawShip(ship,p,ox,oy) {
+  const x=p.x+ox, y=p.y+oy;
+  ctx.save(); ctx.translate(x,y); ctx.rotate(p.yaw);
+  for (const side of [-1,1]) {
+    jet(-48,side*6,Math.PI,p.drive*3.7,3.8);
+    jet(39,side*6,0,p.brake*3.2,2.8);
+  }
+  const sign=Math.sign(p.torque), strength=Math.abs(p.torque)*30;
+  jet(29,-sign*10,-sign*Math.PI/2,strength,2.7);
+  jet(-31,sign*14,sign*Math.PI/2,strength,2.7);
+  ctx.beginPath();
+  for (let i=0; i<ship.widths.length; i++) {
+    const u=-48+96*i/(ship.widths.length-1), v=-ship.widths[i]*.48;
+    if (i===0) ctx.moveTo(u,v); else ctx.lineTo(u,v);
+  }
+  for (let i=ship.widths.length-1; i>=0; i--) ctx.lineTo(-48+96*i/(ship.widths.length-1),ship.widths[i]*.48);
+  ctx.closePath(); ctx.fillStyle=ship.fill; ctx.fill(); ctx.lineWidth=1.7; ctx.strokeStyle=ship.color; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-30,0); ctx.lineTo(33,0); ctx.moveTo(23,-4); ctx.lineTo(34,0); ctx.lineTo(23,4);
+  ctx.stroke(); ctx.restore();
+  const labelSide=ship===glacier ? -1 : 1;
+  ctx.beginPath(); ctx.moveTo(x+labelSide*47,y-5); ctx.lineTo(x+labelSide*56,y-15);
+  ctx.lineWidth=1; ctx.strokeStyle=ship.fill; ctx.stroke();
+  ctx.font='600 16px "Segoe UI",sans-serif'; ctx.textAlign=labelSide<0?'right':'left'; ctx.fillStyle=ship.color;
+  ctx.fillText(ship.name,x+labelSide*61,y-12);
+}
+function draw(t) {
+  const index=Math.min(duration*hz,Math.round(t*hz));
+  const d=paths[1][index], follow=camera.value==='delta';
+  const ox=follow ? delta.x-d.x : 0, oy=follow ? delta.y-d.y : 0;
+  ctx.fillStyle='#0b1723'; ctx.fillRect(0,0,width,height);
+  ctx.fillStyle='#456076';
+  for (let i=0;i<130;i++) {
+    const x=((i*173+i*i*7+ox)%width+width)%width;
+    const y=((i*137+i*i*3+oy)%height+height)%height;
+    ctx.fillRect(x,y,i%6===0?1.7:1,1.4);
+  }
+  for (let j=0;j<ships.length;j++) {
+    ctx.fillStyle=ships[j].color; ctx.globalAlpha=.52;
+    for (let i=Math.max(0,Math.ceil((index-4*hz)/18)*18);i<index;i+=18) {
+      const pt=paths[j][i]; ctx.beginPath(); ctx.arc(pt.x+ox,pt.y+oy,1.9,0,2*Math.PI); ctx.fill();
+    }
+    ctx.globalAlpha=1; drawShip(ships[j],paths[j][index],ox,oy);
+  }
+  const message=stages.findLast(item=>t>=item[0])[1];
+  if(stage.textContent!==message) stage.textContent=message;
+  scrub.value=t; clock.textContent=Math.floor(t)+' s';
+}
+let elapsed=0, previous=null, frame=0;
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches, inView=false;
+function tick(now) {
+  frame=0;
+  if (previous!==null) elapsed=Math.min(duration,elapsed+(now-previous)/1000);
+  previous=now;
+  if (elapsed>=duration) playing=false;
+  draw(elapsed); sync();
+}
+function sync() {
+  play.textContent=playing?'Pause':'Play';
+  if (playing && inView && !document.hidden) {
+    if (!frame) frame=requestAnimationFrame(tick);
+  } else {
+    if (frame) cancelAnimationFrame(frame);
+    frame=0; previous=null;
+  }
+}
+function reset() { elapsed=0; previous=null; playing=true; draw(elapsed); sync(); }
+play.onclick=()=>{ if (!playing && elapsed>=duration) return reset(); playing=!playing; previous=null; sync(); };
+document.getElementById('replay').onclick=reset;
+scrub.oninput=()=>{ elapsed=Number(scrub.value); playing=false; draw(elapsed); sync(); };
+camera.onchange=()=>draw(elapsed);
+new IntersectionObserver(([entry])=>{inView=entry.isIntersecting; previous=null; sync();}).observe(canvas);
+document.addEventListener('visibilitychange',sync);
+draw(0); sync();
+</script></body></html>

@@ -1,0 +1,210 @@
+{
+  "round": 289,
+  "local_date": "2026-12-07",
+  "starting_carrier": "Delta Tree",
+  "starting_view": "Peregrine window seat, berth 01",
+  "launch": {
+    "started_utc": "2026-12-07T23:20:12.346474Z",
+    "window": "Aquila - Spectator Camera",
+    "package_sha256": "439ad5057bd74b4e0097549d3d088623403e6b0b3f3818460ea7c8a729482336",
+    "window_checked_utc": "2026-12-07T23:23:42.7714039Z",
+    "visible": true,
+    "minimized": false,
+    "responding": true,
+    "isolated_save": true,
+    "injected_input": false,
+    "journals_matched_after_launch": true,
+    "expedition_revision": 151681,
+    "expedition_parent": 151680,
+    "desktop_journal_entries": 3,
+    "first_trip": [
+      "departed with passenger",
+      "sampled buoy",
+      "parked with ramp down"
+    ],
+    "local_run": ".runtime/spectator-flight-r286/play/20261207T232012346474Z"
+  },
+  "keys": [
+    [
+      "Mouse or arrow keys",
+      "Move the mouse or hold an arrow to look or orbit.",
+      "Hold an arrow or drag with a mouse button to turn. Right-drag keeps aiming separate from picking."
+    ],
+    [
+      "Wheel up / down",
+      "Zoom in / out. In first person or the overlook, narrow / widen the field of view.",
+      "Increase / decrease flight speed. Starts at 60 m/s and adjusts from 2 to 1,000 m/s."
+    ],
+    [
+      "W / S · A / D",
+      "On foot, walk forward / back or sideways left / right.",
+      "Fly forward / back along your view or strafe left / right."
+    ],
+    [
+      "R",
+      "Restart this carrier’s survey in the window seat at berth 01.",
+      "Rise vertically."
+    ],
+    [
+      "F",
+      "While parked, leave the seat or board from the deck marker or ramp. Inside Delta’s command lift, ride it.",
+      "Descend vertically."
+    ],
+    [
+      "Shift (hold)",
+      "—",
+      "Fly at four times the selected speed."
+    ],
+    [
+      "V",
+      "Change views. The camera table gives the sequence for each location.",
+      "Follow Peregrine."
+    ],
+    [
+      "Tab",
+      "Open the carrier exterior. Press again to return to your previous onboard view.",
+      "Follow the current carrier."
+    ],
+    [
+      "G",
+      "Detach the camera at its current position. Your passenger stays put.",
+      "Restore the view you detached from."
+    ],
+    [
+      "Home",
+      "Follow Peregrine from anywhere.",
+      "Follow Peregrine from anywhere."
+    ],
+    [
+      "C",
+      "Restore the current view’s default angle and zoom.",
+      "—"
+    ],
+    [
+      "Left-click",
+      "—",
+      "Orbit a visible carrier, Peregrine or parked craft. Clicking empty space keeps the camera free."
+    ],
+    [
+      "N",
+      "Switch between Delta Tree and Glacier Tongue. Start the new ride at berth 01.",
+      "Switch carriers and start in the new shuttle seat."
+    ],
+    [
+      "Esc",
+      "Leave boarding and open the main menu.",
+      "Leave boarding and open the main menu."
+    ],
+    [
+      "Alt + F4",
+      "Close the game window in Windows.",
+      "Close the game window in Windows."
+    ]
+  ],
+  "cameras": [
+    [
+      "Window seat",
+      "Start here. Peregrine departs after 12 seconds and lands automatically.",
+      "Look through any window. C faces forward. V switches to shuttle orbit and back."
+    ],
+    [
+      "Shuttle orbit",
+      "Press V from the seat, or Home from anywhere.",
+      "Orbit above or below. Starts at 100 m. Scroll between 48 m and 3 km in open space."
+    ],
+    [
+      "Hangar floor and overlook",
+      "When parked, press F to step out. V cycles through overlook, shuttle orbit and your own eyes.",
+      "Walk in first person. The overlook stays in place while you turn or zoom. C on the floor faces the berth."
+    ],
+    [
+      "Crew areas",
+      "Away from the hangar floor, press V to follow Peregrine. Press V again to return.",
+      "Look or walk from your station. C levels the view at your current heading. View changes resume when the lift stops."
+    ],
+    [
+      "Carrier hull and side doors",
+      "Press Tab for the exterior. V alternates between the whole carrier and its side doors.",
+      "Orbit with the mouse or arrows. Scroll out to 3 km. Tab restores your previous onboard view."
+    ],
+    [
+      "Detached spectator",
+      "Press G in any survey view.",
+      "Fly anywhere. Release the movement keys to hover while the ships keep moving. G restores your last attached view."
+    ],
+    [
+      "Parked craft",
+      "From the detached camera, left-click a visible stored craft.",
+      "Orbit that craft. Home selects Peregrine. V returns to your own spot."
+    ]
+  ],
+  "other_modes": [
+    [
+      "Main menu and fitting",
+      "Left-click",
+      "Choose a mode or fitting. The fitting view fixes the camera above the selected ship."
+    ],
+    [
+      "Match or duel exterior",
+      "W / S · A / D · R / F · Shift",
+      "Fly forward / back, strafe or rise / descend. Hold Shift for four times normal speed. Moving releases a followed ship."
+    ],
+    [
+      "Match or duel exterior",
+      "Left-drag / right-drag · middle-drag",
+      "Turn in free view or orbit a followed ship. Middle-drag pans horizontally and releases follow."
+    ],
+    [
+      "Match or duel exterior",
+      "Wheel · left-click · Home",
+      "Scroll to move along your view or change follow distance. Click a ship to follow. Click empty space to release. Home follows Delta."
+    ],
+    [
+      "Match",
+      "H · Esc",
+      "Show or hide the command panel. Esc pauses or resumes the expedition."
+    ],
+    [
+      "Match",
+      "C · W / A / S / D · left- or right-drag",
+      "C switches between the exterior and Delta’s bridge. On the bridge, walk with the keys and drag to look."
+    ],
+    [
+      "Match",
+      "E · U",
+      "E performs the available expedition action. U buys the port turret upgrade when available."
+    ],
+    [
+      "Duel",
+      "C / Tab · N · Esc",
+      "C or Tab switches between bridge and exterior. N visits the other surviving ship. Esc leaves the bridge or pauses outside."
+    ],
+    [
+      "Duel bridge",
+      "W / A / S / D · mouse",
+      "Walk and look from either bridge while the crews fight."
+    ],
+    [
+      "Manual hangar test",
+      "W / S · A / D · F · V",
+      "Thrust or strafe. F launches at the ramp, operates the gate in flight and lands over the berth. V switches cockpit and chase views."
+    ],
+    [
+      "Legacy boarding tests",
+      "B · T · Space",
+      "B compares Glacier hull sizes on the original model. In manual bridge training, T targets the drone and Space fires."
+    ]
+  ],
+  "sources": [
+    "native/Aquila/Source/Aquila/AquilaBoarding.cpp",
+    "native/Aquila/Source/Aquila/AquilaBoardingCamera.cpp",
+    "native/Aquila/Source/Aquila/SAquilaMouseLook.cpp",
+    "native/Aquila/Source/Aquila/AquilaSurveyFlight.cpp",
+    "native/Aquila/Source/Aquila/AquilaHangarFlight.cpp",
+    "native/Aquila/Source/Aquila/AquilaFlightPawn.cpp",
+    "native/Aquila/Source/Aquila/AquilaObserverCamera.cpp",
+    "native/Aquila/Source/Aquila/AquilaDuelBridge.cpp",
+    "native/Aquila/Source/Aquila/AquilaGameMode.cpp",
+    "Docs/Testing/native-carrier-spectator-camera.json"
+  ]
+}

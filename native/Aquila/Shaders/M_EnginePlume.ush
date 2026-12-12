@@ -1,0 +1,29 @@
+// Integrate the exhaust through its 3D volume, ending the ray at opaque hull plating.
+if (FaceSign > 0 || Settings.x <= 0.) return 0;
+float3 surface = SpherePosition / 50.;
+float3 sight = surface - EyePosition / 50.;
+float depth = length(sight);
+float3 ray = sight / max(depth,.0001);
+float entry = min(depth,2.*dot(surface,ray));
+float stop = max(0.,(1.-OpaqueDepth/max(ExitDepth,.001))*depth);
+if (entry <= stop) return 0;
+float stride = (entry-stop)/20.;
+float3 p = surface-(entry-.5*stride)*ray;
+float3 radiance = 0.;
+float transmission = 1.;
+float3 fringe = lerp(float3(1.15,.25,.045),float3(.045,.38,1.05),Settings.y);
+float3 core = lerp(float3(3.6,2.25,.82),float3(1.35,2.9,3.6),Settings.y);
+for (int i=0; i<20; ++i,p+=ray*stride)
+{
+    float h = (p.z+.76)/1.68;
+    if (h < 0. || h > 1.) continue;
+    float width = (.49+.25*sin(3.14*h))*(1.-.75*h);
+    float r = length(p.xy)/width;
+    float hot = exp(-5.*r*r-.95*h);
+    float tail = (1.-smoothstep(.22,1.,h))*exp(-2.6*r*r);
+    float band = .93+.07*cos(22.*h-Settings.z);
+    float opacity = 1.-exp(-stride*3.4*tail*Settings.x);
+    radiance += transmission*opacity*lerp(fringe,core,saturate(hot*band));
+    transmission *= 1.-opacity;
+}
+return float4(radiance,1.-transmission);

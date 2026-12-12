@@ -1,0 +1,406 @@
+{
+  "round": 315,
+  "local_date": "2026-12-08",
+  "source": {
+    "path": "Docs/Plans/ShipHulls/carrier-flush-mounts.json",
+    "sha256": "6f910317bc15a061be1682b4a99092b58368026ab642687a389435d3d41626dc",
+    "bytes": 81007
+  },
+  "ships": {
+    "delta-tree": {
+      "name": "Delta Tree",
+      "slug": "delta-tree",
+      "viewer": "hull-review.html?ship=delta-tree&round=223&reference=flush-turrets&view=working",
+      "editable": {
+        "path": "Assets/ShipConcepts/carrier-flush-r315/delta-tree/delta-tree.blend",
+        "sha256": "67ce6c25563bd613df2a653516e7b367c7dee6ca50299ce5d25e8f4d784844c4",
+        "bytes": 44752700
+      },
+      "kit": {
+        "path": "Assets/ShipConcepts/carrier-flush-r315/delta-tree/DeltaFlush.glb",
+        "sha256": "92cdd65a8707b085019a65ddb2aa7ed520728b06e50e2c3113ad9d629cde9d20",
+        "bytes": 538600
+      },
+      "deck": {
+        "path": "Assets/ShipConcepts/carrier-flush-r315/delta-tree/deck.glb",
+        "sha256": "0e50c789e3e8121a35b6471a596f3a6280e0d9df5200093828d69529f49bcbbb",
+        "bytes": 47542224
+      },
+      "source": {
+        "native": {
+          "path": "Assets/ShipConcepts/carrier-batteries-r312/delta-tree/deck.blend",
+          "sha256": "aafe5a8b29438ab6836e92bc8c8aa268128c83413f4b1a16f65c23df90985c24",
+          "bytes": 38550951
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/carrier-batteries-r312/delta-tree/deck.glb",
+          "sha256": "d37b7559ab4ec413b4bb788460ce0bd6d2fb8e5df1240c758fdb8bc1f0a0c0cf",
+          "bytes": 34862908
+        }
+      },
+      "paint": [
+        [
+          60,
+          64,
+          70
+        ],
+        [
+          89,
+          94,
+          102
+        ],
+        [
+          178,
+          171,
+          159
+        ]
+      ],
+      "skin_sources": [
+        "ivory-color",
+        "drive-case-color"
+      ],
+      "pairs": 30,
+      "stations_adjusted": 58,
+      "max_shift_m": 23.409,
+      "min_size": 0.376,
+      "travel": {
+        "all_four_refit_heads": true,
+        "clips": {
+          "Deck tracking": {
+            "fixed_centers": 60,
+            "rotations": 120,
+            "covers": 120
+          },
+          "Full joint travel": {
+            "fixed_centers": 60,
+            "rotations": 120,
+            "covers": 120
+          }
+        },
+        "deck_clearance_m": 0.9349241308475573,
+        "neighbor_clearance_m": 2.491575333983958,
+        "neighbor_pairs": 1770,
+        "cover_clearance_head_units": {
+          "PlasmaCaster": 1.2000002384185784,
+          "BurstTurret": 1.1999998211860685,
+          "KineticCannon": 1.1999996423721306,
+          "PulseRepeater": 1.7093692614345315
+        },
+        "cover_pitch_samples": 720,
+        "deck_probe_count": 60
+      },
+      "media": {
+        "model": {
+          "path": "Assets/ShipConcepts/carrier-flush-r315/delta-tree/delta-tree.glb",
+          "sha256": "5646e2f75811797c40cb3dcd47ea0c0ba5e40fb220b47d39a6b5114604fd3c54",
+          "bytes": 50394124,
+          "report_file": "r315-delta-tree.glb"
+        },
+        "detail": {
+          "path": "Assets/ShipConcepts/carrier-flush-r315/delta-tree/detail.json",
+          "sha256": "f0e459aa36c166243be46c384af2eb61a9b4937cdc706372b56a46ef24918c99",
+          "bytes": 923,
+          "report_file": "r315-delta-tree-detail.json"
+        },
+        "gallery": {
+          "path": "Assets/ShipConcepts/carrier-flush-r315/delta-tree/gallery.webp",
+          "sha256": "8b58f3ef29c888dd7868e48f8af4bcbf9a1092a63581bab4c4e8bdd697ad77a8",
+          "bytes": 95764,
+          "report_file": "r315-delta-tree-gallery.webp"
+        },
+        "before": {
+          "path": "Assets/ShipConcepts/carrier-flush-r315/delta-tree/before.webp",
+          "sha256": "adeb0152978bb28c4fccbc245d592a02414b8afa35d7226079b2a9236359906a",
+          "bytes": 107678,
+          "report_file": "r315-delta-tree-before.webp"
+        },
+        "inspection": {
+          "path": "Assets/ShipConcepts/carrier-flush-r315/delta-tree/inspection.webp",
+          "sha256": "954da2929771be30512b58cd5256d181f14d1f1572a463615e8bc68c3d94608e",
+          "bytes": 102058,
+          "report_file": "r315-delta-tree-inspection.webp"
+        },
+        "turned": {
+          "path": "Assets/ShipConcepts/carrier-flush-r315/delta-tree/turned.webp",
+          "sha256": "597082f15e69418eaf0e9bb10d1b92653fc71a0d4baba8fe263f186595f12382",
+          "bytes": 108548,
+          "report_file": "r315-delta-tree-turned.webp"
+        }
+      },
+      "receipts": [
+        "Assets/ShipConcepts/carrier-flush-r315/delta-tree/flush-turrets.ledger-record.json"
+      ]
+    },
+    "glacier-tongue": {
+      "name": "Glacier Tongue",
+      "slug": "glacier-tongue",
+      "viewer": "hull-review.html?ship=glacier-tongue&round=216&reference=flush-turrets&view=working",
+      "editable": {
+        "path": "Assets/ShipConcepts/carrier-flush-r315/glacier-tongue/glacier-tongue.blend",
+        "sha256": "a769ad2c63e5272d5f639efdc7dce10ffb30eddc09aeb305cf81524b0ddf5d22",
+        "bytes": 92470407
+      },
+      "kit": {
+        "path": "Assets/ShipConcepts/carrier-flush-r315/glacier-tongue/GlacierFlush.glb",
+        "sha256": "fdf09275e2798a89d787a625f208deb3445cf7e2626cfa6c26a65836710cecd8",
+        "bytes": 604632
+      },
+      "deck": {
+        "path": "Assets/ShipConcepts/carrier-flush-r315/glacier-tongue/deck.glb",
+        "sha256": "eff137cfcedd3916e0d35b035cdcbe87ed098d71278636b7111cdb0e90c3dda1",
+        "bytes": 69602960
+      },
+      "source": {
+        "native": {
+          "path": "Assets/ShipConcepts/glacier-smooth-r269/final/glacier-tongue.blend",
+          "bytes": 90206355,
+          "sha256": "1c779497c71a81c1512dba1b21caed054e600e50a48831a4201ad5df89d96fd4"
+        },
+        "exchange": {
+          "path": "Assets/ShipConcepts/glacier-smooth-r269/final/glacier-tongue.glb",
+          "bytes": 58089736,
+          "sha256": "bf88062dec82b4d940b9d31bb1d0a66e8fbb9a083e671818b944ae675956172c"
+        }
+      },
+      "paint": [
+        [
+          87,
+          101,
+          116
+        ],
+        [
+          146,
+          145,
+          148
+        ],
+        [
+          182,
+          191,
+          201
+        ]
+      ],
+      "skin_sources": [
+        "glacier-silver",
+        "bayarmor-color"
+      ],
+      "pairs": 30,
+      "stations_adjusted": 52,
+      "max_shift_m": 28.018,
+      "min_size": 0.489,
+      "travel": {
+        "all_four_refit_heads": true,
+        "clips": {
+          "Deck tracking": {
+            "fixed_centers": 60,
+            "rotations": 120,
+            "covers": 120
+          },
+          "Full joint travel": {
+            "fixed_centers": 60,
+            "rotations": 120,
+            "covers": 120
+          }
+        },
+        "deck_clearance_m": 1.3065889487016342,
+        "neighbor_clearance_m": 3.3468504607117353,
+        "neighbor_pairs": 1770,
+        "cover_clearance_head_units": {
+          "PlasmaCaster": 1.2000002384185784,
+          "BurstTurret": 1.1999998211860685,
+          "KineticCannon": 1.1999996423721306,
+          "PulseRepeater": 1.7093692614345315
+        },
+        "cover_pitch_samples": 720,
+        "deck_probe_count": 60
+      },
+      "media": {
+        "model": {
+          "path": "Assets/ShipConcepts/carrier-flush-r315/glacier-tongue/glacier-tongue.glb",
+          "sha256": "861813118c045de1da1d9cf1906d46faeb02b5973be6bbb4c832ba4a7231b68f",
+          "bytes": 72520892,
+          "report_file": "r315-glacier-tongue.glb"
+        },
+        "detail": {
+          "path": "Assets/ShipConcepts/carrier-flush-r315/glacier-tongue/detail.json",
+          "sha256": "0bcb0e056aa5ed56cb94e5814e50f0acd3522b4e2d984124567742a834714ad0",
+          "bytes": 901,
+          "report_file": "r315-glacier-tongue-detail.json"
+        },
+        "gallery": {
+          "path": "Assets/ShipConcepts/carrier-flush-r315/glacier-tongue/gallery.webp",
+          "sha256": "1370adde9fd709b51e04b9e8c83ce35a948af1e17cb17bb57ef3c1a93e7c5721",
+          "bytes": 66998,
+          "report_file": "r315-glacier-tongue-gallery.webp"
+        },
+        "before": {
+          "path": "Assets/ShipConcepts/carrier-flush-r315/glacier-tongue/before.webp",
+          "sha256": "1c4f05bb0e2397de0e210317dc33397d49a9f7e435173d935e1fede945454721",
+          "bytes": 112604,
+          "report_file": "r315-glacier-tongue-before.webp"
+        },
+        "inspection": {
+          "path": "Assets/ShipConcepts/carrier-flush-r315/glacier-tongue/inspection.webp",
+          "sha256": "4f016bbf9dea287301589e40e02f77ec16cc10109de2c8c2467eef744294f1b3",
+          "bytes": 111450,
+          "report_file": "r315-glacier-tongue-inspection.webp"
+        },
+        "turned": {
+          "path": "Assets/ShipConcepts/carrier-flush-r315/glacier-tongue/turned.webp",
+          "sha256": "ce5826d54167e6ff89eec48ddfcfc3568e0b3f960ab4a242e6847baf88b505cc",
+          "bytes": 121466,
+          "report_file": "r315-glacier-tongue-turned.webp"
+        }
+      },
+      "receipts": [
+        "Assets/ShipConcepts/carrier-flush-r315/glacier-tongue/flush-turrets.ledger-record.json"
+      ]
+    }
+  },
+  "windows": {
+    "combat": {
+      "test": "Aquila.Input.DuelBridge.Window",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "run": ".runtime/carrier-flush-r315/verify-combat/20261208T101003233207Z",
+      "checks": [
+        "Both carrier liveries, fixed mount centers, independent full turns and muzzle sockets checked on all 120 fittings.",
+        "Delta and Glacier hulls: 120 seats, 3840 rim probes, largest signed foot gap 0.000 arena units.",
+        "Delta bow Mount 27 swapped and restored independently.",
+        "Delta bow Mount 07 swapped and restored independently.",
+        "Glacier bow Mount 19 swapped and restored independently.",
+        "Glacier bow Mount 15 swapped and restored independently."
+      ]
+    },
+    "manual": {
+      "test": "Aquila.Boarding.LowerHangar.BothShips",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "run": ".runtime/carrier-flush-r315/verify-manual/20261208T101016415004Z"
+    },
+    "camera": {
+      "test": "Aquila.Boarding.SurveyCameras.BothCarriers",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "run": ".runtime/carrier-flush-r315/verify-camera/20261208T101158592933Z"
+    }
+  },
+  "shared_head_shapes": {
+    "HeadPlasmaCaster": "4bfd7abf955006d2c59dc576a0ac5d889b639184b0b4eb2bf03f99a21899c875",
+    "HeadBurstTurret": "c7d8ebf6b8670fde9ef021122b4ea5135b2bf76f81a389e0a02c096719ee3fbe",
+    "HeadKineticCannon": "d5d7dad7add59711c2bc35e91a7488d459b298eb89254f20cb6f455285fc7703",
+    "HeadPulseRepeater": "541c1d039f5cb23753334563c0faee12b980c9b4db0e77fbd0633f759280bcf0"
+  },
+  "imported": {
+    "Delta": {
+      "parts": {
+        "DeckCover": "/Game/Foundation/CarrierRig/Delta/DeltaFlush/StaticMeshes/DeckCover.DeckCover",
+        "DeckCover1": "/Game/Foundation/CarrierRig/Delta/DeltaFlush/StaticMeshes/DeckCover1.DeckCover1",
+        "DeckCover2": "/Game/Foundation/CarrierRig/Delta/DeltaFlush/StaticMeshes/DeckCover2.DeckCover2",
+        "DeckSaddle": "/Game/Foundation/CarrierRig/Delta/DeltaFlush/StaticMeshes/DeckSaddle.DeckSaddle",
+        "DeckSaddle1": "/Game/Foundation/CarrierRig/Delta/DeltaFlush/StaticMeshes/DeckSaddle1.DeckSaddle1",
+        "DeckSaddle2": "/Game/Foundation/CarrierRig/Delta/DeltaFlush/StaticMeshes/DeckSaddle2.DeckSaddle2",
+        "HeadBurstTurret": "/Game/Foundation/CarrierRig/Delta/DeltaFlush/StaticMeshes/HeadBurstTurret.HeadBurstTurret",
+        "HeadKineticCannon": "/Game/Foundation/CarrierRig/Delta/DeltaFlush/StaticMeshes/HeadKineticCannon.HeadKineticCannon",
+        "HeadPlasmaCaster": "/Game/Foundation/CarrierRig/Delta/DeltaFlush/StaticMeshes/HeadPlasmaCaster.HeadPlasmaCaster",
+        "HeadPulseRepeater": "/Game/Foundation/CarrierRig/Delta/DeltaFlush/StaticMeshes/HeadPulseRepeater.HeadPulseRepeater",
+        "InsetRace": "/Game/Foundation/CarrierRig/Delta/DeltaFlush/StaticMeshes/InsetRace.InsetRace"
+      },
+      "textures": [
+        "/Game/Foundation/CarrierRig/Delta/DeltaFlush/Textures/DeltaPlating.DeltaPlating",
+        "/Game/Foundation/CarrierRig/Delta/DeltaFlush/Textures/DeltaSurface.DeltaSurface"
+      ],
+      "material": "/Game/Foundation/CarrierRig/Delta/DeltaFlush/Materials/DeltaFinish.DeltaFinish",
+      "mounted": 60,
+      "fixed_hinge": true
+    },
+    "Glacier": {
+      "parts": {
+        "DeckCover": "/Game/Foundation/CarrierRig/Glacier/GlacierFlush/StaticMeshes/DeckCover.DeckCover",
+        "DeckCover1": "/Game/Foundation/CarrierRig/Glacier/GlacierFlush/StaticMeshes/DeckCover1.DeckCover1",
+        "DeckCover2": "/Game/Foundation/CarrierRig/Glacier/GlacierFlush/StaticMeshes/DeckCover2.DeckCover2",
+        "DeckSaddle": "/Game/Foundation/CarrierRig/Glacier/GlacierFlush/StaticMeshes/DeckSaddle.DeckSaddle",
+        "DeckSaddle1": "/Game/Foundation/CarrierRig/Glacier/GlacierFlush/StaticMeshes/DeckSaddle1.DeckSaddle1",
+        "DeckSaddle2": "/Game/Foundation/CarrierRig/Glacier/GlacierFlush/StaticMeshes/DeckSaddle2.DeckSaddle2",
+        "HeadBurstTurret": "/Game/Foundation/CarrierRig/Glacier/GlacierFlush/StaticMeshes/HeadBurstTurret.HeadBurstTurret",
+        "HeadKineticCannon": "/Game/Foundation/CarrierRig/Glacier/GlacierFlush/StaticMeshes/HeadKineticCannon.HeadKineticCannon",
+        "HeadPlasmaCaster": "/Game/Foundation/CarrierRig/Glacier/GlacierFlush/StaticMeshes/HeadPlasmaCaster.HeadPlasmaCaster",
+        "HeadPulseRepeater": "/Game/Foundation/CarrierRig/Glacier/GlacierFlush/StaticMeshes/HeadPulseRepeater.HeadPulseRepeater",
+        "InsetRace": "/Game/Foundation/CarrierRig/Glacier/GlacierFlush/StaticMeshes/InsetRace.InsetRace"
+      },
+      "textures": [
+        "/Game/Foundation/CarrierRig/Glacier/GlacierFlush/Textures/GlacierPlating.GlacierPlating",
+        "/Game/Foundation/CarrierRig/Glacier/GlacierFlush/Textures/GlacierSurface.GlacierSurface"
+      ],
+      "material": "/Game/Foundation/CarrierRig/Glacier/GlacierFlush/Materials/GlacierFinish.GlacierFinish",
+      "mounted": 60,
+      "fixed_hinge": true
+    }
+  },
+  "package": {
+    "path": ".runtime/carrier-flush-r315/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "455467e0a9c73008e666ad5a6f81b28f0519bde1f5e2445ceb3dd68e609e5bf0",
+    "bytes": 333117952
+  },
+  "editor_combat": [
+    "Aquila.Combat.BothShipLoadouts",
+    "Aquila.Combat.FittedShieldGeometry",
+    "Aquila.Combat.FittingPreview",
+    "Aquila.Combat.FrameRateAndHold",
+    "Aquila.Combat.ImpactSurfacesAndDestruction",
+    "Aquila.Combat.InterceptionAfterDestruction",
+    "Aquila.Combat.LiveFitting",
+    "Aquila.Combat.MountInventoryAndInterception",
+    "Aquila.Combat.PhaseRounds",
+    "Aquila.Combat.ReserveCapacitor",
+    "Aquila.Combat.SwitchWithRoundsInFlight",
+    "Aquila.Combat.TravelAndArmor"
+  ],
+  "browser": {
+    "errors": [],
+    "ships": {
+      "delta-tree": {
+        "model_sha256": "5646e2f75811797c40cb3dcd47ea0c0ba5e40fb220b47d39a6b5114604fd3c54",
+        "free_flight": true,
+        "drag_look": true,
+        "pointer_lock": true,
+        "keyboard": true,
+        "dolly": true,
+        "left_fixed": true,
+        "reset_matched": true,
+        "orbit": true,
+        "animation": [
+          "Deck tracking",
+          "Full joint travel"
+        ],
+        "pause": true
+      },
+      "glacier-tongue": {
+        "model_sha256": "861813118c045de1da1d9cf1906d46faeb02b5973be6bbb4c832ba4a7231b68f",
+        "free_flight": true,
+        "drag_look": true,
+        "pointer_lock": true,
+        "keyboard": true,
+        "dolly": true,
+        "left_fixed": true,
+        "reset_matched": true,
+        "orbit": true,
+        "animation": [
+          "Deck tracking",
+          "Full joint travel"
+        ],
+        "pause": true
+      }
+    }
+  },
+  "journals_unchanged": true,
+  "report_access": {
+    "report": 200,
+    "workspace_tab": "awaiting Paseo browser host",
+    "headless_browser": true,
+    "journals_unchanged": true
+  },
+  "knowledge_search": "req_a1eb65dcef14456fa3ab7a8fbb0eb7ac"
+}

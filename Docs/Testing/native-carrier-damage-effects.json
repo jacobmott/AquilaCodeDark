@@ -1,0 +1,331 @@
+{
+  "round": 341,
+  "verified_utc": "2026-12-10T06:21:25.142772+00:00",
+  "engine": "Unreal 5.8.4",
+  "scope": "Fitted twins on Delta Tree and Glacier Tongue in the Windows Combat Simulator. Power hits use the separate turret trial.",
+  "accepted": "Jake approved the previous barrel fracture and sleeve fragments in chat.",
+  "barrel": "Each real break has its own battle-clock timestamp. The torn alloy cools for 6.4 simulation seconds. The healthy barrel can still fire.",
+  "gas": "A small flame fades between 0.55 and 1.72 seconds. Gray smoke travels outward and clears by 5.65 seconds.",
+  "power": "A failed, breached power unit vents smoke and flashes short blue-white branches inside the hole. Empty breaches and stopped shots have no electrical effect.",
+  "asset_sources": [
+    {
+      "path": "native/Aquila/Shaders/M_DamageVent.ush",
+      "bytes": 2585,
+      "sha256": "923971f3f18acb6961e12ca41811e52227252c65eb087d2a2caed5759e5df8ca"
+    },
+    {
+      "path": "native/Aquila/Shaders/M_TornMetalHeat.ush",
+      "bytes": 510,
+      "sha256": "420b9975b1ac49b3cb03a1bcc77c7c44f5f61189cbd874eebe670c6fc4e7fefe"
+    }
+  ],
+  "package": {
+    "path": ".runtime/carrier-damage-effects-r341/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "bytes": 333349888,
+    "sha256": "ef953954de0afc5582b3bde2bb35662898bd100bd7e22a0bbd28c89511813c27"
+  },
+  "container": {
+    "path": ".runtime/carrier-damage-effects-r341/package/Windows/Aquila/Content/Paks/Aquila-Windows.ucas",
+    "bytes": 254806528,
+    "sha256": "7d9a662144b6c766c5d4bec82fa300d67b758c679a166d34e3a7b4f51f7dba80"
+  },
+  "package_log": {
+    "path": ".runtime/carrier-damage-effects-r341/package.log",
+    "bytes": 75482,
+    "sha256": "533bbe4b41514daccf7d8a62aa3f90de0adba80a5331495b626a81bbc8f1d867"
+  },
+  "media": {
+    "delta_duel": {
+      "path": "Assets/ShipConcepts/carrier-damage-effects-r341/windows/delta-duel.mp4",
+      "bytes": 1152117,
+      "sha256": "559d1688dd7967fbe76d0b09c511fcff79f06a92393d9163caa989ae393de4ac",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "24/1",
+      "duration": "7.875000",
+      "nb_frames": "189"
+    },
+    "glacier_duel": {
+      "path": "Assets/ShipConcepts/carrier-damage-effects-r341/windows/glacier-duel.mp4",
+      "bytes": 1007300,
+      "sha256": "27a5d2d5236a1ad98fb97ad03f3db5886fdb4a4e9188ff2cfb4a90fc5e1e6179",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "24/1",
+      "duration": "7.875000",
+      "nb_frames": "189"
+    },
+    "comparison": {
+      "path": "Assets/ShipConcepts/carrier-damage-effects-r341/windows/turret-damage.jpg",
+      "bytes": 322696,
+      "sha256": "4153e26c0c2657b6c71764d5d28344f17818b97cb9fbade31169313d42f9b31e"
+    },
+    "wiring": {
+      "path": "Assets/ShipConcepts/carrier-damage-effects-r341/windows/power-breach.mp4",
+      "bytes": 227161,
+      "sha256": "af399a8bcb517ed35a12c6c2d3de5faa1feab328a4a7ccfb43a96c52dbf03e03",
+      "width": 1280,
+      "height": 400,
+      "avg_frame_rate": "24/1",
+      "duration": "4.666667",
+      "nb_frames": "112"
+    }
+  },
+  "ships": {
+    "delta": {
+      "first_break_seconds": 7.5917,
+      "shots_from_good_barrel": 9,
+      "second_break_seconds": 12.425,
+      "detail_movie_frames": [
+        16,
+        34,
+        52,
+        73
+      ],
+      "duel_views": {
+        "venting-0": {
+          "path": ".runtime/carrier-damage-effects-r341/verify/20261210T061601757541Z/frames/angles/delta-venting-0.png",
+          "bytes": 865165,
+          "sha256": "43e2ad5acfb42d905f104d72fb207419ae23f5be3f84e68fda6bd269eb77f6f8"
+        },
+        "venting-1": {
+          "path": ".runtime/carrier-damage-effects-r341/verify/20261210T061601757541Z/frames/angles/delta-venting-1.png",
+          "bytes": 806253,
+          "sha256": "cc3413a50706d5751c415bd5c13c449de4043c0ae38e93947305cdfd6a4d279f"
+        },
+        "venting-vent-off": {
+          "path": ".runtime/carrier-damage-effects-r341/verify/20261210T061601757541Z/frames/angles/delta-venting-vent-off.png",
+          "bytes": 853515,
+          "sha256": "11d8d13c64d7a40de5d2809153ee91bb835501aa90e9469e33d253e9ab29da81"
+        },
+        "venting-heat-off": {
+          "path": ".runtime/carrier-damage-effects-r341/verify/20261210T061601757541Z/frames/angles/delta-venting-heat-off.png",
+          "bytes": 863642,
+          "sha256": "7b6103ed6b2a9823f43baf6a2d6054cd7baea4164559778660bef4f2385b1718"
+        },
+        "after-0": {
+          "path": ".runtime/carrier-damage-effects-r341/verify/20261210T061601757541Z/frames/angles/delta-after-0.png",
+          "bytes": 859343,
+          "sha256": "0928d30c937fc13cc2d9acbf7942daf2624a8b3f00e2197629b8f2b98ed41cbe"
+        },
+        "after-1": {
+          "path": ".runtime/carrier-damage-effects-r341/verify/20261210T061601757541Z/frames/angles/delta-after-1.png",
+          "bytes": 806914,
+          "sha256": "0bea2e4b2d1f434f047852f7f688ff7c5b33366f4a554be368196bb82429520d"
+        },
+        "after-vent-off": {
+          "path": ".runtime/carrier-damage-effects-r341/verify/20261210T061601757541Z/frames/angles/delta-after-vent-off.png",
+          "bytes": 849286,
+          "sha256": "ace8bae595890190fb845fe9f70ebf4933057ab5e28b2d14186810c97d54cf91"
+        },
+        "after-heat-off": {
+          "path": ".runtime/carrier-damage-effects-r341/verify/20261210T061601757541Z/frames/angles/delta-after-heat-off.png",
+          "bytes": 857725,
+          "sha256": "0cd9de9d98d3f413d28316d4bfa616b022760cf7fbe957055f0a6836b92d1b36"
+        }
+      },
+      "cutaway_cases": 9,
+      "electricity": "Electrical damage power | arc frames 18 | dark intervals sampled 50",
+      "wire_capture": "Power arc detail | movie frame 70 | age 1.1083",
+      "wire_pixels": {
+        "arc_pixels": 456,
+        "smoke_pixels": 3182
+      },
+      "wire_views": {
+        "wire-on": {
+          "path": ".runtime/carrier-damage-effects-r341/delta/verify/20261210T061704571036Z/frames/wire-on.png",
+          "bytes": 637342,
+          "sha256": "07415a0b353aeb2478a0a1849916555cb9938f0a937d0bc9c918fefcddea845e"
+        },
+        "wire-arc-off": {
+          "path": ".runtime/carrier-damage-effects-r341/delta/verify/20261210T061704571036Z/frames/wire-arc-off.png",
+          "bytes": 632773,
+          "sha256": "3967293e8d294ab972b94d50a53ca58126a9a88df2804792a0da7ebc6050777c"
+        },
+        "wire-smoke-off": {
+          "path": ".runtime/carrier-damage-effects-r341/delta/verify/20261210T061704571036Z/frames/wire-smoke-off.png",
+          "bytes": 637105,
+          "sha256": "4ea5de3472891c8e0eebaa8b81fbad7d763dad6ce014a938d6848c118bfed3fa"
+        }
+      },
+      "trial_report": {
+        "path": ".runtime/carrier-damage-effects-r341/delta/verify/20261210T061704571036Z/report/index.json",
+        "bytes": 5469,
+        "sha256": "99595c7894164d60c5033a219aed87e6b09af85990e5868cffc915a5f812f8da"
+      },
+      "approved_fracture_mesh": {
+        "path": "Assets/ShipConcepts/carrier-barrel-fracture-r339/delta-tree/DeltaFracture.glb",
+        "bytes": 171096,
+        "sha256": "dd286052c53ff1918eeabaaa593a66dd300f0aef71dbce184c44d2a8f2e8b73d"
+      }
+    },
+    "glacier": {
+      "first_break_seconds": 7.7,
+      "shots_from_good_barrel": 10,
+      "second_break_seconds": 12.5333,
+      "detail_movie_frames": [
+        16,
+        34,
+        50,
+        73
+      ],
+      "duel_views": {
+        "venting-0": {
+          "path": ".runtime/carrier-damage-effects-r341/verify/20261210T061601757541Z/frames/angles/glacier-venting-0.png",
+          "bytes": 884594,
+          "sha256": "91a05cb3d77905d497a76d3af9274b28c53add167aeb9150e836cc27c418a247"
+        },
+        "venting-1": {
+          "path": ".runtime/carrier-damage-effects-r341/verify/20261210T061601757541Z/frames/angles/glacier-venting-1.png",
+          "bytes": 703389,
+          "sha256": "6fd8eb56347d6f5f7da1e019270b49c43c0f3bfdb00fabce43c3b63966a39a13"
+        },
+        "venting-vent-off": {
+          "path": ".runtime/carrier-damage-effects-r341/verify/20261210T061601757541Z/frames/angles/glacier-venting-vent-off.png",
+          "bytes": 880807,
+          "sha256": "22e05d0c6f1ee2732f2720ae5c4fb518133697b513e751c7134a2070f9197ce5"
+        },
+        "venting-heat-off": {
+          "path": ".runtime/carrier-damage-effects-r341/verify/20261210T061601757541Z/frames/angles/glacier-venting-heat-off.png",
+          "bytes": 885607,
+          "sha256": "574e4897cafe22e4122dfdfc16b4b65dce60fc8a24c1466fa24ea40a223d8ccd"
+        },
+        "after-0": {
+          "path": ".runtime/carrier-damage-effects-r341/verify/20261210T061601757541Z/frames/angles/glacier-after-0.png",
+          "bytes": 888156,
+          "sha256": "a493c1439ff848502feaac6d8a6b3f6b1a909fd356c0d9b780e225c98162387a"
+        },
+        "after-1": {
+          "path": ".runtime/carrier-damage-effects-r341/verify/20261210T061601757541Z/frames/angles/glacier-after-1.png",
+          "bytes": 702727,
+          "sha256": "1dc7a4b152ddb3b42c0b4b4137b403f7fa0360e7139abe9f141db34c4d7f0157"
+        },
+        "after-vent-off": {
+          "path": ".runtime/carrier-damage-effects-r341/verify/20261210T061601757541Z/frames/angles/glacier-after-vent-off.png",
+          "bytes": 882366,
+          "sha256": "9845c64f3e547eae38c7946a8f4ac597cce683def476da5e57d1813f197d5ad5"
+        },
+        "after-heat-off": {
+          "path": ".runtime/carrier-damage-effects-r341/verify/20261210T061601757541Z/frames/angles/glacier-after-heat-off.png",
+          "bytes": 885770,
+          "sha256": "642243ef4de053ba505d542118b3636410abfbfcd257de516196aec87f203af4"
+        }
+      },
+      "cutaway_cases": 9,
+      "electricity": "Electrical damage power | arc frames 18 | dark intervals sampled 50",
+      "wire_capture": "Power arc detail | movie frame 70 | age 1.1083",
+      "wire_pixels": {
+        "arc_pixels": 745,
+        "smoke_pixels": 3227
+      },
+      "wire_views": {
+        "wire-on": {
+          "path": ".runtime/carrier-damage-effects-r341/glacier/verify/20261210T061913084436Z/frames/wire-on.png",
+          "bytes": 622489,
+          "sha256": "857e092be7f65953ee158b25abb64f98499d4c27df95b2deb4033e291319181a"
+        },
+        "wire-arc-off": {
+          "path": ".runtime/carrier-damage-effects-r341/glacier/verify/20261210T061913084436Z/frames/wire-arc-off.png",
+          "bytes": 618666,
+          "sha256": "f9b4e3ceeb75ab832ca11c582f164f60c296d75a5ed42f87f48b1cc7bafc62e3"
+        },
+        "wire-smoke-off": {
+          "path": ".runtime/carrier-damage-effects-r341/glacier/verify/20261210T061913084436Z/frames/wire-smoke-off.png",
+          "bytes": 619129,
+          "sha256": "c3f94d4853856e9f9d58aa4316e0cc49d09ed37b2b822b4ad7251903df7c6935"
+        }
+      },
+      "trial_report": {
+        "path": ".runtime/carrier-damage-effects-r341/glacier/verify/20261210T061913084436Z/report/index.json",
+        "bytes": 5468,
+        "sha256": "8f98caefe193a4e3a4e1d98eb47918a1707c711741a8773b0de0f2a5dc3a8eae"
+      },
+      "approved_fracture_mesh": {
+        "path": "Assets/ShipConcepts/carrier-barrel-fracture-r339/glacier-tongue/GlacierFracture.glb",
+        "bytes": 172760,
+        "sha256": "154ed4c5b05e58e5bcbb87fe24f8a7fd8c89f93cd6a88f3aaa11cd40fdea44a0"
+      }
+    }
+  },
+  "regular_duel": {
+    "path": ".runtime/carrier-damage-effects-r341/verify/20261210T061601757541Z/report/index.json",
+    "bytes": 5596,
+    "sha256": "13822e664b92c915c20ef194fc2a91101876297c24288c164a755163e4af57e3"
+  },
+  "matched_duel_pixels": {
+    "delta": {
+      "quarter": 60663,
+      "side": 61474,
+      "above": 50829,
+      "behind-hull": 0,
+      "without-hull": 509,
+      "venting": {
+        "vent_pixels": 10011,
+        "flame_pixels": 733,
+        "hot_rim_pixels": 1624
+      },
+      "after": {
+        "vent_pixels": 10980,
+        "flame_pixels": 1,
+        "hot_rim_pixels": 1405
+      }
+    },
+    "glacier": {
+      "quarter": 55314,
+      "side": 48546,
+      "above": 47669,
+      "behind-hull": 0,
+      "without-hull": 287,
+      "venting": {
+        "vent_pixels": 10940,
+        "flame_pixels": 593,
+        "hot_rim_pixels": 2203
+      },
+      "after": {
+        "vent_pixels": 11055,
+        "flame_pixels": 0,
+        "hot_rim_pixels": 2004
+      }
+    }
+  },
+  "editor_combat": {
+    "passed": 16,
+    "report": {
+      "path": ".runtime/carrier-damage-effects-r341/regressions/20261210T061528819494Z/report/index.json",
+      "bytes": 6756,
+      "sha256": "b60b759a820dbdaad3512f6098f170a411d992ec51e0258c811e75f0b6858aa9"
+    }
+  },
+  "desktop_shortcut": "Aquila Turret Duel",
+  "journals": {
+    "before": {
+      "path": ".runtime/carrier-damage-effects-r341/verify/20261210T061601757541Z/journals-before.json",
+      "bytes": 759,
+      "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+    },
+    "after": {
+      "path": ".runtime/carrier-damage-effects-r341/verify/20261210T061601757541Z/journals-after.json",
+      "bytes": 759,
+      "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+    },
+    "unchanged": true,
+    "revision": 151681,
+    "parent": 151680,
+    "isolated_writes": 0
+  },
+  "paid_jobs": 0,
+  "manual_play": "Packaged renders captured offscreen. Player review of these effects is pending.",
+  "delivery": {
+    "report_round": 341,
+    "local_port": 8953,
+    "checked_http_media": [
+      "delta_duel",
+      "glacier_duel",
+      "comparison",
+      "wiring"
+    ],
+    "all_media_sha256_matched": true,
+    "paseo_tab": "No browser automation host was connected when opening the local report.",
+    "manual_game_window_opened": false
+  }
+}

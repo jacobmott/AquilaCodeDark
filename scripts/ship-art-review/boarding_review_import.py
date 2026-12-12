@@ -1,17 +1,23 @@
 """Run inside the disposable Aquila editor project, using Unreal's built-in glTF material importer."""
 import json
 from pathlib import Path
+import sys
 
 import unreal
 
 project = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())).resolve()
-run = project.parent
-hangar_runs = ("hangar-deck-r275", "carrier-hangars-r277", "passenger-flight-r281", "observer-camera-r282", "observer-360-r283", "observer-upright-r284", "shuttle-zoom-r285", "spectator-flight-r286")
+root = Path(__file__).resolve().parents[2]
+primary = project == root / "native/Aquila" and "-AquilaPrepareReviewedCarriers" in unreal.SystemLibrary.get_command_line().split()
+run = root / ".runtime/native-carrier-prep" if primary else project.parent
+hangar_runs = ("hangar-deck-r275", "carrier-hangars-r277", "passenger-flight-r281", "observer-camera-r282", "observer-360-r283", "observer-upright-r284", "shuttle-zoom-r285", "spectator-flight-r286", "player-follow-r291", "shuttle-vertical-orbit-r294", "ship-focus-r295", "orbit-clearance-r296", "peregrine-default-r299", "carrier-camera-r300", "carrier-orbit-stop-r301-final", "carrier-camera-r303", "walking-camera-r306", "walking-mouse-r307", "walking-mouse-r308", "crew-walk-r309")
+volley_runs = ("carrier-volley-r319", "carrier-energy-r320", "carrier-impacts-r323")
+hangar_runs += ("carrier-guns-r311", "carrier-batteries-r312", "carrier-columns-r313", "carrier-articulation-r314", "carrier-flush-r315", "carrier-stow-r316", *volley_runs, "native-carrier-prep")
 if run.name not in ("boarding-review-r273", *hangar_runs) or project.name != "Aquila":
     raise RuntimeError("Select the isolated boarding project")
 
 result = {}
-for name in ("Delta", "Glacier"):
+camera_only = "-AquilaCameraHullsOnly" in unreal.SystemLibrary.get_command_line().split()
+for name in (() if camera_only else ("Delta", "Glacier")):
     mesh_name = f"SM_{name}Review"
     folder = f"/Game/Foundation/BoardingReview/{name}"
     task = unreal.AssetImportTask()
@@ -40,6 +46,12 @@ for name in ("Delta", "Glacier"):
         mesh.add_socket(socket)
     socket.set_editor_property("relative_location", unreal.Vector(portal[0]*100, -portal[1]*100, portal[2]*100))
     socket.set_editor_property("relative_rotation", unreal.Rotator(yaw=180))
+    if primary or run.name in ("carrier-guns-r311", "carrier-batteries-r312", "carrier-columns-r313", "carrier-articulation-r314", "carrier-flush-r315", "carrier-stow-r316", *volley_runs):
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from carrier_combat_import import install
+        install(mesh, name, batteries=run.name == "carrier-batteries-r312",
+                columns=run.name in ("carrier-columns-r313","carrier-articulation-r314"),
+                flush=primary or run.name in ("carrier-flush-r315","carrier-stow-r316", *volley_runs))
     body = mesh.get_editor_property("body_setup")
     body.set_editor_property("collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
     body.set_editor_property("double_sided_geometry", True)
@@ -56,4 +68,49 @@ for name in ("Delta", "Glacier"):
                         material_instances=sum(isinstance(a, unreal.MaterialInstance) for a in assets),
                         collision=str(body.get_editor_property("collision_trace_flag")), portal_art_m=portal)
     unreal.log(str(result[name]))
-(run / "unreal-import.json").write_text(json.dumps(result, indent=2) + "\n")
+if result:
+    (run / "unreal-import.json").write_text(json.dumps(result, indent=2) + "\n")
+    if primary or run.name in ("carrier-guns-r311", "carrier-batteries-r312", "carrier-columns-r313", "carrier-articulation-r314", "carrier-flush-r315", "carrier-stow-r316", *volley_runs):
+        from carrier_combat_import import export_fittings
+        export_fittings(run)
+
+if camera_only or run.name in ("carrier-camera-r300", "carrier-orbit-stop-r301-final", "carrier-camera-r303", "walking-camera-r306", "walking-mouse-r307", "walking-mouse-r308", "crew-walk-r309") or (run/"SM_CameraDelta.glb").is_file() or (run/"SM_CameraGlacier.glb").is_file():
+    camera_meshes={}
+    for name in ("Delta","Glacier"):
+        asset_name=f"SM_Camera{name}"
+        folder=f"/Game/Foundation/CarrierCamera/{name}"
+        task=unreal.AssetImportTask()
+        task.filename=str(run/(asset_name+".glb"))
+        task.destination_path=folder
+        task.automated=True
+        task.replace_existing=True
+        task.save=True
+        unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
+        path=f"{folder}/{asset_name}/StaticMeshes/{asset_name}"
+        mesh=unreal.EditorAssetLibrary.load_asset(path)
+        if not isinstance(mesh,unreal.StaticMesh):
+            raise RuntimeError(f"Missing camera pressure hull: {path}")
+        body=mesh.get_editor_property("body_setup")
+        body.set_editor_property("collision_trace_flag",unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
+        body.set_editor_property("double_sided_geometry",True)
+        mesh.modify()
+        unreal.EditorAssetLibrary.save_loaded_asset(mesh,only_if_is_dirty=False)
+        camera_meshes[name]=mesh.get_path_name()
+    (run/"camera-hull-import.json").write_text(json.dumps(camera_meshes,indent=2)+"\n")
+
+if not camera_only and (primary or run.name in ("carrier-articulation-r314","carrier-flush-r315","carrier-stow-r316", *volley_runs)):
+    from carrier_rig_import import install_rigs
+    install_rigs(flush=primary or run.name in ("carrier-flush-r315","carrier-stow-r316", *volley_runs))
+
+if not camera_only and (primary or run.name in ("carrier-stow-r316",*volley_runs)):
+    from carrier_stow_import import install_hatches
+    install_hatches()
+
+if not camera_only and (primary or run.name in volley_runs):
+    from carrier_volley_import import install as install_volley
+    install_volley()
+    if primary or run.name == "carrier-impacts-r323":
+        install_volley(energy=True)
+
+if primary and not camera_only:
+    import carrier_wreck_import

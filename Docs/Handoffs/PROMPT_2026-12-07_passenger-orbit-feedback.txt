@@ -1,0 +1,10 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Peregrine passenger orbit feedback, round 304.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/).
+Last genuine inbox read was reports/game-direction/inbox/20261208T005146Z.json. Jake said in chat that the corrected camera works better.
+The outside camera follows Peregrine’s center. Its turn stops at the exterior of the whole carrier. Reverse to back away or scroll down to widen. Protect the chosen world angle, clear foreground occlusion, free vertical orbit and the 3 km zoom.
+The old passenger camera crossed visible ship triangles on both carriers. The new package recorded zero across six level, diagonal and vertical passenger flights. See Docs/Testing/native-carrier-passenger-clearance.json. Jake played the revised orbit and reported an improvement.
+The Delta Tree passenger window closed normally. V selects the outside camera. G detaches, Home follows and N switches carriers. Check current windows before any relaunch. Preserve both journals and launch without injected input.
+Glacier 269 and Delta 270 remain accepted. On-foot orbit remains a proposal. Windows 172 last ended in defeat, helm Hold, revision 151681, parent 151680. Recheck before any authorized expedition launch.
+Rounds 288 through 304 remain local. Git, sheet and Tripo approvals are spent. D&B remains paused.
+Do not start any of this. Read, say where things stand, then wait.

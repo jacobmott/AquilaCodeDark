@@ -1,0 +1,240 @@
+{
+  "round": 383,
+  "checked_utc": "2026-12-11T08:56:13.984029+00:00",
+  "scope": "Local packaged Windows simulator, two fighters per side, automatic duel.",
+  "prior": "Round 382 carried one or three shots. Eight seconds on its patrol could recall a fighter. Its pass stayed near the launching carrier.",
+  "magazine": 120,
+  "seekers_per_sortie": 4,
+  "gun_burst": 3,
+  "fighters": [
+    {
+      "name": "Delta 1",
+      "shots": 120,
+      "quarters": 4,
+      "first_attack_s": 28.5,
+      "last_attack_s": 99.2,
+      "nose_degrees": 1.73,
+      "course_degrees": 2.2,
+      "hull_crossings": 0
+    },
+    {
+      "name": "Delta 2",
+      "shots": 120,
+      "quarters": 4,
+      "first_attack_s": 31.2,
+      "last_attack_s": 99.0,
+      "nose_degrees": 1.73,
+      "course_degrees": 2.2,
+      "hull_crossings": 0
+    },
+    {
+      "name": "Glacier 1",
+      "shots": 120,
+      "quarters": 4,
+      "first_attack_s": 27.4,
+      "last_attack_s": 98.0,
+      "nose_degrees": 1.73,
+      "course_degrees": 2.2,
+      "hull_crossings": 0
+    },
+    {
+      "name": "Glacier 2",
+      "shots": 120,
+      "quarters": 4,
+      "first_attack_s": 32.8,
+      "last_attack_s": 101.8,
+      "nose_degrees": 1.73,
+      "course_degrees": 2.2,
+      "hull_crossings": 0
+    }
+  ],
+  "gun_contacts": {
+    "Delta": {
+      "carrier": 237,
+      "fighters": 1
+    },
+    "Glacier": {
+      "carrier": 240,
+      "fighters": 0
+    }
+  },
+  "measurement": "Stock duel sampled at 30 Hz. Nose values are attitude changes while flying. Course values use consecutive motion vectors while crossing or circling above 240 simulation units/s. Four opposing quadrants, live carrier mesh sweeps and separate empty-magazine, gate and wreck checks.",
+  "count_note": "Gun totals and first/last attack times span the whole duel and can include more than one sortie. Controlled recovery uses a single full magazine.",
+  "clip": ".runtime/fighter-swarm-r383/swarm.mp4",
+  "clip_sha256": "1c5f284f3691394ec2675206975068f5389aabe8ba616024c2c8f035d75208af",
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "r_frame_rate": "18/1",
+    "duration": "10.000000",
+    "nb_frames": "180"
+  },
+  "hud": ".runtime/fighter-swarm-r383/original-stores/20261211T085505706382Z/frames/fighter.png",
+  "hud_sha256": "dad9fdb7fc3af1e5c0b9be19ccf3e2a1b4f5e441cccbebdc4707e14718a739df",
+  "game_build": ".runtime/fighter-swarm-r383/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+  "game_sha256": "80f7941aae3d747e5fa86384517a3de337074ae987fac4aca32e305ad133fc62",
+  "shortcut": ".runtime/fighter-swarm-r383/simulator-shortcut.json",
+  "tests": {
+    "windows-swarm": {
+      "test": "Aquila.Combat.FighterSwarm",
+      "report": ".runtime/fighter-swarm-r383/windows-swarm/20261211T085453691776Z/report/index.json",
+      "state": "Success",
+      "measurements": [
+        "Swarm | Delta 1 | gun shots 120 | enemy quarters 15 | first pass 28.5 | last pass 99.2 | nose 1.73 deg/frame | course 2.20 deg/frame | hull crossings 0",
+        "Swarm | Delta 2 | gun shots 120 | enemy quarters 15 | first pass 31.2 | last pass 99.0 | nose 1.73 deg/frame | course 2.20 deg/frame | hull crossings 0",
+        "Swarm | Delta | gun hits on carrier 237 | on fighters 1",
+        "Swarm | Glacier 1 | gun shots 120 | enemy quarters 15 | first pass 27.4 | last pass 98.0 | nose 1.73 deg/frame | course 2.20 deg/frame | hull crossings 0",
+        "Swarm | Glacier 2 | gun shots 120 | enemy quarters 15 | first pass 32.8 | last pass 101.8 | nose 1.73 deg/frame | course 2.20 deg/frame | hull crossings 0",
+        "Swarm | Glacier | gun hits on carrier 240 | on fighters 0"
+      ]
+    },
+    "windows-route": {
+      "test": "Aquila.Combat.FighterRoutes",
+      "report": ".runtime/fighter-swarm-r383/windows-route/20261211T085507248667Z/report/index.json",
+      "state": "Success",
+      "measurements": [
+        "Fighter route | Delta | first magazine 120 | landing queue 11.93 s | longest stop 0.00 s | gate radius 213.6 m | wreck radius 526.2 m",
+        "Fighter route | Glacier | first magazine 120 | landing queue 11.93 s | longest stop 0.00 s | gate radius 213.6 m | wreck radius 394.8 m"
+      ]
+    },
+    "windows-wing": {
+      "test": "Aquila.Combat.FighterWings",
+      "report": ".runtime/fighter-swarm-r383/windows-wing/20261211T085517523024Z/report/index.json",
+      "state": "Success",
+      "measurements": [
+        "Fighter wing | side 0 | fitted 1 | launched 1 | lost 0 | recovered 1 | surviving returns 1",
+        "Fighter wing | side 1 | fitted 1 | launched 1 | lost 0 | recovered 1 | surviving returns 1",
+        "Fighter wing | side 0 | fitted 2 | launched 2 | lost 0 | recovered 2 | surviving returns 2",
+        "Fighter wing | side 1 | fitted 2 | launched 2 | lost 0 | recovered 2 | surviving returns 2",
+        "Fighter wing | side 0 | fitted 10 | launched 10 | lost 4 | recovered 0 | surviving returns 0",
+        "Swarm | full wing 0 | fighter gun hits on opposing fighters 54",
+        "Fighter wing | side 1 | fitted 10 | launched 10 | lost 3 | recovered 7 | surviving returns 7",
+        "Swarm | full wing 1 | fighter gun hits on opposing fighters 68"
+      ]
+    },
+    "windows-stores": {
+      "test": "Aquila.Combat.CarrierStores",
+      "report": ".runtime/fighter-swarm-r383/windows-stores/20261211T085538844914Z/report/index.json",
+      "state": "Success",
+      "measurements": [
+        "Carrier stores | kit 1 | Delta | sorties 4 | dockings 2 | seekers 9 | hull or shield hits 5 | decoys 2 | diverted 2 | plates 2",
+        "Carrier stores | kit 1 | Glacier | sorties 4 | dockings 2 | seekers 9 | hull or shield hits 6 | decoys 2 | diverted 3 | plates 2",
+        "Carrier timing | kit 1 | disabled 141.33 | exploded 147.37",
+        "Carrier stores | kit 0 | Delta | sorties 0 | dockings 0 | seekers 0 | hull or shield hits 0 | decoys 0 | diverted 0 | plates 0",
+        "Carrier stores | kit 0 | Glacier | sorties 0 | dockings 0 | seekers 0 | hull or shield hits 0 | decoys 0 | diverted 0 | plates 0",
+        "Carrier timing | kit 0 | disabled 99.17 | exploded 105.17"
+      ]
+    },
+    "windows-endurance": {
+      "test": "Aquila.Combat.CarrierEndurance",
+      "report": ".runtime/fighter-swarm-r383/windows-endurance/20261211T085551059263Z/report/index.json",
+      "state": "Success",
+      "measurements": [
+        "Carrier endurance | first impact 4.33 | first hull 6.00 | defeat 141.33 | Delta hull 0.00 | Glacier hull 91.29 | impacts 6916"
+      ]
+    },
+    "movie": {
+      "test": "Aquila.Input.CarrierDeployables",
+      "report": ".runtime/fighter-swarm-r383/movie/20261211T085453692666Z/report/index.json",
+      "state": "Success",
+      "measurements": []
+    },
+    "original-stores": {
+      "test": "Aquila.Input.CarrierDeployables",
+      "report": ".runtime/fighter-swarm-r383/original-stores/20261211T085505706382Z/report/index.json",
+      "state": "Success",
+      "measurements": []
+    },
+    "frames": {
+      "test": "Aquila.Input.CarrierDeployables",
+      "report": ".runtime/fighter-swarm-r383/frames/20261211T085453692447Z/report/index.json",
+      "state": "Success",
+      "measurements": [
+        "Wing camera | side 0 | berth 1 | wreck 0 | seconds 27.57 | fitted 10",
+        "Wing camera | side 1 | berth 2 | wreck 0 | seconds 26.85 | fitted 10",
+        "Wing camera | side 0 | berth 2 | wreck 1 | seconds 39.87 | fitted 10",
+        "Wing camera | side 1 | berth 1 | wreck 1 | seconds 52.35 | fitted 10"
+      ]
+    },
+    "fitting": {
+      "test": "Aquila.Input.CarrierDefenseFitting",
+      "report": ".runtime/fighter-swarm-r383/fitting/20261211T085527628092Z/report/index.json",
+      "state": "Success",
+      "measurements": []
+    },
+    "surfaces": {
+      "test": "Aquila.Combat.CarrierSurfaceStops",
+      "report": ".runtime/fighter-swarm-r383/surfaces/20261211T085538944685Z/report/index.json",
+      "state": "Success",
+      "measurements": []
+    },
+    "barrels": {
+      "test": "Aquila.Input.SpatialTurretDuel.DirectLaunch",
+      "report": ".runtime/fighter-swarm-r383/barrels/20261211T085528829783Z/report/index.json",
+      "state": "Success",
+      "measurements": []
+    },
+    "fixed": {
+      "test": "Aquila.Input.ReceiverDuel.BothShips",
+      "report": ".runtime/fighter-swarm-r383/fixed/20261211T085539926604Z/report/index.json",
+      "state": "Success",
+      "measurements": []
+    }
+  },
+  "journals_matched": true,
+  "before_journals": ".runtime/fighter-swarm-r383/journals-before.json",
+  "after_journals": ".runtime/fighter-swarm-r383/journals-after.json",
+  "player_window": {
+    "checked_utc": "2026-12-11T08:56:41.8513147Z",
+    "fresh_launch": true,
+    "pid": 34804,
+    "title": "Aquila (64-bit Development PCD3D_SM5) ",
+    "responding": true,
+    "visible_aquila_windows": 1,
+    "duel_log_marker": true,
+    "isolated_player": true,
+    "injected_input": false,
+    "journals_matched": true,
+    "ordinary_revision": 151681,
+    "parent": 151680
+  },
+  "report_check": {
+    "round": 383,
+    "http_ok": true,
+    "served_video_sha256": "1c5f284f3691394ec2675206975068f5389aabe8ba616024c2c8f035d75208af",
+    "paseo_browser": "No browser automation host is connected."
+  },
+  "editor_comparison": {
+    "early": {
+      "report": ".runtime/fighter-swarm-r383/swarm/20261211T084526819663Z/report/index.json",
+      "sha256": "23b8c35ab0cf7a9079a7e292dd4c7fb2e5b106217fe5cff60576e64ccde5ba30",
+      "state": "Fail",
+      "shots": {
+        "Delta 1": 4,
+        "Delta 2": 3,
+        "Glacier 1": 3,
+        "Glacier 2": 4
+      },
+      "carrier_contacts": {
+        "Delta": 237,
+        "Glacier": 240
+      }
+    },
+    "after_rebuild": {
+      "report": ".runtime/fighter-swarm-r383/swarm/20261211T085256501883Z/report/index.json",
+      "sha256": "06f1e6605708472aaae7c2f0cd140b907be7b8b875a087b513c0d0332584a5eb",
+      "state": "Success",
+      "shots": {
+        "Delta 1": 120,
+        "Delta 2": 120,
+        "Glacier 1": 120,
+        "Glacier 2": 120
+      },
+      "carrier_contacts": {
+        "Delta": 237,
+        "Glacier": 240
+      }
+    },
+    "scope": "Saved editor runs. The package results are separate. These counts do not establish which code change caused the discrepancy."
+  }
+}

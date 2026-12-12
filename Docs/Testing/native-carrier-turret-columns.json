@@ -1,0 +1,287 @@
+{
+  "round": 313,
+  "local_date": "2026-12-08",
+  "base": {
+    "path": "Docs/Plans/ShipHulls/carrier-batteries.json",
+    "sha256": "b7bbe0db3b4a6084785af69fd91b3aa8942d931f0366e3aec85e3babe6fb680b",
+    "bytes": 145682
+  },
+  "columns": {
+    "path": "Docs/Plans/ShipHulls/carrier-turret-columns.json",
+    "sha256": "9741d992bf99b9d9dd9efb078f16aea60518cc6539b6110f1cbca669d9d1e35f",
+    "bytes": 96125
+  },
+  "ships": {
+    "delta-tree": {
+      "name": "Delta Tree",
+      "slug": "delta-tree",
+      "raised": 42,
+      "existing_height": 18,
+      "min_rise_m": 10.112,
+      "max_rise_m": 40.337,
+      "pairs": 30,
+      "checked_horizontal_directions": 21600,
+      "before_lip_hits": 3881,
+      "after_lip_hits": 0,
+      "local_rim_extent_m": [
+        44.0,
+        65.0
+      ],
+      "lowest_model_barrel_m": 9.36251,
+      "geometry": {
+        "installed": 60,
+        "gun_hull_checks": 240,
+        "neighbor_checks": 28320,
+        "failures": [],
+        "neighbor_overlaps": [],
+        "columns": 42,
+        "foot_samples": 2016,
+        "largest_foot_gap_m": -0.56457,
+        "max_shaft_radius_error_m": 1e-05
+      },
+      "source_model": {
+        "path": "Assets/ShipConcepts/carrier-batteries-r312/delta-tree/delta-tree.blend",
+        "sha256": "92b4812047d72a31b57488b82318e918ca53ab1287a300a13c13c53f03a56ab7",
+        "bytes": 38860051
+      },
+      "editable": {
+        "path": "Assets/ShipConcepts/carrier-columns-r313/delta-tree/delta-tree.blend",
+        "sha256": "ce4ba2cfea3b9722f51362af3d8556089351f175222e0f547bd2c5f87d9815ff",
+        "bytes": 39372709
+      },
+      "survey": {
+        "path": "Assets/ShipConcepts/carrier-columns-r313/delta-tree/survey.json",
+        "sha256": "38f8e500535f5915e78e17b6a0dbd628e44d9e985e84821932b7312f49f23664",
+        "bytes": 17626
+      },
+      "media": {
+        "before": {
+          "path": "Assets/ShipConcepts/carrier-columns-r313/delta-tree/before.webp",
+          "sha256": "0588ac50d15f77b3b294ee2f95804a399f523a224f45ed9a9f64f05d03d59426",
+          "bytes": 152032,
+          "report_file": "r313-delta-tree-before.webp"
+        },
+        "inspection": {
+          "path": "Assets/ShipConcepts/carrier-columns-r313/delta-tree/inspection.webp",
+          "sha256": "e81d9c48f5c62b2b3e40f8f2f2c85008911c52d290b84b69f766a566330aa11e",
+          "bytes": 148814,
+          "report_file": "r313-delta-tree-inspection.webp"
+        },
+        "opposite": {
+          "path": "Assets/ShipConcepts/carrier-columns-r313/delta-tree/opposite.webp",
+          "sha256": "3eef3f22adfead8d0de562fded11dbb0eae0e0300287825e916fd8f307213f7e",
+          "bytes": 164224,
+          "report_file": "r313-delta-tree-opposite.webp"
+        },
+        "gallery": {
+          "path": "Assets/ShipConcepts/carrier-columns-r313/delta-tree/gallery.webp",
+          "sha256": "e33dd27c214cdd68324c4725a4b3d6755ff34a0dcb2799f3e5bf62998b6aa987",
+          "bytes": 100844,
+          "report_file": "r313-delta-tree-gallery.webp"
+        },
+        "top": {
+          "path": "Assets/ShipConcepts/carrier-columns-r313/delta-tree/top.webp",
+          "sha256": "a1fad04c2c01240debd4a9a1d4b9e1dc2c9c6e75a62996110bfd7a4011643cc6",
+          "bytes": 128328,
+          "report_file": "r313-delta-tree-top.webp"
+        },
+        "model": {
+          "path": "Assets/ShipConcepts/carrier-columns-r313/delta-tree/delta-tree.glb",
+          "sha256": "db194eefc8bba04f69d33946c5412455b09a62d57f19d2fa3e325e00342f5234",
+          "bytes": 38379400,
+          "report_file": "r313-delta-tree.glb"
+        },
+        "detail": {
+          "path": "Assets/ShipConcepts/carrier-columns-r313/delta-tree/detail.json",
+          "sha256": "7ef16ca08a3a5a93738aaa91eb9349d6f564edf89f161d7ddcd340074ddee333",
+          "bytes": 921,
+          "report_file": "r313-delta-tree-detail.json"
+        }
+      },
+      "viewer": "hull-review.html?ship=delta-tree&round=223&reference=turret-columns&view=working"
+    },
+    "glacier-tongue": {
+      "name": "Glacier Tongue",
+      "slug": "glacier-tongue",
+      "raised": 34,
+      "existing_height": 26,
+      "min_rise_m": 9.572,
+      "max_rise_m": 24.163,
+      "pairs": 30,
+      "checked_horizontal_directions": 21600,
+      "before_lip_hits": 2386,
+      "after_lip_hits": 0,
+      "local_rim_extent_m": [
+        44.0,
+        65.0
+      ],
+      "lowest_model_barrel_m": 9.36471,
+      "geometry": {
+        "installed": 60,
+        "gun_hull_checks": 240,
+        "neighbor_checks": 28320,
+        "failures": [],
+        "neighbor_overlaps": [],
+        "columns": 34,
+        "foot_samples": 1632,
+        "largest_foot_gap_m": -0.5647,
+        "max_shaft_radius_error_m": 4e-05
+      },
+      "source_model": {
+        "path": "Assets/ShipConcepts/carrier-batteries-r312/glacier-tongue/glacier-tongue.blend",
+        "sha256": "c9caeafd9a1426aa7e034cc4ddf05afbbe91f4d1013265b2da0ebb5712085824",
+        "bytes": 74384000
+      },
+      "editable": {
+        "path": "Assets/ShipConcepts/carrier-columns-r313/glacier-tongue/glacier-tongue.blend",
+        "sha256": "48c99541443b872f228347770c4a615356ce5d5e3c6beddf67c5fc8119853ab5",
+        "bytes": 74824882
+      },
+      "survey": {
+        "path": "Assets/ShipConcepts/carrier-columns-r313/glacier-tongue/survey.json",
+        "sha256": "c6a443501c4739e3b0e778e088f039ce5843f0f9014bfce35d23765921c4e09e",
+        "bytes": 18688
+      },
+      "media": {
+        "before": {
+          "path": "Assets/ShipConcepts/carrier-columns-r313/glacier-tongue/before.webp",
+          "sha256": "2f1d7a41f6d809d3f20f309515fcba5da89de7eed11dd9cd07542d3c567a9752",
+          "bytes": 118168,
+          "report_file": "r313-glacier-tongue-before.webp"
+        },
+        "inspection": {
+          "path": "Assets/ShipConcepts/carrier-columns-r313/glacier-tongue/inspection.webp",
+          "sha256": "8c7f8630d4ecd06b485f425f8c98d5d2b0f382c5f33256b7995a51a08f95792a",
+          "bytes": 123498,
+          "report_file": "r313-glacier-tongue-inspection.webp"
+        },
+        "opposite": {
+          "path": "Assets/ShipConcepts/carrier-columns-r313/glacier-tongue/opposite.webp",
+          "sha256": "3eb31fed78855345709445d62b77a742e05b533cbaaaae804ba6ccdf09a94cd5",
+          "bytes": 103162,
+          "report_file": "r313-glacier-tongue-opposite.webp"
+        },
+        "gallery": {
+          "path": "Assets/ShipConcepts/carrier-columns-r313/glacier-tongue/gallery.webp",
+          "sha256": "ec9b37e16721a2ff9e9a1dab34bd1c8f63d0a0e139ff4561df2c787c7f251239",
+          "bytes": 72404,
+          "report_file": "r313-glacier-tongue-gallery.webp"
+        },
+        "top": {
+          "path": "Assets/ShipConcepts/carrier-columns-r313/glacier-tongue/top.webp",
+          "sha256": "4b4177fb6bfc6f6e0231b82830c4666a358f180e6483352e97e50ce8147e840b",
+          "bytes": 104600,
+          "report_file": "r313-glacier-tongue-top.webp"
+        },
+        "model": {
+          "path": "Assets/ShipConcepts/carrier-columns-r313/glacier-tongue/glacier-tongue.glb",
+          "sha256": "b5c5d4a53f3161b6d12e63017d6c9b24d637d8a10c51db3d076522d27f79455c",
+          "bytes": 61154684,
+          "report_file": "r313-glacier-tongue.glb"
+        },
+        "detail": {
+          "path": "Assets/ShipConcepts/carrier-columns-r313/glacier-tongue/detail.json",
+          "sha256": "f62c8a10d51525c7473ade10f4732336c9533b02ccbc65ef7cddd117add94fac",
+          "bytes": 929,
+          "report_file": "r313-glacier-tongue-detail.json"
+        }
+      },
+      "viewer": "hull-review.html?ship=glacier-tongue&round=216&reference=turret-columns&view=working"
+    }
+  },
+  "windows": {
+    "combat": {
+      "state": "Success",
+      "test": "Aquila.Input.DuelBridge.Window",
+      "errors": 0,
+      "warnings": 0,
+      "run": ".runtime/carrier-columns-r313/verify-combat/20261208T083719953914Z",
+      "frames": 4,
+      "cooked_seats": 120,
+      "ring": "Delta and Glacier hulls: 120 seats, 3840 rim probes, largest signed foot gap -0.850 arena units.",
+      "bow_refits": [
+        "Delta bow Mount 27 swapped and restored independently.",
+        "Delta bow Mount 07 swapped and restored independently.",
+        "Glacier bow Mount 19 swapped and restored independently.",
+        "Glacier bow Mount 15 swapped and restored independently."
+      ],
+      "automatic_fire": "Both ships fired from all 60 distinct mounted turrets. The full duel reached a visible impact."
+    },
+    "manual": {
+      "state": "Success",
+      "test": "Aquila.Boarding.LowerHangar.BothShips",
+      "errors": 0,
+      "warnings": 0,
+      "run": ".runtime/carrier-columns-r313/verify-manual/20261208T083737770508Z",
+      "frames": 16
+    },
+    "camera": {
+      "state": "Success",
+      "test": "Aquila.Boarding.SurveyCameras.BothCarriers",
+      "errors": 0,
+      "warnings": 0,
+      "run": ".runtime/carrier-columns-r313/verify-camera/20261208T083920244477Z",
+      "frames": 50
+    }
+  },
+  "model_checks": {
+    "delta-tree": {
+      "visible": 60,
+      "identical_scene_node_names": true,
+      "max_editable_seat_error_m": 1.52587890625e-05,
+      "max_exported_lift_error_m": 7.573242186253992e-06
+    },
+    "glacier-tongue": {
+      "visible": 60,
+      "identical_scene_node_names": true,
+      "max_editable_seat_error_m": 1.52587890625e-05,
+      "max_exported_lift_error_m": 1.4174804675803898e-05
+    }
+  },
+  "browser": {
+    "errors": [],
+    "ships": {
+      "delta-tree": {
+        "model_sha256": "db194eefc8bba04f69d33946c5412455b09a62d57f19d2fa3e325e00342f5234",
+        "close_view": true,
+        "rotated": true,
+        "previous_same_camera": true
+      },
+      "glacier-tongue": {
+        "model_sha256": "b5c5d4a53f3161b6d12e63017d6c9b24d637d8a10c51db3d076522d27f79455c",
+        "close_view": true,
+        "rotated": true,
+        "previous_same_camera": true
+      }
+    },
+    "round_trip": true
+  },
+  "package": {
+    "path": ".runtime/carrier-columns-r313/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "839c9b85dcd9c525c14576cb47797df797f4e34e3fe17d7bec93fba5ec314369",
+    "bytes": 333097472
+  },
+  "import": {
+    "Delta": {
+      "mesh": "/Game/Foundation/BoardingReview/Delta/SM_DeltaReview/StaticMeshes/SM_DeltaReview.SM_DeltaReview",
+      "slots": 104,
+      "assigned_materials": 104
+    },
+    "Glacier": {
+      "mesh": "/Game/Foundation/BoardingReview/Glacier/SM_GlacierReview/StaticMeshes/SM_GlacierReview.SM_GlacierReview",
+      "slots": 97,
+      "assigned_materials": 97
+    }
+  },
+  "journals_unchanged": true,
+  "source": "Round 312 hulls and four Unreal gun meshes. New work changes local column geometry and socket height only.",
+  "measurement": "Horizontal model-space sight samples against local deck rims, excluding separate buildings, masts, the arch and other turrets.",
+  "hub": "req_07f4ad8e06cb46ffa5a34a0227e5de1c",
+  "workspace": {
+    "verified": true,
+    "tab": "e1588371-1082-4452-8eee-b059980587a6",
+    "title": "Aquila game and website direction",
+    "round_heading": "Round columns under the recessed turrets",
+    "current_question": "Do the columns look the right height on both ships?"
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "round": 294,
+  "local_date": "2026-12-07",
+  "source_submission": {
+    "path": "reports/game-direction/inbox/20261208T005146Z.json",
+    "sha256": "654d41942ec7c88fd22b1626924c59522924242cc8718d0054c5131d3ccea186"
+  },
+  "platform": "Unreal Engine 5.8.4, Windows Development",
+  "scope": "Opt-in full vertical orbit for Peregrine only. Both carriers use the same camera. Standard play keeps the upright limit pending Jake's review.",
+  "comparison": {
+    "accepted_build": {
+      "path": ".runtime/player-follow-r291/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "sha256": "da9868ab81d5d66825a3a69af4183da2d27c79b4f1dd2d7d38062ab7a3fc2da2"
+    },
+    "trial_build": {
+      "path": ".runtime/shuttle-vertical-orbit-r294/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "sha256": "2c34b4850c0f7662f657c7de72ef13f709d48a58e4e3bc8ffb48a778312655b5"
+    },
+    "dedicated_root": ".runtime/shuttle-vertical-orbit-r294",
+    "enabled_flag": "-AquilaFullVerticalOrbit",
+    "upright_limit_degrees": 85,
+    "zoom_metres": [
+      48,
+      3000
+    ],
+    "look": "Independent world azimuth and signed elevation, each wrapping at a full turn.",
+    "reset": "An explicit C restores a level stern view at the selected distance.",
+    "method": "The same packaged executable ran the camera suite with the trial disabled and enabled. Matched views start from the same stern quarter at the buoy."
+  },
+  "carriers": [
+    {
+      "name": "Delta Tree",
+      "mouse_degrees_each_way": 721.21,
+      "mouse_samples": 414,
+      "max_orientation_error_degrees": 6e-06,
+      "max_step_error_degrees": 0.0,
+      "max_radius_error_m": 2e-06,
+      "shuttle_turn_degrees": 180.0,
+      "held_view_drift_degrees": 4e-06,
+      "held_offset_drift_cm": 0.0004,
+      "held_range_drift_m": 2e-06,
+      "held_range_m": 79.25,
+      "held_samples": 686,
+      "captures": {
+        "upright": {
+          "path": ".runtime/shuttle-vertical-orbit-r294/verify-camera/20261208T010621680539Z/frames/delta-orbit-limit-roof.png",
+          "sha256": "4fd6a5fb8d07b8140b7aa9d158ef78ec3b213f5b744ed3e2c6041b54d8cdc6c8"
+        },
+        "upright_keel": {
+          "path": ".runtime/shuttle-vertical-orbit-r294/verify-camera/20261208T010621680539Z/frames/delta-orbit-limit-keel.png",
+          "sha256": "c4d7a9e2856165f629b2802d304dc495bac6bb23a240579cec039d8df66250fb"
+        },
+        "stern": {
+          "path": ".runtime/shuttle-vertical-orbit-r294/verify-camera-full/20261208T010433166219Z/frames/delta-orbit-stern.png",
+          "sha256": "46264bf34adb9b143dabcc326e2bf76cf432399a7a70d18a3743e17581577c05"
+        },
+        "roof": {
+          "path": ".runtime/shuttle-vertical-orbit-r294/verify-camera-full/20261208T010433166219Z/frames/delta-orbit-roof.png",
+          "sha256": "aebc8c8274f2bae4b72d383bc86724f1c1591604087eaddd1985828db66029fd"
+        },
+        "inverted": {
+          "path": ".runtime/shuttle-vertical-orbit-r294/verify-camera-full/20261208T010433166219Z/frames/delta-orbit-inverted.png",
+          "sha256": "25c4cda8acab96fbd2d994e43e4dc564379134a1b8f525fd49d4cecf509aebc2"
+        },
+        "keel": {
+          "path": ".runtime/shuttle-vertical-orbit-r294/verify-camera-full/20261208T010433166219Z/frames/delta-orbit-keel.png",
+          "sha256": "b83be66c28a9570e6f7b43a340c908e17bf9f676e4ef3354dadd21a49cbed7da"
+        },
+        "before_turn": {
+          "path": ".runtime/shuttle-vertical-orbit-r294/verify-camera-full/20261208T010433166219Z/frames/delta-follow-close.png",
+          "sha256": "153d4fcd6a8cc5d3615c03b17966e48301dba595342dc00baa07700e9e858901"
+        },
+        "after_turn": {
+          "path": ".runtime/shuttle-vertical-orbit-r294/verify-camera-full/20261208T010433166219Z/frames/delta-follow-turned.png",
+          "sha256": "27743312410a0a6a45952eff491bda2d15aa12facbb29f418bee0728091f6382"
+        }
+      }
+    },
+    {
+      "name": "Glacier Tongue",
+      "mouse_degrees_each_way": 721.21,
+      "mouse_samples": 414,
+      "max_orientation_error_degrees": 6e-06,
+      "max_step_error_degrees": 0.0,
+      "max_radius_error_m": 2e-06,
+      "shuttle_turn_degrees": 180.0,
+      "held_view_drift_degrees": 4e-06,
+      "held_offset_drift_cm": 0.0024,
+      "held_range_drift_m": 8e-06,
+      "held_range_m": 79.25,
+      "held_samples": 721,
+      "captures": {
+        "upright": {
+          "path": ".runtime/shuttle-vertical-orbit-r294/verify-camera/20261208T010621680539Z/frames/glacier-orbit-limit-roof.png",
+          "sha256": "84c57e41251826295695c71de1779c89c22a401e92129197447c1a530e9d4f88"
+        },
+        "upright_keel": {
+          "path": ".runtime/shuttle-vertical-orbit-r294/verify-camera/20261208T010621680539Z/frames/glacier-orbit-limit-keel.png",
+          "sha256": "24648c3713c501467554c05bad4bd080eeb9b368634c6829ced64d23e3afdb9a"
+        },
+        "stern": {
+          "path": ".runtime/shuttle-vertical-orbit-r294/verify-camera-full/20261208T010433166219Z/frames/glacier-orbit-stern.png",
+          "sha256": "a868ecd25c500c62e072a728d475247405462245e681c5cba65c5517a7ea9990"
+        },
+        "roof": {
+          "path": ".runtime/shuttle-vertical-orbit-r294/verify-camera-full/20261208T010433166219Z/frames/glacier-orbit-roof.png",
+          "sha256": "1b5bc4344ea9ec72f752c1351cac99311dcbfd1da83bd93104258a9c72974661"
+        },
+        "inverted": {
+          "path": ".runtime/shuttle-vertical-orbit-r294/verify-camera-full/20261208T010433166219Z/frames/glacier-orbit-inverted.png",
+          "sha256": "d7ba8d599c195641cde967702ae517af28b7dadac1ef937dd827a997119e9e56"
+        },
+        "keel": {
+          "path": ".runtime/shuttle-vertical-orbit-r294/verify-camera-full/20261208T010433166219Z/frames/glacier-orbit-keel.png",
+          "sha256": "6b7cc98af09a08cdfeba9631f7841ef618de458626a5d887f86ab2a8925c369a"
+        },
+        "before_turn": {
+          "path": ".runtime/shuttle-vertical-orbit-r294/verify-camera-full/20261208T010433166219Z/frames/glacier-follow-close.png",
+          "sha256": "59481e7a4b7171ec0b22e2be1ae55677f8a917d004af9caf2debbe9d621c3218"
+        },
+        "after_turn": {
+          "path": ".runtime/shuttle-vertical-orbit-r294/verify-camera-full/20261208T010433166219Z/frames/glacier-follow-turned.png",
+          "sha256": "8919c20a62f787e55183868d80cbec901ab70b72bd7fbb6fdab00315bd0f8b35"
+        }
+      }
+    }
+  ],
+  "suites": {
+    "camera-full": {
+      "name": "Aquila.Boarding.SurveyCameras.FullVerticalOrbit",
+      "result": "Success",
+      "run": ".runtime/shuttle-vertical-orbit-r294/verify-camera-full/20261208T010433166219Z",
+      "report": {
+        "path": ".runtime/shuttle-vertical-orbit-r294/verify-camera-full/20261208T010433166219Z/report/index.json",
+        "sha256": "7410ccd1292e2a15492df5b73fe9bae220fa892e4b618ba103a07cdd42308007"
+      },
+      "frame_checks": {
+        "path": ".runtime/shuttle-vertical-orbit-r294/verify-camera-full/20261208T010433166219Z/frame-checks.json",
+        "sha256": "65f71e5913eba795bac7dfc48bf55a2330594fbb666ccdd78a0f2e617de1e136"
+      },
+      "frames": 44,
+      "zoom": [
+        "Shuttle zoom | Delta Tree | start 104.80 m | maximum 3000.00 m | first inward 2608.70 m | closest 48.00 m | center 48.00 m | 24 outward notches",
+        "Shuttle zoom | Glacier Tongue | start 104.80 m | maximum 3000.00 m | first inward 2608.70 m | closest 48.00 m | center 48.00 m | 24 outward notches"
+      ]
+    },
+    "camera": {
+      "name": "Aquila.Boarding.SurveyCameras.BothCarriers",
+      "result": "Success",
+      "run": ".runtime/shuttle-vertical-orbit-r294/verify-camera/20261208T010621680539Z",
+      "report": {
+        "path": ".runtime/shuttle-vertical-orbit-r294/verify-camera/20261208T010621680539Z/report/index.json",
+        "sha256": "0d92316db3850b734ef5f96d97440986919789adb7eccd4837036d77ce075bcc"
+      },
+      "frame_checks": {
+        "path": ".runtime/shuttle-vertical-orbit-r294/verify-camera/20261208T010621680539Z/frame-checks.json",
+        "sha256": "13b8125251d6b7a360a9fb826b9c0ebdee9d28a27150957f4743f2996da7b74a"
+      },
+      "frames": 40,
+      "zoom": [
+        "Shuttle zoom | Delta Tree | start 104.80 m | maximum 3000.00 m | first inward 2608.70 m | closest 48.00 m | center 48.00 m | 24 outward notches",
+        "Shuttle zoom | Glacier Tongue | start 104.80 m | maximum 3000.00 m | first inward 2608.70 m | closest 48.00 m | center 48.00 m | 24 outward notches"
+      ]
+    },
+    "passenger": {
+      "name": "Aquila.Boarding.PassengerSurvey.BothCarriers",
+      "result": "Success",
+      "run": ".runtime/shuttle-vertical-orbit-r294/verify-passenger/20261208T010959214367Z",
+      "report": {
+        "path": ".runtime/shuttle-vertical-orbit-r294/verify-passenger/20261208T010959214367Z/report/index.json",
+        "sha256": "3982f08ee13e13673ccfdbe45c3941c34eac86f4bcb4dcd78c61fe2b9a6d48bc"
+      },
+      "frame_checks": {
+        "path": ".runtime/shuttle-vertical-orbit-r294/verify-passenger/20261208T010959214367Z/frame-checks.json",
+        "sha256": "a2590748f445331f4fe032d3f18490847235000c8b9a1816fabea608c5987a2a"
+      },
+      "frames": 12,
+      "personal_views": [
+        "Passenger heading | Delta Tree | seat | maximum drift 0.000000 deg",
+        "Passenger heading | Delta Tree | deck | maximum drift 0.000000 deg",
+        "Passenger heading | Glacier Tongue | seat | maximum drift 0.000000 deg",
+        "Passenger heading | Glacier Tongue | deck | maximum drift 0.000000 deg"
+      ]
+    },
+    "manual": {
+      "name": "Aquila.Boarding.LowerHangar.BothShips",
+      "result": "Success",
+      "run": ".runtime/shuttle-vertical-orbit-r294/verify-manual/20261208T011137984849Z",
+      "report": {
+        "path": ".runtime/shuttle-vertical-orbit-r294/verify-manual/20261208T011137984849Z/report/index.json",
+        "sha256": "0f4fc1bd09db30c58b6c24be8a0f1deeece462471f3bb859d65dcb374328e46a"
+      },
+      "frame_checks": {
+        "path": ".runtime/shuttle-vertical-orbit-r294/verify-manual/20261208T011137984849Z/frame-checks.json",
+        "sha256": "fe9cf00db7a26b4a1b3abeb96fbc4cb0072456a74142a9427d62ec790c7c1df8"
+      },
+      "frames": 16
+    }
+  },
+  "journals": {
+    "match": true,
+    "revision": 151681,
+    "parent": 151680,
+    "desktop_count": 3,
+    "live_inventory_sha256": "1ac8f2ed95baab6e94035c163d63a423fb7ff197d0a8a9fda8d8baa6cb4eca6d",
+    "tip_sha256": "f52f3ea0d9bfa957aced3415d6ce677b495ef598fa7d1020f39c4414882e303b"
+  },
+  "source": {
+    "AquilaBoarding.cpp": "8d4b7705439b3b46d9ceec3bf4e0bec70654ece887150eda8ecd033c0a5b6553",
+    "AquilaBoarding.h": "a878a68ccfb6fb6d15d5c4d0ad9fafa42a77e2c5c5c220f979c41dc906ac8a24",
+    "AquilaBoardingCamera.cpp": "ed6ed17662fcdd0afceb6743bb9d7b4f6517d1fccb355a3d6f7ae9bc55401c57",
+    "AquilaSurveyCameraTests.cpp": "315d060678d77a76bd8a10068b8fff7ec39071a2970335d2b55777ccf6a478af"
+  },
+  "verified_source_file_count": 70,
+  "local_report": {
+    "round": 294,
+    "served_http": true,
+    "eight_original_frames_verified": true,
+    "paseo_workspace_snapshot_verified": true
+  },
+  "verification_notes": [
+    "The first camera fixture advanced the shuttle while sampling mouse input. Final comparison samples used a fixed subject pose, then let the real turn run after release. Its empty-sky click was also placed above the carrier.",
+    "One offscreen passenger run stopped with Windows reporting insufficient paging memory. The subsequent complete passenger and manual runs used the same executable and normal graphics settings."
+  ],
+  "interrupted_passenger_run": {
+    "run": ".runtime/shuttle-vertical-orbit-r294/verify-passenger/20261208T010808075720Z",
+    "error": "Windows reported that the paging file was too small.",
+    "shared_journals_matched": true
+  },
+  "interactive": {
+    "run": ".runtime/shuttle-vertical-orbit-r294/play/20261208T011322309489Z",
+    "title": "Aquila - Vertical Orbit Trial",
+    "checked_utc": "2026-12-08T01:13:26.0626759Z",
+    "initial_carrier": "Delta Tree",
+    "visible": true,
+    "responding": true,
+    "isolated": true,
+    "input_sent": false
+  }
+}

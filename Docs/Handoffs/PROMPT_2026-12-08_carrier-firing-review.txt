@@ -1,0 +1,8 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Carrier firing visuals, round 319.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/). Last real inbox read: reports/game-direction/inbox/20261208T005146Z.json. Later direction came through chat.
+Jake approved the firing pass on the twin turret and kinetic cannon. Both carriers now flash and recoil at the barrel that fired. The heavier cannon returns more slowly. Round 319 shows both close-ups, a two-gun exchange and the full 60-versus-60 duel at normal speed. Both opening rounds in the exchange reached the opposite shields. Jake has not reviewed the finished firing effects. The plasma caster and pulse repeater are a possible later pass.
+The isolated simulator launcher selects .runtime/carrier-volley-r319/package/Windows/Aquila.exe. Source, media and package stay local. See Docs/Testing/native-carrier-firing.json for the Windows checks. The free-flight model pages retain the approved deck and hatch study. All 60 turrets on each hull still deploy automatically and retract under their original hull plating.
+Keep the accepted crew, internal hangars and observer controls. The ordinary expedition stayed closed. Last verified defeat, helm Hold, revision 151681, parent 151680. Preserve both journals. Recheck before an authorized ordinary launch. Launch without injected input.
+Report 8953 holds the firing review. Research Console last answered on 8776. Sheet, Tripo and session Git approvals are spent. D&B stays paused.
+Do not start any of this. Read, say where things stand, then wait.

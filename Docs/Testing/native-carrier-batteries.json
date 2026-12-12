@@ -1,0 +1,496 @@
+{
+  "round": 312,
+  "local_date": "2026-12-08",
+  "plan": {
+    "path": "Docs/Plans/ShipHulls/carrier-batteries.json",
+    "sha256": "b7bbe0db3b4a6084785af69fd91b3aa8942d931f0366e3aec85e3babe6fb680b",
+    "bytes": 145682
+  },
+  "ships": {
+    "delta-tree": {
+      "name": "Delta Tree",
+      "viewer": "hull-review.html?ship=delta-tree&round=223&reference=deck-batteries&view=working",
+      "note": "The two fixed bow assemblies are gone. Their replacements flank the glazed observatory.",
+      "models": {
+        "SM_PlasmaCaster": 10,
+        "SM_BurstTurret": 20,
+        "SM_KineticCannon": 20,
+        "SM_PulseRepeater": 10
+      },
+      "editable": {
+        "path": "Assets/ShipConcepts/carrier-batteries-r312/delta-tree/delta-tree.blend",
+        "sha256": "92b4812047d72a31b57488b82318e918ca53ab1287a300a13c13c53f03a56ab7",
+        "bytes": 38860051
+      },
+      "bare": {
+        "path": "Assets/ShipConcepts/carrier-batteries-r312/delta-tree/collared.glb",
+        "sha256": "68ea7b5df42ea6c6922660de246bc5d4c46e4b7a029816b0d07d6dadc3a010af",
+        "bytes": 35832456
+      },
+      "media": {
+        "gallery": {
+          "path": "Assets/ShipConcepts/carrier-batteries-r312/delta-tree/gallery.webp",
+          "sha256": "eadb0fca67efb9724433541d89b78b80bae76d041e748e01758146276a34acb6",
+          "bytes": 94832,
+          "report_file": "r312-delta-tree-gallery.webp"
+        },
+        "top": {
+          "path": "Assets/ShipConcepts/carrier-batteries-r312/delta-tree/top.webp",
+          "sha256": "8a160d401847598c1ba5b4bfa97fc58f6ba647e2d749ec85af8793e16715ea55",
+          "bytes": 118760,
+          "report_file": "r312-delta-tree-top.webp"
+        },
+        "bow": {
+          "path": "Assets/ShipConcepts/carrier-batteries-r312/delta-tree/bow.webp",
+          "sha256": "e94a049ba197c104ede26024f7fd8816eaf7928cc82c4194dc58f6e2f4956c24",
+          "bytes": 73682,
+          "report_file": "r312-delta-tree-bow.webp"
+        },
+        "reverse": {
+          "path": "Assets/ShipConcepts/carrier-batteries-r312/delta-tree/reverse.webp",
+          "sha256": "f73f3733bacaeb68a5004c6630ecdb7140ee05b370eb07ef9749744774052993",
+          "bytes": 116926,
+          "report_file": "r312-delta-tree-reverse.webp"
+        },
+        "unarmed": {
+          "path": "Assets/ShipConcepts/carrier-batteries-r312/delta-tree/unarmed.webp",
+          "sha256": "871c6952062008386a03183bea35aac32db4e881efd69d08b16cf86eeb44f241",
+          "bytes": 104542,
+          "report_file": "r312-delta-tree-unarmed.webp"
+        },
+        "game": {
+          "path": "Assets/ShipConcepts/carrier-batteries-r312/delta-tree/game.webp",
+          "sha256": "a527af02351329de26a63e1141076f6e441947f8d12d13ed460249655b6dd90e",
+          "bytes": 136130,
+          "report_file": "r312-delta-tree-game.webp"
+        },
+        "model": {
+          "path": "Assets/ShipConcepts/carrier-batteries-r312/delta-tree/delta-tree.glb",
+          "sha256": "91398998d94c091a42b7ed85e87bcba63cf83e6deafed01e136b2343607fd1a4",
+          "bytes": 36008580,
+          "report_file": "r312-delta-tree.glb"
+        },
+        "detail": {
+          "path": "Assets/ShipConcepts/carrier-batteries-r312/delta-tree/detail.json",
+          "sha256": "b381fedca3ddaeff7259e5d04e8331a05efe2415c2e8f2a8200a9d3b7d5276c3",
+          "bytes": 827,
+          "report_file": "r312-delta-tree-detail.json"
+        }
+      },
+      "geometry": {
+        "installed": 60,
+        "gun_hull_checks": 240,
+        "neighbor_checks": 28320,
+        "failures": [],
+        "neighbor_overlaps": [],
+        "visible": [
+          "Delta Gun01 PlasmaCaster",
+          "Delta Gun02 BurstTurret",
+          "Delta Gun03 KineticCannon",
+          "Delta Gun04 PulseRepeater",
+          "Delta Gun05 PlasmaCaster",
+          "Delta Gun06 PulseRepeater",
+          "Delta Gun07 BurstTurret",
+          "Delta Gun08 PulseRepeater",
+          "Delta Gun09 KineticCannon",
+          "Delta Gun10 KineticCannon",
+          "Delta Gun11 PlasmaCaster",
+          "Delta Gun12 KineticCannon",
+          "Delta Gun13 BurstTurret",
+          "Delta Gun14 KineticCannon",
+          "Delta Gun15 BurstTurret",
+          "Delta Gun16 BurstTurret",
+          "Delta Gun17 KineticCannon",
+          "Delta Gun18 PulseRepeater",
+          "Delta Gun19 BurstTurret",
+          "Delta Gun20 KineticCannon",
+          "Delta Gun21 KineticCannon",
+          "Delta Gun22 PulseRepeater",
+          "Delta Gun23 KineticCannon",
+          "Delta Gun24 KineticCannon",
+          "Delta Gun25 PlasmaCaster",
+          "Delta Gun26 PlasmaCaster",
+          "Delta Gun27 BurstTurret",
+          "Delta Gun28 BurstTurret",
+          "Delta Gun29 KineticCannon",
+          "Delta Gun30 KineticCannon",
+          "Delta Gun31 BurstTurret",
+          "Delta Gun32 PulseRepeater",
+          "Delta Gun33 BurstTurret",
+          "Delta Gun34 KineticCannon",
+          "Delta Gun35 KineticCannon",
+          "Delta Gun36 BurstTurret",
+          "Delta Gun37 KineticCannon",
+          "Delta Gun38 PlasmaCaster",
+          "Delta Gun39 BurstTurret",
+          "Delta Gun40 BurstTurret",
+          "Delta Gun41 PulseRepeater",
+          "Delta Gun42 KineticCannon",
+          "Delta Gun43 PlasmaCaster",
+          "Delta Gun44 BurstTurret",
+          "Delta Gun45 BurstTurret",
+          "Delta Gun46 PlasmaCaster",
+          "Delta Gun47 KineticCannon",
+          "Delta Gun48 PulseRepeater",
+          "Delta Gun49 BurstTurret",
+          "Delta Gun50 PlasmaCaster",
+          "Delta Gun51 BurstTurret",
+          "Delta Gun52 BurstTurret",
+          "Delta Gun53 KineticCannon",
+          "Delta Gun54 PlasmaCaster",
+          "Delta Gun55 BurstTurret",
+          "Delta Gun56 PulseRepeater",
+          "Delta Gun57 KineticCannon",
+          "Delta Gun58 BurstTurret",
+          "Delta Gun59 PulseRepeater",
+          "Delta Gun60 KineticCannon"
+        ]
+      },
+      "pairs": 30,
+      "exact_equal_height_pairs": 30,
+      "max_local_height_difference_m": 0.0,
+      "bow": [
+        {
+          "name": "Gun07",
+          "xy": [
+            511,
+            76
+          ],
+          "weapon": "SM_BurstTurret"
+        },
+        {
+          "name": "Gun27",
+          "xy": [
+            511,
+            -76
+          ],
+          "weapon": "SM_BurstTurret"
+        }
+      ]
+    },
+    "glacier-tongue": {
+      "name": "Glacier Tongue",
+      "viewer": "hull-review.html?ship=glacier-tongue&round=216&reference=deck-batteries&view=working",
+      "note": "The batteries follow the hull around the survey domes. Their bases follow the height of each shoulder.",
+      "models": {
+        "SM_KineticCannon": 20,
+        "SM_PlasmaCaster": 10,
+        "SM_PulseRepeater": 10,
+        "SM_BurstTurret": 20
+      },
+      "editable": {
+        "path": "Assets/ShipConcepts/carrier-batteries-r312/glacier-tongue/glacier-tongue.blend",
+        "sha256": "c9caeafd9a1426aa7e034cc4ddf05afbbe91f4d1013265b2da0ebb5712085824",
+        "bytes": 74384000
+      },
+      "bare": {
+        "path": "Assets/ShipConcepts/carrier-batteries-r312/glacier-tongue/collared.glb",
+        "sha256": "e9ff24b2451243408ed4d7f91a2e406a63e8c3c8f2b39dd1b109946b142b48c5",
+        "bytes": 59059304
+      },
+      "media": {
+        "gallery": {
+          "path": "Assets/ShipConcepts/carrier-batteries-r312/glacier-tongue/gallery.webp",
+          "sha256": "45f233dc591380ce856e153f89507679e3eb3ed85a646e34a9ea88015c278743",
+          "bytes": 65140,
+          "report_file": "r312-glacier-tongue-gallery.webp"
+        },
+        "top": {
+          "path": "Assets/ShipConcepts/carrier-batteries-r312/glacier-tongue/top.webp",
+          "sha256": "270954349f056ea091a676c47ed18f8d101f7d43a233ec7d40b79518ae03e75c",
+          "bytes": 93400,
+          "report_file": "r312-glacier-tongue-top.webp"
+        },
+        "bow": {
+          "path": "Assets/ShipConcepts/carrier-batteries-r312/glacier-tongue/bow.webp",
+          "sha256": "9b1ac1128ca829b03a545c4cd973cc6c75f62d3ff9e168f29e7063bf655f5357",
+          "bytes": 57818,
+          "report_file": "r312-glacier-tongue-bow.webp"
+        },
+        "reverse": {
+          "path": "Assets/ShipConcepts/carrier-batteries-r312/glacier-tongue/reverse.webp",
+          "sha256": "293dfd872d9533af61afd67cd6a7396e8e2192c0a30f520bdd20caf508d663b7",
+          "bytes": 93224,
+          "report_file": "r312-glacier-tongue-reverse.webp"
+        },
+        "unarmed": {
+          "path": "Assets/ShipConcepts/carrier-batteries-r312/glacier-tongue/unarmed.webp",
+          "sha256": "53fdcce05385b50614357870b87a17d195816429bbe013ea5720b859ef6ecc58",
+          "bytes": 80480,
+          "report_file": "r312-glacier-tongue-unarmed.webp"
+        },
+        "game": {
+          "path": "Assets/ShipConcepts/carrier-batteries-r312/glacier-tongue/game.webp",
+          "sha256": "0191e8d2f7f49e7f49bd6945503d5ec11046000ee60ee71ad5cc73b7c137e1e8",
+          "bytes": 106800,
+          "report_file": "r312-glacier-tongue-game.webp"
+        },
+        "model": {
+          "path": "Assets/ShipConcepts/carrier-batteries-r312/glacier-tongue/glacier-tongue.glb",
+          "sha256": "a0b36dc858519b7efbeb0bdd0b65150c33f7c21d49129d831b14ca155cc65466",
+          "bytes": 59235440,
+          "report_file": "r312-glacier-tongue.glb"
+        },
+        "detail": {
+          "path": "Assets/ShipConcepts/carrier-batteries-r312/glacier-tongue/detail.json",
+          "sha256": "cacb387f6b5fdafa4cac748e403470361f1557c34a8eff1467b0dda26664e08e",
+          "bytes": 831,
+          "report_file": "r312-glacier-tongue-detail.json"
+        }
+      },
+      "geometry": {
+        "installed": 60,
+        "gun_hull_checks": 240,
+        "neighbor_checks": 28320,
+        "failures": [],
+        "neighbor_overlaps": [],
+        "visible": [
+          "Glacier Gun01 KineticCannon",
+          "Glacier Gun02 PlasmaCaster",
+          "Glacier Gun03 PulseRepeater",
+          "Glacier Gun04 PulseRepeater",
+          "Glacier Gun05 BurstTurret",
+          "Glacier Gun06 KineticCannon",
+          "Glacier Gun07 BurstTurret",
+          "Glacier Gun08 BurstTurret",
+          "Glacier Gun09 BurstTurret",
+          "Glacier Gun10 KineticCannon",
+          "Glacier Gun11 PlasmaCaster",
+          "Glacier Gun12 BurstTurret",
+          "Glacier Gun13 PulseRepeater",
+          "Glacier Gun14 BurstTurret",
+          "Glacier Gun15 KineticCannon",
+          "Glacier Gun16 KineticCannon",
+          "Glacier Gun17 PlasmaCaster",
+          "Glacier Gun18 KineticCannon",
+          "Glacier Gun19 KineticCannon",
+          "Glacier Gun20 KineticCannon",
+          "Glacier Gun21 KineticCannon",
+          "Glacier Gun22 PlasmaCaster",
+          "Glacier Gun23 PulseRepeater",
+          "Glacier Gun24 PulseRepeater",
+          "Glacier Gun25 BurstTurret",
+          "Glacier Gun26 KineticCannon",
+          "Glacier Gun27 BurstTurret",
+          "Glacier Gun28 PulseRepeater",
+          "Glacier Gun29 BurstTurret",
+          "Glacier Gun30 BurstTurret",
+          "Glacier Gun31 PulseRepeater",
+          "Glacier Gun32 PlasmaCaster",
+          "Glacier Gun33 BurstTurret",
+          "Glacier Gun34 PlasmaCaster",
+          "Glacier Gun35 BurstTurret",
+          "Glacier Gun36 KineticCannon",
+          "Glacier Gun37 PulseRepeater",
+          "Glacier Gun38 BurstTurret",
+          "Glacier Gun39 BurstTurret",
+          "Glacier Gun40 KineticCannon",
+          "Glacier Gun41 BurstTurret",
+          "Glacier Gun42 KineticCannon",
+          "Glacier Gun43 KineticCannon",
+          "Glacier Gun44 BurstTurret",
+          "Glacier Gun45 KineticCannon",
+          "Glacier Gun46 PlasmaCaster",
+          "Glacier Gun47 KineticCannon",
+          "Glacier Gun48 PlasmaCaster",
+          "Glacier Gun49 BurstTurret",
+          "Glacier Gun50 BurstTurret",
+          "Glacier Gun51 PulseRepeater",
+          "Glacier Gun52 PlasmaCaster",
+          "Glacier Gun53 BurstTurret",
+          "Glacier Gun54 KineticCannon",
+          "Glacier Gun55 KineticCannon",
+          "Glacier Gun56 KineticCannon",
+          "Glacier Gun57 KineticCannon",
+          "Glacier Gun58 PulseRepeater",
+          "Glacier Gun59 PlasmaCaster",
+          "Glacier Gun60 BurstTurret"
+        ]
+      },
+      "pairs": 30,
+      "exact_equal_height_pairs": 30,
+      "max_local_height_difference_m": 0.0,
+      "bow": [
+        {
+          "name": "Gun15",
+          "xy": [
+            407,
+            23
+          ],
+          "weapon": "SM_KineticCannon"
+        },
+        {
+          "name": "Gun19",
+          "xy": [
+            407,
+            -23
+          ],
+          "weapon": "SM_KineticCannon"
+        }
+      ]
+    }
+  },
+  "windows": {
+    "combat": {
+      "test": "Aquila.Input.DuelBridge.Window",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "run": ".runtime/carrier-batteries-r312/verify-combat/20261208T081843674520Z",
+      "frames": 4,
+      "measured_centers": 120,
+      "ring_test": "Delta and Glacier hulls: 120 seats, 3840 rim probes, largest signed foot gap -0.850 arena units.",
+      "volley": "Both ships fired from all 60 distinct mounted turrets. The full duel reached a visible impact.",
+      "bow_swaps": [
+        "Delta bow Mount 27 swapped and restored independently.",
+        "Delta bow Mount 07 swapped and restored independently.",
+        "Glacier bow Mount 19 swapped and restored independently.",
+        "Glacier bow Mount 15 swapped and restored independently."
+      ]
+    },
+    "manual": {
+      "test": "Aquila.Boarding.LowerHangar.BothShips",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "run": ".runtime/carrier-batteries-r312/verify-manual/20261208T081446286865Z",
+      "frames": 16
+    },
+    "camera": {
+      "test": "Aquila.Boarding.SurveyCameras.BothCarriers",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "run": ".runtime/carrier-batteries-r312/verify-camera/20261208T081655106896Z",
+      "frames": 50
+    },
+    "fitting": {
+      "test": "Aquila.Input.Simulator.Simulator",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "run": ".runtime/carrier-batteries-r312/verify-fitting/20261208T081428574129Z",
+      "frames": 0
+    },
+    "save": {
+      "test": "Aquila.Save.CarrierBatteries",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "run": ".runtime/carrier-batteries-r312/verify-save/20261208T081438273469Z",
+      "frames": 0
+    },
+    "crew": {
+      "test": "Aquila.Boarding.CrewWalk.BothCarriers",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "run": ".runtime/carrier-batteries-r312/verify-crew/20261208T081636511507Z",
+      "frames": 6
+    },
+    "bridges": {
+      "test": "Aquila.Input.DuelBridges.Switch",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "run": ".runtime/carrier-batteries-r312/verify-bridges/20261208T081627851853Z",
+      "frames": 4
+    }
+  },
+  "removed": [
+    "Port bow fitting \u00b7 ivory cheeks",
+    "Port bow fitting \u00b7 paired spars",
+    "Port bow fitting \u00b7 plated pedestal",
+    "Port bow fitting \u00b7 roof fittings",
+    "Starboard bow fitting \u00b7 ivory cheeks",
+    "Starboard bow fitting \u00b7 paired spars",
+    "Starboard bow fitting \u00b7 plated pedestal",
+    "Starboard bow fitting \u00b7 roof fittings"
+  ],
+  "journals": {
+    "unchanged": true,
+    "revision": 151681,
+    "parent": 151680
+  },
+  "symmetry": "Every pair matches fore-aft station, distance from centerline, yaw and weapon type. Every paired socket has equal height. Independent skirt depths follow the existing port and starboard surfaces.",
+  "validation": "All four swappable models tested at each mount against the original remaining hull triangles and the new collar. Every combination on distinct slots was checked for intersections.",
+  "provenance": "Original editable researcher carriers r270/r269 and four local Unreal game meshes. Eight objects removed on a new Delta copy. All original sources retained. No generation provider.",
+  "corpus": {
+    "request": "req_18c79471fff442b08b8275011ff83118",
+    "hits": 0
+  },
+  "editable_check": {
+    "delta-tree": {
+      "visible": 60,
+      "max_flange_position_error_m": 1.52587890625e-05
+    },
+    "glacier-tongue": {
+      "visible": 60,
+      "max_flange_position_error_m": 1.52587890625e-05
+    }
+  },
+  "viewer_checks": {
+    "errors": [],
+    "ships": {
+      "delta-tree": {
+        "model_sha256": "91398998d94c091a42b7ed85e87bcba63cf83e6deafed01e136b2343607fd1a4",
+        "opened_above_deck": true,
+        "rotated": true
+      },
+      "glacier-tongue": {
+        "model_sha256": "a0b36dc858519b7efbeb0bdd0b65150c33f7c21d49129d831b14ca155cc65466",
+        "opened_above_deck": true,
+        "rotated": true
+      }
+    },
+    "round_trip": true
+  },
+  "workspace": {
+    "verified": false,
+    "code": "browser_no_host",
+    "message": "No browser automation host is connected. Model rotation and the report were checked separately in headless Chrome."
+  },
+  "canonical_editor_tests": [
+    {
+      "fullTestPath": "Aquila.Save.CarrierBatteries",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "fullTestPath": "Aquila.Save.InterruptionAndConflict",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "fullTestPath": "Aquila.Save.RoundTripMigrationAndRejection",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "fullTestPath": "Aquila.Combat.MountInventoryAndInterception",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0
+    }
+  ],
+  "package": {
+    "path": ".runtime/carrier-batteries-r312/package/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "f6be8b9a40dc60a1e04f0f56490f94a81f476b9a2f73e04988588a29ad5fce34",
+    "bytes": 333097984
+  },
+  "native_imports": {
+    "Delta": {
+      "mesh": "/Game/Foundation/BoardingReview/Delta/SM_DeltaReview/StaticMeshes/SM_DeltaReview.SM_DeltaReview",
+      "slots": 104,
+      "assigned_materials": 104
+    },
+    "Glacier": {
+      "mesh": "/Game/Foundation/BoardingReview/Glacier/SM_GlacierReview/StaticMeshes/SM_GlacierReview.SM_GlacierReview",
+      "slots": 97,
+      "assigned_materials": 97
+    }
+  }
+}

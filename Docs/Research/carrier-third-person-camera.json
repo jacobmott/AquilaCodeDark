@@ -1,0 +1,148 @@
+{
+  "round": 290,
+  "local_date": "2026-12-07",
+  "method": "Direct review of developer documentation, a shipped game’s camera design and the source used for the Windows package.",
+  "observation": "Jake felt the camera stop when looking up or down near vertical.",
+  "current": [
+    [
+      "Vertical motion",
+      "The survey views clamp pitch at 85° above or below level. The ship orbit therefore stops five degrees short of straight overhead."
+    ],
+    [
+      "Shuttle turns",
+      "Peregrine’s heading is added to the chosen orbit angle every frame. Its four-second turnaround at the buoy rotates the camera 180°."
+    ],
+    [
+      "On foot",
+      "The hangar floor cycles through the overlook and the shuttle. Crew areas also offer a shuttle view. Neither orbits the walking player."
+    ],
+    [
+      "Clearance",
+      "The shuttle orbit already shortens against the ceiling and nearby walls. Open space allows a 48 m to 3 km orbit."
+    ]
+  ],
+  "references": [
+    {
+      "id": "eve",
+      "title": "CCP on EVE Online’s orbit and chase cameras",
+      "url": "https://www.eveonline.com/news/view/unboxing-the-new-camera",
+      "finding": "EVE’s orbit stays attached to a selected object. A separate chase view locks behind a ship."
+    },
+    {
+      "id": "unity",
+      "title": "Unity Cinemachine orbital follow",
+      "url": "https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineOrbitalFollow.html#world-space",
+      "finding": "The camera can follow a moving target while keeping its viewing angle in space as that target turns."
+    },
+    {
+      "id": "character",
+      "title": "Godot’s third-person character example",
+      "url": "https://docs.godotengine.org/en/stable/tutorials/3d/spring_arm.html",
+      "finding": "The camera pivots above the player. The example limits tilt to 75° and shortens the camera arm at obstacles."
+    },
+    {
+      "id": "poles",
+      "title": "Three.js trackball rotation",
+      "url": "https://threejs.org/docs/pages/TrackballControls.html",
+      "finding": "The camera can pass smoothly over either pole. The original horizon can end up upside down."
+    },
+    {
+      "id": "collision",
+      "title": "Epic’s Unreal Engine 5.8 spring arm",
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/USpringArmComponent?application_version=5.8",
+      "finding": "Unreal supports collision probes, separate position and rotation smoothing, and a requested distance when clear."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Try an upright orbit",
+      "url": "https://threejs.org/examples/misc_controls_orbit.html"
+    },
+    {
+      "title": "Try an orbit that crosses the top",
+      "url": "https://threejs.org/examples/misc_controls_trackball.html"
+    }
+  ],
+  "recommendations": [
+    [
+      "Ship exterior",
+      "Keep the selected ship centered. Follow its movement while the player controls the viewing angle. Stop orbit motion when input ends."
+    ],
+    [
+      "Over the top",
+      "Let a deliberate drag carry the camera over the roof or beneath the keel. Carry its orientation smoothly through either pole."
+    ],
+    [
+      "Recenter",
+      "The hull can appear upside down after a crossing. Let C restore a level stern view at the player’s chosen distance."
+    ],
+    [
+      "On foot",
+      "Center a separate third-person view near the walker’s upper torso. Keep the horizon level and allow a full turn around the person."
+    ],
+    [
+      "Hangar and zoom",
+      "Keep the requested zoom through 3 km. Pull close immediately at an obstruction. Ease back after it clears."
+    ],
+    [
+      "Detach",
+      "Reserve G for flying the camera independently. Changing the viewing angle keeps the camera attached."
+    ]
+  ],
+  "playtest": [
+    [
+      "Buoy turnaround",
+      "Frame Peregrine broadside and release the controls. Its nose should turn across the frame while distant stars keep their bearing."
+    ],
+    [
+      "Top and underside",
+      "Drag from the stern over the roof to the bow, then reverse. Check for a pause, sideways flip or unwanted drift."
+    ],
+    [
+      "Inside the carrier",
+      "Follow the shuttle through each side gate. The camera should clear the roof and recover its selected distance outside."
+    ],
+    [
+      "On foot",
+      "Walk across the berth. The observer should stay in frame when turning, stopping and walking alongside a wall."
+    ]
+  ],
+  "local_evidence": [
+    {
+      "path": "native/Aquila/Source/Aquila/AquilaBoardingCamera.cpp",
+      "symbols": [
+        "ReadSurveyTurn",
+        "CycleSurveyView",
+        "SurveyOrbit",
+        "CenterCamera"
+      ]
+    },
+    {
+      "path": "native/Aquila/Source/Aquila/AquilaSurveyFlight.cpp",
+      "symbols": [
+        "FlySurveyCourse"
+      ]
+    },
+    {
+      "path": "Docs/Testing/native-carrier-spectator-camera.json",
+      "scope": "Previous packaged tests measured horizontal rotation and the current pitch limit on both carriers."
+    }
+  ],
+  "hub_discovery": {
+    "provider": "openai",
+    "project": "aquila-code-dark",
+    "queries": [
+      "orbit camera",
+      "spring arm",
+      "orbit"
+    ],
+    "source_only": "Unreal Engine 5.7 documentation index, Gameplay Tutorials. Direct publisher sources above support the design comparison.",
+    "record_id": "s_2052aa3e8b939ae9645994096d5086412b909f3d4a9f7c3b333eee99d2529825",
+    "version_id": "sha256:a88a09f909d2ea389d3640c52cc51d625ab6b1cc1aa150ec58dc72271537af98",
+    "byte_start": 10573,
+    "byte_end": 12557,
+    "passage_sha256": "f443bf5a8942f2b4cb1a9a6c4bcd7aed52446fd4be728149b6d79f03806a31a0",
+    "scope": "First result pages and selected exact passages. The project research catalog had no third-person gameplay camera study."
+  },
+  "status": "Design recommendation. Player comfort and hangar transitions need a native comparison build."
+}

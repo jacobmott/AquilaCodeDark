@@ -1,0 +1,120 @@
+{
+  "round": 363,
+  "verified_utc": "2026-12-11T01:13:41.713514+00:00",
+  "provider": "ElevenLabs",
+  "unit": "elevenlabs_credits",
+  "approved_cap": 2346,
+  "approval_source": "Jake selected the full pass in chat in response to the round 362 quote.",
+  "provider_design_requests": 2,
+  "retry_requests": 0,
+  "design_model": "eleven_ttv_v3",
+  "selected_voices": {},
+  "saved_voices": 0,
+  "fresh_readings_pending": 2,
+  "game_lines_pending": 38,
+  "game_audio": "Windows system speech, round 360.",
+  "ships": {
+    "delta": {
+      "name": "Delta Tree",
+      "booked_credits": 139,
+      "provider_reported_debit": null,
+      "cost_basis": "preview_text_length_fallback",
+      "account_counter_change": 0,
+      "provider_returned_request_id": false,
+      "auditions": [
+        {
+          "number": 1,
+          "audio": ".runtime/ship-voices-r363/delta/takes/delta_1__audition.mp3",
+          "sha256": "ad254ec9550bc1340b968ff19e66a1287409190af2bf1a185c6edc65ae198dd7",
+          "bytes": 163048,
+          "seconds": 10.19,
+          "codec": "mp3",
+          "sample_rate_hz": 44100,
+          "channels": 1,
+          "peak_dbfs": -0.8,
+          "rms_dbfs": -18.83
+        },
+        {
+          "number": 2,
+          "audio": ".runtime/ship-voices-r363/delta/takes/delta_2__audition.mp3",
+          "sha256": "56489ac0d2b89436426aaf5d191321b89181e50dc3953c1a749183a8cd781dde",
+          "bytes": 172243,
+          "seconds": 10.76,
+          "codec": "mp3",
+          "sample_rate_hz": 44100,
+          "channels": 1,
+          "peak_dbfs": -4.3,
+          "rms_dbfs": -19.58
+        },
+        {
+          "number": 3,
+          "audio": ".runtime/ship-voices-r363/delta/takes/delta_3__audition.mp3",
+          "sha256": "1812f2594076af345b9eecdcb6af0bfb82cab8a568115e10470e1e32b2c521c3",
+          "bytes": 163048,
+          "seconds": 10.19,
+          "codec": "mp3",
+          "sample_rate_hz": 44100,
+          "channels": 1,
+          "peak_dbfs": -4.09,
+          "rms_dbfs": -18.65
+        }
+      ]
+    },
+    "glacier": {
+      "name": "Glacier Tongue",
+      "booked_credits": 139,
+      "provider_reported_debit": null,
+      "cost_basis": "preview_text_length_fallback",
+      "account_counter_change": 0,
+      "provider_returned_request_id": false,
+      "auditions": [
+        {
+          "number": 1,
+          "audio": ".runtime/ship-voices-r363/glacier/takes/glacier_1__audition.mp3",
+          "sha256": "43fff2a8fd45e67c7afc1aa51bb591157c8196ee934f48d7764e746982281b42",
+          "bytes": 173497,
+          "seconds": 10.84,
+          "codec": "mp3",
+          "sample_rate_hz": 44100,
+          "channels": 1,
+          "peak_dbfs": -1.1,
+          "rms_dbfs": -19.8
+        },
+        {
+          "number": 2,
+          "audio": ".runtime/ship-voices-r363/glacier/takes/glacier_2__audition.mp3",
+          "sha256": "972deefd4713a3be3d0db746871fd1c3dbf606d85a380faa90bb6aff37ab84b6",
+          "bytes": 158032,
+          "seconds": 9.87,
+          "codec": "mp3",
+          "sample_rate_hz": 44100,
+          "channels": 1,
+          "peak_dbfs": -2.16,
+          "rms_dbfs": -20.45
+        },
+        {
+          "number": 3,
+          "audio": ".runtime/ship-voices-r363/glacier/takes/glacier_3__audition.mp3",
+          "sha256": "64e730922d43f5b22ce73896c06636a201bb19cce910ada9cd6d334bb289c60f",
+          "bytes": 164301,
+          "seconds": 10.27,
+          "codec": "mp3",
+          "sample_rate_hz": 44100,
+          "channels": 1,
+          "peak_dbfs": -3.22,
+          "rms_dbfs": -19.68
+        }
+      ]
+    }
+  },
+  "audition_text": "Captain, I'm still here. They hit my hull there. I turned the damaged side away. I can hear the shuttle now. Take your time. I'm listening.",
+  "booked_credits": 278,
+  "remaining_budget": 2068,
+  "cost_note": "No debit header or request ID on either response. Booked once per design from passage length. Neither immediate subscription read showed a change.",
+  "verification": "Six distinct preview IDs and files. All six decoded to non-silent, mono 44.1 kHz audio. Voice choice awaits Jake.",
+  "report_verification": {
+    "paseo": "Round 363 showed both independent choices. All six audio URLs returned HTTP 200 and decoded in the workspace browser.",
+    "playback": "In an isolated muted Chrome session, each of the six report players advanced. Each new audition paused the previous one.",
+    "served_files_match_original_sha256": 6
+  }
+}

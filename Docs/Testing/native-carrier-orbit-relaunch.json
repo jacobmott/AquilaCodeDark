@@ -1,0 +1,16 @@
+{
+  "round": 302,
+  "local_date": "2026-12-07",
+  "checked_utc": "2026-12-08T04:50:19.4669845Z",
+  "carrier": "Delta Tree",
+  "title": "Aquila - Orbit at the Hull",
+  "run": ".runtime/carrier-orbit-stop-r301-final/play/20261208T044952171162Z",
+  "pid": 37544,
+  "game_windows_before": 0,
+  "game_windows_now": 1,
+  "ready": true,
+  "responsive": true,
+  "build_sha256": "93bcc337bbf894ad092939bd31b905ea7a3f20b40f2fd95542004ba88920aa6c",
+  "journals_match": true,
+  "input_sent": false
+}
