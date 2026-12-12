@@ -1,4 +1,5 @@
 """Aquila's local Unreal migration and Tripo Studio checks."""
+import html
 import importlib.util
 from pathlib import Path
 import sys
@@ -132,6 +133,37 @@ def main(out):
     audit += decide.info_thread("aquila-unreal-r4-proof", "The installed editor confirmed two differences from your reference.", body_html=checks, short="Live audit")
     audit += decide.whats_next("aquila-unreal-r4-next", "Codex needs no approval. Approve the project servers separately if using Claude Code or Cursor.", short="Other clients")
     entry = page.entry(4, "Unreal 5.9 tool and script audit", audit, when="2026-12-12 UTC") + entry
+    wrap = decide.recap(
+        "The Unreal 5.9 and Tripo changes reached the main branch. "
+        "All 159 earlier changes stayed local. The restart prompt keeps carrier work paused.",
+        [
+            ("Source", "Git verified all 73 paths against the reviewed changes."),
+            ("Windows", "Packaging succeeded. All 28 editor combat checks passed."),
+            ("Python", "All 27 tests passed, including the inventory checksum check."),
+            ("Tripo", "All 32 offline examples passed. No paid request ran."),
+            ("Saves", "Both journals matched their earlier checksums. No game launch."),
+        ],
+        dict(did="Saved Aquila’s setup, test results and restart instructions.",
+             why="The next session needs the verified engine choice and the limits on further work.",
+             working="The remote branch matched the source commit.",
+             not_working="The ship guide still points to a missing download.",
+             next="Read the saved handoff and wait for Jake."))
+    prompt = (HERE.parents[1] / "Docs/Handoffs/PROMPT_2026-12-12_unreal.txt").read_text(encoding="utf-8")
+    record = """<table><thead><tr><th>Record</th><th>Result</th></tr></thead><tbody>
+    <tr><td>Push</td><td><code>b9bc0e63ef</code> verified on <code>origin/main</code>.
+    The Git guard checked 1,655 files without failures.</td></tr>
+    <tr><td>Shared notes</td><td>A separate Git index kept earlier edits out of both shared notes.</td></tr>
+    <tr><td>Local files</td><td>Builds, assets, full engine reference text and four installed Tripo files stayed local.
+    Git includes the Tripo version, checksums and restore steps.</td></tr>
+    <tr><td>Limits</td><td>Two network probes timed out. Fab logged a dependency warning.
+    No packaged playthrough or Android build.</td></tr>
+    <tr><td>Handoff</td><td>Saved the prior checkpoint with its checksum.
+    Current checkpoint in <code>Docs/Handoffs/HANDOFF_2026-12-12_unreal.md</code>.</td></tr>
+    </tbody></table><h3>Restart prompt</h3>"""
+    record += "<pre>" + html.escape(prompt) + "</pre>"
+    wrap += decide.info_thread("aquila-unreal-r5-info", "The remote branch matched the reviewed source.", body_html=record, short="Push verified")
+    wrap += decide.whats_next("aquila-unreal-r5-next", "Session closed. Carrier work stays paused until Jake decides on the two-battle test.", short="Paused")
+    entry = page.entry(5, "Unreal and Tripo session wrap", wrap, when="2026-12-12 UTC") + entry
     doc = page.document("Aquila Unreal version", "<main>" + entry + "</main>", "aquila-unreal", folder=HERE)
     decide.require_ok(doc, root=out)
     decide.save_questions(doc, folder=HERE)

@@ -1,0 +1,13 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Unreal and Tripo wrap, round 5.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-12-12_unreal.md in full.
+Report http://127.0.0.1:8984/?agentreport=1&paseoAgent=6571a342-7d2d-4f6d-b0f6-863bd65f08f4 (reports/aquila-unreal/).
+No inbox submissions for this report. Direction came through chat. Last carrier inbox read was reports/game-direction/inbox/20261211T030358Z.json.
+Source reached origin/main in b9bc0e63ef. The follow-up records the wrap. Preserve 159 earlier local changes.
+Epic Launcher 5.9 only. Read Docs/AI/Unreal/README.md before editor work. Explicitly fail on unsaved level edits.
+Windows package built. 28 editor checks and 27 Python tests passed. No packaged playthrough. Android target absent.
+Codex discovery worked. Claude Code and Cursor approvals pending. Studio H3.5 requests checked offline. No paid run.
+Game and Aquila editors closed. Report, carrier report and Research Console answered at wrap.
+Carrier round 386 awaits Jake's choice. Test both carriers across two battles using separate saves, or defer.
+Recheck both journals before any authorized launch. Never inject input.
+D&B paused. No further spend, generation, transfer or publication authority.
+Do not start any of this. Read, say where things stand, then wait.
