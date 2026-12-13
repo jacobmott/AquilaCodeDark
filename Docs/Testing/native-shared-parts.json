@@ -1,0 +1,1184 @@
+{
+  "round": 17,
+  "approval": {
+    "source": "Jake in chat after round 16",
+    "question": "aquila-unreal-r16-parts",
+    "decision": "One set of parts per ship. Compare fighter, turret and neither across both Windows carriers.",
+    "lastInbox": "reports/aquila-unreal/inbox/20261213T023326Z.json",
+    "inboxScope": "Earlier fighter prototype only"
+  },
+  "verifiedUTC": "2026-12-13T04:24:00+00:00",
+  "scope": "Local Windows simulator. Win, checkpoint, three independent branches, process restart for each order and second duel. On-screen delivery ends at deck dispatch. No freight lift or art pass.",
+  "engine": {
+    "installation": "Epic Launcher",
+    "version": "5.9.0",
+    "changelist": 61469031
+  },
+  "package": {
+    "game": ".runtime/parts17/ready/Windows/Aquila.exe",
+    "binarySHA256": "a832efc5ff8f9c1fcb4568df0b8b390fafc385a3826fa8f7dcc9a2b6e7574d1a",
+    "cookLog": ".runtime/parts17/ready.log",
+    "cookWarnings": 0,
+    "cookErrors": 0,
+    "matchingSource": true,
+    "primaryEditorBuilt": true,
+    "originalContentUnchanged": 1453,
+    "preparedInIsolatedBuild": [
+      "native/Aquila/Content/Foundation/BoardingReview/Delta/SM_DeltaReview/Materials/M_Delta_017.uasset",
+      "native/Aquila/Content/Foundation/BoardingReview/Glacier/SM_GlacierReview/Materials/M_Glacier_012.uasset",
+      "native/Aquila/Content/Foundation/CarrierRig/Delta/DeltaFracture/Materials/Freshly_torn_alloy.uasset",
+      "native/Aquila/Content/Foundation/CarrierRig/Delta/DeltaStudy/Materials/Ivory_casing.uasset",
+      "native/Aquila/Content/Foundation/CarrierRig/Glacier/GlacierFracture/Materials/Freshly_torn_alloy.uasset",
+      "native/Aquila/Content/Foundation/CarrierRig/Glacier/GlacierStudy/Materials/Silver_armor.uasset",
+      "native/Aquila/Content/Foundation/M_ImpactVolume.uasset"
+    ]
+  },
+  "checks": {
+    "python": 44,
+    "combat": 32,
+    "editorIndex": ".runtime/parts17/tests2/index.json",
+    "launchers": [
+      ".runtime/parts17/Delta.cmd",
+      ".runtime/parts17/Glacier.cmd"
+    ],
+    "offlineLaunch": "Both commands parsed with game launch stubbed. Checked first win copies, separate saves, no automatic orders and preservation of progress on second visit."
+  },
+  "journals": {
+    "bothUnchanged": true,
+    "revision": 151681,
+    "parent": 151680,
+    "helm": "Hold",
+    "phase": "defeat",
+    "desktopUnchanged": true
+  },
+  "carriers": {
+    "Delta": {
+      "carrier": "Delta Tree",
+      "original": ".runtime/shared-parts/20261213T041356.153672Z/Delta/Win/NextDuel/Delta.json",
+      "sha256": "d484dedb79de99ed315a55bb78e523a26bd70fafc98f17a2b6c19078af84af07",
+      "startingVacancy": 59,
+      "berth": 2,
+      "slot": 59,
+      "initial": {
+        "nextDuel": 3,
+        "carrier": "Delta Tree",
+        "capacity": 2,
+        "duel": 2,
+        "partsMask": 3,
+        "shop": true,
+        "jobBerth": 0,
+        "jobMount": 0,
+        "emptyMounts": [
+          59
+        ],
+        "elapsedMs": 0,
+        "berths": [
+          {
+            "berth": 1,
+            "empty": false,
+            "hull": 20,
+            "shield": 12,
+            "rounds": 0,
+            "guided": 0
+          },
+          {
+            "berth": 2,
+            "empty": true
+          }
+        ]
+      },
+      "processes": [
+        {
+          "directory": ".runtime/shared-parts/20261213T041356.153672Z/Delta/Win/first",
+          "pid": 54972,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "carrier": "Delta Tree",
+          "action": "Win",
+          "reopened": false,
+          "events": [
+            "Parts opened | Delta Tree Win | berth 2 slot 59 gaps 1 parts 3 time 0.000"
+          ],
+          "save": "Delta.json",
+          "saveSHA256": "d484dedb79de99ed315a55bb78e523a26bd70fafc98f17a2b6c19078af84af07",
+          "images": {
+            "choice.png": "9035f1970cad98fcc6d0fb55aac2241146f96de431c2e96ba0516a2b59eb453f",
+            "win.png": "d3b09229463f9401138d8c69be22b4e8b0cc40cc1fadccd0222004d9cba584bb"
+          },
+          "state": {
+            "nextDuel": 3,
+            "carrier": "Delta Tree",
+            "capacity": 2,
+            "duel": 2,
+            "partsMask": 3,
+            "shop": true,
+            "jobBerth": 0,
+            "jobMount": 0,
+            "emptyMounts": [
+              59
+            ],
+            "elapsedMs": 0,
+            "berths": [
+              {
+                "berth": 1,
+                "empty": false,
+                "hull": 20,
+                "shield": 12,
+                "rounds": 0,
+                "guided": 0
+              },
+              {
+                "berth": 2,
+                "empty": true
+              }
+            ]
+          }
+        },
+        {
+          "directory": ".runtime/shared-parts/20261213T041356.153672Z/Delta/Fighter/first",
+          "pid": 57280,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "carrier": "Delta Tree",
+          "action": "Fighter",
+          "reopened": false,
+          "events": [
+            "Parts opened | Delta Tree Fighter | berth 2 slot 59 gaps 1 parts 3 time 0.000"
+          ],
+          "save": "Delta.json",
+          "saveSHA256": "96a9ffb555406ff5dc5d65ca6910c1320ce5a4a4a2df06eab30201b5c7ab1fc3",
+          "images": {
+            "ordered.png": "922c444bab10597df7859465d651b7d59bc04b65bea1fe13c05691d53668d57f"
+          },
+          "state": {
+            "nextDuel": 3,
+            "carrier": "Delta Tree",
+            "capacity": 2,
+            "duel": 2,
+            "partsMask": 2,
+            "shop": true,
+            "jobBerth": 2,
+            "jobMount": 0,
+            "emptyMounts": [
+              59
+            ],
+            "elapsedMs": 2000,
+            "berths": [
+              {
+                "berth": 1,
+                "empty": false,
+                "hull": 20,
+                "shield": 12,
+                "rounds": 0,
+                "guided": 0
+              },
+              {
+                "berth": 2,
+                "empty": true
+              }
+            ]
+          }
+        },
+        {
+          "directory": ".runtime/shared-parts/20261213T041356.153672Z/Delta/Fighter/reopen",
+          "pid": 48960,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "carrier": "Delta Tree",
+          "action": "Fighter",
+          "reopened": true,
+          "events": [
+            "Parts opened | Delta Tree Fighter | berth 2 slot 59 gaps 1 parts 2 time 2.000",
+            "Parts next | Fighter | sorties 2 replacement 1 slots 59 parts 2"
+          ],
+          "save": "Delta.json",
+          "saveSHA256": "d95a5d1099c11fa472bdc3e7b514fefb2bed31c7973a6955998cc52f79728087",
+          "images": {
+            "cargo.png": "a9809e1848c1365c2441a84ba2d3fcc4d92d0254da79f0f587bad03147a0db08",
+            "next.png": "8e408f9c555bad4cccd74589ea1e106905a07d29234de84883ea2610911d4754",
+            "result.png": "4435e08fc9de530dbaff688f34f49117eb66fcd3c2f3854ea9fc5978b2b49e9b"
+          },
+          "state": {
+            "nextDuel": 3,
+            "carrier": "Delta Tree",
+            "capacity": 2,
+            "duel": 2,
+            "partsMask": 2,
+            "shop": false,
+            "jobBerth": 2,
+            "jobMount": 0,
+            "emptyMounts": [
+              59
+            ],
+            "elapsedMs": 26000,
+            "berths": [
+              {
+                "berth": 1,
+                "empty": false,
+                "hull": 20,
+                "shield": 12,
+                "rounds": 0,
+                "guided": 0
+              },
+              {
+                "berth": 2,
+                "empty": false,
+                "hull": 20,
+                "shield": 12,
+                "rounds": 120,
+                "guided": 4
+              }
+            ]
+          }
+        },
+        {
+          "directory": ".runtime/shared-parts/20261213T041356.153672Z/Delta/Turret/first",
+          "pid": 32928,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 5,
+          "carrier": "Delta Tree",
+          "action": "Turret",
+          "reopened": false,
+          "events": [
+            "Parts opened | Delta Tree Turret | berth 2 slot 59 gaps 1 parts 3 time 0.000"
+          ],
+          "save": "Delta.json",
+          "saveSHA256": "ee392d02e30743a1e22971411a7179ebc9e354701bc18252b129779a34834440",
+          "images": {
+            "ordered.png": "e4af58378c6dccc29141c755cba00d8ef247d50cc8cc9d30757b5dcfa9760990"
+          },
+          "state": {
+            "nextDuel": 3,
+            "carrier": "Delta Tree",
+            "capacity": 2,
+            "duel": 2,
+            "partsMask": 2,
+            "shop": true,
+            "jobBerth": 0,
+            "jobMount": 59,
+            "emptyMounts": [
+              59
+            ],
+            "elapsedMs": 2000,
+            "berths": [
+              {
+                "berth": 1,
+                "empty": false,
+                "hull": 20,
+                "shield": 12,
+                "rounds": 0,
+                "guided": 0
+              },
+              {
+                "berth": 2,
+                "empty": true
+              }
+            ]
+          }
+        },
+        {
+          "directory": ".runtime/shared-parts/20261213T041356.153672Z/Delta/Turret/reopen",
+          "pid": 52676,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "carrier": "Delta Tree",
+          "action": "Turret",
+          "reopened": true,
+          "events": [
+            "Parts opened | Delta Tree Turret | berth 2 slot 59 gaps 1 parts 2 time 2.000",
+            "Parts next | Turret | sorties 1 replacement 0 slots 60 parts 2"
+          ],
+          "save": "Delta.json",
+          "saveSHA256": "ca833000f9cca16241fc9ea231d2d51782f39bc88330f70434de27e9b3706150",
+          "images": {
+            "cargo.png": "36c39703e1f1834b02441c735511c419aa73bf7aa45372751d7249278dbf639f",
+            "next.png": "a417adac581ad2ce8797c2b63f8cebbcb4a5212a381b886aba5ea0ed7246c906",
+            "result.png": "7f090145ae9e3b45894f9df08eb40d070454cc1bab07d739f8462c6d1b97420a"
+          },
+          "state": {
+            "nextDuel": 3,
+            "carrier": "Delta Tree",
+            "capacity": 2,
+            "duel": 2,
+            "partsMask": 2,
+            "shop": false,
+            "jobBerth": 0,
+            "jobMount": 59,
+            "emptyMounts": [],
+            "elapsedMs": 26000,
+            "berths": [
+              {
+                "berth": 1,
+                "empty": false,
+                "hull": 20,
+                "shield": 12,
+                "rounds": 0,
+                "guided": 0
+              },
+              {
+                "berth": 2,
+                "empty": true
+              }
+            ]
+          }
+        },
+        {
+          "directory": ".runtime/shared-parts/20261213T041356.153672Z/Delta/Keep/first",
+          "pid": 60968,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "carrier": "Delta Tree",
+          "action": "Keep",
+          "reopened": false,
+          "events": [
+            "Parts opened | Delta Tree Keep | berth 2 slot 59 gaps 1 parts 3 time 0.000",
+            "Parts next | Keep | sorties 1 replacement 0 slots 59 parts 3"
+          ],
+          "save": "Delta.json",
+          "saveSHA256": "95e8fc0d0af5f3e73ed32b4b069e748b0fd9af26a26ed7b9c09bb86249a52311",
+          "images": {
+            "next.png": "2d3adcb57762f276f9e2ccacbf61f75932962ed14c43c5663d17f68e5f524861",
+            "result.png": "d2dbbc2ae8066b622854ce1c05273d90f5a792acc464fb9fb79e079bd17ad603"
+          },
+          "state": {
+            "nextDuel": 3,
+            "carrier": "Delta Tree",
+            "capacity": 2,
+            "duel": 2,
+            "partsMask": 3,
+            "shop": false,
+            "jobBerth": 0,
+            "jobMount": 0,
+            "emptyMounts": [
+              59
+            ],
+            "elapsedMs": 0,
+            "berths": [
+              {
+                "berth": 1,
+                "empty": false,
+                "hull": 20,
+                "shield": 12,
+                "rounds": 0,
+                "guided": 0
+              },
+              {
+                "berth": 2,
+                "empty": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "Glacier": {
+      "carrier": "Glacier Tongue",
+      "original": ".runtime/shared-parts/20261213T041356.153672Z/Glacier/Win/NextDuel/Glacier.json",
+      "sha256": "59ddb55294d70ccc17dbe6c80b4231cfa26021bdbd91665cf7c8a52c3f91f486",
+      "startingVacancy": 60,
+      "berth": 1,
+      "slot": 60,
+      "initial": {
+        "nextDuel": 3,
+        "carrier": "Glacier Tongue",
+        "capacity": 2,
+        "duel": 2,
+        "partsMask": 3,
+        "shop": true,
+        "jobBerth": 0,
+        "jobMount": 0,
+        "emptyMounts": [
+          60
+        ],
+        "elapsedMs": 0,
+        "berths": [
+          {
+            "berth": 1,
+            "empty": true
+          },
+          {
+            "berth": 2,
+            "empty": false,
+            "hull": 7.1149999999999896,
+            "shield": 12,
+            "rounds": 120,
+            "guided": 4
+          }
+        ]
+      },
+      "processes": [
+        {
+          "directory": ".runtime/shared-parts/20261213T041356.153672Z/Glacier/Win/first",
+          "pid": 62444,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 4,
+          "carrier": "Glacier Tongue",
+          "action": "Win",
+          "reopened": false,
+          "events": [
+            "Parts opened | Glacier Tongue Win | berth 1 slot 60 gaps 1 parts 3 time 0.000"
+          ],
+          "save": "Glacier.json",
+          "saveSHA256": "59ddb55294d70ccc17dbe6c80b4231cfa26021bdbd91665cf7c8a52c3f91f486",
+          "images": {
+            "choice.png": "eae94a60ee9d54e4bbb1ea4317f72ad17e0235ab437d085c5ed8623fb5dac7bb",
+            "win.png": "bed3bd043e0aef027938898dc39f4da8885b0d150cacbbbcb7038f12dd883b97"
+          },
+          "state": {
+            "nextDuel": 3,
+            "carrier": "Glacier Tongue",
+            "capacity": 2,
+            "duel": 2,
+            "partsMask": 3,
+            "shop": true,
+            "jobBerth": 0,
+            "jobMount": 0,
+            "emptyMounts": [
+              60
+            ],
+            "elapsedMs": 0,
+            "berths": [
+              {
+                "berth": 1,
+                "empty": true
+              },
+              {
+                "berth": 2,
+                "empty": false,
+                "hull": 7.1149999999999896,
+                "shield": 12,
+                "rounds": 120,
+                "guided": 4
+              }
+            ]
+          }
+        },
+        {
+          "directory": ".runtime/shared-parts/20261213T041356.153672Z/Glacier/Fighter/first",
+          "pid": 53036,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "carrier": "Glacier Tongue",
+          "action": "Fighter",
+          "reopened": false,
+          "events": [
+            "Parts opened | Glacier Tongue Fighter | berth 1 slot 60 gaps 1 parts 3 time 0.000"
+          ],
+          "save": "Glacier.json",
+          "saveSHA256": "22843dd560e7aea48a7c57e4c30e3cd83e8623d7883a0fc974be87f608ac16ec",
+          "images": {
+            "ordered.png": "862157d9f1ce4d03bf92876644249126fbee394dfe77f4479596927a2ff52d9f"
+          },
+          "state": {
+            "nextDuel": 3,
+            "carrier": "Glacier Tongue",
+            "capacity": 2,
+            "duel": 2,
+            "partsMask": 1,
+            "shop": true,
+            "jobBerth": 1,
+            "jobMount": 0,
+            "emptyMounts": [
+              60
+            ],
+            "elapsedMs": 2000,
+            "berths": [
+              {
+                "berth": 1,
+                "empty": true
+              },
+              {
+                "berth": 2,
+                "empty": false,
+                "hull": 7.1149999999999896,
+                "shield": 12,
+                "rounds": 120,
+                "guided": 4
+              }
+            ]
+          }
+        },
+        {
+          "directory": ".runtime/shared-parts/20261213T041356.153672Z/Glacier/Fighter/reopen",
+          "pid": 23944,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "carrier": "Glacier Tongue",
+          "action": "Fighter",
+          "reopened": true,
+          "events": [
+            "Parts opened | Glacier Tongue Fighter | berth 1 slot 60 gaps 1 parts 1 time 2.000",
+            "Parts next | Fighter | sorties 2 replacement 1 slots 59 parts 1"
+          ],
+          "save": "Glacier.json",
+          "saveSHA256": "d1d5a3ea45c113bc455fafdc0e39e5be2bad82cc58ae615d202ba48a6cb77a1e",
+          "images": {
+            "cargo.png": "e0fdc7ca5e0144e6f8eef553a35b2c255f523c584748e97968723e0015877aab",
+            "next.png": "2763e55b1ee19823538f24321cd6abc6aacf0bbb9d3413a923de302057be25aa",
+            "result.png": "771a5c7681d5a0a6173a383f84a62a3e65a81f16b07a2542ae970d1a4694cc80"
+          },
+          "state": {
+            "nextDuel": 3,
+            "carrier": "Glacier Tongue",
+            "capacity": 2,
+            "duel": 2,
+            "partsMask": 1,
+            "shop": false,
+            "jobBerth": 1,
+            "jobMount": 0,
+            "emptyMounts": [
+              60
+            ],
+            "elapsedMs": 26000,
+            "berths": [
+              {
+                "berth": 1,
+                "empty": false,
+                "hull": 20,
+                "shield": 12,
+                "rounds": 120,
+                "guided": 4
+              },
+              {
+                "berth": 2,
+                "empty": false,
+                "hull": 7.1149999999999896,
+                "shield": 12,
+                "rounds": 120,
+                "guided": 4
+              }
+            ]
+          }
+        },
+        {
+          "directory": ".runtime/shared-parts/20261213T041356.153672Z/Glacier/Turret/first",
+          "pid": 55500,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "carrier": "Glacier Tongue",
+          "action": "Turret",
+          "reopened": false,
+          "events": [
+            "Parts opened | Glacier Tongue Turret | berth 1 slot 60 gaps 1 parts 3 time 0.000"
+          ],
+          "save": "Glacier.json",
+          "saveSHA256": "af2d063a46e9d2ddd86cb3d2bca3d02b777ca111c7131dc45782d7633c7bffef",
+          "images": {
+            "ordered.png": "b99b997e58632712afdafa4f03c59c770ad3ba412dcec87016e93d7a0202bb3e"
+          },
+          "state": {
+            "nextDuel": 3,
+            "carrier": "Glacier Tongue",
+            "capacity": 2,
+            "duel": 2,
+            "partsMask": 1,
+            "shop": true,
+            "jobBerth": 0,
+            "jobMount": 60,
+            "emptyMounts": [
+              60
+            ],
+            "elapsedMs": 2000,
+            "berths": [
+              {
+                "berth": 1,
+                "empty": true
+              },
+              {
+                "berth": 2,
+                "empty": false,
+                "hull": 7.1149999999999896,
+                "shield": 12,
+                "rounds": 120,
+                "guided": 4
+              }
+            ]
+          }
+        },
+        {
+          "directory": ".runtime/shared-parts/20261213T041356.153672Z/Glacier/Turret/reopen",
+          "pid": 54544,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "carrier": "Glacier Tongue",
+          "action": "Turret",
+          "reopened": true,
+          "events": [
+            "Parts opened | Glacier Tongue Turret | berth 1 slot 60 gaps 1 parts 1 time 2.000",
+            "Parts next | Turret | sorties 1 replacement 0 slots 60 parts 1"
+          ],
+          "save": "Glacier.json",
+          "saveSHA256": "d002390d6ba09d30609abd38f0b3ef4455b7deab33360618ec19c8ec04a065af",
+          "images": {
+            "cargo.png": "f58edaf2d77718f4f6b75c6107d7c29b167270cee756519296a8a97f48b94b79",
+            "next.png": "037a8852d664763de7ebe3ca8153a808a68c58d8ad6f18edf2a8d3efc5565d6c",
+            "result.png": "fe45973e067193ea4377933fdf6b8f4354e655d5135de0138394bae42e31755d"
+          },
+          "state": {
+            "nextDuel": 3,
+            "carrier": "Glacier Tongue",
+            "capacity": 2,
+            "duel": 2,
+            "partsMask": 1,
+            "shop": false,
+            "jobBerth": 0,
+            "jobMount": 60,
+            "emptyMounts": [],
+            "elapsedMs": 26000,
+            "berths": [
+              {
+                "berth": 1,
+                "empty": true
+              },
+              {
+                "berth": 2,
+                "empty": false,
+                "hull": 7.1149999999999896,
+                "shield": 12,
+                "rounds": 120,
+                "guided": 4
+              }
+            ]
+          }
+        },
+        {
+          "directory": ".runtime/shared-parts/20261213T041356.153672Z/Glacier/Keep/first",
+          "pid": 61428,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "carrier": "Glacier Tongue",
+          "action": "Keep",
+          "reopened": false,
+          "events": [
+            "Parts opened | Glacier Tongue Keep | berth 1 slot 60 gaps 1 parts 3 time 0.000",
+            "Parts next | Keep | sorties 1 replacement 0 slots 59 parts 3"
+          ],
+          "save": "Glacier.json",
+          "saveSHA256": "e67d73770d93a385906bb585c1ebe2c5f604db533e385702f931a82456917052",
+          "images": {
+            "next.png": "672ec39f485ef25fe5241f6b84b62d96944fd4f08cb581957a21655eba109141",
+            "result.png": "d5ecb4c4cf6c27ed21c882ac00e6711c839f22d0957e064135bb8b7b92b17f6c"
+          },
+          "state": {
+            "nextDuel": 3,
+            "carrier": "Glacier Tongue",
+            "capacity": 2,
+            "duel": 2,
+            "partsMask": 3,
+            "shop": false,
+            "jobBerth": 0,
+            "jobMount": 0,
+            "emptyMounts": [
+              60
+            ],
+            "elapsedMs": 0,
+            "berths": [
+              {
+                "berth": 1,
+                "empty": true
+              },
+              {
+                "berth": 2,
+                "empty": false,
+                "hull": 7.1149999999999896,
+                "shield": 12,
+                "rounds": 120,
+                "guided": 4
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "regression": [
+    {
+      "directory": ".runtime/crew-route/20261213T041803.002241Z/Delta/first",
+      "pid": 29224,
+      "exitCode": 0,
+      "reason": "ok",
+      "errors": 0,
+      "warnings": 3,
+      "mode": "route",
+      "carrier": "Delta Tree",
+      "berth": 2,
+      "events": [
+        "Crew round trip | Delta Tree | distance 629.90 step 0.148 home 0.168 | berth 2",
+        "Crew launch | total 2 replacement 1"
+      ],
+      "metres": 629.9,
+      "maxStep": 0.148,
+      "home": 0.168,
+      "stops": [
+        "-122.00 57.17 0.92",
+        "-85.69 57.00 0.92",
+        "-85.50 -30.79 0.92",
+        "-79.23 -30.99 0.92",
+        "-37.23 -31.00 8.88",
+        "-17.25 -31.00 8.92",
+        "-16.82 -31.00 8.92",
+        "-36.80 -31.00 8.92",
+        "-78.80 -31.00 0.97",
+        "-85.36 -31.00 0.92",
+        "-85.50 56.79 0.92",
+        "-121.81 57.00 0.92",
+        "-122.00 97.83 0.92"
+      ],
+      "images": {
+        "airlock.png": "6d22466a1614a5250ee4b5d40203c4173f8d99f5752845e1066039113ce00e31",
+        "assembly.png": "ce7922ab389c00e431dc37042e8fec4f12b434a425455374c6ecb19bc12b1b1c",
+        "berth.png": "43eff7532236817da33b292a53b6822d874b33285704804a02af7b13658e6ed1",
+        "cart.png": "e2aa4743aaf79585d2b8bc60fff3f71e655c6a65cafd9bc0c54a796384ea06c5",
+        "counter.png": "37bb67933d0d8c33436211334b7097e06e9b15d921726a6e0b07be3d59ba2e2e",
+        "descent.png": "9dcbf52059d0ef2c53271874c6c89fcf0bb9534eba07574d1c78aacf49d116b8",
+        "home.png": "4f224a1e2bff2f4eaf22baa016ea17ac4ab7965a9ce153c3bd35e563c81c071e",
+        "ramp.png": "e6b3d8ec4a5dd687ddab0ea2eaaa647e79c8ceb7ab8342ec443ff6332b17527e",
+        "shuttle.png": "325ec82a60cff82d53c8378f6a28b16e194bee0262fcb98801f6e1f32653dd1a",
+        "station.png": "a1af8b8cee01167e93d22f6eedaf299bae13562141d588b620f6f3879f1ffbe9"
+      },
+      "saveSHA256": "5109ceb1970b2c608034b4936ef2949e002acb64e8b7329e7fd9c4970ddb0621"
+    },
+    {
+      "directory": ".runtime/crew-route/20261213T041803.002241Z/Glacier/first",
+      "pid": 60116,
+      "exitCode": 0,
+      "reason": "ok",
+      "errors": 0,
+      "warnings": 3,
+      "mode": "route",
+      "carrier": "Glacier Tongue",
+      "berth": 1,
+      "events": [
+        "Crew round trip | Glacier Tongue | distance 556.11 step 0.148 home 0.126 | berth 1",
+        "Crew launch | total 2 replacement 1"
+      ],
+      "metres": 556.11,
+      "maxStep": 0.148,
+      "home": 0.126,
+      "stops": [
+        "-122.00 32.12 0.92",
+        "-85.69 32.00 0.92",
+        "-85.50 -30.85 0.92",
+        "-79.23 -30.99 0.92",
+        "-37.23 -31.00 8.88",
+        "-17.25 -31.00 8.92",
+        "-16.81 -31.00 8.92",
+        "-36.79 -31.00 8.92",
+        "-78.79 -31.00 0.97",
+        "-85.36 -31.00 0.92",
+        "-85.50 31.85 0.92",
+        "-121.81 32.00 0.92",
+        "-122.00 60.87 0.92"
+      ],
+      "images": {
+        "airlock.png": "089891a478ea6d782a4b722c4931e8293dcc3f28129e39cfb38cad9e3d8bc04d",
+        "assembly.png": "4d8e3a9c0ece83bcd43777a1278649cc9e2d9597bb3011485114b7ae788abc90",
+        "berth.png": "1b015215488e40c7a122ab580d352f595eedb4688bc353c5bfcd7c5ca05e153d",
+        "cart.png": "7b3fd02062b98a8984bcce8103bbf151f238f3662021cfd5b7547b39ccd116a5",
+        "counter.png": "2a66719a37015fc3e15c4e8a36981f8ef688b80adfadbeb4e4ebb9839be1cdb6",
+        "descent.png": "63180cc7cd02152388622f0aeab6a24b4fbde5b6549d59f3bcb22e4b76eaea0d",
+        "home.png": "445490d363523610b4d04f207d3a8c31918ddde2b12ddc2dbb8b2e6416a2345c",
+        "ramp.png": "a0c7a703b08ca7496f2202b8dad59192c8bf011bb3119342dcf93d6f824a680f",
+        "shuttle.png": "dbcd433c9ea9a2b51abe7b4eec84c7a0b7110b8a21616da0d2b28b01a3e7ec85",
+        "station.png": "f795eeaf5cd5fb96d8daa7f3d80ce872b511dd2c737ae5e2307e1732e9578741"
+      },
+      "saveSHA256": "62961f8ecb951981307bf8866845d2992f166360f1c87fd7b3e6ca2f68fb2d0d"
+    },
+    {
+      "directory": ".runtime/machine-shop/20261213T041915.237965Z/Delta/first",
+      "pid": 11520,
+      "exitCode": 0,
+      "reason": "ok",
+      "errors": 0,
+      "warnings": 3,
+      "mode": "gallery",
+      "carrier": "Delta Tree",
+      "reopened": false,
+      "berth": 2,
+      "events": [
+        "Shop site | Delta Tree | fits=1 roof margin=1.10",
+        "Shop clearances | Delta Tree | envelope 38.00 x 35.63 x 12.25 m | fits=1 | berth=2",
+        "Shop order | Delta Tree | duel=2 berth=2 parts=2 mount=0"
+      ],
+      "save": "Delta.json",
+      "saveSHA256": "1d9126ed26b283b40b4c29aba00ebbb500f4048bbd367b3fad4709ec6f3dd554",
+      "images": {
+        "assembly.png": "772087e82c8e690de5f4885561c264ea689c88af24108e723f418ced806ca5f6",
+        "empty.png": "173075875ac242ce0c438788d05592001af01425b9adb2a17c0eb8a62fb7e277",
+        "winner.png": "bd8008ea943217ece5b3297cccb8b2331a743c0d20e91a8df844fd5dc68d39c5"
+      }
+    },
+    {
+      "directory": ".runtime/machine-shop/20261213T041915.237965Z/Delta/reopen",
+      "pid": 32024,
+      "exitCode": 0,
+      "reason": "ok",
+      "errors": 0,
+      "warnings": 4,
+      "mode": "gallery",
+      "carrier": "Delta Tree",
+      "reopened": true,
+      "berth": 2,
+      "events": [
+        "Shop site | Delta Tree | fits=1 roof margin=1.10",
+        "Shop clearances | Delta Tree | envelope 38.00 x 35.63 x 12.25 m | fits=1 | berth=2",
+        "Shop delivered | Delta Tree | berth=2 aboard=3 mount=0",
+        "Shop resumed | time 2.000 berth 2 parts 2",
+        "Shop walk | distance 59.94 x 42.94 y -31.00 z 8.92",
+        "Shop second | sorties 2 replacement 1",
+        "Shop third | winner Glacier Tongue parts 2"
+      ],
+      "save": "Glacier.json",
+      "saveSHA256": "5198b32e4ec29a20b2a073cffc1100803b885c782d74d0915894cadcd920ba7a",
+      "images": {
+        "crossed.png": "17c0a54580ec29efc54c07202d149423a8274b75ad4f30dbb925edbe45be6a66",
+        "delivered.png": "cb11142f9397bedfdd3928337b6f67253bcb102653d8c8c32613c097455f146f",
+        "gallery.png": "20f4208de84e724c17db9673407546ade95e2591cf42f858cedc81efe2d8d14a",
+        "reopened.png": "b66d705cdb73549197c23a084973c4f60739ecd04d85e76c60e0e4b1f1982540",
+        "second.png": "2ea2513b961e5f94509a06b3ca5a24787fd448e907e08426c0555456fd0eeedd",
+        "third.png": "e56ec7acae63b7989714ad360471be6539e3252748f719f0c214d44e0167824f",
+        "transfer.png": "1b7228b447c90f3f7263f4186fdcf54ba661bbaed0fd470d01b0ecdddc727421"
+      }
+    },
+    {
+      "directory": ".runtime/machine-shop/20261213T041915.237965Z/Glacier/first",
+      "pid": 61436,
+      "exitCode": 0,
+      "reason": "ok",
+      "errors": 0,
+      "warnings": 3,
+      "mode": "gallery",
+      "carrier": "Glacier Tongue",
+      "reopened": false,
+      "berth": 1,
+      "events": [
+        "Shop site | Glacier Tongue | fits=1 roof margin=0.10",
+        "Shop clearances | Glacier Tongue | envelope 41.00 x 22.23 x 9.88 m | fits=1 | berth=1",
+        "Shop order | Glacier Tongue | duel=2 berth=1 parts=1 mount=0"
+      ],
+      "save": "Glacier.json",
+      "saveSHA256": "87f7b11ba432b8b873dc09529a22d8dde191b25cf1e202e4179ed8583389a833",
+      "images": {
+        "assembly.png": "f2f9c9185c167e2531e67301511908db26c87b6ff2cb814be0c9c59ae1eb2e30",
+        "empty.png": "366817b0e01cfe64b768a33af504ca2a3f81364a85f65c7a45564e962b3a53f7",
+        "winner.png": "2273d4da5bb10c7397d2d1678d1d4596ddef2453f8f0dedec33d0b9297a8350f"
+      }
+    },
+    {
+      "directory": ".runtime/machine-shop/20261213T041915.237965Z/Glacier/reopen",
+      "pid": 35268,
+      "exitCode": 0,
+      "reason": "ok",
+      "errors": 0,
+      "warnings": 3,
+      "mode": "gallery",
+      "carrier": "Glacier Tongue",
+      "reopened": true,
+      "berth": 1,
+      "events": [
+        "Shop site | Glacier Tongue | fits=1 roof margin=0.10",
+        "Shop clearances | Glacier Tongue | envelope 41.00 x 22.23 x 9.88 m | fits=1 | berth=1",
+        "Shop delivered | Glacier Tongue | berth=1 aboard=3 mount=0",
+        "Shop resumed | time 2.000 berth 1 parts 1",
+        "Shop walk | distance 59.94 x 42.94 y -31.00 z 8.92",
+        "Shop second | sorties 2 replacement 1",
+        "Shop third | winner Glacier Tongue parts 1"
+      ],
+      "save": "Glacier.json",
+      "saveSHA256": "0c8da5f5da79d73b930317cc527c7db124e0a987401d86b7a29cb79f372b786b",
+      "images": {
+        "crossed.png": "a7dfb9f39288888e78164f4a30548fa1c6f9b6de8343a862724fe77de5a63a69",
+        "delivered.png": "09f6a999f151f37080e0f375f2ad124a772e942d5818b0400bbe8e5253e4ae0f",
+        "gallery.png": "e4b91501cca2893c22efef33f59621693410213190bb7d2da7121555332c9bfc",
+        "reopened.png": "6bae275dcaaea85d0d2adc042cb43646cbb12db87fa5416c628388cd6814576a",
+        "second.png": "d8c7d5f2b575cfe24bac4d36b86c4f5a7b0ace6deca2fa7bc72e6518bdd33496",
+        "third.png": "ff9a2f8c397dfd6c9777c452751191ca95953ab6fb43dd5de380d769dc5a625d",
+        "transfer.png": "09c2207db1db45e2d6b9b63ccb391384a9f8fdd4d74a7e9e59d7ff90442c4229"
+      }
+    }
+  ],
+  "probes": [
+    {
+      "source": ".runtime/shared-parts/20261213T040816.212931Z/Delta/Win/first",
+      "gap": 0,
+      "side": "Delta",
+      "missing": [],
+      "wonBy": "Delta Tree",
+      "emptyBerths": [
+        2
+      ],
+      "result": [
+        "Test Completed. Result={Fail} Name={SharedParts} Path={Aquila.Windows.SharedParts}",
+        "Expected 'Same two vacancies' to be true."
+      ]
+    },
+    {
+      "source": ".runtime/shared-parts/20261213T040850.507523Z/Delta/Win/first",
+      "gap": 60,
+      "side": "Delta",
+      "missing": [
+        60
+      ],
+      "wonBy": "Delta Tree",
+      "emptyBerths": [],
+      "result": [
+        "Test Completed. Result={Fail} Name={SharedParts} Path={Aquila.Windows.SharedParts}",
+        "Expected 'Same two vacancies' to be true."
+      ]
+    },
+    {
+      "source": ".runtime/shared-parts/20261213T040909.603165Z/Delta/Win/first",
+      "gap": 59,
+      "side": "Delta",
+      "missing": [
+        59
+      ],
+      "wonBy": "Delta Tree",
+      "emptyBerths": [
+        2
+      ],
+      "result": []
+    },
+    {
+      "source": ".runtime/shared-parts/20261213T041024.706566Z/Glacier/Win/first",
+      "gap": 0,
+      "side": "Glacier",
+      "missing": [],
+      "wonBy": "Glacier Tongue",
+      "emptyBerths": [
+        1
+      ],
+      "result": [
+        "Test Completed. Result={Fail} Name={SharedParts} Path={Aquila.Windows.SharedParts}",
+        "Expected 'Same two vacancies' to be true."
+      ]
+    },
+    {
+      "source": ".runtime/shared-parts/20261213T041047.809969Z/Glacier/Win/first",
+      "gap": 60,
+      "side": "Glacier",
+      "missing": [
+        60
+      ],
+      "wonBy": "Glacier Tongue",
+      "emptyBerths": [
+        1
+      ],
+      "result": []
+    }
+  ],
+  "notes": [
+    "Only production game actions and autonomous movement. No input injection. The opening fixture can start with one preset vacancy. No roster or save edits after a win. The same win is copied before each branch. Separate editor tests check converting simulated full losses into vacancies.",
+    "Restarted in separate game processes. Counted parts, current order, slot identity, survivor, and next-duel launches. One set per carrier and 26 seconds per job are trial settings.",
+    "The first ordinary wins had no empty deck slots. In the next Delta setup both fighters returned. A working Delta restart was first sampled 11 frames late. Clock now held before measuring. Widened the count panel in the final package. The initial Glacier check ended at the win.",
+    "Unsuccessful initial builds included a stale compilation unit and a viewport pointer error in the test harness. Corrected before packaging. Earlier network timeout and expected invalid-save warnings in editor tests, plus the Epic Fab dependency notice. System Python lacked botocore for one unrelated offline test. All tests passed with the project tools environment.",
+    "Manual input, shortcuts, Android, match inventory and a physical freight lift were outside these checks. Visual review requested for later. No generated assets."
+  ],
+  "capture": {
+    "Delta": {
+      "method": "Unreal Engine 5.9 MCP. StartPIE, ListWorlds, StartViewportRecording, CaptureGameViewport, StopViewportRecording, StopPIE, ExitEditor",
+      "serverIdentityChecked": true,
+      "world": "PIE game viewport (UEDPIE_0_Entry)",
+      "camera": "Live editor game viewport. HUD on. Silent.",
+      "source": "A copy of the saved Windows dispatch job at 2 s.",
+      "original": ".runtime/shared-parts/20261213T041356.153672Z/Delta/Turret/first/Delta.json",
+      "seedSHA256": "ee392d02e30743a1e22971411a7179ebc9e354701bc18252b129779a34834440",
+      "file": ".runtime/parts17/pieD/user/Saved/Recordings/Viewport_20261212-222147_3I5JT8FRHV5AUUHB6IMY4WUXP.mp4",
+      "sha256": "9fc1f026a991c3c6b88de8ae24366a3ff935c5c88b1ed8eba591554ccc6d7d0a",
+      "stream": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 688,
+        "duration": "25.273458",
+        "nb_frames": "589"
+      },
+      "frames": 589,
+      "droppedFrames": 0,
+      "warnings": [],
+      "stills": {
+        "cart": {
+          "file": ".runtime/parts17/pieD/cart.png",
+          "sha256": "2063cb5cc97a226d5cca4b73ef250a51f6a855283dc5887d97cfbc3ae0c2e21f",
+          "worldTime": 13.725037202239037
+        },
+        "dispatch": {
+          "file": ".runtime/parts17/pieD/dispatch.png",
+          "sha256": "108ad9785b9beae7239cb2a462862dac8de1b5da2601ab165b8f24db617099ee",
+          "worldTime": 18.628401696681976
+        },
+        "handoff": {
+          "file": ".runtime/parts17/pieD/handoff.png",
+          "sha256": "efa309130be2332c5e0726cb323261883cd523daa7cc32c603c926848075db76",
+          "worldTime": 21.720365207642317
+        },
+        "packing": {
+          "file": ".runtime/parts17/pieD/packing.png",
+          "sha256": "83d7b4cc76c73489b8faada5902630c2a482d31f2439248a40ce288fd3d5fd44",
+          "worldTime": 1.7259002029895782
+        },
+        "received": {
+          "file": ".runtime/parts17/pieD/received.png",
+          "sha256": "eb7a6b18af736e02125cda732bc3ac4942dd9929980282892ac3081930103103",
+          "worldTime": 25.17524780333042
+        },
+        "sealed": {
+          "file": ".runtime/parts17/pieD/sealed.png",
+          "sha256": "aeeda08a7f18e3609f484ad894a8543e8dd3b33548a5fe63ad61a6e6855b0d77",
+          "worldTime": 8.190361302345991
+        }
+      }
+    },
+    "Glacier": {
+      "method": "Unreal Engine 5.9 MCP. StartPIE, ListWorlds, StartViewportRecording, CaptureGameViewport, StopViewportRecording, StopPIE, ExitEditor",
+      "serverIdentityChecked": true,
+      "world": "PIE game viewport (UEDPIE_0_Entry)",
+      "camera": "Live editor game viewport. HUD on. Silent.",
+      "source": "A copy of the saved Windows dispatch job at 2 s.",
+      "original": ".runtime/shared-parts/20261213T041356.153672Z/Glacier/Turret/first/Glacier.json",
+      "seedSHA256": "af2d063a46e9d2ddd86cb3d2bca3d02b777ca111c7131dc45782d7633c7bffef",
+      "file": ".runtime/parts17/pieG/user/Saved/Recordings/Viewport_20261212-222313_5GF5BFVEOLE2RQSLNEPDF8P54.mp4",
+      "sha256": "e47e3334614546802e71ab87e02669932092541ed75910c0e57205af8c5d557b",
+      "stream": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 688,
+        "duration": "25.243333",
+        "nb_frames": "582"
+      },
+      "frames": 582,
+      "droppedFrames": 0,
+      "warnings": [],
+      "stills": {
+        "cart": {
+          "file": ".runtime/parts17/pieG/cart.png",
+          "sha256": "354d224254aed6a4f3f4ce6bc42e09c6a4459c6e04669a74e91a1e6c83a945fe",
+          "worldTime": 13.73599100112915
+        },
+        "dispatch": {
+          "file": ".runtime/parts17/pieG/dispatch.png",
+          "sha256": "004ad920a53c6d5895f0058778574c6aef51999eb22b24ae82de7a9d8f41491f",
+          "worldTime": 18.629530005156994
+        },
+        "handoff": {
+          "file": ".runtime/parts17/pieG/handoff.png",
+          "sha256": "9e70e4f02064c7255fe623e9954b3c14fe6069063cde566a972beb70382a781e",
+          "worldTime": 21.726686902344227
+        },
+        "packing": {
+          "file": ".runtime/parts17/pieG/packing.png",
+          "sha256": "67ae19e68810b6e594ab3f3ed1bbbf63891cadc5721f4ec24eefdd95ffd4f650",
+          "worldTime": 1.7331909090280533
+        },
+        "received": {
+          "file": ".runtime/parts17/pieG/received.png",
+          "sha256": "5448cc7d6d5e1baeb8f025020b6720272d87da6e79408b6befdbb99cbe685ff0",
+          "worldTime": 25.077622201293707
+        },
+        "sealed": {
+          "file": ".runtime/parts17/pieG/sealed.png",
+          "sha256": "ebbcb4908fe9833546cd3dde9adf7d54e128e5dd0a7cf5480cb6dd5ceaf53290",
+          "worldTime": 8.224523201584816
+        }
+      }
+    }
+  },
+  "localWork": {
+    "publication": "Local only. No staging, commit, upload, push or cleanup. Preserve all 247 initial paths, including the 159 earlier ones.",
+    "paths": [
+      "Docs/History/aquila-unreal/20261213T035714Z.json",
+      "Docs/History/aquila-unreal/20261213T035714Z.md",
+      "Docs/Testing/native-shared-parts.json",
+      "native/Aquila/Source/Aquila/AquilaPartsPlaytest.cpp",
+      "native/Aquila/Source/Aquila/AquilaPartsTests.cpp",
+      "native/Aquila/Source/Aquila/AquilaShopDispatch.cpp",
+      "scripts/ship-art-review/shared_parts.py",
+      "scripts/tests/test_shared_parts.py"
+    ],
+    "mixedPaths": [
+      "Docs/BACKLOG.md",
+      "Docs/DECISIONS.md",
+      "Docs/Handoffs/HANDOFF_2026-12-12_unreal.md",
+      "HANDOFF.md",
+      "LESSONS.md",
+      "knowledge/architecture.md",
+      "knowledge/game-direction.md",
+      "native/Aquila/README.md",
+      "native/Aquila/Source/Aquila/AquilaDuelWing.cpp",
+      "native/Aquila/Source/Aquila/AquilaDuelWing.h",
+      "native/Aquila/Source/Aquila/AquilaFlightPawn.h",
+      "native/Aquila/Source/Aquila/AquilaGameMode.cpp",
+      "native/Aquila/Source/Aquila/AquilaGameMode.h",
+      "native/Aquila/Source/Aquila/AquilaHangarView.cpp",
+      "native/Aquila/Source/Aquila/AquilaMachineShop.cpp",
+      "native/Aquila/Source/Aquila/AquilaMachineShop.h",
+      "native/Aquila/Source/Aquila/AquilaShopView.cpp",
+      "native/Aquila/Source/Aquila/AquilaShopWalk.cpp",
+      "reports/aquila-unreal/build_page.py",
+      "reports/aquila-unreal/site/index.html",
+      "scripts/ship-art-review/machine_shop.py",
+      "scripts/ship-art-review/next_duel.py"
+    ],
+    "mixedBase": ".runtime/parts17/before/",
+    "priorWork": "Docs/Testing/native-shop-route.json",
+    "reportChecks": {
+      "browser": "Paseo’s browser host was disconnected on open and retry.",
+      "latestRead": "reports/aquila-unreal/inbox/20261213T023326Z.json",
+      "httpMediaHashesMatched": 12,
+      "http200": [
+        8984,
+        8953,
+        8776
+      ],
+      "unanswered": 0,
+      "history": 16
+    },
+    "inventory": {
+      "temporaryByGroup": {
+        "page": 12,
+        "pieD": 7,
+        "pieG": 7,
+        "quick": 20,
+        "run1": 8,
+        "run2": 3,
+        "run3": 24,
+        "walk": 20
+      },
+      "summary": {
+        "paths": 677,
+        "distinctContents": 376,
+        "distinctFiles": 567,
+        "bytesCountingHardLinksOnce": 866657346,
+        "unclassified": 0,
+        "temporary": 642,
+        "keep": 35
+      }
+    },
+    "limits": "Manual controls and shortcut clicks untested. No Android or match changes. Startup check still flags the unrelated missing concept generator download linked from the hull guide."
+  }
+}

@@ -58,6 +58,29 @@ bool AAquilaBoardingBay::MoveShuttle(FVector Destination)
     return !Blocked;
 }
 
+bool AAquilaBoardingBay::ShopFlightLaneClear() const
+{
+    if (!ShopDeckReady()) return false;
+    // Check the full passenger envelope on the lift and the approach to the shut gate.
+    const auto Pose=GetActorTransform();
+    const FVector Start=Pose.TransformPosition(FVector(0.,HangarDoorY()-StandDepth,9.06)*100.);
+    const FVector Raised=Start+FVector(0,0,Hover*100.);
+    const FVector Threshold=Pose.TransformPosition(FVector(0.,HangarDoorY()-36.,9.06+Hover)*100.);
+    const auto Extent=FCollisionShape::MakeBox(FVector(3200,3400,900));
+    const auto Query=FlightQuery();
+    for (int I=0;I<2;++I)
+    {
+        FHitResult Hit;
+        if (GetWorld()->SweepSingleByChannel(Hit,I ? Raised : Start,I ? Threshold : Raised,Pose.GetRotation(),
+            ECC_Visibility,Extent,Query))
+        {
+            UE_LOG(LogTemp,Warning,TEXT("Shop lane blocked by %s at %s"),*GetNameSafe(Hit.GetComponent()),*Hit.ImpactPoint.ToString());
+            return false;
+        }
+    }
+    return true;
+}
+
 bool AAquilaBoardingBay::AtStand() const
 {
     return FMath::Abs(Craft.X)<9. && FMath::Abs(Craft.Y-HangarDoorY()+StandDepth)<9.;

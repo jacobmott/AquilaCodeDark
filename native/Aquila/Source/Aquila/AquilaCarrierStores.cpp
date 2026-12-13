@@ -180,7 +180,7 @@ void FAquilaCarrierStores::FlyEscort(FAquilaCampaign& C,bool Glacier,double Seco
                 if (F.Leg!=Berthed || F.NextLaunch>Now || F.Hull<F.FullHull*.35) continue;
                 F.Leg=Launching; F.LegStarted=Now; F.Position=Bay.TransformPosition(Berth);
                 F.Attitude=Outward.Rotation().Quaternion(); F.Forward=Outward;
-                F.ShotsLeft=F.Magazine; F.SeekersLeft=4; F.NextShot=Now; F.NextEcho=Now+LaunchSeconds+2.; F.CoverTarget=INDEX_NONE;
+                F.ShotsLeft=F.Magazine; F.SeekersLeft=F.SeekerCapacity; F.NextShot=Now; F.NextEcho=Now+LaunchSeconds+2.; F.CoverTarget=INDEX_NONE;
                 ++F.Sorties; ++Sorties; GateFree=Now+DoorSeconds+.45;
                 NextBerth=(I+1)%Count;
                 break;
@@ -191,7 +191,7 @@ void FAquilaCarrierStores::FlyEscort(FAquilaCampaign& C,bool Glacier,double Seco
     for (int32 I=0; I<MaxFighters; ++I)
     {
         auto& F=Fighters[I];
-        if (F.Leg==Destroyed || (I>=Count && F.Leg==Berthed)) continue;
+        if (F.Leg==Destroyed || F.Leg==Vacant || (I>=Count && F.Leg==Berthed)) continue;
         F.PreviousPosition=F.Position; F.PreviousAttitude=F.Attitude;
         if (F.Shield<F.FullShield && Now-F.LastPressure>=8.)
             F.Shield=FMath::Min(F.FullShield,F.Shield+3.*Seconds);
@@ -414,6 +414,7 @@ FString FAquilaFighter::Activity(bool Glacier,double Now,bool CarrierPowered) co
         return Now-LegStarted>=TransitTime ? TEXT("Circling for a free gate") : TEXT("Returning to hangar");
     case Regrouping: return TEXT("Regrouping by disabled carrier");
     case Destroyed: return TEXT("Fighter destroyed");
+    case Vacant: return TEXT("Empty berth");
     }
     return {};
 }
@@ -424,7 +425,7 @@ FString FAquilaCarrierStores::Status(int32 Fitted) const
     for (int32 I=0; I<Fitted; ++I)
     {
         Flying+=Fighters[I].Flying();
-        Lost+=Fighters[I].Leg==EAquilaEscortLeg::Destroyed;
+        Lost+=Fighters[I].Leg==EAquilaEscortLeg::Destroyed || Fighters[I].Leg==EAquilaEscortLeg::Vacant;
     }
     return FString::Printf(TEXT("Fighters %d/%d out  ·  %d lost"),Flying,Fitted,Lost);
 }

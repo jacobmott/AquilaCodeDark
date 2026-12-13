@@ -76,6 +76,17 @@ TSharedRef<SButton> Action(TAttribute<FText> Text, FOnClicked Click, const FText
 
 TSharedRef<SWidget> AAquilaFlightPawn::BuildModeMenu()
 {
+    auto Reopen=[this](bool Glacier)
+    {
+        return SNew(SBox).Visibility_Lambda([this,Glacier]() {
+            return Game() && Game()->HasSavedWing[int32(Glacier)] ? EVisibility::Visible : EVisibility::Collapsed;
+        })[SNew(SVerticalBox)
+          + SVerticalBox::Slot().AutoHeight()[Action(Glacier ? INVTEXT("Resume Glacier Tongue") : INVTEXT("Resume Delta Tree"),
+            FOnClicked::CreateLambda([this,Glacier](){ ContinueDuel(Glacier); return FReply::Handled(); }),
+            INVTEXT("Reopen the last saved simulator wing or job. Campaign progress stays separate."))]
+          + SVerticalBox::Slot().AutoHeight()[Action(Glacier ? INVTEXT("Glacier machine shop") : INVTEXT("Delta machine shop"),
+            FOnClicked::CreateLambda([this,Glacier](){ ContinueDuel(Glacier,true); return FReply::Handled(); }))]];
+    };
     return SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(PanelColor).Padding(24)
         .Visibility_Lambda([this]() { return Game() && Game()->Session() == EAquilaSession::Menu ? EVisibility::Visible : EVisibility::Collapsed; })
         [SNew(SBox).WidthOverride(350)[SNew(SVerticalBox)
@@ -92,6 +103,11 @@ TSharedRef<SWidget> AAquilaFlightPawn::BuildModeMenu()
                     ResetSessionView();
                     return FReply::Handled();
                 }))]
+            + SVerticalBox::Slot().AutoHeight()[Reopen(false)]
+            + SVerticalBox::Slot().AutoHeight()[Reopen(true)]
+            + SVerticalBox::Slot().AutoHeight()[SNew(STextBlock).AutoWrapText(true).Text_Lambda([this]() {
+                return Game() ? FText::FromString(Game()->WingError) : FText::GetEmpty();
+            })]
             + SVerticalBox::Slot().AutoHeight().Padding(0, 10, 0, 0)[Action(INVTEXT("Boarding Test"),
                 FOnClicked::CreateLambda([this]() {
                     Game()->TravelToBoarding(true);
@@ -203,7 +219,7 @@ TSharedRef<SWidget> AAquilaFlightPawn::BuildDuelPanel()
             }), 13)];
     };
     return SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(PanelColor).Padding(FMargin(16, 10))
-        .Visibility_Lambda([this]() { return Game() && Game()->Session() == EAquilaSession::Simulator && !Game()->bFittingOpen ?
+        .Visibility_Lambda([this]() { return Game() && Game()->Session() == EAquilaSession::Simulator && !Game()->bFittingOpen && !Game()->Servicing ?
             EVisibility::Visible : EVisibility::Collapsed; })
         [SNew(SBox).MinDesiredWidth(770)[SNew(SVerticalBox)
             + SVerticalBox::Slot().AutoHeight()[SNew(SHorizontalBox)
@@ -220,10 +236,24 @@ TSharedRef<SWidget> AAquilaFlightPawn::BuildDuelPanel()
             + SVerticalBox::Slot().AutoHeight()[Label(TAttribute<FText>::CreateLambda([this]() {
                 if (!Game()) return FText::GetEmpty();
                 const auto& C = Game()->Campaign;
+                if (!Game()->WingError.IsEmpty()) return FText::FromString(Game()->WingError);
                 if (C.CoreFailing(false) && C.CoreFailing(true)) return INVTEXT("Both cores are failing.");
                 if (C.CoreFailing(false)) return INVTEXT("Delta Tree is breaking apart.");
                 if (C.CoreFailing(true)) return INVTEXT("Glacier Tongue is breaking apart.");
                 if (C.Hull <= 0 && C.EnemyHull <= 0) return INVTEXT("Both ships destroyed.");
+                if (FAquilaDuelWing::HasWinner(C) && C.Rounds.IsEmpty() && C.DuelStats->ScreenShots.IsEmpty())
+                {
+                    const bool Glacier=C.EnemyHull>0.;
+                    const TCHAR* Winner=Glacier ? TEXT("Glacier Tongue") : TEXT("Delta Tree");
+                    if (!FAquilaDuelWing::Recovered(C))
+                        return FText::FromString(FString::Printf(TEXT("%s won   ·   Waiting for fighters to land"),Winner));
+                    const auto& Store=C.DuelStats->Flight->Stores[int32(Glacier)];
+                    const int32 Size=C.Loadout.ForShip(Glacier).EmbarkedFighters();
+                    int32 Parked=0;
+                    for (int32 I=0; I<Size; ++I) Parked+=Store.Fighters[I].Leg==EAquilaEscortLeg::Berthed;
+                    return FText::FromString(FString::Printf(TEXT("%s won   ·   %d of %d fighters aboard   ·   %s"),
+                        Winner,Parked,Size,Parked ? TEXT("Ready for service") : TEXT("Next duel without fighters")));
+                }
                 if (C.Hull <= 0 || C.EnemyHull <= 0)
                 {
                     const bool bSentinelLost = C.EnemyHull <= 0;
@@ -276,6 +306,20 @@ TSharedRef<SWidget> AAquilaFlightPawn::BuildDuelPanel()
                     ReplayDuel();
                     return FReply::Handled();
                 }))]
+                + SHorizontalBox::Slot().AutoWidth()[SNew(SBox).Padding(0,0,5,0).Visibility_Lambda([this](){
+                    return Game() && FAquilaDuelWing::Recovered(Game()->Campaign) ? EVisibility::Visible : EVisibility::Collapsed;
+                })[SNew(SButton).ButtonColorAndOpacity(FLinearColor(.02f,.51f,.54f)).ContentPadding(FMargin(13,8))
+                    .ToolTipText(INVTEXT("Save the winning wing, service survivors and face a fresh opponent. Both ships start with standard fittings."))
+                    .OnClicked_Lambda([this]() {
+                    ContinueDuel();
+                    return FReply::Handled();
+                })[Label(INVTEXT("Next duel"),15)]]]
+                + SHorizontalBox::Slot().AutoWidth()[SNew(SBox).Padding(0,0,5,0).Visibility_Lambda([this](){
+                    return Game() && FAquilaDuelWing::Recovered(Game()->Campaign) ? EVisibility::Visible : EVisibility::Collapsed;
+                })[Action(INVTEXT("Machine shop"),FOnClicked::CreateLambda([this]() {
+                    ContinueDuel({},true);
+                    return FReply::Handled();
+                }),INVTEXT("Visit the winner's shop. Use parts for a lost fighter or save them for later."))]]
                 + SHorizontalBox::Slot().AutoWidth().Padding(0,0,5,0)[Action(TAttribute<FText>::CreateLambda([this]() {
                     return Game() && Game()->bFastDuel ? INVTEXT("Speed 8×") : INVTEXT("Speed 1×");
                 }), FOnClicked::CreateLambda([this]() { Game()->bFastDuel = !Game()->bFastDuel; return FReply::Handled(); }))]
@@ -512,6 +556,17 @@ void AAquilaFlightPawn::WatchTwinDuel(bool bGlacier, bool bShowPassage, EAquilaT
         UpdateCamera();
         UE_LOG(LogTemp,Display,TEXT("Aquila turret duel framed %s, mount %d, at normal speed."),bGlacier ? TEXT("Glacier Tongue") : TEXT("Delta Tree"),Gun->Mount);
     }
+}
+
+bool AAquilaFlightPawn::ContinueDuel(TOptional<bool> ResumeGlacier,bool Visit)
+{
+    auto* G=Game();
+    if (!G || !G->NextDuel(ResumeGlacier,Visit)) return false;
+    CancelShipSpeech();
+    bIntercomOpen=false;
+    CaptionLeft=0.;
+    ResetSessionView();
+    return true;
 }
 
 void AAquilaFlightPawn::ReplayDuel()
@@ -852,7 +907,8 @@ TSharedRef<SWidget> AAquilaFlightPawn::BuildFittingView()
         }));
         Button->SetEnabled(TAttribute<bool>::CreateLambda([this,Change]() {
             const auto* Ship=EditingShip();
-            return Ship && (Change>0 ? Ship->EmbarkedFighters()<FAquilaCarrierStores::MaxFighters : Ship->EmbarkedFighters()>0);
+            return Ship && !FAquilaDuelWing::HasWinner(Game()->Campaign) &&
+                (Change>0 ? Ship->EmbarkedFighters()<FAquilaCarrierStores::MaxFighters : Ship->EmbarkedFighters()>0);
         }));
         return Button;
     };

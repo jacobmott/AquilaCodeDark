@@ -6,6 +6,34 @@ Asset Ledger records and report inboxes are ignored. No Git LFS or encoded-media
 The existing favicon, embedded-image SVG and HTML snippet are grandfathered by exact hash in `config/git-artifact-exceptions.json`.
 New or changed embedded media is refused; source-native SVG remains allowed.
 
+## Recordings
+
+Jake’s rule for Aquila, December 12, 2026. Track every recording, including earlier takes, exports and copies used in reports.
+Footage made for Jake to judge is **temporary**. Keep original assets, releases and footage Jake wants retained.
+Keep unknown material until identified. A positive review does not turn a preview into a permanent asset.
+Temporary status allows planning a later cleanup. No automatic expiry or deletion.
+
+Run the [inventory tool](../scripts/ship-art-review/recordings.py) from the repository root after capture and again after copying media.
+Use the actual files and describe the task or report round. For example, with PowerShell variables pointing to the files:
+
+```powershell
+py -3.14 -B scripts/ship-art-review/recordings.py --review $take $reportCopy --purpose "Carrier flight review, round 9"
+py -3.14 -B scripts/ship-art-review/recordings.py --keep $master --purpose "Approved release master"
+py -3.14 -B scripts/ship-art-review/recordings.py
+```
+
+The last command refreshes the local inventory at `.runtime/recordings/inventory.json` without changing labels.
+Review scripts for carrier flight, spatial duels and receiver damage record successful video exports automatically.
+Register editor takes, manual exports, review audio, stills and report copies explicitly.
+The scan finds common video formats and explicitly registered audio and stills. It skips linked directories, secrets and dependencies.
+Check new files marked `unclassified` and `missingOrReplaced` entries. Labels follow the exact path and SHA-256.
+Keep the local receipts under `.runtime/recordings/labels/` across cleanups. They rebuild the inventory.
+
+Before any separately approved cleanup, rescan and check report playback, rebuild inputs, test receipts, source use and hard links.
+The inventory flags matching report media and test records. It cannot detect every reference.
+Shared file names count once toward file bytes. Identical independent copies count separately. These totals do not estimate free space.
+Preserve required files, review history, approvals and provenance. The tool changes only local metadata.
+
 ## Dedicated private store
 
 Bucket: `jacobmott-aquila-code-dark`, region `us-east-1`.

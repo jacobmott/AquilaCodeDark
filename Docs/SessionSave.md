@@ -5,6 +5,8 @@ An explicit newsession invocation has the publication scope stated in its skill.
 
 1. Inspect this session's changes, validation, decisions, unanswered report submissions and active processes.
    Re-read shared notes before editing; preserve peer edits and the shared index.
+   If this session made or copied recordings, [refresh the local inventory](../knowledge/storage.md#recordings) after the report build.
+   Account for every take and playback copy. Temporary status never authorizes deletion.
 2. Update the selected task's current checkpoint under `Docs/Handoffs/`.
    Include verified state, evidence, allowed scope, consumed approvals, paused/running work, open choices,
    owned dirty/unpushed paths, failures and the next permitted step or required approval.

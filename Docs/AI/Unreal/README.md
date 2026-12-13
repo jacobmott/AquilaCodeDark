@@ -52,6 +52,19 @@ The final expression supplies the result. Printed output goes to the editor log.
 - Unattended editor jobs use `-AgentMode`, bounded waits and a fresh `-ResultFile`. Review the process code, reason, errors, suppressed dialogs, warnings and expected output. A successful cook can still substitute a material. Leave human play sessions interactive.
 - Check both real journals before authorized launches. Use separate saves and never inject input. Access to performance, source control, asset download or test tools grants no permission to run them.
 
+## Play and capture
+
+Verified with the installed Launcher 5.9.0 editor. Start only an authorized isolated simulator session. Recheck both journals, port ownership and the editor identity above. Keep rendering enabled. No input injection. Use a separate user folder and simulator saves. Use <code>-AquilaMode=Simulator</code> and an absolute <code>-AquilaDuelDir</code> ending in <code>NextDuel</code>. To review an existing simulator checkpoint directly, add <code>-AquilaResumeWing=Delta</code> or <code>-AquilaResumeWing=Glacier</code>.
+
+1. Discover the current schemas for <code>EditorToolset.EditorAppToolset</code> and <code>SceneCaptureToolset.SceneCaptureToolset</code>. Load the live Scene Capture Diagnostics skill. Reuse no earlier world or recording identifiers.
+2. Check <code>IsPIERunning</code>. Leave an existing user session alone. For your own new session use <code>StartPIE</code> with <code>options.bSimulate=false</code>, <code>playMode=PlayMode_InEditorFloating</code> and <code>warmupSeconds=1.25</code> inside the options object. Confirm play started.
+3. Use <code>ListWorlds</code>. Select the intended capturable PIE world. Pass its returned <code>world</code> object and <code>maxResolution</code> to <code>CaptureGameViewport</code>. Save the returned PNG image block. Check dimensions, warnings and HUD visibility. Metadata records request time. Use gameplay logs for exact events.
+4. Check <code>ListViewportRecordings</code>. For a clip, pass <code>source=GameViewport</code>, the same world, frame rate, resolution and duration limit inside <code>StartViewportRecording</code> options. Use only its returned recording identifier with <code>StopViewportRecording</code>. The red border indicates recording. Check frame count, dropped frames, warnings and the finalized local MP4. Preserve its original timestamps.
+5. Stop only your own play session with <code>StopPIE</code>. Verify it stopped. When closing an owned editor, keep <code>bDiscardUnsavedChanges=false</code> on <code>ExitEditor</code>. That ends the server. A later session-close request can race shutdown. Verify the process result and both journals.
+6. [Register each recording](../../../knowledge/storage.md#recordings) using the returned filesystem path. Include rejected takes and report copies. Mark footage made for Jake to judge as temporary. Keep the capture receipt.
+
+[Windows test and editor capture record](../../Testing/native-next-duel.json). Editor screenshots and video show the rendered view. The packaged checks independently verify persistence and launches.
+
 ## Look up and refresh
 
 | Need | Local artifact |

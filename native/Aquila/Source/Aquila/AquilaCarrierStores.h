@@ -3,12 +3,12 @@
 
 struct FAquilaCampaign;
 struct FAquilaRound;
-enum class EAquilaEscortLeg : uint8 { Berthed, Launching, Outbound, OnStation, Returning, Regrouping, Destroyed };
+enum class EAquilaEscortLeg : uint8 { Berthed, Launching, Outbound, OnStation, Returning, Regrouping, Destroyed, Vacant };
 
 struct FAquilaFighter
 {
     static constexpr double FullShield=12., FullHull=20.;
-    static constexpr int32 Magazine=120;
+    static constexpr int32 Magazine=120, SeekerCapacity=4;
     EAquilaEscortLeg Leg=EAquilaEscortLeg::Berthed;
     double LegStarted=0., NextLaunch=12., LandingAt=-1., NextShot=0., NextEcho=0.;
     double TransitTime=0., EntryAngle=0., LastGunShot=-100.;
@@ -21,11 +21,11 @@ struct FAquilaFighter
     double Shield=FullShield, Hull=FullHull, LastPressure=-100., LastShieldHit=-100., LastHullHit=-100., LastPass=-100.;
     FVector ShieldContact=FVector::ZeroVector, HullContact=FVector::ZeroVector, PassContact=FVector::ZeroVector;
     double WreckAge=0.;
-    int32 ShotsLeft=Magazine, SeekersLeft=4, GunShots=0, Sorties=0, Dockings=0;
+    int32 ShotsLeft=Magazine, SeekersLeft=SeekerCapacity, GunShots=0, Sorties=0, Dockings=0;
     int32 CoverTarget=INDEX_NONE;
     bool bExposed=false;
     FVector GunPort(bool Glacier) const;
-    bool Flying() const { return Leg!=EAquilaEscortLeg::Berthed && Leg!=EAquilaEscortLeg::Destroyed; }
+    bool Flying() const { return Leg!=EAquilaEscortLeg::Berthed && Leg!=EAquilaEscortLeg::Destroyed && Leg!=EAquilaEscortLeg::Vacant; }
     FString Activity(bool Glacier,double Now,bool CarrierPowered) const;
 };
 

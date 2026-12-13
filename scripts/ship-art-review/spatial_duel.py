@@ -222,13 +222,13 @@ def verify_passage():
         run_log(["ffmpeg", "-hide_banner", "-loglevel", "error", "-framerate", "30",
                  "-i", frames / f"{ship}-%03d.png", "-an", "-c:v", "libx264", "-crf", "17",
                  "-pix_fmt", "yuv420p", "-movflags", "+faststart", run / f"{ship}-shield-passage.mp4"],
-                run / f"{ship}-encode.log")
+                run / f"{ship}-encode.log", review=f"Shield passage review, {ship}")
     # Preserve normal simulation time for the comparison with an absorbed round.
     run_log(["ffmpeg", "-hide_banner", "-loglevel", "error",
              "-framerate", "60", "-i", frames / "glacier-%03d.png",
              "-framerate", "60", "-i", frames / "delta-%03d.png", "-filter_complex", "hstack=inputs=2:shortest=1",
              "-an", "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
-             run / "phase-crossings.mp4"], run / "phase-comparison-encode.log")
+             run / "phase-crossings.mp4"], run / "phase-comparison-encode.log", review="Shield comparison review")
     run_log(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", frames / evidence["glacier"]["lit"],
              "-i", frames / evidence["delta"]["lit"], "-filter_complex", "hstack=inputs=2", "-frames:v", "1",
              "-q:v", "2", run / "phase-crossings.jpg"], run / "phase-comparison-poster.log")
@@ -277,7 +277,8 @@ def check_impact_colors(run, view):
                  "-start_number", str(shield_frame-first), "-i", frames / f"{ship}-shield-%03d.png",
                  "-framerate", "24", "-start_number", str(hull_frame-first), "-i", frames / f"{ship}-hull-%03d.png",
                  "-filter_complex", "hstack=inputs=2:shortest=1", "-an", "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p",
-                 "-movflags", "+faststart", run / f"{ship}-{view}.mp4"], run / f"{ship}-encode.log")
+                 "-movflags", "+faststart", run / f"{ship}-{view}.mp4"], run / f"{ship}-encode.log",
+                review=f"Impact color review, {ship} {view}")
         run_log(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", run / f"{ship}-{view}.mp4",
                  "-vf", f"select=eq(n\\,{first})", "-frames:v", "1", "-q:v", "2", run / f"{ship}-{view}.jpg"],
                 run / f"{ship}-poster.log")

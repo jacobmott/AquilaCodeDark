@@ -4,8 +4,6 @@ import struct
 from hashlib import sha256
 from pathlib import Path
 
-import numpy as np
-
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / ".runtime/boarding-review-r273"
 SOURCES = ROOT / "Docs/Testing/research-battleship-playable-fit-review.json"
@@ -17,6 +15,8 @@ def chunk(tag, payload, pad):
 
 
 def prepare(review, name, output=OUT, adapt=None):
+    import numpy as np
+
     source = ROOT / review["path"]
     raw = source.read_bytes()
     if sha256(raw).hexdigest() != review["sha256"]:

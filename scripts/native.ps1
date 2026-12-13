@@ -60,7 +60,8 @@ switch ($Action) {
         & $editorPath $projectPath -ModelContextProtocolStartServer -ModelContextProtocolPort=18953 -NoSplash
     }
     'Test' {
-        & py -3.14 -B -X utf8 "$PSScriptRoot/ship-art-review/aquila_engine.py" --headless -NullRHI -nosound '-ExecCmds=Automation RunTests Aquila.' '-TestExit=Automation Test Queue Empty' "-ReportExportPath=$repoPath/.runtime/native-tests" -stdout -FullStdOutLogOutput
+        # TestExit forces process termination. SoftQuit lets 5.9 flush the report and the agent result.
+        & py -3.14 -B -X utf8 "$PSScriptRoot/ship-art-review/aquila_engine.py" --headless -NullRHI -nosound '-ExecCmds=Automation RunTests Aquila.; SoftQuit' "-ReportExportPath=$repoPath/.runtime/native-tests" -stdout -FullStdOutLogOutput
     }
     'Prepare' {
         $blender = Get-Command blender -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty Source

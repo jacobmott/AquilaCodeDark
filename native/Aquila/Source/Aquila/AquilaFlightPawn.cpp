@@ -1,4 +1,5 @@
 #include "AquilaFlightPawn.h"
+#include "AquilaMachineShop.h"
 #include "AquilaGunRig.h"
 #include "AquilaTurretTrial.h"
 #include "AquilaEnergyVisuals.h"
@@ -298,6 +299,11 @@ void AAquilaFlightPawn::BeginPlay()
         Input.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
         PC->SetInputMode(Input);
     }
+    if (Game() && Game()->HangarTrial)
+    {
+        BeginHangarTrial();
+        return;
+    }
     BuildOverlay();
     AddShipIntercom();
     bStartAboard=Game() && Game()->Session()==EAquilaSession::Simulator && FParse::Param(FCommandLine::Get(),TEXT("AquilaDuelAboard"));
@@ -534,6 +540,31 @@ void AAquilaFlightPawn::RenderCampaign(float Seconds)
 void AAquilaFlightPawn::Tick(float Seconds)
 {
     Super::Tick(Seconds);
+    if (Game() && Game()->HangarTrial)
+    {
+        ShowHangarTrial(Seconds);
+        return;
+    }
+    if (Game() && Game()->InShop())
+    {
+        ShowShop(Seconds);
+        return;
+    }
+    if (Workshop || ShopVisitor) CloseShopView();
+    if (Game() && Game()->Servicing)
+    {
+        if (auto* ControllerPC=Cast<APlayerController>(GetController()))
+            if (ControllerPC->WasInputKeyJustPressed(EKeys::Escape)) Game()->Command(8);
+        ObserverOrigin=FVector(0,0,2500000);
+        RenderCampaign(0.f);
+        ShowServiceDeck();
+        return;
+    }
+    if (ServiceDeck && ServiceDeck->IsVisible())
+    {
+        ServiceDeck->SetVisibility(false,true);
+        bObserverPlaced=false;
+    }
     UpdateIntercom(Seconds);
     if (DuelVisitor)
     {
@@ -774,7 +805,7 @@ void AAquilaFlightPawn::BuildOverlay()
     // Only the panel collapses. Open space still receives orbit and bridge look across the viewport.
     Overlay = SNew(SOverlay).Visibility_Lambda([this]() { return DuelVisitor ? EVisibility::Collapsed : EVisibility::SelfHitTestInvisible; })
         + SOverlay::Slot()[SAssignNew(MouseLook, SAquilaMouseLook)
-            .Visibility_Lambda([this]() { return Game() && Game()->Session() != EAquilaSession::Menu ? EVisibility::Visible : EVisibility::Collapsed; })
+            .Visibility_Lambda([this]() { return Game() && Game()->Session() != EAquilaSession::Menu && !Game()->InShop() ? EVisibility::Visible : EVisibility::Collapsed; })
             .OnDrag_UObject(this, &AAquilaFlightPawn::DragDesktopCamera)
             .OnPick_UObject(this, &AAquilaFlightPawn::PickShip).OnZoom_UObject(this, &AAquilaFlightPawn::ZoomObserver)]
         + SOverlay::Slot()[SNew(SScaleBox)
@@ -784,6 +815,8 @@ void AAquilaFlightPawn::BuildOverlay()
                 .HAlign(HAlign_Center).VAlign(VAlign_Center)[SNew(SBox).WidthOverride(1080)[Panel]]]]
         + SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Center).Padding(64,0,0,0)[BuildModeMenu()]
         + SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(12)[BuildDuelPanel()]
+        + SOverlay::Slot()[BuildWingService()]
+        + SOverlay::Slot()[BuildShopPanel()]
         + SOverlay::Slot()[BuildFittingView()];
     GEngine->GameViewport->AddViewportWidgetContent(Overlay.ToSharedRef(), 10);
 }
@@ -937,6 +970,9 @@ void AAquilaFlightPawn::EndPlay(const EEndPlayReason::Type Reason)
     IntercomOverlay.Reset();
     if (TrialStation) CloseTurretTrial();
     if (IsValid(DuelVisitor)) DuelVisitor->Destroy();
+    if (IsValid(ShopVisitor)) ShopVisitor->Destroy();
+    if (IsValid(Workshop)) Workshop->Destroy();
+    if (IsValid(ShopDeck)) ShopDeck->Destroy();
     for (auto& Deck : DuelDecks) if (IsValid(Deck)) Deck->Destroy();
     if (Overlay && GEngine && GEngine->GameViewport) GEngine->GameViewport->RemoveViewportWidgetContent(Overlay.ToSharedRef());
     Overlay.Reset();

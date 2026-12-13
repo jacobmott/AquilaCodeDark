@@ -3985,6 +3985,55 @@ def carrier_wings_publication(out, receipt):
     return page.entry(receipt["round"], "Carrier work saved", section, when=receipt["local_date"])
 
 
+def carrier_hangar_trial(out, receipt):
+    section = decide.recap(
+        "Both carriers remembered the empty berth and the damaged fighter. "
+        "After reloading, each repaired and rearmed its survivor. Only that fighter returned to action.",
+        [("Delta Tree", "Fighter two came home. Berth one stayed empty."),
+         ("Glacier Tongue", "Fighter one came home. Berth two stayed empty."),
+         ("Reload", "Both survivors returned with 25% hull, 96 rounds and two guided rounds."),
+         ("Service", "Before launch, each had full hull, 120 rounds and four guided rounds."),
+         ("Restart", "A separate Windows process reopened each save and repeated the result.")],
+        dict(did="Ran two battles for each carrier with separate test saves.",
+             why="A new duel normally restores the entire wing.",
+             working="Both carriers kept the correct fighter and repaired it automatically.",
+             not_working="The first loss and damage are scripted. Campaign replacements remain open.",
+             next="The exercise is ready to watch. Both real journals remain unchanged."))
+    body = table(["Carrier", "Empty berth", "Launched in battle two"], [
+        [row["name"], str(3-row["survivor"]), f'Fighter {row["survivor"]}'] for row in receipt["carriers"]])
+    body += ("<p>Each wing flew the normal route. A controlled hit set up the first loss and damaged the survivor.</p>"
+             "<p>The test saved the wing after landing. A fresh game process then reopened the same checkpoint.</p>")
+    views = [("reloaded", "Damaged wing after restarting"),
+             ("repair", "Repair arm aligning the wing"),
+             ("rearm", "Hull restored, magazines filling"),
+             ("ready", "Full stores before launch"),
+             ("launch", "Only the survivor leaves the gate"),
+             ("complete", "Survivor back in action")]
+    for position, (name, caption) in enumerate(views, 1):
+        pair = []
+        for row in receipt["carriers"]:
+            source = ROOT / row["reopen"] / "frames" / (name + ".png")
+            target = f'r387-{row["side"].lower()}-{name}.png'
+            if source.is_file():
+                path = page.copy_media(source, out, name=target)
+            elif (out / "media" / target).is_file():
+                path = "media/" + target
+            else:
+                pair.append(f'<p>{escape(row["name"])}. Local view unavailable here.</p>')
+                continue
+            pair.append(page.figure(path, f'387.{position} {row["side"]}', caption))
+        body += page.grid(*pair)
+    body += ("<p>Each run stops when the survivor engages again. Regular duels still reset both wings.</p>"
+             "<p>Press <kbd>Esc</kbd> to pause. At the end, press <kbd>R</kbd> to reopen the same pre-repair save.</p>")
+    section += decide.info_thread(
+        "aquila-direction-r387-verified", "Both empty berths stayed empty through the second launch.", body,
+        short="Both carriers", follows="aquila-direction-r386-build")
+    section += decide.whats_next(
+        "aquila-direction-r387-next", "Test complete. Campaign changes and fighter replacements remain separate decisions.",
+        short="Test complete", follows="aquila-direction-r386-next")
+    return page.entry(387, "One fighter comes home", section, when=receipt["local_date"])
+
+
 def carrier_fighter_hangar_proposal():
     section = decide.recap(
         "I’d make fighter losses and repairs carry from one battle to the next.",
@@ -14322,6 +14371,9 @@ def main(output):
     wing_publication = ROOT / "Docs/Testing/native-carrier-wings-publication.json"
     if wing_publication.is_file():
         rounds = carrier_wings_publication(out, json.loads(wing_publication.read_bytes())) + rounds
+    hangar_trial = ROOT / "Docs/Testing/native-carrier-hangar-trial.json"
+    if hangar_trial.is_file():
+        rounds = carrier_hangar_trial(out, json.loads(hangar_trial.read_bytes())) + rounds
     (out / "live-fitting-checks.json").write_bytes((ROOT / "Docs/Testing/native-live-fitting.json").read_bytes())
     (out / "clear-fitting-checks.json").write_bytes((ROOT / "Docs/Testing/native-clear-fitting.json").read_bytes())
     (out / "round-model-checks.json").write_bytes((ROOT / "Docs/Testing/native-round-models.json").read_bytes())

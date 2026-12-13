@@ -1,0 +1,736 @@
+{
+  "round": 15,
+  "approval": {
+    "source": "Chat after round 14",
+    "question": "aquila-unreal-r14-walk",
+    "decision": "Connect both simulator shops to the existing crew corridors and test both round trips in Windows.",
+    "latestInboxRead": "reports/aquila-unreal/inbox/20261213T023326Z.json",
+    "inboxScope": "Round 12 prototype only"
+  },
+  "verifiedUTC": "2026-12-13T03:44:17+00:00",
+  "scope": "Windows simulator. Station, existing crew airlock, aisle beside Peregrine, ramp, shop, delivery gallery, same route back. Other jobs, match progress and the independent survey mode were not changed.",
+  "engine": {
+    "installation": "Epic Launcher",
+    "version": "5.9.0",
+    "changelist": 61469031
+  },
+  "package": {
+    "game": ".runtime/route15/ready/Windows/Aquila.exe",
+    "binarySHA256": "f4a4cf9691b4f4cfd0044e2f31d05602375375df99094698a6d4bf7053c89459",
+    "cookLog": ".runtime/route15/ready.log",
+    "cookWarnings": 0,
+    "cookErrors": 0,
+    "matchingSource": true,
+    "primaryEditorBuilt": true,
+    "originalContentUnchanged": 1453,
+    "preparedInIsolatedBuild": [
+      "native/Aquila/Content/Foundation/BoardingReview/Delta/SM_DeltaReview/Materials/M_Delta_017.uasset",
+      "native/Aquila/Content/Foundation/BoardingReview/Glacier/SM_GlacierReview/Materials/M_Glacier_012.uasset",
+      "native/Aquila/Content/Foundation/CarrierRig/Delta/DeltaFracture/Materials/Freshly_torn_alloy.uasset",
+      "native/Aquila/Content/Foundation/CarrierRig/Delta/DeltaStudy/Materials/Ivory_casing.uasset",
+      "native/Aquila/Content/Foundation/CarrierRig/Glacier/GlacierFracture/Materials/Freshly_torn_alloy.uasset",
+      "native/Aquila/Content/Foundation/CarrierRig/Glacier/GlacierStudy/Materials/Silver_armor.uasset",
+      "native/Aquila/Content/Foundation/M_ImpactVolume.uasset"
+    ]
+  },
+  "journals": {
+    "bothUnchanged": true,
+    "revision": 151681,
+    "parent": 151680,
+    "helm": "Hold",
+    "phase": "defeat",
+    "desktopUnchanged": true
+  },
+  "design": "Keep all five parked craft, moving one in each shop layout only. The 42 m incline rises 8 m. Keep quick access and the 26 second, one set cost. Manual walking can rejoin the route.",
+  "site": {
+    "placement": "Port sill coordinate system in metres. Shop at X -122, yaw 180 degrees. Two rectangles cover the narrow shop and wider berth end.",
+    "firstRectangle": "X -222 to -86, carrier-specific depth plus or minus 38",
+    "secondRectangle": "X -222 to -153, add 38 to 79 to depth",
+    "heightM": 25.4,
+    "roofAllowanceM": 1.5,
+    "check": "Evaluate both facet planes at each footprint edge, profile breakpoint and triangle diagonal. The game also uses a lower bound from the minimum endpoint roof in each span. The floor and route use real collisions.",
+    "measurements": {
+      "Delta": {
+        "deckDepth": 129,
+        "roofLowM": 29.873,
+        "roofAt": [
+          -222.0,
+          91
+        ],
+        "minimumSideMarginM": 10.519,
+        "roofMarginAfterRibsM": 2.973,
+        "aisleCentreToActiveShuttleM": 4.5,
+        "aisleCentreToMovedWingM": 4.8,
+        "movedWingToWallM": 6.3
+      },
+      "Glacier": {
+        "deckDepth": 154,
+        "roofLowM": 27.79,
+        "roofAt": [
+          -222.0,
+          116
+        ],
+        "minimumSideMarginM": 1.0,
+        "roofMarginAfterRibsM": 0.89,
+        "aisleCentreToActiveShuttleM": 4.5,
+        "aisleCentreToMovedWingM": 8.64,
+        "movedWingToWallM": 10.14
+      }
+    },
+    "flight": "Unreal swept the parked shuttle envelope through the vertical lift and along the approach to the closed gate before and after delivery. No actual shuttle flight in these checks."
+  },
+  "checks": {
+    "python": 42,
+    "combat": 31,
+    "editorIndex": ".runtime/route15/tests1/index.json",
+    "windowsRoute": 6,
+    "windowsQuick": 4,
+    "launchers": [
+      ".runtime/route15/Delta.cmd",
+      ".runtime/route15/Glacier.cmd"
+    ],
+    "offlineLaunch": "Both Windows commands inspected without starting the game. Fresh copies used the correct wins. Returning to each preserved a private delivered save. Automatic ordering disabled for both player shortcuts."
+  },
+  "cases": [
+    {
+      "carrier": "Delta Tree",
+      "station": "Junction 01",
+      "original": ".runtime/crew-route/20261213T033447.861507Z/Delta/original.json",
+      "seedSHA256": "72cc9f3f59ea4bc4bad3fb2fab8b0e6012027ea3f9efca0f66deccd13e4e938f",
+      "attempts": [
+        {
+          "directory": ".runtime/crew-route/20261213T032420.110578Z/Delta/first",
+          "pid": 13496,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "variant": "initial",
+          "carrier": "Delta Tree",
+          "berth": 2,
+          "events": [
+            "Crew round trip | Delta Tree | distance 629.90 step 0.148 home 0.168 | berth 2",
+            "Crew launch | total 2 replacement 1"
+          ],
+          "metres": 629.9,
+          "maxStep": 0.148,
+          "home": 0.168,
+          "stops": [
+            "-122.00 57.17 0.92",
+            "-85.69 57.00 0.92",
+            "-85.50 -30.79 0.92",
+            "-79.23 -30.99 0.92",
+            "-37.23 -31.00 8.88",
+            "-17.25 -31.00 8.92",
+            "-16.82 -31.00 8.92",
+            "-36.80 -31.00 8.92",
+            "-78.80 -31.00 0.97",
+            "-85.36 -31.00 0.92",
+            "-85.50 56.79 0.92",
+            "-121.81 57.00 0.92",
+            "-122.00 97.83 0.92"
+          ],
+          "images": {
+            "airlock.png": "8dbe973a83e8d5a8567f685fa2d6ff11212ce459cc76a6154074b6f7169b1832",
+            "assembly.png": "86ec28ad613b67b50191288b2e007d63949f977073663ef8c2ecd6c79b58cabc",
+            "berth.png": "62f7b31ce6f955a69e8a445d9f711679cb48a77e83ed41accd2c388e8771ac59",
+            "cart.png": "c9ce22b0e2cfc6726d363ea21026c5b7ff812ecc14a3d63a1c0512503549fc4f",
+            "counter.png": "35839635c79f7c79afcb87c980b2654a471eaf82ef264a36194258b602e5f285",
+            "descent.png": "b6d22f1c545ea66f7f8621a08951b5fe1d1a34f81634f3bc5c8f2d9f64804373",
+            "home.png": "21a1dea19883b71c2de4fb90cdfb5726e5fff536534ce9658d57b8b83dc50e7e",
+            "ramp.png": "32d7eb2e91c315ac1715d340100ad08efcddfe22199185e40853e6d2c6622cd4",
+            "shuttle.png": "9b859200a94815db152a179da87c1a6efab9235a2048ebf0c8de32a9e433804c",
+            "station.png": "3d53b9ee6d4874e99066ca0a2026efa8170a0e7b32dfa8c64a9fcc868a49eace"
+          },
+          "saveSHA256": "b595df6478b690b1d574d9cc621a3e2bc36e414559434d533200da731aa6b9bc"
+        },
+        {
+          "directory": ".runtime/crew-route/20261213T032950.584600Z/Delta/first",
+          "pid": 56932,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "variant": "signs and HUD",
+          "carrier": "Delta Tree",
+          "berth": 2,
+          "events": [
+            "Crew round trip | Delta Tree | distance 629.90 step 0.148 home 0.168 | berth 2",
+            "Crew launch | total 2 replacement 1"
+          ],
+          "metres": 629.9,
+          "maxStep": 0.148,
+          "home": 0.168,
+          "stops": [
+            "-122.00 57.17 0.92",
+            "-85.69 57.00 0.92",
+            "-85.50 -30.79 0.92",
+            "-79.23 -30.99 0.92",
+            "-37.23 -31.00 8.88",
+            "-17.25 -31.00 8.92",
+            "-16.82 -31.00 8.92",
+            "-36.80 -31.00 8.92",
+            "-78.80 -31.00 0.97",
+            "-85.36 -31.00 0.92",
+            "-85.50 56.79 0.92",
+            "-121.81 57.00 0.92",
+            "-122.00 97.83 0.92"
+          ],
+          "images": {
+            "airlock.png": "256fe39c0a599985af5296c4ed6a7ef48a2f97aa76ddf3648fec590a8aa7903e",
+            "assembly.png": "31b4e7f04975b8f715c3afde64dffc755f486de523348e7bfe3463034ad60db6",
+            "berth.png": "0522f59e89f5ab2144d8c1572ac3c3d0326e284b523fb64185cb0dded02d5a57",
+            "cart.png": "6606e6d0371bb5840bfe279edcca9cce83bae4028182b73626cced2c78f16094",
+            "counter.png": "35839635c79f7c79afcb87c980b2654a471eaf82ef264a36194258b602e5f285",
+            "descent.png": "12dcc70bc80c307e12bf4f8a17892b88bfec8deb590e477a6eede7e63bb38756",
+            "home.png": "fb74c3db458df6b7cb83c47dd90edd30c14e12696b3a91d5cad49c0865986079",
+            "ramp.png": "624de18cdfbb8e0a3e984025c712c938e24eef4f9d100b5daaa4224895abe81e",
+            "shuttle.png": "327c8d9c266b793574d57668b0193027f1cb764eeeb9f55b1a80f3b854618f65",
+            "station.png": "52a3c17177888e7e8d92c4022c83664a3d3a3ccb7e3329256ef49455d4db5f91"
+          },
+          "saveSHA256": "b595df6478b690b1d574d9cc621a3e2bc36e414559434d533200da731aa6b9bc"
+        },
+        {
+          "directory": ".runtime/crew-route/20261213T033447.861507Z/Delta/first",
+          "pid": 55472,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "variant": "final",
+          "carrier": "Delta Tree",
+          "berth": 2,
+          "events": [
+            "Crew round trip | Delta Tree | distance 629.90 step 0.148 home 0.168 | berth 2",
+            "Crew launch | total 2 replacement 1"
+          ],
+          "metres": 629.9,
+          "maxStep": 0.148,
+          "home": 0.168,
+          "stops": [
+            "-122.00 57.17 0.92",
+            "-85.69 57.00 0.92",
+            "-85.50 -30.79 0.92",
+            "-79.23 -30.99 0.92",
+            "-37.23 -31.00 8.88",
+            "-17.25 -31.00 8.92",
+            "-16.82 -31.00 8.92",
+            "-36.80 -31.00 8.92",
+            "-78.80 -31.00 0.97",
+            "-85.36 -31.00 0.92",
+            "-85.50 56.79 0.92",
+            "-121.81 57.00 0.92",
+            "-122.00 97.83 0.92"
+          ],
+          "images": {
+            "airlock.png": "256fe39c0a599985af5296c4ed6a7ef48a2f97aa76ddf3648fec590a8aa7903e",
+            "assembly.png": "ade106e7c9aa88b6b21d9b38fba0d5e7409966a42d8a7ee8395ac7b4f73b8f06",
+            "berth.png": "e7694ceeeef9203abc3f042c946a16069b023caad573b6e3dfbbdfe29cab4fd8",
+            "cart.png": "ee09dd6f842a44c6a2e714e48b6a72996c27d63f7a1871dffffce73d8e968ba6",
+            "counter.png": "35839635c79f7c79afcb87c980b2654a471eaf82ef264a36194258b602e5f285",
+            "descent.png": "ec3dfa12ce904fb401c3307c2d1df7e923e8f5d8db29bdd6c9add507ef348910",
+            "home.png": "644691e978f932d3be6a97daa5830fc00d9789730b56cc7cd8a10ed17dd53774",
+            "ramp.png": "73b2b23922e6698aed16f75c3cb9a88cfe48d9665499c69a7e7600e28c24abe8",
+            "shuttle.png": "8a66c33cf3891d73cc45f176830b10ba426b5eebbb4a101730abaf6360e3f421",
+            "station.png": "52a3c17177888e7e8d92c4022c83664a3d3a3ccb7e3329256ef49455d4db5f91"
+          },
+          "saveSHA256": "b595df6478b690b1d574d9cc621a3e2bc36e414559434d533200da731aa6b9bc"
+        }
+      ]
+    },
+    {
+      "carrier": "Glacier Tongue",
+      "station": "Lift lobby",
+      "original": ".runtime/crew-route/20261213T033447.861507Z/Glacier/original.json",
+      "seedSHA256": "47f3d1e63d0cdc54a824b5371e6668bcd0f2bc73c637ba59ae5de4a82ce1aacb",
+      "attempts": [
+        {
+          "directory": ".runtime/crew-route/20261213T032420.110578Z/Glacier/first",
+          "pid": 3560,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 4,
+          "variant": "initial",
+          "carrier": "Glacier Tongue",
+          "berth": 1,
+          "events": [
+            "Crew round trip | Glacier Tongue | distance 556.11 step 0.148 home 0.126 | berth 1",
+            "Crew launch | total 2 replacement 1"
+          ],
+          "metres": 556.11,
+          "maxStep": 0.148,
+          "home": 0.126,
+          "stops": [
+            "-122.00 32.12 0.92",
+            "-85.69 32.00 0.92",
+            "-85.50 -30.85 0.92",
+            "-79.23 -30.99 0.92",
+            "-37.23 -31.00 8.88",
+            "-17.25 -31.00 8.92",
+            "-16.81 -31.00 8.92",
+            "-36.79 -31.00 8.92",
+            "-78.79 -31.00 0.97",
+            "-85.36 -31.00 0.92",
+            "-85.50 31.85 0.92",
+            "-121.81 32.00 0.92",
+            "-122.00 60.87 0.92"
+          ],
+          "images": {
+            "airlock.png": "df804a74f9d1e7ad588a01dc02276da83a71bf02fa1fca575828a61b80b77ce9",
+            "assembly.png": "0a7b2e1ebbc14c14c1f5c7c05e031398441296b85a88bbad5d34c7243d6d91fc",
+            "berth.png": "812c80ce8433b86f46351cbe2ae3df87a748f6bc84ea1845ed544b6324c55e52",
+            "cart.png": "a71cc54655c9ab21e16ee804770a54d3ec7f89f2c5c6fa98e5ec43515e71d3a3",
+            "counter.png": "37ad544076b6a7f613c1d7839fb09081097b39224b18bf9cc987edf3a2c6e6e8",
+            "descent.png": "7bff30aab3e9e5a7af254780ab45c7beed409d54c21462c93e7e5c1ae2a63232",
+            "home.png": "02cfc017a7511c7e79e25cd25ed25bff0e6854527dbcde57efcd74fc605f2c26",
+            "ramp.png": "f1fd6a0179d02b4ba524279dcc9b9d0e4d1014884cb229632c6e89172dec3185",
+            "shuttle.png": "2f6d8f170d2d5fe228625b0c3694e20447425500fc6c332e34beac6c2078f0a5",
+            "station.png": "2db4064eb4cd575306bd03b831d044c2fdcd79b10470917f9b23e44a058edca1"
+          },
+          "saveSHA256": "f13d5833e33394240a34c9f41af70d6cb287459f6d50a964f63c8098c0361c8e"
+        },
+        {
+          "directory": ".runtime/crew-route/20261213T032950.584600Z/Glacier/first",
+          "pid": 58168,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "variant": "signs and HUD",
+          "carrier": "Glacier Tongue",
+          "berth": 1,
+          "events": [
+            "Crew round trip | Glacier Tongue | distance 556.11 step 0.148 home 0.126 | berth 1",
+            "Crew launch | total 2 replacement 1"
+          ],
+          "metres": 556.11,
+          "maxStep": 0.148,
+          "home": 0.126,
+          "stops": [
+            "-122.00 32.12 0.92",
+            "-85.69 32.00 0.92",
+            "-85.50 -30.85 0.92",
+            "-79.23 -30.99 0.92",
+            "-37.23 -31.00 8.88",
+            "-17.25 -31.00 8.92",
+            "-16.81 -31.00 8.92",
+            "-36.79 -31.00 8.92",
+            "-78.79 -31.00 0.97",
+            "-85.36 -31.00 0.92",
+            "-85.50 31.85 0.92",
+            "-121.81 32.00 0.92",
+            "-122.00 60.87 0.92"
+          ],
+          "images": {
+            "airlock.png": "eea87c14ea6499b2623e6ca7a6c7b41eda2142b736ee8cc2768cf78701b42d63",
+            "assembly.png": "16c312b98dae5a4b7b49b2857efb61797079231434469df8c819b201d918e372",
+            "berth.png": "d0dbcf1875f5d6257866b85d84c30922307266f04cb5fc7c8e1f2e14e6abf608",
+            "cart.png": "ff9af9d56ec672123ebdb18a05c042031ba6bdeb5d545b256e60cb071c96f322",
+            "counter.png": "37ad544076b6a7f613c1d7839fb09081097b39224b18bf9cc987edf3a2c6e6e8",
+            "descent.png": "e468c260bdd5a8c8152df2da1c6e35e9f7b3757326b06349cc8a804fe973a7fb",
+            "home.png": "0c284c84ac4065ebb9857b259370487dea79e111b82d498658c8f47b981263ff",
+            "ramp.png": "f777aa2af257959a9b74071f0642a7542ecc0c5d3e3f7b25f001b2025b2ed8b1",
+            "shuttle.png": "c9bd3c5c131a2b18286fb87cbea3d9f13853b077fb34b67086a4cc6f7701c57c",
+            "station.png": "2a632a9b2aa1e86d85399091a1f5b0a95c04b0cc85d63d2fcd53afaec6d1c360"
+          },
+          "saveSHA256": "f13d5833e33394240a34c9f41af70d6cb287459f6d50a964f63c8098c0361c8e"
+        },
+        {
+          "directory": ".runtime/crew-route/20261213T033447.861507Z/Glacier/first",
+          "pid": 50484,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "variant": "final",
+          "carrier": "Glacier Tongue",
+          "berth": 1,
+          "events": [
+            "Crew round trip | Glacier Tongue | distance 556.11 step 0.148 home 0.126 | berth 1",
+            "Crew launch | total 2 replacement 1"
+          ],
+          "metres": 556.11,
+          "maxStep": 0.148,
+          "home": 0.126,
+          "stops": [
+            "-122.00 32.12 0.92",
+            "-85.69 32.00 0.92",
+            "-85.50 -30.85 0.92",
+            "-79.23 -30.99 0.92",
+            "-37.23 -31.00 8.88",
+            "-17.25 -31.00 8.92",
+            "-16.81 -31.00 8.92",
+            "-36.79 -31.00 8.92",
+            "-78.79 -31.00 0.97",
+            "-85.36 -31.00 0.92",
+            "-85.50 31.85 0.92",
+            "-121.81 32.00 0.92",
+            "-122.00 60.87 0.92"
+          ],
+          "images": {
+            "airlock.png": "818f4da175d75f61a0e8f7c4e6e356e446ab12716791648cef9b79ce6565e83f",
+            "assembly.png": "7accb41a4887ef076a42a6f68f74499a7656c0a51e731ad57ef35570cb35c495",
+            "berth.png": "3ca9404e1e92cf50301e533141445ff4711bb2140bb8d914ea019059a176db37",
+            "cart.png": "1eb592c445aea33eb5b559a787c51d60f1ca256bc398d8227a405394689d2d7f",
+            "counter.png": "37ad544076b6a7f613c1d7839fb09081097b39224b18bf9cc987edf3a2c6e6e8",
+            "descent.png": "c4cf32fe4a6a603864aa07973c262d566be3ce79e57529d74c95bfb8ab543f05",
+            "home.png": "281ec4fe4a90df391ba349e02560912982c79afd15c376be1fc29099839fad54",
+            "ramp.png": "d670eeb0e36465ce715376bf45d7e871936b7e964a94f9756bbc4f20c6a409f7",
+            "shuttle.png": "9cb1eea87f084e6dd9ac1263a77b4ae0662daad725c264598b76c60918161882",
+            "station.png": "2a632a9b2aa1e86d85399091a1f5b0a95c04b0cc85d63d2fcd53afaec6d1c360"
+          },
+          "saveSHA256": "f13d5833e33394240a34c9f41af70d6cb287459f6d50a964f63c8098c0361c8e"
+        }
+      ]
+    }
+  ],
+  "quick": [
+    {
+      "directory": ".runtime/machine-shop/20261213T033125.149751Z/Delta/first",
+      "pid": 45896,
+      "exitCode": 0,
+      "reason": "ok",
+      "errors": 0,
+      "warnings": 3,
+      "carrier": "Delta Tree",
+      "reopened": false,
+      "berth": 2,
+      "events": [
+        "Shop site | Delta Tree | fits=1 roof margin=1.10",
+        "Shop clearances | Delta Tree | envelope 38.00 x 35.63 x 12.25 m | fits=1 | berth=2",
+        "Shop order | Delta Tree | duel=2 berth=2 parts=2"
+      ],
+      "save": "Delta.json",
+      "saveSHA256": "5677f0978cbac482dfc89e1bc330af776a70a5c7765abde35d6d31adb181467b",
+      "images": {
+        "assembly.png": "518a654c0d3fb5f50481ef585e19a2da50cbdb395fdac2c19f533f50a150d32e",
+        "empty.png": "78f993aedb3544e6729bd917de760e29a09daed607e5be1b8baab31d6cef7d61",
+        "winner.png": "bd8008ea943217ece5b3297cccb8b2331a743c0d20e91a8df844fd5dc68d39c5"
+      }
+    },
+    {
+      "directory": ".runtime/machine-shop/20261213T033125.149751Z/Delta/reopen",
+      "pid": 29216,
+      "exitCode": 0,
+      "reason": "ok",
+      "errors": 0,
+      "warnings": 3,
+      "carrier": "Delta Tree",
+      "reopened": true,
+      "berth": 2,
+      "events": [
+        "Shop site | Delta Tree | fits=1 roof margin=1.10",
+        "Shop clearances | Delta Tree | envelope 38.00 x 35.63 x 12.25 m | fits=1 | berth=2",
+        "Shop delivered | Delta Tree | berth=2 aboard=3",
+        "Shop resumed | time 2.000 berth 2 parts 2",
+        "Shop walk | distance 59.94 x 42.94 y -31.00 z 8.92",
+        "Shop second | sorties 2 replacement 1",
+        "Shop third | winner Glacier Tongue parts 2"
+      ],
+      "save": "Glacier.json",
+      "saveSHA256": "8b39424b55b3dde82bc1e87b42fb54acff80c8c105ca7361afbcf8f0da1a56dd",
+      "images": {
+        "crossed.png": "3fdb63f5b0237aefa5c7735f8db1c8eb554a6095473e94baa575ccb241583ca5",
+        "delivered.png": "90519bcaef0b5ce5795a2f987ceebf2630d325dda0a320f0d704561ca12d9503",
+        "gallery.png": "ad7f924dd9d65699383d762301b315c473f0fbccb474f0b7a4da0197ec095e65",
+        "reopened.png": "2fb900f7ab3de600f1057768aa22c71eaa9425952a012b2e0bb6ce9ebb31621d",
+        "second.png": "2ea2513b961e5f94509a06b3ca5a24787fd448e907e08426c0555456fd0eeedd",
+        "third.png": "e56ec7acae63b7989714ad360471be6539e3252748f719f0c214d44e0167824f",
+        "transfer.png": "87501fe51d2ed04a05a0d371542521c41b5f33294503f381645c70886d701cfd"
+      }
+    },
+    {
+      "directory": ".runtime/machine-shop/20261213T033125.149751Z/Glacier/first",
+      "pid": 57952,
+      "exitCode": 0,
+      "reason": "ok",
+      "errors": 0,
+      "warnings": 3,
+      "carrier": "Glacier Tongue",
+      "reopened": false,
+      "berth": 1,
+      "events": [
+        "Shop site | Glacier Tongue | fits=1 roof margin=0.10",
+        "Shop clearances | Glacier Tongue | envelope 41.00 x 22.23 x 9.88 m | fits=1 | berth=1",
+        "Shop order | Glacier Tongue | duel=2 berth=1 parts=1"
+      ],
+      "save": "Glacier.json",
+      "saveSHA256": "a91f1f2beae2dd1c3d1ba4b3980be34d7e6d0d4d7924082b1a5b4cc180d86941",
+      "images": {
+        "assembly.png": "869c41c238d818618497457ced0d054cc465e08f66616bb2b5b59b65b93072ef",
+        "empty.png": "f6abfd728a24cce9583dfd9061cf7216d3988309affe54c4a86ad27738f2cc6a",
+        "winner.png": "2273d4da5bb10c7397d2d1678d1d4596ddef2453f8f0dedec33d0b9297a8350f"
+      }
+    },
+    {
+      "directory": ".runtime/machine-shop/20261213T033125.149751Z/Glacier/reopen",
+      "pid": 52660,
+      "exitCode": 0,
+      "reason": "ok",
+      "errors": 0,
+      "warnings": 3,
+      "carrier": "Glacier Tongue",
+      "reopened": true,
+      "berth": 1,
+      "events": [
+        "Shop site | Glacier Tongue | fits=1 roof margin=0.10",
+        "Shop clearances | Glacier Tongue | envelope 41.00 x 22.23 x 9.88 m | fits=1 | berth=1",
+        "Shop delivered | Glacier Tongue | berth=1 aboard=3",
+        "Shop resumed | time 2.000 berth 1 parts 1",
+        "Shop walk | distance 59.94 x 42.94 y -31.00 z 8.92",
+        "Shop second | sorties 2 replacement 1",
+        "Shop third | winner Glacier Tongue parts 1"
+      ],
+      "save": "Glacier.json",
+      "saveSHA256": "0d856fa8835622cd9bfb85359ef7e940955140d02db33178045a08429e8c2a55",
+      "images": {
+        "crossed.png": "94cd5bf820e302de79153828b450b6e83de69182754d33c643e3955be17c01d0",
+        "delivered.png": "7d7a3167626d37f3d33ec8eae8c1dedc31194eabd1268cd045833b9b5d50ab9c",
+        "gallery.png": "5a54c58452f6bb789dda7182bf02df12c8a840ab1770d8f8316cf25d6ec6a006",
+        "reopened.png": "effcce2502c024e117bb97e4bfc4533933766af5eab055a71b713c379f7b7ba7",
+        "second.png": "d8c7d5f2b575cfe24bac4d36b86c4f5a7b0ace6deca2fa7bc72e6518bdd33496",
+        "third.png": "ff9a2f8c397dfd6c9777c452751191ca95953ab6fb43dd5de380d769dc5a625d",
+        "transfer.png": "18a0d652a289b143a9e5b32ab838c94b90b16ade84b37ad791f1b522cceb1bd7"
+      }
+    }
+  ],
+  "notes": [
+    "Existing one-loss wins copied into independent folders with their original hashes verified. No injected input or roster edits. Each route used one character, passed the crew lock and gallery door in both directions and reached the same station. Max step is distance between successive samples at 24 simulated frames per second.",
+    "The second packaged test added directions and a distance counter. Quick access, restart, stock carryover, service and Replay checks used this package. Only sign supports changed before the final route runs.",
+    "Expected invalid-save cases and one network timeout in combat tests. Epic Fab dependency notice. Windows built-in Mass test prefix warnings. One shader preload wait of 2.57 ms in the first build.",
+    "Manual input, standalone shortcut clicks, Android and match play untested. Only the simulator deck has these room connections.",
+    "Epic 5.9 live editor, isolated simulator play from the same Windows saves as the packaged tests. Each guided tour automatically orders at the counter, follows the cart and returns home. Silent recording. Elapsed marks are approximate. Checked the full decode and each editor exit.",
+    "Both editor starts logged a TextureGraph serialization warning and the MCP data notice. Recording warnings are listed per clip. Both sources remained local."
+  ],
+  "capture": {
+    "Delta": {
+      "method": "Epic MCP, StartPIE, ListWorlds, StartViewportRecording, CaptureGameViewport, StopViewportRecording, StopPIE, ExitEditor",
+      "serverIdentityChecked": true,
+      "world": "PIE game viewport (UEDPIE_0_Entry)",
+      "camera": "Guided crew walk with HUD. Game viewport.",
+      "source": "Private copy of the original one-survivor Windows win. Silent.",
+      "original": ".runtime/crew-route/20261213T032420.110578Z/Delta/original.json",
+      "seedSHA256": "72cc9f3f59ea4bc4bad3fb2fab8b0e6012027ea3f9efca0f66deccd13e4e938f",
+      "file": ".runtime/route15/pieD/user/Saved/Recordings/Viewport_20261212-213626_729O2O4RO2K2ZPY1JQB8BGUDJ.mp4",
+      "sha256": "52a84bcb6f7a246fcc7bd0a2a9a9e582aa473d92aa78e6bcfd9c52a3c2433387",
+      "stream": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 688,
+        "duration": "191.473750",
+        "nb_frames": "4562"
+      },
+      "frames": 4562,
+      "droppedFrames": 0,
+      "warnings": [],
+      "stills": {
+        "airlock": {
+          "file": ".runtime/route15/pieD/airlock.png",
+          "sha256": "0565a134071fd170bedfdf821b79b13959285e32b4e31a042598069427316bd8",
+          "worldTime": 179.00677420943975,
+          "elapsed": 177.69
+        },
+        "counter": {
+          "file": ".runtime/route15/pieD/counter.png",
+          "sha256": "85334d74dbef92dd764565364e2cdfb91ee00b71220e137f76e46c4b9bf4f988",
+          "worldTime": 67.31360670924187,
+          "elapsed": 65.99
+        },
+        "delivery": {
+          "file": ".runtime/route15/pieD/delivery.png",
+          "sha256": "196645c4dd86cc122ae331245e6462e2082c7637c9d62582a09cc7f72b8c3b38",
+          "worldTime": 95.38354481011629,
+          "elapsed": 94.06
+        },
+        "descent": {
+          "file": ".runtime/route15/pieD/descent.png",
+          "sha256": "a389bd768ff093e09dd32e77bab992204dedaa922f5fb4988a625d8b926f2018",
+          "worldTime": 129.60790101066232,
+          "elapsed": 128.31
+        },
+        "home": {
+          "file": ".runtime/route15/pieD/home.png",
+          "sha256": "018e14b7a0db15814905c9b75327781d64620c8391c704bf7f887881744d4d74",
+          "worldTime": 191.68844600766897,
+          "elapsed": 190.44
+        },
+        "ramp": {
+          "file": ".runtime/route15/pieD/ramp.png",
+          "sha256": "022a7a726bf049ff4abba251007b88c7da7bd004e9d4db73cb87df20dc2820ce",
+          "worldTime": 49.68960740417242,
+          "elapsed": 48.39
+        },
+        "shuttle": {
+          "file": ".runtime/route15/pieD/shuttle.png",
+          "sha256": "32020d39a905f8bb9385ea360d7c3dbf32731d453a0a5cc2e527318d0d70cd73",
+          "worldTime": 22.72851400077343,
+          "elapsed": 21.41
+        },
+        "station": {
+          "file": ".runtime/route15/pieD/station.png",
+          "sha256": "2c96c2749a15ba18de55e14e54287b5f502923ed3b6ec38cc0c5f2181fd4e81e",
+          "worldTime": 1.5321932099759579,
+          "elapsed": 0.26
+        },
+        "work": {
+          "file": ".runtime/route15/pieD/work.png",
+          "sha256": "85bb69a5199be62daa80c280b71acc2e1314a9bb84b8acb530cfe0856d31db61",
+          "worldTime": 75.5454866066575,
+          "elapsed": 74.22
+        }
+      }
+    },
+    "Glacier": {
+      "method": "Epic MCP, StartPIE, ListWorlds, StartViewportRecording, CaptureGameViewport, StopViewportRecording, StopPIE, ExitEditor",
+      "serverIdentityChecked": true,
+      "world": "PIE game viewport (UEDPIE_0_Entry)",
+      "camera": "Guided crew walk with HUD. Game viewport.",
+      "source": "Private copy of the original one-survivor Windows win. Silent.",
+      "original": ".runtime/crew-route/20261213T032420.110578Z/Glacier/original.json",
+      "seedSHA256": "47f3d1e63d0cdc54a824b5371e6668bcd0f2bc73c637ba59ae5de4a82ce1aacb",
+      "file": ".runtime/route15/pieG/user/Saved/Recordings/Viewport_20261212-214024_4Y3HTS7J5C290L3FT1AJB7NO0.mp4",
+      "sha256": "6ea3f42e00a19f38738106e4c67b31c559d98a61e344ca8fd33dd157b3b83c35",
+      "stream": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 688,
+        "duration": "170.099958",
+        "nb_frames": "4052"
+      },
+      "frames": 4052,
+      "droppedFrames": 0,
+      "warnings": [],
+      "stills": {
+        "airlock": {
+          "file": ".runtime/route15/pieG/airlock.png",
+          "sha256": "4af5c70c19ba708967d43a46bbfb3971650523f63184f7e5398ea232f113ea3e",
+          "worldTime": 161.11278082802892,
+          "elapsed": 159.58
+        },
+        "counter": {
+          "file": ".runtime/route15/pieG/counter.png",
+          "sha256": "3563b1f6b7bfbf9644f3f4da6090f55978596fca4613a7f49b7557d86e81e115",
+          "worldTime": 56.89475601539016,
+          "elapsed": 55.36
+        },
+        "delivery": {
+          "file": ".runtime/route15/pieG/delivery.png",
+          "sha256": "32a3634f4d56443daad4d2934b940ad399c75c69a15706ff15e184c682a606b2",
+          "worldTime": 84.85693142563105,
+          "elapsed": 83.32
+        },
+        "descent": {
+          "file": ".runtime/route15/pieG/descent.png",
+          "sha256": "32193dff0fb68ecd498f09fa9421ee4ffd59cea7bf3ecda1d894b6c5141a0239",
+          "worldTime": 119.26972482353449,
+          "elapsed": 117.74
+        },
+        "home": {
+          "file": ".runtime/route15/pieG/home.png",
+          "sha256": "21539cfef8abb0e1b65e990718594ddcdc2c19282bde44d392d0b87ccd747a8d",
+          "worldTime": 170.57786833494902,
+          "elapsed": 169.06
+        },
+        "ramp": {
+          "file": ".runtime/route15/pieG/ramp.png",
+          "sha256": "8e8936ec4064bedeb380a2f7a55b28c416653e6a0a8eb8653cf4b1538abc65ad",
+          "worldTime": 38.97119561582804,
+          "elapsed": 37.45
+        },
+        "shuttle": {
+          "file": ".runtime/route15/pieG/shuttle.png",
+          "sha256": "ad0a04ea6c6a6cf056610d1f7afa0bd8244d12a85381c6e8bf402ad8db2737e0",
+          "worldTime": 19.263647109270096,
+          "elapsed": 17.7
+        },
+        "station": {
+          "file": ".runtime/route15/pieG/station.png",
+          "sha256": "4e23b7891db12f1e2b3d96908ae6d8128e19f5455889895a5826ce70714fa562",
+          "worldTime": 1.7358646020293236,
+          "elapsed": 0.22
+        },
+        "work": {
+          "file": ".runtime/route15/pieG/work.png",
+          "sha256": "d61e00e50e7db2709d444f320f4a99d472e4b90484cc693c734c68895fbc2523",
+          "worldTime": 64.91972752660513,
+          "elapsed": 63.39
+        }
+      }
+    }
+  },
+  "localWork": {
+    "publication": "Local only. No staging, commit, upload, push or cleanup. Preserve the 233 initial paths, including the 159 earlier ones.",
+    "paths": [
+      "Docs/History/aquila-unreal/20261213T032751Z.json",
+      "Docs/History/aquila-unreal/20261213T032751Z.md",
+      "Docs/Testing/native-shop-route.json",
+      "knowledge/architecture.md",
+      "native/Aquila/Source/Aquila/AquilaBoardingBay.cpp",
+      "native/Aquila/Source/Aquila/AquilaBoardingBay.h",
+      "native/Aquila/Source/Aquila/AquilaCarrierHangar.cpp",
+      "native/Aquila/Source/Aquila/AquilaHangarFlight.cpp",
+      "native/Aquila/Source/Aquila/AquilaRoutePlaytest.cpp",
+      "native/Aquila/Source/Aquila/AquilaShopAccess.cpp",
+      "native/Aquila/Source/Aquila/AquilaShopRoute.h",
+      "native/Aquila/Source/Aquila/AquilaShopWalk.cpp"
+    ],
+    "mixedPaths": [
+      "Docs/BACKLOG.md",
+      "Docs/DECISIONS.md",
+      "Docs/Handoffs/HANDOFF_2026-12-12_unreal.md",
+      "HANDOFF.md",
+      "LESSONS.md",
+      "knowledge/game-direction.md",
+      "native/Aquila/README.md",
+      "native/Aquila/Source/Aquila/AquilaFlightPawn.cpp",
+      "native/Aquila/Source/Aquila/AquilaFlightPawn.h",
+      "native/Aquila/Source/Aquila/AquilaMachineShop.cpp",
+      "native/Aquila/Source/Aquila/AquilaMachineShop.h",
+      "native/Aquila/Source/Aquila/AquilaShopPlaytest.cpp",
+      "native/Aquila/Source/Aquila/AquilaShopView.cpp",
+      "reports/aquila-unreal/build_page.py",
+      "reports/aquila-unreal/site/index.html",
+      "scripts/ship-art-review/machine_shop.py",
+      "scripts/ship-art-review/next_duel.py",
+      "scripts/tests/test_machine_shop.py"
+    ],
+    "mixedBase": ".runtime/route15/before/",
+    "priorWork": "Docs/Testing/native-machine-shop.json",
+    "reportChecks": {
+      "browser": "Paseo snapshot, round 15 with no pending request. Open timed out but the tab existed on the next check.",
+      "latestRead": "reports/aquila-unreal/inbox/20261213T023326Z.json",
+      "httpMediaHashesMatched": 12,
+      "http200": [
+        8984,
+        8953,
+        8776
+      ],
+      "unanswered": 0,
+      "history": 14
+    },
+    "inventory": {
+      "temporaryByGroup": {
+        "pieD": 10,
+        "pieG": 10,
+        "quick": 20,
+        "report": 12,
+        "walk1": 20,
+        "walk2": 20,
+        "walk3": 20
+      },
+      "summary": {
+        "paths": 576,
+        "distinctContents": 296,
+        "distinctFiles": 466,
+        "bytesCountingHardLinksOnce": 723306116,
+        "unclassified": 0,
+        "temporary": 541,
+        "keep": 35
+      }
+    },
+    "limits": "Only automated simulator runs. Verified shortcut targets and offline seeding of earlier saves. No manual shortcut or control test. No actual shuttle flight. Startup check flags the unrelated missing concept generator download linked from the hull guide."
+  }
+}

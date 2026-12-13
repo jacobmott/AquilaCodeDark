@@ -72,7 +72,8 @@ def encode_view(run, view, count, poster_frame=26):
     clip = run / f"{view}.mp4"
     run_log(["ffmpeg", "-y", "-v", "error", "-framerate", "24", "-i", run/"frames"/f"{view}-%03d.png",
              "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-pix_fmt", "yuv420p",
-             "-movflags", "+faststart", clip], run / f"encode-{view}.log")
+             "-movflags", "+faststart", clip], run / f"encode-{view}.log",
+            review=f"Carrier flight review, {view} camera")
     raw = subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(clip)])
     stream = json.loads(raw)["streams"][0]
     if (stream["width"], stream["height"], stream["avg_frame_rate"], int(stream["nb_frames"])) != (1280, 720, "24/1", count):

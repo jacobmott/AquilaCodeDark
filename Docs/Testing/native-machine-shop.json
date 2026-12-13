@@ -1,0 +1,641 @@
+{
+  "round": 13,
+  "dateLocal": "2026-12-12",
+  "verifiedUTC": "2026-12-13T03:02:04+00:00",
+  "approval": {
+    "inbox": "reports/aquila-unreal/inbox/20261213T023326Z.json",
+    "question": "aquila-unreal-r12-shop",
+    "value": "prototype"
+  },
+  "scope": "Windows moving simulator. Full-size shop, protected gallery and a pair of berths on each carrier. Other jobs, match inventory, final costs and joining the boarding maps remain open.",
+  "engine": {
+    "installation": "Epic Launcher",
+    "version": "5.9.0",
+    "changelist": 61469031
+  },
+  "package": {
+    "game": ".runtime/shop13/final/Windows/Aquila.exe",
+    "binarySHA256": "164f7d075b81974622bc2d66bb88640194c495b0ea2f7984854070e93db18336",
+    "cookLog": ".runtime/shop13/final.log",
+    "cookWarnings": 0,
+    "cookErrors": 0,
+    "matchingSource": true,
+    "primaryEditorBuilt": true,
+    "originalContentUnchanged": 1453,
+    "preparedInIsolatedBuild": [
+      "native/Aquila/Content/Foundation/BoardingReview/Delta/SM_DeltaReview/Materials/M_Delta_017.uasset",
+      "native/Aquila/Content/Foundation/BoardingReview/Glacier/SM_GlacierReview/Materials/M_Glacier_012.uasset",
+      "native/Aquila/Content/Foundation/CarrierRig/Delta/DeltaFracture/Materials/Freshly_torn_alloy.uasset",
+      "native/Aquila/Content/Foundation/CarrierRig/Delta/DeltaStudy/Materials/Ivory_casing.uasset",
+      "native/Aquila/Content/Foundation/CarrierRig/Glacier/GlacierFracture/Materials/Freshly_torn_alloy.uasset",
+      "native/Aquila/Content/Foundation/CarrierRig/Glacier/GlacierStudy/Materials/Silver_armor.uasset",
+      "native/Aquila/Content/Foundation/M_ImpactVolume.uasset"
+    ]
+  },
+  "checks": {
+    "python": 41,
+    "combat": 31,
+    "editorIndex": ".runtime/shop13/tests2/index.json",
+    "shopWindows": 4,
+    "launchers": [
+      ".runtime/shop13/Delta.cmd",
+      ".runtime/shop13/Glacier.cmd"
+    ],
+    "ordinaryWindows": 12
+  },
+  "journals": {
+    "bothUnchanged": true,
+    "revision": 151681,
+    "parent": 151680,
+    "helm": "Hold",
+    "phase": "defeat",
+    "desktopUnchanged": true
+  },
+  "design": "One part set per carrier across three duels. First vacancy assigned on order. Assembly, an opening freight gate, a 64 m transfer and delivery take 26 simulation seconds. Full-size fighter bounds checked against the 44 m door. Periodic checkpoint plus save on exit. No new fighter in the roster until delivery.",
+  "procedure": "Vary first opponent fittings only. Recover actual survivors. Order once, reject a repeat, save at two seconds and stop. Reopen from the menu in a new process. Reject a second charge and early launch. Walk automatically into the hangar. Check both sorties in duel two and parts in duel three. Replay resets both supplies.",
+  "capture": {
+    "Delta": {
+      "method": "Epic MCP, StartPIE, ListWorlds, StartViewportRecording, CaptureGameViewport, StopViewportRecording, StopPIE, ExitEditor",
+      "serverIdentityChecked": true,
+      "world": "PIE game viewport (UEDPIE_0_Entry)",
+      "camera": "Game viewport, automatic cart camera. No diagnostic mode. HUD and native recording border visible.",
+      "source": "Private copy of the initial two-second Windows job save. Silent.",
+      "original": ".runtime/machine-shop/20261213T024918.238316Z/Delta/first/Delta.json",
+      "jobSHA256": "5677f0978cbac482dfc89e1bc330af776a70a5c7765abde35d6d31adb181467b",
+      "file": ".runtime/shop13/pieD/user/Saved/Recordings/Viewport_20261212-205356_0HOOXDOWG0YC1EFU9PKQ180DC.mp4",
+      "sha256": "4178888bf0e289baa7205046b289372a1b201b2862a024f00894d25e87933b15",
+      "stream": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 688,
+        "duration": "26.024500",
+        "nb_frames": "603"
+      },
+      "frames": 603,
+      "droppedFrames": 0,
+      "warnings": [],
+      "stills": {
+        "sections": {
+          "file": ".runtime/shop13/pieD/sections.png",
+          "sha256": "25a867452484b2c1092ceaa2a8c960678efc83da414bef8ce502c5b6d34c82a2",
+          "worldTime": 1.742835607379675
+        },
+        "sweep": {
+          "file": ".runtime/shop13/pieD/sweep.png",
+          "sha256": "afe20a42750a5c8880000dbde530e5fe7a1384b24d58acdc439b1a9ab1b7e07a",
+          "worldTime": 6.467742305248976
+        },
+        "door": {
+          "file": ".runtime/shop13/pieD/door.png",
+          "sha256": "dcb953a2e9fb2cee1eef575a74c8413860a224ec95618fd31e3ebf4dc79f85d1",
+          "worldTime": 10.285259403288364
+        },
+        "moving": {
+          "file": ".runtime/shop13/pieD/moving.png",
+          "sha256": "bd123b4cad41708d355404868f0adf264607c97773b469c1434c94342308e00f",
+          "worldTime": 15.994244694709778
+        },
+        "dock": {
+          "file": ".runtime/shop13/pieD/dock.png",
+          "sha256": "92ac2213222c299829cd667196e640c260063dcf7f81b434a8ec4a64ca6c374e",
+          "worldTime": 21.036454293876886
+        },
+        "ready": {
+          "file": ".runtime/shop13/pieD/ready.png",
+          "sha256": "8f4b366bf4f2bcee33c863d900b7f0b4a2828b2cd93115b4be989d213aa060b3",
+          "worldTime": 25.68355828896165
+        }
+      }
+    },
+    "Glacier": {
+      "method": "Epic MCP, StartPIE, ListWorlds, StartViewportRecording, CaptureGameViewport, StopViewportRecording, StopPIE, ExitEditor",
+      "serverIdentityChecked": true,
+      "world": "PIE game viewport (UEDPIE_0_Entry)",
+      "camera": "Game viewport, automatic cart camera. No diagnostic mode. HUD and native recording border visible.",
+      "source": "Private copy of the initial two-second Windows job save. Silent.",
+      "original": ".runtime/machine-shop/20261213T024918.238316Z/Glacier/first/Glacier.json",
+      "jobSHA256": "a91f1f2beae2dd1c3d1ba4b3980be34d7e6d0d4d7924082b1a5b4cc180d86941",
+      "file": ".runtime/shop13/pieG/user/Saved/Recordings/Viewport_20261212-205511_1YD3WED1Y4KHGTKHOAK8GO19C.mp4",
+      "sha256": "c9886b5a71e0e0dfd330f3a9d26059e521d05ac81e36eec11dd1535f337ce5cb",
+      "stream": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 688,
+        "duration": "25.849333",
+        "nb_frames": "604"
+      },
+      "frames": 604,
+      "droppedFrames": 0,
+      "warnings": [],
+      "stills": {
+        "sections": {
+          "file": ".runtime/shop13/pieG/sections.png",
+          "sha256": "37b338916f7462e72cb2be073d5194b60a2d8351b7cb5184c453d986bea843ca",
+          "worldTime": 1.7095544077455997
+        },
+        "sweep": {
+          "file": ".runtime/shop13/pieG/sweep.png",
+          "sha256": "aa31c970a08d390dc0e7bbad28c800bbb9df6fdc7315444c896eb6ca9965d1f4",
+          "worldTime": 6.414953202009201
+        },
+        "door": {
+          "file": ".runtime/shop13/pieG/door.png",
+          "sha256": "2acb7fd3892505e57b250a11509b2e87280520e9ecd3df7f3f76a404cb255ef7",
+          "worldTime": 10.220867712050676
+        },
+        "moving": {
+          "file": ".runtime/shop13/pieG/moving.png",
+          "sha256": "4b823e590616c5e978888b24242665eb9c9c95a5f988b9dd4915ae80786bd04f",
+          "worldTime": 15.931311909109354
+        },
+        "dock": {
+          "file": ".runtime/shop13/pieG/dock.png",
+          "sha256": "c4358a47d0e3178807d2ce4bbedc323eb722fb5ca00fc3873d8aed40aa9774c1",
+          "worldTime": 20.945472303777933
+        },
+        "ready": {
+          "file": ".runtime/shop13/pieG/ready.png",
+          "sha256": "4bf1f589e328a5d1d4a6d60ea063b0880b3c31b8a042720e1952b2def9a734e5",
+          "worldTime": 25.530988603830338
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "carrier": "Delta Tree",
+      "job": {
+        "nextDuel": 2,
+        "carrier": "Delta Tree",
+        "capacity": 2,
+        "duel": 2,
+        "partsMask": 2,
+        "shop": true,
+        "jobBerth": 2,
+        "elapsedMs": 2000,
+        "berths": [
+          {
+            "berth": 1,
+            "empty": false,
+            "hull": 20,
+            "shield": 12,
+            "rounds": 1,
+            "guided": 0
+          },
+          {
+            "berth": 2,
+            "empty": true
+          }
+        ]
+      },
+      "fixture": "Delta against five, bare opponent with no reserve plates or recharger.",
+      "processes": [
+        {
+          "directory": ".runtime/machine-shop/20261213T025640.354035Z/Delta/first",
+          "pid": 52960,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "carrier": "Delta Tree",
+          "reopened": false,
+          "berth": 2,
+          "events": [
+            "Shop clearances | Delta Tree | envelope 38.00 x 35.63 x 12.25 m | fits=1 | berth=2",
+            "Shop order | Delta Tree | duel=2 berth=2 parts=2"
+          ],
+          "save": "Delta.json",
+          "saveSHA256": "5677f0978cbac482dfc89e1bc330af776a70a5c7765abde35d6d31adb181467b",
+          "images": {
+            "assembly.png": "4b28f1a28f0e2bfbd00cc5a864eb7d68c418dfd8e2c8c0f541ca98439f2ac321",
+            "empty.png": "0867f7be0258e2578968b8d971c96aafbfdbf289b5966d4d3785f2131b76ef47",
+            "winner.png": "bd8008ea943217ece5b3297cccb8b2331a743c0d20e91a8df844fd5dc68d39c5"
+          }
+        },
+        {
+          "directory": ".runtime/machine-shop/20261213T025640.354035Z/Delta/reopen",
+          "pid": 55096,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "carrier": "Delta Tree",
+          "reopened": true,
+          "berth": 2,
+          "events": [
+            "Shop clearances | Delta Tree | envelope 38.00 x 35.63 x 12.25 m | fits=1 | berth=2",
+            "Shop delivered | Delta Tree | berth=2 aboard=3",
+            "Shop resumed | time 2.000 berth 2 parts 2",
+            "Shop walk | distance 59.94 x 42.94 y -31.00 z 8.92",
+            "Shop second | sorties 2 replacement 1",
+            "Shop third | winner Glacier Tongue parts 2"
+          ],
+          "save": "Glacier.json",
+          "saveSHA256": "8b39424b55b3dde82bc1e87b42fb54acff80c8c105ca7361afbcf8f0da1a56dd",
+          "images": {
+            "crossed.png": "ce770c7c8797997d51ccb0e8e374f3a699aded50d7bd80bc4feb2aaad319e6b3",
+            "delivered.png": "5cc351261712e1a15813c494c717502843134d87b5ecdde24f7bb607d3d2b4b2",
+            "gallery.png": "b4d6afb94583a7f7f38950152ff5ea56619c07c353e49ca84f24d42bcdd51edf",
+            "reopened.png": "74f0851a993b97757294a27d338fa488f3d7ec4f322505c2166a7fd764472fe0",
+            "second.png": "a30738ff40a9ceb1877a97b8790a449717095798d4630a0e2151687bfe10c72c",
+            "third.png": "107470846a3f59eee2f319f3dff8e705d7db007126c8cecdb41a5c60332eed2d",
+            "transfer.png": "2d90ea1f7823df2fbb11d7c07e4f8292c82225ce9fb09186cc9be3ecc1a006d7"
+          }
+        }
+      ],
+      "thirdStart": {
+        "nextDuel": 2,
+        "carrier": "Glacier Tongue",
+        "capacity": 2,
+        "duel": 3,
+        "partsMask": 2,
+        "shop": false,
+        "jobBerth": 0,
+        "elapsedMs": 0,
+        "berths": [
+          {
+            "berth": 1,
+            "empty": false,
+            "hull": 20,
+            "shield": 12,
+            "rounds": 120,
+            "guided": 3
+          },
+          {
+            "berth": 2,
+            "empty": false,
+            "hull": 20,
+            "shield": 12,
+            "rounds": 120,
+            "guided": 4
+          }
+        ]
+      }
+    },
+    {
+      "carrier": "Glacier Tongue",
+      "job": {
+        "nextDuel": 2,
+        "carrier": "Glacier Tongue",
+        "capacity": 2,
+        "duel": 2,
+        "partsMask": 1,
+        "shop": true,
+        "jobBerth": 1,
+        "elapsedMs": 2000,
+        "berths": [
+          {
+            "berth": 1,
+            "empty": true
+          },
+          {
+            "berth": 2,
+            "empty": false,
+            "hull": 7.1149999999999896,
+            "shield": 12,
+            "rounds": 0,
+            "guided": 0
+          }
+        ]
+      },
+      "fixture": "Glacier against eight.",
+      "processes": [
+        {
+          "directory": ".runtime/machine-shop/20261213T025640.354035Z/Glacier/first",
+          "pid": 27940,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "carrier": "Glacier Tongue",
+          "reopened": false,
+          "berth": 1,
+          "events": [
+            "Shop clearances | Glacier Tongue | envelope 41.00 x 22.23 x 9.88 m | fits=1 | berth=1",
+            "Shop order | Glacier Tongue | duel=2 berth=1 parts=1"
+          ],
+          "save": "Glacier.json",
+          "saveSHA256": "a91f1f2beae2dd1c3d1ba4b3980be34d7e6d0d4d7924082b1a5b4cc180d86941",
+          "images": {
+            "assembly.png": "b81d191f2ffe2f9d3192a9768fb7fb81b14cf1b156a87c31e8daf221741a634e",
+            "empty.png": "c6e08c8e04271f81961679a0187e26a8605c7570109b53e62a75553102236725",
+            "winner.png": "2273d4da5bb10c7397d2d1678d1d4596ddef2453f8f0dedec33d0b9297a8350f"
+          }
+        },
+        {
+          "directory": ".runtime/machine-shop/20261213T025640.354035Z/Glacier/reopen",
+          "pid": 56080,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "carrier": "Glacier Tongue",
+          "reopened": true,
+          "berth": 1,
+          "events": [
+            "Shop clearances | Glacier Tongue | envelope 41.00 x 22.23 x 9.88 m | fits=1 | berth=1",
+            "Shop delivered | Glacier Tongue | berth=1 aboard=3",
+            "Shop resumed | time 2.000 berth 1 parts 1",
+            "Shop walk | distance 59.94 x 42.94 y -31.00 z 8.92",
+            "Shop second | sorties 2 replacement 1",
+            "Shop third | winner Glacier Tongue parts 1"
+          ],
+          "save": "Glacier.json",
+          "saveSHA256": "0d856fa8835622cd9bfb85359ef7e940955140d02db33178045a08429e8c2a55",
+          "images": {
+            "crossed.png": "b66b467492bdf41b96be601b9c77d322be52deaa8f70957a7f67d7082d374341",
+            "delivered.png": "7c89f8f19d999d84c7efbe7d2ce9507e1cacf61f6fabe856b421025a47241b24",
+            "gallery.png": "90bc21004c6e16e44516f5a4f3c1f915f145d2f25b7a8ebdce35d2a8524404af",
+            "reopened.png": "45d98e909dfdd218e6b19a27dc81957d78c208e226474aac705644933100dc41",
+            "second.png": "a30738ff40a9ceb1877a97b8790a449717095798d4630a0e2151687bfe10c72c",
+            "third.png": "107470846a3f59eee2f319f3dff8e705d7db007126c8cecdb41a5c60332eed2d",
+            "transfer.png": "a2c474d62dd225ce8e34906df353a766e7c98caea445547d9b896eb87104250d"
+          }
+        }
+      ],
+      "thirdStart": {
+        "nextDuel": 2,
+        "carrier": "Glacier Tongue",
+        "capacity": 2,
+        "duel": 3,
+        "partsMask": 1,
+        "shop": false,
+        "jobBerth": 0,
+        "elapsedMs": 0,
+        "berths": [
+          {
+            "berth": 1,
+            "empty": false,
+            "hull": 20,
+            "shield": 12,
+            "rounds": 120,
+            "guided": 3
+          },
+          {
+            "berth": 2,
+            "empty": false,
+            "hull": 20,
+            "shield": 12,
+            "rounds": 120,
+            "guided": 4
+          }
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "The first Windows pass caught a clipped roster count and a support blocking the gallery. Moved the gantry overhead, opened the railing, improved the follow camera, added saddles and resized the panel. The final shop runs used the revised build.",
+    "Both editor recordings used copies of the first pass Windows mid-job saves. Final packaged runs earned identical mid-job files. Video shows the cart view. Packaged stills cover the walk and later fights.",
+    "An early MCP discovery call met an editor startup task. Waited and verified both live tool catalogs and process identities. Both captures decoded without errors. No dropped frames.",
+    "Initial C++ compile errors fixed before running Windows checks. Epic Fab build dependency notice, editor TextureGraph warning and MCP privacy notice. Network timeout in one earlier run, expected rejected-save tests in the final editor set. Windows built-in Mass test prefix warnings.",
+    "Only automated gameplay actions and autonomous movement. No injected input. No manual clicks, keyboard play or manual launcher test. No Android, balance or performance claim. Original simulator saves and match journals left alone. Local only."
+  ],
+  "ordinary": [
+    {
+      "directory": ".runtime/next-duel/20261213T025815.663006Z/Delta0/first",
+      "pid": 51112,
+      "exitCode": 0,
+      "reason": "ok",
+      "errors": 0,
+      "warnings": 3,
+      "reopened": false,
+      "survivors": 0,
+      "saveSHA256": "385f302fd485e094721b9d188b694859015e01d52a2b60659986634ad29f105f",
+      "events": [
+        "Winner Delta | time 64.00 | hull 78.006 | mask 0 | launches 2 | landings 0",
+        "Second duel | time 36.33 | saved 0 | flown 0 | opponent 2"
+      ]
+    },
+    {
+      "directory": ".runtime/next-duel/20261213T025815.663006Z/Delta0/reopen",
+      "pid": 36368,
+      "exitCode": 0,
+      "reason": "ok",
+      "errors": 0,
+      "warnings": 3,
+      "reopened": true,
+      "survivors": 0,
+      "saveSHA256": "385f302fd485e094721b9d188b694859015e01d52a2b60659986634ad29f105f",
+      "events": [
+        "Second duel | time 36.33 | saved 0 | flown 0 | opponent 2"
+      ]
+    },
+    {
+      "directory": ".runtime/next-duel/20261213T025815.663006Z/Delta1/first",
+      "pid": 35324,
+      "exitCode": 0,
+      "reason": "ok",
+      "errors": 0,
+      "warnings": 3,
+      "reopened": false,
+      "survivors": 1,
+      "saveSHA256": "ff79ca3d3276963b5eb2fac03e4fb636af44f6fd5141f5e7d0d85e5445786c87",
+      "events": [
+        "Winner Delta | time 122.67 | hull 26.399 | mask 1 | launches 2 | landings 1",
+        "Second duel | time 36.33 | saved 1 | flown 1 | opponent 2"
+      ]
+    },
+    {
+      "directory": ".runtime/next-duel/20261213T025815.663006Z/Delta1/reopen",
+      "pid": 20788,
+      "exitCode": 0,
+      "reason": "ok",
+      "errors": 0,
+      "warnings": 3,
+      "reopened": true,
+      "survivors": 1,
+      "saveSHA256": "ff79ca3d3276963b5eb2fac03e4fb636af44f6fd5141f5e7d0d85e5445786c87",
+      "events": [
+        "Second duel | time 36.33 | saved 1 | flown 1 | opponent 2"
+      ]
+    },
+    {
+      "directory": ".runtime/next-duel/20261213T025815.663006Z/Delta2/first",
+      "pid": 53676,
+      "exitCode": 0,
+      "reason": "ok",
+      "errors": 0,
+      "warnings": 3,
+      "reopened": false,
+      "survivors": 2,
+      "saveSHA256": "441b4cbc13a610472d0741ebae634125bfb6073ff35896db8537695b0db2aff5",
+      "events": [
+        "Winner Delta | time 76.67 | hull 81.429 | mask 3 | launches 2 | landings 2",
+        "Second duel | time 36.33 | saved 3 | flown 3 | opponent 2"
+      ]
+    },
+    {
+      "directory": ".runtime/next-duel/20261213T025815.663006Z/Delta2/reopen",
+      "pid": 54448,
+      "exitCode": 0,
+      "reason": "ok",
+      "errors": 0,
+      "warnings": 3,
+      "reopened": true,
+      "survivors": 2,
+      "saveSHA256": "441b4cbc13a610472d0741ebae634125bfb6073ff35896db8537695b0db2aff5",
+      "events": [
+        "Second duel | time 36.33 | saved 3 | flown 3 | opponent 2"
+      ]
+    },
+    {
+      "directory": ".runtime/next-duel/20261213T025815.663006Z/Glacier0/first",
+      "pid": 29128,
+      "exitCode": 0,
+      "reason": "ok",
+      "errors": 0,
+      "warnings": 3,
+      "reopened": false,
+      "survivors": 0,
+      "saveSHA256": "01bc4d5a14370525b4bcf972b1f9acff0b48a72c8f55fd94378103eb87486a83",
+      "events": [
+        "Winner Glacier | time 155.67 | hull 50.576 | mask 0 | launches 2 | landings 0",
+        "Second duel | time 36.33 | saved 0 | flown 0 | opponent 2"
+      ]
+    },
+    {
+      "directory": ".runtime/next-duel/20261213T025815.663006Z/Glacier0/reopen",
+      "pid": 32192,
+      "exitCode": 0,
+      "reason": "ok",
+      "errors": 0,
+      "warnings": 3,
+      "reopened": true,
+      "survivors": 0,
+      "saveSHA256": "01bc4d5a14370525b4bcf972b1f9acff0b48a72c8f55fd94378103eb87486a83",
+      "events": [
+        "Second duel | time 36.33 | saved 0 | flown 0 | opponent 2"
+      ]
+    },
+    {
+      "directory": ".runtime/next-duel/20261213T025815.663006Z/Glacier1/first",
+      "pid": 44936,
+      "exitCode": 0,
+      "reason": "ok",
+      "errors": 0,
+      "warnings": 3,
+      "reopened": false,
+      "survivors": 1,
+      "saveSHA256": "203228180d82605e9143fd951f22df1a333cee13f019216543e991888e750ac9",
+      "events": [
+        "Winner Glacier | time 157.33 | hull 81.983 | mask 2 | launches 2 | landings 1",
+        "Second duel | time 36.33 | saved 2 | flown 2 | opponent 2"
+      ]
+    },
+    {
+      "directory": ".runtime/next-duel/20261213T025815.663006Z/Glacier1/reopen",
+      "pid": 53448,
+      "exitCode": 0,
+      "reason": "ok",
+      "errors": 0,
+      "warnings": 3,
+      "reopened": true,
+      "survivors": 1,
+      "saveSHA256": "203228180d82605e9143fd951f22df1a333cee13f019216543e991888e750ac9",
+      "events": [
+        "Second duel | time 36.33 | saved 2 | flown 2 | opponent 2"
+      ]
+    },
+    {
+      "directory": ".runtime/next-duel/20261213T025815.663006Z/Glacier2/first",
+      "pid": 46288,
+      "exitCode": 0,
+      "reason": "ok",
+      "errors": 0,
+      "warnings": 3,
+      "reopened": false,
+      "survivors": 2,
+      "saveSHA256": "7a6a14e578fbb8f3a426775fdbacaf95af9514013d6579cd26f8532e4b2078a2",
+      "events": [
+        "Winner Glacier | time 163.00 | hull 75.426 | mask 3 | launches 3 | landings 3",
+        "Second duel | time 36.33 | saved 3 | flown 3 | opponent 2"
+      ]
+    },
+    {
+      "directory": ".runtime/next-duel/20261213T025815.663006Z/Glacier2/reopen",
+      "pid": 29672,
+      "exitCode": 0,
+      "reason": "ok",
+      "errors": 0,
+      "warnings": 3,
+      "reopened": true,
+      "survivors": 2,
+      "saveSHA256": "7a6a14e578fbb8f3a426775fdbacaf95af9514013d6579cd26f8532e4b2078a2",
+      "events": [
+        "Second duel | time 36.33 | saved 3 | flown 3 | opponent 2"
+      ]
+    }
+  ],
+  "localWork": {
+    "publication": "Local only. No staging, commit, upload, push or cleanup. Preserve the 220 initial paths, including the 159 earlier ones.",
+    "paths": [
+      "Docs/History/aquila-unreal/20261213T025228Z.json",
+      "Docs/History/aquila-unreal/20261213T025228Z.md",
+      "Docs/Testing/native-machine-shop.json",
+      "native/Aquila/Source/Aquila/AquilaDuelBridge.cpp",
+      "native/Aquila/Source/Aquila/AquilaMachineShop.cpp",
+      "native/Aquila/Source/Aquila/AquilaMachineShop.h",
+      "native/Aquila/Source/Aquila/AquilaShopPlaytest.cpp",
+      "native/Aquila/Source/Aquila/AquilaShopTests.cpp",
+      "native/Aquila/Source/Aquila/AquilaShopView.cpp",
+      "scripts/ship-art-review/machine_shop.py",
+      "scripts/tests/test_machine_shop.py"
+    ],
+    "mixedPaths": [
+      "Docs/BACKLOG.md",
+      "Docs/DECISIONS.md",
+      "Docs/Handoffs/HANDOFF_2026-12-12_unreal.md",
+      "HANDOFF.md",
+      "LESSONS.md",
+      "knowledge/game-direction.md",
+      "native/Aquila/README.md",
+      "native/Aquila/Source/Aquila/AquilaDuelWing.cpp",
+      "native/Aquila/Source/Aquila/AquilaDuelWing.h",
+      "native/Aquila/Source/Aquila/AquilaFlightPawn.cpp",
+      "native/Aquila/Source/Aquila/AquilaFlightPawn.h",
+      "native/Aquila/Source/Aquila/AquilaGameMode.cpp",
+      "native/Aquila/Source/Aquila/AquilaGameMode.h",
+      "native/Aquila/Source/Aquila/AquilaHangarView.cpp",
+      "native/Aquila/Source/Aquila/AquilaSimulatorUI.cpp",
+      "reports/aquila-unreal/build_page.py",
+      "reports/aquila-unreal/site/index.html",
+      "scripts/ship-art-review/next_duel.py"
+    ],
+    "mixedBase": ".runtime/shop13/before/",
+    "priorWork": "Docs/Testing/native-next-duel.json",
+    "reportChecks": {
+      "Paseo": 13,
+      "latestRead": "reports/aquila-unreal/inbox/20261213T023326Z.json",
+      "httpMediaHashesMatched": 12,
+      "http200": [
+        8984,
+        8953,
+        8776
+      ],
+      "unanswered": 0,
+      "hostRetry": true
+    },
+    "inventory": {
+      "temporaryByGroup": {
+        "final": 20,
+        "initial": 20,
+        "ordinary": 62,
+        "report": 13,
+        "review": 14
+      },
+      "summary": {
+        "paths": 464,
+        "distinctContents": 205,
+        "distinctFiles": 354,
+        "bytesCountingHardLinksOnce": 392721253,
+        "unclassified": 0,
+        "temporary": 429,
+        "keep": 35
+      },
+      "unreferencedReportCopy": "The initial Delta second-duel view matched the Glacier view. Both copies stay tracked, one displayed."
+    },
+    "limits": "Only automated simulator runs. Verified shortcut targets and offline seeding of earlier saves. Manual launchers, controls and full interior connections untested. Startup check flags the unrelated missing concept generator download linked from the hull guide."
+  }
+}

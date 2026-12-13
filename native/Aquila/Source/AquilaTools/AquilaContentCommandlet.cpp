@@ -1,6 +1,7 @@
 #include "AquilaContentCommandlet.h"
 #include "AquilaShipMaterials.h"
 #include "AquilaTurretMeshes.h"
+#include "AquilaHullLayout.h"
 #include "Engine/StaticMesh.h"
 #include "Materials/Material.h"
 #include "Materials/MaterialExpressionVectorParameter.h"
@@ -30,18 +31,30 @@
 
 namespace
 {
-bool PrepareHullChipMaterials()
+bool PrepareCarrierInstanceMaterials()
 {
-    for (const TCHAR* Ship : {TEXT("Delta"), TEXT("Glacier")})
+    for (bool Glacier : {false,true})
     {
-        const FString Path=FString::Printf(TEXT("/Game/Foundation/CarrierRig/%s/%sFracture/StaticMeshes/ChipA0"),Ship,Ship);
-        if (!FPackageName::DoesPackageExist(Path)) continue; // The legacy ships have no fracture kit.
-        const UStaticMesh* Chip=LoadObject<UStaticMesh>(nullptr,*(Path+TEXT(".ChipA0")));
-        if (!Chip) return false;
-        for (const FStaticMaterial& Slot : Chip->GetStaticMaterials())
+        const TCHAR* Ship=Glacier ? TEXT("Glacier") : TEXT("Delta");
+        TArray<UMaterialInterface*> Finishes;
+        // The spare armor panels are instanced only after the first plate wears through.
+        const FString HullPath=AquilaHulls::ReviewedPath(Glacier);
+        if (FPackageName::DoesPackageExist(FPackageName::ObjectPathToPackageName(HullPath)))
         {
-            // Each imported material instance needs the usage flag.
-            UMaterialInterface* Material=Slot.MaterialInterface.Get();
+            const auto* Hull=LoadObject<UStaticMesh>(nullptr,*HullPath);
+            if (!Hull) return false;
+            const int32 Slot=Hull->GetMaterialIndex(TEXT("Armor"));
+            if (Slot!=INDEX_NONE) Finishes.Add(Hull->GetMaterial(Slot));
+        }
+        const FString Path=FString::Printf(TEXT("/Game/Foundation/CarrierRig/%s/%sFracture/StaticMeshes/ChipA0"),Ship,Ship);
+        if (FPackageName::DoesPackageExist(Path))
+        {
+            const UStaticMesh* Chip=LoadObject<UStaticMesh>(nullptr,*(Path+TEXT(".ChipA0")));
+            if (!Chip) return false;
+            for (const auto& Slot : Chip->GetStaticMaterials()) Finishes.AddUnique(Slot.MaterialInterface.Get());
+        }
+        for (UMaterialInterface* Material : Finishes)
+        {
             if (!Material) return false;
             if (Material->GetUsageByFlag(MATUSAGE_InstancedStaticMeshes)) continue;
             Material->SetMaterialUsage(MATUSAGE_InstancedStaticMeshes);
@@ -52,7 +65,7 @@ bool PrepareHullChipMaterials()
             Args.TopLevelFlags=RF_Public|RF_Standalone;
             const FString Filename=FPackageName::LongPackageNameToFilename(Package->GetName(),TEXT(".uasset"));
             if (!UPackage::SavePackage(Package,Material,*Filename,Args)) return false;
-            UE_LOG(LogTemp,Display,TEXT("Prepared instanced hull fragment finish: %s"),*Material->GetPathName());
+            UE_LOG(LogTemp,Display,TEXT("Prepared instanced carrier finish: %s"),*Material->GetPathName());
         }
     }
     return true;
@@ -261,7 +274,7 @@ int32 UAquilaContentCommandlet::Main(const FString& Params)
     const bool bBurstOnly=FParse::Param(*Params,TEXT("BurstMaterialOnly"));
     const bool bSelective=bEnergyOnly || bImpactOnly || bDamageOnly || bShieldOnly || bEngineOnly || bBurstOnly;
     const bool bCombatOnly=bSelective || FParse::Param(*Params,TEXT("CombatMaterialsOnly"));
-    if ((!bSelective || bImpactOnly) && !PrepareHullChipMaterials()) return 1;
+    if ((!bSelective || bImpactOnly) && !PrepareCarrierInstanceMaterials()) return 1;
     FString Library = FPlatformMisc::GetEnvironmentVariable(TEXT("AQUILA_SHIP_FINISHES"));
     if (Library.IsEmpty())
         Library = FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("../../../asset-pipeline/Assets/AssetPipelineLab/Aquila_Research_Battleships/R003"));

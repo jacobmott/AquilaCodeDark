@@ -1,6 +1,16 @@
 # Application architecture
 
+## Shared shop parts
+
+The Windows simulator stores vacancies for the winning carrier only. The parts mask follows the duel series even if the winner changes. Each side owns its bit. The third simulator save format adds a sorted list of vacant turret slot numbers and a separate order target. Previous simulator wins contain only fighter data. Read those without inventing slot losses. Campaign journals use a separate format and directory.
+
+Save slot numbers instead of transient inventory indices. Capturing the win includes empty slots and full game losses. Partial wear stays local to the encounter. A pending order has exactly one target. Spending happens with the order. The final save clears only its selected vacancy. A failed save cannot grant a replacement. Reopen and live delivery derive the next roster from the same carrier defaults and remaining vacancies. [Trial evidence](../Docs/Testing/native-shared-parts.json) · [Gameplay](../native/Aquila/README.md#one-set-of-parts-for-two-jobs).
+
 ## Carrier crew walking
+
+In the [Windows shop walk](../native/Aquila/README.md#crew-route-to-the-machine-shop), the simulator loads a boarding bay with the ship’s existing hull, deck liner, airlock and station. Shop coordinates turn 180 degrees relative to the flight deck. Keep the metre-to-centimetre conversion at the actor transforms. The main shop has a narrower footprint than the two-berth end. Test both against the actual station profile including ribs. Only the shop layout shifts one stored craft. The separate shuttle survey keeps its original stands.
+
+The possessed character walks up an 8 m rise, through the gallery entrance and beside the cart. Its capsule stays on the floor through the return. Progress stays in the winning wing save. The walker’s position is temporary. Quick gallery access and crew route entry are separate choices. [Route checks](../Docs/Testing/native-shop-route.json).
 
 On either survey carrier, the character follows an assigned route on foot. The normal deck exit and the ramp have separate approaches to the rear airlock. Advance steering and arrival detection before handling the selected camera. This lets the character walk behind a free camera or a fixed deck view. Movement uses the ordinary character capsule, floor and collisions at a 2.7 m/s pace. At the station the character stops. Manual walking is an explicit override. Save the walked turns during a detour so resuming cannot shortcut a bulkhead. [Two carrier assignments](../Docs/Testing/native-automatic-crew-walk.json).
 

@@ -9,6 +9,7 @@ Read only the matching guide. Links are conditional reads, not automatic imports
 | Native Unreal build, play or saves | [Native foundation](../native/Aquila/README.md), [approved milestone](Plans/NATIVE_FOUNDATION.md) |
 | Business, store accounts or address privacy | [Saved publishing reference](../knowledge/publishing-business.md); follow evidence links only as needed |
 | Change game or app code | [Architecture](../knowledge/architecture.md), relevant source and existing tests |
+| Record, copy or review footage | [Track recordings](../knowledge/storage.md#recordings). Mark clips made for Jake to judge as temporary. |
 | Transfer, back up or restore assets | [Storage](../knowledge/storage.md) and [storage rule](../.claude/rules/s3-sync.md) |
 | Shared apps, research or generated assets | [Integrations](../knowledge/integrations.md), then the selected shared service guide |
 | Accounts, memory, startup or skills | [Context setup](../knowledge/context-startup.md) |

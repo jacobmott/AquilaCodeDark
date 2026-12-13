@@ -39,8 +39,8 @@ void AAquilaBoardingBay::BeginPlay()
     Sphere = LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Sphere.Sphere"));
     Cylinder = LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
     auto* Glow = LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Foundation/M_Glow.M_Glow"));
-    bHangar = !bDuelDeck && FParse::Param(FCommandLine::Get(),TEXT("AquilaHangar"));
-    bAutomaticFlight = bHangar && !FParse::Param(FCommandLine::Get(),TEXT("AquilaManualHangar"));
+    bHangar = bShopDeck || (!bDuelDeck && FParse::Param(FCommandLine::Get(),TEXT("AquilaHangar")));
+    bAutomaticFlight = bShopDeck || (bHangar && !FParse::Param(FCommandLine::Get(),TEXT("AquilaManualHangar")));
     auto* Paint = bHangar ? LoadObject<UMaterialInterface>(nullptr,TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial")) : nullptr;
     const FLinearColor Colors[] = {{.40f,.53f,.62f},{.14f,.23f,.29f},{.075f,.13f,.17f},{.09f,.135f,.155f},{.028f,.046f,.059f},
         {.50f,.59f,.59f},{.69f,.58f,.405f},{.53f,.285f,.125f},{.125f,.105f,.086f},
@@ -63,6 +63,19 @@ void AAquilaBoardingBay::BeginPlay()
         if (bDeltaTree) CommandRoom();
         else GlacierCommandRoom();
         BuildAICore();
+        return;
+    }
+    if (bShopDeck)
+    {
+        // The simulator supplies lighting. Reuse the reviewed hull, existing passage,
+        // collision floor, airlock, parking stands and the actual parked shuttle.
+        Exterior();
+        Shuttle();
+        BuildHangar();
+        ResetHangar();
+        if (bDeltaTree) { DeltaPassage(); DeltaBridge(); }
+        else Arrivals();
+        BuildShopAccess();
         return;
     }
     for (int I = 0; I < 2; ++I)
@@ -203,6 +216,7 @@ void AAquilaBoardingBay::Exterior()
         Hull->SetRelativeTransform(Dock.Inverse()*FTransform(FVector(0,Y,0)));
     }
     Hull->RegisterComponent();
+    if (bShopDeck) return;
     if (bReviewedExterior && Mesh->FindSocket(TEXT("CarrierBridge"))) FitCarrierGuns(Hull);
     if (bAutomaticFlight && bReviewedExterior)
     {

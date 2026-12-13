@@ -1,5 +1,120 @@
 {
  "about": "Every question this lane's page has asked, open and answered. Added and updated, never removed. Submitted answers are the files in inbox/.",
  "page_folder": "aquila-unreal",
- "questions": []
+ "questions": [
+  {
+   "id": "aquila-unreal-r6-hangar",
+   "short": "Carrier hangars",
+   "ask": "Should I build the two-battle hangar test for both carriers? from round 5",
+   "why": "I recommend testing because reloading before repairs would show whether the game remembers both loss and damage.",
+   "options": [
+    {
+     "v": "build",
+     "label": "Build the hangar test (my recommendation)"
+    },
+    {
+     "v": "wait",
+     "label": "Leave it for later"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r8-next-duel",
+   "short": "Next duel",
+   "ask": "Should I add Next duel for both carriers in the Windows simulator? from round 5",
+   "why": "I recommend it because we can see what losing a fighter costs in the very next battle.",
+   "options": [
+    {
+     "v": "build",
+     "label": "Add Next duel (my recommendation)"
+    },
+    {
+     "v": "defer",
+     "label": "Leave it for later"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r11-replacement",
+   "short": "Fighter replacements",
+   "ask": "Should I test one replacement fighter per carrier across three duels in the Windows simulator? from round 5",
+   "why": "I recommend this trial because we can test how much a loss matters before setting replacement costs.",
+   "options": [
+    {
+     "v": "build",
+     "label": "Test both carriers (my recommendation)"
+    },
+    {
+     "v": "defer",
+     "label": "Leave replacements for later"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r12-shop",
+   "short": "Machine shop",
+   "ask": "Should I prototype a walkable machine shop that delivers replacement fighters on both carriers in the Windows simulator? from round 5",
+   "why": "I’d start with fighters because we can follow one job all the way to the next launch.",
+   "options": [
+    {
+     "v": "prototype",
+     "label": "Build the fighter prototype (my recommendation)"
+    },
+    {
+     "v": "discuss",
+     "label": "Keep designing it first"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r14-walk",
+   "short": "Walk to the shop",
+   "ask": "Should I connect both machine shops to the crew corridors and test the full walk on Windows? from round 5",
+   "why": "I’d check the route before adding more jobs. The cart and shuttle need room to pass.",
+   "options": [
+    {
+     "v": "connect",
+     "label": "Connect both shops (my recommendation)"
+    },
+    {
+     "v": "defer",
+     "label": "Keep the shops separate for now"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r16-parts",
+   "short": "Shop priorities",
+   "ask": "Should I test a shared supply of parts for fighter and turret replacements on both Windows simulator carriers? from round 5",
+   "why": "I’d test the choice before building a freight lift. One saved win lets us compare what each choice costs.",
+   "options": [
+    {
+     "v": "test",
+     "label": "Test both jobs (my recommendation)"
+    },
+    {
+     "v": "wait",
+     "label": "Keep the shop as it is"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
+  }
+ ]
 }

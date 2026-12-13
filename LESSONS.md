@@ -1,5 +1,33 @@
 # Lessons
 
+## 2026-12-12 [M] Read saved time before the scene settles
+
+The [shared parts check](Docs/Testing/native-shared-parts.json) first compared a two-second save with a running job eleven frames later. At 24 frames per second that added 458 ms. Hold the review clock while waiting for the room, compare the initial value, then resume the normal work clock. Keep the opening win unchanged and compare a separate copy for every choice.
+
+## 2026-12-12 [M] Check both roof facets over a new room
+
+The lowest roof station on either carrier lies outside the shop. Check the footprint against the actual floor and ceiling facets. Include the diagonal between the two triangles at each span. The [connected shop](Docs/Testing/native-shop-route.json) fits by widening only at the second berth. Reserve space for ribs, lights and passage above the gallery. Verify the shuttle envelope separately.
+
+## 2026-12-12 [M] Check both carrier saves after a restart
+
+Delta Tree’s replacement launched in duel two. Glacier Tongue won that duel and wrote the next checkpoint under its own name. Keep a copy of each mid-job save before restarting. Check the second winner’s save for stock and the launch record for delivery. Checking only the first winner’s file misses a change of winner. [Shop verifier](scripts/ship-art-review/machine_shop.py).
+
+## 2026-12-12 [M] Separate the viewport capture from the flight record
+
+The Launcher 5.9 scene capture tools recorded the running play viewport with the HUD, including a red recording border. Select the capturable play world. Keep native timestamps when verifying the MP4. Use the simulator’s per-berth launch counts to identify the returning fighters. [Play and capture](Docs/AI/Unreal/README.md#play-and-capture).
+
+## 2026-12-12 [M] Verify packaged automation without the editor HTML template
+
+The packaged game completed a test successfully while logging a missing report template as an error. Leave HTML export to editor tests. In the Windows package, verify the exact test completion, clean agent result, gameplay events and captured files together. The longer fight also exposed missing material usage flags on both reserve armor panels. Prepare those finishes with the fragments. [Next duel verifier](scripts/ship-art-review/next_duel.py).
+
+## 2026-12-12 [M] Check fragment materials in the packaged game
+
+The first hangar cook passed, yet the game logged four material substitutions when drawing carrier fragments. Running <code>AquilaContent -ImpactMaterialOnly</code> in an isolated copy prepared all four finishes. A second editor load preserved them. Check both the cook log and the game log. All four rebuilt Windows runs finished without warnings. [Packaged checks](Docs/Testing/native-carrier-hangar-trial.json).
+
+## 2026-12-12 [M] Let Unreal finish writing the automation result
+
+On Launcher 5.9.0 CL 61469031, the queue exit trigger and the automation command <code>Quit</code> both ended a passing test with <code>exit_request_forced</code>. The normal process exit code was zero in both cases. Queue <code>SoftQuit</code> after the tests instead. The same test then returned <code>ok</code>. Check the agent result, exported test count, individual failures and warnings separately. [Test wrapper](scripts/native.ps1).
+
 ## 2026-12-12 [M] Specify the unsaved level policy in both Unreal interfaces
 
 Launcher 5.9.0 CL 61469031 reports different defaults for the same operation. The MCP level tool defaults to Fail. Python defaults to Discard in the reflected signature and installed C++ declaration. Use the explicit fail setting in both. The Python bridge also lacks the stub search listed in the general guide. [Local audit and safe settings](Docs/AI/Unreal/README.md).

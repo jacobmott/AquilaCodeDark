@@ -16,6 +16,22 @@ Jake wants observers to keep turning left or right without losing their bearings
 
 Jake wants two ways to watch a flight. The attached camera orbits Peregrine or the carrier out to 3 km. The passenger's V view starts 100 m from Peregrine. G releases the camera at its current world position. WASD flies the eye independently while the passenger and automatic sortie continue. Click a visible ship to follow it, use Home for Peregrine, Tab for the carrier, or G to restore the previous view. The earlier 1.2 km limit remains in the comparison record. [Spectator camera controls and checks](../Docs/Testing/native-carrier-spectator-camera.json) · [Earlier zoom comparison](../Docs/Testing/native-shuttle-camera-zoom.json).
 
+### Onboard machine shop
+
+December 12, 2026. Jake likes the idea that carriers expend fighters and use parts to build replacements. He proposed a room aboard each ship that could deliver new fighters to the hangar and serve other needs. Turrets were his example of another job for the same shop. A survivor would still return for normal service. A lost fighter would leave an empty berth until a new craft arrives.
+
+[Jake approved the fighter prototype](../reports/aquila-unreal/inbox/20261213T023326Z.json). In the Windows simulator, Delta Tree and Glacier Tongue each start with one set of parts across three duels. After recovery, keep those parts or spend them once to fill the first vacancy. The surviving fighter keeps its berth. The order persists through a restart. Assembly and transfer run automatically while you watch from the shop, crew gallery or hangar. The new fighter joins the wing only at delivery, before ordinary service.
+
+The [first shop test](../Docs/Testing/native-machine-shop.json) used a full-size section with two berths, a 44 m door and a cart that travels 64 m. The 26 seconds and one set of parts are trial settings. Pricing, priorities, other jobs and match stock remain open.
+
+Jake approved the [connected crew route](../Docs/Testing/native-shop-route.json) in chat after round 14. From Delta Tree’s first junction or Glacier Tongue’s lift lobby, pass through the existing airlock, walk past Peregrine and climb to the gallery. Order a fighter, accompany the delivery and walk back in the same scene. The direct gallery view stays available. One stored craft moved in each simulator layout to leave the shuttle lane clear. The separate survey still uses its original parking layout. [Player controls](../native/Aquila/README.md#crew-route-to-the-machine-shop).
+
+Jake approved [testing both shop jobs](../Docs/Testing/native-shared-parts.json) in chat after round 16. One parts set buys either the first missing fighter or the first empty turret slot. Keep the set and accept both losses, or choose which vacancy to fill. The numbered case travels to deck dispatch. One set and 26 seconds per job are trial values. Freight lift, campaign inventory and final prices remain open.
+
+### Fighter and interior art review
+
+December 12, 2026. Jake liked the completed walks but finds the fighters, hangars and machine shops too plain. Schedule a design discussion before another art pass. Iterate on both fighter designs. Compare silhouettes, surface detail and scale up close and in motion. Check whether each fighter’s visible fittings and on-screen firing effects line up. Review the hangar and shop together from the crew route. The AI core room is a possible fourth area. Keep the two carriers visually distinct. No design, new assets or generation budget approved.
+
 ### Ship art from concept paintings
 
 Jake’s playtest established how both research battleships receive small craft. Peregrine flies through the side doors into a wide lower hangar. Landing, storage and disembarkation happen inside the hull. The rear crew airlock connects to Delta’s branch junction or Glacier’s lift lobby. [Hangar direction](../reports/game-direction/DECISIONS.md#round-275-moved-small-craft-operations-inside-both-ships).

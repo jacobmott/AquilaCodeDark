@@ -45,7 +45,7 @@ namespace AquilaHulls
         double UpperScale[GunCount] = {};
     };
     UStaticMesh* LegacyMesh(bool bGlacier);
-    FString ReviewedPath(bool bGlacier);
+    AQUILA_API FString ReviewedPath(bool bGlacier);
     UStaticMesh* LoadMesh(bool bGlacier);
     UStaticMesh* LoadShieldMesh(bool bGlacier);
     UStaticMesh* LoadRigPart(bool bGlacier,const FString& Part,const TCHAR* Kit);

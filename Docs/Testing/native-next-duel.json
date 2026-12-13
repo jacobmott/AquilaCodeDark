@@ -1,0 +1,537 @@
+{
+  "round": 9,
+  "dateLocal": "2026-12-12",
+  "verifiedUTC": "2026-12-13T01:59:12+00:00",
+  "approval": {
+    "inbox": "reports/aquila-unreal/inbox/20261213T013026Z.json",
+    "question": "aquila-unreal-r8-next-duel",
+    "value": "build",
+    "alsoConfirmedInChat": true
+  },
+  "scope": "Windows moving simulator only. The winner saves occupied and empty berths after recovery. Both ships use standard fittings next time. Only the winning roster continues. The other side starts with two. Replay resets the fitted rosters. No campaign changes.",
+  "engine": {
+    "installation": "Epic Launcher",
+    "version": "5.9.0",
+    "changelist": 61469031
+  },
+  "package": {
+    "game": ".runtime/duel8/final/Windows/Aquila.exe",
+    "binarySHA256": "a9a7414dad3ff1af18a333220c0e555fbdee535246e634b532de92fdb4f817c4",
+    "cookLog": ".runtime/duel8/final.log",
+    "cookWarnings": 0,
+    "cookErrors": 0,
+    "matchingSource": true,
+    "primaryEditorBuilt": true,
+    "originalContentUnchanged": 1453,
+    "preparedInIsolatedBuild": [
+      "native/Aquila/Content/Foundation/BoardingReview/Delta/SM_DeltaReview/Materials/M_Delta_017.uasset",
+      "native/Aquila/Content/Foundation/BoardingReview/Glacier/SM_GlacierReview/Materials/M_Glacier_012.uasset",
+      "native/Aquila/Content/Foundation/CarrierRig/Delta/DeltaFracture/Materials/Freshly_torn_alloy.uasset",
+      "native/Aquila/Content/Foundation/CarrierRig/Delta/DeltaStudy/Materials/Ivory_casing.uasset",
+      "native/Aquila/Content/Foundation/CarrierRig/Glacier/GlacierFracture/Materials/Freshly_torn_alloy.uasset",
+      "native/Aquila/Content/Foundation/CarrierRig/Glacier/GlacierStudy/Materials/Silver_armor.uasset",
+      "native/Aquila/Content/Foundation/M_ImpactVolume.uasset"
+    ]
+  },
+  "checks": {
+    "python": 34,
+    "combat": 30,
+    "editorIndex": ".runtime/duel8/tests2/index.json",
+    "windows": 12,
+    "launchers": [
+      ".runtime/duel8/Play.cmd",
+      ".runtime/duel8/Resume.cmd"
+    ]
+  },
+  "journals": {
+    "bothUnchanged": true,
+    "revision": 151681,
+    "parent": 151680,
+    "helm": "Hold",
+    "phase": "defeat",
+    "desktopUnchanged": true
+  },
+  "design": "Only initial fittings differ. No injected input, artificial hits, manual kill or roster rewrite. Second fight observed through launches at 36 simulated seconds. Review commands run through the gameplay handlers. Manual clicks and keyboard input untested.",
+  "cases": [
+    {
+      "carrier": "Delta Tree",
+      "survivors": 2,
+      "checkpoint": ".runtime/next-duel/20261213T015459.937043Z/Delta2/NextDuel/Delta.json",
+      "checkpointHash": "fb752f5963188bc736c543a887abd61d56c5be6fbdb8c24c353e5ef54346f709",
+      "berths": [
+        {
+          "berth": 1,
+          "empty": false,
+          "hull": 9.52,
+          "shield": 12,
+          "rounds": 94,
+          "guided": 2
+        },
+        {
+          "berth": 2,
+          "empty": false,
+          "hull": 13.2,
+          "shield": 12,
+          "rounds": 99,
+          "guided": 2
+        }
+      ],
+      "processes": [
+        {
+          "directory": ".runtime/next-duel/20261213T015459.937043Z/Delta2/first",
+          "pid": 25924,
+          "reopened": false,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "events": [
+            "Winner Delta | time 76.67 | hull 81.429 | mask 3 | launches 2 | landings 2",
+            "Second duel | time 36.33 | saved 3 | flown 3 | opponent 2"
+          ],
+          "images": {
+            "arrival.png": "a8328721660ec3125c2e390246514aa3ab7ea42cc87d90379763ad00cfd5b6a9",
+            "ready.png": "3c23bf8974087374b64046c101be954bedb33a2d1472bc3caa58fb60619b6f0d",
+            "rearm.png": "c8f9c5ec77617bf6cea4ba572e6b9b642ce955e2700f897b4b4521d51c9dbd00",
+            "repair.png": "3e956080b3f15d477f25d11a3eb64a31349f28a7bc43f6b53745e9f0a4985c64",
+            "second.png": "e9980f0c1897e8485d279820569cd2a6f2184e8330ec6849edce39ee0afa8a3a",
+            "winner.png": "9a4915ba6d5cd4b19654d7de769b830d8a3824147ee8ff13abb50df5050524e0"
+          }
+        },
+        {
+          "directory": ".runtime/next-duel/20261213T015459.937043Z/Delta2/reopen",
+          "pid": 23156,
+          "reopened": true,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "events": [
+            "Second duel | time 36.33 | saved 3 | flown 3 | opponent 2"
+          ],
+          "images": {
+            "arrival.png": "6612db7c6e8b887e3c30a2b60f42a2ce6dbadeace0c70d3e5afe1abc65b54ef0",
+            "menu.png": "ef5e1349c42ec08d336c814b646a4c92df37749cd67bacd9f72e423165add5d6",
+            "ready.png": "efe9384961cc9282a97777c1693be1d5a0757c5f52d02814141f4cf6e2f9e711",
+            "rearm.png": "93bb7351c3cc0d61940f2845c37a2ac42bbc9b25deb021e362a71ccb885a0331",
+            "repair.png": "e74b3a4e0bdf9c2b8b592a20442190c28c0946c16d8a900f8dfbdb361f2722a6",
+            "second.png": "c766df260d9f9d6636b3048cf4ead74490bf7e03a829fbc0037d31939a6be51a"
+          }
+        }
+      ],
+      "firstDuel": "Glacier with bare hull, no spare plates or recharger, no shield and 5 fighters."
+    },
+    {
+      "carrier": "Delta Tree",
+      "survivors": 1,
+      "checkpoint": ".runtime/next-duel/20261213T015459.937043Z/Delta1/NextDuel/Delta.json",
+      "checkpointHash": "72cc9f3f59ea4bc4bad3fb2fab8b0e6012027ea3f9efca0f66deccd13e4e938f",
+      "berths": [
+        {
+          "berth": 1,
+          "empty": false,
+          "hull": 20,
+          "shield": 12,
+          "rounds": 1,
+          "guided": 0
+        },
+        {
+          "berth": 2,
+          "empty": true
+        }
+      ],
+      "processes": [
+        {
+          "directory": ".runtime/next-duel/20261213T015459.937043Z/Delta1/first",
+          "pid": 24736,
+          "reopened": false,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "events": [
+            "Winner Delta | time 122.67 | hull 26.399 | mask 1 | launches 2 | landings 1",
+            "Second duel | time 36.33 | saved 1 | flown 1 | opponent 2"
+          ],
+          "images": {
+            "arrival.png": "63769fe1620594149d5fdcbdec364962896da27b778a6f4ba195a4af4416b161",
+            "ready.png": "426db1e2ed51408e09f3e83a007cb516db6abf4db5b92d5ea5f9867cfd329a5d",
+            "rearm.png": "fa4bd14cb294c27bfb0946d158da7f3db595fb1da43d36bea4904219445de857",
+            "second.png": "4e49cf0eb401e787b555bc6f6638e6ac3bc4b7d66772524a4aad30f175771043",
+            "winner.png": "b9c3ca7e9166ede180f5c859f7b23414cca21df0baebfd82dd4cd86588952cd7"
+          }
+        },
+        {
+          "directory": ".runtime/next-duel/20261213T015459.937043Z/Delta1/reopen",
+          "pid": 28824,
+          "reopened": true,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "events": [
+            "Second duel | time 36.33 | saved 1 | flown 1 | opponent 2"
+          ],
+          "images": {
+            "arrival.png": "399dc93b6b0f548e2d10c38540a0da447945bd34d3031b19bced293711f96dd9",
+            "menu.png": "ef5e1349c42ec08d336c814b646a4c92df37749cd67bacd9f72e423165add5d6",
+            "ready.png": "4e150974c117aacecfd71e1f35aeea9cf9a6c2baba5d608be656df1e9b19d6b4",
+            "rearm.png": "bf590a537b8929664c8a37ac5feb5a502b0c94d20921af6a367f61969331b2db",
+            "second.png": "3491964cfe57c3ee1cdfa3f257ed21d66a5a561de4adcffaf781ac6d273a525c"
+          }
+        }
+      ],
+      "firstDuel": "Glacier with bare hull, no spare plates or recharger, shielded and 5 fighters."
+    },
+    {
+      "carrier": "Delta Tree",
+      "survivors": 0,
+      "checkpoint": ".runtime/next-duel/20261213T015459.937043Z/Delta0/NextDuel/Delta.json",
+      "checkpointHash": "97308f3678d7dd6616af6fdb624aaea7194c88fca537c01349d0ea107d0fcdea",
+      "berths": [
+        {
+          "berth": 1,
+          "empty": true
+        },
+        {
+          "berth": 2,
+          "empty": true
+        }
+      ],
+      "processes": [
+        {
+          "directory": ".runtime/next-duel/20261213T015459.937043Z/Delta0/first",
+          "pid": 31536,
+          "reopened": false,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "events": [
+            "Winner Delta | time 64.00 | hull 78.006 | mask 0 | launches 2 | landings 0",
+            "Second duel | time 36.33 | saved 0 | flown 0 | opponent 2"
+          ],
+          "images": {
+            "arrival.png": "9709026124e4a59514f767827bdd70cffb89099da2cf1292b979ad8aef764629",
+            "ready.png": "6ee9e6e757fffb4994dca4aedca602dddfae00fa009021ba5351791d88e36d98",
+            "second.png": "b95a16ce77af2b153bb765725e15f2cc0d40bd39153dab9f9b339d7a5f7b24bb",
+            "winner.png": "41644c0540bbc11b0b07cadf720f4ff6b6392574fbe2b9c8dd41ee0c27dff439"
+          }
+        },
+        {
+          "directory": ".runtime/next-duel/20261213T015459.937043Z/Delta0/reopen",
+          "pid": 33648,
+          "reopened": true,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "events": [
+            "Second duel | time 36.33 | saved 0 | flown 0 | opponent 2"
+          ],
+          "images": {
+            "arrival.png": "d3fd481cd3c99f63d5862e88b6b45a25b402320309bbe5f40161f01079fc4d8d",
+            "menu.png": "ef5e1349c42ec08d336c814b646a4c92df37749cd67bacd9f72e423165add5d6",
+            "ready.png": "aa68782e18e8e6466400af0faebccddd3ac3e8f708b38ff07d21e2cb5c5b0154",
+            "second.png": "00a4db65063ca666b45b709945993e782b214917c3381900b7ff53aeed9271ef"
+          }
+        }
+      ],
+      "firstDuel": "Glacier with bare hull, no spare plates or recharger, no shield and 10 fighters."
+    },
+    {
+      "carrier": "Glacier Tongue",
+      "survivors": 2,
+      "checkpoint": ".runtime/next-duel/20261213T015459.937043Z/Glacier2/NextDuel/Glacier.json",
+      "checkpointHash": "69a14e036a064cb1f9f103f660457260df62dc0f5b98451de61bacb0ebad277f",
+      "berths": [
+        {
+          "berth": 1,
+          "empty": false,
+          "hull": 3.919999999999998,
+          "shield": 12,
+          "rounds": 0,
+          "guided": 0
+        },
+        {
+          "berth": 2,
+          "empty": false,
+          "hull": 9.52,
+          "shield": 12,
+          "rounds": 120,
+          "guided": 4
+        }
+      ],
+      "processes": [
+        {
+          "directory": ".runtime/next-duel/20261213T015459.937043Z/Glacier2/first",
+          "pid": 32736,
+          "reopened": false,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "events": [
+            "Winner Glacier | time 163.00 | hull 75.426 | mask 3 | launches 3 | landings 3",
+            "Second duel | time 36.33 | saved 3 | flown 3 | opponent 2"
+          ],
+          "images": {
+            "arrival.png": "1c686ed3a50ebe2f4de8e5400c882f60782d6bf1c9274ffb716afad586cf7306",
+            "ready.png": "fff85ab9ec5bebe47c9a53431e822935aaf7d77e59c7edbbe7182492cf06cf77",
+            "rearm.png": "c05884aac8fd7b119ec4979bfe4d0eb92acae22be013fa507be68f65ba7d63f0",
+            "repair.png": "e38c8d1f4c716ec2c1b46ee555600dccd23be436c483cd2197af7a568d3aae63",
+            "second.png": "6375ee042120d1d3f106eb2afa3965d072fdf3017a9df9b38c0a81b8ed095766",
+            "winner.png": "95038eed5b2bed1258f8c63e42a63ce9b61a913242f26dbb396c01c8c2b19331"
+          }
+        },
+        {
+          "directory": ".runtime/next-duel/20261213T015459.937043Z/Glacier2/reopen",
+          "pid": 35524,
+          "reopened": true,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "events": [
+            "Second duel | time 36.33 | saved 3 | flown 3 | opponent 2"
+          ],
+          "images": {
+            "arrival.png": "57ace477956a8367c74d529288b7c9176488dafe65ee59f55ecedb0e28926cbe",
+            "menu.png": "3743a6d34ef493e2c21cb9f3915d27141d70ab593c4999ee59b9b319108215a3",
+            "ready.png": "fced3f30b8182849cc53707ba1a6f7e70e4f060daad03fcfd725ed976a526338",
+            "rearm.png": "b7b9846171295869b87689720f971d7c0a87cd139e286fa2273839b33da134f6",
+            "repair.png": "34095e3d2bd253dff899554b849e65523c904dbde3da91c15dead9985481683c",
+            "second.png": "c766df260d9f9d6636b3048cf4ead74490bf7e03a829fbc0037d31939a6be51a"
+          }
+        }
+      ],
+      "firstDuel": "Stock Glacier against Delta with 5 fighters."
+    },
+    {
+      "carrier": "Glacier Tongue",
+      "survivors": 1,
+      "checkpoint": ".runtime/next-duel/20261213T015459.937043Z/Glacier1/NextDuel/Glacier.json",
+      "checkpointHash": "47f3d1e63d0cdc54a824b5371e6668bcd0f2bc73c637ba59ae5de4a82ce1aacb",
+      "berths": [
+        {
+          "berth": 1,
+          "empty": true
+        },
+        {
+          "berth": 2,
+          "empty": false,
+          "hull": 7.1149999999999896,
+          "shield": 12,
+          "rounds": 0,
+          "guided": 0
+        }
+      ],
+      "processes": [
+        {
+          "directory": ".runtime/next-duel/20261213T015459.937043Z/Glacier1/first",
+          "pid": 42052,
+          "reopened": false,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "events": [
+            "Winner Glacier | time 157.33 | hull 81.983 | mask 2 | launches 2 | landings 1",
+            "Second duel | time 36.33 | saved 2 | flown 2 | opponent 2"
+          ],
+          "images": {
+            "arrival.png": "e686d9c68c544f58980b2d72c0784a547e75b149962a54858e1208b8d7b95cb3",
+            "ready.png": "1df0bfb70a531170ec2d45b093bb0218fd1b2b80932240504bce214391626e93",
+            "rearm.png": "3b55d8d52c17e65e0a3a2e58c791949ed3b2d39c0593b92636a73ae32947a71f",
+            "repair.png": "b8db8fcc1f7f77a98bd4c1e87ca638b0ebbb773080f599ad0bbca7bdebc607c4",
+            "second.png": "52b93fc45c675de43ddd44e4891adc72d4c25ff5ef7b9c14282b8f03973cf16f",
+            "winner.png": "e1381c145dd0e76b0c742278fd6795e68336b35e9232dfe431698a1741635d21"
+          }
+        },
+        {
+          "directory": ".runtime/next-duel/20261213T015459.937043Z/Glacier1/reopen",
+          "pid": 25040,
+          "reopened": true,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "events": [
+            "Second duel | time 36.33 | saved 2 | flown 2 | opponent 2"
+          ],
+          "images": {
+            "arrival.png": "9b3e5e58fd1d95b8bbec6733285172188de3d91faeee4555585efca40fecd181",
+            "menu.png": "3743a6d34ef493e2c21cb9f3915d27141d70ab593c4999ee59b9b319108215a3",
+            "ready.png": "a65227adf7dfec6d9d62b775521391c6713898f57075fe3c30f9336f57fd8656",
+            "rearm.png": "23235a0fe8ab4adf6e47a36d82eb7f41f48e188d4391bdb805114704d3145e25",
+            "repair.png": "ba761780311820b0b7e5b92bf26181fa739b758ccefe595f0e9b4c28d7475ed1",
+            "second.png": "557cb4fc9b797f29de710c396b76fef540d825a7303fb8ed20ac106268d3fbbd"
+          }
+        }
+      ],
+      "firstDuel": "Stock Glacier against Delta with 8 fighters."
+    },
+    {
+      "carrier": "Glacier Tongue",
+      "survivors": 0,
+      "checkpoint": ".runtime/next-duel/20261213T015459.937043Z/Glacier0/NextDuel/Glacier.json",
+      "checkpointHash": "d137bd4884197b87a03c3f4879a0a8872136db8cc851219a3322f27ae43994e5",
+      "berths": [
+        {
+          "berth": 1,
+          "empty": true
+        },
+        {
+          "berth": 2,
+          "empty": true
+        }
+      ],
+      "processes": [
+        {
+          "directory": ".runtime/next-duel/20261213T015459.937043Z/Glacier0/first",
+          "pid": 38588,
+          "reopened": false,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "events": [
+            "Winner Glacier | time 155.67 | hull 50.576 | mask 0 | launches 2 | landings 0",
+            "Second duel | time 36.33 | saved 0 | flown 0 | opponent 2"
+          ],
+          "images": {
+            "arrival.png": "caa505dfadc94dc10bd53e6882c1091154ee6acf867976ad22277af53ff8d5cd",
+            "ready.png": "aa11690bb135b9a1717aff7fae708ae17ed20de6bde2d0b51db2b604e8298e74",
+            "second.png": "a8271dbf17bb781eb59b5829a59ffa6b590f31d818710109be526d20ebfdb9a7",
+            "winner.png": "ea39c98ec6092d0b544e6d6f7ca761cdd6a588e6fcfb0b25c977582649455df0"
+          }
+        },
+        {
+          "directory": ".runtime/next-duel/20261213T015459.937043Z/Glacier0/reopen",
+          "pid": 46272,
+          "reopened": true,
+          "exitCode": 0,
+          "reason": "ok",
+          "errors": 0,
+          "warnings": 3,
+          "events": [
+            "Second duel | time 36.33 | saved 0 | flown 0 | opponent 2"
+          ],
+          "images": {
+            "arrival.png": "a9fbb34e5f5cca456d91e3d2ee01f9eb1d1c08b93f08bbbd105e1f3c83dbfeea",
+            "menu.png": "3743a6d34ef493e2c21cb9f3915d27141d70ab593c4999ee59b9b319108215a3",
+            "ready.png": "caa505dfadc94dc10bd53e6882c1091154ee6acf867976ad22277af53ff8d5cd",
+            "second.png": "1c2a782a2be51675c0368740258f90789fc2f24b299ab15b85d2b00350e82760"
+          }
+        }
+      ],
+      "firstDuel": "Glacier fits a reserve capacitor. Delta brings ten fighters without a recharger."
+    }
+  ],
+  "editorCapture": {
+    "method": "Epic MCP, StartPIE, ListWorlds, StartViewportRecording, CaptureGameViewport, StopViewportRecording, StopPIE, ExitEditor",
+    "serverIdentityChecked": true,
+    "world": "PIE game viewport (UEDPIE_0_Entry)",
+    "camera": "Game viewport, built-in service camera followed by spectator view. No diagnostic mode. HUD and native recording border visible.",
+    "source": "Glacier 1 survivor, byte-identical pre-service save. Video has no sound.",
+    "file": ".runtime/duel8/pie3/user/Saved/Recordings/Viewport_20261212-195551_C3DFJOPWGW6TXO3USBO6YI81E.mp4",
+    "sha256": "60b6c2fca0cea7e4725cb5381bb3dae72ed20afc4a53aec4e862fa9f8324ae36",
+    "stream": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 688,
+      "duration": "29.244375",
+      "nb_frames": "679"
+    },
+    "frames": 679,
+    "droppedFrames": 0,
+    "warnings": [],
+    "stills": {
+      "inspect": {
+        "file": ".runtime/duel8/pie3/inspect.png",
+        "sha256": "c6a54613a362404714909406bbe553a1b70fcb0df4c13bb42ca139e1d71f2c3a",
+        "worldTime": 1.4624676033854485
+      },
+      "repair": {
+        "file": ".runtime/duel8/pie3/repair.png",
+        "sha256": "e619af4c6ed78e537d6ce9e523d7135f4da7689126a6fdd723d7ce55f0bff092",
+        "worldTime": 3.7344303093850613
+      },
+      "rearm": {
+        "file": ".runtime/duel8/pie3/rearm.png",
+        "sha256": "ec23d76b57c0b6b1a4dfc2c897b0c60a202526244e9176cae3ee96fda4ce424f",
+        "worldTime": 9.482601806521416
+      },
+      "ready": {
+        "file": ".runtime/duel8/pie3/ready.png",
+        "sha256": "797f5080d333bbcfd90d43d5041067bd4923cf32e029b8e29ebc539ae68fcb7a",
+        "worldTime": 13.25466050580144
+      },
+      "second": {
+        "file": ".runtime/duel8/pie3/second.png",
+        "sha256": "7122692de3297faba5fb4e17d638538191e636f83ae2e26dd4d3a5fd33d16206",
+        "worldTime": 16.4253238029778
+      }
+    }
+  },
+  "notes": [
+    "First editor play exposed two reserve-panel material substitutions. Updated the selective commandlet, rebuilt in an isolated copy and verified clean game materials. The first editor exit logged an HTTP error from a redundant client close. Final editor stopped cleanly.",
+    "First packaged run requested an unavailable editor HTML template. Final Windows runs check the exact automation completion event, flight and replay assertions, process result and captures without requesting HTML.",
+    "Epic Fab dependency warning during build, editor TextureGraph startup warning, MCP privacy reminder, one engine network timeout during editor combat tests and expected invalid-save cases. The package emitted built-in Mass test-name prefix warnings. No final gameplay errors.",
+    "No balance, performance, Android, human control, campaign, purchase, transfer or publication claim. Local builds and media only."
+  ],
+  "localWork": {
+    "publication": "Local only. No staging, commit, upload or push. Preserve the 159 older paths and all work from the earlier hangar exercise and proposal.",
+    "paths": [
+      "Docs/AI/Unreal/README.md",
+      "Docs/History/aquila-unreal/20261213T015408Z.json",
+      "Docs/History/aquila-unreal/20261213T015408Z.md",
+      "Docs/History/game-direction/20261213T015408Z.json",
+      "Docs/History/game-direction/20261213T015408Z.md",
+      "Docs/Testing/native-next-duel.json",
+      "native/Aquila/Source/Aquila/AquilaDuelWing.cpp",
+      "native/Aquila/Source/Aquila/AquilaDuelWing.h",
+      "native/Aquila/Source/Aquila/AquilaDuelWingPlaytest.cpp",
+      "native/Aquila/Source/Aquila/AquilaDuelWingTests.cpp",
+      "native/Aquila/Source/Aquila/AquilaIntercom.cpp",
+      "native/Aquila/Source/Aquila/AquilaObserverCamera.cpp",
+      "native/Aquila/Source/Aquila/AquilaSimulatorUI.cpp",
+      "native/Aquila/Source/Aquila/Public/AquilaHullLayout.h",
+      "native/Aquila/Source/AquilaTools/AquilaContentCommandlet.cpp",
+      "scripts/ship-art-review/next_duel.py",
+      "scripts/tests/test_next_duel.py"
+    ],
+    "mixedPaths": [
+      "Docs/BACKLOG.md",
+      "Docs/DECISIONS.md",
+      "Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md",
+      "Docs/Handoffs/HANDOFF_2026-12-12_unreal.md",
+      "HANDOFF.md",
+      "LESSONS.md",
+      "knowledge/combat-design.md",
+      "native/Aquila/README.md",
+      "native/Aquila/Source/Aquila/AquilaFlightPawn.cpp",
+      "native/Aquila/Source/Aquila/AquilaFlightPawn.h",
+      "native/Aquila/Source/Aquila/AquilaGameMode.cpp",
+      "native/Aquila/Source/Aquila/AquilaGameMode.h",
+      "native/Aquila/Source/Aquila/AquilaHangarView.cpp",
+      "reports/aquila-unreal/build_page.py",
+      "reports/aquila-unreal/site/index.html"
+    ],
+    "mixedBase": ".runtime/duel8/before/",
+    "priorWork": "Docs/Testing/native-carrier-hangar-trial.json",
+    "reportChecks": {
+      "Paseo": 9,
+      "latestRead": "reports/aquila-unreal/inbox/20261213T013026Z.json",
+      "httpMediaHashesMatched": 12,
+      "http200": [
+        8984,
+        8953,
+        8776
+      ],
+      "unanswered": 0
+    },
+    "limits": "Only automated simulator runs. No injected game input. The two manual launchers were not run. Both checkpoint checks flagged only the pre-existing missing concept generator download linked from the ship guide."
+  }
+}

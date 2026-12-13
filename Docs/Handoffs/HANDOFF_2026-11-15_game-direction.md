@@ -1,16 +1,22 @@
-# Carrier wings and the next hangar test
+# Carrier wings and Next duel
 
-Round 386, December 12. Jake requested a session wrap. The source for rounds 288–385 reached <code>origin/main</code> in <code>ae6e36aaac</code>. The follow-up commit records the checkpoint and report. [Push and checks](../Testing/native-carrier-wings-publication.json) · [Exact round 385 checkpoint](../History/game-direction/20261212T215306Z.md) · [Archive hash](../History/game-direction/20261212T215306Z.json).
+## Latest game work in Unreal round 9
 
-## Decision still open
+Jake [approved Next duel](../../reports/aquila-unreal/inbox/20261213T013026Z.json) in Unreal round 8 and chat. Both simulator carriers now keep the fighters that came home. Empty berths stay empty. Only the winner’s surviving fighters receive service and launch. Replay resets both sides. Twelve Windows runs covered two, one and no survivors, including restarts. [Unreal checkpoint](HANDOFF_2026-12-12_unreal.md) · [Tests and paths](../Testing/native-next-duel.json) · [Recording](http://127.0.0.1:8984/?agentreport=1&paseoAgent=6571a342-7d2d-4f6d-b0f6-863bd65f08f4) · [Prior checkpoint](../History/game-direction/20261213T015408Z.md) · [Archive hash](../History/game-direction/20261213T015408Z.json).
 
-Round 385 proposed a two-battle hangar test for Delta Tree and Glacier Tongue. Jake can approve or defer it. No implementation or test yet. Use isolated saves if approved. Start with two fighters. After one loss, park the damaged survivor in its own berth. Reload before repairs. Keep the empty berth, repair and rearm the survivor automatically, then launch only that fighter. Starting a fresh duel currently restores the wing.
+## Earlier controlled hangar test
 
-[Report](http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc) · [Last genuine answer](../../reports/game-direction/inbox/20261211T030358Z.json) chose both voices. Later direction came through chat. No answer to the hangar proposal.
+Round 387, December 12, 2026. Jake [approved the two-battle test](../../reports/game-direction/inbox/20261213T003132Z.json) in round 386. Both carriers passed on Launcher 5.9.0 CL 61469031. [Local report](http://127.0.0.1:8953/?agentreport=1&paseoAgent=6571a342-7d2d-4f6d-b0f6-863bd65f08f4) · [Windows checks](../Testing/native-carrier-hangar-trial.json) · [Exact prior checkpoint](../History/game-direction/20261213T004446Z.md) · [Archive hash](../History/game-direction/20261213T004446Z.json).
+
+Each carrier used a separate test save. A scripted hit after both fighters engaged set up the loss and damage. The survivor used the normal gate. After a fresh process reopened each pre-repair save, the correct berth was still empty. Delta Tree retained fighter two. Glacier Tongue retained fighter one. Each returned with 25% hull, 96 rounds and two guided rounds. Automatic service restored full hull in six seconds and 120 rounds plus four guided rounds in another four. Only the survivor launched. Battle two stopped at its first burst.
+
+Four final Windows runs finished without warnings or errors. All 29 editor combat checks and 31 Python tests passed. The first package exposed four runtime material substitutions. Rebuilding those materials in an isolated copy cleared them. All 1,453 primary content files stayed unchanged. The test receipt records editor warnings and negative save checks. [How to watch or prepare another build](../../native/Aquila/README.md). Local launchers <code>.runtime/hangar386/Watch-Delta.cmd</code> and <code>Watch-Glacier.cmd</code> use the clean package. Keyboard controls untested. No injected input.
+
+A fresh ordinary duel still restores its wing. Campaign support, acquisition and replacements require separate direction. No pending request. The test approval is spent.
 
 ## What Jake reviewed
 
-Jake approved the round 383 fighter swarms and smoother turns in round 384. Each carrier starts with two fighters and can carry ten. Each fighter has its own conforming field, hull damage, 120 cannon rounds and four guided rounds. They bank around the other carrier and can engage nearby fighters. Returning survivors circle a busy gate. Airborne survivors regroup around a drifting carrier wreck. Each fighter loss leaves three painted sections. Campaign unlocks, replacements, persistent repairs and the separate art review remain open. [Flight checks](../Testing/native-carrier-fighter-swarm.json) · [Approval](../Testing/native-carrier-fighter-swarm-feedback.json) · [Editable sources](../Plans/ShipHulls/carrier-fighter-art-sources.json).
+Jake approved the round 383 fighter swarms and smoother turns in round 384. Each carrier starts with two fighters and can carry ten. Each fighter has its own conforming field, hull damage, 120 cannon rounds and four guided rounds. They bank around the other carrier and can engage nearby fighters. Returning survivors circle a busy gate. Airborne survivors regroup around a drifting carrier wreck. Each fighter loss leaves three painted sections. Campaign unlocks, replacements, campaign repairs and the separate art review remain open. [Flight checks](../Testing/native-carrier-fighter-swarm.json) · [Approval](../Testing/native-carrier-fighter-swarm-feedback.json) · [Editable sources](../Plans/ShipHulls/carrier-fighter-art-sources.json).
 
 Both carrier wrecks keep seven painted sections after the fires cool. Jake accepted the breakup and engine-driven movement. Preserve 60 modular mounts in 30 mirrored pairs per ship, both fixed comparisons, 108% conforming fields and distinct impact effects. Smoke, heat and electrical arcs await separate review. [Carrier breakup](../Testing/native-carrier-wreckage.json) · [Helm](../Testing/native-carrier-combat-helm.json) · [Combat decisions](../../knowledge/combat-design.md).
 
@@ -20,26 +26,26 @@ Preserve clean Glacier 269 and Delta 270, their editable studies 216 and 223, an
 
 ## Checks and boundaries
 
-The wrap rechecked twelve successful Windows reports, package and media hashes, local art records and both real journals. No fresh build or playthrough. The game and editor were closed. Both local services answered. Ordinary Windows 172 last ended in defeat, helm Hold, revision 151681, parent 151680. Check both journals before any authorized launch and never inject input.
+Aquila game and editor closed. Both journals matched before and after every run. Ordinary Windows 172 last ended in defeat, helm Hold, revision 151681, parent 151680. Recheck both real journals before any authorized launch. Never inject input. Desktop shortcuts unchanged. Paseo displayed rounds 387 and 7 with no open question. Both pages and Research Console answered over HTTP. All twelve report images matched the restart captures.
 
-The source push left 159 pre-existing local changes, including rounds 203–238. Keep them separate. The shared index was clear. No other session changes await Git after the handoff commit. Models, recordings, journals, inbox and build files stay local. The local startup checker still flags one missing Downloads guide in the older ship plan. [Decision history](../../reports/game-direction/DECISIONS.md).
+Earlier carrier source reached <code>origin/main</code> in <code>ae6e36aaac</code>. [Push and checks](../Testing/native-carrier-wings-publication.json). This exercise remains local and unstaged. Preserve all 159 earlier changes and the shared index. The [test receipt](../Testing/native-carrier-hangar-trial.json) lists owned and mixed paths under <code>localWork</code>. Earlier versions of mixed files are in <code>.runtime/hangar386/before/</code>. Models, audio, real saves, inbox, media and Windows builds stay local. Startup checker still flags the earlier missing Downloads guide in the ship plan.
 
-The two fighter Studio jobs used 110 credits. Eight turret studies used 440. The ElevenLabs pass used 4,014. All approved batches are complete. No further spending, transfer, publication or deployment. Keep D&B paused and the business address private.
+The two fighter Studio jobs used 110 credits. Eight turret studies used 440. The ElevenLabs pass used 4,014. All approved batches are complete. No further spending, generation, transfer, publication or deployment. Keep D&B paused and the business address private.
 
 ## Restart
 
-[Copy the restart prompt](PROMPT_2026-12-12_carrier-wings.txt).
-
 ```text
-Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Carrier session wrap, round 386.
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Carrier round 387 and Next duel in Unreal round 9.
 Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md in full.
-Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=75d49b37-c2d3-46e0-a76a-6cbe856b06fc (reports/game-direction/).
-Last real inbox read was reports/game-direction/inbox/20261211T030358Z.json. Later direction came through chat.
-Source reached origin/main in ae6e36aaac. Preserve 159 earlier local changes. Models, audio and Windows builds stay local.
-Jake approved both fighter swarms and smoother turns. Twelve saved Windows checks passed. Game closed. Report 8953 and Research Console 8776 answered.
-Next choice needs Jake’s approval. Test both carriers across two battles using separate saves, or defer.
-Proposed only. Reload with one berth empty and one damaged fighter. Repair and rearm it automatically. Only that fighter launches again.
-Preserve both real journals. Windows 172 last ended in defeat, helm Hold, revision 151681, parent 151680. Recheck before any authorized launch. Never inject input.
-D&B paused. No further spend, transfer or publication authority.
+For Next duel read Docs/Handoffs/HANDOFF_2026-12-12_unreal.md and Docs/Testing/native-next-duel.json.
+Latest report http://127.0.0.1:8984/?agentreport=1&paseoAgent=6571a342-7d2d-4f6d-b0f6-863bd65f08f4 (reports/aquila-unreal/).
+Last Unreal inbox read was reports/aquila-unreal/inbox/20261213T013026Z.json. Jake approved Next duel. Complete.
+Twelve Windows runs covered both winners with two, one and zero survivors. Unreal recorded live play. Manual controls untested.
+Report http://127.0.0.1:8953/?agentreport=1&paseoAgent=6571a342-7d2d-4f6d-b0f6-863bd65f08f4 (reports/game-direction/).
+Last carrier inbox read was reports/game-direction/inbox/20261213T003132Z.json. Both passed the earlier controlled loss test.
+Game and editor closed. Reports 8953 and 8984 and Research Console 8776 answered. Both real journals unchanged.
+Recheck both journals before any authorized launch. Never inject input. Keep 159 earlier changes separate from the local, unstaged work.
+See Docs/Testing/native-carrier-hangar-trial.json for paths and evidence. Campaign changes and replacements need separate direction.
+D&B paused. No new spending, generation, transfer or publication authority.
 Do not start any of this. Read, say where things stand, then wait.
 ```

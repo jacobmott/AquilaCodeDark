@@ -1,0 +1,606 @@
+{
+  "round": 387,
+  "local_date": "2026-12-12",
+  "verified_utc": "2026-12-13T00:54:05+00:00",
+  "authority": {
+    "report": "aquila-game-direction",
+    "answer": "20261213T003132Z.json",
+    "question": "aquila-direction-r386-build",
+    "value": "build"
+  },
+  "scope": "Isolated two-battle Windows simulator exercise. The selected carrier launches two. The other carrier has no wing. A scripted hit after live flight creates a repeatable loss and a damaged survivor. First engagement ends at that point. The survivor returns through the normal gate. Battle two runs to its first new fighter burst.",
+  "service": "Save on docking, initiate a new duel from the saved berths, hold the clock and show the two-pad service view. Repair over six seconds, resupply over four, confirm readiness before the launch logic. Keep the checkpoint unchanged for replays.",
+  "build": {
+    "engine": "Launcher 5.9.0 CL 61469031",
+    "binary": ".runtime/hangar386/package-clean/Windows/Aquila.exe",
+    "exeSHA256": "66aaef0a502b08a430527db2baefb244476337e8a6cb653c84bca6dba2e97d4d",
+    "packageLog": ".runtime/hangar386/package-clean.log",
+    "cookErrors": 0,
+    "cookWarnings": 0,
+    "buildWarning": "Epic Fab dependency declaration",
+    "projectSourceMatched": true
+  },
+  "materials": {
+    "initial": "First four gameplay runs passed the flight and save checks but reported four missing material usage flags during play. Those captures are excluded.",
+    "correction": "On an isolated project copy, the 5.9 AquilaContent commandlet with -ImpactMaterialOnly prepared the four fragment finishes and refreshed the impact material. A second editor load left all four finishes unchanged. Rebuilt and repeated both carriers.",
+    "prepared": [
+      "native/Aquila/Content/Foundation/CarrierRig/Delta/DeltaFracture/Materials/Freshly_torn_alloy.uasset",
+      "native/Aquila/Content/Foundation/CarrierRig/Delta/DeltaStudy/Materials/Ivory_casing.uasset",
+      "native/Aquila/Content/Foundation/CarrierRig/Glacier/GlacierFracture/Materials/Freshly_torn_alloy.uasset",
+      "native/Aquila/Content/Foundation/CarrierRig/Glacier/GlacierStudy/Materials/Silver_armor.uasset",
+      "native/Aquila/Content/Foundation/M_ImpactVolume.uasset"
+    ],
+    "primaryContentFilesUnchanged": 1453,
+    "runtimeSubstitutions": 0
+  },
+  "tests": {
+    "editor": "Aquila.Combat.",
+    "passed": 29,
+    "failed": 0,
+    "report": ".runtime/hangar386/tests-184212/index.json",
+    "agentResult": ".runtime/unreal-runs/tmp5wug752m/result.json",
+    "exitCode": 0,
+    "reason": "ok",
+    "python": 31,
+    "notes": "16 expected rejections of invalid, missing, mismatched and preexisting saves or invalid directories in one test. TextureGraph also logged a startup warning. The earlier TestExit and Quit paths produced a forced exit. SoftQuit completed normally."
+  },
+  "references": {
+    "knowledgeHub": "No matching fighter hangar or save journal implementation. Unreal 5.7 discovery only, Gameplay Tutorials article 1.8.5, record s_2052aa3e8b939ae9645994096d5086412b909f3d4a9f7c3b333eee99d2529825 version sha256:a88a09f909d2ea389d3640c52cc51d625ab6b1cc1aa150ec58dc72271537af98 bytes 3504–5518. Local C++ simulation and current engine determined behavior."
+  },
+  "journals": {
+    "unchanged": true,
+    "revision": 151681,
+    "parent": 151680,
+    "phase": "defeat",
+    "helm": "Hold",
+    "comparison": "Both inventories, live tip and parent, desktop hashes checked before and after each process."
+  },
+  "limits": [
+    "No campaign or normal duel persistence, acquisition or replacement changes.",
+    "No input injection, human controls check, mobile build, generation, upload or release.",
+    "Service view is an isolated two-pad presentation. The loss is controlled. The result is not a full battle balance or frame-rate test."
+  ],
+  "carriers": [
+    {
+      "side": "Delta",
+      "name": "Delta Tree",
+      "run": ".runtime/hangar-trials/Delta/20261213T005236.159176Z",
+      "reopen": ".runtime/hangar-trials/Delta/20261213T005310.889136Z",
+      "checkpoint": ".runtime/hangar-trials/Delta/20261213T005236.159176Z/HangarTrial/Delta.json",
+      "checkpointSHA256": "e3a44b9b97c4c74508d05a9d10dc72b3fa441ad37dd904542182616b713ce1a0",
+      "berths": [
+        {
+          "berth": 1,
+          "empty": true
+        },
+        {
+          "berth": 2,
+          "empty": false,
+          "hull": 5,
+          "shield": 12,
+          "rounds": 96,
+          "guided": 2
+        }
+      ],
+      "processes": [
+        {
+          "pid": 27564,
+          "exitCode": 0,
+          "reason": "ok",
+          "warnings": {},
+          "errors": 0,
+          "coldReload": false,
+          "frames": {
+            "complete.png": "e2a2ab0d869e59cc5fd171ba26dbf02c15ee981fcd81d8d0426124d3858f41f3",
+            "docked.png": "3b139093d4fcf43c1efdc7104cc3a4fda28f1accd2f2366c6e970769fa65e7b3",
+            "first.png": "60b567b0b94faefd66a65acb1e38b90ebfc0b3059755167652321d385a95ebb7",
+            "launch.png": "58561aae5462ab51f12a3b817099934d8875991ec921e7a627fadf345b56748a",
+            "loss.png": "8ac6a4c002f4afb46e59fb15d1557fdac18535247d22cd88b60c10b2e91ac6e9",
+            "ready.png": "bd91121123bd417cf5b0862cede9657ebb3aa5b747f9d673142bacde66a5ba7a",
+            "rearm.png": "05a86fdc23b2fa0aac23d17ba9809bbe1949865a7086f372e58def3198a16a38",
+            "reloaded.png": "0ef4dbc1ce81ad662b9c0d3a5b7fc27493adc9e5dcef4e8993efe9d83a0062d5",
+            "repair.png": "6e2a0aa5c825891a5f3728f347e2fe767d2da704671b87c9270a254afc744c33"
+          },
+          "events": [
+            {
+              "carrier": "Delta Tree",
+              "phase": "first",
+              "berth": "2",
+              "hull": "20.000",
+              "rounds": "120",
+              "guided": "4",
+              "one": "0",
+              "two": "0",
+              "dockings": "0",
+              "time": "0.00"
+            },
+            {
+              "carrier": "Delta Tree",
+              "phase": "return",
+              "berth": "2",
+              "hull": "5.000",
+              "rounds": "96",
+              "guided": "2",
+              "one": "1",
+              "two": "1",
+              "dockings": "0",
+              "time": "44.71"
+            },
+            {
+              "carrier": "Delta Tree",
+              "phase": "saved",
+              "berth": "2",
+              "hull": "5.000",
+              "rounds": "96",
+              "guided": "2",
+              "one": "1",
+              "two": "1",
+              "dockings": "1",
+              "time": "67.62"
+            },
+            {
+              "carrier": "Delta Tree",
+              "phase": "reloaded",
+              "berth": "2",
+              "hull": "5.000",
+              "rounds": "96",
+              "guided": "2",
+              "one": "0",
+              "two": "0",
+              "dockings": "0",
+              "time": "0.00"
+            },
+            {
+              "carrier": "Delta Tree",
+              "phase": "repair",
+              "berth": "2",
+              "hull": "5.000",
+              "rounds": "96",
+              "guided": "2",
+              "one": "0",
+              "two": "0",
+              "dockings": "0",
+              "time": "0.00"
+            },
+            {
+              "carrier": "Delta Tree",
+              "phase": "rearm",
+              "berth": "2",
+              "hull": "20.000",
+              "rounds": "96",
+              "guided": "2",
+              "one": "0",
+              "two": "0",
+              "dockings": "0",
+              "time": "0.00"
+            },
+            {
+              "carrier": "Delta Tree",
+              "phase": "ready",
+              "berth": "2",
+              "hull": "20.000",
+              "rounds": "120",
+              "guided": "4",
+              "one": "0",
+              "two": "0",
+              "dockings": "0",
+              "time": "0.00"
+            },
+            {
+              "carrier": "Delta Tree",
+              "phase": "second",
+              "berth": "2",
+              "hull": "20.000",
+              "rounds": "120",
+              "guided": "4",
+              "one": "0",
+              "two": "0",
+              "dockings": "0",
+              "time": "0.00"
+            },
+            {
+              "carrier": "Delta Tree",
+              "phase": "complete",
+              "berth": "2",
+              "hull": "20.000",
+              "rounds": "119",
+              "guided": "3",
+              "one": "0",
+              "two": "1",
+              "dockings": "0",
+              "time": "31.79"
+            }
+          ]
+        },
+        {
+          "pid": 45872,
+          "exitCode": 0,
+          "reason": "ok",
+          "warnings": {},
+          "errors": 0,
+          "coldReload": true,
+          "frames": {
+            "complete.png": "96879f74cee4791802ef5f575a2dc80c1ef39374ff97938cdc582d5a77ceed45",
+            "launch.png": "8094172fce15144ea2f06925377c16010a0d688f0409ca6e9c95de9041d197c3",
+            "ready.png": "de461d44055c8e1dfd1c5432c219bfccce89657843b85a712630b12a8b3f2bb9",
+            "rearm.png": "27f34ce682b2d91a1c3b252109420e85e60059e690d0d6dee6f804f16ac35c76",
+            "reloaded.png": "52669993ada653ecf56990850babaa00feb62d40ac2d1fcd17f1a3f7d73d4821",
+            "repair.png": "60ed2e4dc80901db9aae547bfce15db3ac01cf56b869e55b62a45e1594999cb7"
+          },
+          "events": [
+            {
+              "carrier": "Delta Tree",
+              "phase": "reloaded",
+              "berth": "2",
+              "hull": "5.000",
+              "rounds": "96",
+              "guided": "2",
+              "one": "0",
+              "two": "0",
+              "dockings": "0",
+              "time": "0.00"
+            },
+            {
+              "carrier": "Delta Tree",
+              "phase": "repair",
+              "berth": "2",
+              "hull": "5.000",
+              "rounds": "96",
+              "guided": "2",
+              "one": "0",
+              "two": "0",
+              "dockings": "0",
+              "time": "0.00"
+            },
+            {
+              "carrier": "Delta Tree",
+              "phase": "rearm",
+              "berth": "2",
+              "hull": "20.000",
+              "rounds": "96",
+              "guided": "2",
+              "one": "0",
+              "two": "0",
+              "dockings": "0",
+              "time": "0.00"
+            },
+            {
+              "carrier": "Delta Tree",
+              "phase": "ready",
+              "berth": "2",
+              "hull": "20.000",
+              "rounds": "120",
+              "guided": "4",
+              "one": "0",
+              "two": "0",
+              "dockings": "0",
+              "time": "0.00"
+            },
+            {
+              "carrier": "Delta Tree",
+              "phase": "second",
+              "berth": "2",
+              "hull": "20.000",
+              "rounds": "120",
+              "guided": "4",
+              "one": "0",
+              "two": "0",
+              "dockings": "0",
+              "time": "0.00"
+            },
+            {
+              "carrier": "Delta Tree",
+              "phase": "complete",
+              "berth": "2",
+              "hull": "20.000",
+              "rounds": "119",
+              "guided": "3",
+              "one": "0",
+              "two": "1",
+              "dockings": "0",
+              "time": "31.79"
+            }
+          ]
+        }
+      ],
+      "survivor": 2
+    },
+    {
+      "side": "Glacier",
+      "name": "Glacier Tongue",
+      "run": ".runtime/hangar-trials/Glacier/20261213T005324.581287Z",
+      "reopen": ".runtime/hangar-trials/Glacier/20261213T005344.262691Z",
+      "checkpoint": ".runtime/hangar-trials/Glacier/20261213T005324.581287Z/HangarTrial/Glacier.json",
+      "checkpointSHA256": "6f1816ce7b82bee84f454fcd44690394f20e0a2ed241170b968a4c8871dc4df5",
+      "berths": [
+        {
+          "berth": 1,
+          "empty": false,
+          "hull": 5,
+          "shield": 12,
+          "rounds": 96,
+          "guided": 2
+        },
+        {
+          "berth": 2,
+          "empty": true
+        }
+      ],
+      "processes": [
+        {
+          "pid": 41548,
+          "exitCode": 0,
+          "reason": "ok",
+          "warnings": {},
+          "errors": 0,
+          "coldReload": false,
+          "frames": {
+            "complete.png": "22438cc3af60ec4c4931eb00d969b82216fe932ff80328c1be872393fc01f03b",
+            "docked.png": "fcd167c8b0298dfcb6124ff8c3320331181bf57eab8d69d0964669f015a66f63",
+            "first.png": "97382f6de8fabaef0d00bda3708341c0d10041365b1056c21d2d43a6376d636a",
+            "launch.png": "267d8528c4a2add3a631eac56216af3a7035a5ed4b6f0d4a0df0fe6e4078997d",
+            "loss.png": "5d9ae899d41464a1f1756f1b6cc76589e04105f03e5049eb99976d7f3c54e0b1",
+            "ready.png": "8e72b6920a66064390b754c0cbf26786f9342eaa14cb4ac0f37a0e9f8b01a927",
+            "rearm.png": "ebfe908b65e1a17ea4aa2a5f58af0408f68d265a9eace61ba427555e66b4f607",
+            "reloaded.png": "9497d8d7e120374e9c435f9ccf2e17fe35e89d7b4f45e463587c937d4adfe8ee",
+            "repair.png": "bb373fb793bba109683e8509f92f9198a69a73300422823735df1a83839daa11"
+          },
+          "events": [
+            {
+              "carrier": "Glacier Tongue",
+              "phase": "first",
+              "berth": "1",
+              "hull": "20.000",
+              "rounds": "120",
+              "guided": "4",
+              "one": "0",
+              "two": "0",
+              "dockings": "0",
+              "time": "0.00"
+            },
+            {
+              "carrier": "Glacier Tongue",
+              "phase": "return",
+              "berth": "1",
+              "hull": "5.000",
+              "rounds": "96",
+              "guided": "2",
+              "one": "1",
+              "two": "1",
+              "dockings": "0",
+              "time": "42.00"
+            },
+            {
+              "carrier": "Glacier Tongue",
+              "phase": "saved",
+              "berth": "1",
+              "hull": "5.000",
+              "rounds": "96",
+              "guided": "2",
+              "one": "1",
+              "two": "1",
+              "dockings": "1",
+              "time": "61.67"
+            },
+            {
+              "carrier": "Glacier Tongue",
+              "phase": "reloaded",
+              "berth": "1",
+              "hull": "5.000",
+              "rounds": "96",
+              "guided": "2",
+              "one": "0",
+              "two": "0",
+              "dockings": "0",
+              "time": "0.00"
+            },
+            {
+              "carrier": "Glacier Tongue",
+              "phase": "repair",
+              "berth": "1",
+              "hull": "5.000",
+              "rounds": "96",
+              "guided": "2",
+              "one": "0",
+              "two": "0",
+              "dockings": "0",
+              "time": "0.00"
+            },
+            {
+              "carrier": "Glacier Tongue",
+              "phase": "rearm",
+              "berth": "1",
+              "hull": "20.000",
+              "rounds": "96",
+              "guided": "2",
+              "one": "0",
+              "two": "0",
+              "dockings": "0",
+              "time": "0.00"
+            },
+            {
+              "carrier": "Glacier Tongue",
+              "phase": "ready",
+              "berth": "1",
+              "hull": "20.000",
+              "rounds": "120",
+              "guided": "4",
+              "one": "0",
+              "two": "0",
+              "dockings": "0",
+              "time": "0.00"
+            },
+            {
+              "carrier": "Glacier Tongue",
+              "phase": "second",
+              "berth": "1",
+              "hull": "20.000",
+              "rounds": "120",
+              "guided": "4",
+              "one": "0",
+              "two": "0",
+              "dockings": "0",
+              "time": "0.00"
+            },
+            {
+              "carrier": "Glacier Tongue",
+              "phase": "complete",
+              "berth": "1",
+              "hull": "20.000",
+              "rounds": "119",
+              "guided": "3",
+              "one": "1",
+              "two": "0",
+              "dockings": "0",
+              "time": "29.37"
+            }
+          ]
+        },
+        {
+          "pid": 51280,
+          "exitCode": 0,
+          "reason": "ok",
+          "warnings": {},
+          "errors": 0,
+          "coldReload": true,
+          "frames": {
+            "complete.png": "f5c9365df5f3b9d966a27843db78c681ec9ecda979a01fdee1c49980f8dc2f3c",
+            "launch.png": "318f8fdd082ac5d5e5240f82cf14017ebea22fc615621e5bd5b4c68a12d750f4",
+            "ready.png": "2cf8be7201b270cda190efbd20e660ca2de9305ec083c7e24ca4d121221daccc",
+            "rearm.png": "289504f229529e5946522fbe16d7d5e307f7c6cf78e5aaed8b2268c95e58b3f5",
+            "reloaded.png": "bea2ca32a6289ff30f5f3bcfcc6f50aa164a47bb50652293511dc7766f3ab181",
+            "repair.png": "feee83c47cceb410775acbdd08936cebca6f0dec39c2f6b61b9d17acdf8caf34"
+          },
+          "events": [
+            {
+              "carrier": "Glacier Tongue",
+              "phase": "reloaded",
+              "berth": "1",
+              "hull": "5.000",
+              "rounds": "96",
+              "guided": "2",
+              "one": "0",
+              "two": "0",
+              "dockings": "0",
+              "time": "0.00"
+            },
+            {
+              "carrier": "Glacier Tongue",
+              "phase": "repair",
+              "berth": "1",
+              "hull": "5.000",
+              "rounds": "96",
+              "guided": "2",
+              "one": "0",
+              "two": "0",
+              "dockings": "0",
+              "time": "0.00"
+            },
+            {
+              "carrier": "Glacier Tongue",
+              "phase": "rearm",
+              "berth": "1",
+              "hull": "20.000",
+              "rounds": "96",
+              "guided": "2",
+              "one": "0",
+              "two": "0",
+              "dockings": "0",
+              "time": "0.00"
+            },
+            {
+              "carrier": "Glacier Tongue",
+              "phase": "ready",
+              "berth": "1",
+              "hull": "20.000",
+              "rounds": "120",
+              "guided": "4",
+              "one": "0",
+              "two": "0",
+              "dockings": "0",
+              "time": "0.00"
+            },
+            {
+              "carrier": "Glacier Tongue",
+              "phase": "second",
+              "berth": "1",
+              "hull": "20.000",
+              "rounds": "120",
+              "guided": "4",
+              "one": "0",
+              "two": "0",
+              "dockings": "0",
+              "time": "0.00"
+            },
+            {
+              "carrier": "Glacier Tongue",
+              "phase": "complete",
+              "berth": "1",
+              "hull": "20.000",
+              "rounds": "119",
+              "guided": "3",
+              "one": "1",
+              "two": "0",
+              "dockings": "0",
+              "time": "29.37"
+            }
+          ]
+        }
+      ],
+      "survivor": 1
+    }
+  ],
+  "localWork": {
+    "publication": "Local only. No staging or new commit. Preserve all 159 earlier edits and untracked paths.",
+    "paths": [
+      "Docs/BACKLOG.md",
+      "Docs/DECISIONS.md",
+      "Docs/Handoffs/HANDOFF_2026-11-15_game-direction.md",
+      "Docs/Handoffs/HANDOFF_2026-12-12_unreal.md",
+      "Docs/History/aquila-unreal/20261213T004446Z.json",
+      "Docs/History/aquila-unreal/20261213T004446Z.md",
+      "Docs/History/game-direction/20261213T004446Z.json",
+      "Docs/History/game-direction/20261213T004446Z.md",
+      "Docs/Testing/native-carrier-hangar-trial.json",
+      "HANDOFF.md",
+      "knowledge/combat-design.md",
+      "native/Aquila/README.md",
+      "native/Aquila/Source/Aquila/AquilaCarrierStores.cpp",
+      "native/Aquila/Source/Aquila/AquilaCarrierStores.h",
+      "native/Aquila/Source/Aquila/AquilaFlightPawn.cpp",
+      "native/Aquila/Source/Aquila/AquilaFlightPawn.h",
+      "native/Aquila/Source/Aquila/AquilaGameMode.cpp",
+      "native/Aquila/Source/Aquila/AquilaGameMode.h",
+      "native/Aquila/Source/Aquila/AquilaHangarTrial.cpp",
+      "native/Aquila/Source/Aquila/AquilaHangarTrial.h",
+      "native/Aquila/Source/Aquila/AquilaHangarTrialTests.cpp",
+      "native/Aquila/Source/Aquila/AquilaHangarView.cpp",
+      "reports/aquila-unreal/build_page.py",
+      "reports/aquila-unreal/questions.json",
+      "reports/aquila-unreal/site/index.html",
+      "scripts/native.ps1",
+      "scripts/ship-art-review/boarding_review_mesh.py",
+      "scripts/ship-art-review/hangar_trial.py",
+      "scripts/tests/test_hangar_trial.py"
+    ],
+    "mixedPaths": [
+      "LESSONS.md",
+      "reports/game-direction/DECISIONS.md",
+      "reports/game-direction/build_page.py",
+      "reports/game-direction/site/index.html"
+    ],
+    "mixedBase": ".runtime/hangar386/before/",
+    "reportChecks": {
+      "Paseo": [
+        387,
+        7
+      ],
+      "httpMediaHashesMatched": 12
+    },
+    "launchers": [
+      ".runtime/hangar386/Watch-Delta.cmd",
+      ".runtime/hangar386/Watch-Glacier.cmd"
+    ],
+    "limits": "Keyboard controls and visible launchers were not exercised. No game input injected. Both checkpoint checks reported only the unrelated missing ship guide download."
+  }
+}

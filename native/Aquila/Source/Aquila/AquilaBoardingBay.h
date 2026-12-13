@@ -28,6 +28,9 @@ public:
     int32 HullScale() const { return ScaleFactor; }
     void SelectShip(bool bDelta, bool bManual) { bDeltaTree=bDelta; bManualBridge=bManual; }
     void SelectDuelDeck(bool bGlacier) { bDeltaTree=!bGlacier; bDuelDeck=true; }
+    void SelectShopDeck(bool bGlacier) { bDeltaTree=!bGlacier; bShopDeck=true; }
+    bool ShopDeckReady() const { return bShopDeck && bReviewedExterior && StoredShips.Num()==5 && IsShuttleParked(); }
+    bool ShopFlightLaneClear() const;
     void UpdateDuelInstruments(const FAquilaCampaign& Duel);
     FTransform CoreArrival() const;
     void AnimateCore(double Clock,bool bSpeaking);
@@ -115,6 +118,7 @@ private:
     bool bDoorRequested = false, bCrossing = false, bOutbound = false;
     void BuildHangar();
     void BuildCarrierHall();
+    void BuildShopAccess();
     void BuildSurveyFittings();
     void ScheduleSurvey(double Seconds,FVector WalkerLocation,bool bSeated);
     void FlySurveyCourse(double Seconds);
@@ -129,6 +133,7 @@ private:
     int32 ScaleFactor = 2;
     bool bDeltaTree = false;
     bool bDuelDeck = false;
+    bool bShopDeck = false;
     bool bManualBridge = false;
     bool bReviewedExterior = false;
     void Part(FVector Center, FVector Size, EFinish Finish, bool bSolid = true, FRotator Rotation = FRotator::ZeroRotator,

@@ -1,5 +1,6 @@
 #include "AquilaBoardingBay.h"
 #include "AquilaCarrierLayout.h"
+#include "AquilaShopRoute.h"
 #include "Camera/CameraTypes.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "ProceduralMeshComponent.h"
@@ -152,11 +153,13 @@ void AAquilaBoardingBay::BuildCarrierHall()
         Stripe(X,D,.32,8.*Scale,Guide);
     };
     Mark(0,137.,1.04);
-    for (const auto& Stand : bDeltaTree ? MakeArrayView(DeltaBerths) : MakeArrayView(GlacierBerths))
+    for (auto Stand : bDeltaTree ? MakeArrayView(DeltaBerths) : MakeArrayView(GlacierBerths))
     {
+        const bool Shift=bShopDeck && Stand.X< -140. && Stand.X> -200.;
+        if (Shift) Stand.X=FAquilaShopRoute::StandX;
         const auto Left=AquilaCarrier::Section(Rows,Stand.X-34.*Stand.Scale);
         const auto Right=AquilaCarrier::Section(Rows,Stand.X+34.*Stand.Scale);
-        const double D=FMath::Min(Left.Inboard,Right.Inboard)-46.*Stand.Scale-4.;
+        const double D=Shift ? FAquilaShopRoute::StandDepth : FMath::Min(Left.Inboard,Right.Inboard)-46.*Stand.Scale-4.;
         Mark(Stand.X,D,Stand.Scale);
         auto* CraftFrame=BridgeFrame(RootComponent,P(Stand.X,D+61.*Stand.Scale,0.));
         CraftFrame->SetRelativeScale3D(FVector(Stand.Scale));

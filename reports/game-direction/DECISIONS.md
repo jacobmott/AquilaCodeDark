@@ -1,5 +1,9 @@
 # Ship exterior review decisions
 
+## Round 387 tests the surviving fighter
+
+Jake chose “Build the hangar test” in [the round 386 submission](inbox/20261213T003132Z.json). Test Delta Tree and Glacier Tongue with separate saves. Keep the lost fighter’s berth empty. Reopen the damaged survivor before service, repair and rearm it automatically, then launch only that fighter. This approval covers the isolated exercise. Ordinary duels, campaign saves, acquisition and replacements keep their previous rules.
+
 ## Round 386 saves the carrier work
 
 Jake requested the session wrap. The carrier changes reached the main branch in <code>ae6e36aaac</code>. Both real journals matched. The round 385 proposal would preserve an empty berth and a damaged survivor across a reload. Jake has not approved or declined that test. [Source publication and verification](../../Docs/Testing/native-carrier-wings-publication.json).

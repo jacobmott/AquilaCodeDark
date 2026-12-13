@@ -40,6 +40,7 @@ void AAquilaFlightPawn::EnterDuelBridge()
 
 void AAquilaFlightPawn::SwitchDuelShip()
 {
+    if (ShopVisitor) return;
     const bool FromCore=BeforeCore.IsSet(), Other=!bOnGlacier;
     VisitDuelShip(Other);
     if (FromCore && DuelVisitor && bOnGlacier==Other) TravelToCore();
@@ -130,6 +131,7 @@ void AAquilaFlightPawn::RenderDuelBridge(float Seconds)
 
 void AAquilaFlightPawn::LeaveDuelBridge()
 {
+    if (ShopVisitor) { LeaveShopWalk(); return; }
     auto* PC=DuelVisitor ? Cast<APlayerController>(DuelVisitor->GetController()) : nullptr;
     if (!PC || LastDuelViewFrame==GFrameCounter) return;
     LastDuelViewFrame=GFrameCounter;

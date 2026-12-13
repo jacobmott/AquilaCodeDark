@@ -81,7 +81,8 @@ def encode(run):
         run_log(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-framerate", "24",
                  "-i", frames / f"{ship}-casing-%03d.png", "-framerate", "24", "-i", frames / f"{ship}-power-%03d.png",
                  "-filter_complex", "hstack=inputs=2:shortest=1", "-an", "-c:v", "libx264", "-crf", "17",
-                 "-pix_fmt", "yuv420p", "-movflags", "+faststart", movie], run / f"{ship}-encode.log")
+                 "-pix_fmt", "yuv420p", "-movflags", "+faststart", movie], run / f"{ship}-encode.log",
+                review=f"Carrier damage review, {ship}")
         run_log(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", movie, "-vf",
                  f"select=eq(n\\,{frame})", "-frames:v", "1", "-q:v", "2", run / f"{ship}-receiver.jpg"],
                 run / f"{ship}-poster.log")

@@ -1,0 +1,77 @@
+{
+  "asOfUTC": "2026-12-13T02:15:57+00:00",
+  "report": "aquila-unreal",
+  "round": 10,
+  "source": "Jake in chat after round 9",
+  "rule": "Track recordings in this repository. Footage made for review is temporary. No deletion authorized.",
+  "inventory": ".runtime/recordings/inventory.json",
+  "labelFolder": ".runtime/recordings/labels/",
+  "tool": "scripts/ship-art-review/recordings.py",
+  "summary": {
+    "paths": 335,
+    "distinctContents": 103,
+    "distinctFiles": 225,
+    "bytesCountingHardLinksOnce": 246559586,
+    "unclassified": 0,
+    "temporary": 300,
+    "keep": 35
+  },
+  "examples": [
+    {
+      "path": ".runtime/duel8/pie2/user/Saved/Recordings/Viewport_20261212-195122_BSFGO9N9OS0A0UJ5YXDNQ40O8.mp4",
+      "sha256": "87c3384916f4f98f3c074b2490643ad05275ce231e513bf7b382bdc50ac6907f",
+      "bytes": 6816452,
+      "retention": "temporary",
+      "purpose": "Unreal round 9, superseded hangar preview before the label fix"
+    },
+    {
+      "path": ".runtime/duel8/pie3/user/Saved/Recordings/Viewport_20261212-195551_C3DFJOPWGW6TXO3USBO6YI81E.mp4",
+      "sha256": "60b6c2fca0cea7e4725cb5381bb3dae72ed20afc4a53aec4e862fa9f8324ae36",
+      "bytes": 6883078,
+      "retention": "temporary",
+      "purpose": "Unreal round 9, original of the accepted Next duel review"
+    },
+    {
+      "path": "reports/aquila-unreal/site/media/r9-next-duel.mp4",
+      "sha256": "60b6c2fca0cea7e4725cb5381bb3dae72ed20afc4a53aec4e862fa9f8324ae36",
+      "bytes": 6883078,
+      "retention": "temporary",
+      "purpose": "Unreal round 9, Next duel playback copy for Jake"
+    }
+  ],
+  "verification": {
+    "unchangedPathsSizesTimestampsHashesAndFileIDs": 335,
+    "unresolved": 0,
+    "offlinePythonTests": 39,
+    "automation": "Three review scripts opt in at five successful video output sites. Runner tests used mock commands. No new recording or gameplay.",
+    "paseo": 10,
+    "earlierReportFilesMatchedHTTP": 12
+  },
+  "limits": "Local snapshot. Media and the full inventory stay outside Git. Shared hard links counted once. Asset originals preserved. Review status does not guarantee safe removal or estimate recoverable space. The pre-existing missing concept guide download remains.",
+  "localWork": {
+    "publication": "Local only. Preserve the prior 205 working tree entries and shared index.",
+    "paths": [
+      "Docs/History/aquila-unreal/20261213T021457Z.json",
+      "Docs/History/aquila-unreal/20261213T021457Z.md",
+      "Docs/SessionSave.md",
+      "Docs/Testing/recording-inventory.json",
+      "knowledge/storage.md",
+      "scripts/ship-art-review/boarding_review_run.py",
+      "scripts/ship-art-review/carrier_propulsion.py",
+      "scripts/ship-art-review/receiver_duel.py",
+      "scripts/ship-art-review/recordings.py",
+      "scripts/ship-art-review/spatial_duel.py",
+      "scripts/tests/test_recordings.py"
+    ],
+    "mixedPaths": [
+      "Docs/AI/Unreal/README.md",
+      "Docs/DECISIONS.md",
+      "Docs/Handoffs/HANDOFF_2026-12-12_unreal.md",
+      "Docs/TaskRoutes.md",
+      "HANDOFF.md",
+      "reports/aquila-unreal/build_page.py",
+      "reports/aquila-unreal/site/index.html"
+    ],
+    "mixedBase": ".runtime/review-tracking-10/before/"
+  }
+}

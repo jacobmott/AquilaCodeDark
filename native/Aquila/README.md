@@ -175,6 +175,87 @@ Each carrier’s **Helm** line explains its current maneuver. Guns can call for 
 
 While following a fighter, read its order and remaining cannon rounds beside the camera buttons. Both fighters cross to the opposing carrier. They circle it on separate paths, fire bursts and engage nearby hostile fighters. Each launches with 120 cannon rounds. Survivors return to rearm when empty, when recalled, after severe hull damage or when the fight ends. Returning fighters circle a busy gate. Airborne survivors rejoin their own drifting wreck if their carrier loses power.
 
+### Next duel on Windows
+
+After a moving simulator duel, wait for a single winner, the last incoming shots and all returning fighters. **Next duel** then appears beside **Replay duel**. Next duel saves the winner’s numbered berths, hulls, shields and remaining ammunition before service. Fighters in empty berths stay lost. The hangar automatically repairs and rearms survivors. **Esc** pauses service. The battle clock starts after the flight check. A carrier with no surviving fighters fights alone.
+
+Both ships get standard fittings for the new fight. Only the winning wing carries over. The opposing carrier starts with two fighters. **Replay duel** still starts fresh from the selected fittings. A draw has no Next duel. The fixed comparison and campaign retain their own rules.
+
+Each carrier keeps its latest simulator checkpoint. **Resume Delta Tree** and **Resume Glacier Tongue** appear in the main menu when that carrier has a valid save. Choosing Next duel again with the same winner replaces that carrier’s checkpoint. A failed save leaves the finished duel open. Neither campaign journal participates.
+
+The local launcher uses a separate player folder under `.runtime/next-duel/player/NextDuel`. Automated cases each have their own isolated folder. From the repository root, use one of these commands with the [verified local build](../../Docs/Testing/native-next-duel.json).
+
+```powershell
+py -3.14 -B -X utf8 scripts/ship-art-review/next_duel.py --game .runtime/duel8/final/Windows/Aquila.exe --watch
+py -3.14 -B -X utf8 scripts/ship-art-review/next_duel.py --game .runtime/duel8/final/Windows/Aquila.exe --menu
+py -3.14 -B -X utf8 scripts/ship-art-review/next_duel.py --game .runtime/duel8/final/Windows/Aquila.exe --verify both
+```
+
+The last command uses six different starting configurations. Combat determines all damage and losses. Each case checks the second launch, fresh Replay behavior and an independent restart. See [Unreal play and capture](../../Docs/AI/Unreal/README.md#play-and-capture) for editor review.
+
+### One set of parts for two jobs
+
+The [shared parts build](../../Docs/Testing/native-shared-parts.json) adds turret orders to the Windows simulator. Both jobs use the same shop. The player shortcuts in <code>.runtime/parts17/</code> are <code>Delta.cmd</code> and <code>Glacier.cmd</code>. Each first visit copies a verified victory. Returning preserves that carrier’s private progress. The earlier builds below still show their own milestones.
+
+Each ship has one set of parts for this trial. In the shop or at the counter, choose **Build fighter** (**B**) or **Build turret** (**T**). Each targets the lowest numbered vacancy of that kind. Choose **Save parts and fly** to keep the set. A shop order reserves it immediately. The 26-second job continues while you watch from either room. **Save and exit** pauses the job until the next visit.
+
+Follow the fighter cart to the hangar or watch a numbered case reach deck dispatch. The second job ends at dispatch. The freight lift remains a proposal. Only the delivered order changes the next duel’s roster. Existing fighter service stays automatic. A new service header shows both counts and parts remaining.
+
+Run the comparison from the project folder. Each carrier starts with one turret slot open. The duel determines the fighter loss. The check requires one returning fighter, then compares both jobs and saving the parts in three separate copies of that win.
+
+```powershell
+py -3.14 -B -X utf8 scripts/ship-art-review/shared_parts.py --game .runtime/parts17/ready/Windows/Aquila.exe --verify both
+py -3.14 -B -X utf8 scripts/ship-art-review/shared_parts.py --game .runtime/parts17/ready/Windows/Aquila.exe --play Delta
+py -3.14 -B -X utf8 scripts/ship-art-review/shared_parts.py --game .runtime/parts17/ready/Windows/Aquila.exe --play Glacier
+```
+
+### Machine shop on Windows
+
+Use the [shop build](../../Docs/Testing/native-machine-shop.json) for this prototype. In a moving duel choose **Machine shop** after recovery. Each carrier starts with parts for one replacement. **Build fighter** spends those parts once on the first empty berth. **Save parts and fly** keeps them for later. Ordinary **Next duel** still skips the shop. Replay resets the trial.
+
+Work takes 26 seconds of simulator time. **Hangar view** watches the destination. **Walk gallery** follows the delivery if a job is running. Use the mouse to look, WASD to take over, **F** to follow and **Tab** to return to the shop controls. **B** orders, **V** enters the gallery and **P** pauses. The job continues away from the cart. **Save and exit** stops work until you resume. The game saves progress each second and at departure. The replacement only joins the wing at delivery. **Next duel** then starts automatic service.
+
+The local shortcuts use a copy of each ship’s earlier one-survivor victory. Each keeps progress under its own `.runtime/machine-shop/player/<ship>/NextDuel` folder. Original simulator saves and both match journals stay separate. Run from the repository root.
+
+```powershell
+py -3.14 -B -X utf8 scripts/ship-art-review/machine_shop.py --game .runtime/shop13/final/Windows/Aquila.exe --visit Delta
+py -3.14 -B -X utf8 scripts/ship-art-review/machine_shop.py --game .runtime/shop13/final/Windows/Aquila.exe --visit Glacier
+py -3.14 -B -X utf8 scripts/ship-art-review/machine_shop.py --game .runtime/shop13/final/Windows/Aquila.exe --verify both
+```
+
+The last command starts separate games, earns each victory and closes mid-job. A fresh Windows process resumes each job and checks launches in duel two, parts in duel three and the Replay reset. The round 13 build has a standalone gallery. Use the newer build below for the connected deck.
+
+### Crew route to the machine shop
+
+The [connected Windows simulator](../../Docs/Testing/native-shop-route.json) loads the reviewed carrier interior and the workshop together. The original gallery and shop buttons remain available. **Crew route** or **J** starts a continuous walk from Delta Tree’s Junction 01 or Glacier Tongue’s lift lobby. The amber or blue line leads from the airlock past Peregrine and up the ramp. The distance counts down to the shop.
+
+Wait at the empty cart until **B** appears. Press **B** to order one replacement and follow the cart. Press **R** at the shop or delivery gallery to walk back. You can also return without ordering. Use the mouse to look around. **WASD** takes over walking. **F** retraces a detour and rejoins the route. **Tab** exits the walk to shop controls. Choose **Next duel** when ready.
+
+The shortcuts under `.runtime/route15/` use one private player save per carrier under `.runtime/crew-route/player/`. The first visit copies the corresponding verified round 9 win. Later visits keep progress. The check uses fresh copies, one character per round trip, the ordinary shop actions and an automatic return.
+
+```powershell
+py -3.14 -B -X utf8 scripts/ship-art-review/machine_shop.py --game .runtime/route15/ready/Windows/Aquila.exe --walk Delta
+py -3.14 -B -X utf8 scripts/ship-art-review/machine_shop.py --game .runtime/route15/ready/Windows/Aquila.exe --walk Glacier
+py -3.14 -B -X utf8 scripts/ship-art-review/machine_shop.py --game .runtime/route15/ready/Windows/Aquila.exe --check-route both
+```
+
+**Two-battle hangar exercise.** This separate Windows simulator mode leaves normal duels and both campaign journals alone. Two fighters fly, then a scripted hit destroys one and damages its wingmate. The carrier saves the surviving fighter in its original berth before repairs. After loading the save, watch the carrier repair and rearm it automatically. Only the survivor launches. The exercise stops at its first burst in battle two.
+
+From the repository root, choose one carrier. These commands use the verified local 5.9 package.
+
+```powershell
+py -3.14 -B -X utf8 scripts/ship-art-review/hangar_trial.py Delta --game .runtime/hangar386/package-clean/Windows/Aquila.exe --watch
+py -3.14 -B -X utf8 scripts/ship-art-review/hangar_trial.py Glacier --game .runtime/hangar386/package-clean/Windows/Aquila.exe --watch
+```
+
+Press **Esc** to pause or resume. Once complete, press **R** to replay from the pre-repair save. To start there directly, add `--reopen` followed by that carrier’s `HangarTrial` directory. The [Windows test record](../../Docs/Testing/native-carrier-hangar-trial.json) lists both checkpoint paths. Without `--watch`, a fresh run also reopens the save in a separate process and checks both runs. Each new run gets a separate folder under `.runtime/hangar-trials`.
+
+For a new package from the same content, run the following in an isolated build copy after compiling the editor. It prepares the imported fragment materials and rebuilds the impact material. Package that copy and pass its executable to `--game`. Check the runtime log for material substitutions as well as the cook log.
+
+```powershell
+py -3.14 -B -X utf8 scripts/ship-art-review/aquila_engine.py --headless -run=AquilaContent -ImpactMaterialOnly -NullRHI -nosound -stdout -FullStdOutLogOutput
+```
+
 **Final transmission.** A dying carrier can interrupt either intercom channel, including with the intercom collapsed. Delta asks if the captain can hear her. Glacier asks the captain to stay. With voices muted, the caption still appears. The fatal impact stays alight as secondary breaches vent along the ship for six simulation seconds. Incoming rounds can still burst on its hull until the final explosion. **Replay duel** restores both ships.
 
 In the whole-ship simulator, regular rounds burst on the first charged shield surface they cross. Phase rounds can pass the shield and burst on the first piece of metal they strike. Shots that miss the ship stay in flight.

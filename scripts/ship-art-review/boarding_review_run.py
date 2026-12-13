@@ -42,7 +42,7 @@ def journals():
                 desktop={path.name: digest(path) for path in sorted(DESKTOP.glob("*.json"))})
 
 
-def run_log(args, log):
+def run_log(args, log, *, review=None):
     executable = Path(args[0])
     if executable == ENGINE / "Binaries/Win64/UnrealEditor-Cmd.exe":
         with log.open("wb") as out:
@@ -57,6 +57,9 @@ def run_log(args, log):
                        creationflags=subprocess.CREATE_NO_WINDOW, check=True)
     if executable.name.lower() == "runuat.bat" and "-cook" in args:
         check_cook(log)
+    if review:
+        from recordings import register
+        register([Path(args[-1])], "temporary", review, root=ROOT)
 
 
 def build():

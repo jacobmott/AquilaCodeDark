@@ -135,7 +135,7 @@ void AAquilaFlightPawn::UpdateCamera()
             const FVector Gate=FAquilaCarrierStores::BayPoint(C,Glacier,{0,30,10});
             const FVector Out=(Gate-FAquilaCarrierStores::BayPoint(C,Glacier,{0,0,10})).GetSafeNormal();
             // Keep the observation point at the open door while the craft is still inside.
-            ObserverOrigin=Fighter.Leg==EAquilaEscortLeg::Berthed ? Gate : Fighter.Position;
+            ObserverOrigin=Fighter.Leg==EAquilaEscortLeg::Berthed || Fighter.Leg==EAquilaEscortLeg::Vacant ? Gate : Fighter.Position;
             if (Fighter.Leg==EAquilaEscortLeg::Launching || (Fighter.Leg==EAquilaEscortLeg::Returning && Fighter.LandingAt>=0.))
                 ObserverOrigin+=Out*FMath::Max(0.,(Gate-ObserverOrigin).Dot(Out));
             const FRotator Look=ObserverRotation();
@@ -179,7 +179,14 @@ void AAquilaFlightPawn::WatchEscort(bool Glacier,int32 Berth)
 {
     const auto& C=Game()->Campaign;
     if (!C.DuelStats || !C.DuelStats->Flight) return;
+    const int32 Size=C.Loadout.ForShip(Glacier).EmbarkedFighters();
+    const auto& Store=C.DuelStats->Flight->Stores[int32(Glacier)];
     WatchedFighter=FMath::Clamp(Berth,0,FAquilaCarrierStores::MaxFighters-1);
+    for (int32 K=0; K<Size; ++K)
+    {
+        const int32 I=(WatchedFighter+K)%Size;
+        if (Store.Fighters[I].Leg!=EAquilaEscortLeg::Vacant) { WatchedFighter=I; break; }
+    }
     const FVector Gate=FAquilaCarrierStores::BayPoint(C,Glacier,{0,0,10});
     const FVector Outside=FAquilaCarrierStores::BayPoint(C,Glacier,{38,100,40});
     const FRotator Look=(Gate-Outside).Rotation();
