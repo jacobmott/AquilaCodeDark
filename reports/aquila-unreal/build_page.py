@@ -776,6 +776,38 @@ def main(out):
         short="Proposed trial", follows="aquila-unreal-r15-next")
     entry = page.entry(16, "One set of parts, two losses", choice, when="2026-12-13 UTC") + entry
     entry = shared_parts(out) + entry
+    saved = decide.recap(
+        "The carrier changes reached the main branch. The handoff keeps the visual review paused.",
+        [
+            ("Shop", "Both carriers passed all three choices using separate copies of each win."),
+            ("Checks", "All 32 editor checks passed. All 44 Python tests passed again."),
+            ("Progress", "Both real journals still match. No game launch during the wrap."),
+            ("Local work", "All 159 earlier changes stayed local."),
+            ("Art", "Saved your notes on both fighters, hangars, shops and the possible AI core room review."),
+        ],
+        dict(did="Saved the working simulator, test results and restart instructions.",
+             why="A fresh session can pick up here without repeating the trials.",
+             working="The remote branch matched the reviewed source.",
+             not_working="The ship guide still points to a missing download.",
+             next="Wait for Jake before starting the visual discussion."))
+    restart = (HERE.parents[1] / "Docs/Handoffs/PROMPT_2026-12-12_shared-parts.txt").read_text(encoding="utf-8")
+    proof = """<table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody>
+    <tr><td>Source</td><td><code>fee77f65e0</code> verified on <code>origin/main</code>.
+    Git checked 1,719 files. Only our changes from six shared files went into the commit.</td></tr>
+    <tr><td>Shop trials</td><td>Each ship started with one empty turret slot and lost a fighter during play.
+    Orders resumed after a restart and charged once.</td></tr>
+    <tr><td>Limits</td><td>Two passing editor checks logged warnings about a network timeout and rejected saves.
+    Manual input and Android remain untested.</td></tr>
+    <tr><td>Storage</td><td>Builds, assets and recordings stayed local. Nothing deleted.</td></tr>
+    </tbody></table><h3>Restart prompt</h3>"""
+    saved += decide.info_thread(
+        "aquila-unreal-r18-result", "The source commit covers 102 files.",
+        body_html=proof + "<pre>" + html.escape(restart) + "</pre>",
+        short="Session wrap", follows="aquila-unreal-r17-result")
+    saved += decide.whats_next(
+        "aquila-unreal-r18-next", "Paused. The visual discussion can start with the fighters when you choose.",
+        short="Visual review", follows="aquila-unreal-r17-next")
+    entry = page.entry(18, "Carrier shops saved", saved, when="2026-12-13 UTC") + entry
     doc = page.document("Aquila Unreal version", "<main>" + entry + "</main>", "aquila-unreal", folder=HERE)
     decide.require_ok(doc, root=out)
     decide.save_questions(doc, folder=HERE)

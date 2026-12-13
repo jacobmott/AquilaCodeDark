@@ -1,0 +1,13 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Carrier shops wrapped, Unreal round 18.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-12-12_unreal.md in full.
+Report http://127.0.0.1:8984/?agentreport=1&paseoAgent=6571a342-7d2d-4f6d-b0f6-863bd65f08f4 (reports/aquila-unreal/).
+Last real inbox read was reports/aquila-unreal/inbox/20261213T023326Z.json. Later approvals came through chat.
+Source reached origin/main in fee77f65e0. Preserve 159 earlier local changes. Keep assets, recordings and builds local.
+Launcher 5.9 only. All six Windows comparisons passed. Manual controls and Android untested.
+Aquila closed. Reports 8984 and 8953 and Research Console 8776 answered. No game job running.
+Recheck both real journals before any authorized launch. Never inject input. Keep the original simulator wins intact.
+Jake chooses when to resume.
+1. Discuss fighter silhouettes, visible fittings and effect alignment, then hangars, shops and possibly the AI core room.
+2. Defer the visual review.
+No art pass started. D&B paused. No further spend, generation, deletion, transfer or publication authority.
+Do not start any of this. Read, say where things stand, then wait.
