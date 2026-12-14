@@ -472,12 +472,12 @@ def gallery_players(out, turn):
             return page.copy_media(root / path, out, name=name)
         return "media/" + name if (out / "media" / name).is_file() else None
 
-    def player(key, data, number, caption, marks):
+    def player(key, data, number, caption, marks, *, label_turn=turn):
         clip = media(data["file"], f"r{turn}-{key}.mp4")
         if not clip:
             return f"<p>{caption} · Local video unavailable.</p>"
         poster = media(data["poster"]["file"], f"r{turn}-{key}.png")
-        view = page.figure(clip, f"{turn}.{number}", caption).replace(" muted loop playsinline", " muted playsinline")
+        view = page.figure(clip, f"{label_turn}.{number}", caption).replace(" muted loop playsinline", " muted playsinline")
         if poster:
             view = view.replace("<video ", f'<video poster="{poster}" ')
         # The crew tour in round 29 loads the shared player once for the entire report.
@@ -485,6 +485,45 @@ def gallery_players(out, turn):
         return view.replace("</figure>", f'<div class="play29">{buttons}</div></figure>')
 
     return media, player
+
+
+def fighter_handoff(out):
+    root = HERE.parents[1]
+    saved = json.loads((root / "Docs/Testing/native-fighter-publication.json").read_bytes())
+    proof = json.loads((root / "Docs/Testing/native-fighter-movie.json").read_bytes())
+    prompt = (root / "Docs/Handoffs/PROMPT_2026-12-13_fighters.txt").read_text(encoding="utf-8")
+    recap = decide.recap(
+        "Both fighter designs and carrier shops are saved. The next session starts paused.",
+        [
+            ("Source", "The remote branch contains the changes for both carriers."),
+            ("Tests", "All 47 local tests passed. I also checked the saved results from 28 Windows runs."),
+            ("Saves", "Both original wins and both real journals match their earlier copies."),
+            ("Local files", "Both games, the art and all recordings stayed on this PC."),
+            ("Next session", "The restart prompt keeps the game closed until you choose what to check."),
+        ],
+        dict(did="Saved the fighter work, test results and restart prompt.",
+             why="The next session needs the approved designs and the remaining visual issues.",
+             working="Both fighters launched, returned for repairs and flew again.",
+             not_working="Older damaged models still appear during repairs. The camera briefly loses each fighter on return.",
+             next="Wait for your choice before resuming."))
+    _, player = gallery_players(out, 41)
+    body = player("Both", proof["clips"]["Both"], 1, "Both fighters · 40 seconds",
+                  [(0, "Delta Tree"), (10, "Return"), (12, "Repair"), (20, "Glacier Tongue"),
+                   (30, "Return"), (32, "Repair")], label_turn=42)
+    body += f"""<p>The wings change at 15 and 35 seconds. <a href="#h41">Round 41 has both full flights.</a></p>
+        <table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody>
+        <tr><td>Source</td><td>Verified <code>{saved['commit'][:10]}</code> on <code>origin/main</code>.
+        The commit covers {saved['pathCount']} files. All 159 earlier changes stayed separate.</td></tr>
+        <tr><td>Remaining checks</td><td>Manual controls, performance and Android remain untested.
+        A link in the ship guide still points to a missing download.</td></tr>
+        </tbody></table><h3>Restart prompt</h3><pre>{html.escape(prompt)}</pre>"""
+    recap += decide.info_thread(
+        "aquila-unreal-r42-saved", "Saved the fighter review and checked both flights.",
+        body_html=body, short="Session handoff", follows="aquila-unreal-r41-flight")
+    recap += decide.whats_next(
+        "aquila-unreal-r42-next", "Paused. Repairs, the return camera and the faint outline on Glacier remain open.",
+        short="Waiting for Jake", follows="aquila-unreal-r41-next")
+    return page.entry(42, "Fighter review saved", recap, when="2026-12-14 UTC")
 
 
 def fighter_movie(out):
@@ -2614,6 +2653,7 @@ def main(out):
     entry = fighter_finish(out) + entry
     entry = fighter_player(out) + entry
     entry = fighter_movie(out) + entry
+    entry = fighter_handoff(out) + entry
     doc = page.document("Aquila Unreal version", "<main>" + entry + "</main>", "aquila-unreal", folder=HERE)
     decide.require_ok(doc, root=out)
     decide.save_questions(doc, folder=HERE)

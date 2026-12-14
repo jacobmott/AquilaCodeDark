@@ -1,0 +1,16 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Unreal round 42. Fighter review wrapped.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-12-12_unreal.md in full.
+Report http://127.0.0.1:8984/?agentreport=1&paseoAgent=eb5ffb62-2d1b-46da-844a-648f95a088e3 (reports/aquila-unreal/).
+Last real inbox read was reports/aquila-unreal/inbox/20261213T235857Z.json. Jake requested filming in chat.
+Source 43566e7cab reached origin/main. Preserve 159 earlier changes. Keep builds, assets and recordings local.
+Round 40 passed 28 automated Windows runs. Round 41 filmed both fighters with normal shields.
+Manual controls, performance and Android untested. Aquila closed. No game job running.
+Report 8984 and Research Console 8776 answered. No listener on 8953.
+Epic Launcher 5.9 only. Recheck both real journals before each authorized launch. Never inject input. Preserve both original simulator wins.
+Keep seated pilots, open hangars and wall lettering. AI core rooms deferred. D&B paused.
+Jake chooses whether to stay paused or authorize one of these checks.
+1. Compare the older damaged models with the refined fighters at repair completion.
+2. Investigate the return camera losing each fighter.
+3. Compare Glacier’s outline with shield glow on and off in an isolated copy.
+No further launch, spend, generation, deletion, transfer, deployment or publication authority.
+Do not start any of this. Read, say where things stand, then wait.
