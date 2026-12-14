@@ -18,11 +18,8 @@ void AAquilaMachineShop::MakeDispatch(int32 Slot)
         Block({11.+S*11.7,15.,14.2},{1.15,.24,.34},Lamp);
     }
     Block({11.,25.,15.95},{25.,19.,1.25},Iron);
-    Block({11.,15.4,15.68},{24.,.55,2.65},Shadow);
-    Block({11.,15.02,14.51},{24.1,.35,.16},Accent);
-    Sign(TEXT("D E C K    /    D I S P A T C H"),{11.,15.,15.8},1.4,-90.,Ink);
     Accepted=Node();
-    Block({11.,14.9,14.5},{21.,.21,.35},Ice,Accepted);
+    Block({11.,14.9,15.62},{21.,.21,.35},Ice,Accepted);
     // Colour-coded sealed consignment. Its slot number travels with it across the rollers.
     Cargo=Node();
     Cover=Node(Cargo);

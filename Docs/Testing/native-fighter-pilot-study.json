@@ -1,0 +1,66 @@
+{
+  "round": 21,
+  "localDate": "2026-12-13",
+  "scope": "Static design study. No new pilot, canopy, camera, render or game run.",
+  "modelCheck": "Docs/Testing/native-fighter-visual-review.json",
+  "artManifest": "Docs/Plans/ShipHulls/carrier-fighter-art-sources.json",
+  "source": [
+    "native/Aquila/Source/Aquila/AquilaShopRoute.h#L9",
+    "native/Aquila/Source/Aquila/AquilaMachineShop.h#L22",
+    "native/Aquila/Source/Aquila/AquilaMachineShop.cpp#L339-L346",
+    "native/Aquila/Source/Aquila/AquilaBoarding.cpp#L42-L43",
+    "native/Aquila/Source/Aquila/AquilaBoarding.cpp#L451-L456"
+  ],
+  "gallery": {
+    "lateral": -31,
+    "floor": 8,
+    "walkerHeight": 1.8,
+    "eyeAboveFloor": 1.64,
+    "horizontalDegrees": 82,
+    "view": "Standing directly beside the proposed helmet along the gallery centerline. Aim at its center. Existing captures show other positions."
+  },
+  "designAssumptions": {
+    "helmetDiameter": 0.30,
+    "shoulderWidth": 0.54,
+    "shoulderDropFromCenter": 0.30,
+    "detailDegrees": 20,
+    "screenWidth": 1600,
+    "limits": "Seat points and sizes are proposals. Test markers only. No interior clearance, glass shading, sightline in motion or final fit proven."
+  },
+  "method": [
+    "Use metres forward, right and up about the centered intact hull. Verify both sets of exported triangles match. Cart lift equals 2.65 minus the lowest hull Z.",
+    "Trace from each gallery eye to 41 evenly spaced points on the vertical helmet diameter and 41 across the shoulders. Include endpoints. Count all triangle intersections on each segment, merging duplicate hits. Each sample crosses opaque geometry.",
+    "Crossings below give right and up in metres, from viewer to target. Overhead and ahead count intersections straight out from helmet center. The two Delta hits on the gallery ray mark two surfaces of a wall.",
+    "Estimate projected diameter in pixels as screen width times helmet diameter divided by twice range times tangent of half the horizontal field angle. Values in order for 82 and 20 degrees. No lens change in game."
+  ],
+  "stations": {
+    "delta-tree": {
+      "label": "Delta Tree",
+      "helmetCenter": [5.75, 0, 4.80],
+      "lift": 8.7770,
+      "range": 31.2490,
+      "helmetPixels": [8.84, 43.56],
+      "overhead": 0,
+      "ahead": 0,
+      "crossings": {
+        "helmet": [[-1.450, 4.616], [-1.281, 4.637]],
+        "nearShoulder": [[-1.638, 4.338], [-1.475, 4.357]],
+        "farShoulder": [[-1.664, 4.275], [-1.509, 4.293]]
+      }
+    },
+    "glacier-tongue": {
+      "label": "Glacier Tongue",
+      "helmetCenter": [0.50, 0, 4.20],
+      "lift": 7.5914,
+      "range": 31.0746,
+      "helmetPixels": [8.88, 43.80],
+      "overhead": 1,
+      "ahead": 1,
+      "crossings": {
+        "helmet": [[-1.549, 4.092]],
+        "nearShoulder": [[-1.711, 3.813]],
+        "farShoulder": [[-1.726, 3.782]]
+      }
+    }
+  }
+}

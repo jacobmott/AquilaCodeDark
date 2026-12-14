@@ -1,0 +1,596 @@
+{
+  "verifiedUTC": "2026-12-13T11:19:16.535507+00:00",
+  "approval": "Chat after round 31. Local tests and recordings only.",
+  "version": "Epic Launcher 5.9.0 CL 61469031",
+  "previous": "Docs/Testing/native-delivery-camera.json",
+  "scope": "Isolated Windows Development build. Shop active. Join by calling the existing gallery action at 4 or 19 seconds. No simulated inputs. Play In Editor recordings at game speed. Packaged checks at fixed 30 Hz.",
+  "verdict": "Both early entries passed. Both late entries briefly lost the cockpit during pullback and again while catching up. All four pilot views returned to the previous heading. No gameplay fix applied.",
+  "method": "Compare the camera line to the seat against the door frame and trim in shop coordinates each update. Report intervals from the order up to the first clear sample. Compare world rotations before and after the pilot view. Cross-check against recordings. The last raw dot product mixes coordinate spaces and is excluded.",
+  "review": {
+    "file": ".runtime/gallery32/gallery.mp4",
+    "sha256": "1a219a1227c03f0c6c57aca8396bf8cd045038c022c75b45f81d7c310ad8715e",
+    "width": 1920,
+    "height": 570,
+    "duration": 38.0,
+    "frames": 1140,
+    "poster": {
+      "file": ".runtime/gallery32/gallery.png",
+      "sha256": "51631dc45b0e44c863bd5d9901fd15dde8d7d03b46954a8a4723db3e701b2fc0"
+    },
+    "edit": [
+      {
+        "lengthSeconds": 16,
+        "left": {
+          "take": "DeltaBefore",
+          "fromSeconds": 21.024
+        },
+        "right": {
+          "take": "DeltaDuring",
+          "fromSeconds": 20.988
+        }
+      },
+      {
+        "lengthSeconds": 16,
+        "left": {
+          "take": "GlacierBefore",
+          "fromSeconds": 20.747
+        },
+        "right": {
+          "take": "GlacierDuring",
+          "fromSeconds": 20.852
+        }
+      },
+      {
+        "lengthSeconds": 6,
+        "left": {
+          "take": "DeltaDuring",
+          "fromSeconds": 45.846
+        },
+        "right": {
+          "take": "GlacierDuring",
+          "fromSeconds": 45.686
+        }
+      }
+    ]
+  },
+  "tests": {
+    "probe": {
+      "file": ".runtime/gallery32/GalleryCheck.inl",
+      "sha256": "851b2b6e8b1bb1b4d5281a2ee0867f4d078e35bb8653119b7d0d742975af0472"
+    },
+    "analysis": {
+      "file": ".runtime/gallery32/measure.py",
+      "sha256": "b0763aa08671c76841b1730aebedb0fbefe9db6733b64edc33172bf265f7bccc"
+    },
+    "setup": {
+      "file": ".runtime/gallery32/inject.py",
+      "sha256": "3d68d100cb9baadbbc17a2a451e995fb2255e4e6e6921f14c094149d887be065"
+    },
+    "artFilesUnchanged": 1540,
+    "earlierLocalFilesUnchanged": 159,
+    "sourceFilesCompared": 146,
+    "originalWinsUnchanged": true,
+    "bothJournalsUnchanged": true,
+    "revision": 151681,
+    "parent": 151680,
+    "manualControls": false,
+    "android": false
+  },
+  "build": {
+    "launcher": ".runtime/gallery32/windows/Aquila.exe",
+    "binarySHA256": "0eb4143d844403d17517724b180c19e20db680291e428f3d1d93e7c233d856ea",
+    "editorLog": ".runtime/gallery32/editor01.log",
+    "cookLog": ".runtime/gallery32/windows.log",
+    "testSource": {
+      "file": ".runtime/gallery32/package/native/Aquila/Source/Aquila/AquilaShopView.cpp",
+      "sha256": "dd28d1d75d746334a4fda702e64ae2d845a930b03606519f03d4249e08978f95"
+    },
+    "productionSource": {
+      "file": "native/Aquila/Source/Aquila/AquilaShopView.cpp",
+      "sha256": "4328ee226c613d0a3a9365f9a1409a7c498aeb9fbc2ea3886095c0e25aa64858"
+    },
+    "preparedMaterials": {
+      "native/Aquila/Content/Foundation/BoardingReview/Delta/SM_DeltaReview/Materials/M_Delta_017.uasset": "c2a3bc3068a250fdc4ff5986358bb91b81351bdea8e4f2c8648cc57d638572c8",
+      "native/Aquila/Content/Foundation/BoardingReview/Glacier/SM_GlacierReview/Materials/M_Glacier_012.uasset": "6497dacedb9638aabf81785eccb624b8bdf5303f33bd1591d259c27df33db038",
+      "native/Aquila/Content/Foundation/CarrierRig/Delta/DeltaFracture/Materials/Freshly_torn_alloy.uasset": "94958db8c2c0322aec6bc07e71679b5328e45b65c6d9d46b90b9797cf2080ec6",
+      "native/Aquila/Content/Foundation/CarrierRig/Delta/DeltaStudy/Materials/Ivory_casing.uasset": "6822f742ea5b3b64c26417e6b7e8ab72def3bf2c5e6fc17b087fa6c4d5b8853b",
+      "native/Aquila/Content/Foundation/CarrierRig/Glacier/GlacierFracture/Materials/Freshly_torn_alloy.uasset": "d1f58fc6eda7b180bbbfc8f9d9459b961eba678bd8353df99625b5a432ac7015",
+      "native/Aquila/Content/Foundation/CarrierRig/Glacier/GlacierStudy/Materials/Silver_armor.uasset": "fc683aa36acc230ef5fb8cef68e85095d15d1c0250ceafc4577beeb595d32e1d",
+      "native/Aquila/Content/Foundation/M_ImpactVolume.uasset": "ae235b8ac89db26701425afc057d3094e51a26852da86b5096a24541fdb20bdc"
+    }
+  },
+  "cases": {
+    "DeltaBefore": {
+      "recording": {
+        "file": ".runtime/gallery32/DeltaBefore/user/Saved/Recordings/Viewport_20261213-051454_B6KXECJ94MA66C6Z8646TQEIC.mp4",
+        "sha256": "91c225b0348c6db4616d721ffe9c89b15850a6aa8e4eef50ea0ae07b96234549",
+        "width": 1280,
+        "height": 688,
+        "duration": 40.519,
+        "frames": 1215,
+        "poster": {
+          "file": ".runtime/gallery32/DeltaBefore.png",
+          "sha256": "8166e57e8253bcb269fc00808267a5891b99e8fd794febdf4ebc7d9fe9057eea"
+        },
+        "result": ".runtime/gallery32/DeltaBefore/result.json",
+        "log": ".runtime/gallery32/DeltaBefore/editor.log",
+        "exit": 0,
+        "reason": "ok",
+        "processWarnings": {
+          "LogTextureGraph": 1,
+          "LogModelContextProtocol": 1,
+          "LogDesktopPlatform": 1
+        },
+        "original": {
+          "file": ".runtime/shared-parts/20261213T041356.153672Z/Delta/Win/NextDuel/Delta.json",
+          "sha256": "d484dedb79de99ed315a55bb78e523a26bd70fafc98f17a2b6c19078af84af07"
+        },
+        "privateSave": {
+          "file": ".runtime/gallery32/saveDeltaBefore/NextDuel/Delta.json",
+          "sha256": "a2cad3a6edd740e0d93b6c26065d77a5c04ef7c596be0c2dfb74eac49d9d6d51"
+        },
+        "berth": 2,
+        "journalsUnchanged": true,
+        "measurements": {
+          "joinAfterOrder": 4.0072,
+          "cartAtEntryMetres": 0.0,
+          "visitorAtEntryMetres": -17.0,
+          "samples": 3156,
+          "clearAt76Percent": true,
+          "clearThroughout": true,
+          "blockedSecondsFromOrder": [],
+          "deliverySeconds": 26.0029,
+          "visitorBehindAtDeliveryMetres": 12.2,
+          "cameraRetreatMetres": 6.759,
+          "visitorSettledSeconds": 29.478,
+          "pilotVisibleFrom": 30.4905,
+          "pilotLensDegrees": 12.0,
+          "restoredFrom": 33.493,
+          "restoredDegrees": 82.0,
+          "headingDeltaDegrees": 0.0,
+          "videoSeconds": {
+            "order": 4.024,
+            "join": 8.054,
+            "cross": 23.783,
+            "delivery": 30.046,
+            "arrival": 33.516,
+            "finish": 39.518,
+            "pilot": 34.528,
+            "restore": 37.532
+          }
+        },
+        "dropped": 0,
+        "observedFPS": 29.99
+      },
+      "packaged": {
+        "result": ".runtime/gallery32/testDeltaBefore/result.json",
+        "log": ".runtime/gallery32/testDeltaBefore/game.log",
+        "exit": 0,
+        "reason": "ok",
+        "processWarnings": {},
+        "original": {
+          "file": ".runtime/shared-parts/20261213T041356.153672Z/Delta/Win/NextDuel/Delta.json",
+          "sha256": "d484dedb79de99ed315a55bb78e523a26bd70fafc98f17a2b6c19078af84af07"
+        },
+        "privateSave": {
+          "file": ".runtime/gallery32/savetestDeltaBefore/NextDuel/Delta.json",
+          "sha256": "a2cad3a6edd740e0d93b6c26065d77a5c04ef7c596be0c2dfb74eac49d9d6d51"
+        },
+        "berth": 2,
+        "journalsUnchanged": true,
+        "measurements": {
+          "joinAfterOrder": 4.0,
+          "cartAtEntryMetres": 0.0,
+          "visitorAtEntryMetres": -17.0,
+          "samples": 945,
+          "clearAt76Percent": true,
+          "clearThroughout": true,
+          "blockedSecondsFromOrder": [],
+          "deliverySeconds": 26.0,
+          "visitorBehindAtDeliveryMetres": 12.204,
+          "cameraRetreatMetres": 6.67,
+          "visitorSettledSeconds": 29.4667,
+          "pilotVisibleFrom": 30.5,
+          "pilotLensDegrees": 12.0,
+          "restoredFrom": 33.5,
+          "restoredDegrees": 82.0,
+          "headingDeltaDegrees": 0.0
+        },
+        "frames": {
+          "crossing.png": "e96fba35f3d55e74f0af20c73ccf86d7c2cf6342a5502ffe938fc9aedc880c26",
+          "delivered.png": "aca034a43e788741a77d19a50480d76af0e993627d7f544d8e8a09d2df0c78ca",
+          "enter.png": "e3fe73180ea783c683e94035c8b6708dcdf7cf3b5a3165103a4a9e8645a15b42",
+          "follow.png": "0df83b54d3b98e1a1e8dd242ea21897c0bc85ec0728b5f0f40bd0ef6c9bd72fb",
+          "pilot.png": "02e7bc52e24db0cb4fe3ff6da5581f0b650d690fd6e3029920643aa19ca9db45",
+          "restored.png": "68edff8e3c6027f78838c815030f7301f47f766f03377e4820cea5cfbb7370cf",
+          "return.png": "d569fc1799e489f6b8d7caeae646c315f55d7dd2415b6c113cc15a603ee241e7",
+          "standing.png": "7646d1438ffa71f867ba44b6c13bfceafda1c0f952c28cf0543c78e31ff19a13",
+          "turn.png": "edad98edea103aa2d08a0e570015dc00764556aa2074a0ea1b4ba6aa0f2110d3",
+          "wide.png": "783122a7ab3ca6d94fbdebfb143dd626e4702ac08816a8aa443e7e8ab3fc676c"
+        }
+      }
+    },
+    "DeltaDuring": {
+      "recording": {
+        "file": ".runtime/gallery32/DeltaDuring/user/Saved/Recordings/Viewport_20261213-051318_A3QEQA6Z2EISM4V5R53OAGBDR.mp4",
+        "sha256": "0ed9afcadac5072ffe485ddd087cb5cdba6572ba16f3ef11d797ebf52557b899",
+        "width": 1280,
+        "height": 688,
+        "duration": 53.234,
+        "frames": 1590,
+        "poster": {
+          "file": ".runtime/gallery32/DeltaDuring.png",
+          "sha256": "ad83f91c29dc14a754158beab85cc961802c6341e508394d73df2b51502f2854"
+        },
+        "result": ".runtime/gallery32/DeltaDuring/result.json",
+        "log": ".runtime/gallery32/DeltaDuring/editor.log",
+        "exit": 0,
+        "reason": "ok",
+        "processWarnings": {
+          "LogTextureGraph": 1,
+          "LogModelContextProtocol": 1,
+          "LogDesktopPlatform": 1
+        },
+        "original": {
+          "file": ".runtime/shared-parts/20261213T041356.153672Z/Delta/Win/NextDuel/Delta.json",
+          "sha256": "d484dedb79de99ed315a55bb78e523a26bd70fafc98f17a2b6c19078af84af07"
+        },
+        "privateSave": {
+          "file": ".runtime/gallery32/saveDeltaDuring/NextDuel/Delta.json",
+          "sha256": "a2cad3a6edd740e0d93b6c26065d77a5c04ef7c596be0c2dfb74eac49d9d6d51"
+        },
+        "berth": 2,
+        "journalsUnchanged": true,
+        "measurements": {
+          "joinAfterOrder": 19.0036,
+          "cartAtEntryMetres": 32.0291,
+          "visitorAtEntryMetres": -17.0,
+          "samples": 2492,
+          "clearAt76Percent": true,
+          "clearThroughout": false,
+          "blockedSecondsFromOrder": [
+            {
+              "start": 22.714,
+              "end": 23.511,
+              "duration": 0.797,
+              "samples": 60
+            },
+            {
+              "start": 28.043,
+              "end": 32.03,
+              "duration": 3.987,
+              "samples": 361
+            }
+          ],
+          "deliverySeconds": 26.0016,
+          "visitorBehindAtDeliveryMetres": 56.672,
+          "cameraRetreatMetres": 38.511,
+          "visitorSettledSeconds": 42.1794,
+          "pilotVisibleFrom": 43.1921,
+          "pilotLensDegrees": 12.0,
+          "restoredFrom": 46.2027,
+          "restoredDegrees": 82.0,
+          "headingDeltaDegrees": 0.0,
+          "videoSeconds": {
+            "order": 3.988,
+            "join": 23.034,
+            "cross": 23.749,
+            "delivery": 30.018,
+            "arrival": 46.184,
+            "finish": 52.189,
+            "pilot": 47.196,
+            "restore": 50.207
+          }
+        },
+        "dropped": 0,
+        "observedFPS": 29.87
+      },
+      "packaged": {
+        "result": ".runtime/gallery32/testDeltaDuring/result.json",
+        "log": ".runtime/gallery32/testDeltaDuring/game.log",
+        "exit": 0,
+        "reason": "ok",
+        "processWarnings": {},
+        "original": {
+          "file": ".runtime/shared-parts/20261213T041356.153672Z/Delta/Win/NextDuel/Delta.json",
+          "sha256": "d484dedb79de99ed315a55bb78e523a26bd70fafc98f17a2b6c19078af84af07"
+        },
+        "privateSave": {
+          "file": ".runtime/gallery32/savetestDeltaDuring/NextDuel/Delta.json",
+          "sha256": "a2cad3a6edd740e0d93b6c26065d77a5c04ef7c596be0c2dfb74eac49d9d6d51"
+        },
+        "berth": 2,
+        "journalsUnchanged": true,
+        "measurements": {
+          "joinAfterOrder": 19.0,
+          "cartAtEntryMetres": 32.0,
+          "visitorAtEntryMetres": -17.0,
+          "samples": 875,
+          "clearAt76Percent": true,
+          "clearThroughout": false,
+          "blockedSecondsFromOrder": [
+            {
+              "start": 22.733,
+              "end": 23.533,
+              "duration": 0.8,
+              "samples": 24
+            },
+            {
+              "start": 28.0,
+              "end": 32.0,
+              "duration": 4.0,
+              "samples": 120
+            }
+          ],
+          "deliverySeconds": 26.0,
+          "visitorBehindAtDeliveryMetres": 56.506,
+          "cameraRetreatMetres": 38.341,
+          "visitorSettledSeconds": 42.1333,
+          "pilotVisibleFrom": 43.1667,
+          "pilotLensDegrees": 12.0,
+          "restoredFrom": 46.1667,
+          "restoredDegrees": 82.0,
+          "headingDeltaDegrees": 0.0
+        },
+        "frames": {
+          "crossing.png": "969edb385339da2802c432ba90c133f34abfb26e207308873b6e177fabccdead",
+          "delivered.png": "e66a38396a8dd574c343c8dbda26bf09a7b250902c14c0c539fc5f8dd300e187",
+          "enter.png": "3f4f927e4bb3118a59e9573155e89ee896b995cd901ea5ca5615dac0416731f6",
+          "follow.png": "6c84719958b7709eba7f9dfe59e0731ee0ce5f08515fbfe90532b52e04ca365c",
+          "pilot.png": "53cb6a10f867693b2dee7e7a6355d250e78c013779fe9fa35ae8fce5b8186439",
+          "restored.png": "dd3f05f63fb8ab3abb17049c5868e2f82fe6aae1e5b624e8e1b6359b0501ee71",
+          "return.png": "c02ad937a7c2bc6efa713a52678a9291cda250827a47d12c7e57540753e8b1b2",
+          "standing.png": "e6e324cc54517dc48e4a6939f2bff9d1e3d9970d3519c57d65eec226b7064cc2",
+          "turn.png": "c5e214c61a4b7312df77fa6eafd1c468e936d77dfbe85487b4138a482c6ef7c1",
+          "wide.png": "72f5d04e9c9f796c9ad3b113b1f71db72422376dc0b8038431f89f358d3e39c3"
+        }
+      }
+    },
+    "GlacierBefore": {
+      "recording": {
+        "file": ".runtime/gallery32/GlacierBefore/user/Saved/Recordings/Viewport_20261213-051803_A6ALY54ZU6JNC9OXRZU2MZOEJ.mp4",
+        "sha256": "b07b4c53f63747ce15d64f3c21f84da65bc79fdd991afa0afaff9e82b5716ffd",
+        "width": 1280,
+        "height": 688,
+        "duration": 40.401,
+        "frames": 1212,
+        "poster": {
+          "file": ".runtime/gallery32/GlacierBefore.png",
+          "sha256": "df3b7187763176a0193f4449508331ce8d3ccfeec14b9421d3d7f3822449b4d4"
+        },
+        "result": ".runtime/gallery32/GlacierBefore/result.json",
+        "log": ".runtime/gallery32/GlacierBefore/editor.log",
+        "exit": 0,
+        "reason": "ok",
+        "processWarnings": {
+          "LogTextureGraph": 1,
+          "LogModelContextProtocol": 1
+        },
+        "original": {
+          "file": ".runtime/shared-parts/20261213T041356.153672Z/Glacier/Win/NextDuel/Glacier.json",
+          "sha256": "59ddb55294d70ccc17dbe6c80b4231cfa26021bdbd91665cf7c8a52c3f91f486"
+        },
+        "privateSave": {
+          "file": ".runtime/gallery32/saveGlacierBefore/NextDuel/Glacier.json",
+          "sha256": "69dc90ce90453b8628edaa464cae9feb87d93f92674bcaa0dd35464d86292701"
+        },
+        "berth": 1,
+        "journalsUnchanged": true,
+        "measurements": {
+          "joinAfterOrder": 4.0083,
+          "cartAtEntryMetres": 0.0,
+          "visitorAtEntryMetres": -17.0,
+          "samples": 3497,
+          "clearAt76Percent": true,
+          "clearThroughout": true,
+          "blockedSecondsFromOrder": [],
+          "deliverySeconds": 26.0048,
+          "visitorBehindAtDeliveryMetres": 12.192,
+          "cameraRetreatMetres": 6.761,
+          "visitorSettledSeconds": 29.4714,
+          "pilotVisibleFrom": 30.4879,
+          "pilotLensDegrees": 12.0,
+          "restoredFrom": 33.4834,
+          "restoredDegrees": 82.0,
+          "headingDeltaDegrees": 0.0,
+          "videoSeconds": {
+            "order": 3.747,
+            "join": 7.788,
+            "cross": 23.518,
+            "delivery": 29.779,
+            "arrival": 33.241,
+            "finish": 39.245,
+            "pilot": 34.258,
+            "restore": 37.254
+          }
+        },
+        "dropped": 0,
+        "observedFPS": 30.0
+      },
+      "packaged": {
+        "result": ".runtime/gallery32/testGlacierBefore/result.json",
+        "log": ".runtime/gallery32/testGlacierBefore/game.log",
+        "exit": 0,
+        "reason": "ok",
+        "processWarnings": {},
+        "original": {
+          "file": ".runtime/shared-parts/20261213T041356.153672Z/Glacier/Win/NextDuel/Glacier.json",
+          "sha256": "59ddb55294d70ccc17dbe6c80b4231cfa26021bdbd91665cf7c8a52c3f91f486"
+        },
+        "privateSave": {
+          "file": ".runtime/gallery32/savetestGlacierBefore/NextDuel/Glacier.json",
+          "sha256": "69dc90ce90453b8628edaa464cae9feb87d93f92674bcaa0dd35464d86292701"
+        },
+        "berth": 1,
+        "journalsUnchanged": true,
+        "measurements": {
+          "joinAfterOrder": 4.0,
+          "cartAtEntryMetres": 0.0,
+          "visitorAtEntryMetres": -17.0,
+          "samples": 945,
+          "clearAt76Percent": true,
+          "clearThroughout": true,
+          "blockedSecondsFromOrder": [],
+          "deliverySeconds": 26.0,
+          "visitorBehindAtDeliveryMetres": 12.204,
+          "cameraRetreatMetres": 6.67,
+          "visitorSettledSeconds": 29.4667,
+          "pilotVisibleFrom": 30.5,
+          "pilotLensDegrees": 12.0,
+          "restoredFrom": 33.5,
+          "restoredDegrees": 82.0,
+          "headingDeltaDegrees": 0.0
+        },
+        "frames": {
+          "crossing.png": "636aab15ade3b2f90fa4685aad14f700b4d46fa44ec8073d4fa31fa1fb339ebb",
+          "delivered.png": "91330f0a64b497e3392a1070aa3e263d0bb9314dcbe7d2a8c06569c7fa7816f2",
+          "enter.png": "b26db74edf4be0649fd7cd0b4fe1dc65aa35df4416f8aac3acad0162c6440fbd",
+          "follow.png": "8b97fbf7be93609d3664ab4ec9facaa029ef108a0202d1f592e2b39e1fd1c2d4",
+          "pilot.png": "e3ed792d2b249f6c0be67f489c18838b0c6b0061d8156d44eab496193532324c",
+          "restored.png": "88093e6d4b7d3f933e6db1abdb76e3364a6f7f25880b12693806d4c0abbf46f8",
+          "return.png": "f6b40dedb3040ceaa1c1a7d78d9dbbf5aaf1997596de357c5495d011f5ceb6c4",
+          "standing.png": "9314b61881213550af7f84db0af5c669f3abc3a07456d4297d27f0e40d9a4f2c",
+          "turn.png": "47416ea30a20d5521e0dcafb7f816e2a7fb202e91c718821dd322acedc9b9e36",
+          "wide.png": "97c4a7c2a9f6d48c31ba2e5e6f349614559efb8bd4a42714f4e18279aecbf054"
+        }
+      }
+    },
+    "GlacierDuring": {
+      "recording": {
+        "file": ".runtime/gallery32/GlacierDuring/user/Saved/Recordings/Viewport_20261213-051623_DQJHF747DPC58N0NLZEME9UR6.mp4",
+        "sha256": "aad595e2f9a5740c58dce3c8df66f96b43b1567b9bf01c417a37493279816ad3",
+        "width": 1280,
+        "height": 688,
+        "duration": 52.953,
+        "frames": 1574,
+        "poster": {
+          "file": ".runtime/gallery32/GlacierDuring.png",
+          "sha256": "6046d6b5986eebfb6ae104a29f572cc0a83b219214b56dce3ff89633c2814a55"
+        },
+        "result": ".runtime/gallery32/GlacierDuring/result.json",
+        "log": ".runtime/gallery32/GlacierDuring/editor.log",
+        "exit": 0,
+        "reason": "ok",
+        "processWarnings": {
+          "LogTextureGraph": 1,
+          "LogModelContextProtocol": 1,
+          "LogDesktopPlatform": 1,
+          "LogHttp": 1
+        },
+        "original": {
+          "file": ".runtime/shared-parts/20261213T041356.153672Z/Glacier/Win/NextDuel/Glacier.json",
+          "sha256": "59ddb55294d70ccc17dbe6c80b4231cfa26021bdbd91665cf7c8a52c3f91f486"
+        },
+        "privateSave": {
+          "file": ".runtime/gallery32/saveGlacierDuring/NextDuel/Glacier.json",
+          "sha256": "69dc90ce90453b8628edaa464cae9feb87d93f92674bcaa0dd35464d86292701"
+        },
+        "berth": 1,
+        "journalsUnchanged": true,
+        "measurements": {
+          "joinAfterOrder": 19.0052,
+          "cartAtEntryMetres": 32.0413,
+          "visitorAtEntryMetres": -17.0,
+          "samples": 3036,
+          "clearAt76Percent": true,
+          "clearThroughout": false,
+          "blockedSecondsFromOrder": [
+            {
+              "start": 22.661,
+              "end": 23.37,
+              "duration": 0.708,
+              "samples": 69
+            },
+            {
+              "start": 28.642,
+              "end": 32.228,
+              "duration": 3.586,
+              "samples": 381
+            }
+          ],
+          "deliverySeconds": 26.0082,
+          "visitorBehindAtDeliveryMetres": 56.599,
+          "cameraRetreatMetres": 38.463,
+          "visitorSettledSeconds": 42.1635,
+          "pilotVisibleFrom": 43.1788,
+          "pilotLensDegrees": 12.0,
+          "restoredFrom": 46.1798,
+          "restoredDegrees": 82.0,
+          "headingDeltaDegrees": 0.0,
+          "videoSeconds": {
+            "order": 3.852,
+            "join": 22.871,
+            "cross": 23.605,
+            "delivery": 29.871,
+            "arrival": 46.02,
+            "finish": 52.022,
+            "pilot": 47.036,
+            "restore": 50.035
+          }
+        },
+        "dropped": 0,
+        "observedFPS": 29.72
+      },
+      "packaged": {
+        "result": ".runtime/gallery32/testGlacierDuring/result.json",
+        "log": ".runtime/gallery32/testGlacierDuring/game.log",
+        "exit": 0,
+        "reason": "ok",
+        "processWarnings": {},
+        "original": {
+          "file": ".runtime/shared-parts/20261213T041356.153672Z/Glacier/Win/NextDuel/Glacier.json",
+          "sha256": "59ddb55294d70ccc17dbe6c80b4231cfa26021bdbd91665cf7c8a52c3f91f486"
+        },
+        "privateSave": {
+          "file": ".runtime/gallery32/savetestGlacierDuring/NextDuel/Glacier.json",
+          "sha256": "69dc90ce90453b8628edaa464cae9feb87d93f92674bcaa0dd35464d86292701"
+        },
+        "berth": 1,
+        "journalsUnchanged": true,
+        "measurements": {
+          "joinAfterOrder": 19.0,
+          "cartAtEntryMetres": 32.0,
+          "visitorAtEntryMetres": -17.0,
+          "samples": 875,
+          "clearAt76Percent": true,
+          "clearThroughout": false,
+          "blockedSecondsFromOrder": [
+            {
+              "start": 22.667,
+              "end": 23.4,
+              "duration": 0.733,
+              "samples": 22
+            },
+            {
+              "start": 28.6,
+              "end": 32.2,
+              "duration": 3.6,
+              "samples": 108
+            }
+          ],
+          "deliverySeconds": 26.0,
+          "visitorBehindAtDeliveryMetres": 56.506,
+          "cameraRetreatMetres": 38.341,
+          "visitorSettledSeconds": 42.1333,
+          "pilotVisibleFrom": 43.1667,
+          "pilotLensDegrees": 12.0,
+          "restoredFrom": 46.1667,
+          "restoredDegrees": 82.0,
+          "headingDeltaDegrees": 0.0
+        },
+        "frames": {
+          "crossing.png": "891dcc5c6ff8545e36a9142cc44d0e7e720f80b245749169c14c1da3c5b9c2e5",
+          "delivered.png": "2aa7033362528c50f59c7025d22fa111ac276c9f35bc7189725904a8c7e907ad",
+          "enter.png": "8727533def592f9a53ad2f1cf7c0ea9557cc55e3a10e49e30523a171bc27ad5c",
+          "follow.png": "cf1f435d92212ac9b7cdb724e4f639400469d13b1b0c00c9034611ed993bbb0d",
+          "pilot.png": "79b6e78e357301610b57102b108dbc467277bb490c5d5cd7e2fc49267e753021",
+          "restored.png": "27a18d51f10484a4b144c8626ae8d7bfd1aaf486d0a2e9940135147ef1d453b8",
+          "return.png": "7c26ea9b6b31297a3a478b0bff0453e3a073cdb97926d4ec2dc1f19c5a835bfa",
+          "standing.png": "8d9d10d89c9d8cf53816dd9a60d88688dc8cfea45a178bf437413072b3e5f776",
+          "turn.png": "cef746681d2c88408f97a1f6265028e6de38e89b6448fe2a33fcf8577f657a04",
+          "wide.png": "a2bd2158034b024187e68cb62eadebf897072ee709b0424aa0f9b1fb73e1a42d"
+        }
+      }
+    }
+  }
+}

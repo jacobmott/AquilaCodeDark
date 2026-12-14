@@ -1,0 +1,208 @@
+{
+  "round": 25,
+  "localDate": "2026-12-13",
+  "approval": "reports/aquila-unreal/inbox/20261213T084603Z.json",
+  "scope": "Both local Blender routes. In chat Jake asked for an open hangar with any text directly on walls. Hold to look at a parked pilot is a design choice only. No changes to game assets or controls.",
+  "builder": "scripts/ship-art-review/crew_room_study.py",
+  "builderSha256": "357d588d6a7db35c004ec5c8bd9979efe829b7cc4091283bd88f3c5a5f831733",
+  "inputs": [
+    "Docs/Testing/native-fighter-cockpit-prototypes.json",
+    "Docs/Testing/native-gallery-framing.json",
+    "Docs/Testing/native-shop-route.json",
+    "native/Aquila/Source/Aquila/AquilaShopRoute.h",
+    "native/Aquila/Source/Aquila/AquilaShopAccess.cpp",
+    "native/Aquila/Source/Aquila/AquilaCarrierHangar.cpp",
+    "native/Aquila/Source/Aquila/AquilaBoardingBay.cpp",
+    "native/Aquila/Source/Aquila/AquilaMachineShop.cpp"
+  ],
+  "method": [
+    "Use metres with X along the shop, Y toward the gallery and Z up. The crossing lies at Y -57 or -32. The aisle at X -85.5 meets the ramp at Y 31. Ramp rises 8 m in 42 m. Shop ceiling at 25.4 m with a 4.6 m wide entrance.",
+    "Use the nearest two shuttle stands and a simplified flight deck sector. No doorway labels, sign structures, guide posts or floor text. Guidance follows the deck surface. Four flat text objects per scene. Check three wall points behind each label within 2 cm. Sample each line of entry lettering on a five by three grid from both turn and ramp.",
+    "Open the packed cockpit copies after verifying source hashes. Fit eight cradle tips to each underside by vertical mesh queries. Frame 1 places the empty fighter at assembly. Frame 2 puts the pilot and fighter at the delivery stop, X 64. No animated transition.",
+    "Reopen both native scenes with scripts disabled. Check packed maps, pilot state and helmet location. At the berth cast from the same standing eye through the canopy to the helmet and near shoulder. The 82 degree view follows the cart. The 20 degree view aims at the helmet.",
+    "Sample five straight sections from the crossing to the berth at intervals up to 0.5 m. Test vertical rays 0.06 to 3 m above the deck on center and 0.8 m either side. Counts include shared segment ends. Spot checks only.",
+    "Render six stills per carrier from reopened scenes in Cycles at 1600 by 900 with 40 samples. Compare all outputs with local receipt hashes. Use the two final gallery views for a hold and release preview on the report alone."
+  ],
+  "iterations": "Kept the earlier tests locally. First attempts stopped before saving on a visibility property, a missing cart lift and a missed Glacier wing. Changed the exposure and lighting after the first Delta preview. Moved Glacier lettering higher and nearer the rib after the shuttle obscured it. Final approach at the turn, Y 25 on both.",
+  "limits": "Schematic shuttles, cropped liner and one main berth. No full carrier, extra bay, moving cart trial, player controls, collision sweep, flight, engine integration or provider request. Wide view makes crew small. Original paint below the canopy remains uneven.",
+  "localOutputs": {
+    "scenes": 8,
+    "stills": 44,
+    "reviewStills": 12,
+    "retention": "Keep all local. No deletion or transfer authority."
+  },
+  "copies": [
+    {
+      "key": "delta-tree",
+      "label": "Delta Tree",
+      "folder": "Assets/ShipConcepts/crew-room-study-r25/delta-tree/review-02",
+      "sourceSha256": "0367377173ef419d7d23dbc9c1f16ffe9645f26c18d4fbb07ab0a4c5466c1adf",
+      "blendSha256": "286e260de3775dfda7bd7a97374b39f801f3830f9e0cedf48d629c71c0dc045c",
+      "blender": "Blender 5.3.0",
+      "checks": {
+        "glassAndCrew": [
+          "Canopy | port to starboard",
+          "Helmet | comms.008",
+          "Canopy | port to starboard",
+          "Sleeve | crest.002"
+        ],
+        "wallPaint": [
+          "MACHINE SHOP",
+          "DELTA TREE    /    01",
+          "ASSEMBLY",
+          "BERTH   01"
+        ],
+        "walkSamples": 1677,
+        "paintSightlines": 60
+      },
+      "views": {
+        "hangar": {
+          "sha256": "42cc0117c28cb8515193a427128828ca38d5b1390b2b48136ee10379c06d87ec",
+          "frame": 1,
+          "eye": [
+            -85.5,
+            -56.0,
+            1.64
+          ],
+          "horizontalDegrees": 82
+        },
+        "approach": {
+          "sha256": "db31e03188e135ea4c7548a0d833ad7a78657ed7fd0c9b2f1fe6928dad8597b3",
+          "frame": 1,
+          "eye": [
+            -85.5,
+            25.0,
+            1.64
+          ],
+          "horizontalDegrees": 82
+        },
+        "ramp": {
+          "sha256": "3453b72c72ba45d0c7f061f903a4f41949c1cf14c06f0d9203fe3ee68fdf3cd6",
+          "frame": 1,
+          "eye": [
+            -69.0,
+            31.0,
+            3.54476
+          ],
+          "horizontalDegrees": 82
+        },
+        "shop": {
+          "sha256": "d1940f07fb98109ff1cbefbd713e4530e5308f2fcdfa0352a88a7d45dd47d22b",
+          "frame": 1,
+          "eye": [
+            -13.0,
+            31.0,
+            9.64
+          ],
+          "horizontalDegrees": 82
+        },
+        "berth": {
+          "sha256": "eed3ae3bf170c0672bbfd4fb2d077da9b4a4722de59a178423389de43c58c0ac",
+          "frame": 2,
+          "eye": [
+            64.0,
+            31.0,
+            9.64
+          ],
+          "horizontalDegrees": 82
+        },
+        "pilot": {
+          "sha256": "862c0313d55d3f15e2487bee04330208ef7d6cbea82bfaa8b395362468e73e9d",
+          "frame": 2,
+          "eye": [
+            64.0,
+            31.0,
+            9.64
+          ],
+          "horizontalDegrees": 20
+        }
+      }
+    },
+    {
+      "key": "glacier-tongue",
+      "label": "Glacier Tongue",
+      "folder": "Assets/ShipConcepts/crew-room-study-r25/glacier-tongue/review-02",
+      "sourceSha256": "73683ffd4a0c29f871ffa96d5a52daf4d83a6cb5cb020744e4556b59b86063b3",
+      "blendSha256": "937224cd0cc1b2add25d4e6dde0565fd3f50246015e82c5acb9ccb7ee415f65b",
+      "blender": "Blender 5.3.0",
+      "checks": {
+        "glassAndCrew": [
+          "Canopy | port to starboard",
+          "Helmet | indicator.001",
+          "Canopy | port to starboard",
+          "Sleeve | insignia.001"
+        ],
+        "wallPaint": [
+          "MACHINE SHOP",
+          "GLACIER TONGUE    /    01",
+          "ASSEMBLY",
+          "BERTH   01"
+        ],
+        "walkSamples": 1527,
+        "paintSightlines": 60
+      },
+      "views": {
+        "hangar": {
+          "sha256": "aba9308809de568380cfd6c1c4d1e796faba3131f957cc25c73e4cae705713fa",
+          "frame": 1,
+          "eye": [
+            -85.5,
+            -31.0,
+            1.64
+          ],
+          "horizontalDegrees": 82
+        },
+        "approach": {
+          "sha256": "9195c6fa45baafa6e1c0adfd74f29a8cbb9880ae5a853c06fd67e3fe8731bf40",
+          "frame": 1,
+          "eye": [
+            -85.5,
+            25.0,
+            1.64
+          ],
+          "horizontalDegrees": 82
+        },
+        "ramp": {
+          "sha256": "7908f797c29e6b89378e4ca1238fc342871b987ae88068a4c8c5cde46e13bc56",
+          "frame": 1,
+          "eye": [
+            -69.0,
+            31.0,
+            3.54476
+          ],
+          "horizontalDegrees": 82
+        },
+        "shop": {
+          "sha256": "f1aed408974b01e42ccdce4a6e80d97b6674f4ce26ea4c7ab6c292ef57b9b872",
+          "frame": 1,
+          "eye": [
+            -13.0,
+            31.0,
+            9.64
+          ],
+          "horizontalDegrees": 82
+        },
+        "berth": {
+          "sha256": "e580591e40f08e0b4a18f7a06b5ec8b88bf62883c26261ac8108bd135ae030c5",
+          "frame": 2,
+          "eye": [
+            64.0,
+            31.0,
+            9.64
+          ],
+          "horizontalDegrees": 82
+        },
+        "pilot": {
+          "sha256": "b2ea46b8a520c3930f81cb4787c69cf6cc698500936787e9a01a3883dfd2c77f",
+          "frame": 2,
+          "eye": [
+            64.0,
+            31.0,
+            9.64
+          ],
+          "horizontalDegrees": 20
+        }
+      }
+    }
+  ]
+}

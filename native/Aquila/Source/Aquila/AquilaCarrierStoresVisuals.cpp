@@ -1,5 +1,6 @@
 #include "AquilaFlightPawn.h"
 #include "AquilaFighterHull.h"
+#include "AquilaCrewArt.h"
 #include "AquilaGameMode.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
@@ -62,7 +63,15 @@ void AAquilaFlightPawn::BuildFighterModel(int32 Index,bool Glacier,UMaterialInte
     {
         auto* Hull=AquilaHulls::LoadRigPart(Glacier,TEXT("FighterHull"),TEXT("Fighter"));
         const TCHAR* Names[]={TEXT("FighterBody"),TEXT("FighterStarboard"),TEXT("FighterPort")};
-        EscortIntact[Index]=FighterPart(*this,Frame,Hull);
+        const bool HasCrew=AquilaCrewArt::Installed(Glacier);
+        auto* VisibleHull=HasCrew ? AquilaHulls::LoadRigPart(Glacier,TEXT("FighterHull"),TEXT("Crew")) : Hull;
+        auto* Intact=FighterPart(*this,Frame,VisibleHull);
+        EscortIntact[Index]=Intact;
+        if (HasCrew)
+        {
+            auto* Pilot=FighterPart(*this,Intact,AquilaHulls::LoadRigPart(Glacier,TEXT("Pilot"),TEXT("Crew")));
+            Pilot->SetRelativeScale3D(FVector::OneVector);
+        }
         for (int32 K=0; K<3; ++K)
             EscortPieces[Index*3+K]=FighterPart(*this,Frame,AquilaHulls::LoadRigPart(Glacier,Names[K],TEXT("Fighter")));
         EscortShields[Index]=FighterPart(*this,Frame,Hull,EscortFields[Index]);
@@ -97,10 +106,31 @@ void AAquilaFlightPawn::RenderFighter(int32 Index,bool Glacier,const FAquilaFigh
     Frame->SetRelativeTransform(FTransform(F.Attitude,(F.Position-Origin)*ExteriorScale,FVector(Unit)));
     const double Flash=1.-(Now-F.LastGunShot)/.105;
     if (!Wreck && Flash>0.)
-        EscortSparks->AddInstance(FTransform(F.Attitude,(F.GunPort(Glacier)-Origin)*ExteriorScale,
-            FVector(4.8,1.8,1.8)*(Unit*Flash/100.)));
+    {
+        // Move the light to the modeled recess without changing the simulation or its saved outcomes.
+        const bool Detailed=EscortIntact[Index] && EscortIntact[Index]->GetNumChildrenComponents()>0;
+        const FVector Center=Detailed ? Frame->GetRelativeTransform().TransformPosition(
+            AquilaCrewArt::Flash(Glacier,F.GunShots)) : (F.GunPort(Glacier)-Origin)*ExteriorScale;
+        const int32 Spark=EscortSparks->AddInstance(FTransform(F.Attitude,Center,FVector(3.2,1.25,1.25)*(Unit*Flash/100.)));
+#if WITH_DEV_AUTOMATION_TESTS
+        const uint8 Bit=1u<<(2*int32(Glacier)+(F.GunShots%2));
+        if (CrewFilmSide!=INDEX_NONE && Detailed && !(FilmedLights & Bit))
+        {
+            FTransform Instance;
+            if (EscortSparks->GetInstanceTransform(Spark,Instance,true))
+            {
+                const FVector Local=EscortIntact[Index]->GetComponentTransform().InverseTransformPosition(Instance.GetLocation())*.01;
+                UE_LOG(LogTemp,Display,TEXT("Inlay light | %s | shot %d | local %.4f %.4f %.4f"),
+                    Glacier ? TEXT("Glacier") : TEXT("Delta"),F.GunShots,Local.X,Local.Y,Local.Z);
+                FilmedLights|=Bit;
+            }
+        }
+#else
+        (void)Spark;
+#endif
+    }
     const double Age=Wreck ? F.WreckAge : 0.;
-    if (EscortIntact[Index]) EscortIntact[Index]->SetVisibility(!Wreck);
+    if (EscortIntact[Index] && EscortIntact[Index]->IsVisible()==Wreck) EscortIntact[Index]->SetVisibility(!Wreck,true);
     for (int32 Part=0; Part<3; ++Part)
     {
         const double Side=Part==1 ? 1. : Part==2 ? -1. : 0.;

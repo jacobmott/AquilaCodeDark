@@ -1,0 +1,153 @@
+{
+  "round": 22,
+  "date": "2026-12-13",
+  "authorization": "reports/aquila-unreal/inbox/20261213T075512Z.json",
+  "scope": "Two separate local Blender copies and static camera tests. Original assets, gameplay and the engine unchanged.",
+  "design": "Docs/Testing/native-fighter-pilot-study.json",
+  "builder": "scripts/ship-art-review/fighter_cockpit_study.py",
+  "reader": "scripts/ship-art-review/check_fighter_cockpits.py",
+  "method": [
+    "Read the original packed Blender scenes after checking their hashes. Preserve each original opaque mesh in a hidden collection. Interpolate UVs and normals across the aperture cut on a new mesh.",
+    "Use fitted positions and a 30 cm helmet shell. The separate thin canopy has a transparent surface with angle-dependent reflection. No refraction. Seated and clothed crew with separate helmet, mirrored visor, harness and hands.",
+    "Render in Cycles at 1600 by 900 with 28 samples. Cameras outside each canopy. Gallery and detail share a standing eye position aimed at the helmet. The horizontal angles are 82 and 20 degrees. Studio lights and background. No in-game gallery geometry.",
+    "Reopen the saved native copies. Verify packed maps, original fitted and runtime export hashes, identical length and span and every render receipt. Trace from each camera to the helmet center and near shoulder. Also trace to the second shoulder from the front. Require glass first and a pilot object next.",
+    "The minimum vertex clearance measures evaluated pilot vertices to the glass triangle surface in metres. It is not a full collision or ergonomic assessment.",
+    "Compare occupied and empty renders from the same camera. Take the median of the largest absolute RGB channel difference per pixel in the stated square centered at (800,450), on an 8-bit scale. This confirms a visible pixel change, not human recognition.",
+    "Review both earlier fighter concepts and independent drawings against the original and changed whole models from matching overhead and three-quarter cameras. Inspect the fork and inset panels on Delta and both blade openings on Glacier. These features held. The raised surround meets irregular old paint along its lower edge, particularly on Delta."
+  ],
+  "limits": "Static Blender materials and camera angles only. No animation, export of a new game mesh, integration, launch, in-flight check or provider job. No authority for the next art pass.",
+  "runs": "fit01 retained locally. fit02 softened the reflection, joined the rear console and added suit badges. Both sets have local asset receipts.",
+  "verification": "Matched all 40 local catalog entries by receipt path and output name. Four scenes and 36 stills. Native Blender work has no text prompt. Four unrelated round 360 voice groups were waiting to retry.",
+  "copies": [
+    {
+      "key": "delta-tree",
+      "folder": "Assets/ShipConcepts/cockpit-study-r22/delta-tree/fit02",
+      "blendSha256": "0367377173ef419d7d23dbc9c1f16ffe9645f26c18d4fbb07ab0a4c5466c1adf",
+      "sourceSha256": "fbbb9cafb02596cceab8ad74333079a8c343b125d3bffb8c7384dc145fa60837",
+      "blender": "5.3.0",
+      "galleryRange": 31.249,
+      "unchangedTriangles": 15672,
+      "sourceTriangles": 17919,
+      "pilotVertexClearance": 0.5886,
+      "pilotObjects": 106,
+      "hitsBeyondGlass": {
+        "front": {
+          "helmet": "Visor | mirrored faceplate",
+          "port": "Pilot | shoulder.001",
+          "starboard": "Pilot | shoulder"
+        },
+        "side": {
+          "helmet": "Helmet | comms.009",
+          "port": "Sleeve | insignia.001"
+        },
+        "gallery": {
+          "helmet": "Helmet | comms.009",
+          "port": "Sleeve | insignia.001",
+          "nominalPixels": 8.84
+        },
+        "detail": {
+          "helmet": "Helmet | comms.009",
+          "port": "Sleeve | insignia.001",
+          "nominalPixels": 43.56
+        },
+        "window": {
+          "helmet": "Visor | gasket",
+          "port": "Pilot | shoulder.001"
+        },
+        "portrait": {
+          "helmet": "Visor | gasket",
+          "port": "Pilot | shoulder.001"
+        }
+      },
+      "renders": {
+        "detail.png": "07dd3ba04a3034d2c334c05e85cfb605ad1eed2dfd9332d3930f5153bb791c12",
+        "empty-detail.png": "ea8e21c65248fad03cb59f060fc0c5d030dec2be63a301d942ed6562eb44bd17",
+        "empty-gallery.png": "772891ce58aab4f45e47d9dbdbfc5a37c4e85725c5925419157ea8957ad4377d",
+        "front.png": "96fee7af3859286b9598304631f565b53a55568b02fe526adbddd9b0d9a652ed",
+        "gallery.png": "3cfd0d78d6212080a0c6f3b46a7bf2405a0d8a367f17c9e7ed1a7642d18d7822",
+        "plan.png": "2ef14fb455bcde499d0d2f5314fc0fd69988b396125569c817c9a3c6045eeed7",
+        "portrait.png": "f1ad869f97406e06145835bda02bd84358de02e2604e641c8930dc632c75ba22",
+        "prior-plan.png": "a28fc6ac7762458e37c34fbbaf851f21476555f3a70f05327b2bd5ecdcff62ee",
+        "prior-whole.png": "ac2872b50a160057135836cc792e6b674aa4a0ce25b34b1fa7a8cfcc762a335e",
+        "side.png": "12259b52b92c79e95bb8a22a9f4529029cf8cc2df3dee957a8b063ff03033db7",
+        "whole.png": "6b9ae793d4cc38a3f153ef2b415ec80a1155e0079c378b2e2b2c83e33ef484ab",
+        "window.png": "e6bc465ba9c524fb6f86c97446b13ea0954c313d86aa30648b9cebfa027a3c70"
+      },
+      "renderCheck": {
+        "detail": {
+          "helmetBoxPx": 45,
+          "medianChange": 49
+        },
+        "gallery": {
+          "helmetBoxPx": 9,
+          "medianChange": 70
+        }
+      }
+    },
+    {
+      "key": "glacier-tongue",
+      "folder": "Assets/ShipConcepts/cockpit-study-r22/glacier-tongue/fit02",
+      "blendSha256": "73683ffd4a0c29f871ffa96d5a52daf4d83a6cb5cb020744e4556b59b86063b3",
+      "sourceSha256": "b94e1217e23e570d2b38460538b5895c874cd5fffa16e7d03becf6fdb15a6a40",
+      "blender": "5.3.0",
+      "galleryRange": 31.0746,
+      "unchangedTriangles": 17047,
+      "sourceTriangles": 17961,
+      "pilotVertexClearance": 0.5119,
+      "pilotObjects": 106,
+      "hitsBeyondGlass": {
+        "front": {
+          "helmet": "Visor | mirrored faceplate",
+          "port": "Pilot | shoulder.001",
+          "starboard": "Pilot | shoulder"
+        },
+        "side": {
+          "helmet": "Helmet | comms.009",
+          "port": "Sleeve | insignia.001"
+        },
+        "gallery": {
+          "helmet": "Helmet | indicator.001",
+          "port": "Sleeve | insignia.001",
+          "nominalPixels": 8.88
+        },
+        "detail": {
+          "helmet": "Helmet | indicator.001",
+          "port": "Sleeve | insignia.001",
+          "nominalPixels": 43.8
+        },
+        "window": {
+          "helmet": "Visor | gasket",
+          "port": "Pilot | shoulder.001"
+        },
+        "portrait": {
+          "helmet": "Visor | gasket",
+          "port": "Pilot | shoulder.001"
+        }
+      },
+      "renders": {
+        "detail.png": "8594135df24f2b11cc47f79fb41003ecbf9404e42388cf31612f78233c8464b7",
+        "empty-detail.png": "9455b1112cdf8d75bbcf0958e6834e3ffef2515b55a5987bfd0abfb26987e8d1",
+        "empty-gallery.png": "c731c1a2359ac545c4c8dcd2984f30e98dd95ed50a38754b9439e8ba4efb5369",
+        "front.png": "f451bf1fe03c19ee205e145060ae2845899b275e7ae926de9570a15345f5eccc",
+        "gallery.png": "e709dcff4404151cfdb0dc2d91a83f2257b75745c02bdbc59dcf1263d0a5d9ce",
+        "plan.png": "2b82768862ff9cb94a8cb801833c4e4c9d00bc1e4f2dd55bef9cd312f78f2c0d",
+        "portrait.png": "a3ec61ea18447d874d15f4f9a2966532f5e88fe137636410def7861965064c99",
+        "prior-plan.png": "b321472c0c4089ba326de733356ea5d2483c6f373baf9f8f9ddecfdf0ae7c738",
+        "prior-whole.png": "abe353018af21c0f92276060dc94f19ed64e466d1c21fbaaae16a7587e609d43",
+        "side.png": "2c6f09529cc84918af92405b2a5cf18247723c0213bc5cf4e19b5c5f02bfff27",
+        "whole.png": "95018db34c4731270df178651de90b38992b569294cbc3265b231c714d2d6641",
+        "window.png": "0465a0920dc2c2586a1cd42be24eabaef3e4166537eae87600153885220e36a7"
+      },
+      "renderCheck": {
+        "detail": {
+          "helmetBoxPx": 45,
+          "medianChange": 40
+        },
+        "gallery": {
+          "helmetBoxPx": 9,
+          "medianChange": 50
+        }
+      }
+    }
+  ]
+}

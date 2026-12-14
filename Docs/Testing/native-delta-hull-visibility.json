@@ -1,0 +1,1354 @@
+{
+  "verifiedUTC": "2026-12-13T20:13:42.857487+00:00",
+  "approval": "Jake asked in chat after round 33 to investigate the intermittent missing Delta hull. Diagnostic work only.",
+  "build": "Epic Launcher 5.9.0 CL 61469031 Windows Development, D3D12, offscreen simulator",
+  "conclusion": "Reproduced the missing hull during both a late shortcut and a full walk. The requested mesh was present, registered and visible to gameplay but awaiting graphics pipeline preparation. It had no scene proxy. It drew as soon as preparation finished. The pilot can draw independently.",
+  "limits": "Strong match to both previous failures. The original runs did not log the hull component or its render state. Cause of the earlier slow preparation remains unknown. This cannot establish frequency on player hardware. No manual controls or Android. No changes to the player build, engine, driver caches or project configuration.",
+  "method": "One isolated package, the same executable hash, separate private saves and user folders. No input injection. Timed runs use real elapsed time or advance 30 frames per game second for the shortcut and 24 for the walk, without a real-time cap. Fresh local directories do not guarantee a cold driver cache. No simulated graphics delay. Only diagnostic processes limited their graphics preparation workers.",
+  "experiment": "Use r.pso.PrecompileThreadPoolSizeMax per process, otherwise engine defaults. At four workers, compare immediate ordering, delaying only the automated order until the three sections, hull and pilot complete preparation, and normal elapsed time without a wait. The delay test changes no player code or shop clock.",
+  "measurements": "Wall seconds relative to first shop display except fields labeled Work or relative to the order. Work runs for 26 game seconds. Draws are first sampled positive WasRecentlyRendered signals, checked separately against saved rendered frames. A null assembly reading means no draw observed before the section was hidden.",
+  "stateKey": "Each row contains engine frame, wall seconds, order progress in seconds and seven bits in order. Mesh assigned, registered, visible, still precaching, render state created, scene proxy present, recently rendered. Transitions logged each update plus periodic samples. The hull normally replaces the three sections at nine seconds.",
+  "originalReceipt": {
+    "file": "Docs/Testing/native-gallery-follow.json",
+    "sha256": "db08399f3931cf05d2101728b598905278ae9838dddc18de4a4022f95a13fb59"
+  },
+  "previous": {
+    "shortcut": {
+      "folder": ".runtime/gallery33/testDeltaDuring",
+      "measured": {
+        "shopStart": "2026-12-13T19:38:27.508000",
+        "orderDelaySeconds": 1.179,
+        "orderToDeliveryWallSeconds": 4.499,
+        "d3dWaitLogCount": 17
+      },
+      "frames": {
+        "turn": {
+          "file": ".runtime/gallery33/testDeltaDuring/frames/turn.png",
+          "sha256": "2b5df46ef2b3501716313943decf57a56997d2f14867b4af8dac2bb0334138d8"
+        },
+        "delivered": {
+          "file": ".runtime/gallery33/testDeltaDuring/frames/delivered.png",
+          "sha256": "3bf6ce1de1a9ac9422d4e8dd2061efd84cee724a6ce7c1a182126a0674ab74ed"
+        },
+        "pilot": {
+          "file": ".runtime/gallery33/testDeltaDuring/frames/pilot.png",
+          "sha256": "91341158a992cb5527f9dd4e99a3e7375f8f5c96fd9d1f3d41e1de6c3376b689"
+        },
+        "restored": {
+          "file": ".runtime/gallery33/testDeltaDuring/frames/restored.png",
+          "sha256": "58a1a2412821fe919a5e6b9d5b24bdc8b7aa30b1bfb951fcae204f58f4b0ac08"
+        }
+      }
+    },
+    "shortcutRepeat": {
+      "folder": ".runtime/gallery33/testDeltaDuringRepeat",
+      "measured": {
+        "shopStart": "2026-12-13T19:39:49.362000",
+        "orderDelaySeconds": 0.175,
+        "orderToDeliveryWallSeconds": 3.954,
+        "d3dWaitLogCount": 0
+      },
+      "frames": {
+        "turn": {
+          "file": ".runtime/gallery33/testDeltaDuringRepeat/frames/turn.png",
+          "sha256": "8d859a7510518008a6171c57693252649c8f23ed14b9529d499124cbcfad0fb1"
+        },
+        "delivered": {
+          "file": ".runtime/gallery33/testDeltaDuringRepeat/frames/delivered.png",
+          "sha256": "d88cfed76044d9b6d322485e469474fb098f5f712477098860ce2f6beb21cba8"
+        },
+        "pilot": {
+          "file": ".runtime/gallery33/testDeltaDuringRepeat/frames/pilot.png",
+          "sha256": "c17545430eab1b36b5d5b7355e9d70c7291548071ae5d416b70167cf65fe2532"
+        },
+        "restored": {
+          "file": ".runtime/gallery33/testDeltaDuringRepeat/frames/restored.png",
+          "sha256": "4f151a3def6641389de46c6ada4c5e4b8d82438b1010ce72b728ae2ecbcca0c3"
+        }
+      }
+    },
+    "walk": {
+      "folder": ".runtime/crew-route/20261213T194116.335374Z/Delta/first",
+      "measured": {
+        "shopStart": "2026-12-13T19:41:32.661000",
+        "orderDelaySeconds": 11.39,
+        "orderToDeliveryWallSeconds": 2.798,
+        "d3dWaitLogCount": 19
+      },
+      "frames": {
+        "crossing": {
+          "file": ".runtime/crew-route/20261213T194116.335374Z/Delta/first/frames/crossing.png",
+          "sha256": "0953a6a7d36f5cd8000ff74a0bad62c29240e717b873479ed7b5863a5c44c54d"
+        },
+        "berth": {
+          "file": ".runtime/crew-route/20261213T194116.335374Z/Delta/first/frames/berth.png",
+          "sha256": "4c1518a1a2962f1b704812475b982c8de05f6cc45d35a67d85e5e9b287df5fc5"
+        },
+        "pilot": {
+          "file": ".runtime/crew-route/20261213T194116.335374Z/Delta/first/frames/pilot.png",
+          "sha256": "616e8e48d19d1b99414d45ba27e0d8482dcc20681430790024f18ed8b8744efe"
+        },
+        "restored": {
+          "file": ".runtime/crew-route/20261213T194116.335374Z/Delta/first/frames/restored.png",
+          "sha256": "ab2f94acfb05aa4e6f4454291867834077765ac4adfb41a7929b5c302d471638"
+        }
+      }
+    },
+    "walkRepeat": {
+      "folder": ".runtime/crew-route/20261213T194521.794705Z/Delta/first",
+      "measured": {
+        "shopStart": "2026-12-13T19:45:25.458000",
+        "orderDelaySeconds": 5.723,
+        "orderToDeliveryWallSeconds": 2.336,
+        "d3dWaitLogCount": 0
+      },
+      "frames": {
+        "crossing": {
+          "file": ".runtime/crew-route/20261213T194521.794705Z/Delta/first/frames/crossing.png",
+          "sha256": "bfc27e9954582e68c17fe571b53b72313f7187df43ce59733d40bd6f1046f5d0"
+        },
+        "berth": {
+          "file": ".runtime/crew-route/20261213T194521.794705Z/Delta/first/frames/berth.png",
+          "sha256": "3c9cddc77d3f9cfb5f5e9e7215a7d8d60c276d05f979311c48769715a801d251"
+        },
+        "pilot": {
+          "file": ".runtime/crew-route/20261213T194521.794705Z/Delta/first/frames/pilot.png",
+          "sha256": "93e1dc24731bf2734158e1c582d38aa48ff57e8c14b5601f0ddef579adac27ea"
+        },
+        "restored": {
+          "file": ".runtime/crew-route/20261213T194521.794705Z/Delta/first/frames/restored.png",
+          "sha256": "3636a4f7462717a7045b3881cbc9c2532520d29628765890ea05aed0ce6471cf"
+        }
+      }
+    }
+  },
+  "cases": {
+    "default": {
+      "folder": ".runtime/hull34/runDeltaDuringBase",
+      "log": {
+        "file": ".runtime/hull34/runDeltaDuringBase/game.log",
+        "sha256": "d3cc9cc0286ac7c6493e05be29835168b6d3e02d080da3a8f88bf89b1f357387"
+      },
+      "result": {
+        "file": ".runtime/hull34/runDeltaDuringBase/result.json",
+        "sha256": "2f04c46568b1a18e4dc1cf97c16d73c95755164a635fca68e9bf7f700e932514"
+      },
+      "game": ".runtime/hull34/build/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "exit": 0,
+      "warnings": {},
+      "frames": {
+        "approach": {
+          "file": ".runtime/hull34/runDeltaDuringBase/frames/approach.png",
+          "sha256": "7f5dd9907d8c3728082082727ea59d067a9ba43e035680f8685c75eebc337693"
+        },
+        "crossing": {
+          "file": ".runtime/hull34/runDeltaDuringBase/frames/crossing.png",
+          "sha256": "2e45338cc20e9aae9eb84bf3f69632fd015bb59c94c1576a1490ab461f2b5fca"
+        },
+        "delivered": {
+          "file": ".runtime/hull34/runDeltaDuringBase/frames/delivered.png",
+          "sha256": "5bdacbc79f63b224a8aeec020dc305097c3226c8c1559e7ecec6b607a723b7a1"
+        },
+        "enter": {
+          "file": ".runtime/hull34/runDeltaDuringBase/frames/enter.png",
+          "sha256": "df12f120f3f6e78fd61a3e3ce5ac2d5e95fc5596943c4e54460686053c9ade36"
+        },
+        "follow": {
+          "file": ".runtime/hull34/runDeltaDuringBase/frames/follow.png",
+          "sha256": "e27a9b13f845056d2e5b6c0106e9bc2b17c489eedda229296f1a5f6afc7a8b46"
+        },
+        "pilot": {
+          "file": ".runtime/hull34/runDeltaDuringBase/frames/pilot.png",
+          "sha256": "87896a80d88020c83cb42328d303949d5a9b73f2e943e0078adca6649c120d65"
+        },
+        "restored": {
+          "file": ".runtime/hull34/runDeltaDuringBase/frames/restored.png",
+          "sha256": "2f178e241690801889700e99a518373edea429fe08822d0ebbdd9df01275eaee"
+        },
+        "return": {
+          "file": ".runtime/hull34/runDeltaDuringBase/frames/return.png",
+          "sha256": "31a0a36d3f9f761dc91a150d1b0790f23886bf9106a2e952338ba101f88638b5"
+        },
+        "settled": {
+          "file": ".runtime/hull34/runDeltaDuringBase/frames/settled.png",
+          "sha256": "9312afabf4579584a39d1a6264bba468e36cfe195cb35c99c50b9c926b895d9a"
+        },
+        "standing": {
+          "file": ".runtime/hull34/runDeltaDuringBase/frames/standing.png",
+          "sha256": "cb86ae750a6e24232d46208d25f71403dcdcad4e361132fb6d40b411e32e6141"
+        },
+        "turn": {
+          "file": ".runtime/hull34/runDeltaDuringBase/frames/turn.png",
+          "sha256": "89b8586a91e6310df853762000ea6b77af212c68b5c847feba690769ce749736"
+        },
+        "wide": {
+          "file": ".runtime/hull34/runDeltaDuringBase/frames/wide.png",
+          "sha256": "4e828ea41e61580b8db95772484786c48e99d918850c478cffb1767762baf41f"
+        }
+      },
+      "measured": {
+        "shopStart": "2026-12-13T20:03:22.568000",
+        "orderDelaySeconds": 0.325,
+        "orderToDeliveryWallSeconds": 4.498,
+        "d3dWaitLogCount": 4,
+        "hullRequested": 1.57034,
+        "hullPrepared": 0.62589,
+        "hullProxy": 1.57309,
+        "hullDrawn": 1.57996,
+        "pilotDrawn": 4.99017,
+        "drawnAtWork": 9.1,
+        "renderDelayObserved": false,
+        "firstAssemblyDrawsAtWorkSeconds": [
+          2.06667,
+          0.13333,
+          0.13333
+        ]
+      },
+      "states": {
+        "hull": [
+          [
+            1,
+            0.0,
+            0.0,
+            "1101100"
+          ],
+          [
+            90,
+            0.62589,
+            2.0,
+            "1100100"
+          ],
+          [
+            300,
+            1.57034,
+            9.0,
+            "1110100"
+          ],
+          [
+            301,
+            1.57309,
+            9.03333,
+            "1110110"
+          ],
+          [
+            303,
+            1.57996,
+            9.1,
+            "1110111"
+          ]
+        ],
+        "pilot": [
+          [
+            1,
+            0.0,
+            0.0,
+            "1100110"
+          ],
+          [
+            2,
+            0.03298,
+            0.0,
+            "1100100"
+          ],
+          [
+            810,
+            4.82333,
+            26.0,
+            "1110100"
+          ],
+          [
+            811,
+            4.98731,
+            26.0,
+            "1110110"
+          ],
+          [
+            812,
+            4.99017,
+            26.0,
+            "1110111"
+          ]
+        ]
+      },
+      "journalHashesMatched": true,
+      "maxWorkers": null,
+      "fixedStep": true,
+      "waitBeforeOrdering": false,
+      "saveSHA256": "a2cad3a6edd740e0d93b6c26065d77a5c04ef7c596be0c2dfb74eac49d9d6d51",
+      "matchingCameraAndMovementSamples": 875,
+      "samples": 875
+    },
+    "walk": {
+      "folder": ".runtime/hull34/walkfreshDefault/first",
+      "log": {
+        "file": ".runtime/hull34/walkfreshDefault/first/game.log",
+        "sha256": "5df6018b7ec803c8672726b00b663716dbf76c8ee7c81e61225b840c85b42dfe"
+      },
+      "result": {
+        "file": ".runtime/hull34/walkfreshDefault/first/result.json",
+        "sha256": "b88c1a2eb1c7a9c57b8a3f15df690eee6cac4d82ea1efab757a6ef8d550a0eba"
+      },
+      "game": ".runtime/hull34/freshDefault/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "exit": 0,
+      "warnings": {
+        "LogAutomationTest": 3
+      },
+      "frames": {
+        "airlock": {
+          "file": ".runtime/hull34/walkfreshDefault/first/frames/airlock.png",
+          "sha256": "9dc4e2986f4bb22b3979173882ec65eb0459f2dc5a59edb11a5e788a3216fbd0"
+        },
+        "assembly": {
+          "file": ".runtime/hull34/walkfreshDefault/first/frames/assembly.png",
+          "sha256": "daceb56ca7fc3c1945474f34f6f04f262cfb928156cce6062cacd419c54b690a"
+        },
+        "berth": {
+          "file": ".runtime/hull34/walkfreshDefault/first/frames/berth.png",
+          "sha256": "fa966cfa2bc782a253e23d42008434033577f2728a601291e84644b06488941e"
+        },
+        "cart": {
+          "file": ".runtime/hull34/walkfreshDefault/first/frames/cart.png",
+          "sha256": "3a4f1e273a8ad52b7e6cc9de9b007ac1b59ca2ec34cd17d88464857333af75fc"
+        },
+        "counter": {
+          "file": ".runtime/hull34/walkfreshDefault/first/frames/counter.png",
+          "sha256": "f938b57a2ba980f34ea505cef70f57a52c56a8427f90c92eea0ce2e93b8e1674"
+        },
+        "crossing": {
+          "file": ".runtime/hull34/walkfreshDefault/first/frames/crossing.png",
+          "sha256": "7d270ab369a0e4e673dac5f96780fafac589896898e653e8228cb626e038e064"
+        },
+        "descent": {
+          "file": ".runtime/hull34/walkfreshDefault/first/frames/descent.png",
+          "sha256": "14ee0599789995326d585af482bb78dbf1f111756961c01c2efe1a494721354c"
+        },
+        "home": {
+          "file": ".runtime/hull34/walkfreshDefault/first/frames/home.png",
+          "sha256": "abc7c89d6b85c500bfeea69ea045e159c422392f8fd88ec2d3790f24a820444b"
+        },
+        "pilot": {
+          "file": ".runtime/hull34/walkfreshDefault/first/frames/pilot.png",
+          "sha256": "34155e99997eff36ee961d0c9e9379c2e0012732a12860e47b6ef7c4f9c1b0c5"
+        },
+        "ramp": {
+          "file": ".runtime/hull34/walkfreshDefault/first/frames/ramp.png",
+          "sha256": "9f06f37e60f3286e5a27074af370e71328a89f83529943cc6c35ce9fe7e625f6"
+        },
+        "restored": {
+          "file": ".runtime/hull34/walkfreshDefault/first/frames/restored.png",
+          "sha256": "3636a4f7462717a7045b3881cbc9c2532520d29628765890ea05aed0ce6471cf"
+        },
+        "shuttle": {
+          "file": ".runtime/hull34/walkfreshDefault/first/frames/shuttle.png",
+          "sha256": "03ecb6a54ebc8e10898f88e64c395445f567d3d63352766f89aa1455bc54a1c1"
+        },
+        "station": {
+          "file": ".runtime/hull34/walkfreshDefault/first/frames/station.png",
+          "sha256": "2b580abe4f39abb8d267b6b170c7fdb46f7e8b17b8f4fc849c0b0619e15d81cc"
+        }
+      },
+      "measured": {
+        "shopStart": "2026-12-13T20:03:52.137000",
+        "orderDelaySeconds": 8.166,
+        "orderToDeliveryWallSeconds": 3.181,
+        "d3dWaitLogCount": 5,
+        "hullRequested": 9.30273,
+        "hullPrepared": 0.54979,
+        "hullProxy": 9.30578,
+        "hullDrawn": 9.31451,
+        "pilotDrawn": 11.35357,
+        "drawnAtWork": 9.125,
+        "renderDelayObserved": false,
+        "firstAssemblyDrawsAtWorkSeconds": [
+          0.16667,
+          0.16667,
+          0.16667
+        ]
+      },
+      "states": {
+        "hull": [
+          [
+            1,
+            0.0,
+            0.0,
+            "1101100"
+          ],
+          [
+            93,
+            0.54979,
+            0.0,
+            "1100100"
+          ],
+          [
+            1976,
+            9.30273,
+            9.0,
+            "1110100"
+          ],
+          [
+            1977,
+            9.30578,
+            9.04167,
+            "1110110"
+          ],
+          [
+            1979,
+            9.31451,
+            9.125,
+            "1110111"
+          ],
+          [
+            2557,
+            12.27016,
+            26.0,
+            "1110110"
+          ]
+        ],
+        "pilot": [
+          [
+            1,
+            0.0,
+            0.0,
+            "1100110"
+          ],
+          [
+            2,
+            0.03306,
+            0.0,
+            "1100100"
+          ],
+          [
+            2384,
+            11.34692,
+            26.0,
+            "1110100"
+          ],
+          [
+            2385,
+            11.34884,
+            26.0,
+            "1110110"
+          ],
+          [
+            2387,
+            11.35357,
+            26.0,
+            "1110111"
+          ],
+          [
+            2507,
+            12.16024,
+            26.0,
+            "1110110"
+          ]
+        ]
+      },
+      "journalHashesMatched": true,
+      "maxWorkers": null,
+      "fixedStep": true,
+      "waitBeforeOrdering": false,
+      "saveSHA256": "5109ceb1970b2c608034b4936ef2949e002acb64e8b7329e7fd9c4970ddb0621"
+    },
+    "two": {
+      "folder": ".runtime/hull34/runDeltaDuringfreshtwo",
+      "log": {
+        "file": ".runtime/hull34/runDeltaDuringfreshtwo/game.log",
+        "sha256": "82c91322f22ad4bd20062c66674d2091d93e1d3e815d659a6fa7f2fb85c287a0"
+      },
+      "result": {
+        "file": ".runtime/hull34/runDeltaDuringfreshtwo/result.json",
+        "sha256": "349b473e8884272a3a7a6f4b7c9b888689e4d105b9920dfb1276fd584cb7a1ff"
+      },
+      "game": ".runtime/hull34/DeltaDuringfreshtwo/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "exit": 0,
+      "warnings": {},
+      "frames": {
+        "approach": {
+          "file": ".runtime/hull34/runDeltaDuringfreshtwo/frames/approach.png",
+          "sha256": "22205688d6a60c20c2635a0b7c55d752f50462d20184e795cfae3964e679a81b"
+        },
+        "crossing": {
+          "file": ".runtime/hull34/runDeltaDuringfreshtwo/frames/crossing.png",
+          "sha256": "a0396873d709d2d92ab2bb133290b15e56f0c786791dae85d08dbdf39b060d52"
+        },
+        "delivered": {
+          "file": ".runtime/hull34/runDeltaDuringfreshtwo/frames/delivered.png",
+          "sha256": "8def2da89468c09119352cecb94aee4f28aa93d6a5176c28e27c90029b73243c"
+        },
+        "enter": {
+          "file": ".runtime/hull34/runDeltaDuringfreshtwo/frames/enter.png",
+          "sha256": "01d739994bc0f98edc06450befbe692ea9e69bad04b576dd9231f51ed204a6e9"
+        },
+        "follow": {
+          "file": ".runtime/hull34/runDeltaDuringfreshtwo/frames/follow.png",
+          "sha256": "e2bfc21495872481c44ead5ef0df857279a0cde2b1a20b2a53ac710ceff63caf"
+        },
+        "pilot": {
+          "file": ".runtime/hull34/runDeltaDuringfreshtwo/frames/pilot.png",
+          "sha256": "01c3a2af03ce5f21434b2fcb3b5d76e406b73ce4957d4beac4aaeb9c070e336e"
+        },
+        "restored": {
+          "file": ".runtime/hull34/runDeltaDuringfreshtwo/frames/restored.png",
+          "sha256": "31a7b31b58e9b5c64dfc202a964b7d786d90c8252eb4dcb307c4ecc977da8c98"
+        },
+        "return": {
+          "file": ".runtime/hull34/runDeltaDuringfreshtwo/frames/return.png",
+          "sha256": "ef6888d6225d001961cdd3d8427ef1bbda4aacecdddcd4b2a4fbf68c9b06c51e"
+        },
+        "settled": {
+          "file": ".runtime/hull34/runDeltaDuringfreshtwo/frames/settled.png",
+          "sha256": "89b4d618304eb9b04c820bc1a1c295b89fbb05e39a6a6f2e317d2b3530058ab1"
+        },
+        "standing": {
+          "file": ".runtime/hull34/runDeltaDuringfreshtwo/frames/standing.png",
+          "sha256": "0ce8ae509ecb77763a2de6412cb1664f79ee782dd02e3a0a4eb352fb09e1c172"
+        },
+        "turn": {
+          "file": ".runtime/hull34/runDeltaDuringfreshtwo/frames/turn.png",
+          "sha256": "b517d3386d55933440dd5ce646265c575bbd52e525536d1edfe24e511b1022a8"
+        },
+        "wide": {
+          "file": ".runtime/hull34/runDeltaDuringfreshtwo/frames/wide.png",
+          "sha256": "7110678e1274bd2985a1e5cce1f77581d9c1629d916ba77253680d19cf0b9c1d"
+        }
+      },
+      "measured": {
+        "shopStart": "2026-12-13T20:07:10.054000",
+        "orderDelaySeconds": 0.607,
+        "orderToDeliveryWallSeconds": 3.119,
+        "d3dWaitLogCount": 3,
+        "hullRequested": 1.42975,
+        "hullPrepared": 8.15764,
+        "hullProxy": 8.16048,
+        "hullDrawn": 8.16793,
+        "pilotDrawn": 6.56639,
+        "drawnAtWork": 26.0,
+        "renderDelayObserved": true,
+        "firstAssemblyDrawsAtWorkSeconds": [
+          null,
+          null,
+          null
+        ]
+      },
+      "states": {
+        "hull": [
+          [
+            1,
+            0.0,
+            0.0,
+            "1101100"
+          ],
+          [
+            300,
+            1.42975,
+            9.0,
+            "1111100"
+          ],
+          [
+            2304,
+            8.15764,
+            26.0,
+            "1110100"
+          ],
+          [
+            2305,
+            8.16048,
+            26.0,
+            "1110110"
+          ],
+          [
+            2307,
+            8.16793,
+            26.0,
+            "1110111"
+          ]
+        ],
+        "pilot": [
+          [
+            1,
+            0.0,
+            0.0,
+            "1101100"
+          ],
+          [
+            810,
+            3.72657,
+            26.0,
+            "1111100"
+          ],
+          [
+            1726,
+            6.55743,
+            26.0,
+            "1110110"
+          ],
+          [
+            1728,
+            6.56639,
+            26.0,
+            "1110111"
+          ]
+        ]
+      },
+      "journalHashesMatched": true,
+      "maxWorkers": 2,
+      "fixedStep": true,
+      "waitBeforeOrdering": false,
+      "saveSHA256": "a2cad3a6edd740e0d93b6c26065d77a5c04ef7c596be0c2dfb74eac49d9d6d51",
+      "matchingCameraAndMovementSamples": 875,
+      "samples": 875
+    },
+    "four": {
+      "folder": ".runtime/hull34/runDeltaDuringfreshfour",
+      "log": {
+        "file": ".runtime/hull34/runDeltaDuringfreshfour/game.log",
+        "sha256": "20d23b8861c1755c4a75e1cd906dd9cfc92c3bb1614541b4a7c625a67b3b12cc"
+      },
+      "result": {
+        "file": ".runtime/hull34/runDeltaDuringfreshfour/result.json",
+        "sha256": "8ebc2952eba9abc8339e32398c91c8a0891725bb1b9b35d07b6c098cb42dfa17"
+      },
+      "game": ".runtime/hull34/DeltaDuringfreshfour/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "exit": 0,
+      "warnings": {},
+      "frames": {
+        "approach": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfour/frames/approach.png",
+          "sha256": "c6a660d31cb43b8f50a1b0ee03acc58c3d71491c43e45703a57ef65d46c55ba7"
+        },
+        "crossing": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfour/frames/crossing.png",
+          "sha256": "0e2d9e5d886b81772005c78e521a6df11eb83252ee5ab06ca208ad25e0ff9d88"
+        },
+        "delivered": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfour/frames/delivered.png",
+          "sha256": "0ac06c0252cdb66816327586c77d11253613c0a96c6aefdc1d51f60de1a05c58"
+        },
+        "enter": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfour/frames/enter.png",
+          "sha256": "4c28b116f957a6a9b539b7583306a4258bd99e22b6afe43fb1ef929625b2fb1d"
+        },
+        "follow": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfour/frames/follow.png",
+          "sha256": "263aed44adca37407fbfa94524d653932840e2f68ac26697d81a46e33fad7f16"
+        },
+        "pilot": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfour/frames/pilot.png",
+          "sha256": "35b95fe3a52f109852c5475f16e428e67eaf2dbbc398ba9e520b9fc2f34c4ac3"
+        },
+        "restored": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfour/frames/restored.png",
+          "sha256": "30df39da47de8225ad5f632ff050031a7b48e4804e7a478eeee90babb3c8e307"
+        },
+        "return": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfour/frames/return.png",
+          "sha256": "55cbf85229624fd41c210cecafd2a24964d2bfdfd257797f1ba8b5a3346ec11d"
+        },
+        "settled": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfour/frames/settled.png",
+          "sha256": "c01c3fdde2a100aa4f673d2572c70ea17da56c83296a34394a5e6fe8e55a058d"
+        },
+        "standing": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfour/frames/standing.png",
+          "sha256": "47987a756a7856601ccfb081bb8872c8de7bd6eb6be5db6b86f96cb373dedab6"
+        },
+        "turn": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfour/frames/turn.png",
+          "sha256": "df17999567b9f19b0a51f3f5b26c8c77eb9933010611a026662b159d240a4acd"
+        },
+        "wide": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfour/frames/wide.png",
+          "sha256": "f51474ecb8df266214df91d525163899fa8650685a1f66860bd43b77f6b6d09c"
+        }
+      },
+      "measured": {
+        "shopStart": "2026-12-13T20:08:42.474000",
+        "orderDelaySeconds": 0.753,
+        "orderToDeliveryWallSeconds": 3.675,
+        "d3dWaitLogCount": 4,
+        "hullRequested": 1.62896,
+        "hullPrepared": 5.87012,
+        "hullProxy": 5.87349,
+        "hullDrawn": 5.88061,
+        "pilotDrawn": 4.60498,
+        "drawnAtWork": 26.0,
+        "renderDelayObserved": true,
+        "firstAssemblyDrawsAtWorkSeconds": [
+          null,
+          null,
+          null
+        ]
+      },
+      "states": {
+        "hull": [
+          [
+            1,
+            0.0,
+            0.0,
+            "1101100"
+          ],
+          [
+            300,
+            1.62896,
+            9.0,
+            "1111100"
+          ],
+          [
+            1075,
+            5.87012,
+            26.0,
+            "1110100"
+          ],
+          [
+            1076,
+            5.87349,
+            26.0,
+            "1110110"
+          ],
+          [
+            1078,
+            5.88061,
+            26.0,
+            "1110111"
+          ]
+        ],
+        "pilot": [
+          [
+            1,
+            0.0,
+            0.0,
+            "1101100"
+          ],
+          [
+            784,
+            4.31102,
+            25.13333,
+            "1100100"
+          ],
+          [
+            810,
+            4.42817,
+            26.0,
+            "1110100"
+          ],
+          [
+            811,
+            4.60295,
+            26.0,
+            "1110110"
+          ],
+          [
+            812,
+            4.60498,
+            26.0,
+            "1110111"
+          ]
+        ]
+      },
+      "journalHashesMatched": true,
+      "maxWorkers": 4,
+      "fixedStep": true,
+      "waitBeforeOrdering": false,
+      "saveSHA256": "a2cad3a6edd740e0d93b6c26065d77a5c04ef7c596be0c2dfb74eac49d9d6d51",
+      "matchingCameraAndMovementSamples": 875,
+      "samples": 875
+    },
+    "wait": {
+      "folder": ".runtime/hull34/runDeltaDuringfreshfourwait",
+      "log": {
+        "file": ".runtime/hull34/runDeltaDuringfreshfourwait/game.log",
+        "sha256": "52464cc2c2b045614e7a7971f4ec31a5c5457b2cd44afbe2f341b057cf56657d"
+      },
+      "result": {
+        "file": ".runtime/hull34/runDeltaDuringfreshfourwait/result.json",
+        "sha256": "a63effc6edcc24d30bb40d109940a54a1d34bc357ea309fee8bdbccefd361946"
+      },
+      "game": ".runtime/hull34/DeltaDuringfreshfourwait/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "exit": 0,
+      "warnings": {},
+      "frames": {
+        "approach": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfourwait/frames/approach.png",
+          "sha256": "bdf67ede1f1dd4d793233ecbc7541961d61d597fd4c92c553bcd33c56e34c50c"
+        },
+        "crossing": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfourwait/frames/crossing.png",
+          "sha256": "19a7e6f73c7b1511b973526b64c7ae0323a73be48ff665a9223ac2a35b2f6b85"
+        },
+        "delivered": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfourwait/frames/delivered.png",
+          "sha256": "f01621e39c6b35edf599c8c7d708ae8810beea97b60581541be52cda9c0cb12e"
+        },
+        "enter": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfourwait/frames/enter.png",
+          "sha256": "4cc4ac06a3b771594b43351144ef7b9c3a5f505c4c39bd2954f2903e0291ff8d"
+        },
+        "follow": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfourwait/frames/follow.png",
+          "sha256": "dc4e736d1cd88c1a1d363e1baadfe795e67219cfaeb40ed9e18a5ea681afe3ec"
+        },
+        "pilot": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfourwait/frames/pilot.png",
+          "sha256": "cfe20048532001b3c0b032eb2566b5d000ac97cdffcc4370eb3787ba10825421"
+        },
+        "restored": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfourwait/frames/restored.png",
+          "sha256": "4252403f304d3df0225c04ce46a7346b2621eaf31c6521886c64dde54cb7b829"
+        },
+        "return": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfourwait/frames/return.png",
+          "sha256": "e30d685117fe167756e58b4f79797bc6256b5fe58dc96bea21c32f5b6a34bbc7"
+        },
+        "settled": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfourwait/frames/settled.png",
+          "sha256": "2d1c3f1d370e53ab39dc737a0643e37a7eb257d09d0d45ed9db8bdbd364536d8"
+        },
+        "standing": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfourwait/frames/standing.png",
+          "sha256": "14d36214fdb301d383ecdf9b012c214abd1719364c00ae57c810a348815de0be"
+        },
+        "turn": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfourwait/frames/turn.png",
+          "sha256": "f4ecef601d46c080beb354d8778604a262c84a273bd8aa8d9d8241358408f716"
+        },
+        "wide": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfourwait/frames/wide.png",
+          "sha256": "3a0073eac83502b89b85ef0a99ffed2ea6dd0c042b1fbbe7e4f941611e7a9dcc"
+        }
+      },
+      "measured": {
+        "shopStart": "2026-12-13T20:09:40.940000",
+        "orderDelaySeconds": 4.25,
+        "orderToDeliveryWallSeconds": 4.038,
+        "d3dWaitLogCount": 3,
+        "hullRequested": 5.24556,
+        "hullPrepared": 4.24141,
+        "hullProxy": 5.24829,
+        "hullDrawn": 5.2557,
+        "pilotDrawn": 8.48695,
+        "drawnAtWork": 9.1,
+        "renderDelayObserved": false,
+        "firstAssemblyDrawsAtWorkSeconds": [
+          0.13333,
+          0.13333,
+          0.13333
+        ]
+      },
+      "states": {
+        "hull": [
+          [
+            1,
+            0.0,
+            0.0,
+            "1101100"
+          ],
+          [
+            1121,
+            4.24141,
+            0.0,
+            "1100100"
+          ],
+          [
+            1391,
+            5.24556,
+            9.0,
+            "1110100"
+          ],
+          [
+            1392,
+            5.24829,
+            9.03333,
+            "1110110"
+          ],
+          [
+            1394,
+            5.2557,
+            9.1,
+            "1110111"
+          ]
+        ],
+        "pilot": [
+          [
+            1,
+            0.0,
+            0.0,
+            "1101100"
+          ],
+          [
+            790,
+            2.92769,
+            0.0,
+            "1100100"
+          ],
+          [
+            1901,
+            8.28779,
+            26.0,
+            "1110100"
+          ],
+          [
+            1902,
+            8.4846,
+            26.0,
+            "1110110"
+          ],
+          [
+            1903,
+            8.48695,
+            26.0,
+            "1110111"
+          ]
+        ]
+      },
+      "journalHashesMatched": true,
+      "maxWorkers": 4,
+      "fixedStep": true,
+      "waitBeforeOrdering": true,
+      "saveSHA256": "a2cad3a6edd740e0d93b6c26065d77a5c04ef7c596be0c2dfb74eac49d9d6d51",
+      "matchingCameraAndMovementSamples": 875,
+      "samples": 875
+    },
+    "realtime": {
+      "folder": ".runtime/hull34/runDeltaDuringfreshfourpace",
+      "log": {
+        "file": ".runtime/hull34/runDeltaDuringfreshfourpace/game.log",
+        "sha256": "0c9e0c371500112399cd4de1091494b4e6e343f02c0e35766fc5fa9d99bd2c59"
+      },
+      "result": {
+        "file": ".runtime/hull34/runDeltaDuringfreshfourpace/result.json",
+        "sha256": "8dd1124f67e856c2d99d78cde637577ecc60f3bb7a7a929a86aec25a2ed00e68"
+      },
+      "game": ".runtime/hull34/DeltaDuringfreshfourpace/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "exit": 0,
+      "warnings": {},
+      "frames": {
+        "approach": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfourpace/frames/approach.png",
+          "sha256": "dc6b650ea7662bf910ddd4bd549bf902dab5136e76a16bb1033b3cf4933b2846"
+        },
+        "crossing": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfourpace/frames/crossing.png",
+          "sha256": "7d6c4d21f80ed510a08bb2f8dec1d9e6db3e394cadc9219c2fa15c0733586c16"
+        },
+        "delivered": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfourpace/frames/delivered.png",
+          "sha256": "154ecee84c44e9350d355b0b0253aad48b6791b9830e7026c234585b4628bee2"
+        },
+        "enter": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfourpace/frames/enter.png",
+          "sha256": "b4791966782661c1d972302f65bdb8654889d3ce726967940037d5b9edbee8d5"
+        },
+        "follow": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfourpace/frames/follow.png",
+          "sha256": "4a7fa26e664e358361e7bca2304dc95cc0e7263d1687f710ef925f3a52d86ca7"
+        },
+        "pilot": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfourpace/frames/pilot.png",
+          "sha256": "336e78c37a5bc5688d841dba29478692edf12615713e58f33e38c7df9f8a9e64"
+        },
+        "restored": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfourpace/frames/restored.png",
+          "sha256": "f4e1ddebb2c7082d55fd922f9f4d29aaf0167fab88c93896ef7da64af2a0a61e"
+        },
+        "return": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfourpace/frames/return.png",
+          "sha256": "d83a507415f1c07d2971a588aec71d0b2c64fb3e114a389b1d6e1a7679f101f9"
+        },
+        "settled": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfourpace/frames/settled.png",
+          "sha256": "658116d3760ff507aeb2833b75e029c49bc8b250f7375fa67e0541688faf05a7"
+        },
+        "standing": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfourpace/frames/standing.png",
+          "sha256": "8b672c381c69b3ba8f09592931b1ec6d143d91a2bec80a66e31c6c9b55fb2252"
+        },
+        "turn": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfourpace/frames/turn.png",
+          "sha256": "28973e9576c724ce423ed38312bb2fccf1f840be6c44478acd4088c027cde0d1"
+        },
+        "wide": {
+          "file": ".runtime/hull34/runDeltaDuringfreshfourpace/frames/wide.png",
+          "sha256": "0fcd7eac4cdef2fa5af9378ac4b05e80c4a2618b9c2639904c5aecfafc23d864"
+        }
+      },
+      "measured": {
+        "shopStart": "2026-12-13T20:10:38.081000",
+        "orderDelaySeconds": 0.565,
+        "orderToDeliveryWallSeconds": 26.002,
+        "d3dWaitLogCount": 4,
+        "hullRequested": 9.56822,
+        "hullPrepared": 4.21459,
+        "hullProxy": 9.57104,
+        "hullDrawn": 9.57436,
+        "pilotDrawn": 26.75961,
+        "drawnAtWork": 9.01764,
+        "renderDelayObserved": false,
+        "firstAssemblyDrawsAtWorkSeconds": [
+          3.66907,
+          3.39476,
+          3.39476
+        ]
+      },
+      "states": {
+        "hull": [
+          [
+            1,
+            0.0,
+            0.0,
+            "1101100"
+          ],
+          [
+            1207,
+            4.21459,
+            3.65796,
+            "1100100"
+          ],
+          [
+            2822,
+            9.56822,
+            9.00309,
+            "1110100"
+          ],
+          [
+            2823,
+            9.57104,
+            9.01435,
+            "1110110"
+          ],
+          [
+            2824,
+            9.57436,
+            9.01764,
+            "1110111"
+          ]
+        ],
+        "pilot": [
+          [
+            1,
+            0.0,
+            0.0,
+            "1101100"
+          ],
+          [
+            858,
+            2.97833,
+            2.42159,
+            "1100100"
+          ],
+          [
+            7477,
+            26.56688,
+            26.0,
+            "1110100"
+          ],
+          [
+            7478,
+            26.75718,
+            26.0,
+            "1110110"
+          ],
+          [
+            7479,
+            26.75961,
+            26.0,
+            "1110111"
+          ]
+        ]
+      },
+      "journalHashesMatched": true,
+      "maxWorkers": 4,
+      "fixedStep": false,
+      "waitBeforeOrdering": false,
+      "saveSHA256": "a2cad3a6edd740e0d93b6c26065d77a5c04ef7c596be0c2dfb74eac49d9d6d51",
+      "samples": 8413
+    },
+    "walkTwo": {
+      "folder": ".runtime/hull34/walkfreshtwo/first",
+      "log": {
+        "file": ".runtime/hull34/walkfreshtwo/first/game.log",
+        "sha256": "3a565abbb2bfb637ffde0cfe26bab7695a5d05664ff08fb554eaf83bdbd66eab"
+      },
+      "result": {
+        "file": ".runtime/hull34/walkfreshtwo/first/result.json",
+        "sha256": "ffc7dd9a06d9cd1a2bd9767d8087a62356f83be1e28779427d74ee5bfa4683ed"
+      },
+      "game": ".runtime/hull34/freshtwo/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "exit": 0,
+      "warnings": {
+        "LogAutomationTest": 3
+      },
+      "frames": {
+        "airlock": {
+          "file": ".runtime/hull34/walkfreshtwo/first/frames/airlock.png",
+          "sha256": "8588452d0f02d54a54fad402a5f536804df7f24847a9b0eaa440ee3ce89831ae"
+        },
+        "assembly": {
+          "file": ".runtime/hull34/walkfreshtwo/first/frames/assembly.png",
+          "sha256": "372b8f554a2bed18768504dcd3d20f2ca2c0997e0d105c4faaaf5a85309cb13b"
+        },
+        "berth": {
+          "file": ".runtime/hull34/walkfreshtwo/first/frames/berth.png",
+          "sha256": "3c9cddc77d3f9cfb5f5e9e7215a7d8d60c276d05f979311c48769715a801d251"
+        },
+        "cart": {
+          "file": ".runtime/hull34/walkfreshtwo/first/frames/cart.png",
+          "sha256": "f7458ead864ef0a2cd6b16461d05d040ac5bb00be430b7b9b5851f638cdd4ef6"
+        },
+        "counter": {
+          "file": ".runtime/hull34/walkfreshtwo/first/frames/counter.png",
+          "sha256": "91a4e3820cbf18e9ddba6247ba7a571d77dc8566ffa252cf302e9daa54a485f6"
+        },
+        "crossing": {
+          "file": ".runtime/hull34/walkfreshtwo/first/frames/crossing.png",
+          "sha256": "db2b4636f1ab0416f2d1611e98479fd47c9ff6df1607418157c89eda248a3e3a"
+        },
+        "descent": {
+          "file": ".runtime/hull34/walkfreshtwo/first/frames/descent.png",
+          "sha256": "e6c273717031b196401654373acf5909972a071ed473b800fe67ed1e9c261d59"
+        },
+        "home": {
+          "file": ".runtime/hull34/walkfreshtwo/first/frames/home.png",
+          "sha256": "6f9733862d08345fa70c29cd3d064fc25fde1f6cae71380329541de8e9d106d9"
+        },
+        "pilot": {
+          "file": ".runtime/hull34/walkfreshtwo/first/frames/pilot.png",
+          "sha256": "93e1dc24731bf2734158e1c582d38aa48ff57e8c14b5601f0ddef579adac27ea"
+        },
+        "ramp": {
+          "file": ".runtime/hull34/walkfreshtwo/first/frames/ramp.png",
+          "sha256": "8c1021856fa5144e892feb123528410f7ad5d1b657e7073c79bb28ac2b9631e1"
+        },
+        "restored": {
+          "file": ".runtime/hull34/walkfreshtwo/first/frames/restored.png",
+          "sha256": "3636a4f7462717a7045b3881cbc9c2532520d29628765890ea05aed0ce6471cf"
+        },
+        "shuttle": {
+          "file": ".runtime/hull34/walkfreshtwo/first/frames/shuttle.png",
+          "sha256": "18364a5dcb9ac11a85887a2fc14b86c43c7fe643600bf21ce025da9b1ca955eb"
+        },
+        "station": {
+          "file": ".runtime/hull34/walkfreshtwo/first/frames/station.png",
+          "sha256": "a48e467fbcb412def9565fee3f667da459c2733c14603746780e1e93a07e074e"
+        }
+      },
+      "measured": {
+        "shopStart": "2026-12-13T20:11:45.384000",
+        "orderDelaySeconds": 5.771,
+        "orderToDeliveryWallSeconds": 2.356,
+        "d3dWaitLogCount": 3,
+        "hullRequested": 6.44576,
+        "hullPrepared": 7.98376,
+        "hullProxy": 7.98376,
+        "hullDrawn": 7.98569,
+        "pilotDrawn": 8.13504,
+        "drawnAtWork": 24.04167,
+        "renderDelayObserved": true,
+        "firstAssemblyDrawsAtWorkSeconds": [
+          null,
+          null,
+          null
+        ]
+      },
+      "states": {
+        "hull": [
+          [
+            1,
+            0.0,
+            0.0,
+            "1101100"
+          ],
+          [
+            1976,
+            6.44576,
+            9.0,
+            "1111100"
+          ],
+          [
+            2336,
+            7.98376,
+            24.0,
+            "1110110"
+          ],
+          [
+            2337,
+            7.98569,
+            24.04167,
+            "1110111"
+          ],
+          [
+            2557,
+            9.09021,
+            26.0,
+            "1110110"
+          ]
+        ],
+        "pilot": [
+          [
+            1,
+            0.0,
+            0.0,
+            "1101100"
+          ],
+          [
+            2041,
+            6.6247,
+            11.70833,
+            "1100100"
+          ],
+          [
+            2384,
+            8.12764,
+            26.0,
+            "1110100"
+          ],
+          [
+            2385,
+            8.12996,
+            26.0,
+            "1110110"
+          ],
+          [
+            2387,
+            8.13504,
+            26.0,
+            "1110111"
+          ],
+          [
+            2507,
+            8.93603,
+            26.0,
+            "1110110"
+          ]
+        ]
+      },
+      "journalHashesMatched": true,
+      "maxWorkers": 2,
+      "fixedStep": true,
+      "waitBeforeOrdering": false,
+      "saveSHA256": "5109ceb1970b2c608034b4936ef2949e002acb64e8b7329e7fd9c4970ddb0621"
+    }
+  },
+  "localEvidence": {
+    "launcher": ".runtime/hull34/build/Windows/Aquila.exe",
+    "game": {
+      "file": ".runtime/hull34/build/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "sha256": "319ccd3d1133daa98dbd1f0128ed6bd2bcbff931dafc5e5952743e33fe9204e0"
+    },
+    "packageLog": {
+      "file": ".runtime/hull34/package.log",
+      "sha256": "9b0ee90589e8d9aae1ef6b2525dc7bc0f860bed6a721eb4c0e9d233dcd911901"
+    },
+    "tools": [
+      {
+        "file": ".runtime/hull34/prep.py",
+        "sha256": "891e326a92c5a95d4c93dc0e9ecf977fcd11804a43104d8b27677227ffb29186"
+      },
+      {
+        "file": ".runtime/hull34/HullCheck.inl",
+        "sha256": "ddab7f060cb554e57686252df0146fa847e1ed2fa3adb8ffc2135e2dfd73068a"
+      },
+      {
+        "file": ".runtime/hull34/GalleryProbe.inl",
+        "sha256": "fb4b21900705afc9ed7c8dd13739da1b7b66001e5bb4f89b698a1e9d180596c6"
+      },
+      {
+        "file": ".runtime/hull34/trial.py",
+        "sha256": "65375ad855b3a636833930544880daa5c7ea303c7c114848b5e91b190a0b283a"
+      },
+      {
+        "file": ".runtime/hull34/walk.py",
+        "sha256": "194174be6f462031ec5605be6abd51f6a8f30f56adda985d200f0a55f02445de"
+      },
+      {
+        "file": ".runtime/hull34/audit.py",
+        "sha256": "f66f0a3b547ebd2619327a76466954dfcbdee4a92c34e10ed55a877807fe2bb9"
+      }
+    ],
+    "isolatedDifferences": [
+      {
+        "file": ".runtime/hull34/probe/native/Aquila/Source/Aquila/AquilaMachineShop.cpp",
+        "sha256": "00ebd4b23f2dfc04ac6e29d6206ba31b6aeb02c36ea2049a96f90e9dbc6c6906"
+      },
+      {
+        "file": ".runtime/hull34/probe/native/Aquila/Source/Aquila/AquilaMachineShop.h",
+        "sha256": "2073405e09f7adb8f5c9e82d6bade0a5598e6aa945f96a471081fc8f7dc5a82a"
+      },
+      {
+        "file": ".runtime/hull34/probe/native/Aquila/Source/Aquila/AquilaShopView.cpp",
+        "sha256": "974051a4044a28783edab53be79c73dad4dca632e89cf3cee694fcfe2d5f8342"
+      }
+    ],
+    "originalCodeFiles": 146,
+    "originalContentFiles": 1540,
+    "earlierEditsMatched": 159,
+    "priorReportFiles": 176,
+    "realJournalRevision": 151681,
+    "parentRevision": 151680,
+    "bothRealJournalsUnchanged": true,
+    "originalWinsUnchanged": true,
+    "playerBuildUnchanged": true
+  },
+  "excluded": {
+    "reason": "One preliminary single-worker experiment specified a fixed size alongside the default percentage. Unreal reported an ensure despite exit code zero. Excluded. All subsequent limits use the supported maximum instead.",
+    "log": {
+      "file": ".runtime/hull34/runDeltaDuringfreshlimit/game.log",
+      "sha256": "6f8fec6b3b0ad29b762f008d91b0ec1f7065c9663a73349868db455d314d4e57"
+    },
+    "result": {
+      "file": ".runtime/hull34/runDeltaDuringfreshlimit/result.json",
+      "sha256": "962249e6a0d92e42086da89f4c7c3aae7d1c711f42f7ae80d2e6442b0f548ae5"
+    },
+    "retainedFrames": 12
+  },
+  "engineSources": [
+    {
+      "engineRuntimeFile": "Engine/Public/StaticMeshComponentHelper.h",
+      "line": 565,
+      "sha256": "03dd3a25e7b09c44d4b52963387c787d001d98766acad63a9438dbd037dbb69a"
+    },
+    {
+      "engineRuntimeFile": "Engine/Private/PSOPrecache.cpp",
+      "line": 35,
+      "sha256": "01bc48d89c6c3e73d9c1564bbb410ca72b83498d2a074ebd960378372c5db252"
+    },
+    {
+      "engineRuntimeFile": "RHI/Private/PipelineStateCache.cpp",
+      "line": 607,
+      "sha256": "e0aba17d0c42a83b0bc46a3fe57e9c5e68830fb442796711741151ec3d38d1bc"
+    }
+  ],
+  "discovery": {
+    "provider": "openai",
+    "collection": "unreal-documentation",
+    "scope": "Hub source guide, UE 5.7 index only. Discovery aid. The local Launcher 5.9 implementation and observed Windows results determine this conclusion.",
+    "citations": [
+      {
+        "byte_end": 37639,
+        "byte_start": 35637,
+        "content_sha256": "73d91cbc34570fbf2e0f7d3f25ca10ac2a46309c622cd3cd4b91612f2f94a1bb",
+        "kind": "source",
+        "passage_sha256": "a5ee1a5e6a3afe3964805a341c06d1b3ef2ca951311d1ecfa1ee85e2b3e80ec0",
+        "record_id": "s_8193b5c139787649b7710f9dd012dee5f1ff45f40b27ffe668fc6b8c38d28570",
+        "version_id": "sha256:73d91cbc34570fbf2e0f7d3f25ca10ac2a46309c622cd3cd4b91612f2f94a1bb"
+      },
+      {
+        "byte_end": 39428,
+        "byte_start": 37383,
+        "content_sha256": "73d91cbc34570fbf2e0f7d3f25ca10ac2a46309c622cd3cd4b91612f2f94a1bb",
+        "kind": "source",
+        "passage_sha256": "99e24175cef692c9e3bedd230a1c0dbb7fe9d4330d1eb674e85656f5aebc3269",
+        "record_id": "s_8193b5c139787649b7710f9dd012dee5f1ff45f40b27ffe668fc6b8c38d28570",
+        "version_id": "sha256:73d91cbc34570fbf2e0f7d3f25ca10ac2a46309c622cd3cd4b91612f2f94a1bb"
+      },
+      {
+        "byte_end": 41143,
+        "byte_start": 39172,
+        "content_sha256": "73d91cbc34570fbf2e0f7d3f25ca10ac2a46309c622cd3cd4b91612f2f94a1bb",
+        "kind": "source",
+        "passage_sha256": "31eaf421c771bb4f248ea18462e58eb73ee836eb0caeb2514b0e0206a6fe27bf",
+        "record_id": "s_8193b5c139787649b7710f9dd012dee5f1ff45f40b27ffe668fc6b8c38d28570",
+        "version_id": "sha256:73d91cbc34570fbf2e0f7d3f25ca10ac2a46309c622cd3cd4b91612f2f94a1bb"
+      }
+    ]
+  }
+}

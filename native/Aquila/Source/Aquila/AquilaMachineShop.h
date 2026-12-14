@@ -26,10 +26,14 @@ public:
     FVector FollowPoint() const;
     bool DispatchReady() const;
     bool Fits() const;
+    bool HasCrewArt() const { return bCrewArt; }
+    bool PilotInReach(FVector Visitor) const;
+    FVector PilotPosition() const;
     FVector Envelope=FVector::ZeroVector;
     int32 Target=0;
     double Travel=0.;
 private:
+    friend class FAquilaShopGraphics;
     enum EFinish { Shadow,Iron,Steel,Panel,Paint,Stripe,Lamp,Ice,Gold,Glass };
     UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> Finish;
     UPROPERTY() TObjectPtr<USceneComponent> Cart;
@@ -41,10 +45,13 @@ private:
     UPROPERTY() TObjectPtr<USceneComponent> Door[10];
     UPROPERTY() TObjectPtr<USceneComponent> Mount[3];
     UPROPERTY() TObjectPtr<UStaticMeshComponent> Body;
+    UPROPERTY() TObjectPtr<UStaticMeshComponent> Pilot;
     UPROPERTY() TObjectPtr<UStaticMeshComponent> Section[3];
     UPROPERTY() TObjectPtr<UStaticMesh> Cube;
     UPROPERTY() TObjectPtr<UStaticMesh> Tube;
     bool Glacier=false;
+    bool bCrewArt=false;
+    UStaticMeshComponent* Visual(const TCHAR* Part,USceneComponent* Parent=nullptr);
     double Lift=0.;
     USceneComponent* Node(USceneComponent* Parent=nullptr);
     UStaticMeshComponent* Block(FVector At,FVector Size,EFinish Tint,USceneComponent* Parent=nullptr,

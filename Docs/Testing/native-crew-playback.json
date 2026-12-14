@@ -1,0 +1,220 @@
+{
+  "verifiedUTC": "2026-12-13T10:29:02.816622+00:00",
+  "scope": "Local gameplay recording and review. No game changes.",
+  "version": "Epic Launcher 5.9.0 CL 61469031",
+  "project": ".runtime/visual28b/work/native/Aquila/Aquila.uproject",
+  "previous": "Docs/Testing/native-crew-runtime.json",
+  "method": "MCP StartPIE with a player, built-in crew tour, StartViewportRecording on the live game viewport. No input injection. Silent footage.",
+  "checks": {
+    "bothJournalsUnchanged": true,
+    "originalWinsUnchanged": true,
+    "walkOrderDeliveryReturn": true,
+    "manualControls": false,
+    "android": false,
+    "fullDecode": true
+  },
+  "carriers": {
+    "Delta": {
+      "file": ".runtime/play29/Delta/user/Saved/Recordings/Viewport_20261213-042128_07W96GYG5MX53QM0RTS1HWX6C.mp4",
+      "sha256": "37570cf46eeab23322f6444c6a6b235192a916fd9f0127251dcb6d63c0e188c6",
+      "width": 1280,
+      "height": 688,
+      "duration": 196.144,
+      "frames": 5855,
+      "editorPID": 60440,
+      "exit": 0,
+      "exitReason": "ok",
+      "result": ".runtime/play29/Delta/result.json",
+      "editorLog": ".runtime/play29/Delta/editor.log",
+      "dropped": 0,
+      "observedFPS": 29.85,
+      "orderBerth": 2,
+      "original": {
+        "file": ".runtime/shared-parts/20261213T041356.153672Z/Delta/Win/NextDuel/Delta.json",
+        "sha256": "d484dedb79de99ed315a55bb78e523a26bd70fafc98f17a2b6c19078af84af07"
+      },
+      "privateSave": {
+        "file": ".runtime/play29/saveDelta/NextDuel/Delta.json",
+        "sha256": "a2cad3a6edd740e0d93b6c26065d77a5c04ef7c596be0c2dfb74eac49d9d6d51"
+      },
+      "elapsedSeconds": {
+        "out1": 10.7,
+        "out2": 21.37,
+        "out3": 46.37,
+        "out4": 48.26,
+        "out5": 60.16,
+        "out6": 65.93,
+        "order": 67.95,
+        "delivery": 93.92,
+        "return6": 126.75,
+        "return5": 132.5,
+        "return4": 144.66,
+        "return3": 146.42,
+        "return2": 171.5,
+        "return1": 181.99,
+        "return0": 193.58,
+        "home": 196.01
+      },
+      "poster": {
+        "file": ".runtime/play29/Delta/pilot.png",
+        "sha256": "414a35942b89e7e00a4032919a067599b948bbeef5d5edc51aef7ba21bba2749"
+      }
+    },
+    "Glacier": {
+      "file": ".runtime/play29/Glacier/user/Saved/Recordings/Viewport_20261213-042528_6CJBM0IKZLQN1GNXDZQ3BFPIG.mp4",
+      "sha256": "8af7d4733d1285adf716268e7055f801041ff03406adb9998a447ee13449e35d",
+      "width": 1280,
+      "height": 688,
+      "duration": 174.254,
+      "frames": 5200,
+      "editorPID": 44256,
+      "exit": 0,
+      "exitReason": "ok",
+      "result": ".runtime/play29/Glacier/result.json",
+      "editorLog": ".runtime/play29/Glacier/editor.log",
+      "dropped": 0,
+      "observedFPS": 29.84,
+      "orderBerth": 1,
+      "original": {
+        "file": ".runtime/shared-parts/20261213T041356.153672Z/Glacier/Win/NextDuel/Glacier.json",
+        "sha256": "59ddb55294d70ccc17dbe6c80b4231cfa26021bdbd91665cf7c8a52c3f91f486"
+      },
+      "privateSave": {
+        "file": ".runtime/play29/saveGlacier/NextDuel/Glacier.json",
+        "sha256": "69dc90ce90453b8628edaa464cae9feb87d93f92674bcaa0dd35464d86292701"
+      },
+      "elapsedSeconds": {
+        "out1": 6.48,
+        "out2": 17.01,
+        "out3": 34.83,
+        "out4": 36.72,
+        "out5": 48.74,
+        "out6": 54.56,
+        "order": 56.34,
+        "delivery": 82.46,
+        "return6": 115.48,
+        "return5": 121.11,
+        "return4": 133.07,
+        "return3": 135.07,
+        "return2": 152.86,
+        "return1": 163.3,
+        "return0": 171.63,
+        "home": 174.09
+      },
+      "poster": {
+        "file": ".runtime/play29/Glacier/pilot.png",
+        "sha256": "dd9b432b7abacab390c5795310ba2418235705a9f5b8d66834d349c10e230de2"
+      }
+    }
+  },
+  "review": {
+    "file": ".runtime/play29/Both-carriers.mp4",
+    "sha256": "3b4ef2705f99b3b5bcb6e7d0fac79b05fa5e000c36a2d9c374b44424ada62e01",
+    "width": 1280,
+    "height": 688,
+    "duration": 108.0,
+    "frames": 3240,
+    "segments": [
+      {
+        "source": ".runtime/play29/Delta/user/Saved/Recordings/Viewport_20261213-042128_07W96GYG5MX53QM0RTS1HWX6C.mp4",
+        "carrier": "Delta",
+        "scene": "Station",
+        "sourceStart": 0.6,
+        "duration": 3,
+        "reelStart": 0
+      },
+      {
+        "source": ".runtime/play29/Delta/user/Saved/Recordings/Viewport_20261213-042128_07W96GYG5MX53QM0RTS1HWX6C.mp4",
+        "carrier": "Delta",
+        "scene": "Hangar",
+        "sourceStart": 23.37,
+        "duration": 4,
+        "reelStart": 3
+      },
+      {
+        "source": ".runtime/play29/Delta/user/Saved/Recordings/Viewport_20261213-042128_07W96GYG5MX53QM0RTS1HWX6C.mp4",
+        "carrier": "Delta",
+        "scene": "Ramp",
+        "sourceStart": 44.87,
+        "duration": 7,
+        "reelStart": 7
+      },
+      {
+        "source": ".runtime/play29/Delta/user/Saved/Recordings/Viewport_20261213-042128_07W96GYG5MX53QM0RTS1HWX6C.mp4",
+        "carrier": "Delta",
+        "scene": "Assembly",
+        "sourceStart": 65.95,
+        "duration": 12,
+        "reelStart": 14
+      },
+      {
+        "source": ".runtime/play29/Delta/user/Saved/Recordings/Viewport_20261213-042128_07W96GYG5MX53QM0RTS1HWX6C.mp4",
+        "carrier": "Delta",
+        "scene": "Transfer and pilot",
+        "sourceStart": 82.45,
+        "duration": 22,
+        "reelStart": 26
+      },
+      {
+        "source": ".runtime/visual28b/finalDelta/user/Saved/Recordings/Viewport_20261213-040622_C0G9UR0Y9C22S6RQ8OGQGB3E6.mp4",
+        "carrier": "Delta",
+        "scene": "Earlier flight",
+        "sourceStart": 0.25,
+        "duration": 8,
+        "reelStart": 48
+      },
+      {
+        "source": ".runtime/play29/Glacier/user/Saved/Recordings/Viewport_20261213-042528_6CJBM0IKZLQN1GNXDZQ3BFPIG.mp4",
+        "carrier": "Glacier",
+        "scene": "Hangar",
+        "sourceStart": 18.71,
+        "duration": 5,
+        "reelStart": 56
+      },
+      {
+        "source": ".runtime/play29/Glacier/user/Saved/Recordings/Viewport_20261213-042528_6CJBM0IKZLQN1GNXDZQ3BFPIG.mp4",
+        "carrier": "Glacier",
+        "scene": "Ramp",
+        "sourceStart": 33.83,
+        "duration": 6,
+        "reelStart": 61
+      },
+      {
+        "source": ".runtime/play29/Glacier/user/Saved/Recordings/Viewport_20261213-042528_6CJBM0IKZLQN1GNXDZQ3BFPIG.mp4",
+        "carrier": "Glacier",
+        "scene": "Assembly",
+        "sourceStart": 54.74,
+        "duration": 8,
+        "reelStart": 67
+      },
+      {
+        "source": ".runtime/play29/Glacier/user/Saved/Recordings/Viewport_20261213-042528_6CJBM0IKZLQN1GNXDZQ3BFPIG.mp4",
+        "carrier": "Glacier",
+        "scene": "Transfer and pilot",
+        "sourceStart": 72.84,
+        "duration": 20,
+        "reelStart": 75
+      },
+      {
+        "source": ".runtime/visual28b/finalGlacier/user/Saved/Recordings/Viewport_20261213-040741_7RSVGPY49IIUAJM5QCH7O5445.mp4",
+        "carrier": "Glacier",
+        "scene": "Earlier flight",
+        "sourceStart": 0.2,
+        "duration": 8,
+        "reelStart": 95
+      },
+      {
+        "source": ".runtime/play29/Glacier/user/Saved/Recordings/Viewport_20261213-042528_6CJBM0IKZLQN1GNXDZQ3BFPIG.mp4",
+        "carrier": "Glacier",
+        "scene": "Home",
+        "sourceStart": 168.89,
+        "duration": 5,
+        "reelStart": 103
+      }
+    ],
+    "poster": {
+      "file": ".runtime/play29/Glacier/ramp.png",
+      "sha256": "b0afd07c46e6d608ece8487fd04b24ffc329b6d524228493ef5167cc9438ad6f"
+    }
+  }
+}

@@ -3,6 +3,7 @@
 #include "AquilaBoarding.h"
 #include "AquilaBoardingBay.h"
 #include "AquilaMachineShop.h"
+#include "AquilaShopGraphics.h"
 #include "AquilaGameMode.h"
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
@@ -28,6 +29,11 @@ class FAquilaRoutePlaytest : public IAutomationLatentCommand
     FVector Last=FVector::ZeroVector;
     bool CrossedOut=false,CrossedBack=false,Entered=false,Returned=false;
     int32 Issued=-1;
+    int32 LensStage=0;
+    FMinimalViewInfo Wide;
+    int32 TrackingFrames=0;
+    bool CrossedDoor=false,Rejoined=false;
+    FAquilaShopGraphics Graphics;
     void View(const TCHAR* Name)
     {
         FScreenshotRequest::RequestScreenshot(Dir/(FString(Name)+TEXT(".png")),true,false);
@@ -38,6 +44,11 @@ public:
         :Test(Owner),G(Mode),P(Pawn),Dir(MoveTemp(Folder)),Glacier(B){}
     bool Update() override
     {
+        if (Step==0)
+        {
+            const auto State=Graphics.Prepare(Test,P.Workshop);
+            if (State!=Graphics.Ready) return State==Graphics.Failed;
+        }
         if (++Frames>6400) { Test.AddError(TEXT("Round trip exceeded frame budget")); return true; }
         if (Step>0 && Step<13)
         {
@@ -68,6 +79,25 @@ public:
                     Step,P.ShopStop,*Local.ToString(),*Shop.ToString()));
                 return true;
             }
+        }
+        if (Step>=8 && Step<=10 && G.Servicing->Work>=13.)
+        {
+            FMinimalViewInfo Lens;
+            Visitor->CalcCamera(0.f,Lens);
+            const FVector Eye=P.Workshop->Local(Lens.Location);
+            const FVector Seat=P.Workshop->Local(P.Workshop->PilotPosition());
+            const FBox Stack(FVector(30.4,-27.2,0.),FVector(33.6,-22.,20.));
+            if (!Test.TestTrue(TEXT("Cockpit unobstructed by freight doors"),
+                !FMath::LineBoxIntersection(Stack,Eye,Seat,Seat-Eye))) return true;
+            if (Eye.X>30.4 && Eye.X<33.6)
+            {
+                if (!Test.TestTrue(TEXT("Moving camera clears side and top of doorway"),
+                    Eye.Y> -22. && Eye.Z<19.3 && Lens.FOV>90.f)) return true;
+                CrossedDoor=true;
+            }
+            if (G.Servicing->Work>=25. && Lens.FOV==82.f &&
+                Lens.Location.Equals(Visitor->GetPawnViewLocation(),1.)) Rejoined=true;
+            ++TrackingFrames;
         }
         if (FScreenshotRequest::IsScreenshotRequested()) return false;
         if (Wait>0) { --Wait; return false; }
@@ -109,13 +139,62 @@ public:
                 if (!Test.TestTrue(TEXT("One order at counter"),P.OrderShop() && W.Job==Issued && !P.OrderShop())) return true;
                 Step=8;
             }
-            else if (Step==8 && W.Work>7.) { View(TEXT("assembly")); Step=9; }
-            else if (Step==9 && W.Work>16.) { View(TEXT("cart")); Step=10; }
-            else if (Step==10 && !W.InProgress() && Shop.X>63.4)
+            else if (Step==8 && W.Work>7.)
             {
+                if (!Graphics.Check(Test,*P.Workshop,Graphics.Assembly,TEXT("assembly"))) return true;
+                View(TEXT("assembly")); Step=9;
+            }
+            else if (Step==9 && W.Work>16.)
+            {
+                if (!Graphics.Check(Test,*P.Workshop,Graphics.Hull,TEXT("cart"))) return true;
+                View(TEXT("cart")); Step=10;
+            }
+            else if (Step==10 && Progress==0 && W.Work>=19.6)
+            {
+                if (!Graphics.Check(Test,*P.Workshop,Graphics.Hull,TEXT("crossing"))) return true;
+                View(TEXT("crossing")); ++Progress;
+            }
+            else if (Step==10 && !W.InProgress() && Shop.X>63.4 && Visitor->GetVelocity().Size2D()<1.)
+            {
+                if (!Test.TestTrue(TEXT("Delivery view crossed and returned to visitor"),CrossedDoor && Rejoined)) return true;
+                Test.AddInfo(FString::Printf(TEXT("Delivery view | %d clear frames | back on foot"),TrackingFrames));
+                Progress=0;
                 if (!Test.TestTrue(TEXT("Same deck, spent once, reached hangar"),W.Count()==2 &&
                     !W.HasParts() && P.ShopDeck->ShopFlightLaneClear() && !P.OrderShop())) return true;
+                if (!Graphics.Check(Test,*P.Workshop,Graphics.Occupied,TEXT("berth"))) return true;
                 View(TEXT("berth")); Step=11;
+            }
+            else if (Step==11 && LensStage==0)
+            {
+                if (!Test.TestTrue(TEXT("Occupied cockpit within reach"),P.Workshop->HasCrewArt() &&
+                    P.Workshop->PilotInReach(Last) && !Visitor->LookingAtPilot())) return true;
+                Visitor->CalcCamera(0.f,Wide);
+                P.bInspectPreview=true;
+                Wait=8; ++LensStage;
+            }
+            else if (Step==11 && LensStage==1)
+            {
+                FMinimalViewInfo Lens;
+                Visitor->CalcCamera(0.f,Lens);
+                if (!Test.TestTrue(TEXT("Parked pilot at center from same eye"),Visitor->LookingAtPilot() &&
+                    Lens.Location.Equals(Wide.Location,6.) && Lens.FOV<Wide.FOV*.35f &&
+                    Lens.Rotation.Vector().Equals((P.Workshop->PilotPosition()-Lens.Location).GetSafeNormal(),.001))) return true;
+                if (!Graphics.Check(Test,*P.Workshop,Graphics.Occupied,TEXT("pilot"))) return true;
+                View(TEXT("pilot")); ++LensStage;
+            }
+            else if (Step==11 && LensStage==2)
+            {
+                P.bInspectPreview=false;
+                Wait=6; ++LensStage;
+            }
+            else if (Step==11 && LensStage==3)
+            {
+                FMinimalViewInfo Back;
+                Visitor->CalcCamera(0.f,Back);
+                if (!Test.TestTrue(*FString::Printf(TEXT("Original lens and heading restored | %s %.1f to %s %.1f"),
+                    *Wide.Rotation.ToString(),Wide.FOV,*Back.Rotation.ToString(),Back.FOV),!Visitor->LookingAtPilot() &&
+                    Back.FOV==Wide.FOV && Back.Rotation.Equals(Wide.Rotation,.05))) return true;
+                View(TEXT("restored")); ++LensStage;
             }
             else if (Step==11) { P.ReturnFromShop(); Step=12; }
             else if (Step==12)

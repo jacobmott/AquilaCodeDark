@@ -115,6 +115,336 @@
    "state": "open",
    "answer": null,
    "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r19-fighters",
+   "short": "Fighter design",
+   "ask": "How much of the fighters’ hardware do you want to see?",
+   "why": "I’d keep the shapes. Recessed fittings would give the flashes a clear source without changing either outline.",
+   "options": [
+    {
+     "v": "inset",
+     "label": "Recess the fittings on both (my recommendation)"
+    },
+    {
+     "v": "exposed",
+     "label": "Show more exposed hardware on both"
+    },
+    {
+     "v": "split",
+     "label": "Choose a different finish for each"
+    },
+    {
+     "v": "shape",
+     "label": "Revisit the silhouettes first"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r19-rooms",
+   "short": "Crew route",
+   "ask": "Which rooms should share each carrier’s design?",
+   "why": "The crew sees both rooms on one walk. A repeated shape could lead you from the shuttle to the cart.",
+   "options": [
+    {
+     "v": "route",
+     "label": "Hangar and shop first (my recommendation)"
+    },
+    {
+     "v": "core",
+     "label": "Include the AI core room too"
+    },
+    {
+     "v": "later",
+     "label": "Stay with the fighters for now"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r21-cockpits",
+   "short": "Pilot test",
+   "ask": "Should I test seated pilots and clear canopies on separate local Blender copies of both fighters?",
+   "why": "I’d test both. Their different shapes could hide the pilot in different ways.",
+   "options": [
+    {
+     "v": "both",
+     "label": "Test both cockpits locally (my recommendation)"
+    },
+    {
+     "v": "design",
+     "label": "Keep discussing the design"
+    },
+    {
+     "v": "pause",
+     "label": "Pause the review"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r22-pilots",
+   "short": "Pilot designs",
+   "ask": "Do you want to keep this look for both pilots?",
+   "why": "I’d keep both. The white helmets stand out, and each suit matches its ship.",
+   "options": [
+    {
+     "v": "keep",
+     "label": "Keep both designs (my recommendation)"
+    },
+    {
+     "v": "delta",
+     "label": "Revisit Delta Tree"
+    },
+    {
+     "v": "glacier",
+     "label": "Revisit Glacier Tongue"
+    },
+    {
+     "v": "both",
+     "label": "Revisit both designs"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r24-rooms",
+   "short": "Hangars and shops",
+   "ask": "Should I mock up both carriers’ hangars and shops locally in Blender?",
+   "why": "I’d compare the same four stops on both ships to see whether the shapes tell them apart.",
+   "options": [
+    {
+     "v": "both",
+     "label": "Mock up both routes (my recommendation)"
+    },
+    {
+     "v": "delta",
+     "label": "Try Delta Tree first"
+    },
+    {
+     "v": "glacier",
+     "label": "Try Glacier Tongue first"
+    },
+    {
+     "v": "discuss",
+     "label": "Keep discussing the rooms"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r24-gallery",
+   "short": "Pilot view",
+   "ask": "When should the gallery show a closer view of the pilot?",
+   "why": "I’d let you choose the moment so you can still watch the delivery.",
+   "options": [
+    {
+     "v": "hold",
+     "label": "While I hold a control (my recommendation)"
+    },
+    {
+     "v": "auto",
+     "label": "Briefly when I reach the berth"
+    },
+    {
+     "v": "wide",
+     "label": "Keep the wide view only"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r25-layout",
+   "short": "Open hangars and shops",
+   "ask": "Which layouts should we keep?",
+   "why": "I’d keep both. The wall shapes tell the carriers apart without blocking the walk.",
+   "options": [
+    {
+     "v": "both",
+     "label": "Keep both (my recommendation)"
+    },
+    {
+     "v": "delta",
+     "label": "Keep Delta, revisit Glacier"
+    },
+    {
+     "v": "glacier",
+     "label": "Keep Glacier, revisit Delta"
+    },
+    {
+     "v": "revisit",
+     "label": "Revisit both"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r27-windows",
+   "short": "Windows build",
+   "ask": "Should I put these changes into a separate Windows build and test both carriers locally?",
+   "why": "I’d finish the fighters too. The same models appear in the shops and in flight.",
+   "options": [
+    {
+     "v": "full",
+     "label": "Both carriers with fighter details (my recommendation)"
+    },
+    {
+     "v": "approved",
+     "label": "Rooms, pilots and gallery control only"
+    },
+    {
+     "v": "pause",
+     "label": "Keep game work paused"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r31-direction",
+   "short": "Next step",
+   "ask": "What would you like to do next?",
+   "why": "I’d check the shortcut first. It starts from a different spot and can pick up the cart mid-delivery.",
+   "options": [
+    {
+     "v": "gallery",
+     "label": "Test and record both gallery shortcuts (my recommendation)"
+    },
+    {
+     "v": "core",
+     "label": "Discuss the AI core rooms"
+    },
+    {
+     "v": "pause",
+     "label": "Pause here"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r32-camera",
+   "short": "Late entry",
+   "ask": "Should I fix the late gallery view on both carriers?",
+   "why": "I’d keep the fighter in view until the walker clears the door. That avoids both obstructions.",
+   "options": [
+    {
+     "v": "fix",
+     "label": "Fix and retest both (my recommendation)"
+    },
+    {
+     "v": "pause",
+     "label": "Leave the camera unchanged"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r37-fighters",
+   "short": "Fighter comparison",
+   "ask": "Should I test both rebuilt fighters in a separate Windows copy?",
+   "why": "The originals are still installed. A separate test would show assembly, lighting and pilot visibility in the hangars.",
+   "options": [
+    {
+     "v": "test",
+     "label": "Test both and record delivery (my recommendation)"
+    },
+    {
+     "v": "refine",
+     "label": "Refine the shapes first"
+    },
+    {
+     "v": "stay",
+     "label": "Keep the current fighters"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r38-finish",
+   "short": "Watch both deliveries",
+   "ask": "Should I refine the panel lines and cockpit glass in the separate Windows copy? from round 37",
+   "why": "The new curves look smooth in motion. The dotted lines and patches in the glass still distract up close.",
+   "options": [
+    {
+     "v": "refine",
+     "label": "Refine both and record again (my recommendation)"
+    },
+    {
+     "v": "shape",
+     "label": "Revisit the shapes first"
+    },
+    {
+     "v": "pause",
+     "label": "Pause here"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r39-player",
+   "short": "Watch both fighters",
+   "ask": "Should I put these fighters in a new playable Windows build and keep your current build intact? from round 37",
+   "why": "Both deliveries look cleaner. A separate copy would let you try both fighters while keeping your current game intact.",
+   "options": [
+    {
+     "v": "player",
+     "label": "Build and test a new copy (my recommendation)"
+    },
+    {
+     "v": "refine",
+     "label": "Refine the fighters further"
+    },
+    {
+     "v": "hold",
+     "label": "Pause here"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r40-outline",
+   "short": "Play the new copy and inspect both flights",
+   "ask": "Should I record both fighters in flight with the shield glow visible and hidden? from round 37",
+   "why": "Matching camera angles would help isolate the outline. Only a separate test copy would change.",
+   "options": [
+    {
+     "v": "compare",
+     "label": "Compare both flights (my recommendation)"
+    },
+    {
+     "v": "pause",
+     "label": "Pause here"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
   }
  ]
 }

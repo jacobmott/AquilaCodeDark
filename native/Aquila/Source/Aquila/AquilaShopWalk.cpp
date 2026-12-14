@@ -7,6 +7,12 @@
 
 void AAquilaFlightPawn::AimShopWalk(APlayerController* PC,const FRotator& Target,float Seconds)
 {
+    if (ShopVisitor && ShopVisitor->LookingAtPilot())
+    {
+        // Absorb the last bit of cart tracking in the reference, never in the visitor's heading.
+        ShopFocus=Target;
+        return;
+    }
     // Retain the visitor's own look offset while the path turns underneath.
     const auto Offset=(PC->GetControlRotation()-ShopFocus).GetNormalized();
     ShopFocus=FMath::RInterpTo(ShopFocus,Target,Seconds,4.);
@@ -103,7 +109,7 @@ void AAquilaFlightPawn::TickShopRoute(float Seconds,APlayerController* PC)
     }
     const double Goal=FMath::Min(Workshop->Dock,Workshop->Travel+9.);
     if (!WalkTo(Workshop->Point(Goal,Workshop->WalkY,Workshop->WalkZ),false)) return;
-    if (!W.InProgress() && bShopTour && (TourWait+=Seconds)>=2.) ReturnFromShop();
+    if (!W.InProgress() && bShopTour && (TourWait+=Seconds)>=6.5) ReturnFromShop();
 }
 
 FText AAquilaFlightPawn::ShopDestination() const

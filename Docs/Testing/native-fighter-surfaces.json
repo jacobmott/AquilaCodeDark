@@ -1,0 +1,648 @@
+{
+  "round": 37,
+  "dateUTC": "2026-12-13",
+  "purpose": "Local fighter surface comparisons in Blender 5.3.0. No game import, launch or provider call.",
+  "sourceArt": "Docs/Plans/ShipHulls/carrier-fighter-art-sources.json",
+  "sourceKits": "Docs/Testing/native-crew-runtime.json",
+  "tools": [
+    "scripts/ship-art-review/fighter_surface_study.py",
+    "scripts/ship-art-review/fighter_surface_forms.py",
+    "scripts/ship-art-review/fighter_surface_normals.py",
+    "scripts/ship-art-review/fighter_surface_metrics.py"
+  ],
+  "inputs": "Current game kit GLBs, occupied intact fighters. Original concept paintings and separate four-view drawings. No carrier hull used as fighter art.",
+  "controls": {
+    "baseline": "Unchanged exported kit skin. Painted and neutral views.",
+    "normals": "Filtered vertex normals across UV splits. Same shell coordinates and paint.",
+    "soft": "Limited normal displacement, uniform metal and roughness with the old color map. Multiple variables. Did not select.",
+    "line": "Glacier first loft. Bridges protruded past blades.",
+    "loft": "New fitted geometry. Delta had floating inserts and broken arcs. Glacier bridge ends trimmed.",
+    "refit": "Inserts on shaped supports. Separate panel lines, lighting and trim. Crew from original kit.",
+    "finish": "Checked underside, aft faces and pilot. Recessed exposed ends in the next pass.",
+    "contour": "Selected. Refined widths, inset tail panels. Two lights at the front of each Delta duct, three at the back per drawing.",
+    "review": "Reopened contour native files, then imported their GLBs in clean scenes. Unique positions and triangle counts matched per node. Seven views from each exchange model."
+  },
+  "methods": {
+    "views": "Fixed studio and estimated painting camera per ship. Identical glass approximation in lit previews. Opaque gray override for relief checks. Review resolution 1254 square, 24 samples. Old views 1100 square, 16 samples.",
+    "plan": "580 horizontal rows. Orthographic triangle intersections of whole craft at both outer edges vs Canny edges of the drawing. X center 314 px. Delta spans rows 28 to 614, Glacier 12 to 598. Fixed length, no width fitting in measurement. Edge distance in drawing pixels. Measures the fitted plan, not accuracy against the painting.",
+    "opening": "Hand-read clear widths in the port opening on three drawing rows vs intersected intervals. Does not score occlusion at the painting camera.",
+    "uv": "Area-weighted singular value ratios on original hull paint only. Pairwise UV triangle intersections above 1e-8 of a tile, summed with repeats. No repacking. Shared UV seams do not identify cause by themselves.",
+    "preserved": "Sorted triangle corner positions by material, original vs final occupied cabin and seated pilot. No equivalence claim for glass appearance in Unreal."
+  },
+  "gaps": [
+    "Delta still has a sharper step behind the cockpit and a thicker side profile. Glacier forward tips and inserts project sooner than in plan.",
+    "Both keep the smaller seated game pilots. The paintings have empty seats. Glacier far opening is partly obscured in the three-quarter view.",
+    "Separate fitted surfaces and trim. No runtime section split, collision, LOD, performance, game lighting or Android verification."
+  ],
+  "knowledge": {
+    "provider": "openai",
+    "findings": [
+      {
+        "use": "Check UV stretch and overlap before deciding on unwrap changes.",
+        "citation": {
+          "byte_end": 9080,
+          "byte_start": 7056,
+          "content_sha256": "b464d121b686a7a9053a13115acdc998a562af8ebf652fd7b5fbce987a7acade",
+          "kind": "source",
+          "passage_sha256": "92e8fad0e29161708ecaef918edc478976f025c1030a440862f15c0266af3a12",
+          "record_id": "s_085f434e2b203504bccc3f91bf01e744be1e4576d88fbabfea40621c4eba35a2",
+          "version_id": "sha256:b464d121b686a7a9053a13115acdc998a562af8ebf652fd7b5fbce987a7acade"
+        }
+      },
+      {
+        "use": "UV editor discovery in an older Unreal index. No editor procedure inferred.",
+        "citation": {
+          "byte_end": 44975,
+          "byte_start": 43040,
+          "content_sha256": "1e38faaed7738f04b6437a34d1eb22c3c6c2bdea5a9c03839802bda25f73f36f",
+          "kind": "source",
+          "passage_sha256": "f4bc6246ed7f6f612ef45eee57d765224e307d9630b9f81918903ecb862cca61",
+          "record_id": "s_d6b64beb4597852b1baa8699c39beb2201239f947a8cc2402f7a86bed5e45e6d",
+          "version_id": "sha256:1e38faaed7738f04b6437a34d1eb22c3c6c2bdea5a9c03839802bda25f73f36f"
+        }
+      },
+      {
+        "use": "FBX index only. Does not establish how glTF normals import in Unreal 5.9.",
+        "citation": {
+          "byte_end": 70974,
+          "byte_start": 68958,
+          "content_sha256": "1e38faaed7738f04b6437a34d1eb22c3c6c2bdea5a9c03839802bda25f73f36f",
+          "kind": "source",
+          "passage_sha256": "ff2950c66039c1a0ae5f97dbf027bad06f53df4ed3c9e6f522e8195a5ba600dd",
+          "record_id": "s_d6b64beb4597852b1baa8699c39beb2201239f947a8cc2402f7a86bed5e45e6d",
+          "version_id": "sha256:1e38faaed7738f04b6437a34d1eb22c3c6c2bdea5a9c03839802bda25f73f36f"
+        }
+      }
+    ]
+  },
+  "inventory": {
+    "Delta": {
+      "renders": 29,
+      "outputRecords": 41
+    },
+    "Glacier": {
+      "renders": 32,
+      "outputRecords": 46
+    }
+  },
+  "carriers": {
+    "Delta": {
+      "original": {
+        "source": "Assets/ShipConcepts/crew-runtime-r28/kit03/DeltaCrew.glb",
+        "sha256": "7a4dc5efc8ecc5884afe1a23ddc1a6a787178eb309a96108517142c814acf300",
+        "skin": {
+          "triangles": 16325,
+          "vertices": 12394,
+          "zeroAreaFaces": 3,
+          "nonfiniteUV": 0,
+          "outsideTile": 0,
+          "UVSplitPositions": 2966,
+          "splitsAbove20Degrees": 22,
+          "collapsedUVPercent": 0.006,
+          "stretchAbove4Percent": 0.856,
+          "stretchAbove2Percent": 4.252,
+          "overlapPairsAbove1e8thTile": 1975,
+          "sumPairIntersectionsPercentOfTile": 0.19598,
+          "maps": [
+            "baseColorTexture",
+            "metallicRoughnessTexture",
+            "normalTexture"
+          ]
+        },
+        "plan": {
+          "triangles": 92863,
+          "nodes": 2,
+          "boundsM": [
+            [
+              -19.0,
+              -17.8165,
+              -6.12704
+            ],
+            [
+              19.0,
+              17.8165,
+              6.12704
+            ]
+          ],
+          "planRows": 580,
+          "edgeMeanPixels": 18.617,
+          "edge95Pixels": 66.719,
+          "largestErrorRow": 491,
+          "maxPixels": 72.384
+        }
+      },
+      "model": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/contour",
+      "files": {
+        "study.blend": "982848ef7813c0f871372b293c54a1d10cbde9d3c51f2b1cad7c4fa1d0d9e7ec",
+        "study.glb": "869aae3c1db47251e910e81b61799de9005b5a190ee6a8e5a152ff8c9b433ce6"
+      },
+      "export": {
+        "triangles": 149078,
+        "nodes": 65,
+        "boundsM": [
+          [
+            -19.0,
+            -17.8048,
+            -6.12997
+          ],
+          [
+            19.0,
+            17.8048,
+            5.69361
+          ]
+        ],
+        "planRows": 580,
+        "edgeMeanPixels": 1.288,
+        "edge95Pixels": 3.781,
+        "largestErrorRow": 426,
+        "maxPixels": 12.874
+      },
+      "exactCornerPositionsByFinish": {
+        "Crew cabin": {
+          "FlightGlass": 4658,
+          "Finish_Soft_gasket": 5227,
+          "Finish_Trim": 1176,
+          "Finish_Fairing_pearl": 1126,
+          "Finish_Anodized": 2324,
+          "Finish_Graphite": 11296,
+          "Finish_Cabin_accents": 3368,
+          "Finish_Seat_fabric": 216,
+          "Finish_Ivory_lamps": 864,
+          "Finish_Flight_enamel": 1688,
+          "Finish_Instruments": 216,
+          "InsetGraphite": 4800,
+          "InsetLip": 1344,
+          "InsetLight": 384
+        },
+        "Pilot": {
+          "Finish_Flight_woven_panels": 15328,
+          "Finish_Soft_gasket": 6534,
+          "Finish_Trim": 784,
+          "Finish_Flight_ivory": 2500,
+          "Finish_Flight_enamel": 2656,
+          "Finish_Anodized": 148,
+          "Finish_Cabin_accents": 1012,
+          "Finish_Shaped_metal": 2604,
+          "Finish_Graphite": 2912,
+          "Finish_Seat_fabric": 2752,
+          "Finish_Flight_mirrored_visor": 621
+        }
+      },
+      "images": {
+        "concept": {
+          "path": "Assets/ShipConcepts/fighter-design-r379/delta-tree/concept.png",
+          "sha256": "03a1a4ce3685f04fa5ae65422a29969bfc23b78243868e18f042afdffa00e117"
+        },
+        "sheet": {
+          "path": "Assets/ShipConcepts/fighter-design-r379/delta-tree/sheet.png",
+          "sha256": "16b4528e32207d69f6a07d80b73508113f0db405874bc6759debb1987278d037"
+        },
+        "baseline-painting": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/baseline/painting.png",
+          "sha256": "eb3ec4cff3ff6a8074d753e51b7b6d907e246a490b09f68c8492f58a4efb8b72"
+        },
+        "baseline-plain": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/baseline/plain.png",
+          "sha256": "8f214bead972a9d6c871688604c885bf3886f9c9a46402eb1393be959ece9dac"
+        },
+        "baseline-port": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/baseline/port.png",
+          "sha256": "72710b785fadbb2597cf8cdb93e717e42dd1af755eefda25d95dc5cf8670a1ea"
+        },
+        "baseline-rake": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/baseline/rake.png",
+          "sha256": "3f012512b9aa40819e0f22b2a121d88a9e03473f818b3fb2d03aeb16aaf02add"
+        },
+        "baseline-top": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/baseline/top.png",
+          "sha256": "e4b9c9bbea60e6ed0c26ed7df3865f362007525492a727472d8017b1c012606d"
+        },
+        "contour-painting": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/contour/painting.png",
+          "sha256": "4173b292826be32b7543b9fd474e09008271b864cf8fdbe6d4a7eeca9f201e2c"
+        },
+        "contour-tail": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/contour/tail.png",
+          "sha256": "a68999b6f2ac2a801b0e52ec01f903c721e86b5e4c51ae059c8b35217f32314d"
+        },
+        "contour-top": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/contour/top.png",
+          "sha256": "9ce14350129b16ef3f6e04c277b5b82ab6a85c3a222d567756fb544624fcc661"
+        },
+        "finish-below": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/finish/below.png",
+          "sha256": "5b55b54627b484ac24e08579891c9d12e2c323b305fe3d62a1d6942d8cd42024"
+        },
+        "finish-painting": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/finish/painting.png",
+          "sha256": "2da6d762e0a4f85188fa4cfebe20a1be09772edd5cd9c442d3c73f7f65f070a4"
+        },
+        "finish-tail": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/finish/tail.png",
+          "sha256": "9e59f5ab8b09b58c0d671ea1751aefe7490f28c0992e8c460ec7a1441006cceb"
+        },
+        "loft-painting": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/loft/painting.png",
+          "sha256": "3207e01fda0a2eda493149f296cd2dca7dc24f3f7cc79249bdfb10a95beb0504"
+        },
+        "loft-port": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/loft/port.png",
+          "sha256": "81e01c4ead4ba2cd716613b23bf1286e5b154785e918b3a3d7b07508cb473342"
+        },
+        "loft-top": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/loft/top.png",
+          "sha256": "00c7a00d45e45c6f5e204cb8a547e61eee055dad488036f44d8667d7b9c1b999"
+        },
+        "normals-painting": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/normals/painting.png",
+          "sha256": "6c043d7ac85a38064a55371fb837f9e5be169d633544cb93795209022c8dbb81"
+        },
+        "normals-plain": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/normals/plain.png",
+          "sha256": "c5c198fd28314c4edf783a1b2e6a800da3597576aadfd5a2df803fe4a9c2fd4c"
+        },
+        "refit-painting": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/refit/painting.png",
+          "sha256": "76ef73b568a229ca194b0e79c45848ef32b70fbc118643f014d76e54575ee32d"
+        },
+        "refit-port": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/refit/port.png",
+          "sha256": "2a819978438ff3249467f86d7fa9548268792afaefcdf7660edbd27ce6072041"
+        },
+        "refit-top": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/refit/top.png",
+          "sha256": "52a9df6c74e4cba69c41aa35fe383ec55917f806c7ba7c0b39db14589d8d4034"
+        },
+        "review-below": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/review/below.png",
+          "sha256": "32a8a5979a34887009b09698e4257931ea241ca45e6fd13dfa4b1cf673d0c94e"
+        },
+        "review-crew": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/review/crew.png",
+          "sha256": "826e4ea1cd1e0f9ae200b14a69102dd8b5ade7233c154129f8570f25fd15301b"
+        },
+        "review-painting": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/review/painting.png",
+          "sha256": "d74fdffbaaa1416b6830ef54db029af3ea2e6c41a2aabc52df42715e86b91e92"
+        },
+        "review-plain": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/review/plain.png",
+          "sha256": "4be529bb317c79b61aee5a3e899a60cfe2e391daf91597b215a66b89302d5ac4"
+        },
+        "review-port": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/review/port.png",
+          "sha256": "ba5b3f63a1d9d8bbf029fe0fd6772bdf8e2040b1bac430db35e5601e1a4a3630"
+        },
+        "review-tail": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/review/tail.png",
+          "sha256": "3dd41c8c8423b856717829b841180d1f111cbe43f8d95ae3f7971c1d3e50339b"
+        },
+        "review-top": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/review/top.png",
+          "sha256": "45eb867ca17f164500078a42d18fe073d421407dc5b4432e066791fbc1d04512"
+        },
+        "soft-painting": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/soft/painting.png",
+          "sha256": "0f8c0e426c690490823bde1ec9a29d2f100ab2f1a32bd4062119c99f757cc7b9"
+        },
+        "soft-plain": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/soft/plain.png",
+          "sha256": "c21da4579625a180457608c34d70e0838f35dea2e1807bc830bd409c702fa535"
+        },
+        "soft-top": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/soft/top.png",
+          "sha256": "a5b14442d29165559d854170975dc4abcdf645c530560a788db0f2bc8ba197dd"
+        }
+      },
+      "priorFit": {
+        "triangles": 148874,
+        "nodes": 67,
+        "boundsM": [
+          [
+            -19.0,
+            -17.80505,
+            -6.12997
+          ],
+          [
+            19.0,
+            17.80505,
+            5.69361
+          ]
+        ],
+        "planRows": 580,
+        "edgeMeanPixels": 7.334,
+        "edge95Pixels": 18.208,
+        "largestErrorRow": 526,
+        "maxPixels": 21.294,
+        "file": "Assets/ShipConcepts/fighter-surface-r37/delta-tree/finish/study.glb",
+        "sha256": "86d277a505a6f8fbad87e56a3b4219eae63bde83238b0ffff4c1101e8a6ff0cf"
+      }
+    },
+    "Glacier": {
+      "original": {
+        "source": "Assets/ShipConcepts/crew-runtime-r28/kit03/GlacierCrew.glb",
+        "sha256": "70cf9b4c75233756e28f80c4d1e1c2a1007ffc8d0e264f5810ec9a2de1270216",
+        "skin": {
+          "triangles": 17391,
+          "vertices": 15986,
+          "zeroAreaFaces": 0,
+          "nonfiniteUV": 0,
+          "outsideTile": 0,
+          "UVSplitPositions": 4818,
+          "splitsAbove20Degrees": 100,
+          "collapsedUVPercent": 0.018,
+          "stretchAbove4Percent": 0.804,
+          "stretchAbove2Percent": 3.82,
+          "overlapPairsAbove1e8thTile": 2100,
+          "sumPairIntersectionsPercentOfTile": 0.18566,
+          "maps": [
+            "baseColorTexture",
+            "metallicRoughnessTexture",
+            "normalTexture"
+          ]
+        },
+        "plan": {
+          "triangles": 93928,
+          "nodes": 2,
+          "boundsM": [
+            [
+              -20.5,
+              -11.11279,
+              -4.94137
+            ],
+            [
+              20.5,
+              11.11279,
+              4.98424
+            ]
+          ],
+          "planRows": 580,
+          "edgeMeanPixels": 16.196,
+          "edge95Pixels": 58.286,
+          "largestErrorRow": 564,
+          "maxPixels": 72.403,
+          "portWindowPixels": {
+            "397": {
+              "drawing": 45,
+              "model": 0.0
+            },
+            "429": {
+              "drawing": 52,
+              "model": 27.64
+            },
+            "456": {
+              "drawing": 48,
+              "model": 29.35
+            }
+          }
+        }
+      },
+      "model": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/contour",
+      "files": {
+        "study.blend": "31aa24fd08c3915bed9e01e3788b8758b978b67e5c20a8e3fbe07e5b50d493a1",
+        "study.glb": "0e3e25820652566188c7dd619a54893f90f82118761cdb98c2f0e5469b60d0b7"
+      },
+      "export": {
+        "triangles": 109197,
+        "nodes": 39,
+        "boundsM": [
+          [
+            -20.5,
+            -11.01965,
+            -4.92974
+          ],
+          [
+            20.5,
+            11.01965,
+            4.98424
+          ]
+        ],
+        "planRows": 580,
+        "edgeMeanPixels": 4.135,
+        "edge95Pixels": 20.349,
+        "largestErrorRow": 263,
+        "maxPixels": 51.432,
+        "portWindowPixels": {
+          "397": {
+            "drawing": 45,
+            "model": 48.05
+          },
+          "429": {
+            "drawing": 52,
+            "model": 50.64
+          },
+          "456": {
+            "drawing": 48,
+            "model": 46.82
+          }
+        }
+      },
+      "exactCornerPositionsByFinish": {
+        "Crew cabin": {
+          "FlightGlass": 4658,
+          "Finish_Soft_gasket": 5226,
+          "Finish_Trim": 1176,
+          "Finish_Fairing_pearl": 1126,
+          "Finish_Anodized": 2324,
+          "Finish_Graphite": 11296,
+          "Finish_Cabin_accents": 3368,
+          "Finish_Seat_fabric": 216,
+          "Finish_Ivory_lamps": 864,
+          "Finish_Flight_enamel": 1688,
+          "Finish_Instruments": 216,
+          "InsetGraphite": 4800,
+          "InsetLip": 1344,
+          "InsetLight": 384
+        },
+        "Pilot": {
+          "Finish_Flight_woven_panels": 15328,
+          "Finish_Soft_gasket": 6534,
+          "Finish_Trim": 784,
+          "Finish_Flight_ivory": 2500,
+          "Finish_Flight_enamel": 2656,
+          "Finish_Anodized": 148,
+          "Finish_Cabin_accents": 1012,
+          "Finish_Shaped_metal": 2604,
+          "Finish_Graphite": 2912,
+          "Finish_Seat_fabric": 2752,
+          "Finish_Flight_mirrored_visor": 621
+        }
+      },
+      "images": {
+        "concept": {
+          "path": "Assets/ShipConcepts/fighter-design-r379/glacier-tongue/concept.png",
+          "sha256": "3588adcc23fc335d527dc84ab19005e496e024c4d1d16751287debec5496da31"
+        },
+        "sheet": {
+          "path": "Assets/ShipConcepts/fighter-design-r379/glacier-tongue/sheet.png",
+          "sha256": "7e44e7e78b769a7c5e4f612b50797d9a566ea7359652bbff6228acccd6b76c3a"
+        },
+        "baseline-painting": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/baseline/painting.png",
+          "sha256": "2ed6b0a5172bf469c4d64dc248872ffe159abf581d2f67c6a02a0d79ce94187c"
+        },
+        "baseline-plain": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/baseline/plain.png",
+          "sha256": "be4065e0153fc29e35f2106cc2f42ec9dd4973a5b5606f4935c3dfbe8496a7fd"
+        },
+        "baseline-port": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/baseline/port.png",
+          "sha256": "d09b6156f171574185a7867505cb493794de69eaaed872b16a14c1078f7c5bdd"
+        },
+        "baseline-rake": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/baseline/rake.png",
+          "sha256": "bc9d4ef8921ad92c64934c10072050e0423da52038cd633f90e424938a5b2da8"
+        },
+        "baseline-top": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/baseline/top.png",
+          "sha256": "a19530383017b09cb96f49d634cc586db39f6cb8c3b232cbdce5970ef2f840e4"
+        },
+        "contour-painting": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/contour/painting.png",
+          "sha256": "52310b8189646910ec232965195b02c9ddd5d262b6374c84aa8a72fd0f642cb5"
+        },
+        "contour-tail": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/contour/tail.png",
+          "sha256": "891646a86cbb89e71ea60b49bc58da4572c64e3b79fc6628fbbba662c8ffc695"
+        },
+        "contour-top": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/contour/top.png",
+          "sha256": "701e478fbfcebe7f80fc888177b276330ad5f46209b134fa92f6ed526f5dfe7e"
+        },
+        "finish-below": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/finish/below.png",
+          "sha256": "88ec0418bdfcc8a69852bc3c82e279334808587ac53013503022ba409980d1ef"
+        },
+        "finish-painting": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/finish/painting.png",
+          "sha256": "1cbf1d24d3b31425ca9a9208b3d2556ba9d84e463f6cdf68c4dd6b7235a5636a"
+        },
+        "finish-tail": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/finish/tail.png",
+          "sha256": "e336a9fcb6a3910c541226a26204f71773d1e787741b0c888e60d8bed40c95cf"
+        },
+        "line-painting": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/line/painting.png",
+          "sha256": "ea9191aee9c62352d232390ba63e6a520512452be0d0e495bf402e8b1494c318"
+        },
+        "line-port": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/line/port.png",
+          "sha256": "364332143f05250ef9bffe491f2800d36c23196bb812de23b92a43d43229f496"
+        },
+        "line-top": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/line/top.png",
+          "sha256": "004c015e2b3e69c23a5dde1eec10812b6d42581b06935a7993843b759a25b6de"
+        },
+        "loft-painting": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/loft/painting.png",
+          "sha256": "368775dc260a22036dc69d3d5c56eb3724fa2176a5c7db6ac50edfd9e4712210"
+        },
+        "loft-port": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/loft/port.png",
+          "sha256": "3fbba1468a5fbad1627513c2bedca690f4fe23aaa033013a268b73fa999b4da9"
+        },
+        "loft-top": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/loft/top.png",
+          "sha256": "aa0e9ee27f81787e66789f8ec049aaf644ea2fce87232488b05249fb6a66b5e8"
+        },
+        "normals-painting": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/normals/painting.png",
+          "sha256": "08c5f1a4c05975b6b3c5508f92263f60177c14f25fb717df266845c9adcba509"
+        },
+        "normals-plain": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/normals/plain.png",
+          "sha256": "0beefe125959b6a4bb49b5d94cbcb6ad94884aebabb5e343bc2f4c93d4d24248"
+        },
+        "refit-painting": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/refit/painting.png",
+          "sha256": "08b6fafc1b85356902972cda2dcf2faf0902942b1743f6da2de2491f2e0026e6"
+        },
+        "refit-port": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/refit/port.png",
+          "sha256": "2d1127345549d5f7db3b3ea333b39facb332de6192f7164dac2273c21b7c491a"
+        },
+        "refit-top": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/refit/top.png",
+          "sha256": "15f176636859c8323cd54a9c2f4a1a7c7e9c591882f398dd479ce5d62c025d85"
+        },
+        "review-below": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/review/below.png",
+          "sha256": "6b55c61801bd11418c084725dfbf7d15ff3c981e2aad6e2206ec0286a7df95fe"
+        },
+        "review-crew": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/review/crew.png",
+          "sha256": "1923b7ef64ef1bfc47b312a9df10e77434448076d1cd79691c8d5c3aaa2769a1"
+        },
+        "review-painting": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/review/painting.png",
+          "sha256": "8122feb3c3f14ed76d484473df2a5b50437e21fa39bd65e379e8cc78fbf4469a"
+        },
+        "review-plain": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/review/plain.png",
+          "sha256": "607dd9fbd35892b4f05cfcf99b9eeee23bc0c10cd33ba99f10937c9eb126dc4e"
+        },
+        "review-port": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/review/port.png",
+          "sha256": "52d76a14b2e9aebe19de43a79b4a49cedcb4d5408d624a7ea21ceac926bdffc6"
+        },
+        "review-tail": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/review/tail.png",
+          "sha256": "f7d6550951b31d72aa8d500c377497a79a4d8063bd4a9eec8c05f5fa5da5277f"
+        },
+        "review-top": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/review/top.png",
+          "sha256": "b26f0a218950a36e29b8a56177ed1f2d5aa0437fe3fa01679746b1e0f9e05b13"
+        },
+        "soft-painting": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/soft/painting.png",
+          "sha256": "254c3cc8dca5dfdbd91498f651ce94371b7ef8301a376aa44371d2513820923a"
+        },
+        "soft-plain": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/soft/plain.png",
+          "sha256": "3ea350601904b49102c67c55afdf5a44678b0cd8c51ba68f08a1c81b0e361a8d"
+        },
+        "soft-top": {
+          "path": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/soft/top.png",
+          "sha256": "6937e27ffe8ed68f53fda12914e12b541babd6192d938a265fcd554887efe779"
+        }
+      },
+      "priorFit": {
+        "triangles": 108669,
+        "nodes": 39,
+        "boundsM": [
+          [
+            -20.5,
+            -11.01965,
+            -4.92974
+          ],
+          [
+            20.5,
+            11.01965,
+            4.98424
+          ]
+        ],
+        "planRows": 580,
+        "edgeMeanPixels": 5.278,
+        "edge95Pixels": 20.256,
+        "largestErrorRow": 263,
+        "maxPixels": 51.397,
+        "portWindowPixels": {
+          "397": {
+            "drawing": 45,
+            "model": 49.42
+          },
+          "429": {
+            "drawing": 52,
+            "model": 50.51
+          },
+          "456": {
+            "drawing": 48,
+            "model": 46.63
+          }
+        },
+        "file": "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/finish/study.glb",
+        "sha256": "2326c083febaec41b49c7d2636f0149d36148e9a4a668fa3beadb0b3ccef87f7"
+      }
+    }
+  }
+}

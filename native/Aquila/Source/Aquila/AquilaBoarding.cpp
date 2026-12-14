@@ -386,7 +386,7 @@ void AAquilaBoardingWalker::Tick(float Seconds)
     {
         Look=FRotator(0.,WalkingOrbit ? WalkLook.Yaw : DeckLook.Yaw,0.);
     }
-    else
+    else if (!LookingAtPilot())
     {
         Look.Yaw += DX * OnFootLook;
         Look.Pitch = FMath::Clamp(FRotator::NormalizeAxis(Look.Pitch) + DY * OnFootLook, -84., 84.);
@@ -453,6 +453,13 @@ void AAquilaBoardingWalker::CalcCamera(float Seconds, FMinimalViewInfo& View)
         Super::CalcCamera(Seconds, View);
         if (HasSurveyFlight()) View.Rotation=DeckLook;
         View.FOV = HasSurveyFlight() ? DeckFov : 82.;
+        if (PilotLook)
+        {
+            // Temporary lens only. Leave the player's walk direction and normal camera untouched.
+            View.Rotation=(*PilotLook-View.Location).Rotation();
+            View.FOV=12.f;
+        }
+        else if (DuelHost) DuelHost->FrameDelivery(*this,View);
         return;
     }
     const FRotator Aim(-OrbitPitch,OrbitYaw+180.,0.);

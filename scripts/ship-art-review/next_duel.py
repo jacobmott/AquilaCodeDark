@@ -72,7 +72,13 @@ def inspect_frames(folder, expected):
     return {f.name: digest(f) for f in files}
 
 
-def launch(game, root, mode, case=None, reopen=False, *, shop_review=None, visit=None, crew=False, parts=None, gap=0):
+def launch(game, root, mode, case=None, reopen=False, *, shop_review=None, visit=None, crew=False, parts=None, gap=0,
+           gallery=None, graphics_workers=None):
+    if gallery is not None:
+        require(gallery in ("Early", "Late", "Immediate") and mode == "Simulator" and case and visit == case[0]
+                and shop_review and not (crew or reopen or parts), "Expected an isolated gallery visit")
+    if graphics_workers is not None:
+        require(graphics_workers in (2, 4) and case and (gallery or crew), "Graphics limit is for delivery checks only")
     folder = root / ("reopen" if reopen else "first")
     folder.mkdir(parents=True)
     checkpoints = root / "NextDuel" if case else (root.parent if visit else RUNS / "player") / "NextDuel"
@@ -86,6 +92,11 @@ def launch(game, root, mode, case=None, reopen=False, *, shop_review=None, visit
             args.append("-AquilaCrewWalk")
     if case:
         test = "CrewRoute" if crew else "MachineShop" if shop_review else "NextDuel"
+        if gallery:
+            test = "Gallery"
+            args.append(f"-AquilaGalleryTiming={gallery}")
+        if graphics_workers:
+            args.append(f"-ini:Engine:[SystemSettings]:r.pso.PrecompileThreadPoolSizeMax={graphics_workers}")
         if parts:
             require(parts in ("Win", "Fighter", "Turret", "Keep") and shop_review and not crew and not visit and
                     0 <= gap <= 60 and (not gap or parts == "Win"), "Invalid parts review")
@@ -95,7 +106,9 @@ def launch(game, root, mode, case=None, reopen=False, *, shop_review=None, visit
         save = checkpoints / f"{carrier}.json"
         prior = digest(save) if reopen else None
         (folder / "frames").mkdir()
-        args += ["-AgentMode", "-RenderOffscreen", "-nosound", "-UseFixedTimeStep", "-FPS=24",
+        if gallery != "Immediate":
+            args += ["-UseFixedTimeStep", "-FPS=30" if gallery else "-FPS=24"]
+        args += ["-AgentMode", "-RenderOffscreen", "-nosound",
                  "-ExitTimeout=240", "-NoProgressTimeout=120", f"-ResultFile={result}",
                  f"-AquilaWinner={carrier}", f"-AquilaExpected={count}", f"-AquilaDuelFrames={folder / 'frames'}",
                  f"-ExecCmds=Automation RunTests Aquila.Windows.{test}; SoftQuit"]
@@ -114,6 +127,9 @@ def launch(game, root, mode, case=None, reopen=False, *, shop_review=None, visit
         require(code == 0, f"Exit {code}")
         return
     validate_result(result, code)
+    if graphics_workers:
+        require(f"Set CVar [[r.pso.PrecompileThreadPoolSizeMax:{graphics_workers}]]" in
+                (folder / "game.log").read_text("utf-8-sig", errors="replace"), "Graphics worker limit was not applied")
     if shop_review:
         snapshot = folder / save.name
         # A new winner in duel two can leave two carrier checkpoints.

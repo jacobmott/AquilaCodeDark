@@ -193,6 +193,41 @@ py -3.14 -B -X utf8 scripts/ship-art-review/next_duel.py --game .runtime/duel8/f
 
 The last command uses six different starting configurations. Combat determines all damage and losses. Each case checks the second launch, fresh Replay behavior and an independent restart. See [Unreal play and capture](../../Docs/AI/Unreal/README.md#play-and-capture) for editor review.
 
+### Open hangars and occupied cockpits
+
+The [separate Windows build](../../Docs/Testing/native-fighter-player.json) includes the [refined fighters](../../Docs/Testing/native-fighter-finish.json), [approved Delta Tree and Glacier Tongue layouts](../../Docs/Testing/native-crew-runtime.json) and [delivery camera](../../Docs/Testing/native-gallery-follow.json). From the project folder, open one of these local launchers.
+
+```text
+.runtime\fighters40\Delta.cmd
+.runtime\fighters40\Glacier.cmd
+```
+
+Each starts on foot with its own copy of the corresponding shared parts victory. Progress stays under `.runtime/fighters40/player/<ship>/NextDuel/`. Returning keeps that progress. Launch through the carrier shortcuts so the game uses these simulator saves. The [earlier build](../../Docs/Testing/native-shop-startup.json) still uses `.runtime/visual36/Delta.cmd` and `.runtime/visual36/Glacier.cmd` with progress under `.runtime/shared-parts/crew-player/<ship>/`. Both original victories remain separate.
+
+Follow the lit floor through the hangar. Shop lettering sits on the wall beside the ramp. At the counter press **B** for a fighter. The camera rises and widens as the cart passes the freight doors. On the full walk, it settles back at eye level before delivery. The pilot boards after delivery. Follow the cart until the prompt appears. Hold **Z** for a closer look through the canopy and release to restore the gallery view. Press **R** to walk back. The pilot view requires an occupied fighter at the delivery berth. The quick gallery also offers this view. Manual controls and Android remain untested.
+
+You can also join from the gallery as the cart passes the doors. The camera stays beside the fighter until you clear the doorway. It eases back to eye level as you catch up, even if delivery has finished.
+
+In the [Windows checks](../../Docs/Testing/native-gallery-follow.json), Delta's hull was missing on the first late gallery visit and full walk. [Separate tests](../../Docs/Testing/native-delta-hull-visibility.json) reproduced both views when Unreal was still preparing the ship's graphics. At normal speed under the same four-worker limit, the complete fighter appeared on time, but the assembly sections were late. These tests left the player build unchanged.
+
+The new build prepares the shop before the rest of the crew route. The shop gives its graphics priority, including the hidden assembly pieces. The pilot waits for the delivered hull to be ready to draw. Neither ordering nor delivery waits. In [two-worker Windows trials](../../Docs/Testing/native-shop-startup.json) with an order on the first shop frame, both carriers showed all three sections within one game second. Results can vary by machine and cache state.
+
+The following checks use the Windows Development build. Check both live journals before authorized launches. Never simulate input. The runners use private saves and the game's own actions.
+
+```powershell
+$game = '.runtime/fighters40/build/Windows/Aquila.exe'
+py -3.14 -B -X utf8 scripts/ship-art-review/gallery_check.py --game $game
+py -3.14 -B -X utf8 scripts/ship-art-review/machine_shop.py --game $game --check-route both
+py -3.14 -B -X utf8 scripts/ship-art-review/machine_shop.py --game $game --verify both
+py -3.14 -B -X utf8 scripts/ship-art-review/shared_parts.py --game $game --verify both
+```
+
+The gallery runner starts with a real-time order when Unreal automation begins, then runs early and late entries at a fixed step. The first run measures how soon all three assembly pieces draw. The separate first-frame measurements used isolated copies with temporary instrumentation. The fixed-step checks wait up to 60 real seconds for shop graphics. The game still takes 26 seconds to deliver a fighter. Use `--carrier Delta --timing Late` to select a single visit. For the gallery or the full walk, `--graphics-workers 2` or `--graphics-workers 4` limits preparation in that test process only.
+
+Check the gallery frames under `.runtime/gallery-check/` and walk frames under `.runtime/crew-route/`. Read the graphics section in each `verified.json` alongside the images. A recent draw alone cannot prove an unobstructed view.
+
+The crew meshes are local. For a separately authorized rebuild, start from the verified Blender scenes and an empty output folder. Use Blender 5.3 in background mode with auto-execution disabled and [the kit exporter](../../scripts/ship-art-review/crew_kit_export.py). Pass the fresh output directory after `--`. Build the target editor with Epic Launcher 5.9. With the editor closed, run [the kit loader](../../scripts/ship-art-review/crew_kit.py) with that folder and `--project` pointing to the intended Aquila project file. Verification is the default. Use `--install` only for a first import into a project without either crew kit. The loader verifies the saved meshes in a second process. Keep the seven prepared materials in the separate packaging project.
+
 ### One set of parts for two jobs
 
 The [shared parts build](../../Docs/Testing/native-shared-parts.json) adds turret orders to the Windows simulator. Both jobs use the same shop. The player shortcuts in <code>.runtime/parts17/</code> are <code>Delta.cmd</code> and <code>Glacier.cmd</code>. Each first visit copies a verified victory. Returning preserves that carrier’s private progress. The earlier builds below still show their own milestones.

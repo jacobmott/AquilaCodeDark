@@ -1,0 +1,108 @@
+{
+  "round": 24,
+  "localDate": "2026-12-13",
+  "scope": "Design comparison only. Earlier footage, saved model coordinates and source. No gameplay, camera, asset or route changes.",
+  "sources": [
+    "Docs/Testing/native-shop-route.json",
+    "Docs/Testing/native-shared-parts.json",
+    "Docs/Testing/native-fighter-pilot-study.json",
+    "Docs/Testing/native-fighter-cockpit-prototypes.json"
+  ],
+  "code": [
+    "native/Aquila/Source/Aquila/AquilaShopRoute.h",
+    "native/Aquila/Source/Aquila/AquilaShopWalk.cpp",
+    "native/Aquila/Source/Aquila/AquilaShopDispatch.cpp",
+    "native/Aquila/Source/Aquila/AquilaMachineShop.cpp",
+    "native/Aquila/Source/Aquila/AquilaMachineShop.h",
+    "native/Aquila/Source/Aquila/AquilaDuelWing.h",
+    "native/Aquila/Source/Aquila/AquilaBoarding.cpp",
+    "native/Aquila/Source/Aquila/AquilaCarrierStations.inl"
+  ],
+  "model": [
+    "Metres in shop axes. The delivered cart center is 64 along the shop. The gallery centerline lies 31 to its side and 8 above the deck. The observer stands at the guided stop with the normal eye 1.64 above that walkway.",
+    "At rest with no free look, the desired rotation follows the center of the intact hull. The code measures that direction from 0.62 above capsule center. The eye sits 0.74 above the same center. Assume the character origin 0.90 above the gallery.",
+    "Project the proposed helmet centers through a 1600 by 900 pinhole view with square pixels. Each triple gives X from left, Y from top, then nominal helmet width in pixels. Negative Y is above the image. Compare 82 degrees with 20 degrees on that same aim and with 20 degrees aimed at the helmet from the same eye.",
+    "The vertical range tests 27 positions with forward and lateral offsets of minus 0.26, 0 or 0.26 and added height of 0, 0.02 or 0.05. This is a sensitivity test, not a bound on player movement.",
+    "Earlier Blender pairs aimed at the pilot from directly beside each seat. They start 5.75 m farther along the gallery for Delta and 0.50 m farther for Glacier. The game still lacks these pilots.",
+    "For a guided fighter order only, estimate a moving target of min(64, travel + 9) starting at the counter at -17. Travel is 64 times smoothstep from 13 to 25 seconds. Each frame moves up to 3.5 m/s unless within 0.26 m. Completion at 26 seconds.",
+    "Ignore acceleration, braking, steering, pauses, frame variation and manual input. Video samples at delivery and four seconds later show the angle change. They do not measure the exact walking interval.",
+    "Roof values in metres. The fit test uses the lowest station endpoint over a full span. The earlier site check used the actual footprint on the sloping roof. Both allow 1.5 for ribs and 25.4 for shop height. Neither is spare floor space."
+  ],
+  "proposal": "Give both rooms carrier-specific door frames and work bays inside the existing footprint. Keep the wide view while moving. Offer a temporary focus on the occupied cockpit when the visitor reaches the berth. Restore the previous view on release. No forced camera change or timed trigger.",
+  "checks": {
+    "24Hz": {
+      "gapAtDeliveryM": 12.312,
+      "secondsLater": 3.458
+    },
+    "60Hz": {
+      "gapAtDeliveryM": 12.283,
+      "secondsLater": 3.45
+    },
+    "120Hz": {
+      "gapAtDeliveryM": 12.283,
+      "secondsLater": 3.442
+    }
+  },
+  "carriers": {
+    "delta-tree": {
+      "galleryFull": [
+        628.73,
+        310.64,
+        8.94
+      ],
+      "cartClose": [
+        -44.36,
+        -237.04,
+        44.05
+      ],
+      "pilotClose": [
+        800.0,
+        450.0,
+        42.84
+      ],
+      "cartCloseTopYTest": [
+        -243.89,
+        -230.38
+      ],
+      "roofFitFloor": 1.1,
+      "roofSiteMargin": 2.973,
+      "crewWalkSeconds": [
+        21.41,
+        48.39,
+        74.22,
+        94.06,
+        98.06
+      ]
+    },
+    "glacier-tongue": {
+      "galleryFull": [
+        785.06,
+        328.35,
+        8.96
+      ],
+      "cartClose": [
+        726.36,
+        -149.72,
+        44.18
+      ],
+      "pilotClose": [
+        800.0,
+        450.0,
+        43.8
+      ],
+      "cartCloseTopYTest": [
+        -154.86,
+        -144.63
+      ],
+      "roofFitFloor": 0.1,
+      "roofSiteMargin": 0.89,
+      "crewWalkSeconds": [
+        17.7,
+        37.45,
+        63.39,
+        83.32,
+        87.32
+      ]
+    }
+  }
+}

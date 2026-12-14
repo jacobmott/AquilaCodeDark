@@ -391,7 +391,7 @@ void AAquilaBoardingBay::Shuttle(USceneComponent* Frame, const TCHAR* Name)
     ShuttlePart({0,31,5.68},{4.8,8,.38},Pale);
     ShuttlePart({0,31,1.80},{4.8,10,.40},Deck);
     ShuttlePart({0,35.7,3.65},{4.5,.45,3.7},Spine);
-    Sign(Name,{0,26.96,5.56},.45,FColor::White,-90,Frame);
+    if (!bShopDeck) Sign(Name,{0,26.96,5.56},.45,FColor::White,-90,Frame);
     if (bHangar && Frame==ShuttleFrame)
     {
         ShuttleRamp=BridgeFrame(Frame,FVector::ZeroVector);

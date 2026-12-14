@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 
 from aquila_engine import ROOT, check, check_cook, check_package
-from machine_shop import NAMES
+from machine_shop import NAMES, inspect_graphics
 from next_duel import digest, inspect_frames, launch, require
 
 RUNS = ROOT / ".runtime/shared-parts"
@@ -77,7 +77,8 @@ def inspect_parts(action, folder, carrier, snapshot, reopen):
                     "Unexpected second duel")
     require(log.count("Shop order |") == int(action in ACTIONS[:2] and not reopen) and
             log.count("Shop delivered |") == int(reopen), "Duplicate order or delivery")
-    return dict(carrier=NAMES[carrier], action=action, reopened=reopen, events=events,
+    graphics = inspect_graphics(log, "cargo result" if reopen else "ordered") if action == "Fighter" else None
+    return dict(carrier=NAMES[carrier], action=action, reopened=reopen, events=events, graphics=graphics,
                 save=snapshot.name, saveSHA256=digest(snapshot), images=inspect_frames(folder, images))
 
 
@@ -123,9 +124,13 @@ def main():
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--verify", choices=(*NAMES, "both"))
     action.add_argument("--play", choices=NAMES)
+    parser.add_argument("--crew", action="store_true",
+                        help="Start on foot with separate crew review progress for each carrier")
     parser.add_argument("--gap", type=int, choices=range(61), metavar="0..60",
                         help="Override the trial's starting vacancy, or 0 for an intact starting roster")
     args = parser.parse_args()
+    if args.crew and not args.play:
+        parser.error("--crew requires --play")
     check()
     game = args.game.resolve()
     check_package(game)
@@ -133,9 +138,9 @@ def main():
     if args.play:
         if args.gap is not None:
             parser.error("A starting vacancy is a test setting only")
-        player = RUNS / "player" / args.play
+        player = RUNS / ("crew-player" if args.crew else "player") / args.play
         seed(player, args.play)
-        launch(game, player / stamp, "Simulator", visit=args.play)
+        launch(game, player / stamp, "Simulator", visit=args.play, crew=args.crew)
         return
     for side in (NAMES if args.verify == "both" else [args.verify]):
         compare(game, RUNS / stamp / side, side, args.gap if args.gap is not None else TRIAL_GAPS[side])

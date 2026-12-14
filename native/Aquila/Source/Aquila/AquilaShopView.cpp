@@ -72,6 +72,39 @@ void AAquilaFlightPawn::WalkShop(bool FromCrew)
     ShopFootsteps.Reset();
 }
 
+void AAquilaFlightPawn::FrameDelivery(const AAquilaBoardingWalker& Walker,FMinimalViewInfo& View) const
+{
+    if (ShopVisitor!=&Walker || !Workshop || !Game() || !Game()->InShop()) return;
+    const bool Gallery=ShopLeg==EShopLeg::Gallery;
+    const bool Tracking=Gallery ? bFollowCart :
+        ShopLeg==EShopLeg::Delivery && bWalkAssigned && ShopFootsteps.IsEmpty();
+    const auto& Job=Game()->Servicing.GetValue();
+    if (!Tracking || Job.Job==INDEX_NONE || (!Gallery && !Job.InProgress())) return;
+
+    // Ride along the open side of the freight doors. Only the lens leaves the gallery.
+    // The stacked doors end at Y=-22.1 m and the overhead beam starts at Z=19.3 m.
+    const double X=Workshop->Travel;
+    const FVector Standing=Workshop->Local(View.Location);
+    // A late gallery visit starts at the counter. Keep the lens with the fighter even
+    // after parking. At the 64 m berth a 30 m gap puts the walker past the 33.55 m jamb.
+    const double Hold=Gallery ? FMath::SmoothStep(19.,30.,X-Standing.X) : 0.;
+    const double In=FMath::SmoothStep(0.,13.,X);
+    const double Out=FMath::SmoothStep(25.,59.,X)*(1.-Hold);
+    const double Lift=In*(1.-Out);
+    const double Track=In*(1.-FMath::SmoothStep(21.5,25.,double(Job.Work))*(1.-Hold));
+    if (Track<=0.) return;
+    // Ease off the nose as the cart overtakes the walker, then rejoin the same standing eye.
+    const double U=FMath::Clamp((X-20.)/23.,0.,1.);
+    const double Rail=10.5+FMath::Min(X,20.)+11.5*U*(2.-U);
+    const FVector Lens(FMath::Lerp(Standing.X,Rail,Track),
+        FMath::Lerp(Standing.Y,-21.2,Lift),FMath::Lerp(Standing.Z,16.3,Lift));
+    View.Location=Workshop->Point(Lens.X,Lens.Y,Lens.Z);
+    const FVector Aim=Workshop->Point(X,0.,Workshop->SightHeight()-3.*Lift);
+    const auto Correction=((Aim-View.Location).Rotation()-ShopFocus).GetNormalized();
+    View.Rotation=(View.Rotation+Correction*Track).GetNormalized();
+    View.FOV+=float(19.*In*(1.-FMath::SmoothStep(38.,Workshop->Dock,X)*(1.-Hold)));
+}
+
 void AAquilaFlightPawn::LeaveShopWalk()
 {
     if (!ShopVisitor) return;
@@ -122,6 +155,11 @@ void AAquilaFlightPawn::ShowShop(float Seconds)
         const bool Fits=Plan.FitsHall(Headroom);
         UE_LOG(LogTemp,Display,TEXT("Shop site | %s | fits=%d roof margin=%.2f"),Wing.Carrier(),Fits,Headroom);
         const FTransform Deck(FVector(0,0,180000));
+        // Start preparing the visible shop before the rest of the crew route.
+        const auto Place=Plan.ShopPose()*Deck;
+        Workshop=GetWorld()->SpawnActor<AAquilaMachineShop>(Place.GetLocation(),Place.Rotator());
+        if (!Workshop) return;
+        Workshop->Build(Wing);
         if (Fits && !ShopDeck)
         {
             ShopDeck=GetWorld()->SpawnActorDeferred<AAquilaBoardingBay>(AAquilaBoardingBay::StaticClass(),Deck,
@@ -132,10 +170,6 @@ void AAquilaFlightPawn::ShowShop(float Seconds)
                 ShopDeck->FinishSpawning(Deck);
             }
         }
-        const auto Place=Plan.ShopPose()*Deck;
-        Workshop=GetWorld()->SpawnActor<AAquilaMachineShop>(Place.GetLocation(),Place.Rotator());
-        if (!Workshop) return;
-        Workshop->Build(Wing);
         if (!ShopDeck || !ShopDeck->ShopDeckReady()) G->WingError=TEXT("Crew route unavailable");
         if (!Workshop->Fits()) G->WingError=TEXT("Check fighter clearance before ordering");
     }
@@ -162,6 +196,14 @@ void AAquilaFlightPawn::ShowShop(float Seconds)
         else if (PC->WasInputKeyJustPressed(EKeys::V)) WalkShop();
         return;
     }
+    const bool NearPilot=Workshop->PilotInReach(ShopVisitor->GetActorLocation()) &&
+        (ShopLeg==EShopLeg::Delivery || ShopLeg==EShopLeg::Gallery);
+    bool Inspect=NearPilot && PC->IsInputKeyDown(EKeys::Z);
+#if WITH_DEV_AUTOMATION_TESTS
+    // The opt-in offscreen tour shows both lenses without driving any player input.
+    if (NearPilot && (bInspectPreview || (bShopTour && TourWait>=1. && TourWait<5.))) Inspect=true;
+#endif
+    ShopVisitor->SetPilotLook(Inspect ? TOptional<FVector>(Workshop->PilotPosition()) : TOptional<FVector>());
     if (ShopLeg!=EShopLeg::Gallery)
     {
         TickShopRoute(Seconds,PC);
@@ -308,6 +350,12 @@ TSharedRef<SWidget> AAquilaFlightPawn::BuildShopPanel()
             if (W.CanOrder(false)) Options+=TEXT("B   Fighter     ·     ");
             if (W.CanOrder(true)) Options+=TEXT("T   Turret     ·     ");
             if (!ShopVisitor) return FText::FromString(Options+TEXT("J   Crew route     ·     V   Gallery     ·     P   Pause     ·     Autosave"));
+            if (ShopVisitor->LookingAtPilot()) return INVTEXT("Pilot     ·     Release Z to return");
+            if (Workshop && Workshop->PilotInReach(ShopVisitor->GetActorLocation()))
+            {
+                if (ShopLeg==EShopLeg::Gallery) return INVTEXT("Hold Z   Pilot     ·     WASD   Walk     ·     Tab   Leave gallery");
+                if (ShopLeg==EShopLeg::Delivery) return INVTEXT("Hold Z   Pilot     ·     R   Walk back     ·     Tab   Shop controls");
+            }
             if (ShopLeg!=EShopLeg::Gallery) return FText::FromString(ShopWalkHint());
             return bFollowCart ? INVTEXT("Following delivery     ·     Mouse   Look     ·     WASD   Take over     ·     Tab   Leave gallery") :
                 FText::FromString(Options+TEXT("WASD   Walk     ·     Mouse   Look     ·     F   Follow     ·     Tab   Leave gallery"));

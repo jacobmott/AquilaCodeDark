@@ -1,6 +1,7 @@
 #if WITH_DEV_AUTOMATION_TESTS && PLATFORM_WINDOWS
 #include "AquilaFlightPawn.h"
 #include "AquilaMachineShop.h"
+#include "AquilaShopGraphics.h"
 #include "AquilaGameMode.h"
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
@@ -19,6 +20,7 @@ class FAquilaPartsPlaytest : public IAutomationLatentCommand
     AAquilaFlightPawn& P;
     FString Folder,Choice;
     bool Glacier;
+    FAquilaShopGraphics Graphics;
     int32 Step=0,Wait=0,Frames=0,Slot=-1,Berth=-1;
     void View(const TCHAR* Name)
     {
@@ -39,6 +41,11 @@ public:
         : Test(T),G(Mode),P(Pawn),Folder(Dir),Choice(Action),Glacier(Side){}
     bool Update() override
     {
+        if (Step==3 && Choice==TEXT("Fighter") && !Wait)
+        {
+            const auto State=Graphics.Prepare(Test,P.Workshop);
+            if (State!=Graphics.Ready) return State==Graphics.Failed;
+        }
         if (++Frames>5800) { Test.AddError(TEXT("Shared parts exceeded frame budget")); return true; }
         if (FScreenshotRequest::IsScreenshotRequested()) return false;
         if (Wait>0) { --Wait; return false; }
@@ -116,10 +123,12 @@ public:
                 Manifest(false) && W.Count()==1 && W.EmptyMounts.Num()==1 && !P.Workshop->DispatchReady())) return true;
             if (Step==5 && W.Work>=2.)
             {
+                if (Fighter && !Graphics.Check(Test,*P.Workshop,Graphics.Assembly,TEXT("ordered"))) return true;
                 G.bPaused=true;View(TEXT("ordered"));Step=4;
             }
             else if (Step==6 && W.Work>=15.)
             {
+                if (Fighter && !Graphics.Check(Test,*P.Workshop,Graphics.Hull,TEXT("cargo"))) return true;
                 View(TEXT("cargo"));Step=7;
             }
             else if (Step==7 && !W.InProgress())
@@ -131,6 +140,7 @@ public:
                 if (!Test.TestTrue(TEXT("Only selected vacancy filled"),W.Supply.PartsMask==Parts && Manifest(Turret) &&
                     W.Count()==1+int32(Fighter) && W.EmptyMounts.Num()==int32(!Turret) &&
                     P.Workshop->DispatchReady()==Turret && (Keep || (!P.OrderShop(true) && !P.OrderShop())))) return true;
+                if (Fighter && !Graphics.Check(Test,*P.Workshop,Graphics.Occupied,TEXT("result"))) return true;
                 View(TEXT("result"));Step=9;
             }
             return false;

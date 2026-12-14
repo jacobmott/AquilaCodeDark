@@ -1,0 +1,555 @@
+{
+  "approved": "reports/aquila-unreal/inbox/20261213T093246Z.json",
+  "verifiedUTC": "2026-12-13T10:08:47.136475+00:00",
+  "scope": "Local Windows Development. Packaged walks and shop tests. Two live Play In Editor simulator flights.",
+  "engine": {
+    "installation": "Epic Launcher",
+    "version": "5.9.0",
+    "changelist": 61469031
+  },
+  "package": {
+    "game": ".runtime/visual28b/ready/Windows/Aquila.exe",
+    "binarySHA256": "567a22dbe23125dc1c4b19bfd5dbd4dd2b69c7141daa470768b80d8ccf446ce2",
+    "cookLog": ".runtime/visual28b/ready.log",
+    "preparedInIsolatedBuild": {
+      "native/Aquila/Content/Foundation/BoardingReview/Delta/SM_DeltaReview/Materials/M_Delta_017.uasset": "c2a3bc3068a250fdc4ff5986358bb91b81351bdea8e4f2c8648cc57d638572c8",
+      "native/Aquila/Content/Foundation/BoardingReview/Glacier/SM_GlacierReview/Materials/M_Glacier_012.uasset": "6497dacedb9638aabf81785eccb624b8bdf5303f33bd1591d259c27df33db038",
+      "native/Aquila/Content/Foundation/CarrierRig/Delta/DeltaFracture/Materials/Freshly_torn_alloy.uasset": "94958db8c2c0322aec6bc07e71679b5328e45b65c6d9d46b90b9797cf2080ec6",
+      "native/Aquila/Content/Foundation/CarrierRig/Delta/DeltaStudy/Materials/Ivory_casing.uasset": "6822f742ea5b3b64c26417e6b7e8ab72def3bf2c5e6fc17b087fa6c4d5b8853b",
+      "native/Aquila/Content/Foundation/CarrierRig/Glacier/GlacierFracture/Materials/Freshly_torn_alloy.uasset": "d1f58fc6eda7b180bbbfc8f9d9459b961eba678bd8353df99625b5a432ac7015",
+      "native/Aquila/Content/Foundation/CarrierRig/Glacier/GlacierStudy/Materials/Silver_armor.uasset": "fc683aa36acc230ef5fb8cef68e85095d15d1c0250ceafc4577beeb595d32e1d",
+      "native/Aquila/Content/Foundation/M_ImpactVolume.uasset": "ae235b8ac89db26701425afc057d3094e51a26852da86b5096a24541fdb20bdc"
+    },
+    "launchers": [
+      ".runtime/visual28b/Delta.cmd",
+      ".runtime/visual28b/Glacier.cmd"
+    ]
+  },
+  "source": {
+    "study": "Docs/Testing/native-crew-room-study.json",
+    "exporter": {
+      "file": "scripts/ship-art-review/crew_kit_export.py",
+      "sha256": "d3de253a72c9731cc3020ef5f304a39964108698a1820155fc77b8806c4637fc"
+    },
+    "importer": {
+      "file": "scripts/ship-art-review/crew_kit_import.py",
+      "sha256": "da085be8244f242e4e95f42824e03ea4104c30640e1abd9bda0b46ae3813d7c5"
+    },
+    "primary": {
+      "file": ".runtime/crew-kit/20261213T100416.194809Z/verify/assets.json",
+      "sha256": "89174866f2bc4e7a5520d4eb350253e156e35d9d1e4aebeff6d64e4b48554d09"
+    },
+    "isolated": {
+      "file": ".runtime/crew-kit/20261213T100155.715567Z/verify/assets.json",
+      "sha256": "89174866f2bc4e7a5520d4eb350253e156e35d9d1e4aebeff6d64e4b48554d09"
+    },
+    "readbacksMatch": true,
+    "addedLocalPackages": 87,
+    "originalAssetsUnchanged": 1453
+  },
+  "checks": {
+    "python": 44,
+    "unreal": [
+      "Aquila.Combat.CarrierStores",
+      "Aquila.Combat.FighterRoutes",
+      "Aquila.Combat.FighterSwarm",
+      "Aquila.Combat.FighterWings",
+      "Aquila.Combat.MachineShop",
+      "Aquila.Combat.NextDuel",
+      "Aquila.Combat.SharedParts"
+    ],
+    "editorIndex": ".runtime/visual28/unit02/tests/index.json",
+    "editorWarning": "One engine connectivity probe timed out during FighterWings. All seven test states were Success.",
+    "earlierLocalFilesUnchanged": 159,
+    "failuresResolved": [
+      "First import reduced triangles. Conventional meshes verified in fresh processes.",
+      "First Delta walk exposed residual cart tracking on release. Absorbed tracking while inspecting. Repeated both walks with tighter tolerance.",
+      "Replaced the uneven first trim with a continuous skirt."
+    ],
+    "untested": [
+      "Manual keyboard and mouse controls",
+      "Android",
+      "AI core rooms"
+    ]
+  },
+  "journals": {
+    "bothUnchanged": true,
+    "revision": 151681,
+    "parent": 151680,
+    "originalSimulatorWinsUnchanged": true
+  },
+  "carriers": {
+    "Delta": {
+      "kit": {
+        "file": "Assets/ShipConcepts/crew-runtime-r28/kit03/DeltaCrew.glb",
+        "sha256": "7a4dc5efc8ecc5884afe1a23ddc1a6a787178eb309a96108517142c814acf300"
+      },
+      "sourceBlendSha256": "286e260de3775dfda7bd7a97374b39f801f3830f9e0cedf48d629c71c0dc045c",
+      "ledger": "req_6dc3af710dbb1d27f8f04f12",
+      "meshes": {
+        "FighterHull": 54820,
+        "Pilot": 37851,
+        "FighterBody": 48991,
+        "FighterPort": 4166,
+        "FighterStarboard": 3958,
+        "Cradle": 8908,
+        "Landing": 63292,
+        "ShopLiner": 68010,
+        "Guide": 612,
+        "Ribs": 6210
+      },
+      "helmetLocalMetres": [
+        5.75,
+        0,
+        4.8
+      ],
+      "artAnchorLocalMetres": [
+        7.54,
+        7.0,
+        -2.23
+      ],
+      "walk": {
+        "directory": ".runtime/crew-route/20261213T100505.466686Z/Delta/first",
+        "pid": 48880,
+        "exitCode": 0,
+        "reason": "ok",
+        "carrier": "Delta Tree",
+        "berth": 2,
+        "events": [
+          "Crew round trip | Delta Tree | distance 629.90 step 0.148 home 0.168 | berth 2",
+          "Crew launch | total 2 replacement 1"
+        ],
+        "metres": 629.9,
+        "maxStep": 0.148,
+        "home": 0.168,
+        "stops": [
+          "-122.00 57.17 0.92",
+          "-85.69 57.00 0.92",
+          "-85.50 -30.79 0.92",
+          "-79.23 -30.99 0.92",
+          "-37.23 -31.00 8.88",
+          "-17.25 -31.00 8.92",
+          "-16.82 -31.00 8.92",
+          "-36.80 -31.00 8.92",
+          "-78.80 -31.00 0.97",
+          "-85.36 -31.00 0.92",
+          "-85.50 56.79 0.92",
+          "-121.81 57.00 0.92",
+          "-122.00 97.83 0.92"
+        ],
+        "images": {
+          "airlock.png": "9dc4e2986f4bb22b3979173882ec65eb0459f2dc5a59edb11a5e788a3216fbd0",
+          "assembly.png": "ac48169c984c5c94d5e93f614ea7aa22030119f7611b8d6298f676f40ec22225",
+          "berth.png": "0706278797e58209d1cfc408751c753aa070ebfec456245aff396f85789227cb",
+          "cart.png": "4055856587f678868eabf8e379a1e25b086644ba7d5fdfdeb9355675285aaf34",
+          "counter.png": "f938b57a2ba980f34ea505cef70f57a52c56a8427f90c92eea0ce2e93b8e1674",
+          "descent.png": "cbcf39eeb42353c5a96161ab10b4621def5d36614e3d6d12b70d3860f3511a73",
+          "home.png": "abc7c89d6b85c500bfeea69ea045e159c422392f8fd88ec2d3790f24a820444b",
+          "pilot.png": "f56afc45bf086886ce6c9b22187fea7df4e2a853db9715b66779e729bc7a23d7",
+          "ramp.png": "9f06f37e60f3286e5a27074af370e71328a89f83529943cc6c35ce9fe7e625f6",
+          "restored.png": "73ceeb03b7a49e8c61f712a2b8920bfac575b646d7ad964e29e70317fe1b3f80",
+          "shuttle.png": "03ecb6a54ebc8e10898f88e64c395445f567d3d63352766f89aa1455bc54a1c1",
+          "station.png": "01f3cbaceb3dc05bcb770248eed9ad0b43e45a2fc7bb7f57385eb51ad7c23cef"
+        },
+        "saveSHA256": "5109ceb1970b2c608034b4936ef2949e002acb64e8b7329e7fd9c4970ddb0621",
+        "journalsUnchanged": true,
+        "original": ".runtime/next-duel/20261213T015459.937043Z/Delta1/NextDuel/Delta.json",
+        "originalSHA256": "72cc9f3f59ea4bc4bad3fb2fab8b0e6012027ea3f9efca0f66deccd13e4e938f",
+        "wideFov": 82,
+        "heldFov": 12,
+        "restoredToleranceDegrees": 0.05
+      },
+      "flight": {
+        "file": ".runtime/visual28b/finalDelta/user/Saved/Recordings/Viewport_20261213-040622_C0G9UR0Y9C22S6RQ8OGQGB3E6.mp4",
+        "sha256": "da67a9dff2873a4bb5908b6481cc9759d212dd02c631ecc0048d8738c7c54fd1",
+        "poster": ".runtime/visual28b/finalDelta/helmet.png",
+        "posterSHA256": "802b0375396253d18de12891860203bdbfca62b7971e924a8f1517cdaa79ff90",
+        "editorLog": ".runtime/visual28b/finalDelta/editor.log",
+        "frameCount": 312,
+        "droppedFrameCount": 0,
+        "durationSeconds": 17.043584464738768,
+        "width": 1280,
+        "height": 688,
+        "achievedFrameRate": 18.306008377844016,
+        "measuredLightsLocalMetres": [
+          [
+            7.54,
+            7.0,
+            -2.23
+          ],
+          [
+            7.54,
+            -7.0,
+            -2.23
+          ]
+        ]
+      },
+      "comparisons": {
+        "originalUnchanged": {
+          "file": ".runtime/shared-parts/20261213T041356.153672Z/Delta/Win/NextDuel/Delta.json",
+          "sha256": "d484dedb79de99ed315a55bb78e523a26bd70fafc98f17a2b6c19078af84af07"
+        },
+        "newWin": {
+          "file": ".runtime/shared-parts/20261213T100612.501068Z/Delta/Win/NextDuel/Delta.json",
+          "sha256": "d484dedb79de99ed315a55bb78e523a26bd70fafc98f17a2b6c19078af84af07"
+        },
+        "identicalToEarlierWin": true,
+        "processes": [
+          {
+            "directory": ".runtime/shared-parts/20261213T100612.501068Z/Delta/Win/first",
+            "pid": 21672,
+            "exitCode": 0,
+            "reason": "ok",
+            "carrier": "Delta Tree",
+            "action": "Win",
+            "reopened": false,
+            "events": [
+              "Parts opened | Delta Tree Win | berth 2 slot 59 gaps 1 parts 3 time 0.000"
+            ],
+            "save": "Delta.json",
+            "saveSHA256": "d484dedb79de99ed315a55bb78e523a26bd70fafc98f17a2b6c19078af84af07",
+            "images": {
+              "choice.png": "e6a469f94050da2a1ef460e4f147fddb03c3a4f2efaf43789fa19efee17f4228",
+              "win.png": "5c697a7fefc2d7e5a7efe6e8d695d05fbf98b508280e94df8cdac7a4752d19a8"
+            },
+            "journalsUnchanged": true
+          },
+          {
+            "directory": ".runtime/shared-parts/20261213T100612.501068Z/Delta/Fighter/first",
+            "pid": 28712,
+            "exitCode": 0,
+            "reason": "ok",
+            "carrier": "Delta Tree",
+            "action": "Fighter",
+            "reopened": false,
+            "events": [
+              "Parts opened | Delta Tree Fighter | berth 2 slot 59 gaps 1 parts 3 time 0.000"
+            ],
+            "save": "Delta.json",
+            "saveSHA256": "96a9ffb555406ff5dc5d65ca6910c1320ce5a4a4a2df06eab30201b5c7ab1fc3",
+            "images": {
+              "ordered.png": "f084463c8a81c4302430c2407f183762d18546b3c020045fa4457735e8a893a6"
+            },
+            "journalsUnchanged": true
+          },
+          {
+            "directory": ".runtime/shared-parts/20261213T100612.501068Z/Delta/Fighter/reopen",
+            "pid": 54652,
+            "exitCode": 0,
+            "reason": "ok",
+            "carrier": "Delta Tree",
+            "action": "Fighter",
+            "reopened": true,
+            "events": [
+              "Parts opened | Delta Tree Fighter | berth 2 slot 59 gaps 1 parts 2 time 2.000",
+              "Parts next | Fighter | sorties 2 replacement 1 slots 59 parts 2"
+            ],
+            "save": "Delta.json",
+            "saveSHA256": "d95a5d1099c11fa472bdc3e7b514fefb2bed31c7973a6955998cc52f79728087",
+            "images": {
+              "cargo.png": "a4ceaea21d77e3e8837a265fa6b7f263a84bbdc9849645afc06238326255eaed",
+              "next.png": "2c5bb4fcbac7e40af2a7cf9fcf703c41c1721f666ae5377528ece91b68982d2f",
+              "result.png": "ae4e9dc36aa2fd75ef1845456273829ce17e2695c9fc41e726a529b6dd727c87"
+            },
+            "journalsUnchanged": true
+          },
+          {
+            "directory": ".runtime/shared-parts/20261213T100612.501068Z/Delta/Turret/first",
+            "pid": 58316,
+            "exitCode": 0,
+            "reason": "ok",
+            "carrier": "Delta Tree",
+            "action": "Turret",
+            "reopened": false,
+            "events": [
+              "Parts opened | Delta Tree Turret | berth 2 slot 59 gaps 1 parts 3 time 0.000"
+            ],
+            "save": "Delta.json",
+            "saveSHA256": "ee392d02e30743a1e22971411a7179ebc9e354701bc18252b129779a34834440",
+            "images": {
+              "ordered.png": "120bd5684761f4ad363d699f335cf174d51c718161533d70998c3b4210d13ed0"
+            },
+            "journalsUnchanged": true
+          },
+          {
+            "directory": ".runtime/shared-parts/20261213T100612.501068Z/Delta/Turret/reopen",
+            "pid": 52792,
+            "exitCode": 0,
+            "reason": "ok",
+            "carrier": "Delta Tree",
+            "action": "Turret",
+            "reopened": true,
+            "events": [
+              "Parts opened | Delta Tree Turret | berth 2 slot 59 gaps 1 parts 2 time 2.000",
+              "Parts next | Turret | sorties 1 replacement 0 slots 60 parts 2"
+            ],
+            "save": "Delta.json",
+            "saveSHA256": "ca833000f9cca16241fc9ea231d2d51782f39bc88330f70434de27e9b3706150",
+            "images": {
+              "cargo.png": "f6b40f272c1124378058baab7893c3148ff75e22683eb42f6ecd6a2d1044d4df",
+              "next.png": "b824b06e70d72be8c121588ca1d1146a7a5c82cef2ddb879c08040060ae69241",
+              "result.png": "ccc452ead4b992a2ed6916f9d94dcf3ad201404d9ffeac6b99683b532a749f9d"
+            },
+            "journalsUnchanged": true
+          },
+          {
+            "directory": ".runtime/shared-parts/20261213T100612.501068Z/Delta/Keep/first",
+            "pid": 55884,
+            "exitCode": 0,
+            "reason": "ok",
+            "carrier": "Delta Tree",
+            "action": "Keep",
+            "reopened": false,
+            "events": [
+              "Parts opened | Delta Tree Keep | berth 2 slot 59 gaps 1 parts 3 time 0.000",
+              "Parts next | Keep | sorties 1 replacement 0 slots 59 parts 3"
+            ],
+            "save": "Delta.json",
+            "saveSHA256": "95e8fc0d0af5f3e73ed32b4b069e748b0fd9af26a26ed7b9c09bb86249a52311",
+            "images": {
+              "next.png": "70494d28fac138f0592c0ee7669a74e747889de6bb8b4412c5f9604ad0a523a2",
+              "result.png": "187924747fb98c5a0738d3247bc8da3211ab4810ba3405244cb5ae3a9a04b8ba"
+            },
+            "journalsUnchanged": true
+          }
+        ]
+      }
+    },
+    "Glacier": {
+      "kit": {
+        "file": "Assets/ShipConcepts/crew-runtime-r28/kit03/GlacierCrew.glb",
+        "sha256": "70cf9b4c75233756e28f80c4d1e1c2a1007ffc8d0e264f5810ec9a2de1270216"
+      },
+      "sourceBlendSha256": "937224cd0cc1b2add25d4e6dde0565fd3f50246015e82c5acb9ccb7ee415f65b",
+      "ledger": "req_a8e6a9e51963b1189c3a9a20",
+      "meshes": {
+        "FighterHull": 55885,
+        "Pilot": 37851,
+        "FighterBody": 47571,
+        "FighterPort": 4910,
+        "FighterStarboard": 5060,
+        "Cradle": 11404,
+        "Landing": 63292,
+        "ShopLiner": 82626,
+        "Guide": 612,
+        "Ribs": 8880
+      },
+      "helmetLocalMetres": [
+        0.5,
+        0,
+        4.2
+      ],
+      "artAnchorLocalMetres": [
+        4.31,
+        7.75,
+        -1.73
+      ],
+      "walk": {
+        "directory": ".runtime/crew-route/20261213T100505.466686Z/Glacier/first",
+        "pid": 40240,
+        "exitCode": 0,
+        "reason": "ok",
+        "carrier": "Glacier Tongue",
+        "berth": 1,
+        "events": [
+          "Crew round trip | Glacier Tongue | distance 556.11 step 0.148 home 0.126 | berth 1",
+          "Crew launch | total 2 replacement 1"
+        ],
+        "metres": 556.11,
+        "maxStep": 0.148,
+        "home": 0.126,
+        "stops": [
+          "-122.00 32.12 0.92",
+          "-85.69 32.00 0.92",
+          "-85.50 -30.85 0.92",
+          "-79.23 -30.99 0.92",
+          "-37.23 -31.00 8.88",
+          "-17.25 -31.00 8.92",
+          "-16.81 -31.00 8.92",
+          "-36.79 -31.00 8.92",
+          "-78.79 -31.00 0.97",
+          "-85.36 -31.00 0.92",
+          "-85.50 31.85 0.92",
+          "-121.81 32.00 0.92",
+          "-122.00 60.87 0.92"
+        ],
+        "images": {
+          "airlock.png": "c780f469b058786e2ca44f4eff3aa04cf65d12fe77abecb2b20c88001ecfd292",
+          "assembly.png": "4f54f46806011d8d588beabc581c9b68d4f91c4abcb20c834a3c3189321112b7",
+          "berth.png": "29325e0752af22f14c2f1447c3959e8645240508cc847401777a5d8304d91a1b",
+          "cart.png": "ae9706633eeacecb5a9f56bf4ccc4904d709da49d096eb3d4a393ba6b74c664f",
+          "counter.png": "769eb4ccef69f63b4a5a04e6cdbbcd232e4f81dff968787f91a30b3e9e43e3a0",
+          "descent.png": "8f7fe3f7b8c351b1ee352e5688a80cc74d8137b5c3ed5f2597ff8f615cffa8e8",
+          "home.png": "91da93bc0fc1adca9af11de0f11162af32609109554cb94159f94ca1f927ba16",
+          "pilot.png": "817e09a43958da56902e1f21d69749ae2e5b0be337813fb48b87ef398a1d3dec",
+          "ramp.png": "bcb660c5239ade29cc232d4f667549fdb970549b0f9d6544626a5c1f7508e72e",
+          "restored.png": "f0669ccfe6bb52fe381dbaaf222bb3aed158eb990aae9e2ec6ab676b639f764b",
+          "shuttle.png": "3bd84a87e510ca7168a62dc78d0f154d3740990eb9a97b8c45d242dbd076c6ca",
+          "station.png": "9c5af1229a190005694c9444d089ec16d63372cce8d34ac53aa922a93b5b3e71"
+        },
+        "saveSHA256": "62961f8ecb951981307bf8866845d2992f166360f1c87fd7b3e6ca2f68fb2d0d",
+        "journalsUnchanged": true,
+        "original": ".runtime/next-duel/20261213T015459.937043Z/Glacier1/NextDuel/Glacier.json",
+        "originalSHA256": "47f3d1e63d0cdc54a824b5371e6668bcd0f2bc73c637ba59ae5de4a82ce1aacb",
+        "wideFov": 82,
+        "heldFov": 12,
+        "restoredToleranceDegrees": 0.05
+      },
+      "flight": {
+        "file": ".runtime/visual28b/finalGlacier/user/Saved/Recordings/Viewport_20261213-040741_7RSVGPY49IIUAJM5QCH7O5445.mp4",
+        "sha256": "ddeb2c3ae5190cb413abca94ac0fcd8e8d6b98cf4d2397a139b561403dc1e5b9",
+        "poster": ".runtime/visual28b/finalGlacier/helmet.png",
+        "posterSHA256": "d1fcd6fa27724a1378bca291f2f513d2e2f74ef23f6091855c3babbbe2275028",
+        "editorLog": ".runtime/visual28b/finalGlacier/editor.log",
+        "frameCount": 302,
+        "droppedFrameCount": 0,
+        "durationSeconds": 17.042970369259518,
+        "width": 1280,
+        "height": 688,
+        "achievedFrameRate": 17.719915804390457,
+        "measuredLightsLocalMetres": [
+          [
+            4.31,
+            7.75,
+            -1.73
+          ],
+          [
+            4.31,
+            -7.75,
+            -1.73
+          ]
+        ]
+      },
+      "comparisons": {
+        "originalUnchanged": {
+          "file": ".runtime/shared-parts/20261213T041356.153672Z/Glacier/Win/NextDuel/Glacier.json",
+          "sha256": "59ddb55294d70ccc17dbe6c80b4231cfa26021bdbd91665cf7c8a52c3f91f486"
+        },
+        "newWin": {
+          "file": ".runtime/shared-parts/20261213T100612.501068Z/Glacier/Win/NextDuel/Glacier.json",
+          "sha256": "59ddb55294d70ccc17dbe6c80b4231cfa26021bdbd91665cf7c8a52c3f91f486"
+        },
+        "identicalToEarlierWin": true,
+        "processes": [
+          {
+            "directory": ".runtime/shared-parts/20261213T100612.501068Z/Glacier/Win/first",
+            "pid": 39092,
+            "exitCode": 0,
+            "reason": "ok",
+            "carrier": "Glacier Tongue",
+            "action": "Win",
+            "reopened": false,
+            "events": [
+              "Parts opened | Glacier Tongue Win | berth 1 slot 60 gaps 1 parts 3 time 0.000"
+            ],
+            "save": "Glacier.json",
+            "saveSHA256": "59ddb55294d70ccc17dbe6c80b4231cfa26021bdbd91665cf7c8a52c3f91f486",
+            "images": {
+              "choice.png": "633dde04dfec13a4585ffcc7b91a75c36a7208d642bc1542f768b5e366dbf46f",
+              "win.png": "79821acc04625f1c72bab2634e29b46593678a4770673d75bc9f6ece797e72c1"
+            },
+            "journalsUnchanged": true
+          },
+          {
+            "directory": ".runtime/shared-parts/20261213T100612.501068Z/Glacier/Fighter/first",
+            "pid": 43444,
+            "exitCode": 0,
+            "reason": "ok",
+            "carrier": "Glacier Tongue",
+            "action": "Fighter",
+            "reopened": false,
+            "events": [
+              "Parts opened | Glacier Tongue Fighter | berth 1 slot 60 gaps 1 parts 3 time 0.000"
+            ],
+            "save": "Glacier.json",
+            "saveSHA256": "22843dd560e7aea48a7c57e4c30e3cd83e8623d7883a0fc974be87f608ac16ec",
+            "images": {
+              "ordered.png": "6da38e7a7cf5bcbf90db038798e3e851baea6264cf092f499c3df143241caf6c"
+            },
+            "journalsUnchanged": true
+          },
+          {
+            "directory": ".runtime/shared-parts/20261213T100612.501068Z/Glacier/Fighter/reopen",
+            "pid": 56432,
+            "exitCode": 0,
+            "reason": "ok",
+            "carrier": "Glacier Tongue",
+            "action": "Fighter",
+            "reopened": true,
+            "events": [
+              "Parts opened | Glacier Tongue Fighter | berth 1 slot 60 gaps 1 parts 1 time 2.000",
+              "Parts next | Fighter | sorties 2 replacement 1 slots 59 parts 1"
+            ],
+            "save": "Glacier.json",
+            "saveSHA256": "d1d5a3ea45c113bc455fafdc0e39e5be2bad82cc58ae615d202ba48a6cb77a1e",
+            "images": {
+              "cargo.png": "a275f4c18a80f059611bcca8aa81789ffe5a29905edba8c041dd387bec60f821",
+              "next.png": "fb3903c80ba8bc135cbe05eb34b7f2a8d3ff25845f3c497eddf3b12b5b4aefe4",
+              "result.png": "c2eaa88cca7aebc2ec085bc0cffa535414ac7509b5e2c520e72d634d785ba3cd"
+            },
+            "journalsUnchanged": true
+          },
+          {
+            "directory": ".runtime/shared-parts/20261213T100612.501068Z/Glacier/Turret/first",
+            "pid": 32068,
+            "exitCode": 0,
+            "reason": "ok",
+            "carrier": "Glacier Tongue",
+            "action": "Turret",
+            "reopened": false,
+            "events": [
+              "Parts opened | Glacier Tongue Turret | berth 1 slot 60 gaps 1 parts 3 time 0.000"
+            ],
+            "save": "Glacier.json",
+            "saveSHA256": "af2d063a46e9d2ddd86cb3d2bca3d02b777ca111c7131dc45782d7633c7bffef",
+            "images": {
+              "ordered.png": "715ce4a7f91a9a9de4c20fcc1a88a905bc7b4e8790ae8512b7410de125f4afe0"
+            },
+            "journalsUnchanged": true
+          },
+          {
+            "directory": ".runtime/shared-parts/20261213T100612.501068Z/Glacier/Turret/reopen",
+            "pid": 32488,
+            "exitCode": 0,
+            "reason": "ok",
+            "carrier": "Glacier Tongue",
+            "action": "Turret",
+            "reopened": true,
+            "events": [
+              "Parts opened | Glacier Tongue Turret | berth 1 slot 60 gaps 1 parts 1 time 2.000",
+              "Parts next | Turret | sorties 1 replacement 0 slots 60 parts 1"
+            ],
+            "save": "Glacier.json",
+            "saveSHA256": "d002390d6ba09d30609abd38f0b3ef4455b7deab33360618ec19c8ec04a065af",
+            "images": {
+              "cargo.png": "b398167b3dd96b32122dda62858cc3f098bee182199096e425cd12836fdfd1c7",
+              "next.png": "38946de9d6ef98ec69bb1b8bf9a3e3e52a541d700850d2b07bbb5137aeb6fe7d",
+              "result.png": "11855d6205bd30a121f862568eda856c0b5490c4624a1d8789f124fb6d3e4aa1"
+            },
+            "journalsUnchanged": true
+          },
+          {
+            "directory": ".runtime/shared-parts/20261213T100612.501068Z/Glacier/Keep/first",
+            "pid": 56540,
+            "exitCode": 0,
+            "reason": "ok",
+            "carrier": "Glacier Tongue",
+            "action": "Keep",
+            "reopened": false,
+            "events": [
+              "Parts opened | Glacier Tongue Keep | berth 1 slot 60 gaps 1 parts 3 time 0.000",
+              "Parts next | Keep | sorties 1 replacement 0 slots 59 parts 3"
+            ],
+            "save": "Glacier.json",
+            "saveSHA256": "e67d73770d93a385906bb585c1ebe2c5f604db533e385702f931a82456917052",
+            "images": {
+              "next.png": "672ec39f485ef25fe5241f6b84b62d96944fd4f08cb581957a21655eba109141",
+              "result.png": "05f9eb56636551cc8f4308d3bf9f89e3fce5a0e7a8381dafcae76eede3c77bf1"
+            },
+            "journalsUnchanged": true
+          }
+        ]
+      }
+    }
+  }
+}

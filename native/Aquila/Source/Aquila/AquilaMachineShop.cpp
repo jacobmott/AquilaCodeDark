@@ -1,6 +1,7 @@
 #include "AquilaMachineShop.h"
 #include "AquilaDuelWing.h"
 #include "AquilaHullLayout.h"
+#include "AquilaCrewArt.h"
 #include "Camera/CameraComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/TextRenderComponent.h"
@@ -61,9 +62,34 @@ void AAquilaMachineShop::Sign(const FString& Text,FVector At,double Height,doubl
     Label->RegisterComponent();
 }
 
+UStaticMeshComponent* AAquilaMachineShop::Visual(const TCHAR* Part,USceneComponent* Parent)
+{
+    auto* Mesh=NewObject<UStaticMeshComponent>(this);
+    Mesh->SetupAttachment(Parent ? Parent : RootComponent.Get());
+    Mesh->SetStaticMesh(AquilaHulls::LoadRigPart(Glacier,Part,TEXT("Crew")));
+    Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    Mesh->SetGenerateOverlapEvents(false);
+    Mesh->SetCastShadow(false);
+    Mesh->RegisterComponent();
+    return Mesh;
+}
+
+bool AAquilaMachineShop::PilotInReach(FVector Visitor) const
+{
+    if (!Pilot || !Pilot->IsVisible() || !Body->IsVisible()) return false;
+    const auto P=Local(Visitor);
+    return FMath::Abs(P.X-Dock)<=2. && FMath::Abs(P.Y-WalkY)<2.8 && FMath::Abs(P.Z-WalkZ-.9)<.45;
+}
+
+FVector AAquilaMachineShop::PilotPosition() const
+{
+    return Body->GetComponentTransform().TransformPosition(AquilaCrewArt::Helmet(Glacier)*100.);
+}
+
 void AAquilaMachineShop::Build(const FAquilaDuelWing& W)
 {
     Glacier=W.bGlacier;
+    bCrewArt=AquilaCrewArt::Installed(Glacier);
     Target=FMath::Max(0,W.Job==INDEX_NONE ? W.Vacancy() : W.Job);
     Cube=LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cube.Cube"));
     Tube=LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
@@ -81,9 +107,22 @@ void AAquilaMachineShop::Build(const FAquilaDuelWing& W)
         Finish.Add(M);
     }
     MakeHall(W);
+    if (bCrewArt)
+    {
+        for (const TCHAR* Piece : {TEXT("Landing"),TEXT("ShopLiner"),TEXT("Guide"),TEXT("Ribs")})
+            Visual(Piece);
+    }
     MakeTrolley(W);
     if (W.MountJob!=INDEX_NONE || !W.EmptyMounts.IsEmpty())
         MakeDispatch(W.MountJob!=INDEX_NONE ? W.MountJob : W.EmptyMounts[0]);
+
+    // The first shop frame can already accept an order. Prioritize this room,
+    // including the hidden assembly pieces, without waiting on the game thread.
+    TInlineComponentArray<UStaticMeshComponent*> Meshes(this);
+    for (auto* Mesh : Meshes)
+        if (Mesh->IsPSOPrecaching())
+            Mesh->CheckPSOPrecachingAndBoostPriority(EPSOPrecachePriority::Highest);
+
     UE_LOG(LogTemp,Display,TEXT("Shop clearances | %s | envelope %.2f x %.2f x %.2f m | fits=%d | berth=%d"),
         W.Carrier(),Envelope.X,Envelope.Y,Envelope.Z,Fits(),Target+1);
 }
@@ -112,10 +151,11 @@ void AAquilaMachineShop::MakeHall(const FAquilaDuelWing& W)
             Block({X,S*10.7,.035},{6.6,.11,.05},Accent);
             Block({X,S*21.,.03},{7.95,.21,.06},Stripe);
             Block({X,S*20.4,.03},{4.8,.12,.05},Panel);
+            if (bCrewArt) continue;
             Block({X,S*17.,23.9},{7.7,1.65,1.25},Shadow);
             Block({X,S*17.,23.23},{6.5,.72,.12},Lamp);
         }
-        Block({X,0,24.3},{.82,76.,1.},Steel);
+        if (!bCrewArt) Block({X,0,24.3},{.82,76.,1.},Steel);
         Block({X,0,.016},{2.,.19,.032},Stripe);
     }
     for (double End : {-35.,99.})
@@ -128,42 +168,12 @@ void AAquilaMachineShop::MakeHall(const FAquilaDuelWing& W)
             Block({End,-35.65,12.5},{1.,4.7,25.},Iron,nullptr,R,true);
             Block({End,WalkY,3.75},{1.,4.6,7.5},Iron,nullptr,R,true);
             Block({End,WalkY,18.5},{1.,4.6,13.},Iron,nullptr,R,true);
-            // The crew door and carrier name are visible across the deck.
-            for (double Sill : {6.6,14.6})
-            {
-                Block({-35.58,0,Sill},{.16,75.,.86},Shadow);
-                Block({-35.69,0,Sill},{.08,74.,.15},Accent);
-            }
-            for (double Sgn : {-1.,1.})
-            {
-                Block({-35.69,WalkY+Sgn*2.7,10.},{.54,.8,4.4},Steel);
-                Block({-35.98,WalkY+Sgn*2.57,10.},{.04,.17,3.81},Lamp);
-                Block({-35.74,WalkY+Sgn*3.6,10.3},{.39,.24,7.7},Paint);
-            }
-            for (int32 Bay=0;Bay<6;++Bay)
-            {
-                const double Y=-21.+10.*Bay;
-                Block({-35.61,Y,10.6},{.22,9.85,6.74},Steel);
-                Block({-35.74,Y,10.6},{.12,9.36,6.12},Shadow);
-                for (int32 N=-2;N<=2;++N)
-                {
-                    Block({-35.84,Y+N*1.75,11.},{.08,1.57,3.3},Glass);
-                    Block({-35.91,Y+N*1.75,12.63},{.06,1.51,.09},Lamp);
-                }
-                Block({-35.88,Y+4.91,7.5},{.23,.48,15.},Panel);
-                Block({-35.98,Y+4.91,10.},{.05,.12,8.},Accent);
-            }
-            Block({-35.56,-13.,18.4},{.12,42.,5.2},Shadow);
-            Sign(FString(W.Carrier()).ToUpper()+TEXT("    /    01"),{-35.69,-13.,18.4},3.1,180,Ink);
-            for (double Side : {-1.,1.})
-            {
-                Block({End+Side*.54,WalkY,12.9},{.11,7.5,1.8},Shadow);
-                Block({End+Side*.62,WalkY,12.03},{.08,4.6,.1},Accent);
-                Sign(Side>0 ? TEXT("CREW  /  AIRLOCK") : TEXT("MACHINE SHOP"),
-                    {End+Side*.63,WalkY,12.86},.74,Side>0 ? 0 : 180,White);
-            }
+            // Keep the entrance completely unmarked. All lettering sits on a solid wall.
+            if (!bCrewArt)
+                Sign(TEXT("MACHINE SHOP"),{-35.53,0.,11.},1.66,180,White);
         }
         else Block({End,20.,12.5},{1.,116.,25.},Iron,nullptr,R,true);
+        if (bCrewArt) continue;
         for (int32 I=End<0. ? -3 : -4;I<=(End<0. ? 3 : 9);++I)
         {
             const double Y=8.*I;
@@ -186,6 +196,11 @@ void AAquilaMachineShop::MakeHall(const FAquilaDuelWing& W)
         {
             const double X=12.*I+6.;
             if (Y>0 && X>32.) continue;
+            if (bCrewArt)
+            {
+                Block({X,Y-S*.7,12.5},{12.,.6,25.},Iron,nullptr,R,true);
+                continue;
+            }
             Block({X,Y,12.5},{12.,1.,25.},Iron,nullptr,R,true);
             Block({X,Y+S,11.},{11.6,1.,9.},Shadow);
             for (int32 K=-1;K<=1;++K)
@@ -201,19 +216,23 @@ void AAquilaMachineShop::MakeHall(const FAquilaDuelWing& W)
         }
     }
     // A raised crew gallery has its own opening beside the moving freight doors.
-    Block({32,WalkY,WalkZ-.22},{128.,5.8,.44},Steel,nullptr,R,true);
+    auto* WalkFloor=Block({32,WalkY,WalkZ-.22},{128.,5.8,.44},Steel,nullptr,R,true);
+    WalkFloor->SetVisibility(!bCrewArt);
     for (double S : {-1.,1.})
     {
         const double Y=WalkY+S*2.78;
         auto* Guard=Block({32,Y,WalkZ+.56},{128.,.17,1.12},Shadow,nullptr,R,true);
         Guard->SetVisibility(false);
-        Block({32,Y,WalkZ+.15},{128.,.17,.3},Shadow);
-        Block({32,Y,WalkZ+1.14},{128.,.21,.09},Paint);
-        Block({32,Y,WalkZ+.8},{128.,.19,.055},Accent);
-        Block({32,WalkY+S*2.28,WalkZ+.012},{128.,.1,.024},Stripe);
+        if (!bCrewArt)
+        {
+            Block({32,Y,WalkZ+.15},{128.,.17,.3},Shadow);
+            Block({32,Y,WalkZ+1.14},{128.,.21,.09},Paint);
+            Block({32,Y,WalkZ+.8},{128.,.19,.055},Accent);
+            Block({32,WalkY+S*2.28,WalkZ+.012},{128.,.1,.024},Stripe);
+        }
         if (S>0.) Block({95.85,WalkY,WalkZ+.75},{.3,5.8,1.5},Steel,nullptr,R,true);
     }
-    for (int32 I=0;I<32;++I)
+    if (!bCrewArt) for (int32 I=0;I<32;++I)
     {
         const double X=4.*I-30.;
         Block({X,WalkY,WalkZ+.01},{3.91,3.9,.02},Iron);
@@ -221,19 +240,11 @@ void AAquilaMachineShop::MakeHall(const FAquilaDuelWing& W)
         Block({X,WalkY+2.8,4.6},{.22,.22,9.2},Panel);
         Block({X,WalkY-2.8,8.55},{.22,.22,1.2},Panel);
     }
-    Block({32,-31.,18.4},{3.,10.,13.2},Iron);
-    Block({32,-31.,4.},{3.,10.,7.9},Steel);
-    for (double S : {-1.,1.})
-    {
-        Block({32,WalkY+S*2.85,10.},{3.,.45,4.},Paint,nullptr,R,true);
-        Block({32+S*1.54,WalkY,11.72},{.16,5.3,.14},Lamp);
-        Sign(S<0 ? TEXT("HANGAR") : TEXT("SHOP"),{32+S*1.55,WalkY,12.85},.84,S>0 ? 0 : 180,Ink);
-    }
+    // The gallery remains open alongside the moving freight leaves.
     Block({32.,0.,22.15},{2.8,55.,5.7},Iron);
     Block({32.,52.,12.5},{2.,50.,25.},Steel,nullptr,R,true);
     Block({65.,78.,12.5},{68.,1.,25.},Iron,nullptr,R,true);
-    Sign(FString::Printf(TEXT("B E R T H    %02d"),Target+1),{30.55,0.,22.4},2.85,180,White);
-    Sign(TEXT("M A C H I N E    S H O P"),{33.45,0.,22.4},2.6,0,White);
+    Sign(FString::Printf(TEXT("BERTH    %02d"),Target+1),{68.,77.46,10.35},2.0,-90.,White);
     for (int32 I=0;I<2;++I)
     {
         const double S=I ? 1. : -1.;
@@ -259,7 +270,8 @@ void AAquilaMachineShop::MakeHall(const FAquilaDuelWing& W)
     {
         auto* Ship=NewObject<UStaticMeshComponent>(this);
         Ship->SetupAttachment(RootComponent);
-        Ship->SetStaticMesh(AquilaHulls::LoadRigPart(Glacier,TEXT("FighterHull"),TEXT("Fighter")));
+        Ship->SetStaticMesh(AquilaHulls::LoadRigPart(Glacier,TEXT("FighterHull"),bCrewArt ? TEXT("Crew") : TEXT("Fighter")));
+        if (bCrewArt) Visual(TEXT("Pilot"),Ship);
         const double Stand=Ship->GetStaticMesh() ? 1.95-Ship->GetStaticMesh()->GetBoundingBox().Min.Z*.01 : 7.8;
         Ship->SetRelativeLocation(FVector(Dock,52.,Stand)*100.);
         Ship->SetCollisionEnabled(ECollisionEnabled::NoCollision);
@@ -277,29 +289,33 @@ void AAquilaMachineShop::MakeTrolley(const FAquilaDuelWing& W)
 {
     Cart=Node();
     const EFinish Accent=Glacier ? Ice : Gold;
-    Block({0,0,.99},{32.,19.,1.19},Shadow,Cart);
-    Block({0,0,1.64},{31.6,17.6,.44},Steel,Cart);
-    Block({0,0,2.23},{24.,7.2,.82},Shadow,Cart);
-    for (double X : {-7.,7.})
+    if (bCrewArt) Visual(TEXT("Cradle"),Cart);
+    else
     {
-        Block({X,0,3.1},{2.8,11.,2.45},Iron,Cart);
-        Block({X,0,4.32},{3.1,11.3,.32},Paint,Cart);
-        Block({X,0,3.1},{1.4,11.2,.45},Accent,Cart);
-    }
-    for (double S : {-1.,1.})
-    {
-        Block({0,S*9.65,1.22},{34.,1.7,1.75},Paint,Cart);
-        Block({0,S*10.54,1.35},{31.,.08,.23},Accent,Cart);
-        Block({0,S*4.6,2.23},{24.,2.,.75},Iron,Cart);
-        for (int32 K=-3;K<=3;++K)
+        Block({0,0,.99},{32.,19.,1.19},Shadow,Cart);
+        Block({0,0,1.64},{31.6,17.6,.44},Steel,Cart);
+        Block({0,0,2.23},{24.,7.2,.82},Shadow,Cart);
+        for (double X : {-7.,7.})
         {
-            Block({K*4.8,S*10.,.66},{1.14,1.14,1.74},Shadow,Cart,FRotator(0,0,90),false,true);
-            Block({K*4.8,S*10.9,.66},{.8,.8,.1},Panel,Cart,FRotator(0,0,90),false,true);
-            Block({K*4.8,S*10.99,.66},{.36,.36,.09},Gold,Cart,FRotator(0,0,90),false,true);
+            Block({X,0,3.1},{2.8,11.,2.45},Iron,Cart);
+            Block({X,0,4.32},{3.1,11.3,.32},Paint,Cart);
+            Block({X,0,3.1},{1.4,11.2,.45},Accent,Cart);
         }
-        Block({S*16.1,0,1.04},{.45,18.,1.55},Iron,Cart);
-        for (int32 K=-10;K<=10;++K)
-            Block({S*16.35,K*.78,1.04},{.06,.32,1.23},Stripe,Cart,FRotator(0,0,-34));
+        for (double S : {-1.,1.})
+        {
+            Block({0,S*9.65,1.22},{34.,1.7,1.75},Paint,Cart);
+            Block({0,S*10.54,1.35},{31.,.08,.23},Accent,Cart);
+            Block({0,S*4.6,2.23},{24.,2.,.75},Iron,Cart);
+            for (int32 K=-3;K<=3;++K)
+            {
+                Block({K*4.8,S*10.,.66},{1.14,1.14,1.74},Shadow,Cart,FRotator(0,0,90),false,true);
+                Block({K*4.8,S*10.9,.66},{.8,.8,.1},Panel,Cart,FRotator(0,0,90),false,true);
+                Block({K*4.8,S*10.99,.66},{.36,.36,.09},Gold,Cart,FRotator(0,0,90),false,true);
+            }
+            Block({S*16.1,0,1.04},{.45,18.,1.55},Iron,Cart);
+            for (int32 K=-10;K<=10;++K)
+                Block({S*16.35,K*.78,1.04},{.06,.32,1.23},Stripe,Cart,FRotator(0,0,-34));
+        }
     }
     Gantry=Node();
     Curtain=Node(Gantry);
@@ -328,6 +344,7 @@ void AAquilaMachineShop::MakeTrolley(const FAquilaDuelWing& W)
     }
     auto Craft=[&](USceneComponent* Parent,const TCHAR* Key)
     {
+        if (bCrewArt) return Visual(Key,Parent);
         auto* Mesh=NewObject<UStaticMeshComponent>(this);
         Mesh->SetupAttachment(Parent);
         Mesh->SetStaticMesh(AquilaHulls::LoadRigPart(Glacier,Key,TEXT("Fighter")));
@@ -337,6 +354,11 @@ void AAquilaMachineShop::MakeTrolley(const FAquilaDuelWing& W)
         return Mesh;
     };
     Body=Craft(Cart,TEXT("FighterHull"));
+    if (bCrewArt)
+    {
+        Pilot=Visual(TEXT("Pilot"),Body);
+        Pilot->SetVisibility(false);
+    }
     if (Body->GetStaticMesh())
     {
         const auto Bounds=Body->GetStaticMesh()->GetBoundingBox();
@@ -376,6 +398,8 @@ void AAquilaMachineShop::Display(const FAquilaDuelWing& W,UCameraComponent& Came
     const bool Stocked=W.Slots.IsValidIndex(Target) && W.Slots[Target].Leg==EAquilaEscortLeg::Berthed;
     if (Stocked && !Ordered) Body->SetRelativeLocation({(Dock-Travel)*100.,0.,Lift*100.});
     Body->SetVisibility(Stocked || (Ordered && T>=9.));
+    // The pilot has a separate mesh and can finish loading before the hull.
+    if (Pilot) Pilot->SetVisibility(Stocked && !W.InProgress() && Body->GetSceneProxy()!=nullptr);
     if (Cargo)
     {
         Cargo->SetVisibility(Dispatch,true);

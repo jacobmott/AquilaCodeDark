@@ -167,7 +167,7 @@ void AAquilaBoardingBay::BuildCarrierHall()
         Shuttle(CraftFrame,Stand.Name);
         const auto S=AquilaCarrier::Section(Rows,Stand.X);
         const double Yaw=FVector(-(Right.Inboard-Left.Inboard)/(68.*Stand.Scale),1,0).Rotation().Yaw;
-        Sign(Stand.Name,P(Stand.X,S.Inboard-1.05,14.),2.4,Signal,Yaw);
+        if (!bShopDeck) Sign(Stand.Name,P(Stand.X,S.Inboard-1.05,14.),2.4,Signal,Yaw);
     }
     for (double X=Rows[0].X+12.; X<Rows.Last().X-4.; X+=31.)
     {
@@ -181,6 +181,9 @@ void AAquilaBoardingBay::BuildCarrierHall()
     }
     for (double D=92.; D<187.; D+=5.) Stripe(38.,D,.18,3.,Ice);
     for (double X=2.; X<39.; X+=4.) Stripe(X,187.,2.5,.18,Ice);
-    Sign(TEXT("01    PEREGRINE"),P(0,191.1,17.),2.55,Signal);
-    Sign(TEXT("CREW  /  AIRLOCK"),P(0,191.1,6.7),1.15,White);
+    if (!bShopDeck)
+    {
+        Sign(TEXT("01    PEREGRINE"),P(0,191.1,17.),2.55,Signal);
+        Sign(TEXT("CREW  /  AIRLOCK"),P(0,191.1,6.7),1.15,White);
+    }
 }

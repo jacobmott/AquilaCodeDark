@@ -2,6 +2,7 @@
 #include "AquilaFlightPawn.h"
 #include "AquilaBoarding.h"
 #include "AquilaMachineShop.h"
+#include "AquilaShopGraphics.h"
 #include "AquilaGameMode.h"
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
@@ -21,8 +22,10 @@ class FAquilaShopPlaytest : public IAutomationLatentCommand
     AAquilaFlightPawn& P;
     FString Folder;
     bool Glacier,Reopen;
+    bool WaitingForPilot=false;
     int32 Step=0,Wait=0,Frames=0;
     int32 Job=-1;
+    FAquilaShopGraphics Graphics;
     double StartX=0.;
     void Photo(const TCHAR* Name)
     {
@@ -34,6 +37,12 @@ public:
         : Test(In),G(Mode),P(Player),Folder(MoveTemp(Dir)),Glacier(Side),Reopen(Mode.Session()==EAquilaSession::Menu){}
     bool Update() override
     {
+        if ((Step==3 || Step==5) && !Wait)
+        {
+            const auto State=Graphics.Prepare(Test,P.Workshop);
+            if (State!=Graphics.Ready) return State==Graphics.Failed;
+            if (Step==5) G.bPaused=false;
+        }
         if (++Frames>5200) { Test.AddError(TEXT("Shop test exceeded frame budget")); return true; }
         if (FScreenshotRequest::IsScreenshotRequested()) return false;
         if (Wait>0) { --Wait; return false; }
@@ -47,6 +56,8 @@ public:
                 if (!Test.TestTrue(TEXT("Reopened after one charge"),W.bGlacier==Glacier && W.InProgress() &&
                     W.Work>=2. && W.Work<4. && W.Count()==1 && !W.HasParts())) return true;
                 Test.AddInfo(FString::Printf(TEXT("Shop resumed | time %.3f berth %d parts %d"),W.Work,W.Job+1,W.Supply.PartsMask));
+                // Hold this test's restored clock at its saved time while graphics load.
+                G.bPaused=true;
                 Step=5; Wait=6;
                 return false;
             }
@@ -94,6 +105,7 @@ public:
         if (Step==40)
         {
             if (G.Servicing->Work<2.) return false;
+            if (!Graphics.Check(Test,*P.Workshop,Graphics.Assembly,TEXT("assembly"))) return true;
             G.bPaused=true;
             Photo(TEXT("assembly")); Step=41;
             return false;
@@ -123,10 +135,12 @@ public:
             }
             else if (Step==7 && W.Work>=8.)
             {
+                if (!Graphics.Check(Test,*P.Workshop,Graphics.Assembly,TEXT("gallery"))) return true;
                 Photo(TEXT("gallery")); Step=8;
             }
             else if (Step==8 && W.Work>=16.)
             {
+                if (!Graphics.Check(Test,*P.Workshop,Graphics.Hull,TEXT("transfer"))) return true;
                 Photo(TEXT("transfer")); Step=9;
             }
             else if (Step==9 && W.Work>=23.5)
@@ -136,6 +150,7 @@ public:
                 Test.AddInfo(FString::Printf(TEXT("Shop walk | distance %.2f x %.2f y %.2f z %.2f"),Metres,Walk.X,Walk.Y,Walk.Z));
                 Test.TestTrue(TEXT("Walk crossed from shop into hangar on a real floor"),Metres>51. && Walk.X>34. &&
                     FMath::Abs(Walk.Y-P.Workshop->WalkY)<1. && P.ShopVisitor->GetCharacterMovement()->IsMovingOnGround());
+                if (!Graphics.Check(Test,*P.Workshop,Graphics.Hull,TEXT("crossed"))) return true;
                 Photo(TEXT("crossed")); Step=10;
             }
             else if (Step==10)
@@ -146,8 +161,17 @@ public:
             }
             else if (Step==11 && !W.InProgress())
             {
+                // The pilot becomes visible on the delivery tick. Let the renderer
+                // draw the occupied cockpit before checking this same shop.
+                if (!WaitingForPilot)
+                {
+                    WaitingForPilot=true;
+                    Wait=6;
+                    return false;
+                }
                 Test.TestTrue(TEXT("Berthed at stop with one new fighter"),W.Mask()==3 && W.Job==Job &&
                     P.Workshop->Travel==P.Workshop->Dock && !P.OrderShop());
+                if (!Graphics.Check(Test,*P.Workshop,Graphics.Occupied,TEXT("delivered"))) return true;
                 Photo(TEXT("delivered")); Step=12;
             }
             return false;

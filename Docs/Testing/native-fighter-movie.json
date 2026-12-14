@@ -1,0 +1,501 @@
+{
+  "round": 41,
+  "verifiedUTC": "2026-12-14T00:56:13.734385+00:00",
+  "scope": "Jake asked in chat to play and film the new fighters. Both flights use the regular Windows copy from round 40, normal shield effects, separate simulator folders. No hidden-shield comparison or design changes.",
+  "game": "Docs/Testing/native-fighter-player.json",
+  "binary": {
+    "file": ".runtime/fighters40/build/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "b7cdfd81201054b88263fbdf696df7d414d99a6c34571aa729be385effcdb8bd"
+  },
+  "engine": "Epic Launcher 5.9.0 CL 61469031",
+  "source": "Unreal GameViewportClient movie frames from the packaged two-battle hangar exercise. The game stages the damage. The automatic camera follows the selected fighters. No injected input. Full takes use successive frames from frame zero without cuts.",
+  "timing": "30 fixed game steps per second. Full game rate for takeoff, landing and service. The exercise advances open-space simulation five times per step. Capture time is not a real-time performance measurement.",
+  "video": "1920 by 1080, H.264, 30 frames per second. HUD hidden, silent. The 40-second edit selects four continuous ranges per carrier. No retiming or generated frames. All three videos decoded locally and checked for missing frames.",
+  "review": "A faint blue outline appears behind Glacier in flight. The return camera can be occluded by the carrier. The damaged fighter uses the older pieces until the intact hull returns at the end of repairs. See AquilaHangarView.cpp and AquilaCarrierStoresVisuals.cpp.",
+  "preservation": "Verified the original wins and both real journals before and after each run. Checked both player packages, all 159 earlier local edits, all 1540 original art files, 294 prior report media and inbox files and the shared Git index.",
+  "runs": {
+    "Delta": {
+      "side": "Delta",
+      "frames": 1688,
+      "positions": {
+        "first": 0,
+        "return": 413,
+        "saved": 740,
+        "reloaded": 800,
+        "repair": 890,
+        "rearm": 1070,
+        "ready": 1190,
+        "second": 1250,
+        "complete": 1582
+      },
+      "capture": {
+        "file": ".runtime/film41/captures/DeltaA/game.log",
+        "sha256": "0d2ec124bddb4e08c33a8a68ae41b007b75ab5a247cc5307e6f20404cd4e6a4a"
+      },
+      "result": {
+        "file": ".runtime/film41/captures/DeltaA/result.json",
+        "sha256": "cd03f8d42e62bb9c74303fcb38a89f027af58c902032a0af8c4f48149c7a28b7"
+      },
+      "warnings": {},
+      "reason": "ok",
+      "save": {
+        "file": ".runtime/film41/captures/DeltaA/HangarTrial/Delta.json",
+        "sha256": "e3a44b9b97c4c74508d05a9d10dc72b3fa441ad37dd904542182616b713ce1a0"
+      },
+      "originalWin": "d484dedb79de99ed315a55bb78e523a26bd70fafc98f17a2b6c19078af84af07",
+      "events": [
+        {
+          "carrier": "Delta Tree",
+          "phase": "first",
+          "berth": "2",
+          "hull": "20.000",
+          "rounds": "120",
+          "guided": "4",
+          "one": "0",
+          "two": "0",
+          "dockings": "0",
+          "time": "0.00"
+        },
+        {
+          "carrier": "Delta Tree",
+          "phase": "return",
+          "berth": "2",
+          "hull": "5.000",
+          "rounds": "96",
+          "guided": "2",
+          "one": "1",
+          "two": "1",
+          "dockings": "0",
+          "time": "44.70"
+        },
+        {
+          "carrier": "Delta Tree",
+          "phase": "saved",
+          "berth": "2",
+          "hull": "5.000",
+          "rounds": "96",
+          "guided": "2",
+          "one": "1",
+          "two": "1",
+          "dockings": "1",
+          "time": "67.60"
+        },
+        {
+          "carrier": "Delta Tree",
+          "phase": "reloaded",
+          "berth": "2",
+          "hull": "5.000",
+          "rounds": "96",
+          "guided": "2",
+          "one": "0",
+          "two": "0",
+          "dockings": "0",
+          "time": "0.00"
+        },
+        {
+          "carrier": "Delta Tree",
+          "phase": "repair",
+          "berth": "2",
+          "hull": "5.000",
+          "rounds": "96",
+          "guided": "2",
+          "one": "0",
+          "two": "0",
+          "dockings": "0",
+          "time": "0.00"
+        },
+        {
+          "carrier": "Delta Tree",
+          "phase": "rearm",
+          "berth": "2",
+          "hull": "20.000",
+          "rounds": "96",
+          "guided": "2",
+          "one": "0",
+          "two": "0",
+          "dockings": "0",
+          "time": "0.00"
+        },
+        {
+          "carrier": "Delta Tree",
+          "phase": "ready",
+          "berth": "2",
+          "hull": "20.000",
+          "rounds": "120",
+          "guided": "4",
+          "one": "0",
+          "two": "0",
+          "dockings": "0",
+          "time": "0.00"
+        },
+        {
+          "carrier": "Delta Tree",
+          "phase": "second",
+          "berth": "2",
+          "hull": "20.000",
+          "rounds": "120",
+          "guided": "4",
+          "one": "0",
+          "two": "0",
+          "dockings": "0",
+          "time": "0.00"
+        },
+        {
+          "carrier": "Delta Tree",
+          "phase": "complete",
+          "berth": "2",
+          "hull": "20.000",
+          "rounds": "119",
+          "guided": "3",
+          "one": "0",
+          "two": "1",
+          "dockings": "0",
+          "time": "31.77"
+        }
+      ],
+      "sequence": {
+        "file": ".runtime/film41/captures/DeltaA/sequence.json",
+        "sha256": "86ed76ac4a97f0919473c7b420ff3ab2f6c42ad3734f37bae1ff384d68591f72"
+      },
+      "sameSaveAsEarlier24fpsTrial": true,
+      "positionsNote": "Game log frame counter, unwrapped at 1,000. The draw can follow the log by a frame."
+    },
+    "Glacier": {
+      "side": "Glacier",
+      "frames": 1688,
+      "positions": {
+        "first": 0,
+        "return": 393,
+        "saved": 703,
+        "reloaded": 763,
+        "repair": 853,
+        "rearm": 1033,
+        "ready": 1153,
+        "second": 1213,
+        "complete": 1530
+      },
+      "capture": {
+        "file": ".runtime/film41/captures/GlacierA/game.log",
+        "sha256": "ca8c77a262bcacd6fe9d592d30d8c97b2ed5a05f32962403026eab5dc151582d"
+      },
+      "result": {
+        "file": ".runtime/film41/captures/GlacierA/result.json",
+        "sha256": "19410c752eca2e3610cb76e303b7c3d9cf1a7ae54ec81273238015aa06ae9318"
+      },
+      "warnings": {},
+      "reason": "ok",
+      "save": {
+        "file": ".runtime/film41/captures/GlacierA/HangarTrial/Glacier.json",
+        "sha256": "6f1816ce7b82bee84f454fcd44690394f20e0a2ed241170b968a4c8871dc4df5"
+      },
+      "originalWin": "59ddb55294d70ccc17dbe6c80b4231cfa26021bdbd91665cf7c8a52c3f91f486",
+      "events": [
+        {
+          "carrier": "Glacier Tongue",
+          "phase": "first",
+          "berth": "1",
+          "hull": "20.000",
+          "rounds": "120",
+          "guided": "4",
+          "one": "0",
+          "two": "0",
+          "dockings": "0",
+          "time": "0.00"
+        },
+        {
+          "carrier": "Glacier Tongue",
+          "phase": "return",
+          "berth": "1",
+          "hull": "5.000",
+          "rounds": "96",
+          "guided": "2",
+          "one": "1",
+          "two": "1",
+          "dockings": "0",
+          "time": "42.00"
+        },
+        {
+          "carrier": "Glacier Tongue",
+          "phase": "saved",
+          "berth": "1",
+          "hull": "5.000",
+          "rounds": "96",
+          "guided": "2",
+          "one": "1",
+          "two": "1",
+          "dockings": "1",
+          "time": "61.67"
+        },
+        {
+          "carrier": "Glacier Tongue",
+          "phase": "reloaded",
+          "berth": "1",
+          "hull": "5.000",
+          "rounds": "96",
+          "guided": "2",
+          "one": "0",
+          "two": "0",
+          "dockings": "0",
+          "time": "0.00"
+        },
+        {
+          "carrier": "Glacier Tongue",
+          "phase": "repair",
+          "berth": "1",
+          "hull": "5.000",
+          "rounds": "96",
+          "guided": "2",
+          "one": "0",
+          "two": "0",
+          "dockings": "0",
+          "time": "0.00"
+        },
+        {
+          "carrier": "Glacier Tongue",
+          "phase": "rearm",
+          "berth": "1",
+          "hull": "20.000",
+          "rounds": "96",
+          "guided": "2",
+          "one": "0",
+          "two": "0",
+          "dockings": "0",
+          "time": "0.00"
+        },
+        {
+          "carrier": "Glacier Tongue",
+          "phase": "ready",
+          "berth": "1",
+          "hull": "20.000",
+          "rounds": "120",
+          "guided": "4",
+          "one": "0",
+          "two": "0",
+          "dockings": "0",
+          "time": "0.00"
+        },
+        {
+          "carrier": "Glacier Tongue",
+          "phase": "second",
+          "berth": "1",
+          "hull": "20.000",
+          "rounds": "120",
+          "guided": "4",
+          "one": "0",
+          "two": "0",
+          "dockings": "0",
+          "time": "0.00"
+        },
+        {
+          "carrier": "Glacier Tongue",
+          "phase": "complete",
+          "berth": "1",
+          "hull": "20.000",
+          "rounds": "119",
+          "guided": "3",
+          "one": "1",
+          "two": "0",
+          "dockings": "0",
+          "time": "29.37"
+        }
+      ],
+      "sequence": {
+        "file": ".runtime/film41/captures/GlacierA/sequence.json",
+        "sha256": "1afd8c0a6524091a00e30a0f0587646b1f7ed037b8e9cc451dec92c4f41c8f80"
+      },
+      "sameSaveAsEarlier24fpsTrial": true,
+      "positionsNote": "Game log frame counter, unwrapped at 1,000. The draw can follow the log by a frame."
+    }
+  },
+  "clips": {
+    "Delta": {
+      "file": ".runtime/film41/clips/Delta/Delta.mp4",
+      "sha256": "bce161ac898f59f27a8144a333120b77aab644c789d27034e0399b94eb4c2365",
+      "poster": {
+        "file": ".runtime/film41/captures/DeltaA/User/Saved/Screenshots/Windows/MovieFrame00168.png",
+        "sha256": "fdc9d041d21429cb903a97dcb81f44b44120d11046ec4f31366d167e12def827"
+      },
+      "cuts": [
+        {
+          "source": "DeltaA",
+          "start": 0,
+          "endExclusive": 1688,
+          "outputFrame": 0
+        }
+      ],
+      "ledger": {
+        "file": "Docs/Testing/aquila-unreal-41-Delta.ledger-record.json",
+        "sha256": "5902ed4472bb176d5aec81a27ad909930ff467783154510c7e43519ab7008cdf"
+      },
+      "stream": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "avg_frame_rate": "30/1",
+        "duration": "56.266667",
+        "nb_frames": "1688"
+      },
+      "checks": {
+        "frames": 1688,
+        "minLight": 6.472,
+        "maxLight": 109.629,
+        "darkFrames": [],
+        "staticSamples": 0,
+        "largestChanges": [
+          741,
+          1251,
+          414,
+          2,
+          1500,
+          644,
+          1,
+          1460,
+          1579,
+          1578,
+          1576,
+          337
+        ]
+      }
+    },
+    "Glacier": {
+      "file": ".runtime/film41/clips/Glacier/Glacier.mp4",
+      "sha256": "ea5775d218244440c73dfea1d2fd8ce8aef9613bde4372fff7616c9c7ab1ee6d",
+      "poster": {
+        "file": ".runtime/film41/captures/GlacierA/User/Saved/Screenshots/Windows/MovieFrame00333.png",
+        "sha256": "8f4d570f6838abed9da99a154d4aefca8cd7f9c375664b2f7cce9d562ae6e162"
+      },
+      "cuts": [
+        {
+          "source": "GlacierA",
+          "start": 0,
+          "endExclusive": 1688,
+          "outputFrame": 0
+        }
+      ],
+      "ledger": {
+        "file": "Docs/Testing/aquila-unreal-41-Glacier.ledger-record.json",
+        "sha256": "eae46d00b4af161fc20a1805daaf2c421f9eb15f420be06c9cd1acbfa175f833"
+      },
+      "stream": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "avg_frame_rate": "30/1",
+        "duration": "56.266667",
+        "nb_frames": "1688"
+      },
+      "checks": {
+        "frames": 1688,
+        "minLight": 0.013,
+        "maxLight": 109.211,
+        "darkFrames": [],
+        "staticSamples": 68,
+        "largestChanges": [
+          704,
+          2,
+          1214,
+          1358,
+          145,
+          394,
+          144,
+          1357,
+          154,
+          1367,
+          360,
+          1356
+        ]
+      }
+    },
+    "Both": {
+      "file": ".runtime/film41/clips/Both/Both.mp4",
+      "sha256": "ebc2e5ee543067c95a2fd014bfb52caff226b0a0b4775b91b48691ffde3d551d",
+      "poster": {
+        "file": ".runtime/film41/captures/DeltaA/User/Saved/Screenshots/Windows/MovieFrame00353.png",
+        "sha256": "212fd4b5b1c06ea07baeb0ea255625b5415fa748eb5a33bb2690fb6bf6fc5335"
+      },
+      "cuts": [
+        {
+          "source": "DeltaA",
+          "start": 98,
+          "endExclusive": 398,
+          "outputFrame": 0
+        },
+        {
+          "source": "DeltaA",
+          "start": 565,
+          "endExclusive": 625,
+          "outputFrame": 300
+        },
+        {
+          "source": "DeltaA",
+          "start": 980,
+          "endExclusive": 1100,
+          "outputFrame": 360
+        },
+        {
+          "source": "DeltaA",
+          "start": 1355,
+          "endExclusive": 1475,
+          "outputFrame": 480
+        },
+        {
+          "source": "GlacierA",
+          "start": 78,
+          "endExclusive": 378,
+          "outputFrame": 600
+        },
+        {
+          "source": "GlacierA",
+          "start": 545,
+          "endExclusive": 605,
+          "outputFrame": 900
+        },
+        {
+          "source": "GlacierA",
+          "start": 943,
+          "endExclusive": 1063,
+          "outputFrame": 960
+        },
+        {
+          "source": "GlacierA",
+          "start": 1318,
+          "endExclusive": 1438,
+          "outputFrame": 1080
+        }
+      ],
+      "ledger": {
+        "file": "Docs/Testing/aquila-unreal-41-Both.ledger-record.json",
+        "sha256": "9181456daf9232c5504bebf4ed8cdd215011bbec21c204d00e5b34f3094a7fe1"
+      },
+      "stream": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "avg_frame_rate": "30/1",
+        "duration": "40.000000",
+        "nb_frames": "1200"
+      },
+      "checks": {
+        "frames": 1200,
+        "minLight": 3.968,
+        "maxLight": 109.629,
+        "darkFrames": [],
+        "staticSamples": 0,
+        "largestChanges": [
+          960,
+          360,
+          1080,
+          480,
+          900,
+          600,
+          1120,
+          667,
+          666,
+          1119,
+          676,
+          1129
+        ]
+      }
+    }
+  }
+}

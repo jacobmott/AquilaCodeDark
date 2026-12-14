@@ -1,0 +1,57 @@
+{
+  "round": 19,
+  "localDate": "2026-12-12",
+  "scope": "Design discussion only. Existing local art and recordings, static game source and read-only measurements. No Aquila or Unreal launch.",
+  "baseCommit": "b00ae8aaf5831848535f426fc4c209d62ea91267",
+  "artManifest": "Docs/Plans/ShipHulls/carrier-fighter-art-sources.json",
+  "method": [
+    "Read each alternating visual center in fighter-local metres from the game source. The drawing routine applies the same rotation and unit scale as the hull.",
+    "Compare each center with the nearest point on every intact triangle. Test triangle interiors and clipped edges. Measure the top projection separately.",
+    "The fitted preview and the intact mesh in each runtime export have identical triangle coordinates. The import record matches the bounds of all four pieces per craft, including left and right.",
+    "Repeat in Blender 5.3.0 against each saved editable hull using BVHTree.find_nearest. All four distances agree within 0.0001 m. A vertical ray at each center misses the hull.",
+    "Check the art and export hashes against the manifest and both local hull packages against the original round 17 inventory."
+  ],
+  "sources": [
+    "native/Aquila/Source/Aquila/AquilaCarrierStores.cpp#L135-L139",
+    "native/Aquila/Source/Aquila/AquilaCarrierStoresVisuals.cpp#L87-L101",
+    "native/Aquila/Source/Aquila/AquilaMachineShop.cpp#L330-L351",
+    "scripts/ship-art-review/fighter_studio_fit.py",
+    "scripts/ship-art-review/fighter_studio_import.py"
+  ],
+  "axes": "Distances in metres. Local centers are forward, absolute lateral and up. Each pair of distances is left then right.",
+  "craft": {
+    "Delta": {
+      "key": "delta-tree",
+      "triangles": 17919,
+      "length": 38,
+      "span": 35.633,
+      "centers": [10, 10.3, 1],
+      "nearestSurface": [5.1352, 5.1393],
+      "nearestInPlan": [4.1248, 4.0789],
+      "editableSurface": [5.13518, 5.13931]
+    },
+    "Glacier": {
+      "key": "glacier-tongue",
+      "triangles": 17961,
+      "length": 41,
+      "span": 22.226,
+      "centers": [9, 7.4, 1],
+      "nearestSurface": [4.5487, 4.5403],
+      "nearestInPlan": [3.6332, 3.6511],
+      "editableSurface": [4.54869, 4.54025]
+    }
+  },
+  "evidence": {
+    "flight": "Docs/Testing/native-carrier-fighter-swarm.json",
+    "flightContext": "Earlier accepted ten-second Windows pass. Delta close from 6 seconds. Source frame 152 at 8.44 seconds shows light beside the nose.",
+    "flightPoster": ".runtime/fighter-swarm-r383/movie/20261211T085453692666Z/frames/swarm-152.png",
+    "pairedBursts": "Docs/Testing/native-carrier-hangar-trial.json",
+    "pairedContext": "Launcher 5.9 Windows two-battle test. For each carrier use the reopened run, launch and complete frames. The camera angles differ.",
+    "delivery": "Docs/Testing/native-machine-shop.json",
+    "berths": "Docs/Testing/native-shared-parts.json",
+    "crewWalk": "Docs/Testing/native-shop-route.json",
+    "coreRooms": "Docs/Testing/native-carrier-intercom.json"
+  },
+  "limits": "These are distances to the flash centers on the saved models, not screen gaps or distances to the outside of the glow. The report projects both alternating centers together. No matching continuous Glacier close flight clip was found. No art or layout changes tested.",
+  "hub": "OpenAI project binding. First pages for fighter silhouette, fighter, hangar design and spacecraft supplied no project-specific evidence used here. Later pages not inspected."
+}

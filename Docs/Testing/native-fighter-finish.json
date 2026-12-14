@@ -1,0 +1,1677 @@
+{
+  "round": 39,
+  "dateUTC": "2026-12-13T23:54:35.880467+00:00",
+  "authority": {
+    "file": "reports/aquila-unreal/inbox/20261213T233040Z.json",
+    "sha256": "3ab356023bb7dac47ca8cc137a17cb643ba27cabde414571013baae719e0939a"
+  },
+  "scope": "Panel lines and cockpit glass in a separate Windows copy. Two new local delivery recordings. Player and source assets unchanged.",
+  "reference": {
+    "file": "Docs/Testing/native-fighter-deliveries.json",
+    "sha256": "e7e4e6a1b9512d66c5659806c8bc7f98bbe0bfa698773e87c62666de511b5a00"
+  },
+  "engine": {
+    "distribution": "Epic Launcher",
+    "version": "5.9.0",
+    "changelist": 61469031,
+    "platform": "Windows Development",
+    "blender": "5.3.0"
+  },
+  "sources": {
+    "kit": {
+      "file": "scripts/ship-art-review/fighter_surface_kit.py",
+      "sha256": "118087d8f647398d79699cf06cc84b44c193e914d1eac10b93be0b0422f8e642"
+    },
+    "finish": {
+      "file": "scripts/ship-art-review/fighter_surface_finish.py",
+      "sha256": "13947cb9be749eae8e85b1df4e6d580a07ededc5c50498daf231459b861a94ed"
+    },
+    "automation": {
+      "file": ".runtime/flight38/capture-gallery.cpp",
+      "sha256": "6345f4237c514fc7b5fe46577cf2c12c32f4fdee78552675519b2c0450724392"
+    },
+    "build": {
+      "file": ".runtime/flight39/final/capture-source.json",
+      "sha256": "1fe2d54ce0c8d8e023814ece8de7c32218b0240e05af4adfeb61c8d960f60216"
+    },
+    "protected": {
+      "file": ".runtime/flight39/final/source.json",
+      "sha256": "8553a54835712915b39f658dc9ea47c6d791a4ae43ce501de7fc15cc844ac620"
+    },
+    "helpers": [
+      {
+        "file": ".runtime/flight39/final/base.py",
+        "sha256": "b92507e5929eebd06992e43ba6d97001e49a31b53cd6ebd4153d5530498e1bd2"
+      },
+      {
+        "file": ".runtime/flight39/final/audit.py",
+        "sha256": "8cbf62d8db5a56fb1e1d78d6ef5edc45766eb7bf2229e0b1bfb1b1d1a6b60120"
+      },
+      {
+        "file": ".runtime/flight39/final/prepare.py",
+        "sha256": "1d28d9b6707a6aa918b39367fa9fde2c0e8804535e886735dfcf1603549e976c"
+      },
+      {
+        "file": ".runtime/flight39/final/pass2.py",
+        "sha256": "e1c1fe4ab504bed50e936aa7496c6c3fd8d2377378ed5f72df0aa421adb6f4d3"
+      },
+      {
+        "file": ".runtime/flight39/final/play.py",
+        "sha256": "8750a7259e03268a6840ad1d449dde3df19267028b7013f38fc44b894c168086"
+      },
+      {
+        "file": ".runtime/flight39/final/encode.py",
+        "sha256": "c6a17b14a57c047baf2ea0af104caf411811704f8f1443b66370b4421003bb65"
+      },
+      {
+        "file": ".runtime/flight39/final/compare.py",
+        "sha256": "b48fd6b2df8f77834b826a0fd2a05b4d8a22e139f9c08eef7a80affb214d55d7"
+      },
+      {
+        "file": ".runtime/flight39/final/evidence.py",
+        "sha256": "e72758df15a8900a1971c29cdcf0c59e0550efc6866d1d297bce7ddd76a3d9b6"
+      },
+      {
+        "file": ".runtime/flight39/final/result.py",
+        "sha256": "b8c365d42fe4ccc35cd2ab3e94bda8c6b13b869dbaa318940272f51bd634602c"
+      }
+    ]
+  },
+  "method": [
+    "Filtered section markings use the previous station locations, local profile coordinates, shared mirrored sides and deliberately clear UV gutters. Unmarked pieces share blank space. A separate projected honeycomb field follows the existing Delta collector.",
+    "The same dome keeps its coordinates and becomes front-facing only. Its glTF alpha changed from 0.14 to 0.215 with revised tint and roughness. The trial tests those glass changes together.",
+    "Geometry audit compares sorted triangle corner coordinates per material with round 38. Differences confined to stand-alone strokes, honeycomb lines and the corresponding section caps. LOD 0 checked after reopening.",
+    "Same gallery automation, camera, settings, event indices and fixed simulation times for every recorded frame as round 38. One image per tick. Silent H.264, 1600 by 900. Pilot close-up held for four seconds. FFprobe and independent decode checked all frames.",
+    "Only Immediate runs use real time. Each run starts from a private copy of the corresponding simulator win and checks both real journals. No manual controls or injected input."
+  ],
+  "firstExport": {
+    "audit": {
+      "file": ".runtime/flight39/check.json",
+      "sha256": "20971edcff321ef4257cda31970f6e90d33fa090e07adbc0f6f1980a7aa5176e"
+    },
+    "editor": {
+      "file": ".runtime/unreal-runs/tmpcy4evmit/result.json",
+      "sha256": "f14c2bb71604cef60ec5a71b35b9f053c5e94a26f45f9ce99ec4e4307a4a763f",
+      "exit": 0,
+      "warnings": {
+        "LogInterchangeEngine": 2
+      },
+      "errors": 0,
+      "dialogs": 0
+    },
+    "note": "First import in a separate folder produced 11 panel texture assets and two rename warnings. The initial process guard also detected an unrelated editor commandlet. Verified unrelated project identity. Left it untouched. Re-exported with one texture reference per mask in Blender before serialization. First copy retained, never packaged."
+  },
+  "firstPass": {
+    "imported": {
+      "file": ".runtime/unreal-runs/tmpgyyuqv21/result.json",
+      "sha256": "0009365fbb57b2aae656b7ab9aad0937d9f21139a07d66629b686265445d0c50",
+      "exit": 0,
+      "warnings": {},
+      "errors": 0,
+      "dialogs": 0
+    },
+    "reopened": {
+      "file": ".runtime/unreal-runs/tmpvzl2i2gr/result.json",
+      "sha256": "3c244c00d755defdfed0a51490bdda98ed60b4dd35423798ae0ad6121216158b",
+      "exit": 0,
+      "warnings": {},
+      "errors": 0,
+      "dialogs": 0
+    },
+    "geometry": {
+      "file": ".runtime/flight39/geometry.json",
+      "sha256": "c5374b75a86c8e128d324d5ffb9d7fd00c0b94ed2844ace1f0a709f1e268d0c5"
+    },
+    "cook": {
+      "file": ".runtime/flight39/capture.log",
+      "sha256": "4a9946bd4182d7cfe349e5947f5eac4804b99fd34f676cae21008b0b0274e3fb"
+    },
+    "script": {
+      "file": ".runtime/flight39/second-fighter_surface_finish.py",
+      "sha256": "c651e406699653b2667e1ebcb6346a49bde442f57957d74dae3b8894cd395bd7"
+    },
+    "notes": "Two complete lossless captures retained. Delta still showed longitudinal dotted lines on the nose and cowl. Replaced the dark material stripe with a filtered gradient over the same faces. Lowered honeycomb contrast and gave Delta warmer tinted glass. Glacier export identical."
+  },
+  "package": {
+    "imported": {
+      "file": ".runtime/unreal-runs/tmp29o6wsai/result.json",
+      "sha256": "39b2d82e4762115a57496b98750200bed9f0c5b17fbbac71e61925dfe767869a",
+      "exit": 0,
+      "warnings": {},
+      "errors": 0,
+      "dialogs": 0
+    },
+    "reopened": {
+      "file": ".runtime/unreal-runs/tmpdpqex5r7/result.json",
+      "sha256": "0e90d7fc09f14446ed6a96381fb333bbfe25eaabaa281663446a8c08054ae0e3",
+      "exit": 0,
+      "warnings": {},
+      "errors": 0,
+      "dialogs": 0
+    },
+    "moduleHashes": {
+      "file": ".runtime/flight39/final/editor-modules.json",
+      "sha256": "3123a33fdedd1aa6c870283a73256bfdf7dcd6a2b2ce57092df272af3b3e779c"
+    },
+    "diagnostics": "Import logged the same nine near-zero tangent or binormal notices as the prior trial. No normal map added. Build still reports the existing Fab dependency notice.",
+    "assets": {
+      "file": ".runtime/flight39/final/trial.json",
+      "sha256": "6286fd72e495bc2617b418f0a6a9b20e20e9e39ac04a1507f308e1d2c37bf1b2"
+    },
+    "components": {
+      "file": ".runtime/flight39/final/verify2/assets.json",
+      "sha256": "e70de76c146b85d4e9fb2f0aec680f1e4b8e015eff860369ecbb69f00953d9c3"
+    },
+    "cook": {
+      "file": ".runtime/flight39/final/capture.log",
+      "sha256": "3dc6007266151152cf239f81c0f8b6822b94337478f9ace1631eede0f0bf95f2"
+    },
+    "game": {
+      "file": ".runtime/flight39/final/capture/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "sha256": "78e38637d7e48779e7e5db25a1cf9781c76f508eb88a072b33f262826749b5d7"
+    }
+  },
+  "measurementNotes": [
+    "Pixel samples from uncompressed matching frames, in 8-bit OpenCV grayscale. Coordinates [left,top,right,bottom] exclude right and bottom. Local examples only. Chosen on the earlier footage before viewing new results.",
+    "Turn at frame 687. Across one slanted panel line per fighter, measure column median minus minimum. Count columns below 10 and average absolute contrast changes between adjacent columns. Lower variation can reflect softer detail.",
+    "Pilot at frame 1415. The initial horizontal sample includes a vertical wall edge on Delta and did not isolate glass. Also measured adjacent rows over a plain area after seeing the first pass and before final footage. Count changes of at least 3. Background and tint can affect results.",
+    "At frame 270, mean absolute difference of consecutive BGR frames in [200,130,1400,740]. Compare surrounding motion. Neither statistic proves general image quality."
+  ],
+  "preservation": {
+    "journals": [
+      151681,
+      151680
+    ],
+    "originalWins": 2,
+    "sourceFiles": 148,
+    "originalAssets": 1540,
+    "commonInputs": 1453,
+    "updatedCrewAssets": 107
+  },
+  "limits": [
+    "One Windows PC. No Android, full crew walk, manual controls, frame-rate, memory budget or flight validation in this round.",
+    "The installed player retains the older fighters. No changes to the wall label, cabin scale or delivery camera."
+  ],
+  "localAssetLedger": {
+    ".runtime/flight39/final/clips/DeltaLateb/delivery.mp4": "ast_1dfd97e66e6fd99f3f2894bef378a0fc",
+    ".runtime/flight39/final/clips/GlacierLateb/delivery.mp4": "ast_0063868b6d83fbc0f7e9855cbe14a4c5",
+    "Assets/ShipConcepts/fighter-finish-r39/coat1/DeltaCrew.glb": "ast_93324ac97370288c69f60e1154487a68",
+    "Assets/ShipConcepts/fighter-finish-r39/coat1/GlacierCrew.glb": "ast_62ec041bcf013e9d67e92e5bb06460c9",
+    "Assets/ShipConcepts/fighter-finish-r39/coat2/DeltaCrew.glb": "ast_6d6d0e9bba4dfd1ff12ab316284d0b06",
+    "Assets/ShipConcepts/fighter-finish-r39/coat2/GlacierCrew.glb": "ast_fa9b79c7c53ddcae0936c89054f00085",
+    "Assets/ShipConcepts/fighter-finish-r39/coat3/DeltaCrew.glb": "ast_73cec03bbfb39d26e8dc518c7ef1fe27",
+    "Assets/ShipConcepts/fighter-finish-r39/coat3/GlacierCrew.glb": "ast_fa9b79c7c53ddcae0936c89054f00085"
+  },
+  "carriers": {
+    "Delta": {
+      "kit": {
+        "kit": "Assets/ShipConcepts/fighter-finish-r39/coat3/DeltaCrew.glb",
+        "sha256": "73cec03bbfb39d26e8dc518c7ef1fe273185cad1fa9528b3f3c8abb8ecfca318",
+        "sources": {
+          "Assets/ShipConcepts/fighter-surface-r37/delta-tree/contour/study.blend": "982848ef7813c0f871372b293c54a1d10cbde9d3c51f2b1cad7c4fa1d0d9e7ec",
+          "Assets/ShipConcepts/crew-runtime-r28/kit03/DeltaCrew.glb": "7a4dc5efc8ecc5884afe1a23ddc1a6a787178eb309a96108517142c814acf300",
+          "scripts/ship-art-review/fighter_surface_kit.py": "118087d8f647398d79699cf06cc84b44c193e914d1eac10b93be0b0422f8e642",
+          "scripts/ship-art-review/fighter_studio_fit.py": "28499c677bcef197d8d577a3ec3a17fcdb0abd20937097fa65e1377384cfcfcd",
+          "scripts/ship-art-review/fighter_surface_finish.py": "13947cb9be749eae8e85b1df4e6d580a07ededc5c50498daf231459b861a94ed"
+        },
+        "textures": [
+          {
+            "name": "DeltaPanelMask",
+            "size": [
+              4096,
+              2048
+            ],
+            "sha256": "118b0a5a0c710873647c86985ac407a7ed0a8690194cffcd779d76590a35aef8"
+          },
+          {
+            "name": "DeltaCellMask",
+            "size": [
+              2048,
+              1024
+            ],
+            "sha256": "aa94bbd84d207342decfe84aebdbca1def1c9c5f3526bc703ba6ab44509d30bc"
+          }
+        ],
+        "maskByMaterial": {
+          "Porcelain": 0,
+          "Edge": 0,
+          "Seam": 0,
+          "Flank": 0,
+          "Band": 0,
+          "Wire": 0,
+          "Cell": 1
+        },
+        "meshes": {
+          "FighterHull": {
+            "sameByMaterial": [
+              "Band",
+              "Belly",
+              "Black",
+              "Cell",
+              "Collar",
+              "Edge",
+              "Finish_Anodized",
+              "Finish_Cabin_accents",
+              "Finish_Fairing_pearl",
+              "Finish_Flight_enamel",
+              "Finish_Graphite",
+              "Finish_Instruments",
+              "Finish_Ivory_lamps",
+              "Finish_Seat_fabric",
+              "Finish_Soft_gasket",
+              "Finish_Trim",
+              "Flank",
+              "FlightGlass",
+              "Gutter",
+              "InsetGraphite",
+              "InsetLight",
+              "InsetLip",
+              "Keel",
+              "Porcelain",
+              "Pulse",
+              "Wire"
+            ],
+            "fewerByMaterial": {
+              "Grid": 1104,
+              "Seam": 7336
+            },
+            "source": 102787,
+            "repeatedPoints": {
+              "FlightGlass": 160,
+              "InsetGraphite": 24,
+              "InsetLight": 8
+            },
+            "unrealLOD0": 102595
+          },
+          "Pilot": {
+            "sameByMaterial": [
+              "Finish_Anodized",
+              "Finish_Cabin_accents",
+              "Finish_Flight_enamel",
+              "Finish_Flight_ivory",
+              "Finish_Flight_mirrored_visor",
+              "Finish_Flight_woven_panels",
+              "Finish_Graphite",
+              "Finish_Seat_fabric",
+              "Finish_Shaped_metal",
+              "Finish_Soft_gasket",
+              "Finish_Trim"
+            ],
+            "fewerByMaterial": {},
+            "source": 37851,
+            "repeatedPoints": {},
+            "unrealLOD0": 37851
+          },
+          "FighterBody": {
+            "sameByMaterial": [
+              "Band",
+              "Belly",
+              "Black",
+              "Cell",
+              "Collar",
+              "Edge",
+              "Finish_Anodized",
+              "Finish_Cabin_accents",
+              "Finish_Fairing_pearl",
+              "Finish_Flight_enamel",
+              "Finish_Graphite",
+              "Finish_Instruments",
+              "Finish_Ivory_lamps",
+              "Finish_Seat_fabric",
+              "Finish_Soft_gasket",
+              "Finish_Trim",
+              "Flank",
+              "FlightGlass",
+              "Gutter",
+              "InsetGraphite",
+              "InsetLip",
+              "Keel",
+              "Porcelain",
+              "Pulse",
+              "Wire"
+            ],
+            "fewerByMaterial": {
+              "CutSurface": 80,
+              "Grid": 190,
+              "Seam": 3504
+            },
+            "source": 74075,
+            "repeatedPoints": {
+              "FlightGlass": 160
+            },
+            "unrealLOD0": 73915
+          },
+          "FighterPort": {
+            "sameByMaterial": [
+              "Band",
+              "Cell",
+              "Edge",
+              "Flank",
+              "Gutter",
+              "InsetGraphite",
+              "InsetLight",
+              "InsetLip",
+              "Keel",
+              "Porcelain",
+              "Pulse",
+              "Wire"
+            ],
+            "fewerByMaterial": {
+              "CutSurface": 40,
+              "Grid": 481,
+              "Seam": 2036
+            },
+            "source": 16360,
+            "repeatedPoints": {
+              "InsetGraphite": 12,
+              "InsetLight": 4
+            },
+            "unrealLOD0": 16344
+          },
+          "FighterStarboard": {
+            "sameByMaterial": [
+              "Band",
+              "Cell",
+              "Edge",
+              "Flank",
+              "Gutter",
+              "InsetGraphite",
+              "InsetLight",
+              "InsetLip",
+              "Keel",
+              "Porcelain",
+              "Pulse",
+              "Wire"
+            ],
+            "fewerByMaterial": {
+              "CutSurface": 40,
+              "Grid": 481,
+              "Seam": 2036
+            },
+            "source": 16360,
+            "repeatedPoints": {
+              "InsetGraphite": 12,
+              "InsetLight": 4
+            },
+            "unrealLOD0": 16344
+          },
+          "Cradle": {
+            "sameByMaterial": [
+              "Finish_Armoured_cassettes",
+              "Finish_Burnished_steel",
+              "Finish_Obsidian_ceramic",
+              "Finish_Oxide_enamel",
+              "Finish_Raw_edges",
+              "Finish_Warm_inlay"
+            ],
+            "fewerByMaterial": {},
+            "source": 8908,
+            "repeatedPoints": {},
+            "unrealLOD0": 8908
+          },
+          "Guide": {
+            "sameByMaterial": [
+              "Finish_Obsidian_ceramic",
+              "Finish_Oxide_enamel",
+              "Finish_Warm_inlay"
+            ],
+            "fewerByMaterial": {},
+            "source": 612,
+            "repeatedPoints": {},
+            "unrealLOD0": 612
+          },
+          "Landing": {
+            "sameByMaterial": [
+              "Finish_Armoured_cassettes",
+              "Finish_Burnished_steel",
+              "Finish_Oxide_enamel",
+              "Finish_Raw_edges",
+              "Finish_Shuttle_windows",
+              "Finish_Walkway_grit",
+              "Finish_Warm_inlay",
+              "Finish_Work_lamps"
+            ],
+            "fewerByMaterial": {},
+            "source": 63292,
+            "repeatedPoints": {},
+            "unrealLOD0": 63292
+          },
+          "Ribs": {
+            "sameByMaterial": [
+              "Finish_Armoured_cassettes",
+              "Finish_Burnished_steel",
+              "Finish_Obsidian_ceramic",
+              "Finish_Warm_inlay",
+              "Finish_Work_lamps"
+            ],
+            "fewerByMaterial": {},
+            "source": 6210,
+            "repeatedPoints": {},
+            "unrealLOD0": 6210
+          },
+          "ShopLiner": {
+            "sameByMaterial": [
+              "Finish_Armoured_cassettes",
+              "Finish_Burnished_steel",
+              "Finish_Obsidian_ceramic",
+              "Finish_Oxide_enamel",
+              "Finish_Raw_edges",
+              "Finish_Wall_paint",
+              "Finish_Warm_inlay",
+              "Finish_Work_lamps"
+            ],
+            "fewerByMaterial": {},
+            "source": 68010,
+            "repeatedPoints": {},
+            "unrealLOD0": 68010
+          }
+        }
+      },
+      "formerHullLOD0": 111035,
+      "tests": {
+        "FilmLateb": {
+          "folder": ".runtime/flight39/final/runs/DeltaFilmLateb/first",
+          "result": {
+            "file": ".runtime/flight39/final/runs/DeltaFilmLateb/first/result.json",
+            "sha256": "2984ac790a999eb2de7cec341a1a5774a5f669499c263524b21812f9c60eb152",
+            "exit": 0,
+            "warnings": {
+              "LogAutomationTest": 3
+            },
+            "errors": 0,
+            "dialogs": 0
+          },
+          "log": {
+            "file": ".runtime/flight39/final/runs/DeltaFilmLateb/first/game.log",
+            "sha256": "b29ef42a382a549355ea6e98eb48bc9df278d0c599d1ffaa5cf091ca484a7b9f"
+          },
+          "timing": "Late",
+          "antiAliasing": "1 (ProjectSetting)",
+          "verified": {
+            "file": ".runtime/flight39/final/runs/DeltaFilmLateb/first/verified.json",
+            "sha256": "04d32fa57b99f0d0032a5d3297493a40dacb0f4944c7b41924487b3ca32b242a"
+          },
+          "events": [
+            "Gallery entry | Late 19.000",
+            "Gallery complete | Late | first assembly 0.067 | delivery wall 27.044"
+          ],
+          "graphics": {
+            "visible": [
+              "assembly",
+              "cart",
+              "crossing",
+              "turn",
+              "berth",
+              "pilot",
+              "restored"
+            ],
+            "waited": true,
+            "meshes": 592,
+            "polls": 0,
+            "seconds": 0.0
+          },
+          "realTime": false,
+          "firstAssemblySeconds": 0.067,
+          "orderWallSeconds": 27.044,
+          "images": {
+            "assembly.png": "d98dac491cdb4f918da8ac63ddd273224ed3f384b457896ae01a1fd201dbdd04",
+            "berth.png": "762e7e52bc878bd0b6e116046eda5d523e490972cc8518a1484d8f67b77e5994",
+            "cart.png": "8bec179cce057ef4e2a3eaccb9d446c3992d6f7d870490e89a06f6bb9fb1489f",
+            "crossing.png": "9851c269d30bf72c80e1cc7bd62a98868dcc56146c39dae72dcbd8378fe3ad66",
+            "pilot.png": "22a0d91ca0f4104252d43ab7a8eeed0e0dc91c1ce7c749f4176a0c46500b9d9a",
+            "restored.png": "1bac860ed2031a358221efc7abf2db075b6058508d5fddf2b692148d9ed97b41",
+            "turn.png": "4478f31f6621276855bf9775541ad5ef596217e5290894416a668a897490f855"
+          },
+          "previousSaveMatches": true,
+          "saveSHA256": "a2cad3a6edd740e0d93b6c26065d77a5c04ef7c596be0c2dfb74eac49d9d6d51"
+        },
+        "Earlyc": {
+          "folder": ".runtime/flight39/final/runs/DeltaEarlyc/first",
+          "result": {
+            "file": ".runtime/flight39/final/runs/DeltaEarlyc/first/result.json",
+            "sha256": "9f550524b71eb620aaea6a0f493656b3199ef3beecad5cebbd04f1bd09d43549",
+            "exit": 0,
+            "warnings": {
+              "LogAutomationTest": 3
+            },
+            "errors": 0,
+            "dialogs": 0
+          },
+          "log": {
+            "file": ".runtime/flight39/final/runs/DeltaEarlyc/first/game.log",
+            "sha256": "3956f282af4b0b38be4c9501881e9f728ea98dd84ae3a826b7312f4c83a2d72a"
+          },
+          "timing": "Early",
+          "antiAliasing": "1 (ProjectSetting)",
+          "verified": {
+            "file": ".runtime/flight39/final/runs/DeltaEarlyc/first/verified.json",
+            "sha256": "0e6dd5058bce3007fda3335c45d16e2acb976bc8cb525eb2b7f2a89c77bf89db"
+          },
+          "events": [
+            "Gallery entry | Early 4.000",
+            "Gallery complete | Early | first assembly 0.100 | delivery wall 5.912"
+          ],
+          "graphics": {
+            "visible": [
+              "assembly",
+              "cart",
+              "crossing",
+              "turn",
+              "berth",
+              "pilot",
+              "restored"
+            ],
+            "waited": true,
+            "meshes": 592,
+            "polls": 0,
+            "seconds": 0.0
+          },
+          "realTime": false,
+          "firstAssemblySeconds": 0.1,
+          "orderWallSeconds": 5.912,
+          "images": {
+            "assembly.png": "f1994a29a23b61d1c27a4366f24d334eb29d6f2c86ba2ace1b45851998d2b321",
+            "berth.png": "868f09a632679831d6b25666be38fc10ae03a058cfcb502825fb9ffb13b282a8",
+            "cart.png": "38dd4fc81be07d3ce18f669508746fd3d187d7df1e5cedb4036350fdb16592dd",
+            "crossing.png": "8596518589ad7b8340955000eeda3c8f67f93040b7d4b1d82aff9427f5d0ccd0",
+            "pilot.png": "4583738c4fa5c45da0af52a4376ddb4fe028b0fde4670490e4e92a13233537cf",
+            "restored.png": "fd08643d13f770dc4077e327f9b5de248ebc3175dba179a7816f100602c96ce1",
+            "turn.png": "05a2cd8a156071460e9a32f6148868f76b4515355a582f4f92a9d7f97b52573d"
+          },
+          "previousSaveMatches": true,
+          "saveSHA256": "a2cad3a6edd740e0d93b6c26065d77a5c04ef7c596be0c2dfb74eac49d9d6d51"
+        },
+        "Latec": {
+          "folder": ".runtime/flight39/final/runs/DeltaLatec/first",
+          "result": {
+            "file": ".runtime/flight39/final/runs/DeltaLatec/first/result.json",
+            "sha256": "aeda4499700d6537979d25823f24e8c510a3da948bc73053ee4906bec99eefe3",
+            "exit": 0,
+            "warnings": {
+              "LogAutomationTest": 3
+            },
+            "errors": 0,
+            "dialogs": 0
+          },
+          "log": {
+            "file": ".runtime/flight39/final/runs/DeltaLatec/first/game.log",
+            "sha256": "45ed4b1af7a727b9e06de11d6ca32bfbb8853b1c545ad9bdf08bcc41a84b6b98"
+          },
+          "timing": "Late",
+          "antiAliasing": "1 (ProjectSetting)",
+          "verified": {
+            "file": ".runtime/flight39/final/runs/DeltaLatec/first/verified.json",
+            "sha256": "25396af7ced9b8b0c9c69d84fcabc35faaee99985b165f05eba708eed73eedac"
+          },
+          "events": [
+            "Gallery entry | Late 19.000",
+            "Gallery complete | Late | first assembly 0.133 | delivery wall 5.646"
+          ],
+          "graphics": {
+            "visible": [
+              "assembly",
+              "cart",
+              "crossing",
+              "turn",
+              "berth",
+              "pilot",
+              "restored"
+            ],
+            "waited": true,
+            "meshes": 592,
+            "polls": 0,
+            "seconds": 0.0
+          },
+          "realTime": false,
+          "firstAssemblySeconds": 0.133,
+          "orderWallSeconds": 5.646,
+          "images": {
+            "assembly.png": "8bd13c8657a50f3f761e77129f72ff5a3ebda42bcf5a113bcd260415c8cd73be",
+            "berth.png": "d60411f19f8245ae55db31e01e811485e6c289f5b042711d40adff11a041aa44",
+            "cart.png": "4515f35a648d86294eaa616826d2cabf028a0e36e98539f5a87b3b3208ad8d9e",
+            "crossing.png": "3de8370214a44bc0927cf8a4c5d60126e4350a344e1a22d2d0a67575399136d0",
+            "pilot.png": "cc8414a80dcf74880bfdd457ad5da2942aa6b7cd8501a62229ff68878fdc2afc",
+            "restored.png": "8a1882784f6431e7e549986a1e9a32d5e5328be5581cd39f81eff97354b3c5ad",
+            "turn.png": "92a6527cffb40ce7baf7ba95a0303c08884c1e54a7723799d1d1c8889f6d91bf"
+          },
+          "previousSaveMatches": true,
+          "saveSHA256": "a2cad3a6edd740e0d93b6c26065d77a5c04ef7c596be0c2dfb74eac49d9d6d51"
+        },
+        "Immediatec": {
+          "folder": ".runtime/flight39/final/runs/DeltaImmediatec/first",
+          "result": {
+            "file": ".runtime/flight39/final/runs/DeltaImmediatec/first/result.json",
+            "sha256": "fef01e19596a75ded70838edc5b8c0e3cbc0f5f3c8baef4d293514a1784461de",
+            "exit": 0,
+            "warnings": {
+              "LogAutomationTest": 3
+            },
+            "errors": 0,
+            "dialogs": 0
+          },
+          "log": {
+            "file": ".runtime/flight39/final/runs/DeltaImmediatec/first/game.log",
+            "sha256": "761fc359000590517e1c1d026886256c8520af72446c2d2ce8b35c8262651d4d"
+          },
+          "timing": "Immediate",
+          "antiAliasing": "1 (ProjectSetting)",
+          "verified": {
+            "file": ".runtime/flight39/final/runs/DeltaImmediatec/first/verified.json",
+            "sha256": "1b900a486f6a9e4f0fa361339c9a495179c55ebb27af1faae9493a147f900fe9"
+          },
+          "events": [
+            "Gallery entry | Immediate 19.002",
+            "Gallery complete | Immediate | first assembly 0.023 | delivery wall 26.018"
+          ],
+          "graphics": {
+            "visible": [
+              "assembly",
+              "cart",
+              "crossing",
+              "turn",
+              "berth",
+              "pilot",
+              "restored"
+            ],
+            "waited": false
+          },
+          "realTime": true,
+          "firstAssemblySeconds": 0.023,
+          "orderWallSeconds": 26.018,
+          "images": {
+            "assembly.png": "e09f35d4509a0840012f8fe3123bd392f3fa9293b5730b066c357ec2dce96106",
+            "berth.png": "c39bbae4e75b7ab6967d0b3ff66197a47973b4da29a2f2b15b401db74e94be24",
+            "cart.png": "d715c1c478084f44a71c7c00e3c10de1a62cfd5e74a113b69d66bbc02e8502d2",
+            "crossing.png": "286b46dd29f24b9a9083ace2d4d82250d2e63db9cdd9b963915030f62c609d6a",
+            "pilot.png": "a0dded872d59be613bb875cb8b432708ae882547c254f16ecbc525a9d64c324f",
+            "restored.png": "f074e0bf29c5002938e5322eab3409f318d6c90fe2ac6480510c8d004fa96d06",
+            "turn.png": "62480610217cca87516475117ac102587cd4016370c7ebf9a27bb8cf0215a6ca"
+          },
+          "previousSaveMatches": true,
+          "saveSHA256": "a2cad3a6edd740e0d93b6c26065d77a5c04ef7c596be0c2dfb74eac49d9d6d51"
+        }
+      },
+      "clip": {
+        "file": ".runtime/flight39/final/clips/DeltaLateb/delivery.mp4",
+        "sha256": "1dfd97e66e6fd99f3f2894bef378a0fc46be142a6ac8c7c33a1e1b26ddec16ae",
+        "poster": {
+          "file": ".runtime/flight39/final/runs/DeltaFilmLateb/first/film/take-00565.png",
+          "sha256": "98f39c5f8908013b536f83eed0da9b9d88ced4b4b8d37eef645dd9482861cc02"
+        },
+        "source": {
+          "file": ".runtime/flight39/final/runs/DeltaFilmLateb/first/sequence.json",
+          "sha256": "63ba483c3a80213106be312a1ac7339df797cc4b1f83405009446802a022336c"
+        },
+        "frames": 1477,
+        "marks": {
+          "assembly": 60,
+          "cart": 480,
+          "crossing": 588,
+          "turn": 687,
+          "berth": 1265,
+          "pilot": 1415,
+          "restored": 1475,
+          "assembled": 270,
+          "delivery": 780,
+          "inspect": 1295,
+          "wideAgain": 1416
+        },
+        "stream": {
+          "codec_name": "h264",
+          "width": 1600,
+          "height": 900,
+          "avg_frame_rate": "30/1",
+          "duration": "49.233333",
+          "nb_read_frames": "1477"
+        },
+        "checks": {
+          "decoded": 1477,
+          "minSceneValue": 86.54,
+          "maxSceneValue": 121.02,
+          "largestChanges": [
+            {
+              "frame": 1416,
+              "meanAbsolute": 64.742
+            },
+            {
+              "frame": 1295,
+              "meanAbsolute": 64.732
+            },
+            {
+              "frame": 479,
+              "meanAbsolute": 62.901
+            },
+            {
+              "frame": 570,
+              "meanAbsolute": 49.751
+            },
+            {
+              "frame": 1090,
+              "meanAbsolute": 18.002
+            },
+            {
+              "frame": 1091,
+              "meanAbsolute": 17.843
+            }
+          ]
+        },
+        "encodingProof": {
+          "file": ".runtime/flight39/final/clips/DeltaLateb/clip.json",
+          "sha256": "b392efd3c001ff88836fd5235c6b20a8b6f1d89e7e8063b676f58f8e6f8a2dd9"
+        },
+        "posterFrame": 565
+      },
+      "images": {
+        "before-finish": {
+          "file": ".runtime/flight38/runs/DeltaFilmLateb/first/film/take-00420.png",
+          "sha256": "33248ed63ad143d82d9ac3f0b9cec982b317ff146ffed3309cf40d320b22018a"
+        },
+        "after-finish": {
+          "file": ".runtime/flight39/final/runs/DeltaFilmLateb/first/film/take-00420.png",
+          "sha256": "f730671584f1b69f2dc258f5a292683401d080f70ebabc4ff574776ad033b2a6"
+        },
+        "before-turn": {
+          "file": ".runtime/flight38/runs/DeltaFilmLateb/first/frames/turn.png",
+          "sha256": "154ce024d065e43ee28e45c477a0af9e7b53b44a10966592dae70c8a6e5c9b7c"
+        },
+        "after-turn": {
+          "file": ".runtime/flight39/final/runs/DeltaFilmLateb/first/frames/turn.png",
+          "sha256": "4478f31f6621276855bf9775541ad5ef596217e5290894416a668a897490f855"
+        },
+        "before-pilot": {
+          "file": ".runtime/flight38/runs/DeltaFilmLateb/first/frames/pilot.png",
+          "sha256": "eda8449bb2c5c49a4dc1a2232fede4523bf76208a675cae9c57c3979a1d955f6"
+        },
+        "after-pilot": {
+          "file": ".runtime/flight39/final/runs/DeltaFilmLateb/first/frames/pilot.png",
+          "sha256": "22a0d91ca0f4104252d43ab7a8eeed0e0dc91c1ce7c749f4176a0c46500b9d9a"
+        },
+        "assembly": {
+          "file": ".runtime/flight39/final/runs/DeltaFilmLateb/first/frames/assembly.png",
+          "sha256": "d98dac491cdb4f918da8ac63ddd273224ed3f384b457896ae01a1fd201dbdd04"
+        },
+        "pieces": {
+          "file": ".runtime/flight39/final/runs/DeltaFilmLateb/first/film/take-00269.png",
+          "sha256": "24e2b6ab0d97dc44ac9d300bc2898b90111f7c23ec015316ea01616d5b7d33ff"
+        },
+        "whole": {
+          "file": ".runtime/flight39/final/runs/DeltaFilmLateb/first/film/take-00270.png",
+          "sha256": "040269a1e5c6bee6fa1b10ca0656ab0c85932dc98b95796b3f56b5369361a485"
+        },
+        "docked": {
+          "file": ".runtime/flight39/final/runs/DeltaFilmLateb/first/frames/berth.png",
+          "sha256": "762e7e52bc878bd0b6e116046eda5d523e490972cc8518a1484d8f67b77e5994"
+        },
+        "first-turn": {
+          "file": ".runtime/flight39/runs/DeltaFilmLateb/first/frames/turn.png",
+          "sha256": "a4cbf0154adab277f85609a12c64df82bbb9f53a562cdd6ef1d8d3de1a2027ac"
+        }
+      },
+      "measurements": {
+        "earlier": {
+          "panel": {
+            "region": [
+              1112,
+              395,
+              1211,
+              427
+            ],
+            "columns": 99,
+            "contrastMedian": 37.0,
+            "contrastUnder10": 17,
+            "meanAdjacentChange": 13.32
+          },
+          "glass": {
+            "region": [
+              390,
+              396,
+              431,
+              466
+            ],
+            "adjacentPairs": 2800,
+            "changesAtLeast10": 70,
+            "p99Change": 16.0
+          },
+          "glassClearPatch": {
+            "region": [
+              890,
+              322,
+              1137,
+              355
+            ],
+            "verticalPairs": 7904,
+            "changesAtLeast3": 1178
+          }
+        },
+        "first": {
+          "panel": {
+            "region": [
+              1112,
+              395,
+              1211,
+              427
+            ],
+            "columns": 99,
+            "contrastMedian": 37.0,
+            "contrastUnder10": 16,
+            "meanAdjacentChange": 13.33
+          },
+          "glass": {
+            "region": [
+              390,
+              396,
+              431,
+              466
+            ],
+            "adjacentPairs": 2800,
+            "changesAtLeast10": 69,
+            "p99Change": 16.0
+          },
+          "glassClearPatch": {
+            "region": [
+              890,
+              322,
+              1137,
+              355
+            ],
+            "verticalPairs": 7904,
+            "changesAtLeast3": 0
+          }
+        },
+        "revised": {
+          "panel": {
+            "region": [
+              1112,
+              395,
+              1211,
+              427
+            ],
+            "columns": 99,
+            "contrastMedian": 59.0,
+            "contrastUnder10": 0,
+            "meanAdjacentChange": 1.41
+          },
+          "glass": {
+            "region": [
+              390,
+              396,
+              431,
+              466
+            ],
+            "adjacentPairs": 2800,
+            "changesAtLeast10": 89,
+            "p99Change": 17.0
+          },
+          "glassClearPatch": {
+            "region": [
+              890,
+              322,
+              1137,
+              355
+            ],
+            "verticalPairs": 7904,
+            "changesAtLeast3": 0
+          }
+        }
+      },
+      "switchRegion": {
+        "266": 3.0059,
+        "267": 2.9895,
+        "268": 2.9937,
+        "269": 2.9659,
+        "270": 3.0178,
+        "271": 3.0506,
+        "272": 3.1142,
+        "273": 3.1343,
+        "274": 3.2327,
+        "275": 3.3357
+      },
+      "firstPass": {
+        "result": {
+          "file": ".runtime/flight39/runs/DeltaFilmLateb/first/result.json",
+          "sha256": "240c8fbc6538d33875d0107b6e07d6b64e9c0da5e988ff6b3492a0b6e92aec42",
+          "exit": 0,
+          "warnings": {
+            "LogAutomationTest": 3
+          },
+          "errors": 0,
+          "dialogs": 0
+        },
+        "frames": 1477,
+        "sequence": {
+          "file": ".runtime/flight39/runs/DeltaFilmLateb/first/sequence.json",
+          "sha256": "63ba483c3a80213106be312a1ac7339df797cc4b1f83405009446802a022336c"
+        },
+        "gallery": {
+          "file": ".runtime/flight39/runs/DeltaFilmLateb/first/verified.json",
+          "sha256": "453efe04f32f907527a7a4e12310332450b584f9e0e51a240d606f201c13df91"
+        }
+      }
+    },
+    "Glacier": {
+      "kit": {
+        "kit": "Assets/ShipConcepts/fighter-finish-r39/coat3/GlacierCrew.glb",
+        "sha256": "fa9b79c7c53ddcae0936c89054f000851e27806f5ce8394db67b10ef85904ee5",
+        "sources": {
+          "Assets/ShipConcepts/fighter-surface-r37/glacier-tongue/contour/study.blend": "31aa24fd08c3915bed9e01e3788b8758b978b67e5c20a8e3fbe07e5b50d493a1",
+          "Assets/ShipConcepts/crew-runtime-r28/kit03/GlacierCrew.glb": "70cf9b4c75233756e28f80c4d1e1c2a1007ffc8d0e264f5810ec9a2de1270216",
+          "scripts/ship-art-review/fighter_surface_kit.py": "118087d8f647398d79699cf06cc84b44c193e914d1eac10b93be0b0422f8e642",
+          "scripts/ship-art-review/fighter_studio_fit.py": "28499c677bcef197d8d577a3ec3a17fcdb0abd20937097fa65e1377384cfcfcd",
+          "scripts/ship-art-review/fighter_surface_finish.py": "13947cb9be749eae8e85b1df4e6d580a07ededc5c50498daf231459b861a94ed"
+        },
+        "textures": [
+          {
+            "name": "GlacierPanelMask",
+            "size": [
+              4096,
+              2048
+            ],
+            "sha256": "436d603746f9da9bf63f02866fe4264417e4eae45dd37f486f399d20678e7078"
+          }
+        ],
+        "maskByMaterial": {
+          "Porcelain": 0,
+          "Band": 0,
+          "Wire": 0,
+          "Edge": 0,
+          "Flank": 0
+        },
+        "meshes": {
+          "FighterHull": {
+            "sameByMaterial": [
+              "Band",
+              "Belly",
+              "Black",
+              "Collar",
+              "Edge",
+              "Finish_Anodized",
+              "Finish_Cabin_accents",
+              "Finish_Fairing_pearl",
+              "Finish_Flight_enamel",
+              "Finish_Graphite",
+              "Finish_Instruments",
+              "Finish_Ivory_lamps",
+              "Finish_Seat_fabric",
+              "Finish_Soft_gasket",
+              "Finish_Trim",
+              "Flank",
+              "FlightGlass",
+              "Gutter",
+              "InsetGraphite",
+              "InsetLight",
+              "InsetLip",
+              "Keel",
+              "Porcelain",
+              "Pulse",
+              "Wire"
+            ],
+            "fewerByMaterial": {
+              "Seam": 5352
+            },
+            "source": 65994,
+            "repeatedPoints": {
+              "FlightGlass": 160,
+              "InsetGraphite": 24,
+              "InsetLight": 8
+            },
+            "unrealLOD0": 65802
+          },
+          "Pilot": {
+            "sameByMaterial": [
+              "Finish_Anodized",
+              "Finish_Cabin_accents",
+              "Finish_Flight_enamel",
+              "Finish_Flight_ivory",
+              "Finish_Flight_mirrored_visor",
+              "Finish_Flight_woven_panels",
+              "Finish_Graphite",
+              "Finish_Seat_fabric",
+              "Finish_Shaped_metal",
+              "Finish_Soft_gasket",
+              "Finish_Trim"
+            ],
+            "fewerByMaterial": {},
+            "source": 37851,
+            "repeatedPoints": {},
+            "unrealLOD0": 37851
+          },
+          "FighterBody": {
+            "sameByMaterial": [
+              "Band",
+              "Belly",
+              "Black",
+              "Collar",
+              "Edge",
+              "Finish_Anodized",
+              "Finish_Cabin_accents",
+              "Finish_Fairing_pearl",
+              "Finish_Flight_enamel",
+              "Finish_Graphite",
+              "Finish_Instruments",
+              "Finish_Ivory_lamps",
+              "Finish_Seat_fabric",
+              "Finish_Soft_gasket",
+              "Finish_Trim",
+              "Flank",
+              "FlightGlass",
+              "Gutter",
+              "InsetGraphite",
+              "InsetLip",
+              "Keel",
+              "Porcelain",
+              "Pulse",
+              "Wire"
+            ],
+            "fewerByMaterial": {
+              "CutSurface": 8,
+              "Seam": 4008
+            },
+            "source": 49726,
+            "repeatedPoints": {
+              "FlightGlass": 160
+            },
+            "unrealLOD0": 49566
+          },
+          "FighterPort": {
+            "sameByMaterial": [
+              "Band",
+              "Belly",
+              "Edge",
+              "Flank",
+              "Gutter",
+              "InsetGraphite",
+              "InsetLight",
+              "InsetLip",
+              "Keel",
+              "Porcelain",
+              "Wire"
+            ],
+            "fewerByMaterial": {
+              "CutSurface": 4,
+              "Seam": 684
+            },
+            "source": 8962,
+            "repeatedPoints": {
+              "InsetGraphite": 12,
+              "InsetLight": 4
+            },
+            "unrealLOD0": 8946
+          },
+          "FighterStarboard": {
+            "sameByMaterial": [
+              "Band",
+              "Belly",
+              "Edge",
+              "Flank",
+              "Gutter",
+              "InsetGraphite",
+              "InsetLight",
+              "InsetLip",
+              "Keel",
+              "Porcelain",
+              "Wire"
+            ],
+            "fewerByMaterial": {
+              "CutSurface": 4,
+              "Seam": 684
+            },
+            "source": 8962,
+            "repeatedPoints": {
+              "InsetGraphite": 12,
+              "InsetLight": 4
+            },
+            "unrealLOD0": 8946
+          },
+          "Cradle": {
+            "sameByMaterial": [
+              "Finish_Armoured_cassettes",
+              "Finish_Burnished_steel",
+              "Finish_Cold_inlay",
+              "Finish_Fired_ivory",
+              "Finish_Marine_enamel",
+              "Finish_Obsidian_ceramic",
+              "Finish_Raw_edges"
+            ],
+            "fewerByMaterial": {},
+            "source": 11404,
+            "repeatedPoints": {},
+            "unrealLOD0": 11404
+          },
+          "Guide": {
+            "sameByMaterial": [
+              "Finish_Cold_inlay",
+              "Finish_Marine_enamel",
+              "Finish_Obsidian_ceramic"
+            ],
+            "fewerByMaterial": {},
+            "source": 612,
+            "repeatedPoints": {},
+            "unrealLOD0": 612
+          },
+          "Landing": {
+            "sameByMaterial": [
+              "Finish_Armoured_cassettes",
+              "Finish_Burnished_steel",
+              "Finish_Cold_inlay",
+              "Finish_Marine_enamel",
+              "Finish_Raw_edges",
+              "Finish_Shuttle_windows",
+              "Finish_Walkway_grit",
+              "Finish_Work_lamps"
+            ],
+            "fewerByMaterial": {},
+            "source": 63292,
+            "repeatedPoints": {},
+            "unrealLOD0": 63292
+          },
+          "Ribs": {
+            "sameByMaterial": [
+              "Finish_Burnished_steel",
+              "Finish_Cold_inlay",
+              "Finish_Fired_ivory",
+              "Finish_Obsidian_ceramic",
+              "Finish_Work_lamps"
+            ],
+            "fewerByMaterial": {},
+            "source": 8880,
+            "repeatedPoints": {},
+            "unrealLOD0": 8880
+          },
+          "ShopLiner": {
+            "sameByMaterial": [
+              "Finish_Armoured_cassettes",
+              "Finish_Burnished_steel",
+              "Finish_Cold_inlay",
+              "Finish_Fired_ivory",
+              "Finish_Marine_enamel",
+              "Finish_Obsidian_ceramic",
+              "Finish_Raw_edges",
+              "Finish_Wall_paint",
+              "Finish_Work_lamps"
+            ],
+            "fewerByMaterial": {},
+            "source": 82626,
+            "repeatedPoints": {},
+            "unrealLOD0": 82626
+          }
+        }
+      },
+      "formerHullLOD0": 71154,
+      "tests": {
+        "FilmLateb": {
+          "folder": ".runtime/flight39/final/runs/GlacierFilmLateb/first",
+          "result": {
+            "file": ".runtime/flight39/final/runs/GlacierFilmLateb/first/result.json",
+            "sha256": "f7a379ea7c11ebc4e485018a72d571f777899567a85ccefc6bddb2014fc01b12",
+            "exit": 0,
+            "warnings": {
+              "LogAutomationTest": 3
+            },
+            "errors": 0,
+            "dialogs": 0
+          },
+          "log": {
+            "file": ".runtime/flight39/final/runs/GlacierFilmLateb/first/game.log",
+            "sha256": "17181c67efd14c2ce8ea407aeb4f4eb02676f80b008a8867d0df0adde964be8d"
+          },
+          "timing": "Late",
+          "antiAliasing": "1 (ProjectSetting)",
+          "verified": {
+            "file": ".runtime/flight39/final/runs/GlacierFilmLateb/first/verified.json",
+            "sha256": "10c636a8b0cd84e90228f82eeafe9eb8e0283e0ffb4fc44daf694ca12178498b"
+          },
+          "events": [
+            "Gallery entry | Late 19.000",
+            "Gallery complete | Late | first assembly 0.067 | delivery wall 20.567"
+          ],
+          "graphics": {
+            "visible": [
+              "assembly",
+              "cart",
+              "crossing",
+              "turn",
+              "berth",
+              "pilot",
+              "restored"
+            ],
+            "waited": true,
+            "meshes": 592,
+            "polls": 0,
+            "seconds": 0.0
+          },
+          "realTime": false,
+          "firstAssemblySeconds": 0.067,
+          "orderWallSeconds": 20.567,
+          "images": {
+            "assembly.png": "08e0c6e436a1a95245a7e4edd49edbc521c153d5b211cc547b0d1c8dce6229ed",
+            "berth.png": "f9de3297d7db3410ddc92ca92b5b2b0755266abab74ae9a4ffbcd837d2d60f5f",
+            "cart.png": "470cc78a42b28e65ccbb0e19bb31d1568f90d76965aa803353fe878c0bfaa57d",
+            "crossing.png": "bc575b3020d3e9f2fe92fe7baa65039b26b96124fd9b7c1c6211003c2f8ab4d8",
+            "pilot.png": "f4eabafbffdea858a0b72a33f2471507d202c3fd09d169908207cc46b32fc0cd",
+            "restored.png": "72c69189ef3adc7c61e16277781fe701367f929ee48518196df99f591fba2fb8",
+            "turn.png": "caa56c1f1c98e045b7a6af4c912d675ed05ef22f22ac66c6ae10d19094228ccc"
+          },
+          "previousSaveMatches": true,
+          "saveSHA256": "69dc90ce90453b8628edaa464cae9feb87d93f92674bcaa0dd35464d86292701"
+        },
+        "Earlyc": {
+          "folder": ".runtime/flight39/final/runs/GlacierEarlyc/first",
+          "result": {
+            "file": ".runtime/flight39/final/runs/GlacierEarlyc/first/result.json",
+            "sha256": "278c5ad41cda612e2bfd92f5e5ef1479b3d95b97f21a52a90917e503c4e0574f",
+            "exit": 0,
+            "warnings": {
+              "LogAutomationTest": 3
+            },
+            "errors": 0,
+            "dialogs": 0
+          },
+          "log": {
+            "file": ".runtime/flight39/final/runs/GlacierEarlyc/first/game.log",
+            "sha256": "1501cac0114bd73c0d853764113a80ef8159f7b97f20a0bddffd030b6c93f16c"
+          },
+          "timing": "Early",
+          "antiAliasing": "1 (ProjectSetting)",
+          "verified": {
+            "file": ".runtime/flight39/final/runs/GlacierEarlyc/first/verified.json",
+            "sha256": "c20f214369594cbbbebff175446bb8c53d573d67b27968afba25af46dedc82d6"
+          },
+          "events": [
+            "Gallery entry | Early 4.000",
+            "Gallery complete | Early | first assembly 0.100 | delivery wall 5.765"
+          ],
+          "graphics": {
+            "visible": [
+              "assembly",
+              "cart",
+              "crossing",
+              "turn",
+              "berth",
+              "pilot",
+              "restored"
+            ],
+            "waited": true,
+            "meshes": 592,
+            "polls": 0,
+            "seconds": 0.0
+          },
+          "realTime": false,
+          "firstAssemblySeconds": 0.1,
+          "orderWallSeconds": 5.765,
+          "images": {
+            "assembly.png": "5bc0de6f3d1377d7c3a218c53c245fd48d7f445d6889483b85694d15217013ed",
+            "berth.png": "7c47b651cb608bccbc05546a6a4bedddf3c5b496fe44bfe58ae00593a4aa5c30",
+            "cart.png": "05813c0fbd5aa603679fb21f575fde35507820a26f9da3b3287bbc79aeb287ff",
+            "crossing.png": "453c80fdd572f5672145c689fc6dde94be171c56eeeecd6a5a927e033cf857ab",
+            "pilot.png": "20de9342d99830e7457fd57768a6c6dd8586a0a69ed4fa72747e0adfd96435e4",
+            "restored.png": "de469cbf27bd582932dfd63e2e4b76629761ce275c2412b5bfb4ef43571b36e4",
+            "turn.png": "dbb6812d2a819224c810e03ca7f6757d0e5a5decdac182dd5bf568bf864fab80"
+          },
+          "previousSaveMatches": true,
+          "saveSHA256": "69dc90ce90453b8628edaa464cae9feb87d93f92674bcaa0dd35464d86292701"
+        },
+        "Latec": {
+          "folder": ".runtime/flight39/final/runs/GlacierLatec/first",
+          "result": {
+            "file": ".runtime/flight39/final/runs/GlacierLatec/first/result.json",
+            "sha256": "2befe3aba748ff030e6eb1c8a6df08e1d9a73521705c43532527c8992d787df1",
+            "exit": 0,
+            "warnings": {
+              "LogAutomationTest": 3
+            },
+            "errors": 0,
+            "dialogs": 0
+          },
+          "log": {
+            "file": ".runtime/flight39/final/runs/GlacierLatec/first/game.log",
+            "sha256": "bd0a7ef44b44dd398c0435fe4673c941a6200a7dbe775a0547dc0cf62d1e4447"
+          },
+          "timing": "Late",
+          "antiAliasing": "1 (ProjectSetting)",
+          "verified": {
+            "file": ".runtime/flight39/final/runs/GlacierLatec/first/verified.json",
+            "sha256": "0771eadd5c51dd5a819715db2c56761c0b94895bccc4b450d5adf32169acfc3e"
+          },
+          "events": [
+            "Gallery entry | Late 19.000",
+            "Gallery complete | Late | first assembly 0.133 | delivery wall 5.481"
+          ],
+          "graphics": {
+            "visible": [
+              "assembly",
+              "cart",
+              "crossing",
+              "turn",
+              "berth",
+              "pilot",
+              "restored"
+            ],
+            "waited": true,
+            "meshes": 592,
+            "polls": 0,
+            "seconds": 0.0
+          },
+          "realTime": false,
+          "firstAssemblySeconds": 0.133,
+          "orderWallSeconds": 5.481,
+          "images": {
+            "assembly.png": "5a79059fe8e574968e25f5fda9cd80fcf0872bb159be4179bfe93de440c63f15",
+            "berth.png": "2bc1e0cb55a5c9decb622e956a8614861e1d313f592c2fe0d55884d716b47411",
+            "cart.png": "5adddfc81281e629634759f156f7d55f039067bd73b517bc2fa0b9d044cec474",
+            "crossing.png": "8f98b4534e68b2fca35767960a563a95974af0ae841e683ce2fb30c726ba1c35",
+            "pilot.png": "0f5c070498d46ae330502e51cb6bee72884363a2efd124222d31a072f296ebf8",
+            "restored.png": "26a76df8ac52280a0bc51f16ef65fbe49b2c974f55dad7a658b7131f395ecab2",
+            "turn.png": "6786bacd912aee946190f0784d14fcd282f468ed608979dbf4f7c442c3ce13ef"
+          },
+          "previousSaveMatches": true,
+          "saveSHA256": "69dc90ce90453b8628edaa464cae9feb87d93f92674bcaa0dd35464d86292701"
+        },
+        "Immediatec": {
+          "folder": ".runtime/flight39/final/runs/GlacierImmediatec/first",
+          "result": {
+            "file": ".runtime/flight39/final/runs/GlacierImmediatec/first/result.json",
+            "sha256": "ba0943372305d14b13436d33bf9a6efdb7bd21a552a730a5ced600ba6a20850d",
+            "exit": 0,
+            "warnings": {
+              "LogAutomationTest": 3
+            },
+            "errors": 0,
+            "dialogs": 0
+          },
+          "log": {
+            "file": ".runtime/flight39/final/runs/GlacierImmediatec/first/game.log",
+            "sha256": "84a5e46c722a49479217b410b2bd95b643ed25130331e3f15f470a7f42d99832"
+          },
+          "timing": "Immediate",
+          "antiAliasing": "1 (ProjectSetting)",
+          "verified": {
+            "file": ".runtime/flight39/final/runs/GlacierImmediatec/first/verified.json",
+            "sha256": "ca503e24cf2ba4d0e6dd8b9765a8a86da743645b69be6f3683be89ab138c7156"
+          },
+          "events": [
+            "Gallery entry | Immediate 19.001",
+            "Gallery complete | Immediate | first assembly 0.009 | delivery wall 26.005"
+          ],
+          "graphics": {
+            "visible": [
+              "assembly",
+              "cart",
+              "crossing",
+              "turn",
+              "berth",
+              "pilot",
+              "restored"
+            ],
+            "waited": false
+          },
+          "realTime": true,
+          "firstAssemblySeconds": 0.009,
+          "orderWallSeconds": 26.005,
+          "images": {
+            "assembly.png": "f497f2845847bc2db2050e6a8e7cf02516a437d394d72fa6eeedd591208d9a16",
+            "berth.png": "296de258d825a4a2a25d7b0ec488f02ec0c897f5d6bcc77c559b0ffd7cb4a623",
+            "cart.png": "a8176741c56546834ba9440df68e0d721dbbd92aeb096bf316eb54e61ce00bdd",
+            "crossing.png": "08711977472d70627ea4531d9d76d19b09ce2e11e8992825ecdd4f6395916ed6",
+            "pilot.png": "b9cc6ee2b7ede8292b1111978550574e6ba1e5bee61af0cc1b13cdf7fe9c60ca",
+            "restored.png": "ecd00b8051a3482b8ec893a3726cb82079a17e99c0f95b0ad76b9f7652fd0a08",
+            "turn.png": "2372d9c82802bd229f1e5e1c1324b6100190485c00ee66533300f6f226cfb1a1"
+          },
+          "previousSaveMatches": true,
+          "saveSHA256": "69dc90ce90453b8628edaa464cae9feb87d93f92674bcaa0dd35464d86292701"
+        }
+      },
+      "clip": {
+        "file": ".runtime/flight39/final/clips/GlacierLateb/delivery.mp4",
+        "sha256": "0063868b6d83fbc0f7e9855cbe14a4c558fda664a25352db71f3008be932ec4a",
+        "poster": {
+          "file": ".runtime/flight39/final/runs/GlacierFilmLateb/first/film/take-00565.png",
+          "sha256": "6a0dd6e3fffbc22a2279f0a4173a63e79c65140cdbaa95bbb9f5be31ad5fab10"
+        },
+        "source": {
+          "file": ".runtime/flight39/final/runs/GlacierFilmLateb/first/sequence.json",
+          "sha256": "63ba483c3a80213106be312a1ac7339df797cc4b1f83405009446802a022336c"
+        },
+        "frames": 1477,
+        "marks": {
+          "assembly": 60,
+          "cart": 480,
+          "crossing": 588,
+          "turn": 687,
+          "berth": 1265,
+          "pilot": 1415,
+          "restored": 1475,
+          "assembled": 270,
+          "delivery": 780,
+          "inspect": 1295,
+          "wideAgain": 1416
+        },
+        "stream": {
+          "codec_name": "h264",
+          "width": 1600,
+          "height": 900,
+          "avg_frame_rate": "30/1",
+          "duration": "49.233333",
+          "nb_read_frames": "1477"
+        },
+        "checks": {
+          "decoded": 1477,
+          "minSceneValue": 91.83,
+          "maxSceneValue": 127.4,
+          "largestChanges": [
+            {
+              "frame": 1416,
+              "meanAbsolute": 60.697
+            },
+            {
+              "frame": 1295,
+              "meanAbsolute": 60.669
+            },
+            {
+              "frame": 479,
+              "meanAbsolute": 59.374
+            },
+            {
+              "frame": 570,
+              "meanAbsolute": 50.542
+            },
+            {
+              "frame": 1090,
+              "meanAbsolute": 18.295
+            },
+            {
+              "frame": 1091,
+              "meanAbsolute": 18.154
+            }
+          ]
+        },
+        "encodingProof": {
+          "file": ".runtime/flight39/final/clips/GlacierLateb/clip.json",
+          "sha256": "918587cfe6be8fa4a81df14ce866bf7a03e1029b3ea1600ef5e3be461d133e2c"
+        },
+        "posterFrame": 565
+      },
+      "images": {
+        "before-finish": {
+          "file": ".runtime/flight38/runs/GlacierFilmLateb/first/film/take-00420.png",
+          "sha256": "08833c0737339f2df9ca48fdc54e34bff6289cd0f469266d009f2e97d857ce2c"
+        },
+        "after-finish": {
+          "file": ".runtime/flight39/final/runs/GlacierFilmLateb/first/film/take-00420.png",
+          "sha256": "911aee2e5df16bba9b713f7ae3848c8924c54ffdec0e7143f1fe715b8672e9b6"
+        },
+        "before-turn": {
+          "file": ".runtime/flight38/runs/GlacierFilmLateb/first/frames/turn.png",
+          "sha256": "fcdd42c119c6cc72fc4a936c2c0af335fab09d8a7d33b398211898a5840167a0"
+        },
+        "after-turn": {
+          "file": ".runtime/flight39/final/runs/GlacierFilmLateb/first/frames/turn.png",
+          "sha256": "caa56c1f1c98e045b7a6af4c912d675ed05ef22f22ac66c6ae10d19094228ccc"
+        },
+        "before-pilot": {
+          "file": ".runtime/flight38/runs/GlacierFilmLateb/first/frames/pilot.png",
+          "sha256": "fc638dcf503cf0709c50b8bee89a95b665164985aab7de2253e1c7917f73b575"
+        },
+        "after-pilot": {
+          "file": ".runtime/flight39/final/runs/GlacierFilmLateb/first/frames/pilot.png",
+          "sha256": "f4eabafbffdea858a0b72a33f2471507d202c3fd09d169908207cc46b32fc0cd"
+        },
+        "assembly": {
+          "file": ".runtime/flight39/final/runs/GlacierFilmLateb/first/frames/assembly.png",
+          "sha256": "08e0c6e436a1a95245a7e4edd49edbc521c153d5b211cc547b0d1c8dce6229ed"
+        },
+        "pieces": {
+          "file": ".runtime/flight39/final/runs/GlacierFilmLateb/first/film/take-00269.png",
+          "sha256": "65281bff08b996e4344314ec285a1964947fdc767c40a9b7d959fb88c22973ef"
+        },
+        "whole": {
+          "file": ".runtime/flight39/final/runs/GlacierFilmLateb/first/film/take-00270.png",
+          "sha256": "edf3744a3c4452a942b653f4edffa8136b0a450ba3967daaabeb1d91a449d2ef"
+        },
+        "docked": {
+          "file": ".runtime/flight39/final/runs/GlacierFilmLateb/first/frames/berth.png",
+          "sha256": "f9de3297d7db3410ddc92ca92b5b2b0755266abab74ae9a4ffbcd837d2d60f5f"
+        }
+      },
+      "measurements": {
+        "earlier": {
+          "panel": {
+            "region": [
+              990,
+              374,
+              1053,
+              404
+            ],
+            "columns": 63,
+            "contrastMedian": 34.5,
+            "contrastUnder10": 10,
+            "meanAdjacentChange": 24.14
+          },
+          "glass": {
+            "region": [
+              535,
+              395,
+              670,
+              459
+            ],
+            "adjacentPairs": 8576,
+            "changesAtLeast10": 0,
+            "p99Change": 1.0
+          },
+          "glassClearPatch": {
+            "region": [
+              535,
+              395,
+              670,
+              459
+            ],
+            "verticalPairs": 8505,
+            "changesAtLeast3": 0
+          }
+        },
+        "first": {
+          "panel": {
+            "region": [
+              990,
+              374,
+              1053,
+              404
+            ],
+            "columns": 63,
+            "contrastMedian": 44.5,
+            "contrastUnder10": 0,
+            "meanAdjacentChange": 2.4
+          },
+          "glass": {
+            "region": [
+              535,
+              395,
+              670,
+              459
+            ],
+            "adjacentPairs": 8576,
+            "changesAtLeast10": 0,
+            "p99Change": 1.0
+          },
+          "glassClearPatch": {
+            "region": [
+              535,
+              395,
+              670,
+              459
+            ],
+            "verticalPairs": 8505,
+            "changesAtLeast3": 0
+          }
+        },
+        "revised": {
+          "panel": {
+            "region": [
+              990,
+              374,
+              1053,
+              404
+            ],
+            "columns": 63,
+            "contrastMedian": 44.5,
+            "contrastUnder10": 0,
+            "meanAdjacentChange": 2.4
+          },
+          "glass": {
+            "region": [
+              535,
+              395,
+              670,
+              459
+            ],
+            "adjacentPairs": 8576,
+            "changesAtLeast10": 0,
+            "p99Change": 1.0
+          },
+          "glassClearPatch": {
+            "region": [
+              535,
+              395,
+              670,
+              459
+            ],
+            "verticalPairs": 8505,
+            "changesAtLeast3": 0
+          }
+        }
+      },
+      "switchRegion": {
+        "266": 3.0108,
+        "267": 3.1052,
+        "268": 3.1519,
+        "269": 3.1785,
+        "270": 3.1833,
+        "271": 3.1825,
+        "272": 3.2401,
+        "273": 3.197,
+        "274": 3.1145,
+        "275": 2.9742
+      },
+      "firstPass": {
+        "result": {
+          "file": ".runtime/flight39/runs/GlacierFilmLateb/first/result.json",
+          "sha256": "be5a299fa23d1a2b8b75b6bc2a16ea8547bcdd5352da26dd654044bce2971e79",
+          "exit": 0,
+          "warnings": {
+            "LogAutomationTest": 3
+          },
+          "errors": 0,
+          "dialogs": 0
+        },
+        "frames": 1477,
+        "sequence": {
+          "file": ".runtime/flight39/runs/GlacierFilmLateb/first/sequence.json",
+          "sha256": "63ba483c3a80213106be312a1ac7339df797cc4b1f83405009446802a022336c"
+        },
+        "gallery": {
+          "file": ".runtime/flight39/runs/GlacierFilmLateb/first/verified.json",
+          "sha256": "6896d01acb9a9c0ecde68e1a18cb38f615c7a472e580d7016e4ede615f617eba"
+        }
+      }
+    }
+  }
+}

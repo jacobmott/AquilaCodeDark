@@ -13,6 +13,1791 @@ spec.loader.exec_module(page)
 decide = page.decide
 
 
+def visual_review(out):
+    root = HERE.parents[1]
+    load = lambda path: json.loads((root / path).read_bytes())
+    review = load("Docs/Testing/native-fighter-visual-review.json")
+    records = review["evidence"]
+    art = load(review["artManifest"])["ships"]
+    trial = {c["side"]: c for c in load(records["pairedBursts"])["carriers"]}
+    walk = load(records["crewWalk"])["capture"]
+    core = load(records["coreRooms"])["takes"]
+    sides = ("Delta", "Glacier")
+
+    def local(name, source=None):
+        # Older rounds already copied the berth, delivery and walk media.
+        if source and (root / source).is_file():
+            return page.copy_media(root / source, out, name=name)
+        return "media/" + name if (out / "media" / name).is_file() else None
+
+    def show(src, number, caption, poster=None):
+        if not src:
+            return f"<p>{html.escape(caption)} Local view unavailable.</p>"
+        figure = page.figure(src, f"19.{number}", caption)
+        return figure.replace("<video ", f'<video poster="{poster}" ') if poster else figure
+
+    def pair(number, source, delta, glacier):
+        return page.grid(*(show(source(ship), number+i, caption)
+                           for i, (ship, caption) in enumerate(zip(sides, (delta, glacier)))))
+
+    def reference(ship, key):
+        spec = art[review["craft"][ship]["key"]]
+        return local(f"r19-{ship}-{key}.png", spec[key]["path"])
+
+    def flight(ship, key):
+        return local(f"r19-{ship}-{key}.png", Path(trial[ship]["reopen"]) / "frames" / (key + ".png"))
+
+    def route(ship, key):
+        return local(f"r19-{ship}-{key}.png", walk[ship]["stills"][key]["file"])
+
+    def plot():
+        # The browser compares the two existing hulls without textures at the same scale.
+        js = local("r19-plans.js", HERE / "fighter-plans.js")
+        charts = []
+        for ship, spec in review["craft"].items():
+            entry = art[spec["key"]]
+            model = local(f"r19-{ship}.glb", entry["studio"]["fitted"]["path"])
+            if not model or not js:
+                return "<p>Local plans unavailable. Measurements below.</p>"
+            charts.append(f'''<div><strong>{entry["name"]}</strong>
+                <canvas width="960" height="880" data-model="{model}" data-flash="{json.dumps(spec["centers"])}"
+                aria-label="{entry["name"]} outline, nose right" style="width:100%;display:block;border-radius:9px;margin:.5em 0"></canvas>
+                {spec["length"]} m long · {spec["span"]:.1f} m wide</div>''')
+        return f'''<div id="r19-plans" style="display:grid;gap:.65rem">
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem">{"".join(charts)}</div>
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:.6rem">
+          <label style="display:flex;align-items:center;gap:.6rem;flex:1">Top
+          <input type="range" min="0" max="90" value="0" step="1" disabled aria-label="Tilt both fighters"
+          style="flex:1;min-width:80px;accent-color:#58a8d9"> Side</label>
+          <span role="status">Loading</span>
+          <label><input type="checkbox" checked disabled style="accent-color:#ffad49"> Show flash centers</label></div>
+          <small>Same scale. Each square spans 5 m. Orange dots show both alternating positions together, regardless of viewing angle.</small>
+          </div><script src="{js}" defer></script>'''
+
+    result = decide.recap(
+        "I’d keep both outlines. Delta spreads wide and Glacier comes to a point. "
+        "Both flash in empty space. Give each flash a visible home on the hull. "
+        "Carry the same shapes into the rooms so you know which ship you’re on before reading a sign.",
+        [
+            ("Delta Tree", "Keep the broad wings and bring back the amber edges around the dark panels."),
+            ("Glacier Tongue", "Keep the long nose and open gaps beside the cockpit."),
+            ("Flashes", "All four flash centers sit outside the models."),
+            ("Hangars", "Give the empty stretches between the shuttle and ramp a purpose."),
+            ("Shops", "Show what holds each wing while the crew watches it join the body."),
+        ],
+        dict(did="Compared the existing drawings, fitted models, flight views and crew walks.",
+             why="You wanted the fighters and rooms to feel less plain.",
+             working="The fighter outlines already tell the ships apart.",
+             not_working="The flashes float away from both fighters. The rooms rely on signs and colored lights.",
+             next="Choose the look first. These choices cover design discussion only."))
+
+    plans = plot()
+    fighters = plans
+    fighters += """<p>Nearest surface to each flash center, measured in 3D on the fitted models.
+    Delta averages about <strong>5.1 m</strong> away. Glacier averages about <strong>4.5 m</strong>.</p>"""
+    fighters += pair(2, lambda s: flight(s, "complete"),
+                     "Delta · The orange oval floats above the near wing’s edge, to the right of the cockpit.",
+                     "Glacier · Look between the nose and the curved side blade. The orange oval hangs in the gap.")
+    fighters += """<p>Windows, Unreal 5.9. First burst after each survivor launches again.
+    I’d line each flash up with a visible recess and leave the accepted flight paths alone.</p>
+    <h3>What the crew sees</h3>"""
+    fighters += pair(4, lambda s: local(f"r13-{s}-delivered.png"),
+                     "Delta · The gold curve survives inside the wing. Bright reflections break up the dark inset.",
+                     "Glacier · From here the side blade blends into the body. The long nose still stands out.")
+    fighters += """<p>The drawings show a seat. In the shop, both canopies read as dark glass.
+    A visible seat, access steps and a hatch seam would give these large craft a human scale.</p>
+    <details><summary style="cursor:pointer">Compare the original designs, berths and departures</summary>"""
+    fighters += pair(6, lambda s: reference(s, "parent_painting"),
+                     "Delta Tree · Branches spread from a central spine.", "Glacier Tongue · Pale overlapping waves above blue recesses.")
+    fighters += pair(8, lambda s: reference(s, "concept"),
+                     "Delta concept · Keep the fork around the cockpit. Recess the fittings along its inner borders.",
+                     "Glacier concept · Keep the openings clear. Set the fittings into the inner edges of the blades.")
+    fighters += pair(10, lambda s: reference(s, "sheet"),
+                     "Delta drawings · Amber bars mark the paired engines.", "Glacier drawings · Narrow blue strips separate the twin engines.")
+    fighters += pair(12, lambda s: local(f"r17-{s}-Fighter-next.png"),
+                     "Delta in the berth · The broad fork holds. The warm accents fade.",
+                     "Glacier in the berth · The openings and blue engine strips remain visible.")
+    fighters += pair(14, lambda s: flight(s, "launch"),
+                     "Delta departing · Both outer corners stand clear of the gate.",
+                     "Glacier departing · Seen low, the openings narrow to slits.")
+    fighters += """</details>"""
+    result += decide.question(
+        "aquila-unreal-r19-fighters", "How much of the fighters’ hardware do you want to see?",
+        [("inset", "Recess the fittings on both (my recommendation)"),
+         ("exposed", "Show more exposed hardware on both"),
+         ("split", "Choose a different finish for each"),
+         ("shape", "Revisit the silhouettes first")],
+        short="Fighter design", anchors_html=fighters,
+        why="I’d keep the shapes. Recessed fittings would give the flashes a clear source without changing either outline.")
+
+    rooms = pair(16, lambda s: route(s, "shuttle"),
+                  "Delta · The lit aisle points the way. Long bare walls and smooth parked craft give few clues to size.",
+                  "Glacier · Same workshop sign and lamps. Only the cool trim gives this aisle away.")
+    rooms += pair(18, lambda s: local(f"r15-{s}-poster.png"),
+                  "Delta ramp · Branch the ceiling supports out from the doorway. Repeat the fork above each berth.",
+                  "Glacier ramp · Layer curved panels along the wall. Continue their blue recesses through the shop door.")
+    rooms += pair(20, lambda s: route(s, "work"),
+                  "Delta · 24% complete. The wing already looks attached. Show the clamps opening as the cart leaves.",
+                  "Glacier · 24% complete. Let the blade slide out of a clearly visible cradle.")
+    rooms += """<p>I’d keep the lit aisle, ramp and cart route clear.
+    Add tool cabinets beside the stands and put a crew door inside each tall wall bay.
+    Keep the supports tight to Glacier’s walls. Its shop has only 0.89 m of roof clearance after allowances.</p>
+    <details><summary style="cursor:pointer">Watch the two walks and compare the AI core rooms</summary>"""
+    rooms += page.grid(*(show(local(f"r15-{s}.mp4"), number, caption, local(f"r15-{s}-poster.png"))
+                         for number, s, caption in (
+                             (22, "Delta", "Delta walk · Ramp 0:48 · Assembly 1:14 · Delivery 1:34"),
+                             (23, "Glacier", "Glacier walk · Ramp 0:37 · Assembly 1:03 · Delivery 1:23"))))
+    rooms += pair(24, lambda s: local(f"r19-{s}-core.jpg", core[s.lower()+"-core"]["poster"]),
+                  "Delta · Branch the warm floor strips out from the central figure toward the two stations.",
+                  "Glacier · Nest the blue figure inside overlapping arcs. Leave the path to both stations open.")
+    rooms += """<p>Earlier Windows core rooms. Both use the same central figure and two side tables.
+    I’d settle the crew route’s look before changing these quieter rooms.</p></details>"""
+    result += decide.question(
+        "aquila-unreal-r19-rooms", "Which rooms should share each carrier’s design?",
+        [("route", "Hangar and shop first (my recommendation)"),
+         ("core", "Include the AI core room too"),
+         ("later", "Stay with the fighters for now")],
+        short="Crew route", anchors_html=rooms,
+        why="The crew sees both rooms on one walk. A repeated shape could lead you from the shuttle to the cart.")
+
+    evidence = show(local("r19-flight.mp4", load(records["flight"])["clip"]), 1,
+                    "Earlier Windows flight · Delta comes close at 6 seconds. Watch the orange flash at 8.44 seconds.",
+                    local("r19-flash.png", records["flightPoster"]))
+    evidence += """<p>Both editable hulls and their game exports agree within 0.0001 m.
+    The distances measure the center of the light. Camera angle and glow size change the visible gap.</p>
+    <table><thead><tr><th>Fighter</th><th>Left center to hull</th><th>Right center to hull</th></tr></thead><tbody>"""
+    for ship, spec in review["craft"].items():
+        left, right = spec["nearestSurface"]
+        evidence += f"<tr><td>{ship}</td><td>{left:.2f} m</td><td>{right:.2f} m</td></tr>"
+    evidence += """</tbody></table><p>The close flight follows Delta only.
+    Glacier has departure and burst views plus a moving shop delivery. No matching close flight sequence found.</p>"""
+    evidence += page.grid(*(show(local(f"r13-{s}.mp4"), number, caption, local(f"r13-{s}-poster.png"))
+                            for number, s, caption in (
+                                (26, "Delta", "Delta delivery · The curved wing inset catches the light."),
+                                (27, "Glacier", "Glacier delivery · Watch the gap beside the canopy as the cart moves."))))
+    evidence += """<p>The shop deliveries and walks come from earlier Unreal 5.9 editor play.
+    No new game run, art changes or generation.</p>"""
+    result += decide.info_thread(
+        "aquila-unreal-r19-result", "Both fighters flash in empty space. Their outlines already tell them apart.",
+        body_html=evidence, short="What the models show")
+    result += decide.whats_next(
+        "aquila-unreal-r19-next", "Your choices guide the design notes only. Art changes and new game runs need separate approval.",
+        short="Design direction", follows="aquila-unreal-r18-next")
+    return page.entry(19, "Two fighters, two flight decks", result, when="2026-12-13 UTC"), plans
+
+
+def pilot_direction(out, plans):
+    def existing(name, number, caption):
+        # Use the same local copies as the preceding rounds.
+        if not (out / "media" / name).is_file():
+            return f"<p>{html.escape(caption)} Earlier view unavailable.</p>"
+        return page.figure("media/" + name, f"20.{number}", caption)
+
+    result = decide.recap(
+        "You should see a person flying each fighter. I’d make the helmet and shoulders visible through the glass, "
+        "even as the fighter turns. Both designs keep recessed fittings. Hangars and shops come first.",
+        [
+            ("Pilot", "Both fighters need a visible pilot."),
+            ("Canopy", "The current models use an opaque surface over the cockpit."),
+            ("Fittings", "Recess the fittings on both fighters and line up the flashes."),
+            ("Rooms", "Design each hangar and machine shop together. Leave the AI core for later."),
+            ("Check", "Look from the gallery before launch and beside each fighter during a turn."),
+        ],
+        dict(did="Saved your two choices and added the visible pilot requirement.",
+             why="A person in the cockpit shows how large the fighter is.",
+             working="Both ships already have distinct fighter outlines.",
+             not_working="Neither current cockpit shows a pilot.",
+             next="Check pilot visibility on both ships when the art pass starts."))
+
+    body = """<p>You chose recessed fittings on both fighters and the hangar and shop first on each carrier.
+    You added visible pilots in chat.</p>
+    <h3>What needs to change</h3>
+    <p>Both exported hulls use one opaque material. A pilot placed behind that surface would be hidden.
+    I’d give the cockpit its own glass and light the pilot separately from the seat.</p>
+    <h3>Current Windows views</h3>"""
+    body += page.grid(
+        existing("r13-Delta-delivered.png", 1, "Delta Tree · The canopy reflects the shop lights."),
+        existing("r13-Glacier-delivered.png", 2, "Glacier Tongue · The cockpit looks dark against the pale hull."))
+    body += page.grid(
+        existing("r19-Delta-launch.png", 3, "Delta departing · Check the view through the front glass."),
+        existing("r19-Glacier-launch.png", 4, "Glacier departing · Check the pilot’s profile from the side."))
+    body += """<h3>Proposed visibility check</h3>
+    <p>Leave the cockpit empty during assembly. Show a seated pilot once the fighter is crewed.
+    From the gallery, the helmet and shoulders should stand out against the seat.
+    During a close turn, reflections should leave the pilot visible through the front and side glass.</p>
+    <details><summary style="cursor:pointer">Compare the existing outlines and flash centers from round 19</summary>"""
+    body += plans + "</details>"
+    result += decide.info_thread(
+        "aquila-unreal-r20-result", "Both fighter designs now call for a visible pilot. The game models haven’t changed.",
+        short="Cockpits and crew visibility", body_html=body, follows="aquila-unreal-r19-result")
+    result += decide.whats_next(
+        "aquila-unreal-r20-next", "Design choices recorded. The art pass and a fresh game run await separate approval.",
+        short="Pilot visibility", follows="aquila-unreal-r19-next")
+    return page.entry(20, "A visible pilot in each fighter", result, when="2026-12-13 UTC")
+
+
+def pilot_study(out):
+    root = HERE.parents[1]
+    study = json.loads((root / "Docs/Testing/native-fighter-pilot-study.json").read_bytes())
+    sizes, gallery = study["designAssumptions"], study["gallery"]
+    data = lambda spec: html.escape(json.dumps(spec, separators=(",", ":")), quote=True)
+    result = decide.recap(
+        "From the gallery, a pilot’s helmet would be about 9 pixels wide. "
+        "I’d keep the pilot at crew scale and give both cockpits clear side glass. "
+        "A closer look would help you see who’s flying.",
+        [
+            ("Scale", "A 30 cm helmet would span about 9 pixels across a 1,600-pixel view."),
+            ("Delta Tree", "The proposed seat sits between two high sides."),
+            ("Glacier Tongue", "The proposed seat sits inside a closed shell."),
+            ("Glass", "Both hulls block the view from the gallery to the helmet and shoulders."),
+            ("Test", "Try both seats on separate local copies before changing the game."),
+        ],
+        dict(did="Checked the view from the gallery to a proposed seat in each fighter.",
+             why="You want to see the pilot through the canopy.",
+             working="The models show where the side glass needs to reach.",
+             not_working="Both hulls hide the pilot from the side.",
+             next="Choose whether to test clear glass and seated pilots in Blender."))
+
+    script = page.copy_media(HERE / "pilot-sections.js", out, name="r21-sections.js")
+    cards = []
+    for spec in study["stations"].values():
+        label = spec["label"]
+        side = label.split()[0]
+        model = f"media/r19-{side}.glb"
+        if not (out / model).is_file():
+            cards.append(f"<p>{label} · Local model unavailable.</p>")
+            continue
+        note = ("Fit glass between the raised sides and down both flanks." if side == "Delta"
+                else "Open the solid shell around the seat and fit curved glass.")
+        cards.append(f'''<div data-station="{data(spec)}" style="min-width:0">
+          <strong>{label}</strong>
+          <canvas width="960" height="544" data-model="{model}" role="img"
+          aria-label="{label} cockpit section. The hull blocks both sight lines."
+          style="width:100%;display:block;border-radius:10px 10px 0 0;margin-top:.35rem"></canvas>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;background:#13283a;
+          color:#e1eef6;padding:0 .9rem;min-height:62px;border-radius:0 0 10px 10px;margin-bottom:.45rem">
+          <span>Helmet width<br><b data-width>{spec["helmetPixels"][0]:.1f} px</b></span>
+          <span data-disk aria-hidden="true" style="background:#ffc565;border-radius:50%;flex:none"></span></div>
+          {note}</div>''')
+    chart = f'''<div id="r21-pilots" data-sizes="{data(sizes)}" data-gallery="{data(gallery)}">
+        <p>Looking across each cockpit. Gold marks the proposed helmet and shoulders.
+        Blue lines run from the gallery. Red dots mark where the hull blocks them.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:1rem">
+        {"".join(cards)}</div>
+        <div style="display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin:.9rem 0 .4rem">
+        <label style="display:flex;align-items:center;gap:.6rem;flex:1">Close
+        <input type="range" aria-label="Horizontal field of view in degrees" min="{sizes["detailDegrees"]}"
+        max="{gallery["horizontalDegrees"]}" value="{gallery["horizontalDegrees"]}" step="1" disabled
+        style="flex:1;min-width:80px;accent-color:#3495bf"> Gallery</label>
+        <strong role="status">{gallery["horizontalDegrees"]}°</strong></div>
+        <small>Move the slider to compare helmet widths at 1,600 pixels across.
+        The sections stay fixed. Each square spans 50 cm.</small>
+        </div><script src="{script}" defer></script>'''
+    result += decide.question(
+        "aquila-unreal-r21-cockpits",
+        "Should I test seated pilots and clear canopies on separate local Blender copies of both fighters?",
+        [("both", "Test both cockpits locally (my recommendation)"),
+         ("design", "Keep discussing the design"),
+         ("pause", "Pause the review")],
+        short="Pilot test", anchors_html=chart,
+        why="I’d test both. Their different shapes could hide the pilot in different ways.")
+    evidence = """<p>I used the gallery centerline, standing beside each proposed seat with eyes 1.64 m above the floor.
+    The walker stands 1.80 m tall. I assumed a 30 cm helmet and 54 cm across the shoulders.</p>
+    <p>Each fighter blocked all 82 points sampled across the helmet and shoulders.
+    The closer 20° view would show about 44 pixels across the helmet through clear glass.
+    That angle is a proposal. The gallery uses 82°.</p>
+    <h3>Earlier gallery views</h3>"""
+    views = []
+    for i, (name, caption) in enumerate((
+            ("r15-Delta-cart.png", "Delta Tree · Moving cart. The viewer stands below the canopy."),
+            ("r15-Glacier-berth.png", "Glacier Tongue · Parked. The side catches the overhead light.")), 1):
+        if (out / "media" / name).is_file():
+            views.append(page.figure("media/" + name, f"21.{i}", caption))
+        else:
+            views.append(f"<p>{caption} Earlier view unavailable.</p>")
+    evidence += page.grid(*views)
+    evidence += """<p>These earlier views show the current fighters from different positions.
+    The measurements estimate size. Seat fit, reflections and visibility in motion remain untested.</p>"""
+    result += decide.info_thread(
+        "aquila-unreal-r21-result", "Both fighters block the gallery’s view of the proposed pilot.",
+        body_html=evidence, short="Gallery measurements", follows="aquila-unreal-r20-result")
+    result += decide.whats_next(
+        "aquila-unreal-r21-next",
+        "With approval, check front, side and gallery views in Blender. No game launch, game edits or outside services.",
+        short="Local cockpit test", follows="aquila-unreal-r20-next")
+    return page.entry(21, "Can the crew see the pilot?", result, when="2026-12-13 UTC")
+
+
+def pilot_results(out):
+    root = HERE.parents[1]
+    study = json.loads((root / "Docs/Testing/native-fighter-cockpit-prototypes.json").read_bytes())
+    ships = {"delta-tree": "Delta Tree", "glacier-tongue": "Glacier Tongue"}
+    result = decide.recap(
+        "Both fighters have seated pilots in the Blender copies. "
+        "You can see their helmets, shoulders and hands through the glass. "
+        "From the gallery, a closer look helps. The game hasn’t changed.",
+        [
+            ("Delta Tree", "Orange suit and amber visor against a dark seat."),
+            ("Glacier Tongue", "Blue suit and white helmet under cool glass."),
+            ("Gallery", "A helmet spans about 9 pixels in the wide view and 44 in the closer view."),
+            ("Shape", "Both wing outlines held through the cockpit changes."),
+            ("Scope", "Two local Blender copies only. No game changes."),
+        ],
+        dict(did="Fitted pilots, seats, controls and clear canopies to both local copies.",
+             why="You wanted to see a person flying each fighter.",
+             working="The helmet and shoulders show from the front and side.",
+             not_working="At normal gallery width, it’s hard to make out the pilot.",
+             next="Review the look before any game work."))
+
+    def render(record, view, number, caption, look=False):
+        key = record["key"]
+        filename = f"r22-{key}-{view}.png"
+        source = root / record["folder"] / (view + ".png")
+        if source.is_file():
+            path = page.copy_media(source, out, name=filename)
+        elif (out / "media" / filename).is_file():
+            path = "media/" + filename
+        else:
+            return f"<p>{html.escape(caption)} Local view unavailable.</p>"
+        return page.figure(path, f"22.{number}", caption, look=look)
+
+    copies = study["copies"]
+    portraits = page.grid(
+        render(copies[0], "portrait", 1, "Delta Tree · Amber visor and fork badge.", True),
+        render(copies[1], "portrait", 2, "Glacier Tongue · Blue visor and blade badge.", True))
+    views = [
+        ("detail", "Closer gallery view", "20° · Same spot on the gallery. Look at the helmet against the seat."),
+        ("gallery", "Normal gallery view", "82° · The helmet sits at the center of the frame."),
+        ("window", "Cockpit", "The pilot’s hands rest on the controls."),
+        ("front", "Front", "The visor and both shoulders show through the front glass."),
+        ("side", "Side", "The near shoulder clears the console."),
+        ("whole", "Whole fighter", "New canopy · Check the wing edges and the seam below the glass."),
+        ("plan", "Overhead", "New canopy · Check the openings and the outline from above."),
+        ("empty-detail", "", "20° · Empty seat. Same lights and camera."),
+        ("empty-gallery", "", "82° · Empty seat. Same lights and camera."),
+        ("prior-whole", "", "Original hull · Same angle and scale."),
+        ("prior-plan", "", "Original hull · Same overhead view."),
+    ]
+    frames = []
+    for record in copies:
+        key = record["key"]
+        for view, _, note in views:
+            caption = ships[key] + " · " + note
+            shot = render(record, view, 3 + len(frames), caption)
+            frames.append(f'<div data-shot="{key}-{view}" data-description="{html.escape(caption)}">{shot}</div>')
+    ship_options = "\n".join(f'<option value="{k}">{v}</option>' for k, v in ships.items())
+    angles = "\n".join(f'<option value="{v}">{label}</option>' for v, label, _ in views if label)
+    js = page.copy_media(HERE / "pilot-views.js", out, name="r22-views.js")
+    viewer = f'''<div id="r22-views">
+        <div data-controls hidden>
+        <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.7rem 0">
+        <select aria-label="Fighter" style="padding:.48rem;border-radius:.5rem;font:inherit">{ship_options}</select>
+        <select aria-label="Camera" style="padding:.48rem;border-radius:.5rem;font:inherit">{angles}</select>
+        <button type="button" style="font:inherit;cursor:pointer;background:#165e85;color:white;
+        padding:.54rem .78rem;border-radius:.5rem;border:none">Show empty seat</button>
+        </div></div>
+        <span role="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></span>
+        {"".join(frames)}</div><script src="{js}" defer></script>'''
+    result += decide.question(
+        "aquila-unreal-r22-pilots", "Do you want to keep this look for both pilots?",
+        [("keep", "Keep both designs (my recommendation)"),
+         ("delta", "Revisit Delta Tree"),
+         ("glacier", "Revisit Glacier Tongue"),
+         ("both", "Revisit both designs")],
+        short="Pilot designs", anchors_html=portraits + viewer,
+        why="I’d keep both. The white helmets stand out, and each suit matches its ship.")
+
+    evidence = """<p>I reopened both Blender copies. Six angles per fighter showed glass first, then helmet and near shoulder.
+    The front also showed the other shoulder. Both empty seats used the same gallery cameras as the occupied seats.</p>
+    <p>The gallery test uses the crew’s standing eye height and studio lighting.
+    At 1,600 pixels wide, the 30 cm helmet spans about 9 pixels at 82° and 44 at 20°.
+    The closer angle is a proposal. Flight, movement and game lighting remain untested.</p>
+    <details><summary style="cursor:pointer">Compare the fighter concepts and drawings</summary>
+    <p>Delta’s fork and inset panels held. Glacier kept its open gaps beside the cockpit.
+    The raised rim meets uneven paint on the old hull, most visibly on Delta.</p>"""
+    for i, kind in enumerate(("concept", "sheet")):
+        figures = []
+        for j, ship in enumerate(("Delta", "Glacier")):
+            path = f"media/r19-{ship}-{kind}.png"
+            caption = ship + (" · Original concept" if not i else " · Earlier drawings")
+            figures.append(page.figure(path, f"22.{25+i*2+j}", caption) if (out / path).is_file()
+                           else f"<p>{caption} Local view unavailable.</p>")
+        evidence += page.grid(*figures)
+    result += decide.info_thread(
+        "aquila-unreal-r22-result", "Both pilots show through the glass in the local Blender tests.",
+        short="Pilot visibility", body_html=evidence + "</details>", follows="aquila-unreal-r21-result")
+    result += decide.whats_next(
+        "aquila-unreal-r22-next", "Your choice sets the design direction. Game changes and a launch still need separate approval.",
+        short="Design review", follows="aquila-unreal-r21-next")
+    return page.entry(22, "Pilots aboard both fighters", result, when="2026-12-13 UTC"), viewer
+
+
+def pilot_choice(out, viewer):
+    result = decide.recap(
+        "You chose to keep both pilot designs. Delta keeps the orange suit and amber visor. "
+        "Glacier keeps the blue suit and white helmet. Both remain local Blender studies.",
+        [
+            ("Decision", "Keep both pilots as shown in round 22."),
+            ("Delta Tree", "Orange suit, amber visor and fork badge."),
+            ("Glacier Tongue", "Blue suit, white helmet and blade badge."),
+            ("Gallery", "The closer view remains a proposal."),
+            ("Game", "Both fighters still use their original models."),
+        ],
+        dict(did="Saved your choice for both pilots.",
+             why="These are the designs you want to keep.",
+             working="The helmets and shoulders show through the glass in the Blender tests.",
+             not_working="Pilots remain small at gallery distance. Paint below Delta’s canopy rim looks uneven.",
+             next="The design review is paused. No decision due now."))
+    approved = []
+    for i, (key, label) in enumerate((("delta-tree", "Delta Tree"), ("glacier-tongue", "Glacier Tongue")), 1):
+        src = f"media/r22-{key}-portrait.png"
+        approved.append(page.figure(src, f"23.{i}", label) if (out / src).is_file()
+                        else f"<p>{label} · Local portrait unavailable.</p>")
+    body = page.grid(*approved)
+    body += "<details><summary>Compare the earlier Blender views</summary>" + viewer + "</details>"
+    result += decide.info_thread(
+        "aquila-unreal-r23-result", "You chose to keep both pilot designs.",
+        short="Approved pilot designs", body_html=body, follows="aquila-unreal-r22-result")
+    result += decide.whats_next(
+        "aquila-unreal-r23-next", "Paused here. The closer gallery view and any game work still need your go-ahead.",
+        short="Review complete", follows="aquila-unreal-r22-next")
+    return page.entry(23, "Both pilot designs approved", result, when="2026-12-13 UTC")
+
+
+def gallery_players(out, turn):
+    root = HERE.parents[1]
+
+    def media(path, name):
+        if (root / path).is_file():
+            return page.copy_media(root / path, out, name=name)
+        return "media/" + name if (out / "media" / name).is_file() else None
+
+    def player(key, data, number, caption, marks):
+        clip = media(data["file"], f"r{turn}-{key}.mp4")
+        if not clip:
+            return f"<p>{caption} · Local video unavailable.</p>"
+        poster = media(data["poster"]["file"], f"r{turn}-{key}.png")
+        view = page.figure(clip, f"{turn}.{number}", caption).replace(" muted loop playsinline", " muted playsinline")
+        if poster:
+            view = view.replace("<video ", f'<video poster="{poster}" ')
+        # The crew tour in round 29 loads the shared player once for the entire report.
+        buttons = "".join(f'<button type="button" data-tour-mark="{at}">0:{at:02d} · {title}</button>' for at, title in marks)
+        return view.replace("</figure>", f'<div class="play29">{buttons}</div></figure>')
+
+    return media, player
+
+
+def fighter_movie(out):
+    proof = json.loads((HERE.parents[1] / "Docs/Testing/native-fighter-movie.json").read_bytes())
+    _, player = gallery_players(out, 41)
+    result = decide.recap(
+        "Watch both fighters leave the hangar, fly back for repairs and launch again. "
+        "The 40-second cut shows both carriers. Both full runs follow.",
+        [
+            ("Delta Tree", "First in the highlights, with gold trim and honeycomb wings."),
+            ("Glacier Tongue", "Starts at 20 seconds, with blue stripes and curved wings."),
+            ("Repairs", "The damaged fighter uses older parts until repairs finish."),
+            ("Camera", "The camera briefly loses each fighter on the way back."),
+            ("Recording", "Silent Windows gameplay with the normal shield effects and the interface hidden."),
+        ],
+        {
+            "did": "Recorded both fighters in the playable Windows copy.",
+            "why": "You wanted to see how they look in motion.",
+            "working": "Both surviving fighters returned, finished repairs and flew again.",
+            "not_working": "The shape changes when the game switches from older damaged parts to the refined hull.",
+            "next": "Both full runs are below. No decision due.",
+        })
+    body = player("Both", proof["clips"]["Both"], 1, "Both fighters · 40 seconds · Highlights",
+                  [(0, "Delta Tree"), (10, "Return"), (12, "Repair"), (20, "Glacier Tongue"),
+                   (30, "Return"), (32, "Repair")])
+    body += """<p>Look at the wings near 15 and 35 seconds.
+        The game swaps the older damaged parts for the new hull when repairs finish.</p>
+        <h3>Full runs</h3>
+        <p>These are the two uncut flights from the Windows simulator.
+        The exercise scripts the damage and runs open space travel at five times normal speed.
+        Launches, landings and repairs run at normal speed.</p>
+        <p>Around 22 seconds, the camera loses both fighters briefly.
+        Delta’s carrier fills the view. Glacier’s camera shows stars until the repair deck appears.</p>"""
+    for number, (side, carrier) in enumerate((("Delta", "Delta Tree"), ("Glacier", "Glacier Tongue")), 2):
+        clip = proof["clips"][side]
+        marks = proof["runs"][side]["positions"]
+        body += player(side, clip, number, carrier + " · Full run",
+                       [(3, "Launch"), (10, "Flight"), (marks["saved"] // 30 - 4, "Return"),
+                        (marks["repair"] // 30, "Repair"), (marks["rearm"] // 30 - 2, "Hull change"),
+                        (marks["second"] // 30, "Fly again")])
+    body += """<p>Silent 1080p video at 30 frames per second. The game interface stays hidden.
+        Both carriers used separate simulator saves. I left both playable copies and your saves untouched.</p>"""
+    result += decide.info_thread(
+        "aquila-unreal-r41-flight", "Play the 40-second cut for both fighters, or watch either full run below.",
+        short="Watch both flights", body_html=body, follows="aquila-unreal-r40-result")
+    result += decide.whats_next(
+        "aquila-unreal-r41-next", "Paused after recording. No design changes.",
+        short="Playback ready", follows="aquila-unreal-r40-next")
+    return page.entry(41, "Watch both fighters fly", result, when="2026-12-14 UTC")
+
+
+def fighter_player(out):
+    root = HERE.parents[1]
+    proof = json.loads((root / "Docs/Testing/native-fighter-player.json").read_bytes())
+    media, _ = gallery_players(out, 40)
+    names = {"Delta": "Delta Tree", "Glacier": "Glacier Tongue"}
+    result = decide.recap(
+        "Both refined fighters are playable in a separate Windows copy. Your earlier game and saves stayed intact. "
+        "I spotted a faint blue outline around Glacier’s engines in flight.",
+        [
+            ("Play", "Each carrier has its own launcher and keeps its own progress."),
+            ("Shop", "Both crews reached the counter, followed delivery and walked back."),
+            ("Pilots", "Both pilots show through the glass after delivery."),
+            ("Flight", "Each replacement flew alongside the survivor in the next duel."),
+            ("Open issue", "The shield still follows the old hull shape."),
+        ],
+        {
+            "did": "Built the new Windows copy and tested both carriers.",
+            "why": "You wanted the reviewed fighters in a playable copy without replacing your current game.",
+            "working": "Both ships finished delivery and launched. Reloading preserved the saved results.",
+            "not_working": "Some trim still shimmers. Glacier shows a faint second outline in flight.",
+            "next": "Compare the same flight with the shield visible and hidden.",
+        })
+
+    def pair(start, locations, caption):
+        figures = []
+        for offset, (side, label) in enumerate(names.items()):
+            number = start + offset
+            photo = media(locations(side), f"r40-view-{number}.png")
+            figures.append(page.figure(photo, f"40.{number}", f"{label} · {caption}", look=number == 2)
+                           if photo else f"<p>{label} · Local image unavailable.</p>")
+        return page.grid(*figures)
+
+    def flight(side, shot):
+        run = 1 if shot == "launch" else 0
+        return Path(proof["hangars"][side][run]["folder"]) / "frames" / (shot + ".png")
+
+    def delivery(side):
+        return Path(proof["playerWalks"][side]["folder"]) / "frames/crossing.png"
+
+    def pilot(side):
+        return Path(proof["tests"][side]["Immediate"]["folder"]) / "first/frames/pilot.png"
+
+    body = """<p><strong>Play either carrier</strong></p>
+        <p>Press <kbd>Windows</kbd> + <kbd>R</kbd>, paste one line and press <kbd>Enter</kbd>.</p>
+        <table><thead><tr><th>Carrier</th><th>Windows launcher</th></tr></thead><tbody>"""
+    for side, label in names.items():
+        launcher = next(row["file"] for row in proof["localLaunchers"] if Path(row["file"]).stem == side)
+        body += f"<tr><th>{label}</th><td><code>{html.escape(str(root / launcher))}</code></td></tr>"
+    body += """</tbody></table>
+        <p>The walk starts automatically. Press <kbd>B</kbd> at the counter for a fighter.
+        After delivery, hold <kbd>Z</kbd> near the cockpit to see the pilot.
+        Release to pull back. Press <kbd>R</kbd> to walk back.</p>
+        <p>Each carrier starts from a copy of its own win. Returning keeps your progress.</p>
+        <h3>First flight</h3><p>Look below Glacier’s engines and along the wing tips.
+        The shield uses the earlier hull at 108% size. Some space around the fighter is intentional.
+        These views alone cannot tell how much of the outline comes from the shield.</p>"""
+    body += pair(1, lambda side: flight(side, "first"), "In flight")
+    body += "<h3>Shop to hangar</h3>" + pair(3, delivery, "Crossing the doorway")
+    body += pair(5, pilot, "Pilot aboard")
+    body += """<details><summary>Restart and launch checks</summary>
+        <p>Separate hangar test. Each carrier recovered one fighter.
+        The same fighter launched again after I closed and reopened the game.</p>"""
+    body += pair(7, lambda side: flight(side, "launch"), "Second launch")
+    body += """<table><thead><tr><th>Carrier</th><th>Delivery time</th><th>Walk there and back</th><th>Clear camera frames</th></tr></thead><tbody>"""
+    for side, label in names.items():
+        seconds = proof["tests"][side]["Immediate"]["runs"]["first"]["wallSeconds"]
+        walk = proof["playerWalks"][side]
+        body += (f'<tr><th>{label}</th><td>{seconds:.3f} seconds</td><td>{walk["metres"]:.2f} m</td>'
+                 f'<td>{walk["cameraFrames"]}</td></tr>')
+    body += """</tbody></table>
+        <p>Both orders used the normal game clock. Both cameras cleared the doorway and returned to eye level.</p>
+        <p>All 28 automated Windows runs passed on this PC.
+        All 22 comparable saves matched the earlier game.
+        All 28 gallery views were closer to the reviewed fighters than to the older models.</p>
+        <p>No simulated keys or clicks. Manual controls and Android remain untested.</p></details>"""
+    result += decide.question(
+        "aquila-unreal-r40-outline", "Should I record both fighters in flight with the shield glow visible and hidden?",
+        [("compare", "Compare both flights (my recommendation)"), ("pause", "Pause here")],
+        short="Play the new copy and inspect both flights", anchors_html=body,
+        why="Matching camera angles would help isolate the outline. Only a separate test copy would change.",
+        follows="aquila-unreal-r39-player")
+    result += decide.info_thread(
+        "aquila-unreal-r40-result", "Both refined fighters flew in the new Windows copy.",
+        short="What changed", follows="aquila-unreal-r39-result",
+        body_html="""<p>The game uses the same fighter surfaces and cockpit glass you reviewed.
+            Both cockpit views show the seated pilot. The earlier build, original wins and campaign saves stayed intact.</p>
+            <p>Fine gold trim and cockpit edges can still shimmer. The door frame briefly hides some wall lettering.</p>""")
+    result += decide.whats_next(
+        "aquila-unreal-r40-next", "Waiting for your choice. Both playable copies stay unchanged.",
+        short="Possible flight comparison", follows="aquila-unreal-r39-next")
+    return page.entry(40, "Both refined fighters are playable on Windows", result, when="2026-12-14 UTC")
+
+
+def fighter_finish(out):
+    proof = json.loads((HERE.parents[1] / "Docs/Testing/native-fighter-finish.json").read_bytes())
+    media, player = gallery_players(out, 39)
+    result = decide.recap(
+        "Both fighters have smoother panel lines. The triangular patches in Delta’s glass are gone from the pilot view. "
+        "I’d keep these versions for the next playable Windows build.",
+        [
+            ("Delta Tree", "A warmer canopy and softer honeycomb bring Delta closer to its painting."),
+            ("Glacier Tongue", "The hatch outline stays continuous as the blue wing turns toward the hangar."),
+            ("Pilots", "Both flight suits stay visible through the glass."),
+            ("Assembly", "Both hulls stayed visible when the three sections became one."),
+            ("Scope", "Only the test copy changed. Your current player still has the older fighters."),
+        ],
+        dict(did="Mapped the thin lines onto each surface and changed how the glass draws.",
+             why="Raised lines broke into dots as the camera moved. The glass showed faint triangles.",
+             working="The wing markings look steadier and both seated pilots stay clear.",
+             not_working="Fine gold trim still shimmers in places. Manual controls and Android remain untested.",
+             next="I recommend a new playable Windows build alongside the current one."))
+
+    body = """<style>
+    .pair39 {margin:1em 0}
+    .pair39 summary {padding:.55em 0;cursor:pointer;font-weight:600}
+    .pair39 label {display:inline-flex;align-items:center;gap:8px;cursor:pointer;margin:.35em 0;
+        padding:.38em .7em;border:1px solid var(--line);border-radius:7px}
+    .pair39 label input {width:17px;height:17px;accent-color:var(--accent)}
+    .pair39 figure {margin:.35em 0}
+    .pair39 figure img {display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
+    .pair39:not(:has(input:checked)) .earlier39,.pair39:has(input:checked) .revised39 {display:none}
+    </style><p>Windows simulator · Two silent deliveries · 49 seconds each.
+    Jump to 14 seconds for the panels or 44 seconds for the pilot.</p>"""
+    marks = [(0, "Assembly"), (8, "Wings join"), (14, "Panels"), (22, "Turn"),
+             (26, "Delivered"), (44, "Pilot"), (48, "Wide view")]
+    number = 2
+    checks = ""
+    for idx, (side, label) in enumerate((("Delta", "Delta Tree"), ("Glacier", "Glacier Tongue")), 1):
+        row = proof["carriers"][side]
+
+        def photo(key, caption, item=row, prefix=side):
+            nonlocal number
+            number += 1
+            src = media(item["images"][key]["file"], f"r39-{prefix}-{key}.png")
+            if not src:
+                return f"<p>{caption} · Local image unavailable.</p>"
+            return page.figure(src, f"39.{number}", caption)
+
+        body += f"<h3>{label}</h3>"
+        body += player(side, row["clip"], idx, label + " · Refined fighter", marks)
+        trim = "Wing honeycomb" if side == "Delta" else "Blue wing stripe"
+        for key, title in (("finish", trim), ("turn", "Panel lines during the turn"), ("pilot", "Glass and pilot")):
+            body += (f'<details class="pair39"><summary>{title} · Compare the same frame</summary>'
+                     f'<label><input type="checkbox" aria-label="{label} · {title} · Show earlier version">Show earlier version</label>')
+            body += '<div class="revised39">' + photo("after-" + key, label + " · Revised") + '</div>'
+            body += '<div class="earlier39">' + photo("before-" + key, label + " · Earlier trial") + '</div></details>'
+
+        checks += f"<details><summary>{label} · Assembly and delivery</summary>"
+        if side == "Delta":
+            checks += "<p>The first pass still left dots along the engine cover. I softened that seam across the adjacent panels.</p>"
+            checks += photo("first-turn", "Delta Tree · First pass before the last seam correction")
+        checks += page.grid(photo("assembly", "Separate sections"), photo("docked", "Fighter in its berth"))
+        checks += page.grid(photo("pieces", "Last frame with three sections"),
+                            photo("whole", "Next frame with the complete fighter")) + "</details>"
+
+    result += decide.question(
+        "aquila-unreal-r39-player", "Should I put these fighters in a new playable Windows build and keep your current build intact?",
+        [("player", "Build and test a new copy (my recommendation)"),
+         ("refine", "Refine the fighters further"), ("hold", "Pause here")],
+        short="Watch both fighters", anchors_html=body,
+        why="Both deliveries look cleaner. A separate copy would let you try both fighters while keeping your current game intact.",
+        follows="aquila-unreal-r38-finish")
+
+    tests = """<p>Each video has 1,477 frames at 30 fixed steps per game second.
+        The automatic camera holds the pilot view for four seconds. Playback speed does not measure game performance.</p>
+        <p>Both runs use the same camera and graphics settings as the earlier comparison.
+        Only the outer face of the glass draws now. I also changed its tint and surface finish.</p>
+        <p>Unreal first imported duplicate textures. Sharing the markings across materials left two textures for Delta and one for Glacier.
+        The hulls also use fewer triangles, excluding pilots.</p>
+        <table><thead><tr><th>Fighter</th><th>Earlier trial</th><th>Revised</th><th>Real delivery time</th></tr></thead><tbody>"""
+    for side, label in (("Delta", "Delta Tree"), ("Glacier", "Glacier Tongue")):
+        item = proof["carriers"][side]
+        count = item["kit"]["meshes"]["FighterHull"]["unrealLOD0"]
+        elapsed = item["tests"]["Immediatec"]["orderWallSeconds"]
+        tests += (f'<tr><th>{label}</th><td>{item["formerHullLOD0"]:,}</td>'
+                  f'<td>{count:,}</td><td>{elapsed:.3f} seconds</td></tr>')
+    tests += """</tbody></table>
+        <p>Eight final Windows runs passed. Both early and late visits worked.
+        Each order took 26 game seconds and produced the same save as before.
+        Both original wins and both journals stayed intact.</p>
+        <p>The doorway briefly hides most of the assembly label on the wall. No room changes this round.</p>"""
+    result += decide.info_thread(
+        "aquila-unreal-r39-result", "Both deliveries used the same camera and game clock as the earlier trial.",
+        short="Assembly, timing and texture checks", body_html=tests + checks, follows="aquila-unreal-r38-result")
+    result += decide.whats_next(
+        "aquila-unreal-r39-next", "Waiting for your choice before making a playable build. The current game is untouched.",
+        short="Local review", follows="aquila-unreal-r38-next")
+    return page.entry(39, "Revised fighter panels and cockpit glass", result, when="2026-12-13 UTC")
+
+
+def fighter_delivery(out):
+    proof = json.loads((HERE.parents[1] / "Docs/Testing/native-fighter-deliveries.json").read_bytes())
+    media, player = gallery_players(out, 38)
+    result = decide.recap(
+        "Both rebuilt fighters stayed visible through assembly and delivery. Both pilots showed through the glass. "
+        "I’d keep the shapes and fix the dotted panel lines before installing either fighter.",
+        [
+            ("Delta Tree", "The gold curves and honeycomb panels now catch light evenly."),
+            ("Glacier Tongue", "The blue stripe stays continuous around the wing opening."),
+            ("Pilots", "The orange and blue suits come into view after delivery."),
+            ("Remaining flaws", "Thin lines break into dots. Faint triangles show in Delta’s glass."),
+            ("Player", "Only the separate Windows copy used these models."),
+        ],
+        dict(did="Tested the rebuilt fighters in both shops and recorded both deliveries.",
+             why="The original fighters looked creased under the hangar lights.",
+             working="Both hulls stayed visible at the nine second switch. Each order took 26 game seconds.",
+             not_working="Extra smoothing softened some marks but left speckles. Both models also use more triangles.",
+             next="Keep the shapes. Refine the panel lines and glass in the test copy."))
+
+    body = """<p>Windows simulator · Silent · 49 seconds each. Jump to 44 seconds for the pilot.</p>"""
+    checks = ""
+    number = 2
+    chapters = [(0, "Assembly"), (8, "Wings join"), (14, "Panels"), (22, "Turn"),
+                (26, "Delivered"), (44, "Pilot"), (47, "Return")]
+    for index, (side, title) in enumerate((("Delta", "Delta Tree"), ("Glacier", "Glacier Tongue")), 1):
+        row = proof["carriers"][side]
+
+        def photo(key, caption, item=row, prefix=side):
+            nonlocal number
+            number += 1
+            src = media(item["images"][key]["file"], f"r38-{prefix}-{key}.png")
+            if not src:
+                return f"<p>{caption} · Local image unavailable.</p>"
+            return page.figure(src, f"38.{number}", caption)
+
+        body += f"<h3>{title}</h3>"
+        body += player(side, row["clip"], index, title + " · From order to cockpit", chapters)
+        detail = ("Gold trim and the wing panel" if side == "Delta" else "Blue stripe and the wing opening")
+        body += f"<details><summary>{title} · {detail}</summary>"
+        for key, angle in (("cart", "On the cart"), ("turn", "Turning into the hangar")):
+            body += page.grid(photo("old-" + key, "Current · " + angle), photo("trial-" + key, "Trial · " + angle))
+        body += page.grid(photo("concept", "Original painting · Different angle"),
+                          photo("pilot", title + " · Seated pilot"))
+        body += "</details>"
+
+        checks += f"<details><summary>{title} · Wing joints and smoothing test</summary>"
+        checks += page.grid(photo("assembly", "Two seconds · Separate sections"),
+                            photo("berth", "After delivery · Both fighters aboard"))
+        checks += page.grid(photo("before", "Last frame with three sections"),
+                            photo("joined", "Next frame with the whole fighter"))
+        checks += page.grid(photo("taa-cart", "Extra smoothing · Cart"),
+                            photo("taa-turn", "Extra smoothing · Turn")) + "</details>"
+
+    result += decide.question(
+        "aquila-unreal-r38-finish", "Should I refine the panel lines and cockpit glass in the separate Windows copy?",
+        [("refine", "Refine both and record again (my recommendation)"),
+         ("shape", "Revisit the shapes first"), ("pause", "Pause here")],
+        why="The new curves look smooth in motion. The dotted lines and patches in the glass still distract up close.",
+        short="Watch both deliveries", anchors_html=body, follows="aquila-unreal-r37-fighters")
+
+    tests = """<p>The recordings use the usual graphics settings and 30 fixed steps per game second.
+        The test holds the pilot view for four seconds. Video speed does not measure game performance.</p>
+        <p>The first Delta recording timed out while saving frames. I moved those writes off the game thread.
+        Both finished videos include all 1,477 frames.</p>
+        <p>Without recording, Delta took 26.384 seconds during video compression and 26.007 seconds afterward.
+        Glacier took 26.004 seconds. Both early and late gallery visits passed.
+        Saved results matched the current game. Both original wins and both journals stayed intact.</p>
+        <p>Hull triangles in Unreal, excluding pilots. Delta rose from 54,820 to 111,035. Glacier rose from 55,885 to 71,154.
+        Manual controls and Android remain untested.</p>
+        <p>The doorway briefly hides part of the assembly label on the wall. No new signs.</p>"""
+    result += decide.info_thread(
+        "aquila-unreal-r38-result", "Eleven complete Windows runs passed. The first recording stopped early.",
+        short="Timing, assembly and smoothing", body_html=tests + checks, follows="aquila-unreal-r37-result")
+    result += decide.whats_next(
+        "aquila-unreal-r38-next", "Waiting for your choice. The installed fighters remain unchanged.",
+        short="Local test only", follows="aquila-unreal-r37-next")
+    return page.entry(38, "Both rebuilt fighters in the Windows hangars", result, when="2026-12-13 UTC")
+
+
+def fighter_surfaces(out):
+    proof = json.loads((HERE.parents[1] / "Docs/Testing/native-fighter-surfaces.json").read_bytes())
+    media, _ = gallery_players(out, 37)
+    result = decide.recap(
+        "Both fighters look smoother and closer to their paintings. Delta has clean honeycomb panels. "
+        "Glacier has wider openings and a continuous blue stripe. The game still uses the previous models.",
+        [
+            ("Cause", "Uneven shading broke up reflections. Several shapes also differed from the drawings."),
+            ("Delta Tree", "Both engines show between the raised panels behind the cockpit."),
+            ("Glacier Tongue", "Both wing openings now match the drawn width more closely."),
+            ("Pilots", "Both kept their suits, seats and exact positions."),
+            ("Tradeoff", "More detail costs more triangles. The game has not run these models."),
+        ],
+        dict(did="Rebuilt both outer shells around the existing crew.",
+             why="Smoothing the old models left crooked edges and narrow openings.",
+             working="Both silhouettes follow the overhead drawings more closely.",
+             not_working="Delta still has a small step behind the cockpit. Glacier’s tips extend farther forward than drawn.",
+             next="I recommend testing delivery in a separate Windows copy."))
+
+    body = """<style>
+        .surf37 {margin:16px 0 22px}
+        .surf37 label {display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+            padding:7px 10px;border-radius:7px;border:1px solid var(--line);font-size:.9em;margin-bottom:10px}
+        .surf37 input {width:17px;height:17px;accent-color:var(--accent)}
+        .surf37 .grid figure.look {grid-column:auto}
+        .surf37 .grid figure.look .lookat {position:absolute;inset:9px auto auto 9px;z-index:1}
+        .surf37:not(:has(input:checked)) .grid figure:nth-child(2),
+        .surf37:has(input:checked) .grid figure:first-child {display:none}
+        .surf37 .grid figure img {aspect-ratio:1;object-fit:contain}
+        @media (max-width:650px){.surf37 .grid {grid-template-columns:1fr}}
+        </style><p>Blender previews. Each pair uses the same studio lights and glass tint for the models.
+        I estimated the camera angle from each painting.</p>"""
+    evidence = ""
+    number = 0
+    for side, title in (("Delta", "Delta Tree"), ("Glacier", "Glacier Tongue")):
+        ship = proof["carriers"][side]
+
+        def picture(label, caption, look=False, data=ship, prefix=side):
+            nonlocal number
+            number += 1
+            src = media(data["images"][label]["path"], f"r37-{prefix}-{label}.png")
+            if not src:
+                return f"<p>{caption} · Local image unavailable.</p>"
+            return page.figure(src, f"37.{number}", caption, look=look)
+
+        body += f'<section class="surf37"><h3>{title}</h3>'
+        body += '<label><input type="checkbox">Compare with the current model instead of the painting</label>'
+        body += page.grid(picture("concept", "Original fighter painting"),
+                          picture("baseline-painting", "Current game model in Blender"),
+                          picture("review-painting", title + " · Reopened rebuild", True))
+        if side == "Delta":
+            body += """<p>Gold curves now cross the hexagons cleanly. The two engine faces match the painting’s paired lights.
+                The side view still shows a thicker belly and a step where the rear housings meet the cockpit.</p>"""
+        else:
+            body += """<p>Blue stripes follow both wings. The far opening still hides behind the cabin at this angle.
+                The front tips reach farther forward to keep the light mounts in place.</p>"""
+        body += "</section>"
+        body += f"<details><summary>{title} · Drawing, overhead, side and rear</summary>"
+        body += page.grid(picture("sheet", "Original drawing · Four views"))
+        for view, text in (("top", "Overhead"), ("port", "Side")):
+            body += page.grid(picture("baseline-" + view, text + " · Current"),
+                              picture("review-" + view, text + " · Rebuilt"))
+        body += page.grid(picture("review-tail", "Rebuilt · Rear lights and housings"),
+                          picture("review-below", "Rebuilt · Wing mounts from below"))
+        body += "</details>"
+        evidence += f"<details><summary>{title} · Surface tests and corrections</summary>"
+        evidence += page.grid(picture("baseline-plain", "Current · No paint"), picture("review-plain", "Rebuilt · No paint"))
+        evidence += page.grid(picture("normals-painting", "Only the surface normals changed"),
+                              picture("soft-painting", "Smoothed mesh and simpler finish"))
+        if side == "Delta":
+            evidence += page.grid(picture("loft-painting", "First rebuild · Floating light, broken gold curve"),
+                                  picture("refit-painting", "New supports and continuous trim"))
+        else:
+            evidence += page.grid(picture("line-top", "First rebuild · Rear supports poke through the wings"),
+                                  picture("loft-top", "Shorter supports fit inside both blades"))
+        evidence += "</details>"
+        if side == "Delta":
+            pilot = picture("review-crew", "Delta Tree · Orange flight suit")
+        else:
+            body += "<details><summary>Both pilots through the glass</summary>"
+            body += page.grid(pilot, picture("review-crew", "Glacier Tongue · Blue flight suit")) + "</details>"
+
+    result += decide.question(
+        "aquila-unreal-r37-fighters", "Should I test both rebuilt fighters in a separate Windows copy?",
+        [("test", "Test both and record delivery (my recommendation)"),
+         ("refine", "Refine the shapes first"), ("stay", "Keep the current fighters")],
+        short="Fighter comparison", anchors_html=body,
+        why="The originals are still installed. A separate test would show assembly, lighting and pilot visibility in the hangars.")
+
+    text = """<p>I checked the old texture layout first. Strong stretching covered less than 1% of either outer skin.
+        Small overlaps remain. Changing only surface normals removed many sharp flashes but left uneven panel lines.
+        Moving the old mesh also softened the edges.</p>
+        <p>I rebuilt the shells with curved sections and separate materials for the lines, trim and lights.
+        The new panels no longer rely on the old paint maps.</p>""" + evidence
+    text += """<p><strong>How closely the outlines follow the drawings</strong></p>
+        <p>Average distance to both outside edges across 580 rows per drawing. Lower is closer.
+        I used those drawings to shape the models. These numbers cover the overhead outline only.</p>
+        <table><thead><tr><th>Fighter</th><th>Current</th><th>Earlier fit</th><th>Rebuilt</th><th>Triangles with pilot</th></tr></thead><tbody>"""
+    for side, label in (("Delta", "Delta Tree"), ("Glacier", "Glacier Tongue")):
+        info = proof["carriers"][side]
+        old, new = info["original"]["plan"], info["export"]
+        text += (f'<tr><th>{label}</th><td>{old["edgeMeanPixels"]:.1f} px</td>'
+                 f'<td>{info["priorFit"]["edgeMeanPixels"]:.1f} px</td><td>{new["edgeMeanPixels"]:.1f} px</td>'
+                 f'<td>{old["triangles"]:,} to {new["triangles"]:,}</td></tr>')
+    text += """</tbody></table>
+        <p>Glacier’s left opening measured 28 pixels across the middle. The rebuild measures 51. The drawing shows 52.
+        The largest remaining outline error measures 51 pixels near the forward tips.</p>
+        <p>I reopened each Blender model and its export. Their positions and triangle counts matched for every part.
+        Both pilots, cabin glass and wing lights kept their original coordinates.
+        The pilots look smaller than the seats in the paintings.</p>"""
+    result += decide.info_thread("aquila-unreal-r37-result", "Both shells needed changes to shape and shading.",
+                                 short="Surface tests and measurements", body_html=text)
+    result += decide.whats_next(
+        "aquila-unreal-r37-next", "Waiting for your design choice before splitting the new hulls into assembly pieces or launching Unreal.",
+        short="Local review")
+    return page.entry(37, "Smoother fighters beside their original paintings", result, when="2026-12-13 UTC")
+
+
+def shop_startup(out):
+    root = HERE.parents[1]
+    media, _ = gallery_players(out, 36)
+    proof = json.loads((root / "Docs/Testing/native-shop-startup.json").read_bytes())
+    orders = proof["firstOrders"]
+
+    def photo(number, source, caption):
+        local = media(source, f"r36-view-{number}.png")
+        if not local:
+            return f"<p>{caption} · Local image unavailable.</p>"
+        return page.figure(local, f"36.{number}", caption, look=number <= 2)
+
+    def assembly(number, case, caption):
+        return photo(number, Path(orders[case]["folder"]) / "frames/assembly.png", caption)
+
+    def delivery(number, side, mode, frame, caption):
+        test = proof["tests"][side][mode]
+        return photo(number, Path(test["folder"]) / "first/frames" / (frame + ".png"), caption)
+
+    result = decide.recap(
+        "All three pieces of each fighter appeared within one second in the slow startup test. "
+        "The shop gets graphics priority when it opens. You can still order right away.",
+        [
+            ("Delta Tree", "The old build missed assembly. The new one showed all three pieces by 0.63 seconds."),
+            ("Glacier Tongue", "All three pieces appeared by 0.57 seconds, down from 8.58 seconds."),
+            ("Pilot", "The pilot boards only after delivery and once the hull can appear."),
+            ("Clock", "Both orders still took 26 game seconds."),
+            ("Scope", "Windows simulator. Manual controls and Android remain untested."),
+        ],
+        dict(did="Gave the shop and fighter priority over the rest of the crew route.",
+             why="Ordering as soon as the shop opened could leave the whole room missing.",
+             working="Both ships appeared before their assembly pieces started moving.",
+             not_working="Slower computers can still show a delay. These times come from one PC.",
+             next="Keep the immediate order and full walk checks for both carriers."))
+
+    body = """<p>Same camera and order time. Each view shows the shop two seconds after ordering.
+        I limited graphics preparation to two workers for these runs.</p>"""
+    body += page.grid(
+        assembly(1, "deltaBefore", "Delta Tree · Before"),
+        assembly(2, "deltaAfter", "Delta Tree · Revised"))
+    body += page.grid(
+        assembly(3, "glacierBefore", "Glacier Tongue · Before"),
+        assembly(4, "glacierAfter", "Glacier Tongue · Revised"))
+    body += """<p><strong>When all three pieces first appeared</strong></p>
+        <table><thead><tr><th>Carrier</th><th>Before</th><th>Revised</th><th>Old build repeated last</th></tr></thead><tbody>"""
+    for side, label in (("delta", "Delta Tree"), ("glacier", "Glacier Tongue")):
+        values = []
+        for version in ("Before", "After", "Repeat"):
+            row = orders.get(side + version)
+            if row is None:
+                values.append("No repeat")
+            elif row["firstAllSections"] is None:
+                values.append("Missed assembly")
+            else:
+                values.append(f'{row["firstAllSections"]:.2f} seconds')
+        body += f"<tr><th>{label}</th>" + "".join(f"<td>{v}</td>" for v in values) + "</tr>"
+    body += """</tbody></table>
+        <p>The shop switches from pieces to the full hull at nine seconds.
+        Delta’s original hull first appeared at 12.69 seconds.
+        In the revised runs both complete hulls appeared by 9.02 seconds.</p>
+        <p>These private copies ordered on the first frame that checked shop controls.
+        The earlier real-time test started several seconds later.
+        I used fresh game folders and left the graphics cache alone. Times vary between starts.</p>"""
+    body += "<p><strong>Player build · Full walks and late gallery visits</strong></p>"
+    body += page.grid(
+        delivery(5, "Delta", "Route", "crossing", "Delta Tree · Crossing the doors"),
+        delivery(6, "Glacier", "Route", "crossing", "Glacier Tongue · Crossing the doors"))
+    body += page.grid(
+        delivery(7, "Delta", "Late", "pilot", "Delta Tree · Pilot at the berth"),
+        delivery(8, "Glacier", "Late", "pilot", "Glacier Tongue · Pilot at the berth"))
+    body += """<p>The player build has no automatic first-frame order.
+        All 22 Windows runs passed, covering both galleries, normal-speed orders, full walks and restarts.
+        That includes all six shop choices. The original wins and both journals stayed intact.</p>
+        <p>Unreal still reported five brief waits while loading graphics at startup across four runs.
+        The longest lasted 69 milliseconds on Glacier’s full walk.</p>
+        <p>Unreal flagged the header order in my first test copy. I corrected it before running the comparison.</p>"""
+    result += decide.info_thread(
+        "aquila-unreal-r36-result", "Both shops and fighters appeared in time for assembly under the same slow test.",
+        short="First order in each shop", body_html=body, follows="aquila-unreal-r35-result")
+    result += decide.whats_next(
+        "aquila-unreal-r36-next", "Windows shop startup checks complete. Manual controls and Android await separate playtests.",
+        short="Windows results", follows="aquila-unreal-r35-next")
+    return page.entry(36, "Both shops showed assembly in under a second", result, when="2026-12-13 UTC")
+
+
+def delivery_checks(out):
+    root = HERE.parents[1]
+    media, _ = gallery_players(out, 35)
+    proof = json.loads((root / "Docs/Testing/native-shop-graphics.json").read_bytes())
+    tests = proof["tests"]
+
+    def photo(number, caption, side=None, mode=None, frame=None):
+        if side is None:
+            source = proof["oldCrossing"]["file"]
+        else:
+            source = Path(tests[side][mode]["folder"]) / "first" / "frames" / (frame + ".png")
+        local = media(source, f"r35-view-{number}.png")
+        if not local:
+            return f"<p>{caption} · Local image unavailable.</p>"
+        return page.figure(local, f"35.{number}", caption, look=number <= 2)
+
+    result = decide.recap(
+        "Both carriers passed the new Windows delivery checks. The tests wait for graphics and check what Unreal drew. "
+        "A separate run starts immediately at normal speed. Player timing stays the same.",
+        [
+            ("Delta", "The fighter crossed the doors under the same limit that previously left the cart empty."),
+            ("Glacier", "The fighter and pilot appeared during both gallery visits and the full walk."),
+            ("Wait", "The test stops after 60 seconds if graphics preparation stalls."),
+            ("Evidence", "A clear camera path alone can no longer pass the check."),
+            ("Player", "Orders still take 26 seconds. No player wait added."),
+        ],
+        dict(did="Added Windows checks for the assembly pieces, hull and seated pilot.",
+             why="The cart could finish delivery while the ship was still missing.",
+             working="Both carriers passed early entry, late entry, full walks and saved orders.",
+             not_working="Slow graphics can still delay assembly during normal play.",
+             next="Keep the immediate run alongside the tests that wait."))
+
+    body = page.grid(
+        photo(1, "Delta Tree · Earlier test · Empty cart"),
+        photo(2, "Delta Tree · Revised test · Fighter aboard", "Delta", "Route", "crossing"))
+    wait = proof["earlierStressChecks"]["Route"]["runs"]["first"]["graphics"]["seconds"]
+    body += f"""<p>Same crossing, same two workers preparing graphics.
+        One run waited {wait:.1f} seconds before walking. The next started without waiting.
+        The order itself still took 26 game seconds.</p>"""
+    body += page.grid(
+        photo(3, "Glacier Tongue · Assembly", "Glacier", "Early", "assembly"),
+        photo(4, "Glacier Tongue · Full walk", "Glacier", "Route", "crossing"))
+    body += page.grid(
+        photo(5, "Delta Tree · Pilot at the berth", "Delta", "Late", "pilot"),
+        photo(6, "Glacier Tongue · Pilot at the berth", "Glacier", "Late", "pilot"))
+    body += """<p><strong>Immediate orders at normal speed</strong></p>
+        <p>These tests order as soon as Unreal starts the check. Loading the shop happens earlier.
+        Times start at the order. Assembly means all three sections had appeared.</p>
+        <table><thead><tr><th>Carrier</th><th>Assembly visible</th><th>Delivered</th><th>Graphics workers</th></tr></thead><tbody>"""
+    for side, name in (("Delta", "Delta Tree"), ("Glacier", "Glacier Tongue")):
+        row = tests[side]["Immediate"]
+        timed = row["runs"]["first"]
+        body += (f"<tr><td>{name}</td><td>{timed['firstAssemblySeconds']:.2f} seconds</td>"
+                 f"<td>{timed['wallSeconds']:.2f} seconds</td><td>{row['workerLimit'] or 'Default'}</td></tr>")
+    body += """</tbody></table><p>The worker limits differ. Neither run measures the first possible player input.</p>
+        <p>The checks now fail when a required part has no recent draw.
+        I checked the saved views too. Glacier’s far wing was hard to judge after the turn. The test now checks assembly from the wider shop view.</p>
+        <p>The first test measured the camera heading while it was turning.
+        I sampled the settled view before pilot inspection and kept the same tolerance.</p>
+        <p>An early restart test checked a closed shop and crashed. I fixed that test and repeated both carriers’ restarts.</p>
+        <p>Both original wins and journals stayed intact. No simulated input.
+        Manual controls and Android remain untested.</p>"""
+    result += decide.info_thread(
+        "aquila-unreal-r35-result", "Delta’s fighter stayed visible in the same slow test that exposed the empty cart.",
+        short="Windows delivery checks", body_html=body, follows="aquila-unreal-r34-result")
+    result += decide.whats_next(
+        "aquila-unreal-r35-next", "Windows test changes complete. Player timing unchanged. Paused until you resume.",
+        short="Checks complete", follows="aquila-unreal-r34-next")
+    return page.entry(35, "Both carriers passed the new delivery checks", result, when="2026-12-13 UTC")
+
+
+def delta_hull(out):
+    root = HERE.parents[1]
+    media, _ = gallery_players(out, 34)
+    proof = json.loads((root / "Docs/Testing/native-delta-hull-visibility.json").read_bytes())
+    runs = proof["cases"]
+
+    def still(key, frame, number, caption):
+        shot = runs[key]["frames"][frame]
+        src = media(shot["file"], f"r34-{key}-{frame}.png")
+        if not src:
+            return f"<p>{caption} · Local image unavailable.</p>"
+        return page.figure(src, f"34.{number}", caption, look=number < 3)
+
+    result = decide.recap(
+        "The cart moved before Unreal could draw Delta’s ship. I reproduced it on both routes by slowing graphics preparation. "
+        "Waiting before the test order kept the ship visible. The player build hasn’t changed.",
+        [
+            ("Shortcut", "The pilot appeared about 1.3 seconds before the hull in one test."),
+            ("Full walk", "The hull appeared two game seconds before parking."),
+            ("Camera", "All 875 samples matched between the empty cart and the successful delivery."),
+            ("Normal speed", "The complete ship appeared on time. Assembly pieces took up to 3.7 seconds to appear."),
+            ("Limits", "The original failures lacked these measurements. Their exact cause remains unconfirmed."),
+        ],
+        dict(did="Measured when Delta’s hull was ready to draw on Windows.",
+             why="The delivery finished even when the cart looked empty.",
+             working="Waiting for graphics preparation before the test order kept the fighter visible.",
+             not_working="When graphics preparation falls behind, the ship can appear after the pilot.",
+             next="I’d check that the ship can be drawn before the automated delivery starts."))
+
+    body = page.grid(
+        still("four", "delivered", 1, "Delivered · Test started immediately"),
+        still("wait", "delivered", 2, "Delivered · Test waited for graphics"))
+    body += """<p>Same Windows build, starting save and camera. I limited graphics preparation to four workers in both runs.
+        On the left, Unreal drew the hull about 1.5 seconds after delivery.
+        On the right, the test waited before ordering. The 26-second game clock stayed the same.</p>"""
+    body += page.grid(
+        still("walkTwo", "crossing", 3, "Full walk · Empty cart at the doors"),
+        still("walkTwo", "berth", 4, "Same walk · Ship at the berth"))
+    body += """<p>With two workers, the full walk showed the same problem.
+        The game requested the hull at nine seconds. Unreal first drew it around 24 seconds.
+        Parts of the shop appeared late too.</p>"""
+    body += page.grid(
+        still("realtime", "crossing", 5, "Normal speed · Ship at the doors"),
+        still("realtime", "pilot", 6, "Normal speed · Pilot aboard"))
+    body += """<p>Both original failures ran fast. The 26-second delivery took 4.5 real seconds on the shortcut and 2.8 on foot.
+        At normal speed with four workers, the complete fighter appeared on schedule.
+        The first assembly pieces still took over three seconds to appear.</p>
+        <p>Unreal held the loaded hull back while preparing its graphics.
+        The new measurements explain the empty cart in these tests. The original runs recorded no such measurements.</p>
+        <p>I excluded one trial with conflicting graphics settings.
+        Tests used private saves. No simulated input. Both original wins and journals stayed intact.
+        Manual controls and Android remain untested.</p>"""
+    result += decide.info_thread(
+        "aquila-unreal-r34-result", "The camera stayed clear. Unreal was still preparing the hull when the cart crossed.",
+        short="Delta on Windows", body_html=body, follows="aquila-unreal-r33-result")
+    result += decide.whats_next(
+        "aquila-unreal-r34-next",
+        "I’d make Windows tests wait for graphics and fail if the ship stays missing. Paused for your go-ahead.",
+        short="Check the ship before delivery", follows="aquila-unreal-r33-next")
+    return page.entry(34, "Why Delta’s cart looked empty", result, when="2026-12-13 UTC")
+
+
+def gallery_follow(out):
+    media, player = gallery_players(out, 33)
+    proof = json.loads((HERE.parents[1] / "Docs/Testing/native-gallery-follow.json").read_bytes())
+    result = decide.recap(
+        "The camera stays with the fighter until you clear the doors. Both carriers passed early and late entry checks. "
+        "Delta’s hull disappeared twice on Windows. Both reruns showed the hull.",
+        [
+            ("Late entry", "The camera waits for you on the far side of the doors."),
+            ("Early entry", "The view matched the previous run on both carriers."),
+            ("Delivery", "Both fighters parked at 26 seconds. Walking speed and designs stayed the same."),
+            ("Pilot", "Each close-up returned to the original heading and eye level."),
+            ("Windows", "Delta’s hull was missing on two first runs. Cause unknown."),
+        ],
+        dict(did="Changed the follow camera on both carriers.",
+             why="The door frame hid the cockpit twice when you joined a moving delivery.",
+             working="Both entry times and both full walks passed the camera checks.",
+             not_working="Delta’s hull sometimes failed to appear on Windows.",
+             next="I’d check what happens when Windows first loads Delta’s fighter."))
+
+    body = player("review", proof["review"], 1, "Previous view on the left · New view on the right · 46 seconds",
+                  [(0, "Delta"), (5, "Door frame"), (12, "After parking"), (20, "Glacier"),
+                   (25, "Door frame"), (32, "After parking"), (40, "Both pilots")])
+    body += """<p>Watch the door frame at 5 and 25 seconds. Both sides start 18 seconds after ordering.
+        The last six seconds show both new pilot views.</p>
+        <p>On Windows, the largest backward camera movement fell from 38.3 metres to 1.3 metres.
+        The door frame never crossed the view to the pilot seat during the new runs.</p>
+        <p><strong>Four uncut Unreal recordings</strong></p>"""
+    for i, (key, name) in enumerate((("Delta", "Delta Tree"), ("Glacier", "Glacier Tongue"))):
+        clips = []
+        for j, (mode, title) in enumerate((("Before", "Before the cart moves"), ("During", "At the doors"))):
+            row = proof["cases"][key + mode]["recording"]
+            times = row["measurements"]["videoSeconds"]
+            clips.append(player(key + mode, row, 2 + 2*i + j, f"{name} · {title} · {round(row['duration'])} seconds",
+                                [(int(times["join"])-1, "Enter"), (int(times["delivery"])-1, "Parking"),
+                                 (int(times["rejoin"])-1, "Eye level"), (int(times["pilot"]), "Pilot")]))
+        body += page.grid(*clips)
+    body += """<p>Silent, at game speed. No reported dropped frames. I repeated one early Delta recording after a stall.</p>
+        <p><strong>Separate Windows issue</strong></p>
+        <p>Delta’s hull was missing during the first late shortcut and the first full walk.
+        Both reruns showed the ship with the same builds. Cause unknown.</p>"""
+    first = proof["firstRuns"]
+    for i, (key, label, earlier, repeat, frame) in enumerate((
+        ("shortcut", "Late shortcut", Path(first["firstLate"]["log"]).parent,
+         Path(proof["cases"]["DeltaDuring"]["packaged"]["log"]).parent, "turn.png"),
+        ("walk", "Full walk", Path(first["firstWalk"]["folder"]),
+         Path(proof["fullWalks"]["Delta"]["folder"]), "crossing.png"),
+    )):
+        pair = []
+        for j, (folder, take) in enumerate(((earlier, "First run"), (repeat, "Rerun"))):
+            src = media(folder / "frames" / frame, f"r33-{key}-{j}.png")
+            caption = f"Delta Tree · {label} · {take}"
+            pair.append(page.figure(src, f"33.{6+2*i+j}", caption) if src else f"<p>{caption} · Local image unavailable.</p>")
+        body += page.grid(*pair)
+    body += """<p>Both full walks passed 397 sightline checks each. Tests used private copies of both wins.
+        Both journals and original wins stayed intact. No simulated input. Manual controls and Android remain untested.</p>"""
+    result += decide.info_thread(
+        "aquila-unreal-r33-result", "Joining late now keeps the door frame clear of the cockpit on both carriers.",
+        short="Camera comparison and Windows checks", body_html=body, follows="aquila-unreal-r32-result")
+    result += decide.whats_next(
+        "aquila-unreal-r33-next", "Camera work complete. I’d investigate Delta’s missing hull next. Paused until you resume.",
+        short="Delta on Windows", follows="aquila-unreal-r32-next")
+    return page.entry(33, "A clear view through the hangar doors", result, when="2026-12-13 UTC")
+
+
+def gallery_shortcut(out):
+    _, player = gallery_players(out, 32)
+    proof = json.loads((HERE.parents[1] / "Docs/Testing/native-gallery-shortcut.json").read_bytes())
+
+    result = decide.recap(
+        "Joining early works on both carriers. Joining as the cart passes the doors pulls the camera back about 38 metres. "
+        "The door frame hides the cockpit twice. I’d keep the camera beside the fighter until the walker clears the doors.",
+        [
+            ("Left", "Entered four seconds after ordering, before the cart moved."),
+            ("Right", "Entered at 19 seconds, with the cart in the doorway."),
+            ("First obstruction", "The camera pulls back to the walker, who started at the counter."),
+            ("Second obstruction", "The walker passes the frame after the fighter has parked."),
+            ("Pilot", "Every close-up returned to the original heading and eye level."),
+        ],
+        dict(did="Tested both entry times on both carriers in the editor and the separate Windows build.",
+             why="The shortcut lets you start following a delivery already underway.",
+             working="The early view stays clear. Both pilots are visible after arrival.",
+             not_working="Joining late puts the door frame between the camera and cockpit twice.",
+             next="I’d wait until the walker clears the doorway before easing the camera back."))
+
+    body = player("review", proof["review"], 1, "Early entry on the left · Late entry on the right · 38 seconds",
+                  [(0, "Delta"), (5, "Pullback"), (12, "After parking"), (16, "Glacier"), (22, "Pullback"),
+                   (28, "After parking"), (32, "Both pilots")])
+    body += """<p>Both sides start 17 seconds after the order. The final six seconds line up the two late arrivals.</p>
+        <p>The cockpit stays visible at 76% on either route. Watch the right side at 88%.
+        The camera races back to the walkway. At delivery, the walker still has about 57 metres to go.</p>
+        <table><thead><tr><th>Late entry</th><th>Blocked on pullback</th><th>Blocked after parking</th></tr></thead><tbody>"""
+    for key, name in (("Delta", "Delta Tree"), ("Glacier", "Glacier Tongue")):
+        first, second = proof["cases"][key + "During"]["packaged"]["measurements"]["blockedSecondsFromOrder"]
+        body += f"<tr><td>{name}</td><td>{first['duration']:.1f} seconds</td><td>{second['duration']:.1f} seconds</td></tr>"
+    body += """</tbody></table><p>Times measure the door frame crossing the view to the pilot seat in the Windows build.</p>
+        <p><strong>Four uncut Unreal recordings</strong></p>"""
+    for i, (key, name) in enumerate((("Delta", "Delta Tree"), ("Glacier", "Glacier Tongue"))):
+        clips = []
+        for j, (mode, heading) in enumerate((("Before", "Early entry"), ("During", "Late entry"))):
+            row = proof["cases"][key + mode]["recording"]
+            times = row["measurements"]["videoSeconds"]
+            clips.append(player(key + mode, row, 2 + 2*i + j, f"{name} · {heading} · {round(row['duration'])} seconds",
+                                [(int(times["join"])-1, "Enter"), (int(times["cross"])-1, "Doors"),
+                                 (int(times["delivery"]), "Parked"), (int(times["pilot"]), "Pilot")]))
+        body += page.grid(*clips)
+    body += """<p>Silent recordings at game speed. No reported dropped frames.
+        I used automatic tests with private copies of both wins. Both journals and original wins stayed intact.
+        No simulated input or game changes. Manual controls and Android remain untested.</p>"""
+    result += decide.info_thread(
+        "aquila-unreal-r32-result", "Both gallery shortcuts work early. Joining late hides the cockpit twice.",
+        short="Timing and full recordings", body_html=body, follows="aquila-unreal-r31-result")
+    result += decide.question(
+        "aquila-unreal-r32-camera", "Should I fix the late gallery view on both carriers?",
+        [("fix", "Fix and retest both (my recommendation)"), ("pause", "Leave the camera unchanged")],
+        short="Late entry",
+        why="I’d keep the fighter in view until the walker clears the door. That avoids both obstructions.",
+        anchors_html="""<p>Change only the follow camera. Keep the designs, walking speed and delivery timing.
+            Recheck both journals before each launch. Repeat early and late entries and both full walks on private saves.
+            Record the result locally. No simulated input.</p>""")
+    result += decide.whats_next(
+        "aquila-unreal-r32-next", "Testing complete. The camera fix awaits your choice.",
+        short="Waiting for your decision", follows="aquila-unreal-r31-next")
+    return page.entry(32, "When you join a moving delivery", result, when="2026-12-13 UTC")
+
+
+def next_gallery_check():
+    result = decide.recap(
+        "I’d test the gallery shortcut on both carriers. It lets you skip the walk and join a delivery already underway. "
+        "That’s where I’d check for a camera jump.",
+        [
+            ("Approved", "Keep both designs and the revised delivery view."),
+            ("Tested", "The camera cleared the doorway on both full crew walks."),
+            ("Shortcut", "Enter the gallery while the cart is moving."),
+            ("Arrival", "Check the pilot close-up and the return to eye level."),
+            ("Later", "The AI core rooms are the next optional design discussion."),
+        ],
+        dict(did="Checked how the two routes start and what the last Windows tests covered.",
+             why="The shortcut can put you beside a moving cart halfway through delivery.",
+             working="Both full walks and all six shop comparisons passed.",
+             not_working="The revised shortcut view, hands-on controls and Android remain untested.",
+             next="I’d record both shortcut deliveries and judge the camera movement."))
+
+    scope = """<p>On Delta Tree and Glacier Tongue, enter once before the cart moves and once while it passes the doors.
+        Check the doorway, the parked pilot and the return to the normal view.</p>
+        <p>Use a separate local Windows test build and Unreal’s automatic tests. Record both carriers for you to watch.
+        Check both journals before each launch and use copies of the wins.
+        No simulated input, design changes or uploads.</p>"""
+    result += decide.question(
+        "aquila-unreal-r31-direction", "What would you like to do next?",
+        [("gallery", "Test and record both gallery shortcuts (my recommendation)"),
+         ("core", "Discuss the AI core rooms"),
+         ("pause", "Pause here")],
+        short="Next step", anchors_html=scope,
+        why="I’d check the shortcut first. It starts from a different spot and can pick up the cart mid-delivery.")
+    result += decide.info_thread(
+        "aquila-unreal-r31-result", "Both full walks passed. The gallery shortcut still needs a camera check.",
+        short="What the walks covered",
+        body_html="""<p>The crew walks start before you order. You can also enter the gallery directly from the shop.
+        Both routes use the same camera. Only the full walks tested the revised view. Aquila stayed closed.</p>""",
+        follows="aquila-unreal-r30-result")
+    result += decide.whats_next(
+        "aquila-unreal-r31-next", "Waiting for your choice. The room discussion would cover design only.",
+        short="Scope", follows="aquila-unreal-r30-next")
+    return page.entry(31, "Check the gallery shortcut", result, when="2026-12-13 UTC")
+
+
+def delivery_camera(out):
+    root = HERE.parents[1]
+    proof = json.loads((root / "Docs/Testing/native-delivery-camera.json").read_bytes())
+
+    def media(path, name):
+        if (root / path).is_file():
+            return page.copy_media(root / path, out, name=name)
+        return "media/" + name if (out / "media" / name).is_file() else None
+
+    def player(key, row, number, caption):
+        clip = media(row["file"], f"r30-{key}.mp4")
+        if not clip:
+            return f"<p>{caption} · Local video unavailable.</p>"
+        poster = media(row["poster"]["file"], f"r30-{key}.png")
+        view = page.figure(clip, f"30.{number}", caption).replace(" muted loop playsinline", " muted playsinline")
+        return view.replace("<video ", f'<video poster="{poster}" ') if poster else view
+
+    result = decide.recap(
+        "Both fighters stay in sight through the freight doors. The camera rises beside the cart, then settles back at eye level. "
+        "Same ships, pilots and hangars.",
+        [
+            ("Compare", "Old view on the left. New view on the right."),
+            ("Delta Tree", "At 0:03, the wide wing fits in the frame."),
+            ("Glacier Tongue", "At 0:12, you can follow the nose and cockpit past the doorway."),
+            ("Arrival", "The view returns to the walkway before the pilot boards."),
+            ("Timing", "Each order still takes 26 seconds."),
+        ],
+        dict(did="Moved the camera during automatic delivery on both carriers.",
+             why="The door frame blocked the cockpit when the cart passed the gallery.",
+             working="The whole fighter stays visible through the crossing. The crew stays on the walkway.",
+             not_working="Manual controls and Android remain untested.",
+             next="No further changes planned."))
+
+    body = player("review", proof["review"], 1, "Before and after · Delta Tree at 0:00 · Glacier Tongue at 0:09")
+    body += """<p>Watch the counter reach 76%. On the right, both wingtips and the cart stay in view.
+        I kept the railing in the foreground once the camera settles back.</p>
+        <p><strong>New deliveries</strong></p>
+        <p>Silent Unreal recordings at game speed. Each starts within a second of the order.
+        The seated pilot comes into close view around 0:30.</p>"""
+    body += page.grid(*(player(side, row, i, f"{row['walk']['carrier']} · {round(row['duration'])} seconds")
+                        for i, (side, row) in enumerate(proof["carriers"].items(), 2)))
+    checks = sum(row["walk"]["clearSamples"] for row in proof["carriers"].values())
+    body += f"""<p>Both automatic Windows walks passed. All {checks} checks found a clear line from the camera to the cockpit.
+        All six shop comparisons passed. Original wins and both live journals stayed intact.</p>"""
+    result += decide.info_thread(
+        "aquila-unreal-r30-result", "The freight door no longer hides either cockpit during delivery.",
+        short="Both deliveries and pilot views", body_html=body, follows="aquila-unreal-r29-result")
+    result += decide.whats_next(
+        "aquila-unreal-r30-next", "Camera change complete. Waiting for your next direction.",
+        short="Paused", follows="aquila-unreal-r29-next")
+    return page.entry(30, "Clear view through the freight doors", result, when="2026-12-13 UTC")
+
+
+def crew_playback(out):
+    root = HERE.parents[1]
+    proof = json.loads((root / "Docs/Testing/native-crew-playback.json").read_bytes())
+
+    def local(path, name):
+        if (root / path).is_file():
+            return page.copy_media(root / path, out, name=name)
+        return "media/" + name if (out / "media" / name).is_file() else None
+
+    def player(key, row, number, title, marks):
+        clip = local(row["file"], f"r29-{key}.mp4")
+        if not clip:
+            return f"<p>{title} · Local video unavailable.</p>"
+        poster = local(row["poster"]["file"], f"r29-{key}.png")
+        view = page.figure(clip, f"29.{number}", title).replace(" muted loop playsinline", " muted playsinline")
+        if poster:
+            view = view.replace("<video ", f'<video poster="{poster}" ')
+        buttons = []
+        for label, seconds in marks:
+            stamp = f"{int(seconds)//60}:{int(seconds)%60:02d}"
+            buttons.append(f'<button type="button" data-tour-mark="{seconds}">{stamp} · {label}</button>')
+        return view.replace("</figure>", '<div class="play29">' + "".join(buttons) + "</div></figure>")
+
+    result = decide.recap(
+        "I’d keep both hangars and pilots. The floor lines guide you to the shop, and the wall lettering stays clear. "
+        "On both carriers, the freight door frame briefly hides the cockpit as the cart passes. "
+        "Watch the short cut here. Both full walks are under What I did.",
+        [
+            ("Delta Tree", "Amber floor lights lead to the ramp. The shop name reads clearly on the turn."),
+            ("Glacier Tongue", "The blue floor lights and swept supports make the two ships easy to tell apart."),
+            ("Pilot", "You can see the helmet, suit and controls through the glass when parked."),
+            ("Transfer", "The door frame blocks the view around three quarters of the way through the job."),
+            ("Pacing", "Both walks back feel long. I’d keep the quick gallery option."),
+        ],
+        dict(did="Ran both crew tours in Unreal and recorded the game view.",
+             why="You wanted to watch both visits and hear my verdict.",
+             working="Both crews reached the counter, built a fighter, saw the seated pilot and walked back.",
+             not_working="The cockpit slips behind a solid door frame during transfer.",
+             next="I’d adjust the camera for the crossing and record that same moment again."))
+
+    body = """<style>
+        .play29{display:flex;gap:.45rem;flex-wrap:wrap;margin:.5rem 0 1rem}
+        .play29 button{font:inherit;font-size:.88rem;line-height:1.4;cursor:pointer;border:1px solid #7193ac88;
+          padding:.4rem .65rem;border-radius:.45rem;background:transparent;color:inherit;font-variant-numeric:tabular-nums}
+        .play29 button:hover,.play29 button:focus-visible{background:#6aaac62a;outline:2px solid #6595ac}
+        </style>"""
+    body += player("review", proof["review"], 1, "Both carriers · 1:48 · New crew tours with flight clips from round 28",
+                   [("Delta", 0), ("Door frame", 29), ("Pilot", 41), ("Flight", 48),
+                    ("Glacier", 56), ("Door frame", 77), ("Pilot", 89), ("Flight", 95)])
+    body += """<p>Silent footage at game speed. The short cut skips stretches of walking.
+        I used Unreal’s built-in recording tools and the game’s automatic crew tour.
+        The tour triggers the close view directly. Keyboard and mouse feel remain untested.</p>
+        <p><strong>My verdict</strong></p>
+        <p>Keep both layouts. I could follow the floor lights even before the wall text came into view.
+        The suit and helmet read clearly in the close view. The parked pilot is hard to spot at walking distance.</p>
+        <p>The empty seat during assembly makes sense. The door frame briefly hides the cockpit about 20 seconds after each order.
+        I’d keep the cart in sight by adjusting the camera there. No game changes made.</p>"""
+    for i, (side, name) in enumerate([("Delta", "Delta Tree"), ("Glacier", "Glacier Tongue")]):
+        row = proof["carriers"][side]
+        times = row["elapsedSeconds"]
+        order = int(times["order"])
+        length = round(row["duration"])
+        body += player(side, row, 2 + i, f"{name} · Full crew tour · {length//60}:{length%60:02d}",
+                       [("Hangar", int(times["out2"])), ("Ramp", int(times["out3"])-1),
+                        ("Assembly", order-1), ("Door frame", order+17),
+                        ("Pilot", order+29), ("Walk back", order+36)])
+    script = page.copy_media(HERE / "crew-playback.js", out, name="r29-playback.js")
+    body += f'<script src="{script}" defer></script>'
+    result += decide.info_thread(
+        "aquila-unreal-r29-result", "I’d keep both designs and fix the brief obstruction during delivery.",
+        short="Both full walks and my verdict", body_html=body, follows="aquila-unreal-r28-result")
+    result += decide.whats_next(
+        "aquila-unreal-r29-next", "Playback is ready. The camera change is a recommendation and waits for your go-ahead.",
+        short="Playback ready", follows="aquila-unreal-r28-next")
+    return page.entry(29, "Ride along on both carriers", result, when="2026-12-13 UTC")
+
+
+def crew_game(out):
+    root = HERE.parents[1]
+    checks = json.loads((root / "Docs/Testing/native-crew-runtime.json").read_bytes())
+    sides = ("Delta", "Glacier")
+
+    def media(path, name):
+        if (root / path).is_file():
+            return page.copy_media(root / path, out, name=name)
+        return "media/" + name if (out / "media" / name).is_file() else None
+
+    def frame(side, view, number, caption):
+        folder = Path(checks["carriers"][side]["walk"]["directory"]) / "frames"
+        src = media(folder / (view + ".png"), f"r28-{side}-{view}.png")
+        return page.figure(src, f"28.{number}", caption) if src else f"<p>{caption} · Local view unavailable.</p>"
+
+    def flight(side, number, caption):
+        take = checks["carriers"][side]["flight"]
+        clip = media(take["file"], f"r28-{side}.mp4")
+        if not clip:
+            return f"<p>{caption} · Local recording unavailable.</p>"
+        poster = media(take["poster"], f"r28-{side}-poster.png")
+        figure = page.figure(clip, f"28.{number}", caption)
+        return figure.replace("<video ", f'<video poster="{poster}" ') if poster else figure
+
+    result = decide.recap(
+        "Yes. Both carriers have the approved designs in a separate Windows build. "
+        "The aisles are open. Both pilots show through the glass. "
+        "At the parked fighter, hold Z to look closer. Release to return. "
+        "Both crew walks and all six shop comparisons passed.",
+        [
+            ("Hangars", "Doorway signs gone. Guide strips lead to lettering on the walls."),
+            ("Shops", "Delta has forked supports. Glacier has curved ones."),
+            ("Cockpits", "The seat stays empty during assembly. The pilot appears after delivery and flies with the fighter."),
+            ("Fittings", "All four flashes line up with the recessed fittings."),
+            ("Still open", "Manual controls and Android remain untested. AI core rooms stayed deferred."),
+        ],
+        dict(did="Installed both designs locally and built a separate Windows game.",
+             why="You wanted to see the pilots and keep the hangar clear.",
+             working="Both crews walked back and launched the surviving fighter and its replacement.",
+             not_working="Manual input and Android still need testing.",
+             next="Try the walk and pilot view by hand when you’re ready."))
+
+    body = """<p>Both clips follow live simulator flights in the Unreal editor.
+        The stills below come from the packaged Windows game.</p>"""
+    body += page.grid(flight("Delta", 1, "Delta Tree · Orange flight suit and amber trim"),
+                      flight("Glacier", 2, "Glacier Tongue · Blue flight suit and white helmet"))
+    body += """<p><strong>Try it locally.</strong> Open either launcher in the project folder.
+        Each starts with its own copy of a win and keeps your progress.</p>
+        <pre><code>.runtime\\visual28b\\Delta.cmd
+.runtime\\visual28b\\Glacier.cmd</code></pre>
+        <p>At the counter, press <kbd>B</kbd> to build a fighter. Follow the cart until the pilot prompt appears.
+        Hold <kbd>Z</kbd> to look closer. Release to return. Press <kbd>R</kbd> to walk back.</p>"""
+    for i, (view, left, right) in enumerate([
+        ("shuttle", "Delta · Open aisle and amber guide", "Glacier · Open aisle and blue guide"),
+        ("ramp", "Delta · Lettering beside the ramp", "Glacier · Lettering beside the ramp"),
+        ("counter", "Delta · Forked supports", "Glacier · Curved supports"),
+        ("cart", "Delta · Empty cockpit during transfer", "Glacier · Empty cockpit during transfer"),
+        ("pilot", "Delta · Parked pilot from the gallery", "Glacier · Parked pilot from the gallery"),
+        ("restored", "Delta · View after release", "Glacier · View after release"),
+    ]):
+        body += page.grid(frame(sides[0], view, 3 + 2*i, left), frame(sides[1], view, 4 + 2*i, right))
+
+    body += """<p>An early walk exposed camera drift after release. Both repeat walks restored the previous field of view and heading.
+        The checks exercised the camera directly. No keys or mouse movements were simulated.</p>
+        <p>Each carrier used copies of one win to compare building a fighter, building a turret and saving parts.
+        Both real journals, both original wins and all 159 earlier local changes stayed intact.
+        No uploads or publication.</p>"""
+    result += decide.info_thread(
+        "aquila-unreal-r28-result", "Both pilots are visible on the ground and in flight.",
+        short="Flights and Windows walks", body_html=body, follows="aquila-unreal-r27-result")
+    result += decide.whats_next(
+        "aquila-unreal-r28-next", "Next check is a hands-on Windows walk. The build is closed until you’re ready.",
+        short="Manual check", follows="aquila-unreal-r27-next")
+    return page.entry(28, "Both carriers in the Windows game", result, when="2026-12-13 UTC")
+
+
+def game_status(out):
+    result = decide.recap(
+        "No. Both shops work in the game. The new rooms and visible pilots are still in Blender. "
+        "You chose how the fittings should look. They still need modeling, and the flashes need lining up. "
+        "I’d put the changes into a separate Windows build and test both carriers.",
+        [
+            ("In the game", "Both crew walks, assembly, delivery and shared parts work on Windows."),
+            ("Approved", "Both pilot designs, clear canopies, open hangars and shops."),
+            ("Gallery", "The hold control is a report preview only."),
+            ("Fighters", "Keep the outlines. Finish the recessed fittings, canopy paint and flash placement."),
+            ("Deferred", "The AI core rooms remain outside this pass."),
+        ],
+        dict(did="Checked the Windows game file, source and earlier tests against your choices.",
+             why="You asked what you could see if you played today.",
+             working="All six earlier Windows shop comparisons passed.",
+             not_working="The game still has doorway signs and opaque cockpits.",
+             next="Bring the designs into Unreal and check them during a walk, delivery and flight."))
+    scope = """<p><strong>Both carriers.</strong> Open the hangars, put lettering on walls and fit the new shop supports.
+        Add the pilots and clear canopies. Hold to see a parked pilot. Release to restore the previous view.</p>
+        <p><strong>Fighter details.</strong> Clean up the canopy paint, model the recessed fittings and align all four flashes.
+        Keep the flight paths and shop rules.</p>
+        <p><strong>Local Windows test.</strong> Edit the local project and build a separate copy with Unreal 5.9.
+        Run both crew walks, repeat the six shop checks and record close passes.
+        Recheck both journals before launch. Use copies of the original wins. No simulated input, paid work, uploads or publication.</p>"""
+    result += decide.question(
+        "aquila-unreal-r27-windows", "Should I put these changes into a separate Windows build and test both carriers locally?",
+        [("full", "Both carriers with fighter details (my recommendation)"),
+         ("approved", "Rooms, pilots and gallery control only"),
+         ("pause", "Keep game work paused")],
+        short="Windows build", anchors_html=scope,
+        why="I’d finish the fighters too. The same models appear in the shops and in flight.")
+    body = """<p>The Windows game file matches the tested build. The source still places three sign frames along the walk.
+        I checked the files without launching the game. Manual controls and Android remain untested.</p>
+        <p>Earlier game views beside the approved Blender layouts. Camera positions differ.</p>"""
+    for i, (side, key) in enumerate([("Delta", "delta-tree"), ("Glacier", "glacier-tongue")]):
+        pair = []
+        for j, (src, label) in enumerate([
+            (f"media/r19-{side}-shuttle.png", f"{side} · Earlier game walk"),
+            (f"media/r25-{key}-hangar.png", f"{side} · Approved Blender layout"),
+        ]):
+            pair.append(page.figure(src, f"27.{1+2*i+j}", label) if (out / src).is_file()
+                        else f"<p>{label} · Local view unavailable.</p>")
+        body += page.grid(*pair)
+    result += decide.info_thread(
+        "aquila-unreal-r27-result", "The Windows build still uses the earlier art.",
+        short="Game and Blender comparison", body_html=body, follows="aquila-unreal-r26-result")
+    result += decide.whats_next(
+        "aquila-unreal-r27-next", "I’ll wait for your choice before editing the game or launching it.",
+        short="Build scope", follows="aquila-unreal-r26-next")
+    return page.entry(27, "What’s in the game today", result, when="2026-12-13 UTC")
+
+
+def layout_choice(out):
+    result = decide.recap(
+        "You kept both hangars and shops. Floor lights lead to the ramp. Lettering stays on solid walls. "
+        "No signs across the walk or above the entrance.",
+        [
+            ("Delta Tree", "Amber strips, forked ribs and paired wing supports."),
+            ("Glacier Tongue", "Blue seams, swept silver panels and curved wing supports."),
+            ("Hangars", "Keep the walk open between the shuttle wings."),
+            ("Gallery", "Hold for a closer look at the parked pilot. Release to restore your view."),
+            ("Game", "The current build still has doorway signs."),
+        ],
+        dict(did="Recorded both layouts as your choice.",
+             why="You wanted a clear view across the hangar.",
+             working="Both ramps are visible from the aisle in Blender.",
+             not_working="The game still uses the earlier rooms and fighters.",
+             next="Review paused. No further decision due."))
+    pairs = []
+    for i, (view, captions) in enumerate([
+        ("approach", ("Delta Tree · Wall lettering beside the ramp.", "Glacier Tongue · Lettering clear of the shuttle.")),
+        ("shop", ("Delta Tree · Forked supports.", "Glacier Tongue · Curved supports.")),
+    ]):
+        pair = []
+        for j, key in enumerate(("delta-tree", "glacier-tongue")):
+            src = f"media/r25-{key}-{view}.png"
+            pair.append(page.figure(src, f"26.{1+2*i+j}", captions[j]) if (out / src).is_file()
+                        else f"<p>{captions[j]} Local view unavailable.</p>")
+        pairs.append(page.grid(*pair))
+    result += decide.info_thread(
+        "aquila-unreal-r26-result", "Your round 25 reply keeps both Blender layouts.",
+        short="Selected rooms", body_html="".join(pairs), follows="aquila-unreal-r25-result")
+    result += decide.whats_next(
+        "aquila-unreal-r26-next", "Further art or game changes need your approval. The AI core stays deferred.",
+        short="Review paused", follows="aquila-unreal-r25-next")
+    return page.entry(26, "Both open layouts selected", result, when="2026-12-13 UTC")
+
+
+def open_hangars(out):
+    root = HERE.parents[1]
+    study = json.loads((root / "Docs/Testing/native-crew-room-study.json").read_bytes())
+    result = decide.recap(
+        "Both hangars stay open. Floor lights lead to the ramp. The shop name sits on the side wall. "
+        "At the berth, hold the button to see the pilot. Release to return. These are Blender views.",
+        [
+            ("Aisle", "No sign frames, posts or boards across the walk."),
+            ("Delta Tree", "Amber strips climb the forked ribs along the walls."),
+            ("Glacier Tongue", "Blue seams follow the swept silver panels."),
+            ("Pilot", "The closer view aims at the helmet from the same spot."),
+            ("Scope", "No changes to the game or its controls."),
+        ],
+        dict(did="Built separate local scenes for both routes.",
+             why="You wanted an open hangar with any text on the walls.",
+             working="You can see the ramp between the shuttle wings.",
+             not_working="At walking distance, both pilots are still hard to make out.",
+             next="Pick which layouts to keep."))
+
+    stops = [
+        ("hangar", "Hangar", "Amber lines run between the wings.", "Blue lines turn toward the ramp."),
+        ("approach", "Turn", "Forks against the wall.", "Swept panels beside the entrance."),
+        ("ramp", "Ramp", "Shop name on the right wall.", "The way in stays clear."),
+        ("shop", "Shop", "Paired arms under each wing.", "Curved rests follow the wings."),
+        ("berth", "Berth", "Parked, wide view.", "Parked, wide view."),
+        ("pilot", "Pilot", "Orange suit and amber visor.", "Blue suit and white helmet."),
+    ]
+    style = ("font:inherit;cursor:pointer;border:1px solid #668aa1;background:transparent;"
+             "color:inherit;border-radius:.5rem;padding:.5rem .75rem")
+    buttons, views = [], []
+    for i, (key, label, delta, glacier) in enumerate(stops):
+        buttons.append(f'<button type="button" data-go="{key}" style="{style}">{label}</button>')
+        pair = []
+        for j, scene in enumerate(study["copies"]):
+            filename = f'r25-{scene["key"]}-{key}.png'
+            src = root / scene["folder"] / (key + ".png")
+            caption = scene["label"] + " · " + (delta, glacier)[j]
+            local = "media/" + filename
+            if src.is_file():
+                local = page.copy_media(src, out, name=filename)
+            if (out / local).is_file():
+                pair.append(page.figure(local, f"25.{1+2*i+j}", caption, look=key == "hangar"))
+            else:
+                pair.append(f"<p>{html.escape(caption)} Local view unavailable.</p>")
+        views.append(f'<div data-room="{key}">{page.grid(*pair)}</div>')
+    script = page.copy_media(HERE / "crew-rooms.js", out, name="r25-rooms.js")
+    room = f'''<div id="r25-rooms">
+        <p>Choose a stop. At Berth, hold for the pilot and release for the wide view.
+        Choose Pilot to leave the closer view open.</p>
+        <div data-controls hidden><div role="group" aria-label="Crew stops"
+        style="display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0">{"".join(buttons)}
+        <button type="button" data-hold hidden style="{style};touch-action:none;user-select:none;
+        background:#166451;color:white">Hold for pilot</button></div></div>
+        {"".join(views)}</div><script defer src="{script}"></script>
+        <p>Layout choice only. The earlier game still has doorway signs.</p>'''
+    result += decide.question(
+        "aquila-unreal-r25-layout", "Which layouts should we keep?",
+        [("both", "Keep both (my recommendation)"), ("delta", "Keep Delta, revisit Glacier"),
+         ("glacier", "Keep Glacier, revisit Delta"), ("revisit", "Revisit both")],
+        short="Open hangars and shops", anchors_html=room,
+        why="I’d keep both. The wall shapes tell the carriers apart without blocking the walk.")
+
+    proof = """<p>I reopened both scenes and checked the walk from the crossing to the parked fighter.
+        The samples cover three lines across a 1.6 m strip. I checked from 6 cm to 3 m above the floor.</p>
+        <table><thead><tr><th>Carrier</th><th>Clear samples</th><th>View through glass</th></tr></thead>
+        <tbody><tr><td>Delta Tree</td><td>1,677</td><td>Helmet and near shoulder</td></tr>
+        <tr><td>Glacier Tongue</td><td>1,527</td><td>Helmet and near shoulder</td></tr></tbody></table>
+        <p>Each label sits against a solid wall. The shuttles show scale. The hangar walls simplify the hull.
+        The shop shows the main bay only. The pilot appears once the fighter parks.</p>
+        <p>The page switches between stills at 82° and 20°. No walking, game collision or live camera test.</p>"""
+    result += decide.info_thread(
+        "aquila-unreal-r25-result", "Both Blender routes leave the sampled strip clear.",
+        short="Route and cockpit checks", body_html=proof, follows="aquila-unreal-r24-result")
+    result += decide.whats_next(
+        "aquila-unreal-r25-next", "Waiting for your layout choice. Game work needs separate approval. The AI core stays deferred.",
+        short="Room review", follows="aquila-unreal-r24-next")
+    return page.entry(25, "Open hangars and wall lettering", result, when="2026-12-13 UTC")
+
+
+def crew_route_review(out):
+    root = HERE.parents[1]
+    test = root / "Docs/Testing"
+    study = json.loads((test / "native-gallery-framing.json").read_bytes())
+    walks = json.loads((test / "native-shop-route.json").read_bytes())["capture"]
+    carriers = [("Delta", "delta-tree"), ("Glacier", "glacier-tongue")]
+    result = decide.recap(
+        "The two walks look much alike. I’d repeat Delta’s fork and Glacier’s curved panels from the hangar to the shop. "
+        "Keep the wide view while walking. At the berth, let the player look straight at the pilot.",
+        [
+            ("Delta Tree", "Branch the amber lights around the doorway and repeat the fork on the cart."),
+            ("Glacier Tongue", "Overlap silver wall panels and tuck the blue lights into their seams."),
+            ("Route", "Keep the aisle, ramp and cart path clear."),
+            ("Camera", "Zooming toward the cart would miss both helmets."),
+            ("Berth", "Offer a closer look once the crew reaches the parked fighter."),
+        ],
+        dict(did="Compared four stops on both walks and checked where a closer view would land.",
+             why="The crew should recognize the carrier before reading its name.",
+             working="The lit rail leads to the shop on both carriers.",
+             not_working="Both shops use the same door shape and nearly identical work bays.",
+             next="Choose whether to try the rooms in Blender and how the gallery view should work."))
+
+    def existing(source, code, caption):
+        if not (out / source).is_file():
+            return f"<p>{html.escape(caption)} Local view unavailable.</p>"
+        return page.figure(source, code, caption)
+
+    stops = [
+        ("Hangar", "shuttle", "r19-{}-shuttle.png",
+         "Delta · Split the amber light over the workshop sign. Carry both arms down the outer posts.",
+         "Glacier · Wrap the sign in two swept silver panels. Leave a narrow blue gap between them."),
+        ("Ramp", "ramp", "r15-{}-poster.png",
+         "Delta · Repeat the fork at the ramp crest. Mark the last landing with a wide amber band.",
+         "Glacier · Stagger pale panels along the blank wall. Stop the last seam at the shop door."),
+        ("Shop", "work", "r19-{}-work.png",
+         "Delta · Pair the wing cradles on branching supports. Give the amber clamps a visible release.",
+         "Glacier · Nest each wing in a curved cradle. Reveal a blue strip as the cradle drops."),
+        ("Berth", "delivery", "r24-{}-arrival.png",
+         "Delta · Frame the berth number between forked wall ribs. Put tool lockers below the number.",
+         "Glacier · Recess the number between overlapping panels. Keep the sight line above the rail clear."),
+    ]
+    tabs, scenes, clips = [], [], []
+    for i, (title, key, pattern, delta, glacier) in enumerate(stops):
+        tabs.append(f'''<button type="button" data-index="{i}" style="font:inherit;border-radius:.5rem;
+            border:1px solid #668aa1;padding:.42rem .72rem;cursor:pointer">{title}</button>''')
+        pair = []
+        for j, (side, _) in enumerate(carriers):
+            source = root / walks[side]["stills"][key]["file"]
+            name = pattern.format(side)
+            src = page.copy_media(source, out, name=name) if source.is_file() else "media/" + name
+            pair.append(existing(src, f"24.{1+2*i+j}", (delta, glacier)[j]))
+        scenes.append(f'<div data-stop="{key}">{page.grid(*pair)}</div>')
+    for i, (side, key) in enumerate(carriers):
+        spec = study["carriers"][key]
+        marks = json.dumps(spec["crewWalkSeconds"][:4])
+        positions = " · ".join(f"{int(t)//60}:{int(t)%60:02d}" for t in spec["crewWalkSeconds"][:4])
+        clip = existing(f"media/r15-{side}.mp4", f"24.{9+i}", f"{side} · {positions}")
+        clips.append(clip.replace("<video ", f'<video data-marks="{marks}" poster="media/r19-{side}-shuttle.png" '))
+    script = page.copy_media(HERE / "crew-route.js", out, name="r24-route.js")
+    rooms = f'''<div id="r24-route">
+        <p>Earlier game views. Captions describe proposed changes.</p>
+        <div data-buttons hidden><div role="group" aria-label="Crew route stops"
+        style="display:flex;gap:.4rem;flex-wrap:wrap;margin:.65rem 0">{"".join(tabs)}</div></div>
+        {"".join(scenes)}
+        <details><summary style="cursor:pointer">Watch the two walks from this stop</summary>
+        <p>Pick a stop above to line up the walks. Play each recording separately.</p>
+        {page.grid(*clips)}</details></div><script src="{script}" defer></script>
+        <p>Keep the current paths and room heights. Try the new doors, wall panels, lights and cradles in separate scenes.
+        Use the existing pilot designs. No game edits, launch or outside services.</p>'''
+    result += decide.question(
+        "aquila-unreal-r24-rooms", "Should I mock up both carriers’ hangars and shops locally in Blender?",
+        [("both", "Mock up both routes (my recommendation)"),
+         ("delta", "Try Delta Tree first"),
+         ("glacier", "Try Glacier Tongue first"),
+         ("discuss", "Keep discussing the rooms")],
+        short="Hangars and shops", anchors_html=rooms,
+        why="I’d compare the same four stops on both ships to see whether the shapes tell them apart.")
+
+    gallery = """<p>The cart reaches the berth before the crew.
+        I’d keep the normal view while walking and during assembly.
+        Once a parked fighter has a pilot, hold to look through the canopy. Release to restore your view.</p>
+        <p>Earlier Blender tests aimed at each pilot. The game still uses the original fighters.</p>"""
+    for i, (side, key) in enumerate(carriers):
+        gallery += page.grid(
+            existing(f"media/r22-{key}-gallery.png", f"24.{11+2*i}", f"{side} · Wide, 82°"),
+            existing(f"media/r22-{key}-detail.png", f"24.{12+2*i}", f"{side} · Closer, 20°"))
+    result += decide.question(
+        "aquila-unreal-r24-gallery", "When should the gallery show a closer view of the pilot?",
+        [("hold", "While I hold a control (my recommendation)"),
+         ("auto", "Briefly when I reach the berth"),
+         ("wide", "Keep the wide view only")],
+        short="Pilot view", anchors_html=gallery,
+        why="I’d let you choose the moment so you can still watch the delivery.")
+
+    body = """<p>At delivery, the crew trails the cart by about 12 m in the walking estimate.
+        The crew catches up about 3.5 seconds later. The recorded angle changes during that stretch.
+        Offer the closer view once the visitor reaches the berth.</p>
+        <p>At the final stop, the camera follows the cart center. A tighter lens alone would put both helmets above the frame.
+        Estimates below assume 1,600 by 900 pixels without manual turning.</p>
+        <table><thead><tr><th>Fighter</th><th>Helmet above frame at 20°</th><th>Helmet width when centered</th></tr></thead><tbody>"""
+    for side, key in carriers:
+        record = study["carriers"][key]
+        body += (f'<tr><td>{side}</td><td>{-record["cartClose"][1]:.0f} px</td>'
+                 f'<td>{record["pilotClose"][2]:.0f} px</td></tr>')
+    body += """</tbody></table><p>The Blender cameras stood beside the helmets, 5.75 m farther along for Delta and 0.50 m for Glacier.
+        A game test would still need to check the rail, reflections and movement.</p>
+        <p>The game’s conservative roof check leaves 1.10 m on Delta and 0.10 m on Glacier.
+        The earlier 0.89 m figure measures Glacier’s sloping roof over the shop footprint.
+        I’d fit the panels inside the existing walls.</p>"""
+    result += decide.info_thread(
+        "aquila-unreal-r24-result", "A closer view needs to aim at the cockpit.",
+        short="Gallery and roof checks", body_html=body, follows="aquila-unreal-r23-result")
+    result += decide.whats_next(
+        "aquila-unreal-r24-next", "The room choice sets the Blender scope. The camera choice is design only. The AI core stays deferred.",
+        short="Room study", follows="aquila-unreal-r23-next")
+    return page.entry(24, "From the hangar to the pilot’s seat", result, when="2026-12-13 UTC")
+
+
 def shared_parts(out):
     root = HERE.parents[1]
     checks = json.loads((root / "Docs/Testing/native-shared-parts.json").read_bytes())
@@ -808,6 +2593,27 @@ def main(out):
         "aquila-unreal-r18-next", "Paused. The visual discussion can start with the fighters when you choose.",
         short="Visual review", follows="aquila-unreal-r17-next")
     entry = page.entry(18, "Carrier shops saved", saved, when="2026-12-13 UTC") + entry
+    review, plans = visual_review(out)
+    pilots, viewer = pilot_results(out)
+    entry = pilot_choice(out, viewer) + pilots + pilot_study(out) + pilot_direction(out, plans) + review + entry
+    entry = crew_route_review(out) + entry
+    entry = open_hangars(out) + entry
+    entry = layout_choice(out) + entry
+    entry = game_status(out) + entry
+    entry = crew_game(out) + entry
+    entry = crew_playback(out) + entry
+    entry = delivery_camera(out) + entry
+    entry = next_gallery_check() + entry
+    entry = gallery_shortcut(out) + entry
+    entry = gallery_follow(out) + entry
+    entry = delta_hull(out) + entry
+    entry = delivery_checks(out) + entry
+    entry = shop_startup(out) + entry
+    entry = fighter_surfaces(out) + entry
+    entry = fighter_delivery(out) + entry
+    entry = fighter_finish(out) + entry
+    entry = fighter_player(out) + entry
+    entry = fighter_movie(out) + entry
     doc = page.document("Aquila Unreal version", "<main>" + entry + "</main>", "aquila-unreal", folder=HERE)
     decide.require_ok(doc, root=out)
     decide.save_questions(doc, folder=HERE)

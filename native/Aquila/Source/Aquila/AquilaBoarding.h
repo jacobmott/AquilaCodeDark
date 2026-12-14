@@ -19,6 +19,8 @@ public:
     virtual void EndPlay(const EEndPlayReason::Type Reason) override;
     virtual void Tick(float Seconds) override;
     virtual void CalcCamera(float Seconds, FMinimalViewInfo& View) override;
+    void SetPilotLook(TOptional<FVector> Target) { PilotLook=Target; }
+    bool LookingAtPilot() const { return PilotLook.IsSet(); }
     virtual void SetupPlayerInputComponent(UInputComponent* Input) override;
     bool IsOutside() const { return bExterior; }
     bool CompletedBoardingRoute() const { return bArrived; }
@@ -40,6 +42,7 @@ public:
     bool TracksDrone() const;
     int32 ShieldReading() const;
 private:
+    TOptional<FVector> PilotLook;
     friend class FReviewedBoardingWalk;
     friend class FHangarPlaytest;
     friend class FSurveyFlightPlaytest;

@@ -1,0 +1,893 @@
+{
+  "verifiedUTC": "2026-12-13T20:47:49.956347+00:00",
+  "approval": "Jake approved making automated tests wait for graphics preparation while keeping normal gameplay timing in chat after round 34.",
+  "scope": "Windows Development automation on Epic Launcher Unreal Engine 5.9.0 CL 61469031. Both carriers. Fighter orders only. Automated actions, no input injection. Private simulator saves. No change to the player build, clock or assets.",
+  "previous": "Docs/Testing/native-delta-hull-visibility.json",
+  "oldCrossing": {
+    "file": ".runtime/hull34/walkfreshtwo/first/frames/crossing.png",
+    "sha256": "db2b4636f1ab0416f2d1611e98479fd47c9ff6df1607418157c89eda248a3e3a"
+  },
+  "method": "The latent checks poll the static meshes in the shop for up to 60 wall seconds. Hidden pieces can finish graphics preparation before they have a scene proxy. During delivery require the selected pieces to be registered, visible, ready, have a scene proxy and a recent on-screen render timestamp. Captured views are reviewed separately. Only the automated resumed job holds its review clock during preparation.",
+  "gallery": "Early enters at four seconds and late at 19. Immediate starts without the graphics wait or a fixed time step and enters at 19 seconds. First assembly time is the first test update that observes a recent screen draw for each of the three sections. All orders persist 26000 milliseconds.",
+  "limits": "Recent render times cannot establish per-pixel coverage or detect every visual defect. The two and four worker caps only apply to the named test processes. Separate launch directories do not guarantee a cold driver cache. Manual controls and Android were not tested.",
+  "launcher": ".runtime/visual35/build4/Windows/Aquila.exe",
+  "binary": {
+    "file": ".runtime/visual35/build4/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "328d40440c6cd8a6e5f61b78d84fb4b5a853e1e34eb0765599fdcb91eb6ede89"
+  },
+  "packageLog": {
+    "file": ".runtime/visual35/package4.log",
+    "sha256": "850ba70a7997181452b9770bc40cd0d475822f0ec306fb76e544d119a7410aeb"
+  },
+  "evidence": {
+    "pythonTests": 26,
+    "gameCopiesMatched": 148,
+    "artFilesMatched": 1540,
+    "earlierEditsMatched": 159,
+    "previousMediaAndInboxMatched": 182,
+    "originalWinsMatched": true,
+    "realJournalsUnchanged": true,
+    "revision": 151681,
+    "parent": 151680,
+    "priorPlayerBuildMatched": true,
+    "source": [
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaFlightPawn.h",
+        "sha256": "b0fb024c297e18c2346eaa9e8278eebcfc874016d0db74e561183c9c06595874"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaGalleryPlaytest.cpp",
+        "sha256": "d34105e6a50db8afeac00ccdec3bdf8260951ebe475fb65fb9cf341424104eae"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaMachineShop.h",
+        "sha256": "2c9d57e8222c2cf2d550d1abaab151ff2be1a6cbc29d41a0f2016c8880aedbef"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaPartsPlaytest.cpp",
+        "sha256": "747819886514b11c727c5310e3db6ffe7f2d147f9c6fc7e899da44748bfbfcd7"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaRoutePlaytest.cpp",
+        "sha256": "d518416be30906320ea2098c6907728bbebcf274bb348dd6516e0aec49d4093f"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaShopGraphics.h",
+        "sha256": "976d9409d9943f9c347c8e6e89746392eea383ca8e810be727bdd9ec232a3ca9"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaShopPlaytest.cpp",
+        "sha256": "dea1ec77a07fe2138e7e771e7a9f3d9448f7f792248e3d2ef51a2a2d0ca0ffa7"
+      }
+    ]
+  },
+  "tests": {
+    "Glacier": {
+      "Early": {
+        "folder": ".runtime/visual35/tests/Glacier-Early-v4",
+        "carrier": "Glacier Tongue",
+        "mode": "Early",
+        "workerLimit": null,
+        "runs": {
+          "first": {
+            "log": {
+              "file": ".runtime/visual35/tests/Glacier-Early-v4/first/game.log",
+              "sha256": "870b2eb9ddb326fd720a18e3ee7555ed468f8a5e04bc03d8731ca1c6ced43124"
+            },
+            "result": {
+              "file": ".runtime/visual35/tests/Glacier-Early-v4/first/result.json",
+              "sha256": "6581b837fba55f44cb7641dc90e261bcd5865991d7ec37af7fc20c4af6a18074"
+            },
+            "exit": 0,
+            "warnings": {
+              "LogAutomationTest": 3
+            },
+            "saveSHA256": "69dc90ce90453b8628edaa464cae9feb87d93f92674bcaa0dd35464d86292701",
+            "graphics": {
+              "visible": [
+                "assembly",
+                "cart",
+                "crossing",
+                "turn",
+                "berth",
+                "pilot",
+                "restored"
+              ],
+              "waited": true,
+              "meshes": 592,
+              "polls": 0,
+              "seconds": 0.0
+            },
+            "images": {
+              "assembly.png": "f25c7e40ba4ec538d18bd702413a11b3c6f0fd2539b948e52d74f007b84e37c4",
+              "berth.png": "78ec93e2ff9be614439d24c324ec09be128784c8c674e59c7cdd672b582d55af",
+              "cart.png": "18f41ca00c9fd0d0762696f8d6316e9b9e6cea30b7056c47a1f987810d59a23e",
+              "crossing.png": "a7eeb8d70936eb488c8d219bb73830ba26bbe377290f64d5ff86918e3a020968",
+              "pilot.png": "5449102869701b8af7d22c2ac6d81cb22225c1b62ef51ccac6eea53462b2c203",
+              "restored.png": "1648b0709880a506413cab239984588ec8d1b7e70b2aed4a13426d72cd8e0a38",
+              "turn.png": "d8162182c8e7c4a54b642dc211ac486cb5089cc5b75be12be263a4703d85c0fa"
+            },
+            "firstAssemblySeconds": 0.1,
+            "wallSeconds": 5.047,
+            "shopToOrderWallSeconds": 1.057
+          }
+        }
+      },
+      "Late": {
+        "folder": ".runtime/visual35/tests/Glacier-Late-v4",
+        "carrier": "Glacier Tongue",
+        "mode": "Late",
+        "workerLimit": null,
+        "runs": {
+          "first": {
+            "log": {
+              "file": ".runtime/visual35/tests/Glacier-Late-v4/first/game.log",
+              "sha256": "8400e57e66ba95028639911ec351f606c8fca0c8d3e33a5c9492f99e6de78396"
+            },
+            "result": {
+              "file": ".runtime/visual35/tests/Glacier-Late-v4/first/result.json",
+              "sha256": "4fb97fd6f09e234408342cae0d168700a97aa1c82748dc4ad588e4c488b0f90b"
+            },
+            "exit": 0,
+            "warnings": {
+              "LogAutomationTest": 3
+            },
+            "saveSHA256": "69dc90ce90453b8628edaa464cae9feb87d93f92674bcaa0dd35464d86292701",
+            "graphics": {
+              "visible": [
+                "assembly",
+                "cart",
+                "crossing",
+                "turn",
+                "berth",
+                "pilot",
+                "restored"
+              ],
+              "waited": true,
+              "meshes": 592,
+              "polls": 0,
+              "seconds": 0.0
+            },
+            "images": {
+              "assembly.png": "9b0fdb760e138c1f69bde85524fc6264189976dde2179c63538ec2b0afbfdfc8",
+              "berth.png": "17957f8c728650871cc94ba4114f5cef4c688d48147f62b659f5a1b4d85ab2f0",
+              "cart.png": "662810dba3bafed4f2718a8793b433b1a3582580b973753186748851332ff9d6",
+              "crossing.png": "4debaa972e6ac2773b5c2593f5913d6b05695e9deae11b3ac8e871b2c6301b0d",
+              "pilot.png": "df1a92658d0bb884c93b7db914a2be4906ced91b038806300cb121555efc8d52",
+              "restored.png": "208d50f69016330023feb45a8588225629dc0baab1d6e7fdb292dba9cd208e71",
+              "turn.png": "1901f47596832f76df0759f3ed1f54535a0e9f065d1ac17dec55adb52f4bb1a7"
+            },
+            "firstAssemblySeconds": 0.067,
+            "wallSeconds": 3.267,
+            "shopToOrderWallSeconds": 0.558
+          }
+        }
+      },
+      "Route": {
+        "folder": ".runtime/visual35/tests/Glacier-Route-v4",
+        "carrier": "Glacier Tongue",
+        "mode": "Route",
+        "workerLimit": null,
+        "runs": {
+          "first": {
+            "log": {
+              "file": ".runtime/visual35/tests/Glacier-Route-v4/first/game.log",
+              "sha256": "ad9ab9b0c9ff04ba9aab16f14510562f88ed5dfb394a149a101368049f6d77ee"
+            },
+            "result": {
+              "file": ".runtime/visual35/tests/Glacier-Route-v4/first/result.json",
+              "sha256": "38937760d51a977d9827c8b87fab1a61d9a09ff83081cbb75f6d620e0db84695"
+            },
+            "exit": 0,
+            "warnings": {
+              "LogAutomationTest": 3
+            },
+            "saveSHA256": "62961f8ecb951981307bf8866845d2992f166360f1c87fd7b3e6ca2f68fb2d0d",
+            "graphics": {
+              "visible": [
+                "assembly",
+                "cart",
+                "crossing",
+                "berth",
+                "pilot"
+              ],
+              "waited": true,
+              "meshes": 510,
+              "polls": 0,
+              "seconds": 0.0
+            },
+            "images": {
+              "airlock.png": "911489e6452cda85509434c64c28dbab2a10786d4e99ee24fd0422a3210fd037",
+              "assembly.png": "4f54f46806011d8d588beabc581c9b68d4f91c4abcb20c834a3c3189321112b7",
+              "berth.png": "102a0db4a28882a721ae4e47972392f57d8e7854c2294d11a712da7cfe97f034",
+              "cart.png": "a93a27eac29f946e3c972538e40b55adff008262400c915d02fa184bba7e01ca",
+              "counter.png": "769eb4ccef69f63b4a5a04e6cdbbcd232e4f81dff968787f91a30b3e9e43e3a0",
+              "crossing.png": "0539a0bafa970ae3963a3828a6e3217f5b9af349369308d58afc904348a28b11",
+              "descent.png": "6deb61bab5bba9a8491e5aebb722a7c1757246cf0557231acf95daea7f3e6754",
+              "home.png": "ab2729883d4b0d96b07682aa0097ea9f739db45c53ee86dd51002bbadafd0f0f",
+              "pilot.png": "30ea4e07299ea9d8377d15052abb3968d68f8a8a2cca5eb3fd999e409a61025a",
+              "ramp.png": "bcb660c5239ade29cc232d4f667549fdb970549b0f9d6544626a5c1f7508e72e",
+              "restored.png": "4d88aaf7f2caba792416ca54a18ef2ea82ddaaae0ac52939d91d65d03973a142",
+              "shuttle.png": "3bd84a87e510ca7168a62dc78d0f154d3740990eb9a97b8c45d242dbd076c6ca",
+              "station.png": "9c5af1229a190005694c9444d089ec16d63372cce8d34ac53aa922a93b5b3e71"
+            },
+            "clearFrames": 397,
+            "distance": 556.11
+          }
+        }
+      },
+      "Fighter": {
+        "folder": ".runtime/visual35/tests/Glacier-Fighter-v4",
+        "carrier": "Glacier Tongue",
+        "mode": "Fighter",
+        "workerLimit": null,
+        "runs": {
+          "first": {
+            "log": {
+              "file": ".runtime/visual35/tests/Glacier-Fighter-v4/first/game.log",
+              "sha256": "843aabc4f1d5d7bcff7ceb15f42a888a89f82f8476e9b05d7a7266b818bce386"
+            },
+            "result": {
+              "file": ".runtime/visual35/tests/Glacier-Fighter-v4/first/result.json",
+              "sha256": "a7da3ca4bea7d8dafe164316ac019c32738c8dd2ff470269005ff93745ae7c0c"
+            },
+            "exit": 0,
+            "warnings": {
+              "LogAutomationTest": 3
+            },
+            "saveSHA256": "22843dd560e7aea48a7c57e4c30e3cd83e8623d7883a0fc974be87f608ac16ec",
+            "graphics": {
+              "visible": [
+                "ordered"
+              ],
+              "waited": true,
+              "meshes": 592,
+              "polls": 0,
+              "seconds": 0.0
+            },
+            "images": {
+              "ordered.png": "3ef832f6865140da87d13e3fbdb3f61432caff7e9d89694467e605fc826ef41d"
+            }
+          },
+          "reopen": {
+            "log": {
+              "file": ".runtime/visual35/tests/Glacier-Fighter-v4/reopen/game.log",
+              "sha256": "eeaa48cf935a0128eefebaad4e277c3d91764271789812c7322816a8a43cdcf0"
+            },
+            "result": {
+              "file": ".runtime/visual35/tests/Glacier-Fighter-v4/reopen/result.json",
+              "sha256": "1854f2d3908835dcd6e7699772a399749132d88abdf80740b200428a9c613890"
+            },
+            "exit": 0,
+            "warnings": {
+              "LogAutomationTest": 3
+            },
+            "saveSHA256": "d1d5a3ea45c113bc455fafdc0e39e5be2bad82cc58ae615d202ba48a6cb77a1e",
+            "graphics": {
+              "visible": [
+                "cargo",
+                "result"
+              ],
+              "waited": true,
+              "meshes": 592,
+              "polls": 0,
+              "seconds": 0.0
+            },
+            "images": {
+              "cargo.png": "dea509dc567ac0a3e1c744df89f505a922dcac4c4645121f1e6842a7ef238a72",
+              "next.png": "b99af17505e4eb0f20edceefd07402f67db9bce0cb4c6594e9362bf601b4079f",
+              "result.png": "7a77a00b6bda4ae3a15ea8051d0893767cf50f2faf712aaeb67a9b921ef6ed36"
+            }
+          }
+        }
+      },
+      "Immediate": {
+        "folder": ".runtime/visual35/tests/Glacier-Immediate-v4",
+        "carrier": "Glacier Tongue",
+        "mode": "Immediate",
+        "workerLimit": null,
+        "runs": {
+          "first": {
+            "log": {
+              "file": ".runtime/visual35/tests/Glacier-Immediate-v4/first/game.log",
+              "sha256": "508750df6c77bd27e5ab80b556375b6a9a40ab157a09af93e10d6d511c0d2a11"
+            },
+            "result": {
+              "file": ".runtime/visual35/tests/Glacier-Immediate-v4/first/result.json",
+              "sha256": "dcae8b594948f1e466f106f80943974e7c91bc44dc4a49e065c0480a047a0eab"
+            },
+            "exit": 0,
+            "warnings": {
+              "LogAutomationTest": 3
+            },
+            "saveSHA256": "69dc90ce90453b8628edaa464cae9feb87d93f92674bcaa0dd35464d86292701",
+            "graphics": {
+              "visible": [
+                "assembly",
+                "cart",
+                "crossing",
+                "turn",
+                "berth",
+                "pilot",
+                "restored"
+              ],
+              "waited": false
+            },
+            "images": {
+              "assembly.png": "34cd2fda883a1d133c938bc0b6a93746001b0f91d99c831a33baa45f0cbb5821",
+              "berth.png": "c9cd4cf802a2bde5efe6aa8ba19eb0cc6d8b910f59c5b8912686c4ca09b41ffb",
+              "cart.png": "cc2a2b6d519ae50fe1af007ff2b76fd7b04b8fac851a0e0dee041379368dcd28",
+              "crossing.png": "7614cb6521efdeb0683d17746114add00a154099970208173d96d71da9cd600a",
+              "pilot.png": "64e6ae44779c71992ea03f74e41dfabe9ec00daea5d52c7e5c500d21b12a0f63",
+              "restored.png": "58cb5c9df598006029b95b1f68ad3b404a4c2a1f96a2cff7798f51ee96af99ef",
+              "turn.png": "2fe402c983b964aa1d9bc07f7eed6d8b2042073ecaf2dace2986e22ad09c2f13"
+            },
+            "firstAssemblySeconds": 0.009,
+            "wallSeconds": 26.011,
+            "shopToOrderWallSeconds": 5.068
+          }
+        }
+      },
+      "Shop": {
+        "folder": ".runtime/visual35/tests/Glacier-Shop-v4",
+        "carrier": "Glacier Tongue",
+        "mode": "Shop",
+        "workerLimit": null,
+        "runs": {
+          "first": {
+            "log": {
+              "file": ".runtime/visual35/tests/Glacier-Shop-v4/first/game.log",
+              "sha256": "a39213386cef8b29f2758a0769e2617b63371371d2133cc47dc1887bcd6eda01"
+            },
+            "result": {
+              "file": ".runtime/visual35/tests/Glacier-Shop-v4/first/result.json",
+              "sha256": "9508d607a0675ef971aeadbef3f96c1082482e52649e4775af68fa688c07c70a"
+            },
+            "exit": 0,
+            "warnings": {
+              "LogAutomationTest": 3
+            },
+            "saveSHA256": "87f7b11ba432b8b873dc09529a22d8dde191b25cf1e202e4179ed8583389a833",
+            "graphics": {
+              "visible": [
+                "assembly"
+              ],
+              "waited": true,
+              "meshes": 510,
+              "polls": 0,
+              "seconds": 0.0
+            },
+            "images": {
+              "assembly.png": "6bb19bf9c287aa5d8bd7b1ddfe868a2b2a57817cd8854c92c261679321cc2c21",
+              "empty.png": "be7f1183764c0c0968030d3bd6ea8f348d3207f9b417623762514a737e293c15",
+              "winner.png": "5586f5b7d756588a57dc422e8c34ed6253a64912690ead1ada0f807658eded4d"
+            }
+          },
+          "reopen": {
+            "log": {
+              "file": ".runtime/visual35/tests/Glacier-Shop-v4/reopen/game.log",
+              "sha256": "2eeb18b706128904d25192a0642fa2971d1cded3a4aabb0a9443c55732af64ab"
+            },
+            "result": {
+              "file": ".runtime/visual35/tests/Glacier-Shop-v4/reopen/result.json",
+              "sha256": "3d75113b43a2247b364ac94c2bb97bc705b14668eb02dda1eac5ed09c3f4ac18"
+            },
+            "exit": 0,
+            "warnings": {
+              "LogAutomationTest": 3
+            },
+            "saveSHA256": "0c8da5f5da79d73b930317cc527c7db124e0a987401d86b7a29cb79f372b786b",
+            "graphics": {
+              "visible": [
+                "gallery",
+                "transfer",
+                "crossed",
+                "delivered"
+              ],
+              "waited": true,
+              "meshes": 510,
+              "polls": 0,
+              "seconds": 0.0
+            },
+            "images": {
+              "crossed.png": "11f37368d554902a4b74f0176937cba4f2c60751a8eb1069b1001098805d32aa",
+              "delivered.png": "2e82b6c6b66320f28b3253ef9d070cade09a4223cb3797e5b60bcd3945bce247",
+              "gallery.png": "6d91f3fa18e02adec817f70f2e0d98d4ffe36b8add8190e6dd597ee5a7f5eece",
+              "reopened.png": "db26b49d6c3c6019556664428628d5f33a34fab466207f3c5c7c4e04f87a0887",
+              "second.png": "3773577aa74063d339f0cef9f58a438953401ebf7942176feeb42373d9fe9ac3",
+              "third.png": "869cee6c07208d8522fb833ab70629467030671db34f50515c0a85c94f5d54fd",
+              "transfer.png": "4992aaf9096edac79e3d27b9cf3b96503ff6957c85c68689dcf858b999054e5b"
+            }
+          }
+        }
+      }
+    },
+    "Delta": {
+      "Early": {
+        "folder": ".runtime/visual35/tests/Delta-Early-v4",
+        "carrier": "Delta Tree",
+        "mode": "Early",
+        "workerLimit": null,
+        "runs": {
+          "first": {
+            "log": {
+              "file": ".runtime/visual35/tests/Delta-Early-v4/first/game.log",
+              "sha256": "86e97dc77f80b27b3302fbf29e5a1fa2507e6dcb16738b9b2ef59151ce02cd4c"
+            },
+            "result": {
+              "file": ".runtime/visual35/tests/Delta-Early-v4/first/result.json",
+              "sha256": "c04102f2b41d06f6f8f4cdedcab424120687126a6f705710353c14d188e1886c"
+            },
+            "exit": 0,
+            "warnings": {
+              "LogAutomationTest": 3
+            },
+            "saveSHA256": "a2cad3a6edd740e0d93b6c26065d77a5c04ef7c596be0c2dfb74eac49d9d6d51",
+            "graphics": {
+              "visible": [
+                "assembly",
+                "cart",
+                "crossing",
+                "turn",
+                "berth",
+                "pilot",
+                "restored"
+              ],
+              "waited": true,
+              "meshes": 592,
+              "polls": 0,
+              "seconds": 0.0
+            },
+            "images": {
+              "assembly.png": "64cb004ce8271d64f00bca82ce2ae5ca762b77749637875f06ffb0d0e6309ee8",
+              "berth.png": "e4806a31db9931ced890de3b0f850154d17b165e6e491b81add29cc2f8ac676b",
+              "cart.png": "fe3ec979e3ec1bcf28a895155fa087e6e39ee4de917091ce5da62ce116b7b88a",
+              "crossing.png": "368006a7962d7926b1d4c5596c43d2e9da43b2088300542b3d4c65b7443524a9",
+              "pilot.png": "fdf76a599a45c9b7825152b4e20887b5a3275db4ff634e5031a02ae796b31ca9",
+              "restored.png": "95df586e3e565a2f6e1db42a7e8aedf61430dd6e88ca5eabf51fa298c639077c",
+              "turn.png": "2e18b0d91a288cbaa70dc6e9384d0b6c26082f8cd29733b55a0991a1c9995506"
+            },
+            "firstAssemblySeconds": 0.1,
+            "wallSeconds": 2.782,
+            "shopToOrderWallSeconds": 0.661
+          }
+        }
+      },
+      "Late": {
+        "folder": ".runtime/visual35/tests/Delta-Late-four4",
+        "carrier": "Delta Tree",
+        "mode": "Late",
+        "workerLimit": 4,
+        "runs": {
+          "first": {
+            "log": {
+              "file": ".runtime/visual35/tests/Delta-Late-four4/first/game.log",
+              "sha256": "7f34a069d3f4155d1359ecef491d26eb9fadc6ac2e78a2fbd3bc4d46e0b08d0b"
+            },
+            "result": {
+              "file": ".runtime/visual35/tests/Delta-Late-four4/first/result.json",
+              "sha256": "c51ad7cd79b7313b47c20ca5fb6812f79c5e5b012e12561f1325d9d3caeb2e7f"
+            },
+            "exit": 0,
+            "warnings": {
+              "LogAutomationTest": 3
+            },
+            "saveSHA256": "a2cad3a6edd740e0d93b6c26065d77a5c04ef7c596be0c2dfb74eac49d9d6d51",
+            "graphics": {
+              "visible": [
+                "assembly",
+                "cart",
+                "crossing",
+                "turn",
+                "berth",
+                "pilot",
+                "restored"
+              ],
+              "waited": true,
+              "meshes": 592,
+              "polls": 0,
+              "seconds": 0.0
+            },
+            "images": {
+              "assembly.png": "8070de365b6fd28abe6e1aefdc1c28f5ef3878859b8898b19cbb1f2a52c37d02",
+              "berth.png": "b0d2bf2c6ebef4535a47bbeb5ff7d397ec9bd5c8d6eef087dafeb34a94a0946e",
+              "cart.png": "4990f4cfdbe30f91c12209c6bab2c7b360551b0a2c340c3df5a7b8dd2dd45f9c",
+              "crossing.png": "1eba5bd4f19d2e7d842e1cb671eda8464ba1b43c9b76fd0dddecdc4523d59f7a",
+              "pilot.png": "086c9e5a473617959259a4c5fb0f85564296e16c2ccaea1208c95aea6976e4ee",
+              "restored.png": "44240aa5a3bac5ab73dd61d41f57a0cda190b333fbdba967e96acc3af466cb1b",
+              "turn.png": "14b7307503a4e14fef1d51ff58fb12e888d85784f043794d1fe8731adcc01a0e"
+            },
+            "firstAssemblySeconds": 0.1,
+            "wallSeconds": 3.699,
+            "shopToOrderWallSeconds": 0.809
+          }
+        }
+      },
+      "Route": {
+        "folder": ".runtime/visual35/tests/Delta-Route-two4",
+        "carrier": "Delta Tree",
+        "mode": "Route",
+        "workerLimit": 2,
+        "runs": {
+          "first": {
+            "log": {
+              "file": ".runtime/visual35/tests/Delta-Route-two4/first/game.log",
+              "sha256": "f6495d64034484a6bb032e932725e607bd1d893e01d59f770f87e430ae15cb37"
+            },
+            "result": {
+              "file": ".runtime/visual35/tests/Delta-Route-two4/first/result.json",
+              "sha256": "f2866515b7448e209256d27555fa34c9beea4a7a9cc8e9a0e1d515ce9a9e3002"
+            },
+            "exit": 0,
+            "warnings": {
+              "LogAutomationTest": 3
+            },
+            "saveSHA256": "5109ceb1970b2c608034b4936ef2949e002acb64e8b7329e7fd9c4970ddb0621",
+            "graphics": {
+              "visible": [
+                "assembly",
+                "cart",
+                "crossing",
+                "berth",
+                "pilot"
+              ],
+              "waited": true,
+              "meshes": 510,
+              "polls": 0,
+              "seconds": 0.0
+            },
+            "images": {
+              "airlock.png": "9dc4e2986f4bb22b3979173882ec65eb0459f2dc5a59edb11a5e788a3216fbd0",
+              "assembly.png": "ec3488a61b533615b8ab4a37029d8abde1d0b250cb766684cbd1eb3849718a09",
+              "berth.png": "5a2e22290ffa5cbd7bfb898be17158fccd8b6a6f55fc8bcbf14be2d7d5adb164",
+              "cart.png": "c0d5ae2e0e16ff33bd8b819ca210631b2bf836cc3d9c4df0a23cf1625d461d15",
+              "counter.png": "f938b57a2ba980f34ea505cef70f57a52c56a8427f90c92eea0ce2e93b8e1674",
+              "crossing.png": "31dca2a2809b6a12e46470c5b7d4a07ed3d87f4f8d0e9b97e2454a1e143d41d9",
+              "descent.png": "88741c3f1b16ca926cda7543459874351d035d887e5b5923c41e581b2a1ee9c1",
+              "home.png": "1492ffda1ae68ab2882c4a2441f032bf1fc86b9d38c68895342960837b0726f9",
+              "pilot.png": "1528dd827c3a65652c2023f1d57899185da1b49056dace40d76746600dcbcbc8",
+              "ramp.png": "9f06f37e60f3286e5a27074af370e71328a89f83529943cc6c35ce9fe7e625f6",
+              "restored.png": "b71316d0fd0228386700322f59f62f67d746853a6634cf2e14d37e2f841e681c",
+              "shuttle.png": "03ecb6a54ebc8e10898f88e64c395445f567d3d63352766f89aa1455bc54a1c1",
+              "station.png": "01f3cbaceb3dc05bcb770248eed9ad0b43e45a2fc7bb7f57385eb51ad7c23cef"
+            },
+            "clearFrames": 397,
+            "distance": 629.9
+          }
+        }
+      },
+      "Fighter": {
+        "folder": ".runtime/visual35/tests/Delta-Fighter-v4",
+        "carrier": "Delta Tree",
+        "mode": "Fighter",
+        "workerLimit": null,
+        "runs": {
+          "first": {
+            "log": {
+              "file": ".runtime/visual35/tests/Delta-Fighter-v4/first/game.log",
+              "sha256": "ef3d6ba813ab3a74acf67126a7b0826a56b5abbbbe2de32cfa96c9fc7d182b15"
+            },
+            "result": {
+              "file": ".runtime/visual35/tests/Delta-Fighter-v4/first/result.json",
+              "sha256": "9e80d5ed34adb9396bc2d9d43045cef04ad184ace25cc66e621ef689defdcc2b"
+            },
+            "exit": 0,
+            "warnings": {
+              "LogAutomationTest": 3
+            },
+            "saveSHA256": "96a9ffb555406ff5dc5d65ca6910c1320ce5a4a4a2df06eab30201b5c7ab1fc3",
+            "graphics": {
+              "visible": [
+                "ordered"
+              ],
+              "waited": true,
+              "meshes": 592,
+              "polls": 0,
+              "seconds": 0.0
+            },
+            "images": {
+              "ordered.png": "2c6f9d2a66718750a46623b63b23ddab9cdb84819eac970c4f03f10f5c4c14b5"
+            }
+          },
+          "reopen": {
+            "log": {
+              "file": ".runtime/visual35/tests/Delta-Fighter-v4/reopen/game.log",
+              "sha256": "48bcd73c3a24694f2fcf1fb91c43dbae56d0afcc7d0c5ad8eddf4ec2134980c1"
+            },
+            "result": {
+              "file": ".runtime/visual35/tests/Delta-Fighter-v4/reopen/result.json",
+              "sha256": "a005920d8f2d4dd78b0576bf33f8fb2547b702ec39381dcb6813aeeb394c0424"
+            },
+            "exit": 0,
+            "warnings": {
+              "LogAutomationTest": 3
+            },
+            "saveSHA256": "d95a5d1099c11fa472bdc3e7b514fefb2bed31c7973a6955998cc52f79728087",
+            "graphics": {
+              "visible": [
+                "cargo",
+                "result"
+              ],
+              "waited": true,
+              "meshes": 592,
+              "polls": 0,
+              "seconds": 0.0
+            },
+            "images": {
+              "cargo.png": "1583118a2e7781c72150f5ff03235d7520703ec949b53cd9d295eceded3748d8",
+              "next.png": "2c5bb4fcbac7e40af2a7cf9fcf703c41c1721f666ae5377528ece91b68982d2f",
+              "result.png": "6f31d27209e45cabc87082c66983f70dd8ef27f692275bcec3e1412d46daf689"
+            }
+          }
+        }
+      },
+      "Immediate": {
+        "folder": ".runtime/visual35/tests/Delta-Immediate-coldfour4",
+        "carrier": "Delta Tree",
+        "mode": "Immediate",
+        "workerLimit": 4,
+        "runs": {
+          "first": {
+            "log": {
+              "file": ".runtime/visual35/tests/Delta-Immediate-coldfour4/first/game.log",
+              "sha256": "d7583aa5c4b59371004f8a1b601403dfbdeb1d067c60086d5ae8fcd6ae807139"
+            },
+            "result": {
+              "file": ".runtime/visual35/tests/Delta-Immediate-coldfour4/first/result.json",
+              "sha256": "322098d8fd65d6b8f9797d0419d492bbd629b1a0f23b4a1b2dce8e7ad31f86e2"
+            },
+            "exit": 0,
+            "warnings": {
+              "LogAutomationTest": 3
+            },
+            "saveSHA256": "a2cad3a6edd740e0d93b6c26065d77a5c04ef7c596be0c2dfb74eac49d9d6d51",
+            "graphics": {
+              "visible": [
+                "assembly",
+                "cart",
+                "crossing",
+                "turn",
+                "berth",
+                "pilot",
+                "restored"
+              ],
+              "waited": false
+            },
+            "images": {
+              "assembly.png": "efc785082e43590b1bf9d7a4f060290a8fc5e7b4942b5526852ee4fbfe2c1c5e",
+              "berth.png": "a48f1661a7a4bca8d657db7c6d0c2a0681530bedade242f016905754a7bddc4e",
+              "cart.png": "5b1177df94cee5caad9f30b2ac19c2b8c2baa25387fc133344382a9ada9470fd",
+              "crossing.png": "2109fa7767352ce144cdf1663701d66ec7950cecd91c08498ded19f495f6382e",
+              "pilot.png": "e4b9d2a26a43292e3ceb919c284c93d5725930615ed7283aaa9d362871471962",
+              "restored.png": "5008a819f2bc7f72aef857293c33ff06557317dc410b47c9bdeab55cd65e760e",
+              "turn.png": "79292d870ba3db32231c5f80b7ee2f55cbfe4895e6943a4afb2e6127663bf119"
+            },
+            "firstAssemblySeconds": 0.841,
+            "wallSeconds": 26.02,
+            "shopToOrderWallSeconds": 5.12
+          }
+        }
+      },
+      "Shop": {
+        "folder": ".runtime/visual35/tests/Delta-Shop-v4",
+        "carrier": "Delta Tree",
+        "mode": "Shop",
+        "workerLimit": null,
+        "runs": {
+          "first": {
+            "log": {
+              "file": ".runtime/visual35/tests/Delta-Shop-v4/first/game.log",
+              "sha256": "bdab3fed8fd1387ba03f59f6d6865f7406e902ead83115e15c92ba8dc590593c"
+            },
+            "result": {
+              "file": ".runtime/visual35/tests/Delta-Shop-v4/first/result.json",
+              "sha256": "54784704e4d744a007915dd9d505a8adae97cb0eec212152bc4430269a5bb936"
+            },
+            "exit": 0,
+            "warnings": {
+              "LogAutomationTest": 3
+            },
+            "saveSHA256": "1d9126ed26b283b40b4c29aba00ebbb500f4048bbd367b3fad4709ec6f3dd554",
+            "graphics": {
+              "visible": [
+                "assembly"
+              ],
+              "waited": true,
+              "meshes": 510,
+              "polls": 0,
+              "seconds": 0.0
+            },
+            "images": {
+              "assembly.png": "38a6eee14aa704a7e8a942586d8445ec452f56488107c0b7ecb352350fcc1d87",
+              "empty.png": "6ad1c6f97f80a40db95ee79fda5e42abfb4f0acd11e96cfbcf1d87aa00ec74ef",
+              "winner.png": "d82f59e40486592c835165fd658dc68033430a1b5aff6dac6a28af992d4081bc"
+            }
+          },
+          "reopen": {
+            "log": {
+              "file": ".runtime/visual35/tests/Delta-Shop-v4/reopen/game.log",
+              "sha256": "2d2f2724174a44aa55c9d7b823b2e179f4402c8903aeb38168bbdc1dd8a37faf"
+            },
+            "result": {
+              "file": ".runtime/visual35/tests/Delta-Shop-v4/reopen/result.json",
+              "sha256": "5fc3bbf7e66f242542a34768ea9270759f0c486701037a3f00f0eaea283733fe"
+            },
+            "exit": 0,
+            "warnings": {
+              "LogAutomationTest": 3
+            },
+            "saveSHA256": "5198b32e4ec29a20b2a073cffc1100803b885c782d74d0915894cadcd920ba7a",
+            "graphics": {
+              "visible": [
+                "gallery",
+                "transfer",
+                "crossed",
+                "delivered"
+              ],
+              "waited": true,
+              "meshes": 510,
+              "polls": 0,
+              "seconds": 0.0
+            },
+            "images": {
+              "crossed.png": "cd8b7ed3592da8f5eeaf4e8de452252b705362527d12f192f0b3c379d56a64c2",
+              "delivered.png": "3674c71e600b3e392bc27fff002edd2c000c8ee2d41878d57a83959cb15d55da",
+              "gallery.png": "e8d66b986b0b40a22c31f78278d80b1241370becc94fc7bf0a60f4cbaf616028",
+              "reopened.png": "131ea08f065330f4c42e9e54d41897a9c01be2c6dfb0a468edac2f501155ce42",
+              "second.png": "410c4f1b1b4be4e70525eea9a0d5a4b606161e7e6acd160fb779b75e51e3cf3e",
+              "third.png": "2bf4c53d7417a0eeb929bf8251ed84da3cd2a40700c6c9facd46b7a5f825b532",
+              "transfer.png": "b972a4f7fb0316d57f757babf9a875aa56fa69fd3bdd61cbd2347c1a040a2755"
+            }
+          }
+        }
+      }
+    }
+  },
+  "earlierStressChecks": {
+    "Late": {
+      "folder": ".runtime/visual35/tests/Delta-Late-four2",
+      "carrier": "Delta Tree",
+      "mode": "Late",
+      "workerLimit": 4,
+      "runs": {
+        "first": {
+          "log": {
+            "file": ".runtime/visual35/tests/Delta-Late-four2/first/game.log",
+            "sha256": "1de9984b364385a15f66e5b20a29246ae54410dc247c24aa01634ae3f5d5827a"
+          },
+          "result": {
+            "file": ".runtime/visual35/tests/Delta-Late-four2/first/result.json",
+            "sha256": "2a6d6df5749d1758fb34f6be41bfd1a261d9fe0cea2bf71e9584ee36e34c1501"
+          },
+          "exit": 0,
+          "warnings": {
+            "LogAutomationTest": 3
+          },
+          "saveSHA256": "a2cad3a6edd740e0d93b6c26065d77a5c04ef7c596be0c2dfb74eac49d9d6d51",
+          "graphics": {
+            "visible": [
+              "assembly",
+              "cart",
+              "crossing",
+              "turn",
+              "berth",
+              "pilot",
+              "restored"
+            ],
+            "waited": true,
+            "meshes": 592,
+            "polls": 1532,
+            "seconds": 4.757
+          },
+          "images": {
+            "assembly.png": "5088d2a48163f0a4fcbedfd5cf25b1be58c431007432f084c65c73b2c912e0a8",
+            "berth.png": "297c054109faa7c86c47d119686c9c3126be821faf6a2f9ba23bafa442120b98",
+            "cart.png": "54a673c6d9e2442a20c7883b2fbfc05eae2829c14d83f1e89688f2abbf368176",
+            "crossing.png": "43b939c02a65929db2c24a4da119a545ae9f3138715a4dbfa8ee17329261c247",
+            "pilot.png": "340eb965de5f781d141bf67a10bd05e6c85c7f6ea6f6d2e3eaf855be27f99355",
+            "restored.png": "5db4d9bedfb6ae8406d22ddbc88b4828f4398dfdc5891eb482ffb64e5ddc274a",
+            "turn.png": "f919c135521dbffb2c7f9b16c7328b3841d811123a2836293f355cd4dc8c0341"
+          },
+          "firstAssemblySeconds": 0.1,
+          "wallSeconds": 3.856,
+          "shopToOrderWallSeconds": 5.756
+        }
+      }
+    },
+    "Route": {
+      "folder": ".runtime/visual35/tests/Delta-Route-coldtwo",
+      "carrier": "Delta Tree",
+      "mode": "Route",
+      "workerLimit": 2,
+      "runs": {
+        "first": {
+          "log": {
+            "file": ".runtime/visual35/tests/Delta-Route-coldtwo/first/game.log",
+            "sha256": "a1d9a1e2dcf1554d49dd8a37abe8e134022e7ce57bba3607484736d6031f58dd"
+          },
+          "result": {
+            "file": ".runtime/visual35/tests/Delta-Route-coldtwo/first/result.json",
+            "sha256": "9a4659ccbe8ea143c4efece1fad4cbf11a0daf6ca04176e587b29f65b692706e"
+          },
+          "exit": 0,
+          "warnings": {
+            "LogAutomationTest": 3
+          },
+          "saveSHA256": "5109ceb1970b2c608034b4936ef2949e002acb64e8b7329e7fd9c4970ddb0621",
+          "graphics": {
+            "visible": [
+              "assembly",
+              "cart",
+              "crossing",
+              "berth",
+              "pilot"
+            ],
+            "waited": true,
+            "meshes": 510,
+            "polls": 3310,
+            "seconds": 10.86
+          },
+          "images": {
+            "airlock.png": "947e341cd131cdcfe8230e3e492cb5537231d5aa222475b77ffbcf184eea9d00",
+            "assembly.png": "9ea37c8ba9aca8a218cc458cd1df99b8ed48380ce39cda096e0f49147b39138d",
+            "berth.png": "7bf30ca7ef0b13dbd09e441dd4f34eca5499f63d6fffb30414c67a2e188fa15d",
+            "cart.png": "f637d14815d4e902b1c9abf215f7744754f4a7f27ec93ebc2c4403c7614b5f79",
+            "counter.png": "1c27c94a67072a789f5ef26ef03ed5a91520c4a96de401075cd95a84e571bafd",
+            "crossing.png": "1b60ca30dd337afb142fc1577576d8118eb42d92330409284024d9992b54c98d",
+            "descent.png": "6d97e08ba42a5429f35fe90bacb63181943667222888532ce719ec0d748552f7",
+            "home.png": "6d720728e4c0c2a27b061f259f2c17238968d31b2b956bf8755afa5828d80486",
+            "pilot.png": "d91d9edb07eddbeece650e6c2e0fca331d373ebff165b743ff3b2c0b56c98604",
+            "ramp.png": "df989cab4090801769e2c5b389b28c13c71d59ae8846d884b4e52c9839745f74",
+            "restored.png": "6a8e0913216dca8a36a10ad04d8be94ffcdfeb797b6f4a7ced9b831be9c135d7",
+            "shuttle.png": "c5d7c6a6d33baaa58e7a0e8834f5af04abb152bd1108516178e23e1892c74e45",
+            "station.png": "43c69523a66268e59046fdbb6dd676db2c95bb37860afd26b95ef80588e1bdba"
+          },
+          "clearFrames": 397,
+          "distance": 629.9
+        }
+      }
+    }
+  },
+  "earlierStressBuild": {
+    "game": {
+      "file": ".runtime/visual35/build2/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "sha256": "8d1f432ceaac76dc0ac36296ec195f156061df023bd9ff5e43d7d6319093c5f6"
+    },
+    "laterCorrection": "Fixed a separate restart test and moved the assembly sample to the wide shop view. Both worker limits were repeated with the final executable."
+  },
+  "earlierAssembly": {
+    "result": {
+      "file": ".runtime/visual35/tests/Glacier-Early-v3/first/result.json",
+      "sha256": "5d06d844c6a2ea3c88e494e59aaad9c3047df22612c8d7a03841b92b52dfb4db"
+    },
+    "log": {
+      "file": ".runtime/visual35/tests/Glacier-Early-v3/first/game.log",
+      "sha256": "adc1e8318bcf0e688aff4c9cf242df831d2a9d9067c0c441108dc20162fd8089"
+    },
+    "reason": "The far wing in the early Glacier gallery lacked a recent on-screen draw at seven seconds despite having a proxy. Sample all three separate sections at two seconds in the wide view, before entering the gallery. Keep the immediate run at seven seconds to allow measurement of late startup."
+  },
+  "restartFailure": {
+    "result": {
+      "file": ".runtime/visual35/tests/Delta-Shop-default/reopen/result.json",
+      "sha256": "709c511e6c8bc565d38427d692346e4c02a7876e1c66b044138c706155d1cd7a"
+    },
+    "log": {
+      "file": ".runtime/visual35/tests/Delta-Shop-default/reopen/game.log",
+      "sha256": "31eec0d6633d288951eca51296a6a1cb1c46cb4ece6686979f61897d0e5c9c30"
+    },
+    "reason": "Two automation steps reused the same number. The test tried to inspect a shop after leaving. Kept the delayed pilot check inside the delivery step. Retested both restarts through completion."
+  },
+  "rejected": [
+    {
+      "log": {
+        "file": ".runtime/visual35/tests/Delta-Late-four/first/game.log",
+        "sha256": "e18c02ec30b89a858bc806da4642f52d8d3be1291938338f731eaf5e96ac482a"
+      },
+      "result": {
+        "file": ".runtime/visual35/tests/Delta-Late-four/first/result.json",
+        "sha256": "2f7a73b57491f5cd9721aee263f6ddbd2c2cedba6c430adc9d6033c63d4d4562"
+      },
+      "reason": "First gallery test compared the restored angle to the angle when the visitor stopped. Tracking was still turning. Capture the reference just before pilot inspection after a second at rest and retain the 0.05 degree tolerance."
+    }
+  ]
+}

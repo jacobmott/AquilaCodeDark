@@ -71,6 +71,7 @@ public:
     void ToggleBridge();
     void LeaveDuelBridge();
     void SwitchDuelShip();
+    void FrameDelivery(const AAquilaBoardingWalker& Walker,FMinimalViewInfo& View) const;
 private:
     friend class FAquilaCombatFeedbackFrames;
     friend class FAquilaCarrierShieldViewsTest;
@@ -90,6 +91,7 @@ private:
     friend class FAquilaShopPlaytest;
     friend class FAquilaPartsPlaytest;
     friend class FAquilaRoutePlaytest;
+    friend class FAquilaGalleryPlaytest;
     friend class FAquilaBreakupFrames;
     friend class FAquilaSimulatorTest;
     friend class FAquilaObserverTest;
@@ -169,6 +171,12 @@ private:
     int32 ShopStop=0;
     bool bWalkAssigned=false;
     bool bShopTour=false;
+#if WITH_DEV_AUTOMATION_TESTS
+    bool bInspectPreview=false;
+    int32 CrewFilmSide=INDEX_NONE;
+    double CrewFilmStart=-1.;
+    uint8 FilmedLights=0;
+#endif
     bool bTourStarted=false;
     double TourWait=0.;
     void LeaveShopWalk();

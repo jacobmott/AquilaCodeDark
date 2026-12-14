@@ -1,4 +1,5 @@
 #include "AquilaFlightPawn.h"
+#include "AquilaCrewArt.h"
 #include "AquilaGameMode.h"
 #include "Camera/CameraComponent.h"
 #include "Components/PrimitiveComponent.h"
@@ -132,6 +133,31 @@ void AAquilaFlightPawn::UpdateCamera()
         {
             const bool Glacier=CameraTarget==EAquilaCameraTarget::GlacierFighter;
             const auto& Fighter=C.DuelStats->Flight->Stores[int32(Glacier)].Fighters[WatchedFighter];
+#if WITH_DEV_AUTOMATION_TESTS
+            // Follow an actual sortie in the isolated review. Never steer, pause or fire on its behalf.
+            if (CrewFilmSide==int32(Glacier) && (Fighter.Leg==EAquilaEscortLeg::Outbound || Fighter.Leg==EAquilaEscortLeg::OnStation))
+            {
+                const double Unit=FAquilaCarrierStores::FighterMetre(Glacier)*ExteriorScale;
+                if (CrewFilmStart<0.)
+                {
+                    CrewFilmStart=C.BattleTime;
+                    UE_LOG(LogTemp,Display,TEXT("Crew flight | %s | time %.2f | scale %.3f"),
+                        Glacier ? TEXT("Glacier") : TEXT("Delta"),CrewFilmStart,Unit);
+                }
+                const double Age=C.BattleTime-CrewFilmStart;
+                const double Near=FMath::SmoothStep(0.,4.,Age)*(1.-FMath::SmoothStep(7.,11.,Age));
+                const double Angle=FMath::DegreesToRadians(32.+FMath::Min(Age,15.)*7.);
+                const FVector Aim=AquilaCrewArt::Helmet(Glacier)*Near;
+                const FVector Offset=FVector(FMath::Cos(Angle),-FMath::Sin(Angle),.38+.08*Near).GetSafeNormal();
+                const double Width=FMath::Lerp(64.,10.,Near)*Unit;
+                const double Radius=FMath::Max(Width*1.55,15.+30.*Unit);
+                const FQuat Facing=FRotationMatrix::MakeFromXZ(-Offset,FVector::UpVector).ToQuat();
+                ObserverOrigin=Fighter.Position;
+                Camera->SetFieldOfView(float(FMath::RadiansToDegrees(2.*FMath::Atan(.5*Width/Radius))));
+                Camera->SetRelativeLocationAndRotation(Fighter.Attitude.RotateVector(Aim*Unit+Offset*Radius),Fighter.Attitude*Facing);
+                return;
+            }
+#endif
             const FVector Gate=FAquilaCarrierStores::BayPoint(C,Glacier,{0,30,10});
             const FVector Out=(Gate-FAquilaCarrierStores::BayPoint(C,Glacier,{0,0,10})).GetSafeNormal();
             // Keep the observation point at the open door while the craft is still inside.

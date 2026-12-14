@@ -43,10 +43,14 @@ class WorkshopTests(unittest.TestCase):
             job["berths"][1] = dict(berth=2, empty=False, hull=20)
             snapshot = run / "Delta.json"
             snapshot.write_text(json.dumps(job))
-            for name in "station airlock shuttle ramp counter assembly cart berth descent home".split():
+            for name in "station airlock shuttle ramp counter assembly cart crossing berth pilot restored descent home".split():
                 (frames / (name + ".png")).write_bytes(b"\x89PNG\r\n\x1a\n" + bytes(8) + struct.pack(">II", 1600, 900))
             legs = [("out", range(1, 7)), ("return", range(6, -1, -1))]
             log = "Shop site | Delta Tree | fits=1\nShop order | Delta\nShop delivered | Delta\n"
+            log += "LogAutomationController: Shop graphics ready | meshes 891 polls 5 seconds 0.541\n"
+            log += "".join(f"LogAutomationController: Shop graphics visible | {name}\n"
+                           for name in "assembly cart crossing berth pilot".split())
+            log += "LogAutomationController: Delivery view | 397 clear frames | back on foot\n"
             log += "".join(f"LogTemp: Display: Crew {leg} | Delta Tree | stop {n} | shop 0 0 0\n"
                            for leg, stops in legs for n in stops)
             log += ("LogAutomationController: Display: Test Completed. Result={Success} Name={CrewRoute} Path={Aquila.Windows.CrewRoute}\n"
@@ -58,7 +62,8 @@ class WorkshopTests(unittest.TestCase):
                 return shop.inspect_route(run, "Delta", snapshot, False)
 
             self.assertEqual(verify(log)["home"], .15)
-            for token in ("step 0.146", "stop 0", "replacement 1", "home 0.150", "Shop delivered |", "Result={Success}"):
+            for token in ("step 0.146", "stop 0", "replacement 1", "home 0.150", "Shop delivered |", "Result={Success}",
+                          "graphics ready", "visible | crossing", "visible | pilot", "397 clear"):
                 with self.subTest(token=token), self.assertRaises(RuntimeError):
                     verify(log.replace(token, token.split()[0] + " 9"))
             job["berths"][0]["hull"] = 20

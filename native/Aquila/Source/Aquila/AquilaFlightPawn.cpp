@@ -306,6 +306,18 @@ void AAquilaFlightPawn::BeginPlay()
     }
     BuildOverlay();
     AddShipIntercom();
+#if WITH_DEV_AUTOMATION_TESTS && PLATFORM_WINDOWS
+    FString Side;
+    const TCHAR* ReviewArgs=FCommandLine::Get();
+    if (Game() && Game()->Session()==EAquilaSession::Simulator && FParse::Param(ReviewArgs,TEXT("AgentMode")) &&
+        FParse::Param(ReviewArgs,TEXT("RenderOffscreen")) && FParse::Value(ReviewArgs,TEXT("AquilaCrewFlight="),Side) &&
+        (Side==TEXT("Delta") || Side==TEXT("Glacier")))
+    {
+        CrewFilmSide=Side==TEXT("Glacier") ? 1 : 0;
+        if (Overlay) Overlay->SetVisibility(EVisibility::Collapsed);
+        if (IntercomOverlay) IntercomOverlay->SetVisibility(EVisibility::Collapsed);
+    }
+#endif
     bStartAboard=Game() && Game()->Session()==EAquilaSession::Simulator && FParse::Param(FCommandLine::Get(),TEXT("AquilaDuelAboard"));
     bStartTurretTrial=Game() && Game()->Session()==EAquilaSession::Simulator && FParse::Param(FCommandLine::Get(),TEXT("AquilaTurretTrial"));
     FString Demo;
@@ -615,6 +627,9 @@ void AAquilaFlightPawn::Tick(float Seconds)
         }
         if (G->Campaign.DuelStats && G->Campaign.DuelStats->Flight) FrameCarrierFlight(EAquilaCameraTarget::Free);
         else FrameFreeView(FramingPoint);
+#if WITH_DEV_AUTOMATION_TESTS
+        if (CrewFilmSide!=INDEX_NONE) WatchEscort(CrewFilmSide==1);
+#endif
         bObserverPlaced = true;
         UpdateCursor();
     }

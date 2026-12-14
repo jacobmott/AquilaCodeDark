@@ -40,6 +40,19 @@ def inspect_job(carrier, data):
     return berth
 
 
+def inspect_graphics(log, phases, *, immediate=False):
+    ready = re.findall(r"LogAutomationController: Shop graphics ready \| meshes (\d+) polls (\d+) seconds ([\d.]+)", log)
+    visible = re.findall(r"LogAutomationController: Shop graphics visible \| (\w+)", log)
+    require(len(ready) == int(not immediate), "Missing or unexpected shop graphics wait")
+    require(visible == phases.split() and "Missing delivery graphics" not in log and "Shop graphics timeout" not in log,
+            "Incomplete delivery graphics checks")
+    if immediate:
+        return dict(visible=visible, waited=False)
+    meshes, polls, seconds = ready[0]
+    require(int(meshes) >= 5 and 0 <= float(seconds) <= 60., "Invalid shop graphics preparation")
+    return dict(visible=visible, waited=True, meshes=int(meshes), polls=int(polls), seconds=float(seconds))
+
+
 def inspect_shop(folder, carrier, snapshot, reopen):
     check_cook(folder / "game.log")
     log = (folder / "game.log").read_text(encoding="utf-8-sig", errors="replace")
@@ -72,7 +85,8 @@ def inspect_shop(folder, carrier, snapshot, reopen):
     else:
         require(f"Shop order | {name} | duel=2 berth={berth} parts={berth}" in log, "Wrong order")
         expected = {"winner", "empty", "assembly"}
-    return dict(carrier=name, reopened=reopen, berth=berth, events=events, save=snapshot.name, saveSHA256=digest(snapshot),
+    graphics = inspect_graphics(log, "gallery transfer crossed delivered" if reopen else "assembly")
+    return dict(carrier=name, reopened=reopen, berth=berth, events=events, graphics=graphics, save=snapshot.name, saveSHA256=digest(snapshot),
                 images=inspect_frames(folder, expected))
 
 
@@ -104,9 +118,13 @@ def inspect_route(folder, carrier, snapshot, reopen):
     require(trip, "Missing walk measurements")
     distance, step, home = map(float, trip.groups())
     require(485. < distance < 650. and 0. < step <= .21 and home < .4, "Walk not continuous")
-    images = inspect_frames(folder, {"station", "airlock", "shuttle", "ramp", "counter", "assembly",
-                                     "cart", "berth", "descent", "home"})
-    return dict(carrier=name, berth=berth, events=events, metres=distance, maxStep=step, home=home,
+    graphics = inspect_graphics(log, "assembly cart crossing berth pilot")
+    sightline = re.findall(r"Delivery view \| (\d+) clear frames \| back on foot", log)
+    require(len(sightline) == 1 and int(sightline[0]) > 150, "Missing crew camera checks")
+    views = {"station", "airlock", "shuttle", "ramp", "counter", "assembly", "cart", "crossing",
+             "berth", "pilot", "restored", "descent", "home"}
+    images = inspect_frames(folder, views)
+    return dict(carrier=name, berth=berth, events=events, graphics=graphics, metres=distance, maxStep=step, home=home,
                 stops=[p[-1] for p in path], images=images, saveSHA256=digest(snapshot))
 
 
@@ -117,8 +135,11 @@ def main():
     mode.add_argument("--visit", choices=NAMES, help="Visit a private copy of a one-loss save, retaining progress")
     mode.add_argument("--walk", choices=NAMES, help="Start from the crew station with a private simulator save")
     mode.add_argument("--check-route", choices=(*NAMES, "both"), help="Walk to the shop, order, return and launch")
+    parser.add_argument("--graphics-workers", choices=(2, 4), type=int, help="Limit graphics preparation for --check-route")
     mode.add_argument("--verify", choices=(*NAMES, "both"), help="Check a delivery, restart and next two duels")
     args = parser.parse_args()
+    if args.graphics_workers and not args.check_route:
+        parser.error("--graphics-workers requires --check-route")
     check()
     game = args.game.resolve()
     check_package(game)
@@ -134,7 +155,8 @@ def main():
             root = walks / stamp / side
             seed(root, side)
             (root / "original.json").write_bytes((root / "NextDuel" / f"{side}.json").read_bytes())
-            launch(game, root, "Simulator", (side, 1), shop_review=inspect_route, visit=side, crew=True)
+            launch(game, root, "Simulator", (side, 1), shop_review=inspect_route, visit=side, crew=True,
+                   graphics_workers=args.graphics_workers)
         return
     if args.visit:
         player = RUNS / "player" / args.visit
