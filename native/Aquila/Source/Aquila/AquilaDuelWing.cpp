@@ -59,6 +59,9 @@ TOptional<FAquilaDuelWing> ReadWing(const FString& Path,bool Glacier)
     }
     // Round 9 checkpoints contain only berths. They precede the first parts allocation.
     Wing.Supply.Duel=2;
+    FString Winner;
+    if (Root->TryGetStringField(TEXT("winnerId"),Winner))
+        FGuid::ParseExact(Winner,EGuidFormats::Digits,Wing.Supply.Winner);
     if (Version>=2)
     {
         int32 Target=0,Elapsed=0;
@@ -163,6 +166,7 @@ bool FAquilaDuelWing::Write(const FString& Directory) const
     Root->SetStringField(TEXT("carrier"),Carrier());
     Root->SetNumberField(TEXT("capacity"),Slots.Num());
     Root->SetNumberField(TEXT("duel"),Supply.Duel);
+    if (Supply.Winner.IsValid()) Root->SetStringField(TEXT("winnerId"),Supply.Winner.ToString(EGuidFormats::Digits));
     Root->SetNumberField(TEXT("partsMask"),Supply.PartsMask);
     Root->SetBoolField(TEXT("shop"),bShop);
     Root->SetNumberField(TEXT("jobBerth"),Job+1);

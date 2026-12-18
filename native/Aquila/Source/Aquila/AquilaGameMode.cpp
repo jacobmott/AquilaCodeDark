@@ -42,6 +42,10 @@ void AAquilaGameMode::InitGame(const FString& MapName, const FString& Options, F
         if (!WingDirectory.IsEmpty())
             for (int32 Side=0; Side<2; ++Side)
                 HasSavedWing[Side]=FAquilaDuelWing::Load(WingDirectory,Side!=0).IsSet();
+        // A test gets no archive unless it asks for an isolated one.
+        if (!WingDirectory.IsEmpty() && (!FParse::Param(Args,TEXT("AgentMode")) ||
+            FParse::Param(Args,TEXT("AquilaHistoryTest"))))
+            HistoryDirectory=FPaths::GetPath(WingDirectory)/TEXT("ShipHistory");
     }
     FString TrialSide;
     if (FParse::Value(Args,TEXT("AquilaHangarTrial="),TrialSide))
@@ -54,7 +58,9 @@ void AAquilaGameMode::InitGame(const FString& MapName, const FString& Options, F
         Trial.Start(Campaign,TrialSide==TEXT("Glacier"),TestDirectory,FParse::Param(Args,TEXT("AquilaHangarReload")));
         return;
     }
-    if (bDesktop && Mode.Equals(TEXT("Boarding"), ESearchCase::IgnoreCase))
+    if (bDesktop && Mode.Equals(TEXT("FighterArena"), ESearchCase::IgnoreCase))
+        StartFighterArena();
+    else if (bDesktop && Mode.Equals(TEXT("Boarding"), ESearchCase::IgnoreCase))
     {
         ActiveSession = EAquilaSession::Boarding;
         Campaign.Loadout = FAquilaDuelLoadout::Carriers();
@@ -126,9 +132,20 @@ void AAquilaGameMode::TravelToBoarding(bool bEnter)
     UGameplayStatics::OpenLevel(this, TEXT("/Engine/Maps/Entry"), true, bEnter ? TEXT("AquilaView=Boarding") : TEXT("AquilaView=Menu"));
 }
 
+void AAquilaGameMode::StartFighterArena(bool Swap,FAquilaArenaLoadout Loadout)
+{
+    if (InReplay() || (ActiveSession!=EAquilaSession::Menu && ActiveSession!=EAquilaSession::FighterArena)) return;
+    ActiveSession=EAquilaSession::FighterArena;
+    ArenaDraft.Reset();
+    Arena.Emplace(Swap,Loadout);
+    NewHistory(true);
+    bPaused=bSlowArena=bArenaReady=false;
+    UE_LOG(LogTemp,Display,TEXT("Fighter arena | %s start | equipment enabled | fighter effects | momentum | spectator cameras | tracking"),Swap ? TEXT("swapped") : TEXT("standard"));
+}
+
 void AAquilaGameMode::StartDuel(FAquilaDuelLoadout Loadout, bool bFly)
 {
-    if (ActiveSession == EAquilaSession::Match) return;
+    if (InReplay() || ActiveSession == EAquilaSession::Match || Arena) return;
     Supply=FAquilaShopStock{};
     Servicing.Reset();
     WingError.Reset();
@@ -138,6 +155,7 @@ void AAquilaGameMode::StartDuel(FAquilaDuelLoadout Loadout, bool bFly)
     Campaign = FAquilaCampaign();
     bFittingOpen = false;
     Campaign.BeginDuel(Loadout, true);
+    NewHistory(bFly);
     for (auto& Mind : ShipMinds) Mind=FAquilaShipMind{};
     if (bFly)
     {
@@ -150,13 +168,15 @@ void AAquilaGameMode::StartDuel(FAquilaDuelLoadout Loadout, bool bFly)
 
 bool AAquilaGameMode::NextDuel(TOptional<bool> ResumeGlacier,bool Visit)
 {
-    if (Servicing || HangarTrial || bFittingOpen || WingDirectory.IsEmpty()) return false;
+    if (InReplay() || Servicing || HangarTrial || bFittingOpen || WingDirectory.IsEmpty()) return false;
     if (ResumeGlacier.IsSet() ? ActiveSession!=EAquilaSession::Menu :
         ActiveSession!=EAquilaSession::Simulator || !FAquilaDuelWing::Recovered(Campaign)) return false;
 
     // Read back the actual checkpoint before replacing the finished duel. A failed save keeps the old view.
+    auto Stock=Supply;
+    if (!ResumeGlacier.IsSet()) Stock.Winner=Recording ? Recording->Ship[int32(Campaign.EnemyHull>0.)] : FGuid();
     auto Saved=ResumeGlacier.IsSet() ? FAquilaDuelWing::Load(WingDirectory,*ResumeGlacier)
-        : FAquilaDuelWing::Save(WingDirectory,Campaign,Supply,Visit);
+        : FAquilaDuelWing::Save(WingDirectory,Campaign,Stock,Visit);
     if (!Saved || (Visit && !Saved->SetShop(WingDirectory,true)))
     {
         WingError=TEXT("Could not open the simulator wing save. Check the save folder.");
@@ -168,6 +188,7 @@ bool AAquilaGameMode::NextDuel(TOptional<bool> ResumeGlacier,bool Visit)
     StartDuel(MoveTemp(Fresh),true);
     Servicing=MoveTemp(Saved);
     Supply=Servicing->Supply;
+    if (Recording && Supply.Winner.IsValid()) Recording->Ship[int32(Servicing->bGlacier)]=Supply.Winner;
     Servicing->Service(Campaign,0.);
     UE_LOG(LogTemp,Display,TEXT("Next duel | %s | %s | berths=%d mask=%d"),Servicing->Carrier(),
         ResumeGlacier.IsSet() ? TEXT("reopened") : TEXT("saved"),Servicing->Slots.Num(),Servicing->Mask());
@@ -236,6 +257,9 @@ bool AAquilaGameMode::ReturnToMenu()
     if (!SaveShop()) return false;
     if (ActiveSession == EAquilaSession::Match && bWritable && !Save()) return false;
     ActiveSession = EAquilaSession::Menu;
+    NewHistory(false);
+    Arena.Reset();
+    ArenaDraft.Reset();
     Servicing.Reset();
     WingError.Reset();
     PhasePaths.Reset();
@@ -246,11 +270,37 @@ bool AAquilaGameMode::ReturnToMenu()
     return true;
 }
 
+bool AAquilaGameMode::LoadCargo()
+{
+    if (Cargo.Job!=INDEX_NONE && !bCargoFault) return true;
+    bCargoFault=HistoryDirectory.IsEmpty() || !Cargo.Load(FPaths::GetPath(HistoryDirectory)/TEXT("Cargo"));
+    return !bCargoFault;
+}
+
 void AAquilaGameMode::Tick(float Seconds)
 {
     Super::Tick(Seconds);
+    // One real-time shuttle. Fast combat and spectator replays never accelerate it.
+    if (!bCargoFault && Cargo.Job!=INDEX_NONE && !InReplay() && (!bPaused || ActiveSession==EAquilaSession::Menu))
+        bCargoFault=!Cargo.Advance(Seconds);
     if (bPaused || bFittingOpen || ActiveSession == EAquilaSession::Menu || ActiveSession == EAquilaSession::Boarding) return;
     PhasePaths.Reset();
+    if (ReplayFinished())
+    {
+        // Leave the breakup visible after the last verified hit. No further battle orders.
+        if (Arena && Arena->FinishedAt>=0.) Arena->Advance(Seconds);
+        else if (!Arena) Campaign.AdvanceWrecks(Seconds);
+        return;
+    }
+    if (Arena)
+    {
+        if (bArenaReady && !ArenaDraft)
+        {
+            Arena->Advance(ReplayStep(bSlowArena ? Seconds*.25 : Seconds));
+            CheckBattle();
+        }
+        return;
+    }
     if (HangarTrial)
     {
         // Speed up open space, keep the approach, launch and between-battle service readable.
@@ -279,6 +329,14 @@ void AAquilaGameMode::Tick(float Seconds)
             if (Servicing->Phase()==FAquilaDuelWing::EPhase::Depart) Servicing.Reset();
             return;
         }
+        if (Recording && Campaign.BattleTime==0.)
+        {
+            Recording->Carriers=Campaign.Loadout;
+            for (int32 S=0; S<2; ++S)
+                for (int32 I=0; I<Campaign.Loadout.ForShip(S!=0).EmbarkedFighters(); ++I)
+                    if (Campaign.DuelStats->Flight->Stores[S].Fighters[I].Leg==EAquilaEscortLeg::Vacant)
+                        Recording->Vacant[S]|=1<<I;
+        }
         const int32 Steps = bFastDuel ? 8 : 1;
         for (int32 I = 0; I < Steps; ++I)
         {
@@ -291,7 +349,9 @@ void AAquilaGameMode::Tick(float Seconds)
                 Campaign.AdvanceWrecks(Seconds*(Steps-I));
                 break;
             }
-            Campaign.Advance(Seconds, &PhasePaths);
+            Campaign.Advance(ReplayStep(Seconds), &PhasePaths);
+            CheckBattle();
+            if (ReplayFinished()) break;
             if (bPauseOnShieldHit && Campaign.Impacts.ContainsByPredicate([](const FAquilaImpact& Hit) { return Hit.bShield; }))
             {
                 bPauseOnShieldHit = false;
@@ -328,7 +388,7 @@ void AAquilaGameMode::Foreground() { bPaused = true; }
 void AAquilaGameMode::Command(int32 Id)
 {
     if (ActiveSession == EAquilaSession::Menu || bFittingOpen) return;
-    if (Id == 8) { bPaused = !bPaused; SaveShop(); Save(); return; }
+    if (Id == 8 && !ReplayFinished()) { bPaused = !bPaused; SaveShop(); Save(); return; }
     if (ActiveSession != EAquilaSession::Match) return;
     if (Id == 9) { Save(); return; }
     if (!bWritable) return;
@@ -346,6 +406,8 @@ void AAquilaGameMode::Command(int32 Id)
 
 void AAquilaGameMode::EndPlay(const EEndPlayReason::Type Reason)
 {
+    if (Cargo.Job!=INDEX_NONE && !bCargoFault && !Cargo.Save())
+        UE_LOG(LogTemp,Warning,TEXT("Cargo | Could not checkpoint the flight. Keeping the last saved position."));
     SaveShop();
     Save();
     FCoreDelegates::ApplicationWillEnterBackgroundDelegate.Remove(BackgroundHandle);

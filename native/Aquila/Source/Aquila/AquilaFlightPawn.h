@@ -6,6 +6,7 @@
 #include "AquilaFiringPreview.h"
 #include "AquilaTurretSupply.h"
 #include "AquilaShipSpeech.h"
+#include "AquilaBurst.h"
 #include "Async/Future.h"
 #include "AquilaFlightPawn.generated.h"
 
@@ -34,7 +35,15 @@ class UAudioComponent;
 enum class EAquilaShipQuestion : uint8;
 
 enum class EAquilaCameraTarget : uint8 { Free, Resolute, Sentinel, DeltaFighter, GlacierFighter };
-enum class EAquilaBurst : uint8 { Shield, Armor, Hull, Destruction };
+enum class EAquilaArenaLens : uint8 { Orbit, Pilot, Turret };
+
+struct FAquilaMovieShot
+{
+    enum class EView : uint8 { Wide, Track, Turret, Pilot, Escort, Impact, Breakup };
+    EView View=EView::Wide;
+    const TCHAR* Reason=TEXT("Both ships");
+    int32 Side=INDEX_NONE, Slot=INDEX_NONE;
+};
 
 struct FAquilaVisualBurst
 {
@@ -67,12 +76,53 @@ public:
     virtual void BeginPlay() override;
     virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
     virtual void Tick(float DeltaSeconds) override;
+    virtual void CalcCamera(float DeltaTime, FMinimalViewInfo& View) override;
     virtual void EndPlay(const EEndPlayReason::Type Reason) override;
     void ToggleBridge();
     void LeaveDuelBridge();
     void SwitchDuelShip();
     void FrameDelivery(const AAquilaBoardingWalker& Walker,FMinimalViewInfo& View) const;
+    void ToggleMovieNight();
+    void StopMovieNight();
+    void DirectMovieNight();
+    FString MovieNightCaption() const;
+    bool InMemoryRoom() const { return MemoryRoom!=nullptr; }
+    bool InWalkingRoom() const { return InMemoryRoom() || TreasureRoom!=nullptr; }
+    bool bMovieNight=false;
+    int32 MovieNightCuts=0;
 private:
+    FAquilaMovieShot MovieShot;
+    double MovieCutAt=0., MovieLastGun=-100., MovieLastEscort=-100.;
+    friend class FAquilaMovieNightPlaytest;
+    friend class AAquilaMemoryRoom;
+    friend class AAquilaTreasureRoom;
+    friend class FAquilaTreasureWalk;
+    friend class AAquilaAtlas;
+    friend class FAquilaAtlasWalk;
+    UPROPERTY() TObjectPtr<class AAquilaAtlas> Atlas;
+    bool bCharting=false;
+    void EnterAtlas();
+    void LeaveAtlas();
+    UPROPERTY() TObjectPtr<class AAquilaTreasureRoom> TreasureRoom;
+    void EnterTreasureRoom();
+    void LeaveTreasureRoom();
+    friend class FAquilaMemoryWalk;
+    UPROPERTY() TObjectPtr<class AAquilaMemoryRoom> MemoryRoom;
+    // The same deck stays loaded while the spectator has the camera.
+    UPROPERTY() TObjectPtr<class AAquilaMemoryRoom> ReplayRoom;
+    void EnterMemoryRoom(bool Glacier=false);
+    void LeaveMemoryRoom();
+    void EnterMemoryReplay();
+    void ReturnToMemoryRoom();
+    void RestoreSpectator(APlayerController* PC);
+    void OpenShipHistory();
+    void ShowHistoryPage();
+    void WatchHistory(int32 Index);
+    TSharedRef<SWidget> BuildShipHistory();
+    TSharedPtr<class SVerticalBox> HistoryBody;
+    bool bHistoryOpen=false;
+    FGuid HistoryShip;
+    int32 HistoryPage=0;
     friend class FAquilaCombatFeedbackFrames;
     friend class FAquilaCarrierShieldViewsTest;
     friend class FAquilaCarrierVolleyFrames;
@@ -87,6 +137,8 @@ private:
     friend class FAquilaIntercomVisit;
     friend class FAquilaCarrierConversation;
     friend class FAquilaDeployablesPlaytest;
+    friend class FAquilaArenaPlaytest;
+    friend class FAquilaCarrierViewPlaytest;
     friend class FAquilaDuelWingPlaytest;
     friend class FAquilaShopPlaytest;
     friend class FAquilaPartsPlaytest;
@@ -173,6 +225,12 @@ private:
     bool bShopTour=false;
 #if WITH_DEV_AUTOMATION_TESTS
     bool bInspectPreview=false;
+    bool bFilmArenaCameras=false;
+    void SampleArenaCameras(double At);
+    bool bFilmArenaTracking=false;
+    bool bFilmCarriers=false;
+    int32 CarrierShot=INDEX_NONE;
+    void SampleCarrierCameras(double At);
     int32 CrewFilmSide=INDEX_NONE;
     double CrewFilmStart=-1.;
     uint8 FilmedLights=0;
@@ -194,6 +252,31 @@ private:
     void ToggleDeltaDrive();
     void ReleaseDuelHelms();
     void FrameCarrierFlight(EAquilaCameraTarget Target);
+    bool CarrierCamerasAvailable() const;
+    int32 CarrierSide() const;
+    void WatchCarrier(int32 Side);
+    void WatchCarrierBridge();
+    void ClearCarrierLens();
+    void CycleCarrierMount(int32 Step);
+    const FAquilaTurret* CarrierGun() const;
+    bool CarrierGunOnline() const;
+    void ToggleCarrierTracking();
+    void NextCarrierTarget();
+    bool CarrierContactLive(int32 Contact) const;
+    int32 FindCarrierTarget(int32 After) const;
+    FString CarrierTargetName() const;
+    bool FrameCarrierCamera(const FAquilaCampaign& C);
+    void ReadCarrierCamera(APlayerController& PC);
+    TSharedRef<SWidget> BuildCarrierCameras();
+    TSharedRef<SWidget> BuildCarrierMarker();
+    TSharedRef<SWidget> BuildCarrierStatus();
+    bool CompactCarrierStatus() const;
+    int32 CarrierMount=INDEX_NONE;
+    int32 CarrierContact=INDEX_NONE; // Zero is the opposing carrier. Positive values are berth numbers.
+    bool bHideCarrierHud=false;
+    bool bCarrierDetails=false;
+    FVector CarrierMarker=FVector::ZeroVector;
+    float CarrierNear=-1.f;
     void WatchEscort(bool bGlacier,int32 Berth=0);
     void BeginHangarTrial();
     void ShowHangarTrial(float Seconds);
@@ -210,13 +293,23 @@ private:
     void RenderCarrierStores(const FVector& Origin);
     void BuildFighterModel(int32 Index,bool Glacier,UMaterialInterface* Skin);
     void RenderFighter(int32 Index,bool Glacier,const FAquilaFighter& Fighter,const FVector& Origin,double Now);
+    void RenderFighterImpacts(int32 Index,const FAquilaFighter& Fighter,double Now);
     UPROPERTY() TArray<TObjectPtr<USceneComponent>> EscortModels;
     UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> EscortIntact;
     UPROPERTY() TArray<TObjectPtr<UMeshComponent>> EscortPieces;
     UPROPERTY() TArray<TObjectPtr<UMeshComponent>> EscortShields;
     UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> EscortFields;
     UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> EscortSparks;
+    UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> ArenaPods;
+    UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> ArenaRings;
+    UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> ArenaScorch;
+    UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> ArenaEmbers;
+    TArray<FTransform> ArenaBreachPoses[2];
+    UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> ArenaPlumes;
+    UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> ArenaFlashes;
+    UPROPERTY() TObjectPtr<class UDirectionalLightComponent> ArenaFill;
     UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> EscortImpacts;
+    UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> EscortFlares;
     UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> EchoLights;
     UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> SeekerLights;
     UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> ReservePanels[2];
@@ -373,6 +466,36 @@ private:
     void ResetSessionView();
     TSharedRef<SWidget> BuildModeMenu();
     TSharedRef<SWidget> BuildDuelPanel();
+    TSharedRef<SWidget> BuildArenaPanel();
+    TSharedRef<SWidget> BuildArenaEquipment();
+    void OpenArena(bool Swap=false,bool ApplyDraft=false);
+    void FrameArena();
+    void WatchArena(int32 Side);
+    void SelectArenaLens(EAquilaArenaLens Lens,int32 Slot=INDEX_NONE);
+    void SetArenaOrbit(bool Below);
+    void DragArenaCamera(FVector2D Delta,FKey Button);
+    void ZoomArenaCamera(float Steps);
+    void ReadArenaCamera(APlayerController& PC);
+    bool HasArenaMount(int32 Slot) const;
+    void ToggleArenaTracking();
+    void NextArenaTarget();
+    void ClearArenaTracking();
+    FString ArenaTargetName() const;
+    TSharedRef<SWidget> BuildArenaMarker();
+    TSharedRef<SWidget> BuildArenaCameras();
+    void RenderArenaEquipment(int32 Side,int32 Index);
+    int32 ArenaView=INDEX_NONE;
+    bool bArenaPaths=false;
+    bool bHideArenaHud=false;
+    EAquilaArenaLens ArenaLens=EAquilaArenaLens::Orbit;
+    int32 ArenaSlot=INDEX_NONE;
+    FRotator ArenaLook=FRotator::ZeroRotator;
+    double ArenaRadius=80.;
+    float ArenaNear=-1.f;
+    bool bArenaTracking=false;
+    int32 ArenaTarget=INDEX_NONE;
+    TOptional<FQuat> ArenaTrackBasis;
+    FVector ArenaMarker=FVector::ZeroVector; // Normalized screen X,Y and half extent, in viewport widths.
     void BuildOverlay();
     void BuildTouchOverlay();
     void RenderCampaign(float Seconds = 0);

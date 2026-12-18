@@ -1,0 +1,184 @@
+{
+  "round": 43,
+  "utc": "2026-12-14T07:50:28.604266+00:00",
+  "authority": "Jake in chat after Unreal round 42. Test fighters alone with a separate arena button. Larger ships deferred.",
+  "engine": "Epic Launcher 5.9.0 CL 61469031",
+  "package": {
+    "launcher": {
+      "file": ".runtime/arena43/buildE/Windows/Aquila.exe",
+      "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+    },
+    "binary": {
+      "file": ".runtime/arena43/buildE/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "sha256": "eecdab4bb2a2327d05bade11a9d7f79e2b57a8b51db2cceeca93be04fcf93fe4"
+    },
+    "source": {
+      "file": ".runtime/arena43/srcE.json",
+      "sha256": "0a37b252b2629d9bb7ebef2465f98d5d8b04c91b1a1563230f4f159ab47a8bcd"
+    },
+    "artInputs": 1560,
+    "art": {
+      "file": ".runtime/fighters40/art.json",
+      "sha256": "09006565ff03eba80995821215cdd4fb80741e9266e7b6cc2eee3c1b10db0c08"
+    },
+    "log": {
+      "file": ".runtime/arena43/packageE.log",
+      "sha256": "039089068a6936bf5073d4b12814d3eb9cbfc430b6a0d53713621c4954c1b17a"
+    },
+    "startup": "Windows Start menu, Aquila Fighter Arena. Shortcut target and arguments read back. Human clicks untested."
+  },
+  "runs": {
+    "FighterArena": {
+      "folder": ".runtime/fighter-arena/20261214T074643.350482Z",
+      "logSHA256": "a4b380c158154c61cfc231762b0a4d8d275c8e43f134697cd8fe321c102f1ad2",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "tests": [
+        "Aquila.Windows.FighterArena"
+      ],
+      "events": [
+        "Arena finished | Delta wins | 68.225 s | checks 2092"
+      ]
+    },
+    "simulation": {
+      "folder": ".runtime/fighter-arena/20261214T074712.775981Z",
+      "logSHA256": "5e31a0a897fe44f217fe892394680c8365a255ce0c6e8b2b427bd034268fbea7",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "tests": [
+        "Aquila.Combat.FighterArena"
+      ],
+      "events": [
+        "Arena | swap 0 | scale 10.627 | Delta wins | 68.225 s | passes 11 | nearest 38.9 | radius 407.7",
+        "Pilot | Delta | guns 18/30 | echoes 4/4 | shield 12.00 | hull 10.72",
+        "Pilot | Glacier | guns 8/10 | echoes 2/2 | shield 0.00 | hull 0.00",
+        "Arena | swap 1 | scale 10.627 | Glacier wins | 45.758 s | passes 7 | nearest 38.9 | radius 407.7",
+        "Pilot | Delta | guns 6/10 | echoes 2/2 | shield 0.00 | hull 0.00",
+        "Pilot | Glacier | guns 14/21 | echoes 3/3 | shield 9.08 | hull 15.04"
+      ]
+    },
+    "escorts": {
+      "folder": ".runtime/fighter-arena/20261214T074935.469766Z",
+      "logSHA256": "8a154f21142d2ce85a5ed41bba8268376d436c84cd97271764b1d0b3def59abd",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "tests": [
+        "Aquila.Combat.CarrierStores",
+        "Aquila.Combat.FighterRoutes",
+        "Aquila.Combat.FighterSwarm",
+        "Aquila.Combat.FighterWings"
+      ],
+      "events": [
+        "Carrier stores | kit 1 | Delta | sorties 4 | dockings 2 | seekers 9 | hull or shield hits 5 | decoys 2 | diverted 2 | plates 2",
+        "Carrier stores | kit 1 | Glacier | sorties 4 | dockings 2 | seekers 9 | hull or shield hits 6 | decoys 2 | diverted 3 | plates 2",
+        "Carrier stores | kit 0 | Delta | sorties 0 | dockings 0 | seekers 0 | hull or shield hits 0 | decoys 0 | diverted 0 | plates 0",
+        "Carrier stores | kit 0 | Glacier | sorties 0 | dockings 0 | seekers 0 | hull or shield hits 0 | decoys 0 | diverted 0 | plates 0",
+        "Fighter route | Delta | first magazine 120 | landing queue 11.93 s | longest stop 0.00 s | gate radius 213.6 m | wreck radius 526.2 m",
+        "Fighter route | Glacier | first magazine 120 | landing queue 11.93 s | longest stop 0.00 s | gate radius 213.6 m | wreck radius 394.8 m",
+        "Swarm | Delta 1 | gun shots 120 | enemy quarters 15 | first pass 28.5 | last pass 99.2 | nose 1.73 deg/frame | course 2.20 deg/frame | hull crossings 0",
+        "Swarm | Delta 2 | gun shots 120 | enemy quarters 15 | first pass 31.2 | last pass 99.0 | nose 1.73 deg/frame | course 2.20 deg/frame | hull crossings 0",
+        "Swarm | Delta | gun hits on carrier 237 | on fighters 1",
+        "Swarm | Glacier 1 | gun shots 120 | enemy quarters 15 | first pass 27.4 | last pass 98.0 | nose 1.73 deg/frame | course 2.20 deg/frame | hull crossings 0",
+        "Swarm | Glacier 2 | gun shots 120 | enemy quarters 15 | first pass 32.8 | last pass 101.8 | nose 1.73 deg/frame | course 2.20 deg/frame | hull crossings 0",
+        "Swarm | Glacier | gun hits on carrier 240 | on fighters 0",
+        "Swarm | full wing 0 | fighter gun hits on opposing fighters 54",
+        "Swarm | full wing 1 | fighter gun hits on opposing fighters 68"
+      ]
+    },
+    "Menu": {
+      "folder": ".runtime/fighter-arena/20261214T074953.424883Z",
+      "logSHA256": "3482e02fe65e7b972d6a07276743dc7c63917f3bc9d423a62d98261304397b62",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "tests": [
+        "Aquila.Windows.FighterArena"
+      ],
+      "events": [
+        "Arena finished | Delta wins | 68.225 s | checks 2094"
+      ]
+    },
+    "Simulator": {
+      "folder": ".runtime/fighter-arena/20261214T075005.516642Z",
+      "logSHA256": "45ae8329cf08c23f386326ec21dfd460da4728f07596817b04ac6b41c1a9fc50",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "tests": [
+        "Aquila.Windows.FighterArena"
+      ],
+      "events": [
+        "Arena finished | Delta wins | 68.225 s | checks 2094"
+      ]
+    }
+  },
+  "media": {
+    "exchange": {
+      "file": ".runtime/fighter-arena/20261214T074643.350482Z/frames/exchange.png",
+      "sha256": "62ae6bbb94740bf2a084f94c850107fc15d52b8b96d8b2324013b4b6552d5dee"
+    },
+    "pass": {
+      "file": ".runtime/fighter-arena/20261214T074643.350482Z/frames/pass.png",
+      "sha256": "0aadb3d3c96cf4e5b9c22511a38d63e0dac9c174e937166e9da69b146c5b3503"
+    },
+    "delta": {
+      "file": ".runtime/fighter-arena/20261214T074643.350482Z/frames/delta.png",
+      "sha256": "1e699f8e9ea3c35a2fc4e94a10c9252417ca759b03849f3fef060887befc3904"
+    },
+    "glacier": {
+      "file": ".runtime/fighter-arena/20261214T074643.350482Z/frames/glacier.png",
+      "sha256": "fd179b47c17cf58932d3ab864618d84cb006b03ef02b6685a3950acdfc473110"
+    },
+    "result": {
+      "file": ".runtime/fighter-arena/20261214T074643.350482Z/frames/result.png",
+      "sha256": "40a2c1e6b8bf7b468473913193db22bd58765b7ec3052c9203be2442e850cdb0"
+    },
+    "menu": {
+      "file": ".runtime/fighter-arena/20261214T074953.424883Z/frames/menu.png",
+      "sha256": "9ea2e9003a90be119c751379cc60818835f5ccce46f08f230e7dddd08179897f"
+    },
+    "carrier": {
+      "file": ".runtime/fighter-arena/20261214T075005.516642Z/frames/carrier.png",
+      "sha256": "e9a32723ff33245359ce9a908373be45cad193549ca91ce7d71ea1fc4b664c6d"
+    },
+    "fight": {
+      "file": ".runtime/arena43/reviewE/FighterArena.mp4",
+      "sha256": "f2c70569f01580eb08b7217dab5d51d7d3af62b7c3724ef417fee374553a4d0e"
+    }
+  },
+  "movie": {
+    "folder": ".runtime/arena43/reviewE",
+    "logSHA256": "7b7cc3cf52cfb45b5e589821e96674efca1eb44c3a59c7b84d147c9134f37853",
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0,
+    "journalsMatch": true,
+    "start": 5,
+    "frames": 2348,
+    "clip": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "avg_frame_rate": "30/1",
+      "duration": "70.000000",
+      "nb_read_frames": "2100"
+    }
+  },
+  "findings": [
+    "Each start reproduced at 24 and 120 frames per second. The standard and swapped starts changed both starting position and pursuit pattern. Both winners took the tighter turns.",
+    "First logic build hit every shot. The arena now accounts for incomplete tracking in turns. Shared carrier rules retain their earlier behavior.",
+    "The first UI build failed a shadowed variable check. Corrected. The next rendered trial passed its simulation checks before the models drew. The arena now waits for the fighters and their effects. Frame checks also inspect pixels outside the HUD.",
+    "Initial source verification observed ongoing UI edits after the logic snapshot. The final source and all 1560 local content inputs were rechecked against the packaged project.",
+    "Cook had zero warnings and errors. The existing Fab dependency notice remained. A Zen connection retry recovered. The automation log includes unrelated Mass test naming warnings."
+  ],
+  "preservation": "Both original victory hashes checked at each launch. Both actual journals match revision 151681 and its baseline inventory, tip, parent and desktop hashes. All 159 earlier files and shared index preserved.",
+  "limits": "One-on-one Windows Development only. Game actions exercised without input injection. No mixed target priority test, human controls, performance measurements or Android. Silent replay omits the HUD. No publication."
+}

@@ -1,0 +1,44 @@
+{
+  "round": 46,
+  "utc": "2026-12-14T09:18:27.998405+00:00",
+  "authority": "Jake requested a sample of the upgraded fighters in combat in chat after round 45.",
+  "build": "native-fighter-equipment.json",
+  "engine": "Epic Launcher 5.9.0 CL 61469031",
+  "game": {
+    "file": ".runtime/arena45/buildE/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "7f1bdc04aa6b4184176feebeb4a6a206787983d81ba5d71883b0d10916b31382"
+  },
+  "standardStart": true,
+  "take": {
+    "source": ".runtime/arena46/duel/User/Saved/Screenshots/Windows",
+    "frames": 1688,
+    "first": 5,
+    "last": 1564,
+    "gameLog": {
+      "file": ".runtime/arena46/duel/game.log",
+      "sha256": "0b9bc8bee48971c037ef8f5ddf87943e4ce39469100a9018c3e448b56f87ffda"
+    },
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "clip": {
+    "file": ".runtime/arena46/duel/FighterDuel.mp4",
+    "sha256": "ef12b20fcaab02959632aca77565e69bea00d87b99622df09010bc3c0acd87b5",
+    "poster": {
+      "file": ".runtime/arena46/duel/User/Saved/Screenshots/Windows/MovieFrame00100.png",
+      "sha256": "7097de9f3389691bbeefe0206adc4c10a0b685e2ec9c1d236a7f838526d10028"
+    },
+    "stream": {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "30/1",
+      "duration": "52.000000",
+      "nb_read_frames": "1560"
+    },
+    "bytes": 7826538
+  },
+  "playback": "Windows gameplay, continuous overview at original speed, silent. No interface or path dots. Standard pair with two Pulse turrets per fighter. No manual input. Temporary local recording.",
+  "preservation": "Both real journals and both original simulator victories verified before and after. No saves written in either isolated directory. Game unchanged and closed."
+}

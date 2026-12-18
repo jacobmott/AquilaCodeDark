@@ -140,7 +140,11 @@ void AAquilaFlightPawn::UpdateIntercom(float Seconds)
     auto* PC=GetWorld()->GetFirstPlayerController();
     if (PC)
     {
-        if (PC->WasInputKeyJustPressed(EKeys::I)) bIntercomOpen=!bIntercomOpen;
+        if (PC->WasInputKeyJustPressed(EKeys::I))
+        {
+            bHideCarrierHud=false;
+            bIntercomOpen=!bIntercomOpen;
+        }
         if (PC->WasInputKeyJustPressed(EKeys::K)) TravelToCore();
         if (BeforeCore && PC->WasInputKeyJustPressed(EKeys::F)) OpenCoreFittings();
         if (bIntercomOpen)
@@ -183,8 +187,8 @@ void AAquilaFlightPawn::AddShipIntercom()
             .OnClicked_Lambda([Action=MoveTemp(Action)](){Action();return FReply::Handled();});
     };
     auto Text=[](const TCHAR* S){return FText::FromString(S);};
-    auto Normal=[this](){return Game() && (Game()->Session()==EAquilaSession::Match || Game()->Session()==EAquilaSession::Simulator) &&
-        !Game()->bFittingOpen && !Game()->Servicing && !TrialStation;};
+    auto Normal=[this](){return !InMemoryRoom() && Game() && (Game()->Session()==EAquilaSession::Match || Game()->Session()==EAquilaSession::Simulator) &&
+        !Game()->bFittingOpen && !Game()->Servicing && !TrialStation && !bHideCarrierHud;};
     auto Expanded=[this](){return bIntercomOpen ? EVisibility::Visible : EVisibility::Collapsed;};
     IntercomOverlay=SNew(SOverlay).Visibility(EVisibility::SelfHitTestInvisible)
         +SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Top).Padding(12,10)

@@ -54,6 +54,7 @@ void AAquilaFlightPawn::VisitDuelShip(bool bGlacier)
     if (!Mode || !PC || Mode->Session()!=EAquilaSession::Simulator || Mode->bFittingOpen || LastDuelViewFrame==GFrameCounter) return;
     const auto& C=Mode->Campaign;
     if (!C.HullPresent(bGlacier) || (DuelVisitor && bOnGlacier==bGlacier)) return;
+    StopMovieNight();
     const auto& Layout=AquilaHulls::Layout(bGlacier);
     const FTransform& Anchor=Layout.BridgeAnchor;
     const FVector Datum=bGlacier ? FVector::ZeroVector : Layout.bReviewed ? Center*100. : FVector(0,-1700,0);
@@ -201,7 +202,7 @@ void AAquilaFlightPawn::PlaceCoreVisitor(const FTransform& Arrival)
 
 void AAquilaFlightPawn::OpenCoreFittings()
 {
-    if (!DuelVisitor || !BeforeCore) return;
+    if (!DuelVisitor || !BeforeCore || Game()->InReplay()) return;
     const bool Side=bOnGlacier;
     const FTransform AtTable(DuelVisitor->GetController()->GetControlRotation(),DuelVisitor->GetActorLocation());
     LeaveDuelBridge();

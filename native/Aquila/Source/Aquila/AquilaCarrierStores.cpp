@@ -83,18 +83,6 @@ void FollowCurve(FAquilaFighter& F,double Seconds)
     F.Position=F.PreviousPosition+Heading*Speed*Seconds;
 }
 
-void TurnFighter(FAquilaFighter& F,FVector Aim,double Bank,double Seconds)
-{
-    if (Aim.IsNearlyZero()) return;
-    FRotator Target=Aim.Rotation();
-    Target.Roll=Bank;
-    const FQuat Goal=Target.Quaternion();
-    const double Angle=F.Attitude.AngularDistance(Goal);
-    if (Angle>UE_SMALL_NUMBER)
-        F.Attitude=FQuat::Slerp(F.Attitude,Goal,FMath::Min(1.,FMath::DegreesToRadians(52.)*Seconds/Angle)).GetNormalized();
-    F.Forward=F.Attitude.GetForwardVector();
-}
-
 int32 NearbyFighter(const FAquilaCarrierStores& Enemy,const FAquilaFighter& F,int32 BerthIndex)
 {
     const double Range2=FMath::Square(10500.);
@@ -136,6 +124,50 @@ FVector FAquilaFighter::GunPort(bool Glacier) const
 {
     const FVector Port(Glacier ? 9. : 10.,(GunShots%2 ? 1. : -1.)*(Glacier ? 7.4 : 10.3),1.);
     return Position+Attitude.RotateVector(Port)*FAquilaCarrierStores::FighterMetre(Glacier);
+}
+
+void FAquilaFighter::Recharge(double Now,double Seconds,double Capacity)
+{
+    if (Shield<Capacity && Now-LastPressure>=8.)
+        Shield=FMath::Min(Capacity,Shield+3.*Seconds);
+}
+
+void FAquilaFighter::Turn(FVector Aim,double Bank,double Seconds)
+{
+    if (Aim.IsNearlyZero()) return;
+    FRotator Target=Aim.Rotation();
+    Target.Roll=Bank;
+    const FQuat Goal=Target.Quaternion();
+    const double Angle=Attitude.AngularDistance(Goal);
+    if (Angle>UE_SMALL_NUMBER)
+        Attitude=FQuat::Slerp(Attitude,Goal,FMath::Min(1.,FMath::DegreesToRadians(52.)*Seconds/Angle)).GetNormalized();
+    Forward=Attitude.GetForwardVector();
+}
+
+void FAquilaFighter::FireGun(FAquilaRound& Shot,uint64 Id,bool Glacier,FVector Mark,double Now)
+{
+    ++GunShots; --ShotsLeft;
+    Shot.Id=Id; Shot.bEnemy=Glacier; Shot.bFighterGun=true; Shot.Weapon=EAquilaWeapon::KineticCannon;
+    Shot.Position=GunPort(Glacier); Shot.Velocity=(Mark-Shot.Position).GetSafeNormal()*18500.;
+    Shot.DamageScale=.036;
+    LastGunShot=Now; NextShot=Now+(ShotsLeft%3==0 ? 1.38 : .18);
+}
+
+void FAquilaFighter::FireEcho(FAquilaRound& Orb,uint64 Id,bool Glacier,FVector Mark,double Now,int32 BerthIndex)
+{
+    const bool Intercept=CoverTarget!=INDEX_NONE;
+    Orb.Id=Id; Orb.bEnemy=Glacier; Orb.bEchoSeeker=true; Orb.Weapon=EAquilaWeapon::KineticCannon;
+    Orb.FighterTarget=CoverTarget;
+    Orb.DamageScale=Intercept ? .80 : .68;
+    Orb.Position=Position+Forward*(20.*FAquilaCarrierStores::FighterMetre(Glacier));
+    Orb.Velocity=(Mark-Orb.Position).GetSafeNormal()*(Intercept ? 15000. : 3500.);
+    --SeekersLeft; NextEcho=Now+17.+.7*(BerthIndex%3);
+}
+
+void FAquilaFighter::GuideEcho(FAquilaRound& Orb) const
+{
+    if (bExposed && Flying())
+        Orb.Velocity=(Position-Orb.Position).GetSafeNormal(UE_SMALL_NUMBER,Orb.Velocity.GetSafeNormal())*15000.;
 }
 
 void FAquilaCarrierStores::FlyEscort(FAquilaCampaign& C,bool Glacier,double Seconds)
@@ -193,8 +225,7 @@ void FAquilaCarrierStores::FlyEscort(FAquilaCampaign& C,bool Glacier,double Seco
         auto& F=Fighters[I];
         if (F.Leg==Destroyed || F.Leg==Vacant || (I>=Count && F.Leg==Berthed)) continue;
         F.PreviousPosition=F.Position; F.PreviousAttitude=F.Attitude;
-        if (F.Shield<F.FullShield && Now-F.LastPressure>=8.)
-            F.Shield=FMath::Min(F.FullShield,F.Shield+3.*Seconds);
+        F.Recharge(Now,Seconds);
         if (F.Leg==Berthed)
         {
             F.Position=Bay.TransformPosition(Berth); F.Forward=Outward; F.Attitude=Outward.Rotation().Quaternion(); F.bExposed=false;
@@ -270,7 +301,7 @@ void FAquilaCarrierStores::FlyEscort(FAquilaCampaign& C,bool Glacier,double Seco
         const bool GunsInRange=Fighting && (Intercept || F.Leg==OnStation);
         const FVector Aim=Mark-F.Position;
         const FVector Moving=GateFlight ? (F.Leg==Returning ? -Outward : Outward) : F.Velocity;
-        TurnFighter(F,GunsInRange ? Aim : Moving,F.Leg==OnStation ? -Sign*13. : 0.,Seconds);
+        F.Turn(GunsInRange ? Aim : Moving,F.Leg==OnStation ? -Sign*13. : 0.,Seconds);
         if (!Fighting || C.Rounds.Num()>=C.RoundLimit()) continue;
         const bool GunReady=GunsInRange && Now>=F.NextShot && FVector::DotProduct(F.Forward,Aim.GetSafeNormal())>.989;
         const bool EchoReady=F.SeekersLeft>0 && Now>=F.NextEcho;
@@ -282,22 +313,12 @@ void FAquilaCarrierStores::FlyEscort(FAquilaCampaign& C,bool Glacier,double Seco
         }
         if (GunReady)
         {
-            auto& Shot=C.Rounds.AddDefaulted_GetRef();
-            ++F.GunShots; --F.ShotsLeft;
-            Shot.Id=++Lab.NextRoundId; Shot.bEnemy=Glacier; Shot.bFighterGun=true; Shot.Weapon=EAquilaWeapon::KineticCannon;
-            Shot.Position=F.GunPort(Glacier); Shot.Velocity=(Mark-Shot.Position).GetSafeNormal()*18500.;
-            Shot.DamageScale=.036;
-            F.LastGunShot=Now; F.NextShot=Now+(F.ShotsLeft%3==0 ? 1.38 : .18);
+            F.FireGun(C.Rounds.AddDefaulted_GetRef(),++Lab.NextRoundId,Glacier,Mark,Now);
         }
         if (EchoReady && C.Rounds.Num()<C.RoundLimit())
         {
-            auto& Orb=C.Rounds.AddDefaulted_GetRef();
-            Orb.Id=++Lab.NextRoundId; Orb.bEnemy=Glacier; Orb.bEchoSeeker=true; Orb.Weapon=EAquilaWeapon::KineticCannon;
-            Orb.FighterTarget=F.CoverTarget;
-            Orb.DamageScale=Intercept ? .80 : .68;
-            Orb.Position=F.Position+F.Forward*(20.*FighterMetre(Glacier));
-            Orb.Velocity=(Mark-Orb.Position).GetSafeNormal()*(Intercept ? 15000. : 3500.);
-            ++SeekersLaunched; --F.SeekersLeft; F.NextEcho=Now+17.+.7*(I%3);
+            F.FireEcho(C.Rounds.AddDefaulted_GetRef(),++Lab.NextRoundId,Glacier,Mark,Now,I);
+            ++SeekersLaunched;
         }
     }
 }
@@ -336,18 +357,34 @@ FAquilaFighterContact FAquilaCarrierStores::TraceFighters(bool Glacier,const FAq
     return First;
 }
 
-void FAquilaCarrierStores::StrikeFighter(const FAquilaFighterContact& Hit,double Damage,double Now)
+void FAquilaCarrierStores::StrikeFighter(const FAquilaFighterContact& Hit,double Damage,double Now,double* Armor)
 {
     auto& F=Fighters[Hit.Index];
+    auto Impact=[&](EAquilaBurst Kind)
+    {
+        // Preserve concurrent hits without keeping a history of the sortie.
+        if (F.Impacts.Num()==9) F.Impacts.RemoveAt(0,1,EAllowShrinking::No);
+        F.Impacts.Add({Hit.Local,Now,Kind});
+    };
     if (Hit.bShield)
     {
         const double Absorbed=FMath::Min(F.Shield,Damage);
         F.Shield-=Absorbed; Damage-=Absorbed;
         F.LastPressure=F.LastShieldHit=Now; F.ShieldContact=Hit.Local;
+        if (Absorbed>0.) Impact(EAquilaBurst::Shield);
     }
     if (Damage<=0.) return;
-    F.Hull=FMath::Max(0.,F.Hull-Damage);
+    if (Armor)
+    {
+        const double Plating=FMath::Min(*Armor,Damage);
+        *Armor-=Plating;
+        Damage-=Plating;
+        if (Plating>0.) Impact(EAquilaBurst::Armor);
+    }
+    if (Damage<=0.) return;
     F.LastHullHit=Now; F.HullContact=Hit.Local;
+    Impact(EAquilaBurst::Hull);
+    F.Hull=FMath::Max(0.,F.Hull-Damage);
     if (F.Hull<=0.) { F.Leg=EAquilaEscortLeg::Destroyed; F.bExposed=false; F.WreckAge=0.; }
 }
 
@@ -355,9 +392,7 @@ bool FAquilaCarrierStores::GuideSeeker(FAquilaCampaign& C,FAquilaRound& Round,do
 {
     if (Round.FighterTarget!=INDEX_NONE)
     {
-        const auto& Target=Fighters[Round.FighterTarget];
-        if (Target.bExposed && Target.Flying())
-            Round.Velocity=(Target.Position-Round.Position).GetSafeNormal(UE_SMALL_NUMBER,Round.Velocity.GetSafeNormal())*15000.;
+        Fighters[Round.FighterTarget].GuideEcho(Round);
         return false;
     }
     const bool TargetGlacier=!Round.bEnemy;

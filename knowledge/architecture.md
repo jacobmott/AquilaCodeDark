@@ -1,10 +1,80 @@
 # Application architecture
 
+## Star Atlas and contested orbits
+
+[Charts](../native/Aquila/Source/Aquila/AquilaAtlas.cpp) run in the Windows menu. The free camera shares the world with the navigation objects. Each zoom layer uses its own positions near a fixed local origin. [Addresses](../native/Aquila/Source/Aquila/AquilaAtlasData.cpp) index 2,048 galaxies, 1,024 sectors per galaxy, 1,024 stars per sector and six planets per star. Only the current layer gets chart geometry. Names, six specialization scores, local ore and patrol risk derive from the address. Filters rank the weakest trait alongside the average match. The camera can leave the floating lenses behind. Home restores the initial framing.
+
+[Orbital encounters](../native/Aquila/Source/Aquila/AquilaOrbitBattle.cpp) advance at 30 steps per second. The [stage](../native/Aquila/Source/Aquila/AquilaOrbitStage.cpp) reads positions, firing events, wrecks and shuttle state. Clicks in space project onto the patrol plane. One simulation owns every wreck in that orbit. Larger loot fields shorten the time until the next raid. A raider must escape with the crates. Intercepted cargo falls back into the field. The shuttle commits sealed cargo to the Treasure Room only at docking. A failed deposit preserves the batch and pauses site orders.
+
+Visited planets keep separate site battles during this play session. The fleet withdraws when the player leaves orbit. The next visit advances up to three minutes of dry dock and scavenging for that site. Each galaxy keeps its own ore and refit across its planets. Closing the game ends these sites. Cargo and spent claims use the existing two-slot store. Both the original dispatch and the new contested claim check the same battle ID. The atlas can use either or both primary losses, including Fighter Arena losses. Past records cannot identify individual escorts. Orbital events do not write replay records, campaign saves or simulator victories.
+
+## Treasure Room and shuttle deliveries
+
+The [Treasure Room](../native/Aquila/Source/Aquila/AquilaTreasureRoom.cpp) attaches to the existing menu visitor and boarding geometry. Dispatch and opening use the same visible surfaces as the physical controls. The hold lives in the game mode so the shuttle clock survives leaving the room. A live carrier battle with one lost hull makes one recoverable wreck, keyed by its saved battle ID. Both ships share that record. The history reader supplies the newest unclaimed one. The replay format, match journal and simulator wing saves do not store cargo.
+
+The [cargo store](../native/Aquila/Source/Aquila/AquilaCargo.cpp) occupies a separate folder beside personal Ship History. Dispatch reserves the battle and saves the trip with its delivery grade. Arrival exchanges the trip for sealed crates. Opening consumes one seal and credits a stack at every grade through the chosen one. The resource and quantity rolls, last receipt, stock and advanced random seed commit together before the lid lifts. The only trade in this trial buys a pressure suit. The shared hold has no campaign effects.
+
+Two alternating files store revisions and checksums. The Windows writer checks the current revision and checksum under an exclusive handle and verifies pending bytes before replacing the inactive slot. If a present slot is damaged or revisions conflict, the game refuses to write. Back up both copies before investigating damage. A stale view cannot grant the same delivery twice. Time spent away from the game gives no offline progress.
+
+The [projections](../native/Aquila/Source/Aquila/AquilaTreasureLight.cpp) use unlit translucent meshes without collision. Pointer tests use the visible switch planes. The [reward models](../native/Aquila/Source/Aquila/AquilaTreasureRelics.cpp) use the committed type and grade for each stack. The room keeps six display positions. It replaces a model only when its material changes. Prize motion uses local time and leaves the cargo seed untouched. Changing the selected crate clears the display. Only stock and the receipt persist.
+
+The Windows [walkthrough](../native/Aquila/Source/Aquila/AquilaTreasureFilm.inl) uses a separate camera in the room test. It selects controls through the visitor’s hit test and samples frames less often during shuttle trips. Cargo time and opening animations follow the normal game clock. The [guarded launcher](../scripts/ship-art-review/fighter_arena.py) allows 720 seconds for this capture. The first take hit the 240-second process limit while frames were still arriving. Increasing only the stalled-process limit would leave the shorter overall deadline in effect.
+
+## Memory Room and replay storage
+
+**Enter Replay** transfers the player's view between the deck walker and the existing spectator. The room stays loaded and hidden while the spectator is active. The projector stops updating until the player returns. Both transitions preserve the same simulation, clock, speed, pause state and archive selection. Returning restores the walker's view and resumes Movie Night on the wall. Entry requires a matching saved encounter. The ordinary Ship History viewer still returns to its list. No camera data enters the replay format. [Playing alternate outcomes](../Docs/BACKLOG.md) remains a separate, deferred feature.
+
+The [Memory Room](../native/Aquila/Source/Aquila/AquilaMemoryRoom.cpp) is a visit from the main menu. A boarding walker owns the player's view on a separate deck adjoining the same core geometry. The exterior observer supplies Movie Night to a 1280 × 720 render target on the wall. Both views share the same simulation. A world-space ray selects the [switches and wall rows](../native/Aquila/Source/Aquila/AquilaMemoryPanels.cpp) by their actual face transforms. Starting a first duel is an explicit action. Replaying an existing record leaves it unchanged. The combat deck and its core remain independent.
+
+The [archive](../native/Aquila/Source/Aquila/AquilaBattleRecord.cpp) reads earlier individual records. It appends new records to one of 256 files chosen by the low byte of the first battle ID field. Each record has an eight-byte prefix with a signature, length and inverted length. A checksum protects the payload. A bounded scanner skips malformed spans, rejects duplicate IDs and finds later intact records. The reader still loads the whole list into memory. Test the cost of that step before targeting lower-memory devices.
+
+## Ship History and Movie Night
+
+Jake approved opening Aquila for necessary local tests on December 17, 2026. This is standing approval. Do not ask again for routine isolated Windows runs. Preserve both real journals and both protected simulator victories. Recheck them before each launch. Use Epic Launcher 5.9 and separate save and user folders. No input injection. This changes no external permissions.
+
+[Battle records](../native/Aquila/Source/Aquila/AquilaBattleRecord.cpp) store a starting configuration once per autonomous encounter. Both hulls reference the same record. A persistent hull ID travels with the winner through the next simulator checkpoint. A fresh hull or arena start gets a new identity. Older wing files have no known lineage. Campaign saves do not enter the archive.
+
+[Playback](../native/Aquila/Source/Aquila/AquilaBattleHistory.cpp) uses the original 120 Hz simulation clock. It checks the end tick, losses and a checksum of selected combat fields. This checks the outcome, without proving that every frame or transient effect matches. A live refit or engine override invalidates the recipe. Supporting orders would require a timed action log. Change the replay rules version when combat or collision changes. Incompatible records stay on disk. Long-term preservation across rules changes would require keeping compatible simulation readers or recording more battle state.
+
+[Movie Night](../native/Aquila/Source/Aquila/AquilaMovieNight.cpp) reads the current fight from the spectator pawn. Shot selection uses exposure, weapon activity, relative motion, hits and destruction. The camera cannot issue combat orders. The same director works on a replay. Paths and selected cuts stay outside the file.
+
+## Carrier spectator cameras
+
+The simulator adds a camera strip to the existing exterior observer. The followed carrier stays the origin. Its orbit can frame the opposing carrier or an airborne fighter using the fighter’s berth number. Turret cameras use the fitted socket and animated head pose. They read the current equipment and damage on each update. The existing bridge visitor keeps its own heading, footing and mouse look. All spectator state stays outside the campaign journals and simulator wins. [Controls](../native/Aquila/README.md#combat-simulator-on-windows) · [Windows checks](../Docs/Testing/native-carrier-cameras.json).
+
+During the camera trials a green marker still projected onto a black frame. Check the selected head against the player view and check the rendered pixels separately. A marker alone cannot prove a clear view. The camera uses a local near plane behind the selected head to exclude foreground deck geometry.
+
 ## Shared shop parts
 
 The Windows simulator stores vacancies for the winning carrier only. The parts mask follows the duel series even if the winner changes. Each side owns its bit. The third simulator save format adds a sorted list of vacant turret slot numbers and a separate order target. Previous simulator wins contain only fighter data. Read those without inventing slot losses. Campaign journals use a separate format and directory.
 
 Save slot numbers instead of transient inventory indices. Capturing the win includes empty slots and full game losses. Partial wear stays local to the encounter. A pending order has exactly one target. Spending happens with the order. The final save clears only its selected vacancy. A failed save cannot grant a replacement. Reopen and live delivery derive the next roster from the same carrier defaults and remaining vacancies. [Trial evidence](../Docs/Testing/native-shared-parts.json) · [Gameplay](../native/Aquila/README.md#one-set-of-parts-for-two-jobs).
+
+## Fighter arena
+
+The [Windows arena](../native/Aquila/README.md#fighter-arena-on-windows) has its own session and clock. Each wing uses one occupied fighter slot. All action stays in memory. No carrier movement, return orders, service, decoys, checkpoints or campaign saves. Switching from a carrier duel ends the current unsaved fight. Main menu and replay clear the arena.
+
+[Arena flight](../native/Aquila/Source/Aquila/AquilaFighterArena.cpp) uses a fixed 120 Hz step. Both pilots read the previous positions and velocities before movement. Each coasts through a crossing. Steering applies a limited velocity change per step during the return. Thrust can act sideways. The nose can rotate while the fighter still moves away. The next approach changes plane with each pass. Swapping trades initial positions, acceleration limits and pursuit styles. No orbital gravity, propellant use or pilot acceleration limits are modeled. These are game units.
+
+The [shared fighter rules](../native/Aquila/Source/Aquila/AquilaCarrierStores.cpp) supply ammunition, burst timing, guidance, contact with the moving mesh and shield recovery. The arena scales damage separately for Pulse, nose and Echo hits so the wider firing windows can sustain a duel. Layer totals count damage separately. A shot that exhausts the shield and reaches armor adds one to both counts. A loss stops new shots. Shots in flight can still produce a draw.
+
+The overview fits both craft and marks their recent paths in team colors. Flight time starts after both intact fighters have drawn. Following one fighter changes only the view. The isolated simulation can test exchanges between fighters. It cannot establish target priority in a mixed fight. The carrier duel retains its existing orders.
+
+The [spectator camera](../native/Aquila/Source/Aquila/AquilaArenaCamera.cpp) uses the selected fighter's own scale, position and attitude. The pawn owns camera state separately from the simulation. Local helmet coordinates supply the pivot for a seated look. A per-view near plane clears the inside of the helmet while retaining the seated model. Orbit rotation and distance stay relative to the moving hull. Each turret view reads the same local mount and aim as the rendered equipment. A disabled fitting stays visible. Breakup returns onboard viewers to an exterior view. The overview uses the larger fighter's scale and restores the default clipping plane.
+
+The optional orbit lock follows one opposing wing slot. The pilot's current contact comes first, followed by distinct live contacts from the fitted turrets. The camera carries its previous horizon through each change of direction, independent of the fighter's bank. The turret option reads only the selected fitting's current contact. Between contacts it looks along the turret's direction and hides the marker. The cockpit never acquires a target. The camera cannot change the pilots' decisions. Multiple contacts are a selection test only. The live arena still launches one fighter per side.
+
+The [overview dots](../native/Aquila/Source/Aquila/AquilaCarrierStoresVisuals.cpp) mark prior positions every nine steps. The upgraded arena hides them by default. Follow views hide both paths and allow an underside view. Short engine plumes follow acceleration. The [original fighters](../native/Aquila/Source/Aquila/AquilaCarrierStores.h) carry one 120-round magazine, four guided Echo seekers, 12 rechargeable shield points and 20 hull points. Both alternating nose flashes share the same magazine.
+
+The [equipment](../native/Aquila/Source/Aquila/AquilaFighterArena.h) belongs to an arena encounter. Only the arena supplies upgraded shield capacity or an armor pool to the shared fighter rules. Shield damage in excess of the remaining charge carries into armor and then hull. Turrets turn independently of pilot aim. Each Pulse turret counts its own shots. An Echo turret uses the same four missiles and recovery time as its pilot. Count each missile once even when a turret launches it. Fighters do not spend carrier inventory.
+
+Opening [Equipment](../native/Aquila/Source/Aquila/AquilaSimulatorUI.cpp) freezes the arena clock while a draft exists. A draft copies the settings of the current pair, never their depleted resources. Cancel discards it. Start duel copies the draft before resetting the arena. Replay and swapped starts retain each fighter’s equipment. Leaving the arena clears settings. No upgrade data reaches the simulator saves or campaign journals.
+
+In the [arena](../native/Aquila/Source/Aquila/AquilaFighterArena.cpp), a hit must reduce hull before it can disable a turret. Collision uses the moving fighter mesh. The nearest fitted base within 7.5 local meters takes the loss. Repeated hits on a broken mount cannot jump to a neighbor. The turret stops tracking and firing until restart. Its remaining Pulse supply no longer keeps a duel alive. Shots already launched finish normally. The nose retains access to remaining Echo missiles.
+
+Both modes use the [same fighter effects](../native/Aquila/Source/Aquila/AquilaCarrierStoresVisuals.cpp). Each fighter remembers up to nine recent shield, armor or hull contacts in its moving frame. Three shield waves can overlap. The carrier materials provide the impact clouds, shock front and secondary explosions. The arena retains 0.14 seconds of Pulse travel, clipped at contact, so shots between display frames remain visible. The 0.32 second turret flash, streaks and sparks all follow simulation time.
+
+In Momentum, the arena gives the shield ripple 1.35 seconds and the blue contact cloud 0.78 seconds. These clocks are distinct. The fighter keeps a second list of up to nine spaced hull breaches until restart. The renderer projects each breach onto the visible skin when that surface is available and caches the local pose. Broken edges and glowing seams follow the fighter through turns. Breakup hides the marks. The carrier mode keeps its previous timing.
 
 ## Fighter visuals
 

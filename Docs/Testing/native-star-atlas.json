@@ -1,0 +1,452 @@
+{
+  "round": 63,
+  "utc": "2026-12-18T06:46:52.595039+00:00",
+  "engine": "Launcher 5.9.0 CL 61469031",
+  "package": {
+    "launcher": {
+      "file": ".runtime/arena63/buildC/Windows/Aquila.exe",
+      "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+    },
+    "binary": {
+      "file": ".runtime/arena63/buildC/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "sha256": "a149c13f49259637094da1dbcb9dc9f7cccbddb4de5fa8d5891c99712342f3e3"
+    },
+    "source": {
+      "file": ".runtime/arena63/srcC.json",
+      "sha256": "6937ee372ee02d2466cc117c7f165fb7c7715ddda24c9ce55467b4809baf9597"
+    },
+    "log": {
+      "file": ".runtime/arena63/packageC.log",
+      "sha256": "5eeae3e289127ebad13441be290362ba141ea7f8f51714178e9922e61c4b11bf"
+    },
+    "guard": {
+      "file": "scripts/ship-art-review/fighter_arena.py",
+      "sha256": "47dce8aedf8026f73bd31480b75ab13bc7dcdb888f1101569bc7c3486c50a196"
+    }
+  },
+  "runs": [
+    {
+      "folder": ".runtime/fighter-arena/20261218T063427.468516Z",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "log": {
+        "file": ".runtime/fighter-arena/20261218T063427.468516Z/game.log",
+        "sha256": "4ddd963f552eafa529f764474c416887dd67897e9688ede3d6869394b63a52dd"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261218T063427.468516Z/result.json",
+        "sha256": "bc960c61ddbbcc8d67706d672d95e92a589f65673b0f989ee1fbe4380b683592"
+      },
+      "frames": 9,
+      "renderer": "D3D12",
+      "packageTag": "A",
+      "tests": [
+        "Aquila.Windows.StarAtlas"
+      ],
+      "proof": "Star Atlas | verified 2048 galaxies, 1024 sectors, mining, patrol, theft, return and 5 boxes",
+      "history": {
+        "file": ".runtime/fighter-arena/20261218T063427.468516Z/ShipHistory/Battles-48.aqpack",
+        "sha256": "5dbaa6d2545e6c3348c18a9b193891f18993108bbe0bfa776c14b979c9771eab"
+      },
+      "cargo": [
+        {
+          "revision": 2,
+          "boxes": [
+            1,
+            2,
+            0,
+            2,
+            0,
+            0
+          ],
+          "claims": 0,
+          "file": ".runtime/fighter-arena/20261218T063427.468516Z/Cargo/Cargo0.aqc",
+          "sha256": "26630e73697d999a8b7f82352b2ceb8eda863e26b6cff27da814c3316604f0da"
+        },
+        {
+          "revision": 3,
+          "boxes": [
+            1,
+            2,
+            0,
+            2,
+            0,
+            0
+          ],
+          "claims": 1,
+          "file": ".runtime/fighter-arena/20261218T063427.468516Z/Cargo/Cargo1.aqc",
+          "sha256": "9f4c4c3ce6faf4e9b72064fbdab5370d0ff9bff9369536755253502fce777308"
+        }
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261218T063457.238935Z",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "log": {
+        "file": ".runtime/fighter-arena/20261218T063457.238935Z/game.log",
+        "sha256": "7238f99ef47525e010d0f5434b2482881871648182708c168ce94c21afe26c8c"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261218T063457.238935Z/result.json",
+        "sha256": "a170ba0e8471d2bbf06074e6c5e029545738b496885f1c525947333166483eb4"
+      },
+      "frames": 0,
+      "renderer": "D3D12",
+      "packageTag": "A",
+      "tests": [
+        "Aquila.Combat.OrbitBattle"
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261218T063505.852800Z",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "log": {
+        "file": ".runtime/fighter-arena/20261218T063505.852800Z/game.log",
+        "sha256": "659a9921f0686f0b9664226276db35eccae0e0e031ec2f45a80a207d1984b415"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261218T063505.852800Z/result.json",
+        "sha256": "98fd69299385587037d6fb9cd3ee03451f40ba6e852a9342838107a400573a9e"
+      },
+      "frames": 0,
+      "renderer": "D3D12",
+      "packageTag": "A",
+      "tests": [
+        "Aquila.Combat.Cargo"
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261218T063825.388650Z",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "log": {
+        "file": ".runtime/fighter-arena/20261218T063825.388650Z/game.log",
+        "sha256": "9ca22baef83365aafc2ea33d7825aa1b3af4ba8769441d0f5194fbf78a4a667f"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261218T063825.388650Z/result.json",
+        "sha256": "147f8d1da9ec7e29b8475bbc26d7a7aabc15a87d1d7b8be23d3001193bb9a750"
+      },
+      "frames": 9,
+      "renderer": "D3D12",
+      "packageTag": "B",
+      "tests": [
+        "Aquila.Windows.StarAtlas"
+      ],
+      "proof": "Star Atlas | verified galaxy and sector boundaries, mining, patrol, theft, return and 5 boxes",
+      "history": {
+        "file": ".runtime/fighter-arena/20261218T063825.388650Z/ShipHistory/Battles-22.aqpack",
+        "sha256": "59bc7cdbf24304a7b08e19bf031a609116760687708cbbe78b5040f1b700e23e"
+      },
+      "cargo": [
+        {
+          "revision": 2,
+          "boxes": [
+            1,
+            3,
+            1,
+            0,
+            0,
+            0
+          ],
+          "claims": 0,
+          "file": ".runtime/fighter-arena/20261218T063825.388650Z/Cargo/Cargo0.aqc",
+          "sha256": "72c95702cde6a70cfce60aa352cc61de498c835266b9098fbc70353720e7e8a4"
+        },
+        {
+          "revision": 3,
+          "boxes": [
+            1,
+            3,
+            1,
+            0,
+            0,
+            0
+          ],
+          "claims": 1,
+          "file": ".runtime/fighter-arena/20261218T063825.388650Z/Cargo/Cargo1.aqc",
+          "sha256": "9b7f4ff49ba633bec89382b53e8b40afd9f5bdd64f59daf6162db432192fc95d"
+        }
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261218T063846.052444Z",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "log": {
+        "file": ".runtime/fighter-arena/20261218T063846.052444Z/game.log",
+        "sha256": "c8e7677060d451878fe6538d8bb4b5c1ba9e8792e0aef4dcbfb8ced76924084d"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261218T063846.052444Z/result.json",
+        "sha256": "cec23d8053c34ca9ee6ebf1e6919ea1af93ba73ebe1beff964e11091a38fdd1e"
+      },
+      "frames": 0,
+      "renderer": "D3D12",
+      "packageTag": "B",
+      "tests": [
+        "Aquila.Combat.OrbitBattle"
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261218T063854.011554Z",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "log": {
+        "file": ".runtime/fighter-arena/20261218T063854.011554Z/game.log",
+        "sha256": "c43e25f63833871a2c8e17de2e468f46a85033581c2a813fe7f638b78729ddd1"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261218T063854.011554Z/result.json",
+        "sha256": "97e18e9b6912cc4e8aac9fd8fcbbc7ef25c02c25e62389fcb240fedbe8ce899b"
+      },
+      "frames": 0,
+      "renderer": "D3D12",
+      "packageTag": "B",
+      "tests": [
+        "Aquila.Combat.Cargo"
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261218T063901.909359Z",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "log": {
+        "file": ".runtime/fighter-arena/20261218T063901.909359Z/game.log",
+        "sha256": "12edb07b749086c1cb6d1dc4c52d590a177af2d92725240c45a25e99baa1a6fe"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261218T063901.909359Z/result.json",
+        "sha256": "126ca8d222570c596d4388bb1fce696d402a101ca78accd52ab624c85bb6c702"
+      },
+      "frames": 6,
+      "renderer": "D3D12",
+      "packageTag": "B",
+      "tests": [
+        "Aquila.Windows.TreasureRoom"
+      ],
+      "proof": "Treasure Room | verified both planets, gear, delayed pickup, six grades, unique wreck and return | 185 units",
+      "history": {
+        "file": ".runtime/fighter-arena/20261218T063901.909359Z/ShipHistory/Battles-9F.aqpack",
+        "sha256": "cdc7f460bc376a142d5d06c5337f28239ca57ccdcb0cf49ac65201c76fdc4def"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261218T064209.365887Z",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "log": {
+        "file": ".runtime/fighter-arena/20261218T064209.365887Z/game.log",
+        "sha256": "0248fd5e0ff2d2776d8919f8058f6f98f17a270fe437e1fb17e450ebfd882c75"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261218T064209.365887Z/result.json",
+        "sha256": "b2f59311d87648ae23bd27e4deee3d95e5e3246e4275dd4c40ca34450e997fb4"
+      },
+      "frames": 9,
+      "renderer": "D3D12",
+      "packageTag": "C",
+      "tests": [
+        "Aquila.Windows.StarAtlas"
+      ],
+      "proof": "Star Atlas | verified galaxy and sector boundaries, mining, patrol, theft, return and 5 boxes",
+      "history": {
+        "file": ".runtime/fighter-arena/20261218T064209.365887Z/ShipHistory/Battles-00.aqpack",
+        "sha256": "3145248f6fc30a1a0d1f1c2bdb8a12dc574a775f40cf261109e416d4924c4f3d"
+      },
+      "cargo": [
+        {
+          "revision": 2,
+          "boxes": [
+            1,
+            3,
+            1,
+            0,
+            0,
+            0
+          ],
+          "claims": 0,
+          "file": ".runtime/fighter-arena/20261218T064209.365887Z/Cargo/Cargo0.aqc",
+          "sha256": "5689d3002d20f6e9b74a48e147e5f8a20333fbd2b6168a39b0e0c4b8a9c2f691"
+        },
+        {
+          "revision": 3,
+          "boxes": [
+            1,
+            3,
+            1,
+            0,
+            0,
+            0
+          ],
+          "claims": 1,
+          "file": ".runtime/fighter-arena/20261218T064209.365887Z/Cargo/Cargo1.aqc",
+          "sha256": "f898b6a741c3f9f4504f3ac9f2b942680a636ff11e93aaeb1e28001925ab30f1"
+        }
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261218T064234.533034Z",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "log": {
+        "file": ".runtime/fighter-arena/20261218T064234.533034Z/game.log",
+        "sha256": "432f4ac7d07b85c4fe294db0e2ad16c176cb95be6c40213d5fb33a9f6d19c6d5"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261218T064234.533034Z/result.json",
+        "sha256": "5c8eca7908345c77b5948879b5dc3eea1790cacdd1af338ae257c8e53e01afa5"
+      },
+      "frames": 0,
+      "renderer": "D3D12",
+      "packageTag": "C",
+      "tests": [
+        "Aquila.Combat.OrbitBattle"
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261218T064241.670077Z",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "log": {
+        "file": ".runtime/fighter-arena/20261218T064241.670077Z/game.log",
+        "sha256": "383cc496942437e5c8234b09d9cfb2370fc46ac9bd0bd7d22c1a63485ca3e530"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261218T064241.670077Z/result.json",
+        "sha256": "f63afc29f6c353b996317749fca5742b2d5df3e1ec796c4de0d67ecf3109abb7"
+      },
+      "frames": 0,
+      "renderer": "D3D12",
+      "packageTag": "C",
+      "tests": [
+        "Aquila.Combat.Cargo"
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261218T064249.798755Z",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "log": {
+        "file": ".runtime/fighter-arena/20261218T064249.798755Z/game.log",
+        "sha256": "207820af7e95a2aa2282ebda9a4ece66f28fefb4fbf30f1307e7c4afd01df8a9"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261218T064249.798755Z/result.json",
+        "sha256": "6cf8c67218ab53d84ff00b524a1f35d0b701d97a7e08adb83204bed2325f78cb"
+      },
+      "frames": 6,
+      "renderer": "D3D12",
+      "packageTag": "C",
+      "tests": [
+        "Aquila.Windows.TreasureRoom"
+      ],
+      "proof": "Treasure Room | verified both planets, gear, delayed pickup, six grades, unique wreck and return | 171 units",
+      "history": {
+        "file": ".runtime/fighter-arena/20261218T064249.798755Z/ShipHistory/Battles-1E.aqpack",
+        "sha256": "6a6e98b8f8697dea310e2ad5bd8a08b1e16de5911f58adb421e08aac706592d5"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261218T064311.365539Z",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "log": {
+        "file": ".runtime/fighter-arena/20261218T064311.365539Z/game.log",
+        "sha256": "50f91a114b6def91b84011ed12d3ba791d90ffc900eda4789913612a905910c3"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261218T064311.365539Z/result.json",
+        "sha256": "296af0f2919d790c47954098656a5dfad58d1f3e479b8357166609c8648f66e3"
+      },
+      "frames": 1424,
+      "renderer": "D3D12",
+      "packageTag": "C",
+      "tests": [
+        "Aquila.Windows.StarAtlas"
+      ],
+      "proof": "Star Atlas | verified galaxy and sector boundaries, mining, patrol, theft, return and 5 boxes",
+      "history": {
+        "file": ".runtime/fighter-arena/20261218T064311.365539Z/ShipHistory/Battles-9C.aqpack",
+        "sha256": "80b3db28f1cd8208714791c74f99d2a55edb3c20d4f6940c09d038a376d63ca9"
+      },
+      "cargo": [
+        {
+          "revision": 2,
+          "boxes": [
+            1,
+            3,
+            1,
+            0,
+            0,
+            0
+          ],
+          "claims": 0,
+          "file": ".runtime/fighter-arena/20261218T064311.365539Z/Cargo/Cargo0.aqc",
+          "sha256": "fa18fe8c5b49e329173162b6e8bb498084aef1d450762e2fd3f5b7210c3b3870"
+        },
+        {
+          "revision": 3,
+          "boxes": [
+            1,
+            3,
+            1,
+            0,
+            0,
+            0
+          ],
+          "claims": 1,
+          "file": ".runtime/fighter-arena/20261218T064311.365539Z/Cargo/Cargo1.aqc",
+          "sha256": "79ddce1b17b4cd794f75473de89bb1b7202d31075489bf235d9c84e331a3a272"
+        }
+      ]
+    }
+  ],
+  "failed": [],
+  "clip": {
+    "file": ".runtime/fighter-arena/20261218T064311.365539Z/Aquila-Star-Atlas.mp4",
+    "sha256": "6bdfd1fb45aad4b33f811e3b659bff57a4b1cbeb04ee31e4085fef3f00b4a8c7",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "47.466667",
+      "nb_read_frames": "1424",
+      "bytes": 26761791,
+      "stops": {
+        "universe": 54,
+        "galaxy": 140,
+        "planet": 233,
+        "mine": 365,
+        "fight": 521,
+        "salvage": 951,
+        "repair": 1258,
+        "clear": 1363
+      }
+    },
+    "poster": {
+      "file": ".runtime/fighter-arena/20261218T064311.365539Z/frames/Chart0235.png",
+      "sha256": "5a728efe58c3b14f9c54afd542594a602f7d1e4de118b136cf9dff65424769f6"
+    }
+  },
+  "checks": "Checked 2048 galaxy names and sampled 1024-sector boundaries. Exercised world-space picking, filtering, a waypoint, mining, refit, patrol, kill, salvage, archive claim, theft, return, breadcrumbs, reset, site recall and cargo reload. Read the sealed counts and one-time claim independently from the two cargo snapshots.",
+  "source": "Native C++ geometry and local ship art. Silent 30 fps development capture with timed direct actions. Uses a fresh simulator loss to add one more wreck during the salvage phase.",
+  "limits": "Representative route and model tests. Manual input, sustained performance, full catalogue traversal and Android not tested. The orbit model is separate from simulator replays. Local refits and contested sites last for this play session.",
+  "protection": "Checked both real journals and both original simulator wins before and after runs. No campaign writes or injected input. Earlier 159 changes and shared index checked."
+}

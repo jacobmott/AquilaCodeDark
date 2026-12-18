@@ -48,6 +48,11 @@ const TCHAR* FAquilaTurret::RoundsName() const
     return Ammo == EAquilaAmmo::Piercing ? TEXT("Piercing rounds") : TEXT("Standard rounds");
 }
 
+double FAquilaRound::FighterDamage() const
+{
+    return WeaponProfile(Weapon,Ammo).Damage*DamageScale*(bFighterGun ? 6. : 1.);
+}
+
 double FAquilaTurret::BaseDamage() const
 {
     return WeaponProfile(Weapon, Ammo).Damage;
@@ -721,8 +726,7 @@ void FAquilaCampaign::Step(double Seconds, FAquilaPhasePaths* PhasePaths)
             const auto FighterHit=Wing.TraceFighters(TargetSide,Round,Previous,Round.Position,Before,BattleTime);
             if (FighterHit.Index!=INDEX_NONE)
             {
-                const double Damage=WeaponProfile(Round.Weapon,Round.Ammo).Damage*Round.DamageScale;
-                Wing.StrikeFighter(FighterHit,Round.bFighterGun ? Damage*6. : Damage,BattleTime);
+                Wing.StrikeFighter(FighterHit,Round.FighterDamage(),BattleTime);
                 if (Round.bFighterGun) ++Flight->Stores[int32(Round.bEnemy)].GunFighterHits;
                 // A phase round can enter the carrier field before striking a fighter alongside the hull.
                 if (PhasePaths && Round.Ammo==EAquilaAmmo::Phase && TargetShield>0. && Round.bMeshFlight)

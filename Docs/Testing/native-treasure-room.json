@@ -1,0 +1,215 @@
+{
+  "round": 60,
+  "utc": "2026-12-17T10:55:19.603881+00:00",
+  "engine": "Epic Launcher 5.9.0 CL 61469031",
+  "authority": "Standing local test approval. Isolated Windows profiles. Kept all builds and captures local. No input injection.",
+  "package": {
+    "launcher": {
+      "file": ".runtime/arena60/buildE/Windows/Aquila.exe",
+      "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+    },
+    "binary": {
+      "file": ".runtime/arena60/buildE/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "sha256": "91c515e73a73eba4f482d2981161dfbf6a2cfcef9afe578ac27418ae4c8daf4e"
+    },
+    "source": {
+      "file": ".runtime/arena60/srcE.json",
+      "sha256": "d32c5fd0c6b3f26cc12e93bd3d96f5df6f87ac55cca157e9ce6438b12256f8d0"
+    },
+    "art": {
+      "file": ".runtime/fighters40/art.json",
+      "sha256": "09006565ff03eba80995821215cdd4fb80741e9266e7b6cc2eee3c1b10db0c08"
+    },
+    "log": {
+      "file": ".runtime/arena60/packageE.log",
+      "sha256": "288b76bc78c3a85af38cc133cf0875e06e599e0271c8e0049c849ad5c34d9b85"
+    },
+    "guard": {
+      "file": "scripts/ship-art-review/fighter_arena.py",
+      "sha256": "b5c30b9f4623871308e2a934ab007b5249ded779c8739d80c228ee7e96fbdf1b"
+    }
+  },
+  "runs": [
+    {
+      "folder": ".runtime/fighter-arena/20261217T105057.164017Z",
+      "logSHA256": "c3668d363a6c5c17c9bc7b0501744bbc78bceed760bdb8be2f063847b488e16a",
+      "frames": 0,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 5,
+      "journalsMatch": true,
+      "tests": [
+        "Aquila.Combat.Cargo"
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T105305.644806Z",
+      "logSHA256": "11c5f584237e2eedd3988d9858dc095352a8af6554d4eed6154ddc50a5e9d526",
+      "frames": 6,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "tests": [
+        "Aquila.Windows.TreasureRoom"
+      ],
+      "proof": "verified both planets, gear, delayed pickup, six grades, unique wreck and return | 170 units",
+      "packs": [
+        {
+          "file": ".runtime/fighter-arena/20261217T105305.644806Z/ShipHistory/Battles-C5.aqpack",
+          "sha256": "c3bc4df2772c9e6026cdc10d72c8136598e3c58cb03cbb8cae47e05dd6eaebaa"
+        }
+      ],
+      "cargo": [
+        {
+          "file": ".runtime/fighter-arena/20261217T105305.644806Z/Cargo/Cargo0.aqc",
+          "sha256": "a534d8b6cff8df1a0253ce65c5c18346262f478f7e30bc9a2c85b10dad8f8ddc"
+        },
+        {
+          "file": ".runtime/fighter-arena/20261217T105305.644806Z/Cargo/Cargo1.aqc",
+          "sha256": "4a7eae5fb49f73448fe402d69be7e43532dd3f668695fae71e992f42551b030e"
+        }
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T105336.786354Z",
+      "logSHA256": "5ee1c17e7b7df93747bf9745e4947f800c6e49d9db4ca472fee52f11798e9c0e",
+      "frames": 12,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "tests": [
+        "Aquila.Windows.MemoryRoom"
+      ],
+      "replayChecks": [
+        [
+          "7102",
+          "97499651"
+        ],
+        [
+          "19354",
+          "a6bd2561"
+        ]
+      ],
+      "packs": [
+        {
+          "file": ".runtime/fighter-arena/20261217T105336.786354Z/ShipHistory/Battles-04.aqpack",
+          "sha256": "85b73d381be27845d3d8f0fc332b990ed2ac9ab2f1a93e79ca1a50b02a710393"
+        },
+        {
+          "file": ".runtime/fighter-arena/20261217T105336.786354Z/ShipHistory/Battles-E1.aqpack",
+          "sha256": "e1554462356814087a43c5caa9248bf8cffa8b91b68b641d4feed1d338dfc19b"
+        }
+      ]
+    }
+  ],
+  "earlier": [
+    {
+      "folder": ".runtime/fighter-arena/20261217T103927.594778Z",
+      "logSHA256": "675a919d430e70e9137c8479fd9c7f5af2bf99d85bc051dac7c938897a857b84",
+      "frames": 0,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 4,
+      "journalsMatch": true
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T104041.046100Z",
+      "logSHA256": "d573a073339349ba7cde698c6edb32864c2fecb85928c9e86423d88771218767",
+      "frames": 6,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T104105.739038Z",
+      "logSHA256": "d904435079e7ca2cb3bbe3be9b7f839bf98a2da80a03573027eb0780db217232",
+      "frames": 12,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T104519.765477Z",
+      "logSHA256": "45de91ddb7fc2c90dc09cba8345d918b38b3429f9141e850963722b6c01c3f73",
+      "frames": 0,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T104619.033061Z",
+      "logSHA256": "96f8920f734a1b5cca5e23d6726a8379b55dcb8fc805c22e71b119737df6690b",
+      "frames": 6,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T104636.953644Z",
+      "logSHA256": "9c81766842676766fb03827d09fc2136a3908cb251027568465a33bed33829bc",
+      "frames": 12,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true
+    }
+  ],
+  "media": {
+    "arrival": {
+      "file": ".runtime/fighter-arena/20261217T105305.644806Z/frames/arrival.png",
+      "sha256": "f63a74443b8e4b09de2fb5cb3e10b94f01f26ad1bf310c37d9740c0482e9a225"
+    },
+    "inbound": {
+      "file": ".runtime/fighter-arena/20261217T105305.644806Z/frames/inbound.png",
+      "sha256": "1374d797f3429937bb55d3948d0a2798749047bd74f9da5ab24d508742ec340f"
+    },
+    "jackpot": {
+      "file": ".runtime/fighter-arena/20261217T105305.644806Z/frames/jackpot.png",
+      "sha256": "e11d289a56b0fd400a75aeae2e14d3f8e3288c6f42a44f4ef08f64cc0985d85e"
+    },
+    "opening": {
+      "file": ".runtime/fighter-arena/20261217T105305.644806Z/frames/opening.png",
+      "sha256": "8ae8b2f9a814f430783a446df9680db449f14430563645f1da48c57477a7cd6e"
+    },
+    "sealed": {
+      "file": ".runtime/fighter-arena/20261217T105305.644806Z/frames/sealed.png",
+      "sha256": "851d5fd28ae0ad7299ad5884f5fc76da824d035f8702735f59a7aa9d3652a8c1"
+    },
+    "stock": {
+      "file": ".runtime/fighter-arena/20261217T105305.644806Z/frames/stock.png",
+      "sha256": "a62f4610e53b5244803875d7fe115ddb77875f2fd7dbddf3020c9ea281a01fca"
+    }
+  },
+  "knowledge": {
+    "provider": "openai",
+    "project": "aquila-code-dark",
+    "refs": [
+      {
+        "kind": "finding",
+        "record_id": "f_b6a02b8979954f83b4cb515f84169a69",
+        "version_id": "r_1acb2772dd564e9b9ab22a25f192bb50",
+        "byte_start": 8707,
+        "byte_end": 10743,
+        "mode": "passage"
+      },
+      {
+        "kind": "finding",
+        "record_id": "f_b6a02b8979954f83b4cb515f84169a69",
+        "version_id": "r_1acb2772dd564e9b9ab22a25f192bb50",
+        "byte_start": 10487,
+        "byte_end": 12525,
+        "mode": "passage"
+      }
+    ],
+    "scope": "Fictional object placement and visibility checks only. No applicable crate economy or balancing evidence."
+  },
+  "checks": "Physical control rays and direct game actions. Two shuttle routes, timed delivery, trade, actual recorded carrier loss, salvage once, animated lid, six stacks and persisted stock. Skipped part of each flight in test only. Separate save checks for all grades, stale writes and malformed data. Rechecked Memory Room.",
+  "limits": "Desktop prototype, no playable planetary surfaces. Carrier wreck is one six-crate load, not a full ship inventory. No crew simulation, crafting pipeline or match integration. Manual controls, performance and Android untested.",
+  "protection": "Verified both original simulator wins and both real journals before and after launch. No campaign writes. Earlier 159 changes and index intact."
+}

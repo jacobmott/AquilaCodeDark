@@ -1,4 +1,7 @@
 #include "AquilaFlightPawn.h"
+#include "AquilaMemoryRoom.h"
+#include "AquilaTreasureRoom.h"
+#include "AquilaAtlas.h"
 #include "AquilaMachineShop.h"
 #include "AquilaGunRig.h"
 #include "AquilaTurretTrial.h"
@@ -309,6 +312,20 @@ void AAquilaFlightPawn::BeginPlay()
 #if WITH_DEV_AUTOMATION_TESTS && PLATFORM_WINDOWS
     FString Side;
     const TCHAR* ReviewArgs=FCommandLine::Get();
+    if (Game() && (Game()->Arena || Game()->Session()==EAquilaSession::Simulator) &&
+        FParse::Param(ReviewArgs,TEXT("AgentMode")) && FParse::Param(ReviewArgs,TEXT("RenderOffscreen")) &&
+        FParse::Param(ReviewArgs,TEXT("DumpMovie")) && FParse::Param(ReviewArgs,TEXT("AquilaMovieNight")))
+    {
+        bHideCarrierHud=bHideArenaHud=true;
+        ToggleMovieNight();
+    }
+    bFilmArenaCameras=Game() && Game()->Arena && FParse::Param(ReviewArgs,TEXT("AgentMode")) &&
+        FParse::Param(ReviewArgs,TEXT("RenderOffscreen")) && FParse::Param(ReviewArgs,TEXT("DumpMovie")) &&
+        FParse::Param(ReviewArgs,TEXT("AquilaArenaCameras"));
+    bFilmArenaTracking=bFilmArenaCameras && FParse::Param(ReviewArgs,TEXT("AquilaArenaTracking"));
+    bFilmCarriers=Game() && Game()->Session()==EAquilaSession::Simulator && FParse::Param(ReviewArgs,TEXT("AgentMode")) &&
+        FParse::Param(ReviewArgs,TEXT("RenderOffscreen")) && FParse::Param(ReviewArgs,TEXT("DumpMovie")) &&
+        FParse::Param(ReviewArgs,TEXT("AquilaCarrierCameras"));
     if (Game() && Game()->Session()==EAquilaSession::Simulator && FParse::Param(ReviewArgs,TEXT("AgentMode")) &&
         FParse::Param(ReviewArgs,TEXT("RenderOffscreen")) && FParse::Value(ReviewArgs,TEXT("AquilaCrewFlight="),Side) &&
         (Side==TEXT("Delta") || Side==TEXT("Glacier")))
@@ -338,7 +355,8 @@ void AAquilaFlightPawn::BeginPlay()
         else if (WatchedShip.Equals(TEXT("DeltaTree"),ESearchCase::IgnoreCase)) WatchTwinDuel(false,bShowPassage,Aim);
     }
     UpdateCursor();
-    UpdateCamera();
+    if (Game() && Game()->Arena) FrameArena();
+    else UpdateCamera();
     RenderCampaign();
 }
 
@@ -378,6 +396,18 @@ void AAquilaFlightPawn::BuildMatchScene()
 
 void AAquilaFlightPawn::ResetSessionView()
 {
+    StopMovieNight();
+    bHistoryOpen=false;
+    ClearCarrierLens();
+    bHideCarrierHud=false;
+    bCarrierDetails=false;
+    bHideArenaHud=false;
+    if (ArenaView!=INDEX_NONE || ArenaNear>0.f)
+    {
+        WatchArena(INDEX_NONE);
+        ArenaNear=-1.f;
+        Camera->SetFieldOfView(65.f);
+    }
     BeforeCore.Reset();
     ReturnToCoreSide.Reset();
     ReturnToCorePose.Reset();
@@ -440,7 +470,8 @@ void AAquilaFlightPawn::RenderCampaign(float Seconds)
             }
 #if PLATFORM_WINDOWS
     // The arena uses a miniature hull. Fitting and the human-scale bridge both need its close-up maps.
-    const int32 CloseShip=bFitting ? int32(bFitEnemy) : DuelVisitor ? int32(bOnGlacier) : INDEX_NONE;
+    const int32 CloseShip=bFitting ? int32(bFitEnemy) : DuelVisitor ? int32(bOnGlacier) :
+        CarrierMount!=INDEX_NONE ? CarrierSide() : INDEX_NONE;
     for (int32 Side=0; Side<2; ++Side)
     {
         auto* Hull=HullBodies[Side].Get();
@@ -455,7 +486,7 @@ void AAquilaFlightPawn::RenderCampaign(float Seconds)
     SignalRoot->SetVisibility(bMatch && C.ExpeditionActive(),true);
     SignalRoot->SetRelativeLocation(((C.Expedition == EAquilaExpedition::Salvage ? C.EnemyPosition : C.SignalPosition) - Origin) * ExteriorScale);
     // Whole-ship visibility must preserve the independent hatch and turret states.
-    const bool bShowShip = bFitting ? !bFitEnemy : !bBridge && C.HullPresent(false) && !(BeforeCore && !bOnGlacier);
+    const bool bShowShip = bFitting ? !bFitEnemy : !G->Arena && !bBridge && C.HullPresent(false) && !(BeforeCore && !bOnGlacier);
     ShipRoot->SetVisibility(bShowShip, false);
     ShipRoot->SetHiddenInGame(!bShowShip, true);
     ShipRoot->SetRelativeLocation((C.ShipPosition - Origin) * ExteriorScale);
@@ -468,12 +499,12 @@ void AAquilaFlightPawn::RenderCampaign(float Seconds)
     EnemyRoot->SetRelativeLocation((C.EnemyPosition - Origin) * ExteriorScale);
     EnemyRoot->SetRelativeRotation(C.HullFacing(true));
     RenderEngines();
-    RenderCarrierStores(Origin);
     if (bMatch) Planet->SetRelativeLocation((FVector(180000,0,-30000) - Origin) * ExteriorScale);
     Stars->SetRelativeLocation(Camera->GetRelativeLocation());
     FriendlyRounds->ClearInstances();
     HostileRounds->ClearInstances();
     DefensiveBolts->ClearInstances();
+    RenderCarrierStores(Origin);
     for (const auto& Batch : EnergyRounds) if (Batch) Batch->ClearInstances();
     UpdateTurretPreviews(bFitting, Seconds);
     for (int32 Side = 0; Side < 2; ++Side)
@@ -552,6 +583,30 @@ void AAquilaFlightPawn::RenderCampaign(float Seconds)
 void AAquilaFlightPawn::Tick(float Seconds)
 {
     Super::Tick(Seconds);
+    if (bCharting)
+    {
+        Atlas->Advance(Seconds);
+        return;
+    }
+    if (TreasureRoom)
+    {
+        TreasureRoom->UpdateDeck(Seconds);
+        return;
+    }
+    if (MemoryRoom)
+    {
+        MemoryRoom->UpdateDeck(Seconds);
+        return;
+    }
+    if (ReplayRoom)
+    {
+        auto* Viewer=Cast<APlayerController>(DuelVisitor ? DuelVisitor->GetController() : GetController());
+        if (Viewer && Viewer->WasInputKeyJustPressed(EKeys::E))
+        {
+            ReturnToMemoryRoom();
+            return;
+        }
+    }
     if (Game() && Game()->HangarTrial)
     {
         ShowHangarTrial(Seconds);
@@ -578,6 +633,9 @@ void AAquilaFlightPawn::Tick(float Seconds)
         bObserverPlaced=false;
     }
     UpdateIntercom(Seconds);
+#if WITH_DEV_AUTOMATION_TESTS && PLATFORM_WINDOWS
+    if (bFilmCarriers) SampleCarrierCameras(Game()->Campaign.BattleTime);
+#endif
     if (DuelVisitor)
     {
         RenderDuelBridge(Seconds);
@@ -586,6 +644,32 @@ void AAquilaFlightPawn::Tick(float Seconds)
     auto* G = Game();
     auto* PC = Cast<APlayerController>(GetController());
     if (!G || !PC) return;
+    if (bHistoryOpen && PC->WasInputKeyJustPressed(EKeys::Escape))
+    {
+        bHistoryOpen=false;
+        return;
+    }
+    if (((G->Arena && !G->ArenaDraft) || CarrierCamerasAvailable()) && PC->WasInputKeyJustPressed(EKeys::M))
+        ToggleMovieNight();
+    if (bMovieNight)
+        for (const FKey& Key : {EKeys::One,EKeys::Two,EKeys::Three,EKeys::Home,EKeys::C,EKeys::P,EKeys::O,
+            EKeys::T,EKeys::L,EKeys::Tab,EKeys::Y,EKeys::N})
+            if (PC->WasInputKeyJustPressed(Key)) StopMovieNight();
+    if (G->Arena)
+    {
+        DirectMovieNight();
+        if (!G->ArenaDraft) ReadArenaCamera(*PC);
+        if (!G->ArenaDraft && PC->WasInputKeyJustPressed(EKeys::H)) bHideArenaHud=!bHideArenaHud;
+        if (PC->WasInputKeyJustPressed(EKeys::Escape))
+        {
+            if (G->ArenaDraft) G->ArenaDraft.Reset();
+            else if (bHideArenaHud) bHideArenaHud=false;
+            else G->Command(8);
+        }
+        FrameArena();
+        RenderCampaign(Seconds);
+        return;
+    }
     if (bStartTurretTrial)
     {
         bStartTurretTrial=false;
@@ -634,7 +718,14 @@ void AAquilaFlightPawn::Tick(float Seconds)
         UpdateCursor();
     }
     AliveTime += Seconds;
-    if (PC->WasInputKeyJustPressed(EKeys::Escape)) G->Command(8);
+    DirectMovieNight();
+    if (CarrierCamerasAvailable()) ReadCarrierCamera(*PC);
+    if (DuelVisitor) return;
+    if (PC->WasInputKeyJustPressed(EKeys::Escape))
+    {
+        if (bHideCarrierHud) bHideCarrierHud=false;
+        else G->Command(8);
+    }
     if (PC->WasInputKeyJustPressed(EKeys::C) ||
         (G->Session()==EAquilaSession::Simulator && PC->WasInputKeyJustPressed(EKeys::Tab))) ToggleBridge();
     if (G->Session()==EAquilaSession::Simulator && PC->WasInputKeyJustPressed(EKeys::N)) SwitchDuelShip();
@@ -818,9 +909,9 @@ void AAquilaFlightPawn::BuildOverlay()
             }), 13)]]];
 
     // Only the panel collapses. Open space still receives orbit and bridge look across the viewport.
-    Overlay = SNew(SOverlay).Visibility_Lambda([this]() { return DuelVisitor ? EVisibility::Collapsed : EVisibility::SelfHitTestInvisible; })
+    Overlay = SNew(SOverlay).Visibility_Lambda([this]() { return bCharting || DuelVisitor || InWalkingRoom() ? EVisibility::Collapsed : EVisibility::SelfHitTestInvisible; })
         + SOverlay::Slot()[SAssignNew(MouseLook, SAquilaMouseLook)
-            .Visibility_Lambda([this]() { return Game() && Game()->Session() != EAquilaSession::Menu && !Game()->InShop() ? EVisibility::Visible : EVisibility::Collapsed; })
+            .Visibility_Lambda([this]() { return Game() && Game()->Session() != EAquilaSession::Menu && !Game()->Arena && !Game()->InShop() ? EVisibility::Visible : EVisibility::Collapsed; })
             .OnDrag_UObject(this, &AAquilaFlightPawn::DragDesktopCamera)
             .OnPick_UObject(this, &AAquilaFlightPawn::PickShip).OnZoom_UObject(this, &AAquilaFlightPawn::ZoomObserver)]
         + SOverlay::Slot()[SNew(SScaleBox)
@@ -829,7 +920,12 @@ void AAquilaFlightPawn::BuildOverlay()
             [SNew(SBox).WidthOverride(1600).HeightOverride(900).Visibility(EVisibility::SelfHitTestInvisible)
                 .HAlign(HAlign_Center).VAlign(VAlign_Center)[SNew(SBox).WidthOverride(1080)[Panel]]]]
         + SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Center).Padding(64,0,0,0)[BuildModeMenu()]
+        + SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)[BuildShipHistory()]
+        + SOverlay::Slot()[BuildCarrierMarker()]
+        + SOverlay::Slot().HAlign(HAlign_Fill).VAlign(VAlign_Top).Padding(12,10,426,0)[BuildCarrierCameras()]
+        + SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(12)[BuildCarrierStatus()]
         + SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(12)[BuildDuelPanel()]
+        + SOverlay::Slot()[BuildArenaPanel()]
         + SOverlay::Slot()[BuildWingService()]
         + SOverlay::Slot()[BuildShopPanel()]
         + SOverlay::Slot()[BuildFittingView()];
@@ -985,6 +1081,10 @@ void AAquilaFlightPawn::EndPlay(const EEndPlayReason::Type Reason)
     IntercomOverlay.Reset();
     if (TrialStation) CloseTurretTrial();
     if (IsValid(DuelVisitor)) DuelVisitor->Destroy();
+    if (IsValid(MemoryRoom)) MemoryRoom->Destroy();
+    if (IsValid(ReplayRoom)) ReplayRoom->Destroy();
+    if (IsValid(Atlas)) Atlas->Destroy();
+    if (IsValid(TreasureRoom)) TreasureRoom->Destroy();
     if (IsValid(ShopVisitor)) ShopVisitor->Destroy();
     if (IsValid(Workshop)) Workshop->Destroy();
     if (IsValid(ShopDeck)) ShopDeck->Destroy();

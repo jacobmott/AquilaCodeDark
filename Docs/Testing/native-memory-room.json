@@ -1,0 +1,331 @@
+{
+  "round": 57,
+  "utc": "2026-12-17T08:29:43.113778+00:00",
+  "engine": "Epic Launcher 5.9.0 CL 61469031",
+  "authority": "Standing local Windows test approval. Isolated saves. No injected input. All images, video and builds stay local.",
+  "package": {
+    "launcher": {
+      "file": ".runtime/arena57/buildD/Windows/Aquila.exe",
+      "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+    },
+    "binary": {
+      "file": ".runtime/arena57/buildD/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "sha256": "7f08e4ee357a5140bd78f285d09439c983b34d3750c393e5942a0e121696a00b"
+    },
+    "source": {
+      "file": ".runtime/arena57/srcD.json",
+      "sha256": "56d0623d4f9f9f5cbb10c818032cba5121434afc528d2ef372dc51af120db099"
+    },
+    "art": {
+      "file": ".runtime/fighters40/art.json",
+      "sha256": "09006565ff03eba80995821215cdd4fb80741e9266e7b6cc2eee3c1b10db0c08"
+    },
+    "log": {
+      "file": ".runtime/arena57/packageD.log",
+      "sha256": "f190305f8155d6c6a178e7dbbcba81737a8d60582e618a2b51e38997cf76d0da"
+    }
+  },
+  "runs": [
+    {
+      "folder": ".runtime/fighter-arena/20261217T082325.339142Z",
+      "logSHA256": "5b00f60ceebc2e324a6c1eee4c864804ba0f2ae5bc440752f39cf8bc11b1990e",
+      "frames": 9,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "tests": [
+        "Aquila.Windows.MemoryRoom"
+      ],
+      "replayChecks": [
+        [
+          "7102",
+          "97499651"
+        ],
+        [
+          "19354",
+          "a6bd2561"
+        ]
+      ],
+      "packs": [
+        {
+          "file": ".runtime/fighter-arena/20261217T082325.339142Z/ShipHistory/Battles-93.aqpack",
+          "sha256": "d7169de2d8e9c2f5492dba39b65a8338036d6a76ed08dab6e6beeb11d53f8d29"
+        },
+        {
+          "file": ".runtime/fighter-arena/20261217T082325.339142Z/ShipHistory/Battles-F2.aqpack",
+          "sha256": "1a2d2503e3629bf6dba55b44a20f52c3609ba927779a5d7494be182437123bf2"
+        }
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T082412.904385Z",
+      "logSHA256": "26081ba30181d67e5606e7cdbee5bf6e6bdcf869f7822cf4d76dbb40d5792a25",
+      "frames": 519,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "tests": [
+        "Aquila.Windows.MemoryRoom"
+      ],
+      "replayChecks": [
+        [
+          "7094",
+          "ca868f0b"
+        ],
+        [
+          "19354",
+          "a6bd2561"
+        ]
+      ],
+      "packs": [
+        {
+          "file": ".runtime/fighter-arena/20261217T082412.904385Z/ShipHistory/Battles-02.aqpack",
+          "sha256": "15e12be7f16120e57b6b9203a1b14204cb8e8b2182df95295b04b639c1792c87"
+        },
+        {
+          "file": ".runtime/fighter-arena/20261217T082412.904385Z/ShipHistory/Battles-2A.aqpack",
+          "sha256": "ac4441f65dde4ce6c8563a18003d88631d40080bd87d958d540dcb59e1f8851e"
+        }
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T082719.708835Z",
+      "logSHA256": "8159d0dc1f64427b7f3668cb62f615350f4449c9066685a74ef7d4915c5885a8",
+      "frames": 0,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "tests": [
+        "Aquila.Combat.BattleRecord"
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T082732.431104Z",
+      "logSHA256": "dc888c5300dff528db7e667d721e40648b8a0388c324ac23554a9406149453b4",
+      "frames": 0,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "tests": [
+        "Aquila.Combat.ArchiveScale"
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T082744.624823Z",
+      "logSHA256": "0e5d2ab15ff9077591e675297880afd0e627ae780e157ea7e708424767d0be9d",
+      "frames": 6,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "tests": [
+        "Aquila.Windows.MovieNight"
+      ],
+      "replayChecks": [
+        [
+          "19374",
+          "ad939e29"
+        ],
+        [
+          "19360",
+          "c8a37807"
+        ],
+        [
+          "5404",
+          "f53fb4f8"
+        ]
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T082834.558514Z",
+      "logSHA256": "90e9072dba502f2b232ac9b858c7e79a65361d90ae78cb4c2c77967e6064aba4",
+      "frames": 3,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "tests": [
+        "Aquila.Windows.MovieNight"
+      ],
+      "replayChecks": [
+        [
+          "19374",
+          "ad939e29"
+        ],
+        [
+          "19360",
+          "c8a37807"
+        ],
+        [
+          "5404",
+          "f53fb4f8"
+        ]
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T082912.989665Z",
+      "logSHA256": "201192bfbf6ada1e44e79902ab3b49314bd0ce0172010d2edb8679b1121d5884",
+      "frames": 28,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "tests": [
+        "Aquila.Windows.FighterArena"
+      ]
+    }
+  ],
+  "earlier": [
+    {
+      "folder": ".runtime/fighter-arena/20261217T081456.698064Z",
+      "logSHA256": "e4d00d8eab8712a73ee8c35325a2d6ed7aa3067257cb50f573fec8e2d06d2d51",
+      "frames": 9,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T081539.658299Z",
+      "logSHA256": "429fe526669a56dc690746bc8bbbca991070d60294f67f70b613993ae64e9301",
+      "frames": 0,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 4,
+      "journalsMatch": true
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T081548.273149Z",
+      "logSHA256": "c17eadf1c9552e7ae364fc90044f36abdef1b968624e21850b2576d864e7d77e",
+      "frames": 0,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T081556.579785Z",
+      "logSHA256": "36e7bc2e74233430db1150102f6c71913227a7e4bf93e484c2a78e84bc807668",
+      "frames": 6,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T081631.927602Z",
+      "logSHA256": "c1866fd536dc2cf0b742d72e21e448a8ec6796acaa90ee932c5f086adcbda0ff",
+      "frames": 3,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T082001.449105Z",
+      "logSHA256": "b0eb8928c6f6cb9b9e2dced61659a94ae8b80be3b0db21941bad2fd288c6c114",
+      "frames": 1,
+      "exit": 255,
+      "errors": 2,
+      "warnings": 3,
+      "journalsMatch": true
+    }
+  ],
+  "scale": {
+    "synthetic": true,
+    "duels": 100000,
+    "fighters": 50000,
+    "carriers": 50000,
+    "files": 256,
+    "bytes": 35200000,
+    "allocatedBytes": 35651584,
+    "log": "100000 synthetic | 50000 per type | 256 packs | 35200000 bytes | batch 0.174 s | list 0.509 s | all IDs and order verified"
+  },
+  "media": {
+    "angle": {
+      "file": ".runtime/fighter-arena/20261217T082325.339142Z/frames/angle.png",
+      "sha256": "8b3728ee242fae002ad664742668cc6c5bc0a3a1673d7a24fe11e56bcb9eb292"
+    },
+    "arrival": {
+      "file": ".runtime/fighter-arena/20261217T082325.339142Z/frames/arrival.png",
+      "sha256": "00e0e66936f486e203cfbd7387cf1a85904a4166a488074ed19880712416b79c"
+    },
+    "desk": {
+      "file": ".runtime/fighter-arena/20261217T082325.339142Z/frames/desk.png",
+      "sha256": "342a236711758683984b3cc344f44bf3ff50b0da6bea2de740e6a782a29b6e76"
+    },
+    "fighter": {
+      "file": ".runtime/fighter-arena/20261217T082325.339142Z/frames/fighter.png",
+      "sha256": "ed07653d820c11cda52d92768f4ac61caf9dffdd643bbb3e8bb14c69df3437ae"
+    },
+    "final": {
+      "file": ".runtime/fighter-arena/20261217T082325.339142Z/frames/final.png",
+      "sha256": "b952ab5513b7dc9bfd20afc14e34ff58ecb28cf9d17fcf1ec90a637f1cf4b639"
+    },
+    "first": {
+      "file": ".runtime/fighter-arena/20261217T082325.339142Z/frames/first.png",
+      "sha256": "673c4fe5774076820b066e24fd10f1691913e9d0dac23d1a767ee3237b4cd614"
+    },
+    "log": {
+      "file": ".runtime/fighter-arena/20261217T082325.339142Z/frames/log.png",
+      "sha256": "a40ac7e9d5d4d271c2017eac45281788b14bad7c4ea3934c24946000eb5fdfb3"
+    },
+    "passage": {
+      "file": ".runtime/fighter-arena/20261217T082325.339142Z/frames/passage.png",
+      "sha256": "61c7df6e937a3977e609a56071f1175cef31c5a82d96cdc1b8f24400501ce560"
+    },
+    "theater": {
+      "file": ".runtime/fighter-arena/20261217T082325.339142Z/frames/theater.png",
+      "sha256": "51b73eeeeae68e156a34abc93d641c17a1cc51670cd350725a3c741a0e076444"
+    }
+  },
+  "clip": {
+    "file": ".runtime/fighter-arena/20261217T082412.904385Z/MemoryRoom.mp4",
+    "sha256": "7ab4693f60ea02061cfe21ed71349799f539ec18f7cdeb3a7332b780ee350abb",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "avg_frame_rate": "30/1",
+      "duration": "17.000000",
+      "nb_read_frames": "510"
+    },
+    "poster": {
+      "file": ".runtime/fighter-arena/20261217T082412.904385Z/frames/Wall0390.png",
+      "sha256": "d80062836910bfc1b011fff8edf959c09808ce8596b040e9dde4614cdc894e6c"
+    }
+  },
+  "startup": "Aquila – Memory Room. Main menu visit to an archive deck on either ship. Shared personal Ship History with the Movie Night shortcut. Separate test profiles.",
+  "knowledge": {
+    "provider": "openai",
+    "project": "aquila-code-dark",
+    "sourcePassages": [
+      {
+        "mode": "passage",
+        "kind": "source",
+        "record_id": "s_e1e8e66bd33a1aa3e33d446726b0585aa8b23f33404ebee5186c364878c51fd8",
+        "version_id": "sha256:0d10dd99893ee26a10f195157f38243789c409f13e4308f9aebfe3b3634f9f92",
+        "byte_start": 257702,
+        "byte_end": 259707
+      },
+      {
+        "mode": "passage",
+        "kind": "source",
+        "record_id": "s_8850a9940ac286a2f2848a01b3232a1c6d562707bb0b39ee41a249693bd19b66",
+        "version_id": "sha256:dd867f43d68965272503e5c6a9ebb2f0404b0eeacc2105f85dc74706f506d316",
+        "byte_start": 8848,
+        "byte_end": 10795
+      }
+    ],
+    "scope": "First results only. Duskforge plugin evaluation and authored rendering index for UE 5.7 are discovery references. No tested Aquila recipe. Local Launcher 5.9 rendering checked separately."
+  },
+  "playback": "Silent. Wall displays five seconds from a fresh fighter duel then twelve seconds from a saved carrier encounter. Two test excerpts at 30 frames per second.",
+  "checks": "Direct spectator actions. Both hull histories, physical button hit planes, collision sweep to core, menu return, filter and speed controls, loss selection and replay outcomes. Separate automation for archive framing, corruption, legacy reads and restart.",
+  "limitations": "Manual input, Android and general performance untested. Synthetic scale run checks storage and loading, not playback of 100,000 matches. Dedicated deck outside active combat. No cross-version conversion.",
+  "iteration": "Raised contrast and lowered console after first check. A later cold start timed out before fighter readiness. Main viewport visibility no longer gates the wall capture. Existing spectator check remains for the normal arena.",
+  "protection": "Real journals and both original simulator victories checked before and after. No campaign writes."
+}

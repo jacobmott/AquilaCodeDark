@@ -159,7 +159,93 @@ Turn right at Junction 01 and follow the blue line into the Command lift. Press 
 
 Delta Tree opens fire on its own, even while you are still downstairs. Watch rounds cross the bow and flash against the shield. You can walk around and look freely. The shield recharges after ten hits, and the exercise repeats. Both views show the same rounds and target. [Packaged Windows checks](../../Docs/Testing/native-bridge-observer.json).
 
+### Star Atlas on Windows
+
+Open **Aquila – Star Atlas** from Windows Start and select **Star Atlas**. Use this same build to open your Treasure Room. The earlier shortcuts still run earlier builds. Keep a single game window open when using the shared simulator history.
+
+1. Hover a galaxy to see its hull family, weapon, ore and six trait scores. Click a glowing tool to set a minimum of 50, 70 or 90 out of 100. One more click switches it off. Bright gold marks the closest matches. **Clear filters** resets this layer.
+2. Click a galaxy. Choose danger 1–5 and select a star. Each galaxy has 1,024 sectors of 1,024 stars. The sector controls step by one or 32 and wrap around. Choose a planet for its minerals, patrol and local weapon. **Explore orbit** sends the fleet.
+3. **WASD** flies the camera. **Q / E** lowers or raises it. Hold **Shift** to move faster. Drag with the right mouse button to look around. Scroll toward or away from the pointer. **Home** or **Recenter** restores the overview and automatic battle framing.
+4. Click open space in orbit to move your carrier across the patrol zone. **Mine planet** starts repeated trips for local ore and sealed crates. **Refit** spends three ore. Ore and equipment stay in their galaxy. **Hunt patrol** finds enemies or closes with the ships already present. **Defend** holds position and targets nearby thieves first.
+5. **Salvage** orders repeated trips to the nearest wreck. Gold marks loot, green your shuttle, cyan your ships and red incoming fire from enemies. A shuttle carries four crates at most. Switching jobs lets a loaded shuttle finish. A destroyed shuttle drops its cargo. New wrecks draw more scavengers. Stop a thief before it escapes to get its haul back.
+6. **Retreat** returns to dry dock. **Return** becomes available at 35 hull. Time still passes at the wreck. **Esc** or a breadcrumb backs out one or more layers. Leaving orbit recalls the fleet. **Last orbit** revisits the latest site. Filters survive travel.
+7. An unclaimed simulator or Fighter Arena loss adds a wreck control in orbit. **Claim once** spends that battle's claim to place its wrecks here. A carrier already collected through Treasure Room dispatch cannot pay twice. Opening a replay gives no new claim.
+
+Only delivered crates and spent historical claims persist after quitting. Reopen the Treasure Room to break the seals. Uncollected wrecks, local ore, refits and charts last for this play session. The fleet uses a separate tactical model. Orbital battles do not enter Ship History. [Windows checks and local film receipt](../../Docs/Testing/native-star-atlas.json).
+
+### Treasure Room
+
+On Windows, open **Aquila – Treasure Room** in Start and choose **Treasure Room**. This build shares the isolated personal history used by the Memory Room. Walk with **WASD**. Look at a holographic switch from its front and click or press **F**. Walk through any projection. **Esc** leaves the room.
+
+1. Select **Send / Vale** on the left projection. Follow the moving mark through departure, loading and return. The first delivery takes nine seconds.
+2. Look at the sealed crate and click it, or use **Open Crate** on the floating controls. Watch the latch turn and the stacks float out. Each model shows a material. Its glow and label identify the grade. The largest item rises last. Select another color or use **Next Crate** to bring up the best remaining one.
+3. Select **Stock**. Each row is a resource. The columns follow the same order as the floating buttons, from gray on the left to yellow on the right. Select **Crates** to return to sealed counts.
+4. **Trade 5 / Get Suit** uses five units of any material, lowest grade first. The pressure suit unlocks Rime, an airless world. It stays equipped.
+5. To find a wreck, finish a moving carrier duel in **Combat Simulator**. Return to the room and choose **Salvage / Wreck**. Each eligible battle supplies one full load. Archived duels with one destroyed carrier also qualify once. Watching a replay cannot add a second claim.
+
+| Shuttle job | Trial time | Sealed cargo |
+| --- | ---: | --- |
+| Vale, habitable | 9 seconds | One crate, 75% gray and 25% green |
+| Rime, airless | 12 seconds | One crate, 60% blue, 30% purple and 10% orange |
+| Carrier wreck | 15 seconds | Six crates, one of each color |
+
+Only one trip runs at a time. You may leave while the shuttle works. Trips progress in the menu and during unpaused live play. Replays suspend the trip. After restarting the game, enter the room to load an unfinished trip. World visits are dispatch orders. Crew travel, planet surfaces, production and the exact inventory of destroyed ships remain future work. [Windows checks](../../Docs/Testing/native-treasure-room.json) · [Earlier walkthrough](../../Docs/Testing/native-treasure-film.json) · [Holograms and 3D rewards](../../Docs/Testing/native-treasure-reveal.json).
+
+For another local capture, use a verified Windows development package containing the Treasure Room film test. Follow the journal and victory checks before launch. The guarded launcher accepts `--mode Menu --test Aquila.Windows.TreasureRoom --film` with that package. It records a fresh isolated visit as numbered frames at 30 fps. Use `--reel` instead of `--film` for a shorter cut showing the four openings. Both use independent test saves.
+
+### Memory Room
+
+Open **Aquila – Memory Room** in Windows Start and choose **Memory Room**. This is a separate visit to the ship. Walk through the doorway behind the desk to see the existing AI core. The active combat bridge stays separate.
+
+Walk with **WASD** and turn with the mouse. Look at a raised key or a wall row and click or press **F**. On a first visit choose **Fighters** or **Carriers** to run a new fight on the screen. Let the fight finish to save it. Leaving early abandons that duel. Press **Esc** or use **Exit** to return to the menu. **N** switches between the Delta and Glacier rooms outside a live fight.
+
+On the left, select a ship or cycle through all ships, carriers, fighters and destroyed hulls. On the right, select an encounter. The newest battle comes first. Use the wheel to move through ships, or aim at a battle row to scroll battles. Hold **Left Shift** while scrolling to jump 100 entries.
+
+Click **Play** or the center screen to start or pause playback. Use **Restart** to return to the beginning. The speed key switches fighters to quarter speed or carriers to eight times speed.
+
+Select a saved battle and press **E** or use **Enter Replay** on the right side of the desk. The wall view fills the game window. If paused, select **Resume** to play. Press **2** for Delta or **3** for Glacier. Choose **P** for pilot or bridge, **O** for orbit or **T** for a turret. In a carrier replay, press **1** for the overview and fly with **WASD**, **R** up and **F** down.
+
+Press **E** again or select **Room** to return to the same spot at the desk. Movie Night takes over on the wall. The battle keeps its place, speed and pause state in both directions. Cameras have no effect on the recorded result or file size. **Ship History** still works from the menu.
+
+The Memory Room shortcut shares the Movie Night shortcut's isolated personal history. It reads existing individual replays and stores new encounters in packs. Use the Memory Room shortcut to see both. Automated checks keep their own files. [Room and archive checks](../../Docs/Testing/native-memory-room.json) · [Entering and leaving replays](../../Docs/Testing/native-enter-replay.json).
+
+### Movie Night and Ship History
+
+Use the [guarded launcher](../../scripts/ship-art-review/fighter_arena.py) with a separate persistent profile. Previous shortcuts still open the earlier builds.
+
+From the main menu choose **Combat Simulator** or **Fighter Arena**. Press **M** or select **Movie Night** for automatic camera changes. **H** hides the controls. Press **M** again or choose a camera to take over. Movie Night watches for active guns, close passes, incoming fire and breakups. It uses the same views in live and archived battles.
+
+Finish an autonomous moving carrier duel or an arena duel. Return to the main menu and choose **Ship History**. Select a hull, then **Watch** next to a battle. Destroyed hulls stay listed. The last fight of a destroyed ship is marked **Final battle**. **Next duel** keeps the winner's identity and gives the replacement opponent a new one. A fresh start creates new identities. Each standalone arena duel uses a new pair.
+
+History opens in Movie Night. Pause, switch views or return to **History**. Watching cannot award a victory, send a wing to the shop or overwrite an original battle. The original live **Replay duel** button still starts a fresh fight.
+
+History begins with this version. It covers the two main participants in supported duels. Campaign battles, individual carrier escorts, fixed tests and live changes to fittings or engine power are outside this first version. Replays require matching combat rules. An incompatible file stays on disk. All files stay local.
+
+The [Windows results](../../Docs/Testing/native-movie-night.json) include file sizes and playback checks after a restart. To repeat the tests from the repository root, use a matching local package with the launcher. Each test checks both original victories and both campaign journals before and after launch.
+
+```powershell
+$game = ".runtime/arena60/buildE/Windows/Aquila.exe"
+py -3.14 -B -X utf8 scripts/ship-art-review/fighter_arena.py --game $game --mode Menu --test Aquila.Combat.Cargo
+py -3.14 -B -X utf8 scripts/ship-art-review/fighter_arena.py --game $game --mode Menu --test Aquila.Windows.TreasureRoom
+py -3.14 -B -X utf8 scripts/ship-art-review/fighter_arena.py --game $game --mode Menu --test Aquila.Windows.MemoryRoom
+py -3.14 -B -X utf8 scripts/ship-art-review/fighter_arena.py --game $game --mode Menu --test Aquila.Combat.ArchiveScale
+py -3.14 -B -X utf8 scripts/ship-art-review/fighter_arena.py --game $game --mode Menu --test Aquila.Combat.BattleRecord
+py -3.14 -B -X utf8 scripts/ship-art-review/fighter_arena.py --game $game --mode Menu --test Aquila.Windows.MovieNight
+```
+
 ### Combat Simulator on Windows
+
+Open **Aquila Combat Simulator – Cameras** in Windows Start for the spectator build. It uses a fresh local simulator and campaign folder each time. The earlier builds remain available.
+
+**Watch a carrier.** Use the camera strip or press **1** for both ships, **2** for Delta Tree or **3** for Glacier Tongue. With the intercom open, the number keys still ask questions. **H** hides the panels and marker. **H** or **Escape** restores them.
+
+| View | Controls |
+| --- | --- |
+| Orbit | **O** returns to orbit. Scroll for distance. **L** tracks the other carrier. **Y** cycles that ship and its fighters in open space. Drag to release and orbit freely. |
+| Turret | **T** visits a fitted turret, then advances through the mounts. **Shift + T** goes back. **L** follows the selected turret’s aim. A disabled turret loses tracking. |
+| Bridge | **P** visits the selected carrier’s bridge. Look around with the mouse and walk with **WASD**. **N** changes bridges. **Tab** or **C** returns outside. |
+
+The marker identifies the selected opponent. Spectator changes leave the pilots and helms in control. While following a carrier, **Duel panel** expands the compact score and restores all commands. **Collapse** brings back the smaller panel. [Windows checks](../../Docs/Testing/native-carrier-cameras.json) · [Local recording](../../Docs/Testing/native-carrier-cameras-video.json).
 
 **Engine-driven duel.** The Windows desktop shortcut **Aquila Combat Simulator** opens both ships under automatic thrust at 1×. **Watch Delta engines** follows Delta’s stern. The same button next selects Glacier and then frames both ships. **Cut Delta engines** removes all Delta thrust. Its current drift and spin continue until the helm regains power. **Restore Delta engines** reconnects the helm. **Replay duel** restarts both drives. The two dedicated turret comparisons include **Watch moving duel**. Each opens on its original fixed shot. [Packaged flight and measurements](../../Docs/Testing/native-carrier-propulsion.json).
 
@@ -174,6 +260,67 @@ Each carrier’s **Helm** line explains its current maneuver. Guns can call for 
 **Wing size.** Choose **Configure ship**, select a carrier, then open **Armor** or **Shield**. Choose **Embark fighter** or **Remove fighter** to change the roster by one, up to ten. Lost fighters stay lost until **Replay duel** starts a fresh encounter. Each carrier also has two echo decoys and two spare armor plates. A violet echo can draw away an incoming seeker.
 
 While following a fighter, read its order and remaining cannon rounds beside the camera buttons. Both fighters cross to the opposing carrier. They circle it on separate paths, fire bursts and engage nearby hostile fighters. Each launches with 120 cannon rounds. Survivors return to rearm when empty, when recalled, after severe hull damage or when the fight ends. Returning fighters circle a busy gate. Airborne survivors rejoin their own drifting wreck if their carrier loses power.
+
+### Fighter Arena on Windows
+
+Open **Aquila Fighter Arena – Tracking** from the Windows Start menu. The original, Upgrades, Effects, Momentum and Spectator shortcuts keep their earlier builds. Each arena copy has a **Fighter Arena** button on the main menu and in Combat Simulator. Switching from the simulator ends its current unsaved duel.
+
+Choose **Follow Delta** or **Follow Glacier**. In **Orbit**, click **Track target** or press **L** to keep the opponent and your fighter in view. Scroll to zoom. Drag to release and orbit freely. Press **L** again to unlock without dragging. The green corners and name identify the target. When several different opponents are being tracked, **Next target** or **Tab** cycles them once each. One opponent flies in this duel, so no extra choice appears.
+
+On a turret, **Track aim** or **L** follows that specific mount. When it loses its target, the view follows its direction and the marker disappears. It picks up the next contact automatically. A disabled mount loses its lock. Pilot view keeps independent mouse look. The [Windows checks](../../Docs/Testing/native-fighter-tracking.json) include a separate two-contact selection test. The [local recording](../../Docs/Testing/native-fighter-tracking-video.json) follows one live duel with the HUD hidden.
+
+In Spectator, choose **Follow Delta** or **Follow Glacier** to reveal the camera buttons. Switch fighters to keep the same perspective when available. Both pilots keep flying automatically. You can pause and change views at the same instant. Press **H** to hide or restore the score and controls. While hidden, camera shortcuts and dragging still work. Esc brings the controls back.
+
+| Camera | Controls |
+| --- | --- |
+| Both, Delta, Glacier | Press **1**, **2** or **3** |
+| Pilot | Press **P** to sit at eye level or face forward again. Drag to look around. |
+| Orbit | Press **O** for a view from behind. Drag to circle the fighter. Scroll to zoom between 36 m and 3 km. |
+| Turret | Click a fitted turret or press **T** to cycle. The camera turns with the mount. |
+
+Delta has wing cameras and Glacier has front and rear cameras. Fit a belly turret to add its view. Empty slots have no camera. A disabled turret stops following its target. Its view stays available to inspect the damage. On breakup you move outside the fighter. Replay and swapping starts open the overview. The sample uses timed camera moves during one live duel.
+
+One Delta Tree fighter and one Glacier Tongue fighter start in open space. Both fly automatically. The clock waits for the fighters before the opening pass. Short engine glows follow acceleration. Optional amber and blue dots mark recent positions. The score counts hits from all sources and shows remaining Echo missiles, shield, armor and hull.
+
+Open **Equipment** to pause the duel. Click a choice to cycle. **Start duel** applies both sets and restarts from the same opening. **Cancel** or Esc keeps the current fight and its previous pause state. Replay and swapped starts preserve equipment. Returning to the main menu clears the choices.
+
+**Standard pair** gives Delta Tree one Pulse turret per wing and Glacier Tongue one forward and one aft. Both have an optional belly slot. Every slot can hold a Pulse turret with 36 shots in Momentum, an Echo turret sharing the fighter's four missiles, or nothing. Both pilots keep their 120-round forward gun. **Original pair** removes all extra turrets and armor and restores the original shield and hull. Every preset in Momentum uses the new flight model.
+
+The initial test values are 12 or 18 shield points, 0, 8 or 16 armor points, and 20 or 30 hull points. Excess shield damage carries into armor, then hull. Only the shield recovers. This arena has no prices, permanent upgrades or changes to the carrier shop.
+
+Look under each hull bar for the fitted turrets. Each label flashes white when firing. An empty magazine shows **Empty**. A hull hit near a turret can knock it **OFFLINE** for the rest of the duel. Its light goes dark and the mount sparks. The other mounts and forward gun can still fire. Existing shots continue. Replay, swapping starts or starting a new duel restores damaged equipment.
+
+In Momentum the fighters enter at 176 and 158 arena units per second. Watch them coast through the first pass, rotate independently of travel and thrust into a new approach. They trade heights on later passes. Sideways thrust is available. The arena omits gravity, fuel and pilot limits. Pulse turrets can fire within 670 arena units, with a minimum wait of 1.05 seconds. Each still needs a clear angle. Damage per hit is lower in this arena.
+
+Shield waves spread for 1.35 seconds. Hull hits leave up to nine separate scorch marks per fighter. Their cracks cool over time. Marks stay attached through rolls until breakup or restart.
+
+Delta's Pulse trails are gold and Glacier's are blue. Blue bursts spread from shield contacts. Armor throws sparks and hull hits burn orange. The final explosion spreads across the hull before the wreck drifts apart. Use **Follow Delta** and quarter speed to see both wing turrets in the opening pass.
+
+| Control | Effect |
+| --- | --- |
+| Both | Keep both fighters in view |
+| Show paths, Hide paths | Toggle both flight paths in the overview |
+| Follow Delta, Follow Glacier | Follow one fighter and choose a view |
+| Below, Above | Inspect the belly or upper turrets while following a fighter |
+| Pause, Resume or Esc | Stop or resume the fight |
+| Speed | Switch between normal and quarter speed |
+| Replay | Repeat the current start at full speed |
+| Swap starts | Restart with the pilots trading positions and flight patterns |
+| Main menu | Leave the arena without saving |
+
+The last shots can still change the result. Both fighters lost, both out of ammunition or 90 seconds without a winner count as a draw. The two starts check how each fighter handles the same pair of flight patterns. They do not measure overall balance or mixed target selection.
+
+Use the [local runner](../../scripts/ship-art-review/fighter_arena.py) from the repository root. It checks both real journals and original victories. Every launch gets a new user folder and separate save paths. The fighter duel itself writes no saves.
+
+```powershell
+$game = '.runtime/arena52/buildB/Windows/Aquila.exe'
+py -3.14 -B -X utf8 scripts/ship-art-review/fighter_arena.py --game $game
+py -3.14 -B -X utf8 scripts/ship-art-review/fighter_arena.py --game $game --mode Menu --test Aquila.Windows.FighterArena
+py -3.14 -B -X utf8 scripts/ship-art-review/fighter_arena.py --game $game --mode Menu --test Aquila.Combat.FighterArena
+py -3.14 -B -X utf8 scripts/ship-art-review/fighter_arena.py --game $game --mode Menu --test escorts
+```
+
+[Camera checks](../../Docs/Testing/native-fighter-cameras.json) · [Camera sample](../../Docs/Testing/native-fighter-cameras-video.json) · [Momentum checks](../../Docs/Testing/native-fighter-momentum.json) · [Recorded fight](../../Docs/Testing/native-fighter-momentum-video.json) · [Effects checks](../../Docs/Testing/native-fighter-effects.json) · [Original arena](../../Docs/Testing/native-fighter-arena.json). The automated checks invoke game actions directly. No injected clicks or keys.
 
 ### Next duel on Windows
 

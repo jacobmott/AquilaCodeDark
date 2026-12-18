@@ -1,9 +1,17 @@
 #pragma once
 #include "CoreMinimal.h"
+#include "AquilaBurst.h"
 
 struct FAquilaCampaign;
 struct FAquilaRound;
 enum class EAquilaEscortLeg : uint8 { Berthed, Launching, Outbound, OnStation, Returning, Regrouping, Destroyed, Vacant };
+
+struct FAquilaFighterImpact
+{
+    FVector Local;
+    double At;
+    EAquilaBurst Kind;
+};
 
 struct FAquilaFighter
 {
@@ -21,10 +29,16 @@ struct FAquilaFighter
     double Shield=FullShield, Hull=FullHull, LastPressure=-100., LastShieldHit=-100., LastHullHit=-100., LastPass=-100.;
     FVector ShieldContact=FVector::ZeroVector, HullContact=FVector::ZeroVector, PassContact=FVector::ZeroVector;
     double WreckAge=0.;
+    TArray<FAquilaFighterImpact> Impacts;
     int32 ShotsLeft=Magazine, SeekersLeft=SeekerCapacity, GunShots=0, Sorties=0, Dockings=0;
     int32 CoverTarget=INDEX_NONE;
     bool bExposed=false;
     FVector GunPort(bool Glacier) const;
+    void Recharge(double Now,double Seconds,double Capacity=FullShield);
+    void Turn(FVector Aim,double Bank,double Seconds);
+    void FireGun(FAquilaRound& Shot,uint64 Id,bool Glacier,FVector Mark,double Now);
+    void FireEcho(FAquilaRound& Orb,uint64 Id,bool Glacier,FVector Mark,double Now,int32 BerthIndex);
+    void GuideEcho(FAquilaRound& Orb) const;
     bool Flying() const { return Leg!=EAquilaEscortLeg::Berthed && Leg!=EAquilaEscortLeg::Destroyed && Leg!=EAquilaEscortLeg::Vacant; }
     FString Activity(bool Glacier,double Now,bool CarrierPowered) const;
 };
@@ -60,7 +74,7 @@ struct FAquilaCarrierStores
     void FlyEscort(FAquilaCampaign& C,bool Glacier,double Seconds);
     FAquilaFighterContact TraceFighters(bool Glacier,const FAquilaRound& Round,const FVector& From,
         const FVector& To,double Before,double Now);
-    void StrikeFighter(const FAquilaFighterContact& Hit,double Damage,double Now);
+    void StrikeFighter(const FAquilaFighterContact& Hit,double Damage,double Now,double* Armor=nullptr);
     bool GuideSeeker(FAquilaCampaign& C,FAquilaRound& Round,double Seconds);
     FString Status(int32 Fitted) const;
 };

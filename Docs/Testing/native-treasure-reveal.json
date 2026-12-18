@@ -1,0 +1,324 @@
+{
+  "round": 62,
+  "utc": "2026-12-18T05:16:49.871337+00:00",
+  "engine": "Launcher 5.9.0 CL 61469031",
+  "package": {
+    "launcher": {
+      "file": ".runtime/arena62/buildC/Windows/Aquila.exe",
+      "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+    },
+    "binary": {
+      "file": ".runtime/arena62/buildC/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "sha256": "1e78f405bd8735e8d41b1bb0277eb366f7bf4317f7cb94544f440fcfa7d2c1c2"
+    },
+    "source": {
+      "file": ".runtime/arena62/srcC.json",
+      "sha256": "346716b99fdaf97ddd3e65c28e29890794caf4f618636c018d5612045b3dac19"
+    },
+    "log": {
+      "file": ".runtime/arena62/packageC.log",
+      "sha256": "0a9d7567e1fdf9ef6416f41d193c9452b5bba3924f6f5b7dd691c43040c0ce0a"
+    },
+    "guard": {
+      "file": "scripts/ship-art-review/fighter_arena.py",
+      "sha256": "5bbf90f1271a00976bf5be73ae2299af0bd6dd45c31f07c107b01936c32baf81"
+    }
+  },
+  "runs": [
+    {
+      "folder": ".runtime/fighter-arena/20261218T050405.427993Z",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "log": {
+        "file": ".runtime/fighter-arena/20261218T050405.427993Z/game.log",
+        "sha256": "b2da7c47cabd7a17b3ac75c472ca0e99f5fe4cc3af86212a3d797e73a6abe07b"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261218T050405.427993Z/result.json",
+        "sha256": "ca1c99049cbfe41d3df00429908713a6d15a43b8fb94d46f9fae527818ea254a"
+      },
+      "frames": 917,
+      "renderer": "D3D11",
+      "packageTag": "B",
+      "tests": [
+        "Aquila.Windows.TreasureRoom"
+      ],
+      "proof": "Treasure Room | filmed 917 frames | 285 units | shipment and stock verified",
+      "history": {
+        "file": ".runtime/fighter-arena/20261218T050405.427993Z/ShipHistory/Battles-8B.aqpack",
+        "sha256": "b9d05931c4457cc472848c8d5e8d7e461716aaf4a703aa5eb49c62a2a7fd14f8"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261218T051139.891864Z",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "log": {
+        "file": ".runtime/fighter-arena/20261218T051139.891864Z/game.log",
+        "sha256": "547191a1b9b34b20f2083aa29b72b519181b288c3c2aec69473cd810f032730c"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261218T051139.891864Z/result.json",
+        "sha256": "d57c48b050501982a4189312c4affc1c948f16b284b3eabc0f4e874608bace2a"
+      },
+      "frames": 6,
+      "renderer": "D3D11",
+      "packageTag": "C",
+      "tests": [
+        "Aquila.Windows.TreasureRoom"
+      ],
+      "proof": "Treasure Room | verified both planets, gear, delayed pickup, six grades, unique wreck and return | 186 units",
+      "history": {
+        "file": ".runtime/fighter-arena/20261218T051139.891864Z/ShipHistory/Battles-79.aqpack",
+        "sha256": "062c9d0838da74b6d369e37432b5ea34342a890d81c46ea8ed2a8af98e42fb29"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261218T051159.746728Z",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "log": {
+        "file": ".runtime/fighter-arena/20261218T051159.746728Z/game.log",
+        "sha256": "ea6eca53cd524f77847e49d6bf0b22c34cd734d6f19a0c3d51350ebb2b1b8082"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261218T051159.746728Z/result.json",
+        "sha256": "2291f79cc84942aaa9580bf5e1a8bc1aa6ce73b0514e0e1c4af6516212e34359"
+      },
+      "frames": 917,
+      "renderer": "D3D11",
+      "packageTag": "C",
+      "tests": [
+        "Aquila.Windows.TreasureRoom"
+      ],
+      "proof": "Treasure Room | filmed 917 frames | 262 units | shipment and stock verified",
+      "history": {
+        "file": ".runtime/fighter-arena/20261218T051159.746728Z/ShipHistory/Battles-BD.aqpack",
+        "sha256": "43287c06d8c4d10260e13dd621530c1b9c8c77ca606f518c15b5a1ce3d8e6f94"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261218T051548.458475Z",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "log": {
+        "file": ".runtime/fighter-arena/20261218T051548.458475Z/game.log",
+        "sha256": "6882d578881420b14ce65c4e9dc6f2340d130bc77fc181294cf44a2d9611ba80"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261218T051548.458475Z/result.json",
+        "sha256": "397fc743a0dc380a1bc67034998da414e34df2ef300acc9ec1b951f4e4d76474"
+      },
+      "frames": 6,
+      "renderer": "D3D12",
+      "packageTag": "C",
+      "tests": [
+        "Aquila.Windows.TreasureRoom"
+      ],
+      "proof": "Treasure Room | verified both planets, gear, delayed pickup, six grades, unique wreck and return | 214 units",
+      "history": {
+        "file": ".runtime/fighter-arena/20261218T051548.458475Z/ShipHistory/Battles-7D.aqpack",
+        "sha256": "e17f43aee58a6313ff72ac6055ddae62221ff8aba3d2344c96e6e67fbb8ba57b"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261218T051623.976646Z",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "log": {
+        "file": ".runtime/fighter-arena/20261218T051623.976646Z/game.log",
+        "sha256": "37e8771e4a43ea63eb697893ee24174f48f17071fdd808b3d04f85290205d38f"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261218T051623.976646Z/result.json",
+        "sha256": "7148cd495c1db80d5db704a34d334c5af859dac7869db325d5c3692d865f4220"
+      },
+      "frames": 0,
+      "renderer": "D3D12",
+      "packageTag": "C",
+      "tests": [
+        "Aquila.Combat.Cargo"
+      ]
+    }
+  ],
+  "failed": [
+    {
+      "folder": ".runtime/fighter-arena/20261218T045917.792830Z",
+      "exit": 125,
+      "errors": 12,
+      "warnings": 3,
+      "log": {
+        "file": ".runtime/fighter-arena/20261218T045917.792830Z/game.log",
+        "sha256": "3479dbf637008dc334ef419f7a89cb94a7f758feec1b1230b6f8511c289537d8"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261218T045917.792830Z/result.json",
+        "sha256": "b35a8dc5c3b9157c621b0d4388dd0fa4d759789cc7297f03ab34446fba735363"
+      },
+      "frames": 0,
+      "renderer": "D3D12",
+      "packageTag": "B",
+      "failure": "Treasure Room step 1: Timed out"
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261218T050321.289134Z",
+      "exit": 255,
+      "errors": 2,
+      "warnings": 3,
+      "log": {
+        "file": ".runtime/fighter-arena/20261218T050321.289134Z/game.log",
+        "sha256": "22b4724591e5cdd4d03ed30890978a18192efa0532b044c96ea33cbcff312cc2"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261218T050321.289134Z/result.json",
+        "sha256": "4f719b758537149263cc2b827d54941ce8c7e0352b06877a17c1ed2dcb322033"
+      },
+      "frames": 0,
+      "renderer": "D3D11",
+      "packageTag": "B",
+      "failure": "Treasure Room step 1: Hologram collision or opacity"
+    }
+  ],
+  "clip": {
+    "file": ".runtime/fighter-arena/20261218T051159.746728Z/Aquila-Treasure-Reveal.mp4",
+    "sha256": "a3f3d3630f20e269db8774de7fa0e77f982e046c466b5ab0c9b5b1e59e205d89",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "30.566667",
+      "nb_read_frames": "917",
+      "bytes": 60043250,
+      "rewards": [
+        [
+          "130",
+          "GRAY",
+          "10",
+          "10"
+        ],
+        [
+          "311",
+          "BLUE",
+          "42",
+          "47"
+        ],
+        [
+          "531",
+          "YELLOW",
+          "126",
+          "173"
+        ],
+        [
+          "796",
+          "ORANGE",
+          "89",
+          "262"
+        ]
+      ]
+    },
+    "poster": {
+      "file": ".runtime/fighter-arena/20261218T051159.746728Z/frames/Hold0651.png",
+      "sha256": "1536c39a54523f9453c4d629f76e5c46c66c42ba9ae1fb9654d403efb9a69f5f"
+    }
+  },
+  "cargo": [
+    {
+      "file": ".runtime/fighter-arena/20261218T051159.746728Z/Cargo/Cargo0.aqc",
+      "sha256": "b7d5ad5d2a858ed01b3ad63c55a2b9a35a652df3906cdb93fbed37c1cd2d5db8",
+      "revision": 10,
+      "awards": [
+        {
+          "grade": "gray",
+          "resource": "water",
+          "units": 10
+        },
+        {
+          "grade": "green",
+          "resource": "silica",
+          "units": 13
+        },
+        {
+          "grade": "blue",
+          "resource": "titanium",
+          "units": 19
+        },
+        {
+          "grade": "purple",
+          "resource": "water",
+          "units": 22
+        },
+        {
+          "grade": "orange",
+          "resource": "silica",
+          "units": 28
+        },
+        {
+          "grade": "legendary",
+          "resource": "copper",
+          "units": 34
+        }
+      ],
+      "remaining": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "total": 173
+    },
+    {
+      "file": ".runtime/fighter-arena/20261218T051159.746728Z/Cargo/Cargo1.aqc",
+      "sha256": "e87f416997004064a74ea6fda34c44093ba6022377473714bca620e9f8215325",
+      "revision": 11,
+      "awards": [
+        {
+          "grade": "gray",
+          "resource": "iron",
+          "units": 8
+        },
+        {
+          "grade": "green",
+          "resource": "copper",
+          "units": 14
+        },
+        {
+          "grade": "blue",
+          "resource": "iron",
+          "units": 16
+        },
+        {
+          "grade": "purple",
+          "resource": "water",
+          "units": 22
+        },
+        {
+          "grade": "orange",
+          "resource": "silica",
+          "units": 29
+        }
+      ],
+      "remaining": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "total": 262
+    }
+  ],
+  "checks": "Swept a player capsule across each projected control. Checked translucent plates, a moving lid and light burst, each displayed model type and count, all stock deltas and the saved inventory on return. Rechecked the last opening independently against both saved cargo revisions.",
+  "source": "Runtime C++ geometry, in-memory grayscale masks and installed engine material. No new asset dependency. Silent offscreen Windows recording in one fresh profile. 30 fps. Review camera. Travel, suit purchase and battle omitted.",
+  "limits": "Manual controls, performance and Android untested. These are visual representations of stock, with no change to the odds or save format.",
+  "protection": "Verified both journals and both original simulator victories before and after each run. No campaign writes or injected input. Earlier 159 changes and shared index checked."
+}

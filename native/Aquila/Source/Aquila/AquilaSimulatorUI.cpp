@@ -1,7 +1,10 @@
 #include "AquilaFlightPawn.h"
+#include "AquilaMemoryRoom.h"
 #include "AquilaGameMode.h"
 #include "AquilaGunRig.h"
 #include "AquilaDuelContact.h"
+#include "SAquilaMouseLook.h"
+#include "Rendering/DrawElements.h"
 #include "Camera/CameraComponent.h"
 #include "Styling/CoreStyle.h"
 #include "Widgets/Input/SButton.h"
@@ -74,6 +77,125 @@ TSharedRef<SButton> Action(TAttribute<FText> Text, FOnClicked Click, const FText
 }
 }
 
+TSharedRef<SWidget> AAquilaFlightPawn::BuildShipHistory()
+{
+    return SNew(SScaleBox).Stretch(EStretch::ScaleToFit).StretchDirection(EStretchDirection::DownOnly)
+        .Visibility_Lambda([this](){
+            return bHistoryOpen && Game() && Game()->Session()==EAquilaSession::Menu ?
+                EVisibility::Visible : EVisibility::Collapsed;
+        })[SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(PanelColor).Padding(28)
+        [SNew(SBox).WidthOverride(980)[SAssignNew(HistoryBody,SVerticalBox)]]];
+}
+
+void AAquilaFlightPawn::OpenShipHistory()
+{
+    if (ReplayRoom) { ReturnToMemoryRoom(); return; }
+    auto* G=Game();
+    if (!G || !HistoryBody) return;
+    if (G->InReplay())
+    {
+        if (!G->ReturnToMenu()) return;
+        ResetSessionView();
+    }
+    else if (G->Session()!=EAquilaSession::Menu) return;
+    else { HistoryPage=0; HistoryShip.Invalidate(); }
+    G->ListHistory();
+    bHistoryOpen=true;
+    ShowHistoryPage();
+}
+
+void AAquilaFlightPawn::WatchHistory(int32 Index)
+{
+    auto* G=Game();
+    if (Index==INDEX_NONE && G->InReplay())
+    {
+        Index=G->CurrentReplay();
+        if (!G->ReturnToMenu()) return;
+    }
+    if (!G->PlayHistory(Index)) return;
+    ResetSessionView();
+    ToggleMovieNight();
+}
+
+void AAquilaFlightPawn::ShowHistoryPage()
+{
+    const auto& Battles=Game()->History;
+    const bool Detail=HistoryShip.IsValid();
+    struct FRow { int32 Index,Side,Count; };
+    TArray<FRow> Rows;
+    TMap<FGuid,int32> Seen;
+    for (int32 I=0; I<Battles.Num(); ++I)
+        for (int32 S=0; S<2; ++S)
+        {
+            const auto& Id=Battles[I].Ship[S];
+            if (Detail && Id!=HistoryShip) continue;
+            if (!Detail)
+            {
+                if (auto* Found=Seen.Find(Id)) { ++Rows[*Found].Count; continue; }
+                Seen.Add(Id,Rows.Num());
+            }
+            Rows.Add(FRow{I,S,1});
+        }
+    auto Name=[](const FAquilaBattleRecord& R,int32 S){
+        const TCHAR* Model=R.bArena ? (S ? TEXT("Glacier fighter") : TEXT("Delta fighter")) :
+                                     (S ? TEXT("Glacier Tongue") : TEXT("Delta Tree"));
+        return FString::Printf(TEXT("%s  ·  %s"),Model,*R.Ship[S].ToString(EGuidFormats::Digits).Left(8));
+    };
+    HistoryBody->ClearChildren();
+    const FString Title=Detail && Rows.Num() ? Name(Battles[Rows[0].Index],Rows[0].Side) : TEXT("Ship History");
+    HistoryBody->AddSlot().AutoHeight()[Label(FText::FromString(Title),30,true)];
+    HistoryBody->AddSlot().AutoHeight().Padding(0,5,0,19)[Label(Detail ?
+        INVTEXT("Newest battles first   /   UTC   /   Watch in Movie Night or choose your own camera") :
+        INVTEXT("SIMULATOR    /    Newest battles first    /    Select a ship to see its battles"),14)];
+    if (Rows.IsEmpty())
+        HistoryBody->AddSlot().AutoHeight().Padding(0,20)[Label(
+            INVTEXT("Finish an unedited moving carrier duel or a fighter battle to start your history."),16)];
+    constexpr int32 PageSize=7;
+    const int32 Pages=FMath::Max(1,FMath::DivideAndRoundUp(Rows.Num(),PageSize));
+    HistoryPage=FMath::Clamp(HistoryPage,0,Pages-1);
+    for (int32 I=HistoryPage*PageSize; I<FMath::Min(Rows.Num(),(HistoryPage+1)*PageSize); ++I)
+    {
+        const auto [Index,Side,Count]=Rows[I];
+        const auto& R=Battles[Index];
+        const auto ShipId=R.Ship[Side];
+        const bool Lost=(R.Lost & (1<<Side))!=0;
+        const FString Left=Detail ? R.Date.ToString(TEXT("%Y-%m-%d   %H:%M:%S")) : Name(R,Side);
+        const FString Middle=Detail ? FString::Printf(TEXT("vs. %s    /    %.1f s"),*Name(R,1-Side),R.Ticks/120.) :
+            FString::Printf(TEXT("%d %s    /    Last fought %s"),Count,Count==1 ? TEXT("battle") : TEXT("battles"),
+                *R.Date.ToString(TEXT("%Y-%m-%d")));
+        const TCHAR* State=Lost ? (Detail ? TEXT("FINAL BATTLE") : TEXT("DESTROYED")) :
+            Detail ? (R.Lost ? TEXT("VICTORY") : TEXT("DRAW")) : TEXT("SURVIVED");
+        HistoryBody->AddSlot().AutoHeight().Padding(0,3)[SNew(SButton).ContentPadding(FMargin(14,13))
+            .ButtonColorAndOpacity(Lost ? FLinearColor(.29f,.115f,.10f) : FLinearColor(.06f,.17f,.23f))
+            .OnClicked_Lambda([this,Detail,Index,ShipId](){
+                if (Detail) WatchHistory(Index);
+                else { HistoryShip=ShipId; HistoryPage=0; ShowHistoryPage(); }
+                return FReply::Handled();
+            })[SNew(SHorizontalBox)
+                + SHorizontalBox::Slot().FillWidth(.32f)[Label(FText::FromString(Left),14,true)]
+                + SHorizontalBox::Slot().FillWidth(.45f)[Label(FText::FromString(Middle),13)]
+                + SHorizontalBox::Slot().FillWidth(.19f)[Label(FText::FromString(State),13)]
+                + SHorizontalBox::Slot().AutoWidth()[Label(Detail ? INVTEXT("Watch") : INVTEXT("View"),14,true)]]];
+    }
+    if (Game()->UnreadableBattles)
+        HistoryBody->AddSlot().AutoHeight()[Label(FText::FromString(FString::Printf(
+            TEXT("%d incompatible or damaged records kept on disk."),Game()->UnreadableBattles)),13)];
+    auto Footer=SNew(SHorizontalBox);
+    HistoryBody->AddSlot().AutoHeight().Padding(0,18,0,0)[Footer];
+    Footer->AddSlot().AutoWidth()[Action(Detail ? INVTEXT("All ships") : INVTEXT("Main menu"),
+        FOnClicked::CreateLambda([this,Detail](){
+            if (Detail) { HistoryShip.Invalidate(); HistoryPage=0; ShowHistoryPage(); }
+            else bHistoryOpen=false;
+            return FReply::Handled();
+        }))];
+    Footer->AddSlot().FillWidth(1).HAlign(HAlign_Center).VAlign(VAlign_Center)[Label(
+        FText::FromString(FString::Printf(TEXT("%d   /   %d"),HistoryPage+1,Pages)),14)];
+    for (int32 Change : {-1,1})
+        if (HistoryPage+Change>=0 && HistoryPage+Change<Pages)
+            Footer->AddSlot().AutoWidth()[Action(Change<0 ? INVTEXT("Previous") : INVTEXT("Next"),
+                FOnClicked::CreateLambda([this,Change](){ HistoryPage+=Change; ShowHistoryPage(); return FReply::Handled(); }))];
+}
+
 TSharedRef<SWidget> AAquilaFlightPawn::BuildModeMenu()
 {
     auto Reopen=[this](bool Glacier)
@@ -88,7 +210,7 @@ TSharedRef<SWidget> AAquilaFlightPawn::BuildModeMenu()
             FOnClicked::CreateLambda([this,Glacier](){ ContinueDuel(Glacier,true); return FReply::Handled(); }))]];
     };
     return SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(PanelColor).Padding(24)
-        .Visibility_Lambda([this]() { return Game() && Game()->Session() == EAquilaSession::Menu ? EVisibility::Visible : EVisibility::Collapsed; })
+        .Visibility_Lambda([this]() { return !bHistoryOpen && Game() && Game()->Session() == EAquilaSession::Menu ? EVisibility::Visible : EVisibility::Collapsed; })
         [SNew(SBox).WidthOverride(350)[SNew(SVerticalBox)
             + SVerticalBox::Slot().AutoHeight()[Label(INVTEXT("Aquila"), 36, true)]
             + SVerticalBox::Slot().AutoHeight().Padding(0, 16, 0, 0)[Action(INVTEXT("Play Match"),
@@ -103,6 +225,21 @@ TSharedRef<SWidget> AAquilaFlightPawn::BuildModeMenu()
                     ResetSessionView();
                     return FReply::Handled();
                 }))]
+            + SVerticalBox::Slot().AutoHeight().Padding(0, 10, 0, 0)[Action(INVTEXT("Fighter Arena"),
+                FOnClicked::CreateLambda([this]() { OpenArena(); return FReply::Handled(); }),
+                INVTEXT("Watch one Delta fighter take on one Glacier fighter."))]
+            + SVerticalBox::Slot().AutoHeight().Padding(0,10,0,0)[Action(INVTEXT("Star Atlas"),
+                FOnClicked::CreateLambda([this](){ EnterAtlas(); return FReply::Handled(); }),
+                INVTEXT("Find a system, hunt ships and defend your salvage shuttle."))]
+            + SVerticalBox::Slot().AutoHeight().Padding(0,10,0,0)[Action(INVTEXT("Treasure Room"),
+                FOnClicked::CreateLambda([this](){ EnterTreasureRoom(); return FReply::Handled(); }),
+                INVTEXT("Send the shuttle to a planet or a wreck. Break the seals and sort your cargo."))]
+            + SVerticalBox::Slot().AutoHeight().Padding(0,10,0,0)[Action(INVTEXT("Memory Room"),
+                FOnClicked::CreateLambda([this](){ EnterMemoryRoom(); return FReply::Handled(); }),
+                INVTEXT("Walk beside the AI core and watch battles on the ship's walls."))]
+            + SVerticalBox::Slot().AutoHeight().Padding(0,10,0,0)[Action(INVTEXT("Ship History"),
+                FOnClicked::CreateLambda([this](){ OpenShipHistory(); return FReply::Handled(); }),
+                INVTEXT("Find a ship and watch its battles from any camera."))]
             + SVerticalBox::Slot().AutoHeight()[Reopen(false)]
             + SVerticalBox::Slot().AutoHeight()[Reopen(true)]
             + SVerticalBox::Slot().AutoHeight()[SNew(STextBlock).AutoWrapText(true).Text_Lambda([this]() {
@@ -113,6 +250,545 @@ TSharedRef<SWidget> AAquilaFlightPawn::BuildModeMenu()
                     Game()->TravelToBoarding(true);
                     return FReply::Handled();
                 }), INVTEXT("Board Glacier Tongue or Delta Tree."))]]];
+}
+
+void AAquilaFlightPawn::OpenArena(bool Swap,bool ApplyDraft)
+{
+    auto* G=Game();
+    if (G->Session()==EAquilaSession::Simulator && !G->ReturnToMenu()) return;
+    const auto Fit=ApplyDraft && G->ArenaDraft ? G->ArenaDraft.GetValue() :
+        G->Arena ? G->Arena->Loadout : FAquilaArenaLoadout{};
+    G->StartFighterArena(Swap,Fit);
+    ResetSessionView();
+    WatchArena(INDEX_NONE);
+}
+
+TSharedRef<SWidget> AAquilaFlightPawn::BuildArenaEquipment()
+{
+    // Edit a pending pair. Cancel returns to the same tick, even if playback was already paused.
+    auto Card=[this](int32 Side)
+    {
+        auto List=SNew(SVerticalBox);
+        List->AddSlot().AutoHeight().Padding(0,0,0,10)
+            [SNew(STextBlock).ColorAndOpacity(Side ? Cyan : FLinearColor(1.f,.65f,.24f))
+                .Font(FCoreStyle::GetDefaultFontStyle("Bold",18)).Text(Side ? INVTEXT("GLACIER TONGUE") : INVTEXT("DELTA TREE"))];
+        auto Choice=[this,List,Side](const FText& Name,auto Describe,auto Cycle)
+        {
+            List->AddSlot().AutoHeight().Padding(0,3)[SNew(SHorizontalBox)
+                + SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)[Label(Name,15)]
+                + SHorizontalBox::Slot().AutoWidth()[SNew(SBox).WidthOverride(190)
+                    [Action(TAttribute<FText>::CreateLambda([this,Side,Describe]() {
+                        if (!Game() || !Game()->ArenaDraft) return FText::GetEmpty();
+                        return Describe(Game()->ArenaDraft->Side[Side]);
+                    }),FOnClicked::CreateLambda([this,Side,Cycle]() {
+                        if (Game()->ArenaDraft) Cycle(Game()->ArenaDraft->Side[Side]);
+                        return FReply::Handled();
+                    }))]]];
+        };
+        for (int32 I=0; I<FAquilaArenaFit::Slots; ++I)
+        {
+            const FText Name=I==2 ? INVTEXT("Belly") : Side ? (I ? INVTEXT("Rear") : INVTEXT("Front")) :
+                (I ? INVTEXT("Right wing") : INVTEXT("Left wing"));
+            Choice(Name,[I](const FAquilaArenaFit& Fit) {
+                const auto Type=Fit.Mount[I];
+                return Type==EAquilaArenaTurret::Pulse ? INVTEXT("Pulse") :
+                    Type==EAquilaArenaTurret::Echo ? INVTEXT("Echo missile") : INVTEXT("Empty");
+            },[I](FAquilaArenaFit& Fit) {
+                using enum EAquilaArenaTurret;
+                auto& M=Fit.Mount[I];
+                M=M==Empty ? Pulse : M==Pulse ? Echo : Empty;
+            });
+        }
+        Choice(INVTEXT("Shield"),[](const FAquilaArenaFit& Fit) {
+            return FText::AsNumber(int32(Fit.Shield()));
+        },[](FAquilaArenaFit& Fit){ Fit.bShieldPlus=!Fit.bShieldPlus; });
+        Choice(INVTEXT("Armor"),[](const FAquilaArenaFit& Fit) {
+            return Fit.Armor ? FText::AsNumber(Fit.Armor) : INVTEXT("None");
+        },[](FAquilaArenaFit& Fit){ Fit.Armor=(Fit.Armor+8)%24; });
+        Choice(INVTEXT("Hull"),[](const FAquilaArenaFit& Fit) {
+            return FText::AsNumber(int32(Fit.Hull()));
+        },[](FAquilaArenaFit& Fit){ Fit.bHullPlus=!Fit.bHullPlus; });
+        return SNew(SBox).WidthOverride(340)[List];
+    };
+    return SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush"))
+        .BorderBackgroundColor(FLinearColor(.003f,.009f,.014f,.76f)).Padding(24)
+        .Visibility_Lambda([this](){ return Game() && Game()->ArenaDraft ? EVisibility::Visible : EVisibility::Collapsed; })
+        [SNew(SScaleBox).Stretch(EStretch::ScaleToFit).StretchDirection(EStretchDirection::DownOnly)
+        [SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(PanelColor).Padding(26)
+        [SNew(SVerticalBox)
+        + SVerticalBox::Slot().AutoHeight()[Label(INVTEXT("FIGHTER EQUIPMENT"),14,true)]
+        + SVerticalBox::Slot().AutoHeight().Padding(0,6,0,18)[Label(INVTEXT("Click a choice to cycle. Changes apply to the next duel."),14)]
+        + SVerticalBox::Slot().AutoHeight()[SNew(SHorizontalBox)
+            + SHorizontalBox::Slot().AutoWidth().Padding(0,0,24,0)[Card(0)]
+            + SHorizontalBox::Slot().AutoWidth().Padding(24,0,0,0)[Card(1)]]
+        + SVerticalBox::Slot().AutoHeight().Padding(0,18,0,4)[Label(INVTEXT("Both pilots keep their forward gun. Echo turrets share the fighter’s four missiles."),13)]
+        + SVerticalBox::Slot().AutoHeight()[Label(FText::Format(INVTEXT("Each Pulse turret adds {0} shots. Shields recharge. Armor and hull last one duel."),
+            FText::AsNumber(FAquilaArenaMount::Pulses)),13)]
+        + SVerticalBox::Slot().AutoHeight().Padding(0,21,0,0)[SNew(SHorizontalBox)
+            + SHorizontalBox::Slot().AutoWidth()[Action(INVTEXT("Original pair"),FOnClicked::CreateLambda([this](){
+                Game()->ArenaDraft=FAquilaArenaLoadout::Original(); return FReply::Handled();
+            }),INVTEXT("No turrets or armor. Original shield and hull."))]
+            + SHorizontalBox::Slot().AutoWidth().Padding(6,0)[Action(INVTEXT("Standard pair"),FOnClicked::CreateLambda([this](){
+                Game()->ArenaDraft=FAquilaArenaLoadout{}; return FReply::Handled();
+            }),INVTEXT("Two Pulse turrets and eight armor points per fighter."))]
+            + SHorizontalBox::Slot().FillWidth(1).HAlign(HAlign_Right).Padding(0,0,6,0)[Action(INVTEXT("Cancel"),FOnClicked::CreateLambda([this](){
+                Game()->ArenaDraft.Reset(); return FReply::Handled();
+            }))]
+            + SHorizontalBox::Slot().AutoWidth()[Action(INVTEXT("Start duel"),FOnClicked::CreateLambda([this](){
+                OpenArena(Game()->Arena->bSwap,true); return FReply::Handled();
+            }))]]]]];
+}
+
+namespace
+{
+class SAquilaArenaMarker : public SLeafWidget
+{
+public:
+    SLATE_BEGIN_ARGS(SAquilaArenaMarker) {}
+        SLATE_ATTRIBUTE(FVector, Screen)
+        SLATE_ATTRIBUTE(FString, Caption)
+    SLATE_END_ARGS()
+    void Construct(const FArguments& Args)
+    {
+        Screen=Args._Screen;
+        Caption=Args._Caption;
+        ForceVolatile(true);
+    }
+    virtual FVector2D ComputeDesiredSize(float) const override { return FVector2D::ZeroVector; }
+    virtual int32 OnPaint(const FPaintArgs&,const FGeometry& G,const FSlateRect&,FSlateWindowElementList& Out,
+        int32 Layer,const FWidgetStyle&,bool) const override
+    {
+        const FVector UV=Screen.Get();
+        if (UV.Z<=0. || UV.X<=0. || UV.X>=1. || UV.Y<=0. || UV.Y>=1.) return Layer;
+        const FVector2f Size=G.GetLocalSize();
+        const FVector2f Point(Size.X*UV.X,Size.Y*UV.Y);
+        const float R=FMath::Clamp(float(Size.X*UV.Z+5.),21.f,Size.Y*.26f);
+        const FLinearColor Tint(.48f,1.f,.77f);
+        for (float X : {-1.f,1.f})
+            for (float Y : {-1.f,1.f})
+            {
+                const FVector2f Edge=Point+FVector2f(X,Y)*R;
+                const float Length=FMath::Clamp(R*.38f,8.f,19.f);
+                const TArray<FVector2f> Lines={Edge-FVector2f(X*Length,0.f),Edge,Edge-FVector2f(0.f,Y*Length)};
+                FSlateDrawElement::MakeLines(Out,Layer,G.ToPaintGeometry(),Lines,ESlateDrawEffect::None,FLinearColor::Black,true,3.5f);
+                FSlateDrawElement::MakeLines(Out,Layer+1,G.ToPaintGeometry(),Lines,ESlateDrawEffect::None,Tint,true,1.8f);
+            }
+        const auto Font=FCoreStyle::GetDefaultFontStyle("Bold",13);
+        const FVector2f LabelAt(Point.X-R,Point.Y-R-21.f);
+        const FString Name=Caption.Get();
+        for (int32 Pass=0; Pass<2; ++Pass)
+            FSlateDrawElement::MakeText(Out,Layer+2+Pass,
+                G.ToPaintGeometry(Size,FSlateLayoutTransform(LabelAt+FVector2f(1-Pass,1-Pass))),Name,Font,
+                ESlateDrawEffect::None,Pass ? Tint : FLinearColor::Black);
+        return Layer+3;
+    }
+private:
+    TAttribute<FVector> Screen;
+    TAttribute<FString> Caption;
+};
+}
+
+TSharedRef<SWidget> AAquilaFlightPawn::BuildArenaMarker()
+{
+    return SNew(SAquilaArenaMarker)
+        .Visibility_Lambda([this]() {
+            return !bHideArenaHud && bArenaTracking && ArenaTarget!=INDEX_NONE && Game() && !Game()->ArenaDraft ?
+                EVisibility::HitTestInvisible : EVisibility::Collapsed;
+        })
+        .Screen_Lambda([this]() { return ArenaMarker; })
+        .Caption_Lambda([this]() { return ArenaTargetName().ToUpper(); });
+}
+
+TSharedRef<SWidget> AAquilaFlightPawn::BuildCarrierMarker()
+{
+    return SNew(SAquilaArenaMarker)
+        .Visibility_Lambda([this]() {
+            return !bHideCarrierHud && CarrierContact!=INDEX_NONE && CarrierCamerasAvailable() ?
+                EVisibility::HitTestInvisible : EVisibility::Collapsed;
+        })
+        .Screen_Lambda([this]() { return CarrierMarker; })
+        .Caption_Lambda([this]() { return CarrierTargetName().ToUpper(); });
+}
+
+bool AAquilaFlightPawn::CompactCarrierStatus() const
+{
+    if (CarrierCamerasAvailable() && (bMovieNight || Game()->InReplay())) return true;
+    return !bCarrierDetails && CarrierSide()!=INDEX_NONE && CarrierCamerasAvailable() &&
+        Game()->Campaign.Hull>0. && Game()->Campaign.EnemyHull>0.;
+}
+
+TSharedRef<SWidget> AAquilaFlightPawn::BuildCarrierStatus()
+{
+    auto Health=[this](bool Glacier){
+        return Label(TAttribute<FText>::CreateLambda([this,Glacier](){
+            if (!Game()) return FText::GetEmpty();
+            const auto& C=Game()->Campaign;
+            return FText::FromString(FString::Printf(TEXT("%s    Shield %.0f%%   Hull %.0f%%"),
+                Glacier ? TEXT("Glacier") : TEXT("Delta"),FMath::Max(0.,Glacier ? C.EnemyShield : C.Shield),
+                FMath::Max(0.,Glacier ? C.EnemyHull : C.Hull)));
+        }),14,true);
+    };
+    return SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(PanelColor).Padding(6)
+        .Visibility_Lambda([this](){ return !bHideCarrierHud && CompactCarrierStatus() ? EVisibility::Visible : EVisibility::Collapsed; })
+        [SNew(SHorizontalBox)
+            + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(10,0)[Health(false)]
+            + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(4,0)[Label(TAttribute<FText>::CreateLambda([this](){
+                return FText::FromString(Game() ? Game()->HistoryStatus : FString());
+            }),13)]
+            + SHorizontalBox::Slot().AutoWidth()[Action(TAttribute<FText>::CreateLambda([this](){
+                if (Game() && Game()->ReplayFinished()) return INVTEXT("Watch again");
+                return Game() && Game()->bPaused ? INVTEXT("Resume") : INVTEXT("Pause");
+            }),FOnClicked::CreateLambda([this](){
+                if (Game()->ReplayFinished()) WatchHistory(INDEX_NONE);
+                else Game()->Command(8);
+                return FReply::Handled();
+            }))]
+            + SHorizontalBox::Slot().AutoWidth()[SNew(SBox).Visibility_Lambda([this](){
+                return Game() && Game()->InReplay() ? EVisibility::Visible : EVisibility::Collapsed;
+            })[Action(TAttribute<FText>::CreateLambda([this](){
+                return ReplayRoom ? INVTEXT("Room  [E]") : INVTEXT("History");
+            }),FOnClicked::CreateLambda([this](){ OpenShipHistory(); return FReply::Handled(); }))]]
+            + SHorizontalBox::Slot().AutoWidth().Padding(5,0)[Action(TAttribute<FText>::CreateLambda([this](){
+                return Game() && Game()->bFastDuel ? INVTEXT("Speed 8×") : INVTEXT("Speed 1×");
+            }),FOnClicked::CreateLambda([this](){ Game()->bFastDuel=!Game()->bFastDuel; return FReply::Handled(); }))]
+            + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(10,0)[Health(true)]];
+}
+
+TSharedRef<SWidget> AAquilaFlightPawn::BuildCarrierCameras()
+{
+    auto Row=SNew(SHorizontalBox);
+    auto Button=[this,Row](TAttribute<FText> Caption,TFunction<void()> ActionFn,TAttribute<bool> Selected,
+        TAttribute<bool> Enabled,TAttribute<bool> Shown) {
+        Row->AddSlot().AutoWidth().Padding(2,0)[SNew(SButton)
+            .Visibility_Lambda([Shown]() { return Shown.Get() ? EVisibility::Visible : EVisibility::Collapsed; })
+            .IsEnabled(Enabled).IsFocusable(false).ContentPadding(FMargin(9,5))
+            .ButtonColorAndOpacity_Lambda([Selected]() {
+                return Selected.Get() ? FLinearColor(.04f,.47f,.40f) : FLinearColor(.10f,.25f,.31f);
+            })
+            .OnClicked_Lambda([this,ActionFn=MoveTemp(ActionFn)](){ StopMovieNight(); ActionFn(); return FReply::Handled(); })[Label(Caption,14)]];
+    };
+    auto Active=TAttribute<bool>::CreateLambda([this](){ return CarrierSide()!=INDEX_NONE; });
+    auto Turret=TAttribute<bool>::CreateLambda([this](){ return CarrierMount!=INDEX_NONE; });
+    auto Lock=TAttribute<bool>::CreateLambda([this](){ return CarrierContact!=INDEX_NONE; });
+    Row->AddSlot().AutoWidth().Padding(0,0,5,0)[SNew(SButton).ContentPadding(FMargin(11,5)).IsFocusable(false)
+        .ButtonColorAndOpacity_Lambda([this](){ return bMovieNight ? FLinearColor(.04f,.47f,.40f) : FLinearColor(.14f,.27f,.43f); })
+        .OnClicked_Lambda([this](){ToggleMovieNight(); return FReply::Handled();})
+        [Label(TAttribute<FText>::CreateLambda([this](){ return bMovieNight ? INVTEXT("Manual  M") : INVTEXT("Movie Night  M"); }),14)]];
+    for (int32 Side=INDEX_NONE; Side<=1; ++Side)
+    {
+        Button(Side<0 ? INVTEXT("Both  1") : Side ? INVTEXT("Glacier  3") : INVTEXT("Delta  2"),
+            [this,Side](){ WatchCarrier(Side); },
+            TAttribute<bool>::CreateLambda([this,Side](){ return CarrierSide()==Side && (Side>=0 || CameraTarget==EAquilaCameraTarget::Free); }),
+            TAttribute<bool>::CreateLambda([this,Side](){
+                return Side<0 || (Game() && (Side ? Game()->Campaign.EnemyHull : Game()->Campaign.Hull)>0.);
+            }),true);
+    }
+    Button(INVTEXT("Bridge  P"),[this](){WatchCarrierBridge();},false,true,Active);
+    Button(INVTEXT("Orbit  O"),[this](){ClearCarrierLens();},
+        TAttribute<bool>::CreateLambda([this](){return CarrierMount==INDEX_NONE;}),true,Active);
+    Button(INVTEXT("Prev"),[this](){CycleCarrierMount(-1);},false,true,Turret);
+    Button(TAttribute<FText>::CreateLambda([this](){
+        return CarrierMount==INDEX_NONE ? INVTEXT("Turret  T") : INVTEXT("Next turret  T");
+    }),[this](){CycleCarrierMount(1);},Turret,TAttribute<bool>::CreateLambda([this](){
+        if (!Game() || CarrierSide()==INDEX_NONE) return false;
+        const auto& Rack=Game()->Campaign.Loadout.ForShip(CarrierSide()==1).Rack;
+        return Rack && Rack->Installed()>0;
+    }),Active);
+    Button(TAttribute<FText>::CreateLambda([this](){
+        if (CarrierContact!=INDEX_NONE) return INVTEXT("Unlock  L");
+        return CarrierMount==INDEX_NONE ? INVTEXT("Track target  L") : INVTEXT("Track aim  L");
+    }),[this](){ToggleCarrierTracking();},Lock,TAttribute<bool>::CreateLambda([this](){
+        return CarrierSide()!=INDEX_NONE && (CarrierMount==INDEX_NONE ? FindCarrierTarget(INDEX_NONE)!=INDEX_NONE :
+            CarrierGunOnline() && CarrierContactLive(0));
+    }),Active);
+    Button(INVTEXT("Next target  Y"),[this](){NextCarrierTarget();},false,true,
+        TAttribute<bool>::CreateLambda([this](){
+            return CarrierMount==INDEX_NONE && CarrierContact!=INDEX_NONE && FindCarrierTarget(CarrierContact)!=CarrierContact;
+        }));
+    Button(TAttribute<FText>::CreateLambda([this](){
+        return bCarrierDetails ? INVTEXT("Collapse") : INVTEXT("Duel panel");
+    }),[this](){bCarrierDetails=!bCarrierDetails;},TAttribute<bool>::CreateLambda([this](){return bCarrierDetails;}),true,
+        TAttribute<bool>::CreateLambda([this](){
+            return CarrierSide()!=INDEX_NONE && Game() && !Game()->InReplay() && Game()->Campaign.Hull>0. && Game()->Campaign.EnemyHull>0.;
+        }));
+    return SNew(SScaleBox).Stretch(EStretch::ScaleToFit).StretchDirection(EStretchDirection::DownOnly)
+        .HAlign(HAlign_Left).VAlign(VAlign_Top)
+        .Visibility_Lambda([this]() { return !bHideCarrierHud && CarrierCamerasAvailable() ?
+            EVisibility::SelfHitTestInvisible : EVisibility::Collapsed; })
+        [SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(PanelColor).Padding(7)
+        [SNew(SVerticalBox)
+            + SVerticalBox::Slot().AutoHeight()[Row]
+            + SVerticalBox::Slot().AutoHeight().Padding(4,5,4,0)[Label(TAttribute<FText>::CreateLambda([this](){
+                FString Text;
+                if (bMovieNight) Text=TEXT("Movie Night  ·  ")+MovieNightCaption();
+                else if (CarrierSide()==INDEX_NONE) Text=TEXT("Follow a ship for more views");
+                else if (const auto* Gun=CarrierGun())
+                {
+                    Text=FString::Printf(TEXT("Turret %02d  ·  %s"),CarrierMount+1,WeaponName(Gun->Weapon));
+                    if (!CarrierGunOnline()) Text+=TEXT("  ·  Disabled");
+                    else if (Game()->Campaign.Guns[CarrierSide()].Deployment<1.) Text+=TEXT("  ·  Retracted");
+                }
+                else Text=CarrierContact==INDEX_NONE ? TEXT("Drag to orbit  ·  Scroll to zoom") :
+                    TEXT("Drag to release  ·  Scroll to zoom");
+                if (!bMovieNight && CarrierContact!=INDEX_NONE) Text+=TEXT("  ·  ")+CarrierTargetName();
+                if (Game() && !CompactCarrierStatus() && !Game()->HistoryStatus.IsEmpty()) Text+=TEXT("  ·  ")+Game()->HistoryStatus;
+                Text+=TEXT("  ·  H hides controls");
+                return FText::FromString(Text);
+            }),13,true)]]];
+}
+
+TSharedRef<SWidget> AAquilaFlightPawn::BuildArenaCameras()
+{
+    auto Lenses=SNew(SHorizontalBox);
+    auto LensButton=[this,Lenses](EAquilaArenaLens Lens,int32 Slot=INDEX_NONE)
+    {
+        Lenses->AddSlot().AutoWidth().Padding(2,0)
+        [SNew(SButton).ContentPadding(FMargin(12,6))
+            .Visibility_Lambda([this,Slot]() {
+                return Slot==INDEX_NONE || HasArenaMount(Slot) ? EVisibility::Visible : EVisibility::Collapsed;
+            })
+            .IsEnabled_Lambda([this,Lens]() {
+                return Lens==EAquilaArenaLens::Orbit || (Game() && Game()->Arena && ArenaView!=INDEX_NONE &&
+                    Game()->Arena->Pilot(ArenaView).Flying());
+            })
+            .ButtonColorAndOpacity_Lambda([this,Lens,Slot]() {
+                return ArenaLens==Lens && ArenaSlot==Slot ? FLinearColor(.11f,.48f,.52f) : FLinearColor(.07f,.15f,.20f);
+            })
+            .OnClicked_Lambda([this,Lens,Slot]() {
+                StopMovieNight();
+                SelectArenaLens(Lens,Slot);
+                return FReply::Handled();
+            })
+            [Label(TAttribute<FText>::CreateLambda([this,Lens,Slot]() {
+                if (Lens==EAquilaArenaLens::Pilot) return INVTEXT("Pilot");
+                if (Lens==EAquilaArenaLens::Orbit) return INVTEXT("Orbit");
+                if (Slot==2) return INVTEXT("Belly turret");
+                if (ArenaView==1) return Slot==0 ? INVTEXT("Front turret") : INVTEXT("Rear turret");
+                return Slot==0 ? INVTEXT("Left turret") : INVTEXT("Right turret");
+            }),14)]];
+    };
+    LensButton(EAquilaArenaLens::Pilot);
+    LensButton(EAquilaArenaLens::Orbit);
+    for (int32 I=0; I<FAquilaArenaFit::Slots; ++I) LensButton(EAquilaArenaLens::Turret,I);
+    Lenses->AddSlot().AutoWidth().Padding(8,0,2,0)
+        [SNew(SButton).ContentPadding(FMargin(12,6))
+        .Visibility_Lambda([this]() { return ArenaLens==EAquilaArenaLens::Pilot ? EVisibility::Collapsed : EVisibility::Visible; })
+        .IsEnabled_Lambda([this]() {
+            return Game() && Game()->Arena && Game()->Arena->Engaged() &&
+                (ArenaLens==EAquilaArenaLens::Orbit || (HasArenaMount(ArenaSlot) && Game()->Arena->Mounts[ArenaView][ArenaSlot].Online()));
+        })
+        .ButtonColorAndOpacity_Lambda([this]() { return bArenaTracking ? FLinearColor(.07f,.4f,.27f) : FLinearColor(.10f,.25f,.31f); })
+        .OnClicked_Lambda([this]() { StopMovieNight(); ToggleArenaTracking(); return FReply::Handled(); })
+        [Label(TAttribute<FText>::CreateLambda([this]() {
+            if (bArenaTracking) return INVTEXT("Unlock   L");
+            return ArenaLens==EAquilaArenaLens::Orbit ? INVTEXT("Track target   L") : INVTEXT("Track aim   L");
+        }),14)]];
+    Lenses->AddSlot().AutoWidth().Padding(2,0)
+        [SNew(SButton).ContentPadding(FMargin(10,6))
+        .Visibility_Lambda([this]() {
+            return bArenaTracking && ArenaLens==EAquilaArenaLens::Orbit && Game() && Game()->Arena &&
+                Game()->Arena->SpectatorTargets(ArenaView).Num()>1 ? EVisibility::Visible : EVisibility::Collapsed;
+        })
+        .OnClicked_Lambda([this]() { StopMovieNight(); NextArenaTarget(); return FReply::Handled(); })
+        [Label(INVTEXT("Next target   Tab"),14)]];
+    Lenses->AddSlot().AutoWidth().Padding(14,0,6,0).VAlign(VAlign_Center)
+        [Label(TAttribute<FText>::CreateLambda([this]() {
+            if (ArenaLens==EAquilaArenaLens::Pilot) return INVTEXT("Drag to look around    ·    P to face forward");
+            if (bArenaTracking)
+            {
+                if (ArenaTarget==INDEX_NONE) return ArenaLens==EAquilaArenaLens::Turret ?
+                    INVTEXT("Following aim    ·    No lock") : INVTEXT("No current target");
+                return FText::FromString(ArenaTargetName()+(ArenaLens==EAquilaArenaLens::Turret ?
+                    TEXT("    ·    Turret lock") : TEXT("    ·    Wheel to zoom    ·    Drag to release")));
+            }
+            if (ArenaLens==EAquilaArenaLens::Orbit)
+                return FText::Format(INVTEXT("Drag to orbit    ·    Wheel to zoom    ·    {0} m"),FText::AsNumber(FMath::RoundToInt(ArenaRadius)));
+            if (!HasArenaMount(ArenaSlot)) return FText::GetEmpty();
+            const auto& A=Game()->Arena.GetValue();
+            const auto& M=A.Mounts[ArenaView][ArenaSlot];
+            if (!M.Online()) return INVTEXT("OFFLINE    ·    T to switch turrets");
+            if (A.Time-M.Last<.4) return INVTEXT("FIRING    ·    T to switch turrets");
+            const bool Pulse=A.Loadout.Side[ArenaView].Mount[ArenaSlot]==EAquilaArenaTurret::Pulse;
+            const int32 Count=Pulse ? M.Pulses-M.Shots : A.Pilot(ArenaView).SeekersLeft;
+            return FText::Format(Pulse ? INVTEXT("Pulse    ·    {0} left    ·    T to switch") :
+                INVTEXT("Echo    ·    {0} shared    ·    T to switch"),FText::AsNumber(Count));
+        }),13,true)];
+    return SNew(SBox).Visibility_Lambda([this]() {
+        return ArenaView==INDEX_NONE ? EVisibility::Collapsed : EVisibility::SelfHitTestInvisible;
+    }).HAlign(HAlign_Center).Padding(0,0,0,7)[Lenses];
+}
+
+TSharedRef<SWidget> AAquilaFlightPawn::BuildArenaPanel()
+{
+    static const FProgressBarStyle Bar=FProgressBarStyle()
+        .SetBackgroundImage(FSlateColorBrush(FLinearColor(.042f,.074f,.09f)))
+        .SetFillImage(FSlateColorBrush(FLinearColor::White));
+    auto Score=[this](int32 Side)
+    {
+        const FLinearColor Team=Side ? Cyan : FLinearColor(1.f,.65f,.24f);
+        auto Meter=[this,Side](int32 Row,const FText& Name,FLinearColor Color)
+        {
+            auto Level=[this,Side,Row]() -> float {
+                if (!Game() || !Game()->Arena) return 0;
+                const auto& A=Game()->Arena.GetValue();
+                const auto& F=A.Pilot(Side);
+                const auto& Fit=A.Loadout.Side[Side];
+                if (Row==1) return Fit.Armor ? A.Armor[Side]/Fit.Armor : 0.;
+                return Row==0 ? F.Shield/Fit.Shield() : F.Hull/Fit.Hull();
+            };
+            return SNew(SHorizontalBox)
+                + SHorizontalBox::Slot().AutoWidth()[SNew(SBox).WidthOverride(57)[Label(Name,12)]]
+                + SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)[SNew(SBox).HeightOverride(7)[SNew(SProgressBar)
+                    .Style(&Bar).BarFillStyle(EProgressBarFillStyle::Scale).BorderPadding(FVector2D::ZeroVector)
+                    .FillColorAndOpacity(Color)
+                    .Percent_Lambda([Level]() -> TOptional<float>{ return Level(); })]]
+                + SHorizontalBox::Slot().AutoWidth()[SNew(SBox).WidthOverride(51).HAlign(HAlign_Right)
+                    [Label(TAttribute<FText>::CreateLambda([this,Side,Row,Level](){
+                        if (Row==1 && Game() && Game()->Arena && !Game()->Arena->Loadout.Side[Side].Armor) return INVTEXT("—");
+                        return FText::AsPercent(Level());
+                    }),12)]];
+        };
+        auto Status=[this,Side,Team](int32 I)
+        {
+            return SNew(STextBlock).Font(FCoreStyle::GetDefaultFontStyle("Bold",11))
+                .ColorAndOpacity_Lambda([this,Side,I,Team]() -> FSlateColor {
+                    if (!Game() || !Game()->Arena) return Team;
+                    const auto& M=Game()->Arena->Mounts[Side][I];
+                    if (!M.Online()) return FLinearColor(1.f,.24f,.09f);
+                    if (Game()->Arena->Time-M.Last<.4) return FLinearColor::White;
+                    return Team;
+                })
+                .Text_Lambda([this,Side,I]() {
+                    if (!Game() || !Game()->Arena) return FText::GetEmpty();
+                    const auto& A=Game()->Arena.GetValue();
+                    const auto Type=A.Loadout.Side[Side].Mount[I];
+                    if (Type==EAquilaArenaTurret::Empty) return FText::GetEmpty();
+                    const auto& M=A.Mounts[Side][I];
+                    const TCHAR* Place=I==2 ? TEXT("Belly") : Side ? (I ? TEXT("Rear") : TEXT("Front")) :
+                        (I ? TEXT("Right") : TEXT("Left"));
+                    const bool Echo=Type==EAquilaArenaTurret::Echo;
+                    const TCHAR* State=!M.Online() ? TEXT("OFFLINE") : !A.Pilot(Side).Flying() ? TEXT("Lost") :
+                        A.Time-M.Last<.4 ? TEXT("Firing") : (Echo ? !A.Pilot(Side).SeekersLeft : M.Shots>=M.Pulses) ?
+                        TEXT("Empty") : Echo ? TEXT("Echo") : TEXT("Pulse");
+                    return FText::FromString(FString::Printf(TEXT("%s  %s"),Place,State));
+                });
+        };
+        return SNew(SVerticalBox)
+            + SVerticalBox::Slot().AutoHeight()[SNew(SHorizontalBox)
+                + SHorizontalBox::Slot().AutoWidth()[SNew(STextBlock).ColorAndOpacity(Team)
+                    .Font(FCoreStyle::GetDefaultFontStyle("Bold",16)).Text(Side ? INVTEXT("GLACIER") : INVTEXT("DELTA"))]
+                + SHorizontalBox::Slot().FillWidth(1).HAlign(HAlign_Right).VAlign(VAlign_Center)[Label(TAttribute<FText>::CreateLambda([this,Side]() {
+                    if (!Game() || !Game()->Arena) return FText::GetEmpty();
+                    const auto& A=Game()->Arena.GetValue();
+                    const auto& W=A.Wings[Side];
+                    return FText::FromString(FString::Printf(TEXT("%d / %d hits   ·   %d missiles left"),
+                        W.GunFighterHits+W.SeekerHits+A.PulseHits(Side),W.Fighters[0].GunShots+W.SeekersLaunched+A.PulseShots(Side),
+                        W.Fighters[0].SeekersLeft));
+                }),12)]]
+            + SVerticalBox::Slot().AutoHeight().Padding(0,4,0,0)[Meter(0,INVTEXT("Shield"),Cyan)]
+            + SVerticalBox::Slot().AutoHeight()[Meter(1,INVTEXT("Armor"),FLinearColor(.69f,.75f,1.f))]
+            + SVerticalBox::Slot().AutoHeight()[Meter(2,INVTEXT("Hull"),FLinearColor(1.f,.51f,.23f))]
+            + SVerticalBox::Slot().AutoHeight().Padding(0,3,0,0)[SNew(SHorizontalBox)
+                + SHorizontalBox::Slot().FillWidth(1)[Status(0)]
+                + SHorizontalBox::Slot().FillWidth(1)[Status(1)]
+                + SHorizontalBox::Slot().FillWidth(1)[Status(2)]];
+    };
+    auto Frame=[this](TSharedRef<SWidget> Body)
+    {
+        return SNew(SScaleBox).Visibility_Lambda([this]() {
+            return bHideArenaHud ? EVisibility::Collapsed : EVisibility::SelfHitTestInvisible;
+        }).Stretch(EStretch::ScaleToFit).StretchDirection(EStretchDirection::DownOnly)
+            [SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(PanelColor)
+                .Padding(FMargin(18,10))[Body]];
+    };
+    auto Watch=[this](int32 Side,const FText& Text)
+    {
+        return SNew(SButton).ContentPadding(FMargin(12,8))
+            .ButtonColorAndOpacity_Lambda([this,Side]() { return Side==ArenaView ? FLinearColor(.11f,.48f,.52f) : FLinearColor(.07f,.15f,.20f); })
+            .OnClicked_Lambda([this,Side]() { StopMovieNight(); WatchArena(Side); return FReply::Handled(); })[Label(Text,15)];
+    };
+    return SNew(SOverlay).Visibility_Lambda([this]() {
+        return Game() && Game()->Arena ? EVisibility::SelfHitTestInvisible : EVisibility::Collapsed;
+    })
+        + SOverlay::Slot()[SNew(SAquilaMouseLook)
+            .Visibility_Lambda([this]() { return ArenaView!=INDEX_NONE && Game() && !Game()->ArenaDraft &&
+                ArenaLens!=EAquilaArenaLens::Turret ? EVisibility::Visible : EVisibility::Collapsed; })
+            .OnDrag_UObject(this,&AAquilaFlightPawn::DragArenaCamera)
+            .OnZoom_UObject(this,&AAquilaFlightPawn::ZoomArenaCamera)]
+        + SOverlay::Slot()[BuildArenaMarker()]
+        + SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(12)
+        [Frame(SNew(SBox).WidthOverride(1040)[SNew(SHorizontalBox)
+            + SHorizontalBox::Slot().FillWidth(1)[Score(0)]
+            + SHorizontalBox::Slot().AutoWidth().HAlign(HAlign_Center).VAlign(VAlign_Center)[SNew(SBox).WidthOverride(266)
+                [SNew(SVerticalBox)
+                + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Label(TAttribute<FText>::CreateLambda([this]() {
+                    if (!Game() || !Game()->Arena) return FText::GetEmpty();
+                    const auto& A=Game()->Arena.GetValue();
+                    return FText::FromString(FString::Printf(TEXT("ARENA    %.1f s    ·    H hides HUD"),A.FinishedAt<0. ? A.Time : A.FinishedAt));
+                }),13,true)]
+                + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Label(TAttribute<FText>::CreateLambda([this]() {
+                    if (!Game() || !Game()->Arena) return FText::GetEmpty();
+                    if (!Game()->bArenaReady) return INVTEXT("Preparing fighters");
+                    return Game()->bPaused && Game()->Arena->FinishedAt<0. ? INVTEXT("Paused") : FText::FromString(Game()->Arena->Result());
+                }),17)]
+                + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Label(TAttribute<FText>::CreateLambda([this](){
+                    if (Game() && !Game()->HistoryStatus.IsEmpty()) return FText::FromString(Game()->HistoryStatus);
+                    return FText::FromString(MovieNightCaption());
+                }),12,true)]]]
+            + SHorizontalBox::Slot().FillWidth(1)[Score(1)]])]
+        + SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(12)
+        [Frame(SNew(SVerticalBox)
+            + SVerticalBox::Slot().AutoHeight()[BuildArenaCameras()]
+            + SVerticalBox::Slot().AutoHeight()[SNew(SHorizontalBox)
+            + SHorizontalBox::Slot().AutoWidth().Padding(0,0,5,0)[Action(TAttribute<FText>::CreateLambda([this](){
+                return bMovieNight ? INVTEXT("Manual  M") : INVTEXT("Movie Night  M");
+            }),FOnClicked::CreateLambda([this](){ToggleMovieNight(); return FReply::Handled();}))]
+            + SHorizontalBox::Slot().AutoWidth()[Watch(INDEX_NONE,INVTEXT("Both"))]
+            + SHorizontalBox::Slot().AutoWidth().Padding(4,0)[Watch(0,INVTEXT("Follow Delta"))]
+            + SHorizontalBox::Slot().AutoWidth()[Watch(1,INVTEXT("Follow Glacier"))]
+            + SHorizontalBox::Slot().AutoWidth().Padding(4,0)[Action(TAttribute<FText>::CreateLambda([this]() {
+                if (ArenaView==INDEX_NONE) return bArenaPaths ? INVTEXT("Hide paths") : INVTEXT("Show paths");
+                return ArenaLens==EAquilaArenaLens::Orbit && ArenaLook.Pitch>0. ? INVTEXT("Above") : INVTEXT("Below");
+            }),FOnClicked::CreateLambda([this]() {
+                StopMovieNight();
+                if (ArenaView==INDEX_NONE) bArenaPaths=!bArenaPaths;
+                else SetArenaOrbit(ArenaLens!=EAquilaArenaLens::Orbit || ArenaLook.Pitch<=0.);
+                return FReply::Handled();
+            }))]
+            + SHorizontalBox::Slot().AutoWidth().Padding(18,0,4,0)[Action(TAttribute<FText>::CreateLambda([this]() {
+                if (Game() && Game()->ReplayFinished()) return INVTEXT("Watch again");
+                return Game() && Game()->bPaused ? INVTEXT("Resume") : INVTEXT("Pause");
+            }),FOnClicked::CreateLambda([this]() {
+                if (Game()->ReplayFinished()) WatchHistory(INDEX_NONE);
+                else Game()->Command(8);
+                return FReply::Handled();
+            }))]
+            + SHorizontalBox::Slot().AutoWidth()[Action(TAttribute<FText>::CreateLambda([this]() {
+                return Game() && Game()->bSlowArena ? INVTEXT("Speed ¼×") : INVTEXT("Speed 1×");
+            }),FOnClicked::CreateLambda([this]() { Game()->bSlowArena=!Game()->bSlowArena; return FReply::Handled(); }))]
+            + SHorizontalBox::Slot().AutoWidth().Padding(18,0,4,0)[Action(INVTEXT("Replay"),
+                FOnClicked::CreateLambda([this]() {
+                    if (Game()->InReplay()) WatchHistory(INDEX_NONE);
+                    else OpenArena(Game()->Arena->bSwap);
+                    return FReply::Handled();
+                }))]
+            + SHorizontalBox::Slot().AutoWidth()[SNew(SHorizontalBox).Visibility_Lambda([this](){
+                return Game() && Game()->InReplay() ? EVisibility::Collapsed : EVisibility::Visible;
+            })
+            + SHorizontalBox::Slot().AutoWidth()[Action(INVTEXT("Swap starts"),
+                FOnClicked::CreateLambda([this]() { OpenArena(!Game()->Arena->bSwap); return FReply::Handled(); }),
+                INVTEXT("Restart with the two pilots trading starting positions and flight patterns."))]
+            + SHorizontalBox::Slot().AutoWidth().Padding(12,0,0,0)[Action(INVTEXT("Equipment"),
+                FOnClicked::CreateLambda([this]() { Game()->ArenaDraft=Game()->Arena->Loadout; return FReply::Handled(); }))]]
+            + SHorizontalBox::Slot().AutoWidth().Padding(16,0,0,0)[Action(TAttribute<FText>::CreateLambda([this](){
+                if (ReplayRoom) return INVTEXT("Room  [E]");
+                return Game() && Game()->InReplay() ? INVTEXT("History") : INVTEXT("Main menu");
+            }),FOnClicked::CreateLambda([this]() {
+                if (Game()->InReplay()) OpenShipHistory();
+                else { Game()->ReturnToMenu(); ResetSessionView(); }
+                return FReply::Handled();
+            }))]])]
+        + SOverlay::Slot()[BuildArenaEquipment()];
 }
 
 TSharedRef<SWidget> AAquilaFlightPawn::BuildDuelPanel()
@@ -219,11 +895,15 @@ TSharedRef<SWidget> AAquilaFlightPawn::BuildDuelPanel()
             }), 13)];
     };
     return SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(PanelColor).Padding(FMargin(16, 10))
-        .Visibility_Lambda([this]() { return Game() && Game()->Session() == EAquilaSession::Simulator && !Game()->bFittingOpen && !Game()->Servicing ?
+        .Visibility_Lambda([this]() { return Game() && Game()->Session() == EAquilaSession::Simulator && !Game()->bFittingOpen &&
+            !Game()->Servicing && !Game()->InReplay() && !bHideCarrierHud && !CompactCarrierStatus() ?
             EVisibility::Visible : EVisibility::Collapsed; })
         [SNew(SBox).MinDesiredWidth(770)[SNew(SVerticalBox)
             + SVerticalBox::Slot().AutoHeight()[SNew(SHorizontalBox)
                 + SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)[Label(INVTEXT("Combat Simulator"), 18, true)]
+                + SHorizontalBox::Slot().AutoWidth()[Action(INVTEXT("Fighter Arena"),
+                    FOnClicked::CreateLambda([this]() { OpenArena(); return FReply::Handled(); }),
+                    INVTEXT("Leave this duel and start a separate fighter fight. No progress carries over."))]
                 + SHorizontalBox::Slot().FillWidth(1).HAlign(HAlign_Right).VAlign(VAlign_Center)[Label(TAttribute<FText>::CreateLambda([this]() {
                     if (!Game()) return FText::GetEmpty();
                     const auto& C = Game()->Campaign;
@@ -292,7 +972,7 @@ TSharedRef<SWidget> AAquilaFlightPawn::BuildDuelPanel()
                     return Game() && Game()->Campaign.Hull<=0 ? INVTEXT("Replay aboard") : INVTEXT("Watch from bridge");
                 }), FOnClicked::CreateLambda([this]() {
                     if (Game()->Campaign.Hull<=0) StartDuelAboard();
-                    else EnterDuelBridge();
+                    else WatchCarrierBridge();
                     return FReply::Handled();
                 }), INVTEXT("N switches ships while aboard. Tab returns to the arena or the last surviving bridge."))]
                 + SHorizontalBox::Slot().AutoWidth().Padding(0,0,5,0)[Action(INVTEXT("Configure ship"), FOnClicked::CreateLambda([this]() {
@@ -415,7 +1095,7 @@ const FAquilaShipLoadout* AAquilaFlightPawn::EditingShip() const
 void AAquilaFlightPawn::EditFitting(TFunctionRef<void(FAquilaShipLoadout&)> Edit)
 {
     auto* G = Game();
-    if (G && G->bFittingOpen) G->Campaign.EditDuelShip(bFitEnemy, Edit);
+    if (G && G->bFittingOpen && !G->InReplay()) { G->ChangedBattle(); G->Campaign.EditDuelShip(bFitEnemy, Edit); }
 }
 
 void AAquilaFlightPawn::EditFittedTurret(TFunctionRef<void(FAquilaTurret&)> Edit)
@@ -582,6 +1262,8 @@ void AAquilaFlightPawn::ReplayDuel()
 
 void AAquilaFlightPawn::ToggleDeltaDrive()
 {
+    if (Game()->InReplay()) return;
+    Game()->ChangedBattle();
     auto& Lab=Game()->Campaign.DuelStats;
     if (Lab && Lab->Flight)
     {

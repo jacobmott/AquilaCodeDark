@@ -8,6 +8,7 @@ struct FAquilaShopStock
 {
     int32 Duel=1;
     int32 PartsMask=3;
+    FGuid Winner; // An optional link to this hull's history, never a ship class or a berth.
 };
 
 // The winner carries vacancies into the next duel. Internal slot indices start at zero.

@@ -110,6 +110,11 @@ void AAquilaBoardingWalker::SwitchShip()
 void AAquilaBoardingWalker::SetupPlayerInputComponent(UInputComponent* Input)
 {
     Super::SetupPlayerInputComponent(Input);
+    if (DuelHost && DuelHost->InWalkingRoom())
+    {
+        bCaptured=false; // Reclaim mouse look on return from the replay cameras.
+        return;
+    }
     if (DuelHost)
     {
         Input->BindKey(EKeys::N, IE_Pressed, this, &AAquilaBoardingWalker::SwitchShip);
@@ -339,7 +344,7 @@ void AAquilaBoardingWalker::Tick(float Seconds)
     Super::Tick(Seconds);
     auto* PC = Cast<APlayerController>(Controller);
     if (!PC) return;
-    if (!bCaptured && !bOffscreen && !SpectatorLook)
+    if (!bCaptured && !bOffscreen && !SpectatorLook && !(DuelHost && DuelHost->InWalkingRoom() && FApp::IsUnattended()))
     {
         bCaptured = true;
         PC->SetInputMode(FInputModeGameOnly());
@@ -349,6 +354,7 @@ void AAquilaBoardingWalker::Tick(float Seconds)
         if (FSlateApplication::IsInitialized()) FSlateApplication::Get().SetUserFocusToGameViewport(0);
     }
     float DX = 0, DY = 0;
+    if (DuelHost && DuelHost->InWalkingRoom() && FApp::IsUnattended()) return;
     const bool ReadLook=!bOffscreen || bReviewCameraInput;
     if (ReadLook) PC->GetInputMouseDelta(DX,DY);
     if (HasHangar())

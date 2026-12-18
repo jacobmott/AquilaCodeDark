@@ -481,10 +481,931 @@ def gallery_players(out, turn):
         if poster:
             view = view.replace("<video ", f'<video poster="{poster}" ')
         # The crew tour in round 29 loads the shared player once for the entire report.
-        buttons = "".join(f'<button type="button" data-tour-mark="{at}">0:{at:02d} · {title}</button>' for at, title in marks)
+        buttons = "".join(f'<button type="button" data-tour-mark="{at}">{int(at)//60}:{int(at)%60:02d} · {title}</button>' for at, title in marks)
         return view.replace("</figure>", f'<div class="play29">{buttons}</div></figure>')
 
     return media, player
+
+
+def star_atlas(out):
+    data = json.loads((HERE.parents[1] / "Docs/Testing/native-star-atlas.json").read_bytes())
+    _, player = gallery_players(out, 63)
+    clip = data["clip"]
+    stops = clip["stream"]["stops"]
+    marks = [(0, "Universe")] + [
+        (int(stops[key] / 30), title) for key, title in (
+            ("galaxy", "Danger"), ("planet", "Choose a planet"), ("mine", "Mining"), ("fight", "Patrol"),
+            ("salvage", "Defend the shuttle"), ("repair", "Theft"), ("clear", "Clear filters"))]
+    seconds = float(clip["stream"]["duration"])
+    recap = decide.recap(
+        "Pick a galaxy for its weapons. Find a planet, mine ore and refit your carrier. "
+        "Destroy a ship and its cargo stays in space. Send the shuttle and protect it. "
+        "You can pull back for repairs, but rivals keep hauling crates away.",
+        [("Map", "Explore 2,048 galaxies with 1,048,576 systems each. The game builds one sector at a time."),
+         ("Filters", "Click a floating model to raise the minimum score. The closest matches shine gold."),
+         ("Risk", "Danger runs from one scout to three allied carriers and an escort."),
+         ("Salvage", "A fighter leaves one or two crates. A carrier leaves 28 to 44. Each trip carries up to four."),
+         ("Save", "Delivered crates and used battle claims survive quitting. Open the crates in the Treasure Room.")],
+        dict(did="Connected the map to planet travel, refits, combat and salvage.",
+             why="A rich wreck gives you a reason to stay while more ships close in.",
+             working="Windows tests confirmed mining, combat, deliveries, theft, retreat, return and saved crates.",
+             not_working="Active wrecks, local ore and refits last one session. Manual play and Android remain untested.",
+             next="Open Aquila – Star Atlas from Windows Start. Choose Star Atlas and try danger two."))
+    body = player("atlas", clip, 1, f"Star Atlas · Windows · {seconds:.1f} seconds", marks)
+    if "r63-atlas.mp4" in body:
+        body += '<p><a href="media/r63-atlas.mp4" download="Aquila-Star-Atlas.mp4">Save a local copy</a></p>'
+    body += """<p>Automated route with a live patrol fight. The test claims a second carrier wreck from a simulator duel before retreating.
+        Five crates made it home. Rivals escaped with nine during repairs. Silent footage at game speed.</p>
+        <table><thead><tr><th>Choice</th><th>What changes</th></tr></thead><tbody>
+        <tr><td>Galaxy</td><td>Speed, blast radius, damage concentration, kinetic fire, explosive damage and shield strength.
+        Click again for 50, 70, 90 or off.</td></tr>
+        <tr><td>Planet</td><td>Mine three to five ore per trip. Richer worlds slow the shuttle.
+        Three ore buys the local refit.</td></tr>
+        <tr><td>Fight</td><td>Click space to move. Hunt closes on enemies. Defend holds position and targets nearby thieves first.</td></tr>
+        <tr><td>Salvage</td><td>Gold marks wrecks. Green marks your shuttle. Destroy a fleeing thief to recover its haul.</td></tr>
+        <tr><td>Retreat</td><td>Return once hull reaches 35. An empty wreck stays empty.</td></tr>
+        <tr><td>Past battles</td><td>Claim a fighter or carrier loss once. Quitting costs you any crates still outside.</td></tr>
+        </tbody></table>
+        <p>Six local specialties share existing ship models. Orbit fights use separate combat rules and do not enter Ship History.
+        Windows checks sampled the map. No long performance test.</p>"""
+    recap += decide.info_thread("aquila-unreal-r63-tour", "Watch the first mining trip turn into a fight over wrecks.",
+                                body_html=body, short="Star Atlas tour")
+    recap += decide.whats_next("aquila-unreal-r63-next",
+                               "Try the same route. Right drag looks around. Scroll to zoom. Home restores the view. Esc goes back.",
+                               short="Fly the route")
+    return page.entry(63, "Star Atlas · Defend the wrecks", recap, when="2026-12-18 UTC")
+
+
+def treasure_reveal(out):
+    data = json.loads((HERE.parents[1] / "Docs/Testing/native-treasure-reveal.json").read_bytes())
+    _, player = gallery_players(out, 62)
+    recap = decide.recap(
+        "Walk through the controls. Open a chest and the panels slide apart. "
+        "The latch turns, light spills out and each reward rises into view. The rarest floats above the others.",
+        [("Controls", "The deck and shelves show through the blue projections."),
+         ("Chest", "The lid snaps up and settles as sparks fly."),
+         ("Shape", "Silica grows in crystal clusters. Copper forms a double helix. Water floats in a drop."),
+         ("Color", "Each glow shows a grade. The label gives the material and exact amount."),
+         ("Legendary", "This yellow chest gave 34 legendary copper and five lower grades.")],
+        dict(did="Built six rotating reward models and recorded four openings.",
+             why="Give the best find its own moment above the chest.",
+             working="Windows checks crossed each control and matched the displayed rewards to inventory.",
+             not_working="Manual controls and phone performance remain untested.",
+             next="Jump to 16 seconds for the yellow chest."))
+    body = player("reveal", data["clip"], 1, "Treasure Room · Four openings · 30.6 seconds", [
+        (0, "Holograms"), (4, "Vale"), (10, "Rime"), (16, "Yellow chest"), (18, "Light burst"),
+        (23, "Legendary"), (26, "Orange chest")
+    ])
+    if "r62-reveal.mp4" in body:
+        body += '<p><a href="media/r62-reveal.mp4" download="Aquila-Treasure-Reveal.mp4">Save a local copy</a></p>'
+    body += ("<p>Silent Windows footage from one automated visit. The camera follows the lid and rewards at game speed. "
+             "The cut skips the shuttle trips and carrier battle.</p>")
+    recap += decide.info_thread("aquila-unreal-r62-reveal", "Watch the new chest openings.",
+                                body_html=body, short="Holograms and loot")
+    recap += decide.whats_next("aquila-unreal-r62-next",
+                               "Open Aquila – Treasure Room from Windows Start. Select a color and click the glowing chest.",
+                               short="Try the room")
+    return page.entry(62, "Treasure Room · Holograms and loot", recap, when="2026-12-18 UTC")
+
+
+def treasure_film(out):
+    data = json.loads((HERE.parents[1] / "Docs/Testing/native-treasure-film.json").read_bytes())
+    _, player = gallery_players(out, 61)
+    recap = decide.recap(
+        "Watch four crates open in the Treasure Room. The wall reveals each stack as the lid lifts. "
+        "Jump to 47 seconds for the yellow crate and all six rewards.",
+        [("Vale", "The gray crate gives ten silica. Five buy the pressure suit."),
+         ("Rime", "The blue crate holds nine nutrients, 11 water and 20 silica."),
+         ("Salvage", "A carrier wreck brings in one crate of every color."),
+         ("Open", "Yellow gives 125 units, including 34 legendary silica. Orange gives 91 units."),
+         ("Stock", "The hold ends with 261 units and four sealed crates.")],
+        dict(did="Recorded a silent, captioned walkthrough in the Windows game.",
+             why="Show how the room works from the first shuttle trip through the final stock count.",
+             working="The room kept the suit, supplies and unopened crates after leaving and returning.",
+             not_working="This automated run leaves manual controls untested.",
+             next="Use the chapter buttons to watch any part again."))
+    body = player("treasure", data["clip"], 1, "Treasure Room · 70.5 seconds · Windows", [
+        (0, "Enter"), (10, "Gray"), (15, "Suit"), (25, "Blue"), (31, "Carrier duel"),
+        (37, "Salvage"), (43, "Six crates"), (47, "Legendary"), (56, "Orange"), (62, "Stock")
+    ])
+    if "r61-treasure.mp4" in body:
+        body += '<p><a href="media/r61-treasure.mp4" download="Aquila-Treasure-Room.mp4">Save a local copy</a></p>'
+    body += ("<p>Shuttle waits run at 3× for Vale, 4× for Rime and 5× for salvage. "
+             "The video shows six seconds of combat. Crates open at normal speed.</p>")
+    recap += decide.info_thread("aquila-unreal-r61-film", "Watch the Treasure Room walkthrough.",
+                                body_html=body, short="Treasure Room video")
+    recap += decide.whats_next("aquila-unreal-r61-next",
+                               "Start at 43 seconds to see the full delivery before opening the two richest crates.",
+                               short="Watch the haul")
+    return page.entry(61, "Treasure Room walkthrough", recap, when="2026-12-18 UTC")
+
+
+def treasure_room(out):
+    data = json.loads((HERE.parents[1] / "Docs/Testing/native-treasure-room.json").read_bytes())
+    media, _ = gallery_players(out, 60)
+    recap = decide.recap(
+        "Color guarantees one stack at that grade and one at every lower grade. "
+        "You find out what each stack holds when the lid opens. A yellow crate reveals six stacks, ending with legendary.",
+        [("Start", "Open Aquila – Treasure Room in Windows Start. Choose Treasure Room and send the shuttle to Vale."),
+         ("Unseal", "Look at a switch and click or press F. Select a color and click the crate."),
+         ("Explore", "Trade five units for a pressure suit. Rime has no air and yields richer crates."),
+         ("Recover", "Finish a carrier duel in Combat Simulator. Send the shuttle to the wreck for all six colors."),
+         ("Store", "Check Stock to see your resources. Esc leaves the room. Your cargo stays saved.")],
+        dict(did="Built a walkable hold with two planet routes, timed salvage, sealed crates and saved supplies.",
+             why="Give exploration and battle rewards a place on the ship.",
+             working="Windows tests opened every color and checked that a wreck pays once.",
+             not_working="Trips run on the dispatch panel. Surface visits, crew jobs and full ship inventories remain future work.",
+             next="Suggested next job for the crew is taking iron from the hold to repair a damaged fighter."))
+
+    def photo(key, index, caption):
+        src = media(data["media"][key]["file"], f"r60-{key}.png")
+        return page.figure(src, f"60.{index}", caption) if src else f"<p>{caption} unavailable on this PC.</p>"
+
+    body = page.grid(photo("arrival", 1, "First visit · Pick a route on the left"),
+                     photo("inbound", 2, "The shuttle returns from Vale"))
+    body += page.grid(photo("sealed", 3, "A battleship wreck delivered one crate of every color"),
+                      photo("opening", 4, "The lid lifts and the first grades appear"))
+    body += page.grid(photo("jackpot", 5, "Yellow crate · Six separate rewards"),
+                      photo("stock", 6, "Stored resources by grade"))
+    body += """<p>Trial amounts for one stack at each grade. The same material can appear at different grades.</p>
+        <table><thead><tr><th>Crate</th><th>Units at its own grade</th><th>Extra grades</th></tr></thead>
+        <tbody><tr><td>Gray</td><td>10</td><td>None</td></tr>
+        <tr><td>Green</td><td>11 to 15</td><td>Gray</td></tr>
+        <tr><td>Blue</td><td>16 to 20</td><td>Gray through green</td></tr>
+        <tr><td>Purple</td><td>21 to 25</td><td>Gray through blue</td></tr>
+        <tr><td>Orange</td><td>26 to 30</td><td>Gray through purple</td></tr>
+        <tr><td>Yellow</td><td>31 to 35 legendary</td><td>Gray through orange</td></tr></tbody></table>
+        <p>Bonus gray stacks contain 6 to 10 units. Other bonus grades use the ranges above.</p>
+        <p>Vale takes 9 seconds. Rime takes 12. Wreck recovery takes 15. Testing skipped part of each trip.</p>
+        <p>One shared hold for this trial. Manual input, performance and Android remain untested.</p>"""
+    recap += decide.info_thread("aquila-unreal-r60-cargo", "The Treasure Room is playable on Windows.",
+                                body_html=body, short="First shipment")
+    recap += decide.whats_next("aquila-unreal-r60-next",
+                               "The wider plan covers star systems, food, water, ammunition and repairs. Add rooms when the crew needs them.",
+                               short="Crew and exploration")
+    return page.entry(60, "Treasure Room", recap, when="2026-12-17 UTC")
+
+
+def enter_replay(out):
+    data = json.loads((HERE.parents[1] / "Docs/Testing/native-enter-replay.json").read_bytes())
+    media, _ = gallery_players(out, 59)
+    recap = decide.recap(
+        "Pick a saved battle in the Memory Room. Press E to step into it and E again to return. "
+        "The battle keeps its place. Moving the camera adds no replay data.",
+        [("Start", "Open Aquila – Memory Room from Windows Start and choose Memory Room."),
+         ("Enter", "Select a saved fight. Press E or click Enter Replay on the right side of the desk."),
+         ("Watch", "If paused, click Resume. Press 2 for Delta or 3 for Glacier."),
+         ("Cameras", "Press P for cockpit or bridge, O for orbit or T for turret. M restores Movie Night."),
+         ("Return", "Press E again or click Room. The wall picks up at the same moment.")],
+        dict(did="Connected the wall to the full-screen replay cameras.",
+             why="Look around without restarting the battle or saving extra data.",
+             working="Windows tests kept the battle, pause state and speed in both directions. Both results matched.",
+             not_working="Manual input, performance and Android remain untested.",
+             next="Changing the outcome stays in the backlog."))
+
+    def photo(key, index, caption):
+        src = media(data["media"][key]["file"], f"r59-{key}.png")
+        return page.figure(src, f"59.{index}", caption) if src else f"<p>{caption} unavailable on this PC.</p>"
+
+    body = page.grid(photo("desk", 1, "Enter Replay on the right side of the desk"),
+                     photo("inside-carrier", 2, "Glacier tracking Delta · Still paused"))
+    body += page.grid(photo("returned", 3, "Back at the same desk with the same fight selected"),
+                      photo("inside-fighter", 4, "Delta pilot view · Playing at quarter speed"))
+    body += """<p>Automated checks switched views without skipping a tick. Both fights finished with their original results.</p>
+        <p>On a first visit, let a new duel finish. Enter Replay becomes available when the battle saves.</p>"""
+    recap += decide.info_thread("aquila-unreal-r59-enter", "A paused carrier fight and a moving fighter duel both passed.",
+                                body_html=body, short="Windows checks")
+    recap += decide.whats_next("aquila-unreal-r59-next",
+                               "Spectator controls are ready. Alternate outcomes stay separate until requested.", short="Ready locally")
+    return page.entry(59, "Enter Replay", recap, when="2026-12-17 UTC")
+
+
+def replay_views():
+    recap = decide.recap(
+        "Aquila runs the battle again in 3D. You can move the camera and switch views for zero extra replay bytes. "
+        "The Memory Room wall shows Movie Night. Ship History puts you inside the battle as a spectator.",
+        [("Start", "From the main menu, open Ship History, select a ship and click Watch beside a battle."),
+         ("Follow", "Press 2 for Delta or 3 for Glacier. Selecting a camera takes over from Movie Night."),
+         ("Views", "Press P for cockpit or bridge, O for orbit, or T for a turret."),
+         ("Move", "Carrier replays allow free camera movement. Fighter replays let you orbit and zoom around either fighter."),
+         ("History", "Changing your view leaves the pilots, weapons and original result alone.")],
+        dict(did="Checked how the wall and full-screen viewer run the same battle.",
+             why="The game recreates the action from the saved starting setup.",
+             working="Windows tests switched cameras during replays and verified the final results.",
+             not_working="The wall has no direct switch to full-screen spectator control. You cannot change the historical fight.",
+             next="Use Ship History for camera control. Press M to resume Movie Night."))
+    body = """<p>During a carrier replay, press 1 for the exterior overview.
+        Move with WASD. Rise with R and descend with F. Hold Shift for faster movement.</p>
+        <p>During a fighter replay, follow either fighter before choosing a pilot, orbit or turret view.
+        Drag to orbit and scroll to zoom.</p>
+        <p>The game calculates each view as you watch. The archive stores no camera path or video frames.</p>"""
+    recap += decide.info_thread("aquila-unreal-r58-cameras", "How to look around a saved battle.",
+                                body_html=body, short="Spectator controls")
+    recap += decide.whats_next("aquila-unreal-r58-next",
+                               "Switching directly from the wall would need a new button. The replay already contains enough information.", short="From the wall")
+    return page.entry(58, "Inside a replay", recap, when="2026-12-17 UTC")
+
+
+def memory_room(out):
+    data = json.loads((HERE.parents[1] / "Docs/Testing/native-memory-room.json").read_bytes())
+    media, player = gallery_players(out, 57)
+    recap = decide.recap(
+        "The Memory Room sits next to the AI core. Pick a ship on the left and a battle on the right. "
+        "Movie Night plays it on the center wall. You can walk around while it runs.",
+        [("Start", "Open Aquila – Memory Room from Windows Start and choose Memory Room."),
+         ("First visit", "Select Fighters or Carriers on the desk. Finish the duel to save your first battle."),
+         ("Walk", "Use WASD. Look at a button or wall row and click or press F."),
+         ("Watch", "Click Play or the center wall to start or pause. The desk also controls speed and restart."),
+         ("Explore", "The doorway behind you leads to the AI core. N switches ships outside live fights. Esc exits.")],
+        dict(did="Built a walkable archive on both ships. The walls and desk are the interface.",
+             why="Revisit a favorite ship or watch its last fight from inside the ship.",
+             working="Fighter and carrier replays matched their original outcomes. A player fits through the doorway.",
+             not_working="Enter from the menu. No passage from an active duel. Manual input and Android remain untested.",
+             next="Use the new shortcut for both old and new battles."))
+    body = player("room", data["clip"], 1, "Memory Room · Two Windows test excerpts · 17 seconds · Silent",
+                  [(0, "First fighter duel"), (5, "Saved carrier duel"), (9, "Turret"), (11, "Deck impact")])
+    body += '<p><a href="media/r57-room.mp4" download="Aquila-Memory-Room.mp4">Save this preview for offline playback</a></p>'
+
+    def photo(key, index, caption):
+        src = media(data["media"][key]["file"], f"r57-{key}.png")
+        return page.figure(src, f"57.{index}", caption) if src else f"<p>{caption} unavailable on this PC.</p>"
+
+    body += page.grid(photo("arrival", 2, "First visit · Start a duel at the desk"),
+                      photo("passage", 3, "Through the doorway · Existing AI core"))
+    body += page.grid(photo("desk", 4, "Raised controls · Playback paused"),
+                      photo("angle", 5, "Same battle from beside the desk"))
+    body += page.grid(photo("final", 6, "Destroyed ships · Select a final battle"),
+                      photo("log", 7, "Battle log · Opponent and result"))
+    body += """<p>The ship filter cycles through all ships, carriers, fighters and destroyed hulls.
+        Scroll with the wheel. Hold left Shift to jump 100 entries.</p>
+        <p>The archive now groups new battles together. Existing individual replays stay in place.</p>
+        <p>100,000 synthetic records used 35.2 MB across 256 files, split evenly between fighter and carrier duels.
+        Windows allocated about 35.7 MB before file records and directory space.</p>
+        <p>The scale test checked sizes, identity and order. Separate runs verified playback after restarting the game.</p>"""
+    recap += decide.info_thread("aquila-unreal-r57-memory", "Watch a battle from the Memory Room.",
+                                body_html=body, short="Inside the room")
+    recap += decide.whats_next("aquila-unreal-r57-next",
+                               "Available locally. Leave a first duel running until it finishes to keep its record.", short="Ready to visit")
+    return page.entry(57, "Memory Room", recap, when="2026-12-17 UTC")
+
+
+def replay_space():
+    recap = decide.recap(
+        "At ten battles per hour, 10,000 hours gives 100,000 replays. "
+        "All carriers would take 59.3 MB of replay data. "
+        "With separate files, allow 409.6 MB on this drive plus space for file names and records.",
+        [("Fighters", "100,000 fighter duels hold 9.5 MB of replay data."),
+         ("Even split", "50,000 fighter duels and 50,000 carrier duels hold 34.4 MB."),
+         ("Carriers", "Both ships share one 593-byte replay for the tested carrier setup."),
+         ("Full combat time", "At the tested pace, 10,000 hours of nonstop carrier battles would mean about 223,060 duels."),
+         ("Duration", "Longer battles use the same space when their starting equipment stays the same.")],
+        dict(did="Checked the sizes of three saved duels and the space Windows assigned to each.",
+             why="Ten battles an hour includes time between fights at the tested pace.",
+             working="Windows reported 96 bytes for the fighter file and 4,096 bytes for each carrier file.",
+             not_working="The estimates exclude file records and directory space. No full archive was created.",
+             next="Packing several replays together could bring disk use closer to the replay data size."))
+    details = """<table><thead><tr><th>Battle mix</th><th>Battles</th><th>Replay data</th><th>File space before bookkeeping</th></tr></thead>
+        <tbody><tr><td>All fighters</td><td>100,000</td><td>9.5 MB</td><td>9.6 MB</td></tr>
+        <tr><td>Half of each</td><td>100,000</td><td>34.4 MB</td><td>209.6 MB</td></tr>
+        <tr><td>All carriers</td><td>100,000</td><td>59.3 MB</td><td>409.6 MB</td></tr>
+        <tr><td>10,000 hours of nonstop fighter duels</td><td>≈799,408</td><td>75.9 MB</td><td>76.7 MB</td></tr>
+        <tr><td>10,000 hours of nonstop carrier duels</td><td>≈223,060</td><td>132.3 MB</td><td>913.7 MB</td></tr></tbody></table>
+        <p>First three rows assume ten battles per hour. Last two use measured combat time with no breaks.</p>
+        <p>The fighter duel lasted 45.03 seconds. The two carrier duels averaged 161.39 seconds.</p>
+        <p>Multiply battles by 95 bytes for fighters or 593 bytes for carriers. One MB equals one million bytes.</p>
+        <p>Actual disk use depends on the drive. File records can outweigh the smallest replays.</p>"""
+    recap += decide.info_thread("aquila-unreal-r56-space", "Replay storage for 10,000 hours.",
+                                body_html=details, short="Storage estimates")
+    recap += decide.whats_next("aquila-unreal-r56-next",
+                               "Estimate only. The game still saves one replay per battle.", short="Current format")
+    return page.entry(56, "Disk space for 10,000 hours", recap, when="2026-12-17 UTC")
+
+
+def movie_night(out):
+    data = json.loads((HERE.parents[1] / "Docs/Testing/native-movie-night.json").read_bytes())
+    media, player = gallery_players(out, 55)
+    recap = decide.recap(
+        "Yes. Pick a ship in Ship History and watch any saved battle, including its last. "
+        "Movie Night follows the action live or during a replay. Press M to take over.",
+        [("Start", "Open Aquila – Movie Night from Windows Start."),
+         ("Live", "Choose Combat Simulator or Fighter Arena. Press M for Movie Night and H to hide controls."),
+         ("History", "Finish a battle, return to the menu and choose Ship History."),
+         ("Survivors", "Next duel carries the winning ship forward. Its replacement opponent gets a separate history."),
+         ("Final battle", "Select a destroyed ship and choose Watch beside its last fight.")],
+        dict(did="Added automatic cameras and tiny battle replays.",
+             why="Revisit a favorite ship and watch the fight from a different angle.",
+             working="Three battles matched their original results again after restarting Aquila.",
+             not_working="Earlier fights, campaign battles and midfight changes to equipment or engine power are outside this version.",
+             next="Switch cameras anytime or let Movie Night follow the action."))
+    marks = []
+    seen = set()
+    for line in data["take"]["cuts"]:
+        at, _, reason, *_ = line.split(" | ")
+        if float(at) < 29 and reason not in seen:
+            marks.append((float(at), reason.removeprefix("reason ")))
+            seen.add(reason)
+    body = player("movie", data["clip"], 1, "Movie Night · Live carrier duel · 30 seconds · Silent · Normal speed", marks)
+    body += """<p>The camera watches for firing turrets, close passes, incoming rounds and breakups. No preset shot times.</p>
+        <p><a href="media/r55-movie.mp4" download="MovieNight.mp4">Save this preview for offline playback</a></p>"""
+    def still(key, number, caption):
+        src = media(data["media"][key]["file"], f"r55-{key}.png")
+        return page.figure(src, f"55.{number}", caption) if src else f"<p>{caption} unavailable on this PC.</p>"
+    body += page.grid(still("ships", 2, "Ship History · Five ships in three battles"),
+                      still("survivor", 3, "Glacier Tongue · Both victories"))
+    body += page.grid(still("battles", 4, "Delta Tree · Final battle"),
+                      still("replay", 5, "Read-only replay · Return to History anytime"))
+    body += page.grid(still("arena", 6, "Fighter Arena · Automatic view"),
+                      still("carriers", 7, "Combat Simulator · View from a firing turret"))
+    body += """<p>One fighter battle took 95 bytes. Each carrier battle took 593 bytes. Both ships share one file.</p>
+        <p>Aquila saves the starting setup and runs combat again. It checks the result when playback ends.</p>
+        <p>Duration takes four bytes. A separate file test stored one hour. The longest fight tested lasted about 161 seconds.</p>
+        <p>Playback needs compatible combat rules. Manual controls, performance and Android remain untested.</p>"""
+    recap += decide.info_thread("aquila-unreal-r55-history", "Watch Movie Night choose the shots during a live battle.",
+                                body_html=body, short="Ship History")
+    recap += decide.whats_next("aquila-unreal-r55-next",
+                               "Local Aquila tests have standing approval. No repeat permission needed.", short="Testing approved")
+    return page.entry(55, "Ship History and Movie Night", recap, when="2026-12-17 UTC")
+
+
+def carrier_movie(out, turn):
+    movie = json.loads((HERE.parents[1] / "Docs/Testing/native-carrier-cameras-video.json").read_bytes())
+    _, player = gallery_players(out, 53)
+    return player("carriers", movie["clip"], 1, "One live duel · 32 seconds · 1080p · Silent · Timed views",
+                  [(0, "Delta orbit"), (5, "Delta turret"), (10, "Delta bridge"), (14, "Glacier orbit"),
+                   (19, "Glacier turret"), (24, "Glacier bridge"), (28, "Follow fighter")], label_turn=turn)
+
+
+def carrier_replay(out):
+    recap = decide.recap(
+        "The original carrier battle is back. The local server had stopped. The recording stayed intact.",
+        [("Start", "Follow Delta from outside."),
+         ("5 seconds", "Watch Delta aim, then move to the bridge at 10 seconds."),
+         ("14 seconds", "Switch to Glacier."),
+         ("19 seconds", "Ride Glacier’s turret, then visit its bridge at 24 seconds."),
+         ("28 seconds", "Track a fighter from Glacier.")],
+        dict(did="Restarted the local report server.",
+             why="The video link had stopped working.",
+             working="The file matches the original recording. All 960 frames decoded through the link.",
+             not_working="The link needs the local server running.",
+             next="Use the saved file for offline playback."))
+    body = carrier_movie(out, 54)
+    if (out / "media/r53-carriers.mp4").is_file():
+        body += '<p><a href="media/r53-carriers.mp4" download="CarrierCameras.mp4">Save video for offline playback</a></p>'
+    recap += decide.info_thread("aquila-unreal-r54-replay", "Play the original carrier battle here.",
+                                body_html=body, short="Carrier replay")
+    recap += decide.whats_next("aquila-unreal-r54-next", "Game tests stay paused until you request another run.",
+                               short="Paused")
+    return page.entry(54, "Carrier battle replay", recap, when="2026-12-17 UTC")
+
+
+def carrier_cameras(out):
+    root = HERE.parents[1]
+    data = json.loads((root / "Docs/Testing/native-carrier-cameras.json").read_bytes())
+    media, _ = gallery_players(out, 53)
+
+    def still(key, number, caption):
+        src = media(data["media"][key]["file"], f"r53-{key}.png")
+        if not src:
+            return f"<p>{html.escape(caption)} unavailable on this PC.</p>"
+        return page.figure(src, f"53.{number}", caption)
+
+    recap = decide.recap(
+        "Follow either carrier, visit its bridge or ride a turret. Press L to track the action. "
+        "Orbit can follow the enemy carrier or one of its fighters.",
+        [
+            ("Follow", "Press 2 for Delta, 3 for Glacier or 1 for both. Close the intercom first."),
+            ("Bridge", "Press P to board. Look around with the mouse. N switches ships. Tab returns outside."),
+            ("Orbit", "Press O, then L to track. Scroll to zoom or drag to release."),
+            ("Turrets", "T moves to the next turret. Shift and T goes back. L follows its aim."),
+            ("Targets", "Press Y while tracking in orbit to switch between the carrier and its fighters in open space."),
+        ],
+        dict(did="Added camera controls for both large ships in Combat Simulator.",
+             why="Watch a single exchange from the deck, a turret or outside the ship.",
+             working="Both carriers tracked live fighters. Tests cycled all 60 fitted positions on each ship.",
+             not_working="Shield edges look angular up close. Manual input, performance and Android remain untested.",
+             next="Open Aquila Combat Simulator – Cameras from Windows Start."))
+    body = carrier_movie(out, 53)
+    body += """<p>The video hides the controls. The green corners in the stills identify the selected opponent.</p>
+        <p>Press H to hide or restore the panels and marker.</p>
+        <p>Open Duel panel for the full controls. Pause and speed stay available in the smaller panel.</p>"""
+    body += page.grid(still("deltaOrbit", 2, "Delta Tree · Tracking Glacier"), still("glacierOrbit", 3, "Glacier Tongue · Tracking Delta"))
+    body += page.grid(still("deltaTurret", 4, "Delta · Turret view"), still("glacierTurret", 5, "Glacier · Turret view"))
+    body += page.grid(still("deltaBridge", 6, "Delta · Command deck"), still("glacierBridge", 7, "Glacier · Command deck"))
+    body += page.grid(still("deltaFighter", 8, "Delta · Watching a Glacier fighter"), still("glacierFighter", 9, "Glacier · Watching a Delta fighter"))
+    body += """<p>Four final Windows runs passed. The tests checked bridge returns, camera alignment, the fighter arena and escort flights.</p>
+        <p>Separate checks simulated losing a fighter and disabling or removing a turret after the live views.</p>"""
+    recap += decide.info_thread("aquila-unreal-r53-cameras", "Watch both carriers trade fire from seven views.",
+                                body_html=body, short="Carrier cameras")
+    recap += decide.whats_next("aquila-unreal-r53-next", "Aquila is closed. Further tests wait for your direction.",
+                               short="Paused")
+    return page.entry(53, "Watch the battle from either carrier", recap, when="2026-12-14 UTC")
+
+
+def fighter_tracking(out):
+    root = HERE.parents[1]
+    data = json.loads((root / "Docs/Testing/native-fighter-tracking.json").read_bytes())
+    movie = json.loads((root / "Docs/Testing/native-fighter-tracking-video.json").read_bytes())
+    media, player = gallery_players(out, 52)
+
+    def still(key, number, caption):
+        src = media(data["media"][key]["file"], f"r52-{key}.png")
+        if not src:
+            return f"<p>{html.escape(caption)} unavailable on this PC.</p>"
+        return page.figure(src, f"52.{number}", caption)
+
+    recap = decide.recap(
+        "Press L in third person or on a turret to follow its target. "
+        "Press L again to release. The pilot seat keeps mouse look.",
+        [
+            ("Orbit", "Both fighters stay in view through a close pass."),
+            ("Zoom", "Scroll while locked. Drag to take back the camera."),
+            ("Turret", "The camera follows the selected turret and marks its current target."),
+            ("Contact lost", "The marker clears when the turret turns away. A disabled turret drops the lock."),
+            ("Next target", "Tab cycles distinct targets when more than one is available."),
+        ],
+        dict(did="Added optional tracking to both fighters and their fitted turrets.",
+             why="Spectators can follow an opponent while their own fighter turns or drifts past it.",
+             working="Five Windows runs passed. The recorded combat events matched the previous build.",
+             not_working="Only one opponent flies in the arena. The multiple target check used test data.",
+             next="Open Aquila Fighter Arena – Tracking in Windows Start."))
+    body = player("track", movie["clip"], 1, "One live duel · 25 seconds · 1080p · Silent · Controls hidden",
+                  [(0, "Follow Delta"), (6, "Left turret"), (9, "Follow Glacier"),
+                   (16, "Front turret"), (21, "Right turret")])
+    body += """<p>Choose Follow Delta or Follow Glacier. Click Track target in Orbit or Track aim on a turret.</p>
+        <p>The green corners show the selected opponent. Hide the controls with H to watch without the marker.</p>"""
+    body += page.grid(still("trackOrbit", 2, "Following Delta · Glacier marked"), still("trackPass", 3, "Delta · Close pass"))
+    body += page.grid(still("trackTurret", 4, "Delta · Left wing camera"), still("trackGlacier", 5, "Following Glacier · Delta marked"))
+    body += """<p>When several turrets watch the same opponent, it appears once.</p>
+        <p>Manual controls, performance and Android remain untested.</p>"""
+    recap += decide.info_thread("aquila-unreal-r52-track", "Watch tracking from each fighter and three turrets.",
+                                body_html=body, short="Target tracking")
+    recap += decide.whats_next("aquila-unreal-r52-next", "Aquila is closed. Further tests wait for your direction.",
+                               short="Paused")
+    return page.entry(52, "Keep the opponent in view", recap, when="2026-12-14 UTC")
+
+
+def fighter_cameras(out):
+    root = HERE.parents[1]
+    data = json.loads((root / "Docs/Testing/native-fighter-cameras.json").read_bytes())
+    movie = json.loads((root / "Docs/Testing/native-fighter-cameras-video.json").read_bytes())
+    media, player = gallery_players(out, 51)
+
+    def still(key, number, caption):
+        src = media(data["media"][key]["file"], f"r51-{key}.png")
+        if not src:
+            return f"<p>{html.escape(caption)} unavailable on this PC.</p>"
+        return page.figure(src, f"51.{number}", caption)
+
+    recap = decide.recap(
+        "Follow Delta or Glacier. Look around from the seat, circle the fighter or watch a turret fire. "
+        "The pilots keep flying. You can pause the duel and move the camera.",
+        [
+            ("Pilot", "Drag to look around. Press P to face forward."),
+            ("Orbit", "Drag to rotate. Scroll from 36 metres to 3 kilometres."),
+            ("Delta", "Watch from the left or right wing."),
+            ("Glacier", "Watch from the front or rear turret."),
+            ("Belly", "Fit a belly turret in Equipment to add its camera."),
+        ],
+        dict(did="Added three camera modes to both fighters.",
+             why="The old follow buttons offered two fixed angles.",
+             working="Five Windows runs passed. The same duel ended at 58.942 seconds.",
+             not_working="Manual input, performance and Android remain untested.",
+             next="Open Aquila Fighter Arena – Spectator in Windows Start."))
+    body = player("views", movie["clip"], 1, "One live duel · Timed camera changes · 29 seconds · Silent · 1080p",
+                  [(0, "Delta pilot"), (3, "Orbit"), (8, "Left wing"), (12, "Glacier pilot"),
+                   (17, "Front turret"), (21, "Right wing"), (25, "Pull in")])
+    body += """<h3>Choose your seat</h3>
+        <table><thead><tr><th>Control</th><th>View</th></tr></thead>
+        <tbody><tr><td>1 · 2 · 3</td><td>Both · Delta · Glacier</td></tr>
+        <tr><td>P</td><td>Pilot seat or face forward again</td></tr>
+        <tr><td>O</td><td>Orbit or reset behind the fighter</td></tr>
+        <tr><td>H</td><td>Hide or restore the score and controls</td></tr>
+        <tr><td>T</td><td>Cycle fitted turrets, including disabled ones</td></tr>
+        <tr><td>Above · Below</td><td>Return to the original angles</td></tr></tbody></table>"""
+    body += page.grid(still("deltaPilot", 2, "Delta · Pilot seat"), still("glacierPilot", 3, "Glacier · Pilot seat"))
+    body += page.grid(still("glance", 4, "Glacier · Looking right"), still("orbit", 5, "Glacier · Orbit"))
+    body += page.grid(still("wingView", 6, "Delta · Left turret firing"), still("rearView", 7, "Glacier · Rear turret"))
+    body += page.grid(still("bellyView", 8, "Delta · Optional belly turret"), still("disabledView", 9, "Delta · Right turret offline"))
+    body += """<p>A disabled turret stops tracking. Its camera stays with the damaged mount until breakup.</p>
+        <p>Replay resets the view. Both original wins, both campaign journals and earlier arena builds remain intact.</p>"""
+    recap += decide.info_thread("aquila-unreal-r51-views", "Watch the cameras switch during the same fight.",
+                                body_html=body, short="Spectator cameras")
+    recap += decide.whats_next("aquila-unreal-r51-next", "Aquila is closed. Further tests wait for your direction.",
+                               short="Paused")
+    return page.entry(51, "Watch from either fighter", recap, when="2026-12-14 UTC")
+
+
+def fighter_momentum(out):
+    root = HERE.parents[1]
+    data = json.loads((root / "Docs/Testing/native-fighter-momentum.json").read_bytes())
+    movie = json.loads((root / "Docs/Testing/native-fighter-momentum-video.json").read_bytes())
+    media, player = gallery_players(out, 50)
+
+    def still(key, number, caption):
+        src = media(data["media"][key]["file"], f"r50-{key}.png")
+        if not src:
+            return f"<p>{html.escape(caption)} unavailable on this PC.</p>"
+        return page.figure(src, f"50.{number}", caption)
+
+    recap = decide.recap(
+        "The fighters coast past each other, turn while drifting, then thrust back from different heights. "
+        "The turrets fired 70 shots in 58.942 seconds. The earlier duel had 26 in 68.225 seconds.",
+        [
+            ("Speed", "Both fighters enter the first pass at roughly twice their earlier speed."),
+            ("Momentum", "Watch their noses turn while the ships still drift apart."),
+            ("Height", "Delta and Glacier trade the high side during the fight."),
+            ("Shields", "Ripples spread farther and last 1.35 seconds."),
+            ("Hull", "Glowing cracks cool into dark marks that stay until the fighter breaks up or the duel restarts."),
+        ],
+        dict(did="Added all six changes in a separate Windows arena.",
+             why="The old steering forced tight loops and slowed each fighter through turns.",
+             working="Both starts passed. Replay clears the damage and restores the fitted turrets.",
+             not_working="The arena assumes sideways thrust. Fuel, gravity and pilot limits remain outside this test.",
+             next="Open Aquila Fighter Arena – Momentum in Windows Start. The previous builds remain available."))
+    body = player("fight", movie["clip"], 1, "Full duel · 61 seconds · Normal speed · 1080p · Silent",
+                  [(0, "Opening"), (2, "Coast"), (10, "Vertical pass"), (23, "First turret loss"), (56, "Finish")])
+    body += """<h3>Same standard equipment, new flight and damage rules</h3>
+        <table><thead><tr><th>Both fighters</th><th>Earlier duel</th><th>New duel</th></tr></thead>
+        <tbody><tr><td>Time to finish</td><td>68.225 seconds</td><td>58.942 seconds</td></tr>
+        <tr><td>Turret hits / shots</td><td>20 / 26</td><td>65 / 70</td></tr>
+        <tr><td>All hits / shots</td><td>52 / 72</td><td>167 / 192</td></tr></tbody></table>
+        <p>I gave Pulse turrets more range, shorter waits and twice the ammunition.
+        I reduced damage per hit so each exchange could last longer.</p>
+        <p>85 hits touched shields, 39 reached armor and 53 reached hull. One hit can damage more than one layer.</p>"""
+    body += page.grid(still("pass", 2, "First pass · Both ships coasting"),
+                      still("vertical", 3, "Glacier climbs above Delta during the next exchange"))
+    body += page.grid(still("contact", 4, "Shield contact · Glacier"),
+                      still("scar", 5, "Delta · Glowing crack left of the cockpit · Five seconds after the first breach"))
+    body += """<p>The standard start went to Glacier. Swapping starts gave Delta the win.
+        Maximum defenses with belly missiles ran out the clock both ways. Balance remains open.</p>
+        <p>Automated Windows checks only. No manual controls, performance measurements or Android test.</p>"""
+    recap += decide.info_thread("aquila-unreal-r50-duel", "Watch the new passes and sustained fire.",
+                                body_html=body, short="Flight and damage")
+    recap += decide.whats_next("aquila-unreal-r50-next", "Aquila is closed. Further tests wait for your direction.",
+                               short="Paused")
+    return page.entry(50, "Momentum in the fighter arena", recap, when="2026-12-14 UTC")
+
+
+def fighter_flight_review(out):
+    root = HERE.parents[1]
+    estimate = json.loads((root / "Docs/Testing/native-fighter-flight-review.json").read_bytes())
+    recap = decide.recap(
+        "Yes, the turrets fired. The tight loops come from how the game steers. "
+        "A spacecraft can turn its nose while coasting along its old path. "
+        "Here both pilots slow down in turns and keep coming back toward the middle.",
+        [
+            ("Speed", "Two ships moving fast together can look almost still to each other."),
+            ("Camera", "The view follows their midpoint and zooms out when they separate. That hides speed."),
+            ("Turrets", "The four turrets fired 26 shots and scored 20 hits in 68.225 seconds."),
+            ("Damage", "Glacier lost its front turret at 13.4 seconds. Delta lost its right turret at 15.4 seconds."),
+            ("Bursts", "Nine hits landed by 1.8 seconds. Several flashes overlap in the same spot."),
+        ],
+        dict(did="Checked the recording, the matching Windows scores and the steering rules.",
+             why="The ships keep circling, and long stretches look quiet.",
+             working="The remaining turret on each fighter kept shooting.",
+             not_working="The game sets their speed and direction directly. It skips the thrust needed to make those turns.",
+             next="I’d try coasting through wider passes and letting the pilots turn independently of their travel direction."))
+    body = """<h3>Why the turns look so tight</h3>
+        <p>The game steers both pilots back toward center. One stays above the middle plane and one below.
+        Each slows down as it turns harder. Both spend over half the fight at their turn limits by my estimate.</p>
+        <p>In space, turning the nose alone leaves a ship coasting. Bending its path takes a force.
+        A tighter curve at the same speed takes more sideways acceleration.
+        <a href="https://science.nasa.gov/learn/basics-of-space-flight/chapter11-2/">NASA on pointing a spacecraft</a>
+        · <a href="https://www.grc.nasa.gov/www/k-12/rocket/TRCRocket/rocket_principles.html">NASA on changing course</a></p>"""
+    tracks = []
+    for side, color, name in [(0, "#ffcd71", "Delta"), (1, "#7de6ff", "Glacier")]:
+        points = [(316 + pair[side][0], 278 - pair[side][1]) for pair in estimate["positions"]]
+        line = " ".join(f"{x},{y}" for x, y in points)
+        tracks.append(f'<g stroke="{color}" fill="{color}"><polyline points="{line}" stroke-width="3.5" '
+                      'stroke-linejoin="round" fill="none"/>')
+        for second, label, dx, dy in [(0, name, -12 if side == 0 else -55, 33 if side == 0 else -20),
+                                       (6, "6 s", 14 if side == 0 else -47, 5),
+                                       (12, "12 s", 14, -8 if side == 0 else 6)]:
+            x, y = points[second * 4]
+            tracks.append(f'<circle cx="{x}" cy="{y}" r="6" stroke-width="3" fill="#101e2a"/>'
+                          f'<text x="{x+dx}" y="{y+dy}" stroke="none">{label}</text>')
+        tracks.append('</g>')
+    body += """<figure><svg viewBox="0 0 632 375" style="width:100%;max-height:420px;font:600 18px system-ui"
+        role="img" aria-label="First twelve seconds from above. The fighters pass twice at different heights.">
+        <rect width="632" height="375" rx="12" fill="#101e2a"/>
+        <path d="M316 265v26M303 278h26" stroke="#a0b7c8" stroke-width="2"/>""" + "".join(tracks) + """
+        </svg><figcaption>First 12 seconds from above · Estimated paths from the flight rules.
+        The cross marks arena center. The paths cross at different heights.</figcaption></figure>
+        <h3>Why the shooting comes in bursts</h3>
+        <p>Estimated time within turret range was about 57 of 68 seconds.
+        Each turret still needs a clear angle and waits at least 2.4 seconds between shots.
+        The forward guns also stop firing through close passes.</p>
+        <table><thead><tr><th>Source</th><th>Delta hits / shots</th><th>Glacier hits / shots</th><th>Combined</th></tr></thead>
+        <tbody><tr><td>Turrets</td><td>7 / 13</td><td>13 / 13</td><td>20 / 26</td></tr>
+        <tr><td>Forward guns</td><td>18 / 30</td><td>8 / 10</td><td>26 / 40</td></tr>
+        <tr><td>Missiles</td><td>4 / 4</td><td>2 / 2</td><td>6 / 6</td></tr>
+        <tr><td>All</td><td>29 / 47</td><td>23 / 25</td><td>52 / 72</td></tr></tbody></table>
+        <p>The matching Windows test counts contacts. It gives no separate total for shield, armor or hull hits.
+        The blue burst lasts 0.56 seconds. The orange hull burst lasts 0.84 seconds.</p>"""
+    media, _ = gallery_players(out, 48)
+    tests = json.loads((root / "Docs/Testing/native-fighter-effects.json").read_bytes())
+    scores = []
+    for key, number, caption in [("contact", 1, "At 1.8 seconds · Five hits by Delta and four by Glacier"),
+                                  ("breakup", 2, "Finish · 29 hits by Delta and 23 by Glacier")]:
+        src = media(tests["media"][key]["file"], f"r48-{key}.png")
+        scores.append(page.figure(src, f"49.{number}", caption) if src else "<p>Score unavailable on this PC.</p>")
+    body += page.grid(*scores)
+    recap += decide.info_thread("aquila-unreal-r49-motion", "The pilots turn like aircraft. All four turrets fired.",
+                                body_html=body, short="Flight paths and hit counts")
+    recap += decide.whats_next("aquila-unreal-r49-next", "Review only. No changes to the game. Aquila stays closed.",
+                               short="Paused")
+    return page.entry(49, "Why the fighters circle and the shots look sparse", recap, when="2026-12-14 UTC")
+
+
+def fighter_effects(out):
+    root = HERE.parents[1]
+    tests = json.loads((root / "Docs/Testing/native-fighter-effects.json").read_bytes())
+    movie = json.loads((root / "Docs/Testing/native-fighter-effects-video.json").read_bytes())
+    media, player = gallery_players(out, 48)
+
+    def still(key, number, caption):
+        src = media(tests["media"][key]["file"], f"r48-{key}.png")
+        if not src:
+            return f"<p>{html.escape(caption)} unavailable on this PC.</p>"
+        return page.figure(src, f"48.{number}", caption)
+
+    recap = decide.recap(
+        "Watch two gold shots leave Delta’s wings. Glacier answers in blue. "
+        "Both shields flare on contact. Later hits knock out one turret on each fighter.",
+        [
+            ("Opening", "Longer flashes and trails make each turret shot easier to follow."),
+            ("Protection", "A hit must get through shields and armor to knock out a nearby turret."),
+            ("Glacier", "Front turret offline at 13.4 seconds. Rear turret keeps firing."),
+            ("Delta", "Right turret offline at 15.4 seconds. Left turret keeps firing."),
+            ("Restart", "Replay restores both fighters and all their turrets."),
+        ],
+        dict(did="Brought the big ships’ shield bursts, sparks and breakup explosions to the fighters.",
+             why="The old flashes lasted only a few frames.",
+             working="Windows checks covered both wings, front, rear and both belly mounts.",
+             not_working="Manual controls, performance and Android remain untested.",
+             next="Use the slow replays below to see the opening and both turret losses."))
+    body = player("fight", movie["clip"], 1, "Delta Tree vs. Glacier Tongue · Continuous Windows capture · 1080p · Silent", [])
+    if "<video " in body:
+        script = page.copy_media(HERE / "effects.js", out, name="r48-effects.js")
+        body = body.replace('<div class="play29"></div>', """<div data-effects>
+            <strong data-cue>Watch both gold wing flashes on the left.</strong>
+            <div class="play29">
+            <button type="button" data-at="0">Full fight</button>
+            <button type="button" data-at="1.2" data-until="2.3">First shots · ¼ speed</button>
+            <button type="button" data-at="12.9" data-until="14.2">Glacier · ¼ speed</button>
+            <button type="button" data-at="14.9" data-until="16.2">Delta · ¼ speed</button>
+            <button type="button" data-at="66">Finish</button></div></div>""")
+        body += f'<script src="{script}" defer></script>'
+    body += page.grid(still("wings", 2, "Delta · Two wing turrets firing together"),
+                      still("contact", 3, "Glacier · Blue shield burst"))
+    body += page.grid(still("offline", 4, "Glacier · Front turret offline after a hull hit"),
+                      still("breakup", 5, "Final exchange · Both fighters lost a turret before the finish"))
+    body += "<p>Open <strong>Aquila Fighter Arena – Effects</strong> in Windows Start. The two earlier copies remain available.</p>"
+    recap += decide.info_thread("aquila-unreal-r48-fight", "Watch the new fighter effects in a full duel.",
+                                body_html=body, short="Watch the fight")
+    recap += decide.whats_next("aquila-unreal-r48-next", "Testing complete. Aquila stays closed until you choose another check.",
+                               short="Paused")
+    return page.entry(48, "Fighter turrets and shield impacts", recap, when="2026-12-14 UTC")
+
+
+def fighter_volley(out):
+    recap = decide.recap(
+        "Yes. The turrets wait until the other fighter comes within 310 meters. "
+        "Each flash lasts only 0.12 seconds. The wide view makes the short shots easy to miss.",
+        [
+            ("Range", "The forward gun can start firing earlier, at 362 meters."),
+            ("Turns", "Each turret also needs a clear angle and time to face the other fighter."),
+            ("Timing", "Each Pulse turret waits at least 2.4 seconds between shots."),
+            ("Visibility", "Turret streaks are half as long as forward gun streaks and use the same team color."),
+            ("Replay", "At 1.47 seconds, two amber streaks leave Delta’s wings. Glacier answers in blue."),
+        ],
+        dict(did="Checked the existing footage against the arena rules and the matching Windows test.",
+             why="The shots blend together at normal speed.",
+             working="All four turrets fired. Delta’s pair fired 17 times and Glacier’s pair fired 16 times.",
+             not_working="The flash fades in three or four video frames.",
+             next="Replay the opening at quarter speed. It stops on the marked frame."))
+    clip = "media/r46-duel.mp4"
+    body = ""
+    if (out / clip).is_file():
+        script = page.copy_media(HERE / "volley.js", out, name="r47-volley.js")
+        body = """<style>
+        #volley47 .view47 {position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+        #volley47 video {display:block;width:100%;height:100%;max-height:none;margin:0;object-fit:contain}
+        #volley47 .marks47 {position:absolute;inset:0;pointer-events:none;container-type:inline-size}
+        #volley47 .marks47 span {position:absolute;transform:translate(-50%,-50%);color:#ffca69}
+        #volley47 .marks47 .ice47 {color:#80e8ff}
+        #volley47 .ring47 {width:3.8%;height:4.6%;border:1.5px solid currentColor;border-radius:50%}
+        #volley47 .tag47 {font:600 clamp(10px,2.3cqw,18px)/1.15 system-ui;white-space:nowrap}
+        #volley47 .tag47::after {content:"";position:absolute;left:50%;top:130%;height:4cqw;border-left:1px solid currentColor}
+        </style>"""
+        body += f"""<figure id="volley47"><div class="view47">
+            <video src="{clip}" controls muted playsinline preload="metadata"></video>
+            <div class="marks47" aria-hidden="true" hidden>
+                <span class="tag47" style="left:27.6%;top:28%">Delta · Both wings</span>
+                <span class="ring47" style="left:27.6%;top:41.2%"></span>
+                <span class="ring47" style="left:26.9%;top:46.4%"></span>
+                <span class="tag47 ice47" style="left:68%;top:41.2%">Glacier · Front</span>
+                <span class="ring47 ice47" style="left:68%;top:54.45%"></span>
+            </div></div>
+            <figcaption><span class="code">47.1</span>Two amber wing shots on the left. One blue turret shot on the right.</figcaption>
+            <div class="play29"><button class="freeze47" type="button">Freeze at 1.47 s</button>
+            <button class="slow47" type="button">Replay at ¼ speed</button>
+            <button class="full47" type="button">Full duel</button></div></figure>
+            <script src="{script}" defer></script>"""
+    else:
+        body = "<p>The local replay is unavailable on this PC.</p>"
+    body += """<p>The Windows test used the same build, equipment and starting positions as the recording.</p>
+        <table><thead><tr><th>Fighter</th><th>Turret shots</th><th>Turret hits</th></tr></thead>
+        <tbody><tr><td>Delta Tree</td><td>8 left and 9 right</td><td>11</td></tr>
+        <tr><td>Glacier Tongue</td><td>8 front and 8 rear</td><td>16</td></tr></tbody></table>"""
+    recap += decide.info_thread("aquila-unreal-r47-volley", "Range matters. The turrets did fire.",
+                                body_html=body, short="Where to look")
+    recap += decide.whats_next("aquila-unreal-r47-next", "Aquila stays closed. No game changes.",
+                               short="Replay only")
+    return page.entry(47, "Spot the turret shots", recap, when="2026-12-14 UTC")
+
+
+def fighter_duel_video(out):
+    data = json.loads((HERE.parents[1] / "Docs/Testing/native-fighter-duel-video.json").read_bytes())
+    _, player = gallery_players(out, 46)
+    recap = decide.recap(
+        "Watch Delta Tree and Glacier Tongue fight from the opening pass to the finish.",
+        [
+            ("Delta Tree", "Gold trim and a turret on each wing."),
+            ("Glacier Tongue", "Blue trim and turrets at the front and rear."),
+            ("Equipment", "Standard pair with armor and two Pulse turrets each."),
+            ("View", "Both fighters share the screen without controls or path dots."),
+            ("Playback", "52 seconds of silent Windows gameplay at normal speed."),
+        ],
+        dict(did="Recorded one complete fight in the upgraded arena.",
+             why="You wanted to see the fighters in action.",
+             working="Both pilots fly and fight on their own.",
+             not_working="No audio or score display in this recording.",
+             next="Play from the start or jump to the last exchange."))
+    body = player("duel", data["clip"], 1, "Delta Tree vs. Glacier Tongue · 1080p · 30 frames per second",
+                  [(0, "Start"), (3, "First pass"), (46, "Final exchange")])
+    recap += decide.info_thread("aquila-unreal-r46-duel", "Watch the upgraded fighters duel.", body_html=body, short="Full fight")
+    recap += decide.whats_next("aquila-unreal-r46-next", "The replay is ready. Aquila is closed.", short="Local replay")
+    return page.entry(46, "Delta Tree vs. Glacier Tongue", recap, when="2026-12-14 UTC")
+
+
+def fighter_upgrades(out):
+    root = HERE.parents[1]
+    data = json.loads((root / "Docs/Testing/native-fighter-equipment.json").read_bytes())
+
+    def show(key, number, caption):
+        source = root / data["media"][key]["file"]
+        name = f"r45-{key}.png"
+        if source.is_file():
+            src = page.copy_media(source, out, name=name)
+        elif (out / "media" / name).is_file():
+            src = "media/" + name
+        else:
+            return f"<p>{html.escape(caption)} unavailable on this PC.</p>"
+        return page.figure(src, f"45.{number}", caption)
+
+    recap = decide.recap(
+        "Open Aquila Fighter Arena – Upgrades in Windows Start. Choose Equipment to change either fighter. "
+        "Delta carries two wing turrets. Glacier has one forward and one aft. Both keep their forward gun.",
+        [
+            ("Turrets", "The automatic turrets track the other fighter independently."),
+            ("Belly", "Fit an optional third turret. Follow that fighter and choose Below."),
+            ("Missiles", "Echo turrets share the pilot’s four missiles."),
+            ("Defense", "Damage passes through shield, armor and hull. Only the shield recharges."),
+            ("Engines", "Short glows follow acceleration. Show paths brings back the dots."),
+        ],
+        dict(did="Added separate equipment choices for each fighter in a new Windows copy.",
+             why="You wanted to try different turrets and defenses in the fighter duel.",
+             working="Both original starts still give the same winners and times.",
+             not_working="No human click test, performance measurements or Android run. Balance remains open.",
+             next="Choose Original pair or Standard pair to compare them from the same start."))
+    body = show("equipment", 1, "Equipment pauses the duel · Example with both belly slots fitted")
+    body += """<p>Click a choice to cycle. <strong>Start duel</strong> restarts with the new choices.
+        <strong>Cancel</strong> keeps the current fight. Replay and Swap starts keep the equipment.
+        Returning to the main menu clears it.</p>"""
+    body += page.grid(show("delta", 2, "Delta Tree · One turret per wing · Glacier crossing underneath"),
+                      show("glacier", 3, "Glacier Tongue · Front and rear turrets"))
+    body += show("belly", 4, "Below Delta · Optional Echo turret")
+    body += """<p>I chose two Pulse turrets and eight armor points per fighter for the standard duel.
+        Each Pulse turret has 18 shots. The pilot keeps 120 rounds.</p>
+        <table><thead><tr><th>Points</th><th>Original pair</th><th>Standard pair</th><th>Upgraded</th></tr></thead>
+        <tbody><tr><td>Shield</td><td>12</td><td>12</td><td>18</td></tr>
+        <tr><td>Armor</td><td>0</td><td>8</td><td>16</td></tr>
+        <tr><td>Hull</td><td>20</td><td>20</td><td>30</td></tr></tbody></table>"""
+    body += page.grid(show("pass", 5, "First pass"), show("result", 6, "Standard duel · Final score"))
+    body += """<h3>Windows results</h3>
+        <table><thead><tr><th>Equipment</th><th>First start</th><th>Swapped start</th></tr></thead>
+        <tbody><tr><td>Original pair</td><td>Delta · 68.225 s</td><td>Glacier · 45.758 s</td></tr>
+        <tr><td>Standard pair</td><td>Delta · 50.650 s</td><td>Glacier · 45.592 s</td></tr>
+        <tr><td>Maximum defenses and belly missiles</td><td>Draw · 90 seconds</td><td>Draw · 90 seconds</td></tr></tbody></table>
+        <p>All four standard turrets fired in both starts.
+        Swapping starts also swaps flight patterns. Two starts cannot settle balance.</p>
+        <p>Windows checks used game actions directly. Both campaign journals and both original simulator wins stayed unchanged.</p>"""
+    recap += decide.info_thread("aquila-unreal-r45-equipment", "The upgraded fighters run in a separate Windows arena.",
+                                body_html=body, short="Equipment and results")
+    recap += decide.whats_next("aquila-unreal-r45-next",
+        "The original arena remains available. Carrier battles and permanent upgrades stay separate from this test.",
+        short="Arena only")
+    return page.entry(45, "Fighter upgrades", recap, when="2026-12-14 UTC")
+
+
+def fighter_fittings(out):
+    recap = decide.recap(
+        "The dots show where each pilot flew. Both fighters already have a forward gun, four guided seekers, shields and hull. "
+        "Your proposal adds small automatic turrets, armor and upgrades.",
+        [
+            ("Dots", "Follow either pilot to hide both paths."),
+            ("Exhaust", "Real exhaust spreads in space and can glow."),
+            ("Delta Tree", "One proposed turret on each wing."),
+            ("Glacier Tongue", "One proposed turret up front and one at the rear."),
+            ("Both", "Keep the forward gun and leave room for an optional belly turret."),
+        ],
+        dict(did="Checked the fight and both fighters’ current equipment.",
+             why="The path markers look like exhaust.",
+             working="Both pilots fire automatically. Shields recharge and protect the hull.",
+             not_working="Neither fighter has independent turrets, separate armor or equipment upgrades yet.",
+             next="Keep today’s duel for comparison if we test the proposed changes."))
+    body = """<p>In <strong>Both</strong>, amber dots trace Delta’s turns. Blue dots trace Glacier’s.
+        <strong>Follow Delta</strong> and <strong>Follow Glacier</strong> hide the dots.</p>"""
+    # Round 43 has already copied the same frame into this report.
+    frame = "media/r43-exchange.png"
+    if (out / frame).is_file():
+        body += page.figure(frame, "44.1", "Dots behind each fighter mark its path. The long streaks ahead are shots.")
+    else:
+        body += "<p>The first exchange is unavailable on this PC.</p>"
+    body += """<p>Real exhaust <a href="https://ntrs.nasa.gov/citations/20220006025">spreads into a vacuum</a>.
+        Some engines produce a <a href="https://www.jpl.nasa.gov/images/pia23879-ring-of-firepower/">visible plasma glow</a>.
+        A short glow near each engine would look more natural than a dotted trail.</p>
+        <h3>In the arena today</h3>
+        <p>Each pilot fires one forward gun with 120 rounds. Shots alternate between two ports near the nose.
+        Each fighter also carries four guided Echo seekers. Those are the game’s missiles.</p>
+        <p>Each fighter has 12 rechargeable shield points and 20 hull points.
+        Damage that gets through the shield goes straight to the hull.</p>
+        <h3>Proposed additions</h3>
+        <table><thead><tr><th>Fighter</th><th>Small automatic turrets</th><th>Optional third turret</th></tr></thead>
+        <tbody><tr><td>Delta Tree</td><td>One on each wing</td><td>Under the belly</td></tr>
+        <tr><td>Glacier Tongue</td><td>One forward and one aft</td><td>Under the belly</td></tr></tbody></table>
+        <p>Keep the pilot’s forward gun. Let the turrets track enemy fighters independently.
+        Offer different turret types, including a missile option.</p>
+        <p>Give fighters upgrade choices like the big ships. Armor would protect the hull after shields fall.</p>"""
+    recap += decide.info_thread("aquila-unreal-r44-layout", "The dots are flight paths.", body_html=body, short="Paths and equipment")
+    recap += decide.whats_next("aquila-unreal-r44-next",
+        "The arena stays unchanged. A future comparison could test the two main turrets before adding belly turrets.",
+        short="Proposed test")
+    return page.entry(44, "Fighter trails and turret layouts", recap, when="2026-12-14 UTC")
+
+
+def fighter_arena(out):
+    root = HERE.parents[1]
+    data = json.loads((root / "Docs/Testing/native-fighter-arena.json").read_bytes())
+
+    def show(key, number, title):
+        item = data["media"][key]
+        source = root / item["file"]
+        filename = "r43-" + key + source.suffix
+        if source.is_file():
+            src = page.copy_media(source, out, name=filename)
+        elif (out / "media" / filename).is_file():
+            src = "media/" + filename
+        else:
+            return f"<p>{html.escape(title)} unavailable on this PC.</p>"
+        return page.figure(src, f"43.{number}", title)
+
+    recap = decide.recap(
+        "Open Aquila Fighter Arena from Windows Start. Delta and Glacier fight alone. Swap starts to trade flight patterns.",
+        [
+            ("Arena", "One fighter each. No carriers or replacements."),
+            ("Watch", "Follow either pilot or keep both fighters in view."),
+            ("Replay", "Repeat the same opening or swap starts."),
+            ("Result", "Delta won first. Glacier won after the swap."),
+            ("Saves", "Both real journals and both original wins stayed unchanged."),
+        ],
+        dict(did="Added a fighter duel to a separate Windows copy.",
+             why="You wanted to watch fighters take each other on without big ships.",
+             working="Both pilots turn, fire, miss and take damage. The last shots can change the result.",
+             not_working="Two starts cannot settle balance. Manual controls and Android remain untested.",
+             next="Watch the first pass at quarter speed or replay from the other start."))
+    body = """<p>In Windows Start, open <strong>Aquila Fighter Arena</strong>.
+        This copy also has a <strong>Fighter Arena</strong> button in its main menu and carrier duel.
+        Switching arenas ends the current unsaved fight.</p>"""
+    body += show("fight", 1, "Full first fight · 70 seconds · Silent · Normal speed")
+    body += """<p>Amber dots follow Delta. Blue dots follow Glacier. The overview keeps both fighters in frame.</p>
+        <table><thead><tr><th>Start</th><th>Winner</th><th>Time</th><th>Delta hits / shots</th><th>Glacier hits / shots</th></tr></thead>
+        <tbody><tr><td>Original</td><td>Delta</td><td>68.225 s</td><td>22 / 34</td><td>10 / 12</td></tr>
+        <tr><td>Swapped</td><td>Glacier</td><td>45.758 s</td><td>8 / 12</td><td>17 / 24</td></tr></tbody></table>
+        <p>Both winners flew the tighter turns. Starting position and flight pattern changed together.
+        Replays matched at 24 and 120 frames per second.</p>"""
+    body += page.grid(show("exchange", 2, "First shots · Amber for Delta and blue for Glacier"),
+                      show("pass", 3, "First pass · Both shields down to 46%"))
+    body += page.grid(show("delta", 4, "Follow Delta"), show("glacier", 5, "Follow Glacier"))
+    body += page.grid(show("menu", 6, "Main menu"), show("carrier", 7, "Carrier duel"))
+    body += """<p>Pause freezes combat. Speed switches between normal and quarter speed.
+        The Windows checks used game actions directly. Nobody tested mouse clicks or measured performance.</p>"""
+    recap += decide.info_thread("aquila-unreal-r43-arena", "Fighter Arena runs on Windows.", body_html=body, short="Fighter duel")
+    recap += decide.whats_next("aquila-unreal-r43-next",
+        "The arena stays available for replay. Battleships and mixed target selection remain out of this test.",
+        short="Fighters only")
+    return page.entry(43, "Delta against Glacier", recap, when="2026-12-14 UTC")
 
 
 def fighter_handoff(out):
@@ -2654,6 +3575,27 @@ def main(out):
     entry = fighter_player(out) + entry
     entry = fighter_movie(out) + entry
     entry = fighter_handoff(out) + entry
+    entry = fighter_arena(out) + entry
+    entry = fighter_fittings(out) + entry
+    entry = fighter_upgrades(out) + entry
+    entry = fighter_duel_video(out) + entry
+    entry = fighter_volley(out) + entry
+    entry = fighter_effects(out) + entry
+    entry = fighter_flight_review(out) + entry
+    entry = fighter_momentum(out) + entry
+    entry = fighter_cameras(out) + entry
+    entry = fighter_tracking(out) + entry
+    entry = carrier_cameras(out) + entry
+    entry = carrier_replay(out) + entry
+    entry = movie_night(out) + entry
+    entry = replay_space() + entry
+    entry = memory_room(out) + entry
+    entry = replay_views() + entry
+    entry = enter_replay(out) + entry
+    entry = treasure_room(out) + entry
+    entry = treasure_film(out) + entry
+    entry = treasure_reveal(out) + entry
+    entry = star_atlas(out) + entry
     doc = page.document("Aquila Unreal version", "<main>" + entry + "</main>", "aquila-unreal", folder=HERE)
     decide.require_ok(doc, root=out)
     decide.save_questions(doc, folder=HERE)

@@ -1,0 +1,292 @@
+{
+  "round": 55,
+  "utc": "2026-12-17T06:37:31.808677+00:00",
+  "engine": "Epic Launcher 5.9.0 CL 61469031",
+  "authority": "Jake approved opening the game as needed for local testing. Standing direction on December 17. No input injection.",
+  "package": {
+    "launcher": {
+      "file": ".runtime/arena55/buildE/Windows/Aquila.exe",
+      "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+    },
+    "binary": {
+      "file": ".runtime/arena55/buildE/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "sha256": "cf6a1d00552cb1d7a1a3e4e81a422b9e76f7b7300b0d5b5afa0ce2a3cb07e334"
+    },
+    "source": {
+      "file": ".runtime/arena55/srcE.json",
+      "sha256": "1133f2349130547e0c1ce7c623bc4dadba549787c6cd3c67641279120c7613c7"
+    },
+    "art": {
+      "file": ".runtime/fighters40/art.json",
+      "sha256": "09006565ff03eba80995821215cdd4fb80741e9266e7b6cc2eee3c1b10db0c08"
+    },
+    "log": {
+      "file": ".runtime/arena55/packageE.log",
+      "sha256": "53bfa504ec7b3050f921f38bc66bbd225bac9ad449f34a38e4ffd7fe1bece91b"
+    },
+    "artInputs": 1560
+  },
+  "runs": [
+    {
+      "folder": ".runtime/fighter-arena/20261217T063203.477482Z",
+      "logSHA256": "c6bd80907b60bbe3eae85040fd3cbe4790c529ae581de21a0f3e61bfeeffe5d6",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "frames": 0,
+      "tests": [
+        "Aquila.Combat.BattleRecord"
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T063219.265963Z",
+      "logSHA256": "498ae5fd31769ccda639acf7473bb0ef1a04ee7c5063f7c2a43490e27d4c28e2",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "frames": 6,
+      "tests": [
+        "Aquila.Windows.MovieNight"
+      ],
+      "replayChecks": [
+        [
+          "19374",
+          "ad939e29"
+        ],
+        [
+          "19360",
+          "c8a37807"
+        ],
+        [
+          "5404",
+          "f53fb4f8"
+        ]
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T063244.283430Z",
+      "logSHA256": "6151d7e4270f54b9e460c57b8bd4519056bafb95f70b52eaf9b8b1c43d302325",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "frames": 3,
+      "tests": [
+        "Aquila.Windows.MovieNight"
+      ],
+      "replayChecks": [
+        [
+          "19374",
+          "ad939e29"
+        ],
+        [
+          "19360",
+          "c8a37807"
+        ],
+        [
+          "5404",
+          "f53fb4f8"
+        ]
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T063619.735575Z",
+      "logSHA256": "a5cd87dcaa0ab235078727781779ef49805e1ea4e9aa61b421aac4edaf2794b3",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 4,
+      "journalsMatch": true,
+      "frames": 0,
+      "tests": [
+        "Aquila.Combat.CarrierStores",
+        "Aquila.Combat.FighterRoutes",
+        "Aquila.Combat.FighterSwarm",
+        "Aquila.Combat.FighterWings"
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T063637.981346Z",
+      "logSHA256": "aaf174464698dc41e9e5c91f9a4be7a0299e4db07ec56bcfc0849f576767cc0e",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "frames": 8,
+      "tests": [
+        "Aquila.Windows.CarrierCameras"
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T063704.852337Z",
+      "logSHA256": "5172fb2e1691bf55fddc1a2175df0e4d534d93357628348d999daf0d069e9629",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "frames": 28,
+      "tests": [
+        "Aquila.Windows.FighterArena"
+      ]
+    }
+  ],
+  "media": {
+    "arena": {
+      "file": ".runtime/fighter-arena/20261217T063219.265963Z/frames/arena.png",
+      "sha256": "eac77a311abcf586e54bc0c20c4abbc1c553681dca8de2e89e575ec804fa8c22"
+    },
+    "battles": {
+      "file": ".runtime/fighter-arena/20261217T063219.265963Z/frames/battles.png",
+      "sha256": "37d50e35ca602b83a7d07c9e4b3eaa21c0017bab29f5bc888b24b09f2932e7e0"
+    },
+    "carriers": {
+      "file": ".runtime/fighter-arena/20261217T063219.265963Z/frames/carriers.png",
+      "sha256": "b6a20d26a14b57d1fe4be848698cbc4e4448bdac0329d04ffe7d553de5b18d98"
+    },
+    "replay": {
+      "file": ".runtime/fighter-arena/20261217T063219.265963Z/frames/replay.png",
+      "sha256": "a83377f0718a0d5b1e830bd662866a704c2959b8dac21ac2a5955ea6a06c7606"
+    },
+    "ships": {
+      "file": ".runtime/fighter-arena/20261217T063219.265963Z/frames/ships.png",
+      "sha256": "f6d85bb5c7e7de78a007204d93c449c09028a755ded36fa7f10fa56a90576a73"
+    },
+    "survivor": {
+      "file": ".runtime/fighter-arena/20261217T063219.265963Z/frames/survivor.png",
+      "sha256": "e8d91348b103e881d774ac8a3bb9543867a389e88107c0317b12bc23b72afeb7"
+    }
+  },
+  "earlierChecks": [
+    {
+      "folder": ".runtime/fighter-arena/20261217T061928.067527Z",
+      "frames": 0,
+      "errors": 0
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T062028.752682Z",
+      "frames": 0,
+      "errors": 2
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T062152.182626Z",
+      "frames": 5,
+      "errors": 0
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T062239.975159Z",
+      "frames": 2,
+      "errors": 0
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T062552.722804Z",
+      "frames": 0,
+      "errors": 0
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T062644.698235Z",
+      "frames": 6,
+      "errors": 0
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T062725.118313Z",
+      "frames": 3,
+      "errors": 0
+    }
+  ],
+  "archive": [
+    {
+      "file": ".runtime/fighter-arena/20261217T063219.265963Z/ShipHistory/BAC0CD8C4B7DFD13BBD5FBB26EBB807B.aqdemo",
+      "sha256": "e309a85f95a85dc6704b494e20f0a87ad3023eb5880c0e00f84409b25e4bf01e",
+      "ticks": 5404,
+      "seconds": 45.033,
+      "destroyedMask": 2,
+      "result": "f53fb4f8",
+      "bytes": 95
+    },
+    {
+      "file": ".runtime/fighter-arena/20261217T063219.265963Z/ShipHistory/1BE6FF0E4D69FEF3438C29BB2E32A07A.aqdemo",
+      "sha256": "37e207dcc3dab43356f02879165664d705ff74c91c28ade112fb31f9d11420c7",
+      "ticks": 19360,
+      "seconds": 161.333,
+      "destroyedMask": 1,
+      "result": "c8a37807",
+      "bytes": 593
+    },
+    {
+      "file": ".runtime/fighter-arena/20261217T063219.265963Z/ShipHistory/E528943C4A523BF1F355808A94B487A1.aqdemo",
+      "sha256": "2a7706f2444be7b2e3ea64dcec83d6c6add2d71d6c5edacdb512576c913efcff",
+      "ticks": 19374,
+      "seconds": 161.45,
+      "destroyedMask": 1,
+      "result": "ad939e29",
+      "bytes": 593
+    }
+  ],
+  "clip": {
+    "file": ".runtime/arena55/duelE/MovieNight.mp4",
+    "sha256": "42722c462878902cac4a7c4ef1e6b40c623cdd637eb97cab061c13b00efa3785",
+    "bytes": 34071392,
+    "stream": {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "30/1",
+      "duration": "30.000000",
+      "nb_read_frames": "900"
+    },
+    "poster": {
+      "file": ".runtime/arena55/duelE/User/Saved/Screenshots/Windows/MovieFrame00153.png",
+      "sha256": "71548f52edb02386a336bb5de82c04cfd6902315cf70b3f36d057db1cda4ac45"
+    }
+  },
+  "take": {
+    "folder": ".runtime/arena55/duelE",
+    "logSHA256": "c2604ac7b7d60b607103f4cfdfda4bb3dbd0abc56304499e5e768986a920b19b",
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0,
+    "journalsMatch": true,
+    "frames": 1058,
+    "first": 6,
+    "last": 905,
+    "cuts": [
+      "0.000 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+      "3.833 | view Turret | reason Battery firing | side 0 | slot 47 | cut 2",
+      "6.000 | view Impact | reason Deck under fire | side 0 | slot -1 | cut 3",
+      "9.833 | view Orbit | reason Tracking opponent | side 1 | slot -1 | cut 4",
+      "13.667 | view Impact | reason Incoming fire | side 1 | slot -1 | cut 5",
+      "17.500 | view Orbit | reason Tracking opponent | side 0 | slot -1 | cut 6",
+      "21.333 | view Escort | reason Fighters outbound | side 1 | slot 0 | cut 7",
+      "25.167 | view Turret | reason Battery firing | side 1 | slot 18 | cut 8",
+      "25.800 | view Impact | reason Deck under fire | side 1 | slot -1 | cut 9",
+      "29.633 | view Orbit | reason Tracking opponent | side 0 | slot -1 | cut 10",
+      "33.467 | view Impact | reason Incoming fire | side 1 | slot -1 | cut 11"
+    ]
+  },
+  "earlierMovie": {
+    "file": ".runtime/arena55/duelD/MovieNight.mp4",
+    "sha256": "bd9b3ebaea1acb677c94c24ab9c2301d9707999c42d7d5c6170ec19212e2da8a",
+    "frames": 1058
+  },
+  "startup": "Aquila – Movie Night. Isolated Windows profile via the guarded launcher. Separate from automated fixtures.",
+  "knowledge": {
+    "provider": "openai",
+    "project": "aquila-code-dark",
+    "search": [
+      "replay",
+      "shot continuity",
+      "auto director"
+    ],
+    "scope": "First results only. 5.7 reference is discovery only. No reviewed Aquila implementation or storage estimate. Direct measurements here apply to these local Windows builds.",
+    "references": [
+      "Knowledge Hub, Editing and pacing: starter for beats and shot order, f_da8a918a66a34f20adec08a77635a6d5 r_3c8c1a138ea44a1ea431737f6b15687b bytes 3496–5543. Untested establish/action/hold pattern.",
+      "Duskforge-authored 5.7 gameplay documentation index, s_078fe99102584de6506d2b010404a8337aaae52ab52315102d87422d3884dba2 sha256:9e971d9b18042e108aeaf0762fb43dad4b3891ae0227c6b0d935052ff0020199 bytes 238478–240454. Aquila uses its own fixed-step simulation."
+    ]
+  },
+  "playback": "Automatic Movie Night. One ongoing carrier simulator duel at normal speed. Local 30-second silent 1080p excerpt. HUD hidden. No scripted shot times.",
+  "checks": "One swapped arena and two consecutive carrier fights. All replayed with different frame intervals and again after restart. Verified simulation steps, loss mask and outcome checksum. Unchanged isolated win and history on playback.",
+  "limitations": "Autonomous moving duels and arena only. Version-specific. No recovery of historical matches. Synthetic one-hour length in serializer test only. Manual controls, performance and Android unverified.",
+  "iteration": "Initial partial build preceded history panel and failed linking. First automation timeout during graphics warmup. Widened history columns and restricted fighter turret camera angles after a blocked view. Raised test frame budget. An exposed turret view filled with explosions. Movie Night now leaves a burning deck and spaces out turret shots.",
+  "protection": "Both real journal fingerprints and both original simulator victories rechecked before and after. No writes to live folders. Local builds and media retained."
+}

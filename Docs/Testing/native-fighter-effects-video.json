@@ -1,0 +1,44 @@
+{
+  "round": 48,
+  "utc": "2026-12-14T09:47:19.568734+00:00",
+  "authority": "Jake approved local tests and a recording of the fighter effects in chat after round 47.",
+  "build": "native-fighter-effects.json",
+  "engine": "Epic Launcher 5.9.0 CL 61469031",
+  "game": {
+    "file": ".runtime/arena48/buildC/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "115d8880ec3eedaa2b0de94eaa2dfb8f3620563cfbb52703f67ae91021093ef5"
+  },
+  "standardStart": true,
+  "take": {
+    "source": ".runtime/arena48/duel/User/Saved/Screenshots/Windows",
+    "frames": 2258,
+    "first": 5,
+    "last": 2104,
+    "gameLog": {
+      "file": ".runtime/arena48/duel/game.log",
+      "sha256": "c877ba57c8d758fd09ce1f141661da7179909585e8810e241b6bdb7bc8c8abc4"
+    },
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "clip": {
+    "file": ".runtime/arena48/duel/FighterEffects.mp4",
+    "sha256": "988314038b89d1772228e738c71dbd1785b3631e8133adeeb72d721f4293e04f",
+    "poster": {
+      "file": ".runtime/arena48/duel/User/Saved/Screenshots/Windows/MovieFrame00052.png",
+      "sha256": "20b16ef1033b66ddcdb035025d9a2e4920201b1feb17f0759fceb17b6e9b97ce"
+    },
+    "stream": {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "30/1",
+      "duration": "70.000000",
+      "nb_read_frames": "2100"
+    },
+    "bytes": 11171840
+  },
+  "playback": "Windows gameplay, continuous overview at original speed, silent. No interface or path dots. Standard pair with two Pulse turrets per fighter. No manual input. Temporary local recording.",
+  "preservation": "Both real journals and both original simulator victories verified before and after. No saves written in either isolated directory. Game unchanged and closed."
+}

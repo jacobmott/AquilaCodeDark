@@ -1,0 +1,51 @@
+{
+  "cameraCuts": [
+    "0.033 | side 0 | lens 0 | slot -1",
+    "6.000 | side 0 | lens 2 | slot 0",
+    "9.000 | side 1 | lens 0 | slot -1",
+    "16.033 | side 1 | lens 2 | slot 0",
+    "21.033 | side 0 | lens 2 | slot 1"
+  ],
+  "round": 52,
+  "utc": "2026-12-14T11:01:48.538559+00:00",
+  "authority": "Jake approved isolated Windows runs and local recording of target tracking in chat after round 51.",
+  "build": "native-fighter-tracking.json",
+  "engine": "Epic Launcher 5.9.0 CL 61469031",
+  "game": {
+    "file": ".runtime/arena52/buildB/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "7a0fa5eeba351ab52855771a3d83daefff45cfb84e4ea407b0f50eeba6a0ffb4"
+  },
+  "standardStart": true,
+  "take": {
+    "source": ".runtime/arena52/duel/User/Saved/Screenshots/Windows",
+    "frames": 908,
+    "first": 5,
+    "last": 754,
+    "gameLog": {
+      "file": ".runtime/arena52/duel/game.log",
+      "sha256": "85eb61c8421d9f8f57bb6dd8bd0628cfbb93757f214c350f297178a29d37167a"
+    },
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "clip": {
+    "file": ".runtime/arena52/duel/FighterTracking.mp4",
+    "sha256": "77a96f431df854de8690e4fca152573bd3a34c3e8e8235b9556d87d79e5ef949",
+    "poster": {
+      "file": ".runtime/arena52/duel/User/Saved/Screenshots/Windows/MovieFrame00054.png",
+      "sha256": "c556ae002b65586a98a42cb20d6134e268375abb6b4aa0106b5fe9ceba4f2bdd"
+    },
+    "stream": {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "30/1",
+      "duration": "25.000000",
+      "nb_read_frames": "750"
+    },
+    "bytes": 13544210
+  },
+  "playback": "Windows gameplay, one continuous silent 25-second sample at normal speed. A timed sequence selects the views and moves the spectator camera. Standard pair with two Pulse turrets per fighter. No manual input. Temporary local recording.",
+  "preservation": "Both real journals and both original simulator victories verified before and after. No saves written in either isolated directory. Game unchanged and closed."
+}

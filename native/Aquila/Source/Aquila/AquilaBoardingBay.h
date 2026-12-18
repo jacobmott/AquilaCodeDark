@@ -79,6 +79,11 @@ public:
     uint64 TrainingShots() const { return Training.DuelStats ? Training.DuelStats->NextRoundId : 0; }
     uint64 TrainingHits() const { return Training.LastImpactSerial; }
 private:
+    friend class AAquilaMemoryRoom;
+    friend class AAquilaTreasureRoom;
+    bool bTreasureDeck=false;
+    bool bMemoryDeck=false;
+    void BuildMemoryChamber();
     friend class FAquilaDuelShipJump;
     friend class FHangarPlaytest;
     friend class FSurveyFlightPlaytest;

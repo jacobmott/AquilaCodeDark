@@ -1,0 +1,44 @@
+{
+  "round": 50,
+  "utc": "2026-12-14T10:18:34.204418+00:00",
+  "authority": "Jake approved a Windows test and local recording of the new flight model in chat after round 49.",
+  "build": "native-fighter-momentum.json",
+  "engine": "Epic Launcher 5.9.0 CL 61469031",
+  "game": {
+    "file": ".runtime/arena50/buildD/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "3d3d46902ca68ff64feb83a5b55a9392fcf018f0a0c1442790a52fd2028e2785"
+  },
+  "standardStart": true,
+  "take": {
+    "source": ".runtime/arena50/duel/User/Saved/Screenshots/Windows",
+    "frames": 1988,
+    "first": 5,
+    "last": 1834,
+    "gameLog": {
+      "file": ".runtime/arena50/duel/game.log",
+      "sha256": "251782b77fa9c6b38233ac9a38789d403dca783a355a28e47a0f8859bd001098"
+    },
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "clip": {
+    "file": ".runtime/arena50/duel/FighterMomentum.mp4",
+    "sha256": "53ecc1f78245162fa174c95bcfa26b175674a660de643b5362821c841f616fe9",
+    "poster": {
+      "file": ".runtime/arena50/duel/User/Saved/Screenshots/Windows/MovieFrame00258.png",
+      "sha256": "24a451f1bc57a4e9c55c6cd39e1e77b13344c57fc9b248c8585a5071563e596e"
+    },
+    "stream": {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "30/1",
+      "duration": "61.000000",
+      "nb_read_frames": "1830"
+    },
+    "bytes": 5765811
+  },
+  "playback": "Windows gameplay, continuous overview at original speed, silent. No interface or path dots. Standard pair with two Pulse turrets per fighter. No manual input. Temporary local recording.",
+  "preservation": "Both real journals and both original simulator victories verified before and after. No saves written in either isolated directory. Game unchanged and closed."
+}

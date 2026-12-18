@@ -1,0 +1,372 @@
+#include "AquilaAtlas.h"
+#include "AquilaFlightPawn.h"
+#include "AquilaGameMode.h"
+#include "AquilaOrbitStage.h"
+#include "Camera/CameraTypes.h"
+#include "GameFramework/PlayerController.h"
+#include "Engine/World.h"
+#include "Materials/MaterialInterface.h"
+#include "UObject/ConstructorHelpers.h"
+
+AAquilaAtlas::AAquilaAtlas()
+{
+    RootComponent=CreateDefaultSubobject<USceneComponent>(TEXT("Celestial sphere"));
+    RootComponent->SetMobility(EComponentMobility::Movable);
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> Glass(
+        TEXT("/Engine/EngineMaterials/Widget3DPassThrough_Translucent"));
+    Projector=Glass.Object;
+}
+
+void AAquilaFlightPawn::EnterAtlas()
+{
+    auto* PC=Cast<APlayerController>(GetController());
+    if (bCharting || InWalkingRoom() || ReplayRoom || !PC || !Game() || Game()->Session()!=EAquilaSession::Menu) return;
+    if (!Atlas)
+    {
+        Atlas=GetWorld()->SpawnActor<AAquilaAtlas>(FVector(0,0,1550000),FRotator::ZeroRotator);
+        if (!Atlas) return;
+        Atlas->Host=this;
+        Atlas->Mode=Game();
+        Atlas->Boot();
+    }
+    bCharting=true;
+    Atlas->SetActorHiddenInGame(false);
+    Atlas->bTurning=false;
+    Atlas->bConfirm=false;
+    Atlas->Message.Reset();
+    Game()->LoadCargo();
+    Game()->ListHistory();
+    Atlas->Pending=Game()->Cargo.NextSite(Game()->History);
+    PC->bShowMouseCursor=true;
+    FInputModeGameAndUI Input;
+    Input.SetHideCursorDuringCapture(false);
+    Input.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
+    PC->SetInputMode(Input);
+    Atlas->Draw();
+}
+
+void AAquilaFlightPawn::LeaveAtlas()
+{
+    if (!bCharting) return;
+    if (Atlas->Plane==AAquilaAtlas::Orbit)
+    {
+        Atlas->Withdraw();
+        Atlas->Plane=AAquilaAtlas::System;
+        Atlas->bDirty=true;
+        Atlas->Frame();
+    }
+    Atlas->SetActorHiddenInGame(true);
+    bCharting=false;
+    Game()->History.Reset();
+    ResetSessionView();
+}
+
+void AAquilaAtlas::EndPlay(const EEndPlayReason::Type Reason)
+{
+    if (IsValid(Stage)) Stage->Destroy();
+    Super::EndPlay(Reason);
+}
+
+void AAquilaAtlas::CameraView(FMinimalViewInfo& View) const
+{
+    View.Location=GetActorLocation()+Eye;
+    View.Rotation=Look;
+    View.FOV=74.f;
+    View.AspectRatio=16.f/9.f;
+    View.bConstrainAspectRatio=true;
+    View.PerspectiveNearClipPlane=2.f;
+    View.PostProcessBlendWeight=1.f;
+    auto& Post=View.PostProcessSettings;
+    Post.bOverride_AutoExposureMethod=true;
+    Post.AutoExposureMethod=AEM_Manual;
+    Post.bOverride_AutoExposureApplyPhysicalCameraExposure=true;
+    Post.AutoExposureApplyPhysicalCameraExposure=false;
+    Post.bOverride_AutoExposureBias=true;
+    Post.AutoExposureBias=0.f;
+    Post.bOverride_BloomIntensity=true;
+    Post.BloomIntensity=.64f;
+    Post.bOverride_MotionBlurAmount=true;
+    Post.MotionBlurAmount=0.f;
+}
+
+void AAquilaAtlas::Frame()
+{
+    Eye=Plane==Orbit ? FVector(-2450.,0.,1050.) : FVector(-2800.,0.,0.);
+    Look=(-Eye).Rotation();
+    bAutoFrame=true;
+    Focus=INDEX_NONE;
+    Warp=0.f;
+}
+
+FVector AAquilaAtlas::Aim(double X,double Y,double Depth) const
+{
+    const double K=FMath::Tan(FMath::DegreesToRadians(37.))/800.;
+    return Eye+Look.RotateVector(FVector(Depth,(X-800.)*Depth*K,(450.-Y)*Depth*K));
+}
+
+int32 AAquilaAtlas::Hit(FVector Ray) const
+{
+    const FVector Local=Look.UnrotateVector(Ray);
+    if (Local.X<=0.) return INDEX_NONE;
+    for (const auto& N : Nodes)
+    {
+        const FVector D=Look.UnrotateVector(N.Center-Eye);
+        const FVector Offset=D-Local*(D.X/Local.X);
+        if (FMath::Abs(Offset.Y)<N.HalfWidth && FMath::Abs(Offset.Z)<N.HalfHeight) return N.Key;
+    }
+    if (Local.X<.5) return INDEX_NONE;
+    int32 Key=INDEX_NONE;
+    double Best=1.;
+    for (const auto& M : Marks)
+    {
+        const FVector Delta=M.Center-Eye;
+        const double Along=Delta.Dot(Ray);
+        if (Along<20.) continue;
+        const double Radius=FMath::Max(M.Radius,Along*.011);
+        const double Score=(Delta-Ray*Along).SizeSquared()/(Radius*Radius);
+        if (Score<Best) { Key=M.Key; Best=Score; }
+    }
+    return Key;
+}
+
+bool AAquilaAtlas::PlotCourse(FVector Ray)
+{
+    if (Plane!=Orbit || Mode->bCargoFault || FMath::Abs(Ray.Z)<.0001) return false;
+    const double T=-Eye.Z/Ray.Z;
+    if (T<0.) return false;
+    auto& B=Visited.FindChecked(Current).Battle;
+    if (B.bAway) return false;
+    B.Navigate(Eye+Ray*T);
+    return true;
+}
+
+void AAquilaAtlas::ReadInput(APlayerController& PC,float Seconds)
+{
+    if (PC.WasInputKeyJustPressed(EKeys::Escape))
+    {
+        if (bConfirm) bConfirm=false;
+        else if (Plane==Universe) Host->LeaveAtlas();
+        else Choose(Bread+Plane-1);
+        return;
+    }
+    if (PC.WasInputKeyJustPressed(EKeys::Home)) Frame();
+    float X=0.f,Y=0.f;
+    int32 W=0,H=0;
+    PC.GetViewportSize(W,H);
+    const bool Mouse=PC.GetMousePosition(X,Y) && W>0 && H>0;
+    const bool Drag=Mouse && PC.IsInputKeyDown(EKeys::RightMouseButton);
+    if (Drag && bTurning)
+    {
+        Look.Yaw+=(X-LastMouse.X)*.17;
+        Look.Pitch=FMath::Clamp(Look.Pitch+(LastMouse.Y-Y)*.17,-89.,89.);
+    }
+    bTurning=Drag;
+    LastMouse=FVector2D(X,Y);
+    auto Axis=[&](FKey Positive,FKey Negative){return int32(PC.IsInputKeyDown(Positive))-int32(PC.IsInputKeyDown(Negative));};
+    const double Speed=Seconds*(PC.IsInputKeyDown(EKeys::LeftShift) ? 1950. : 770.);
+    const FVector Move(Axis(EKeys::W,EKeys::S),Axis(EKeys::D,EKeys::A),Axis(EKeys::E,EKeys::Q));
+    if (Drag || !Move.IsNearlyZero()) bAutoFrame=false;
+    Eye+=Look.RotateVector(Move.GetClampedToMaxSize(1.))*Speed;
+    Focus=INDEX_NONE;
+    if (Mouse && !Drag)
+    {
+        const double Scale=FMath::Min(W/1600.,H/900.);
+        const double U=(X-.5*W)/Scale,V=(Y-.5*H)/Scale;
+        if (FMath::Abs(U)<800. && FMath::Abs(V)<450.)
+        {
+            const FVector Ray=(Aim(U+800.,V+450.)-Eye).GetSafeNormal();
+            const int32 Scroll=int32(PC.WasInputKeyJustPressed(EKeys::MouseScrollUp))-int32(PC.WasInputKeyJustPressed(EKeys::MouseScrollDown));
+            if (Scroll) bAutoFrame=false;
+            Eye+=Ray*(Scroll*185.);
+            Focus=Hit(Ray);
+            if (PC.WasInputKeyJustPressed(EKeys::LeftMouseButton))
+            {
+                if (Focus!=INDEX_NONE) Choose(Focus);
+                else PlotCourse(Ray);
+            }
+        }
+    }
+    Eye=Eye.GetClampedToMaxSize(8200.);
+}
+
+void AAquilaAtlas::Travel(int32 Key)
+{
+    Start=Eye;
+    Initial=Look;
+    Destination=Eye+Look.Vector()*1500.;
+    if (Key>=Point && Marks.IsValidIndex(Key-Point)) Destination=Marks[Key-Point].Center;
+    if (Key==Explore) Destination=Marks[Planet].Center;
+    PendingKey=Key;
+    Focus=INDEX_NONE;
+    Warp=1.f;
+}
+
+void AAquilaAtlas::Arrive(int32 Key)
+{
+    if (Key==Explore || Key==Resume) EnterOrbit(Key==Resume);
+    else if (Plane==Universe) { Region=Key-Point; Sector=0; Plane=Galaxy; }
+    else if (Plane==Galaxy) { Star=Sector*AquilaAtlas::Stars+Key-Point; Planet=INDEX_NONE; Plane=System; }
+    Frame();
+    bDirty=true;
+}
+
+void AAquilaAtlas::Withdraw()
+{
+    auto& Site=Visited.FindChecked(Current);
+    auto& Battle=Site.Battle;
+    if (!Battle.bAway) Battle.Retreat();
+    Site.Departed=GetWorld()->GetTimeSeconds();
+    Stores.FindOrAdd(Region)={Battle.Ore,Battle.bUpgraded};
+    if (Stage) Stage->SetActorHiddenInGame(true);
+}
+
+void AAquilaAtlas::EnterOrbit(bool bResume)
+{
+    if (!bResume) Current=(int64(Region)*AquilaAtlas::Stars*AquilaAtlas::Sectors+Star)*AquilaAtlas::Planets+Planet;
+    auto& Site=Visited.FindOrAdd(Current);
+    auto& B=Site.Battle;
+    if (B.World.Name.IsEmpty()) B.Begin(AquilaAtlas::Describe(Region,Star,Planet));
+    else
+    {
+        Region=B.World.Galaxy;
+        Star=B.World.System;
+        Sector=Star/AquilaAtlas::Stars;
+        Planet=B.World.Planet;
+        // Only age the contested interval. No unattended cold-site simulations.
+        const double Gone=FMath::Clamp(double(GetWorld()->GetTimeSeconds())-Site.Departed,0.,180.);
+        for (int32 I=0;I<int32(Gone*10.);++I) B.Tick(.1f);
+    }
+    const auto& Local=Stores.FindOrAdd(Region);
+    B.Ore=Local.Ore;
+    B.bUpgraded=Local.Equipped;
+    Plane=Orbit;
+    if (!Stage) Stage=GetWorld()->SpawnActor<AAquilaOrbitStage>(GetActorLocation(),FRotator::ZeroRotator);
+    if (Stage) Stage->SetActorHiddenInGame(false);
+}
+
+void AAquilaAtlas::Choose(int32 Key)
+{
+    Message.Reset();
+    if (Key!=Confirm && Key!=History) bConfirm=false;
+    if (Key==Menu) { Host->LeaveAtlas(); return; }
+    if (Key==Home) { Frame(); return; }
+    if (Key==Resume && Current!=INDEX_NONE && Plane!=Orbit) { Travel(Key); return; }
+    if (Key>=Bread && Key<=Bread+System && Key-Bread<Plane)
+    {
+        if (Plane==Orbit) Withdraw();
+        Plane=Key-Bread;
+        Frame();
+        bDirty=true;
+        return;
+    }
+    if (Key==Reset)
+    {
+        if (Plane==Galaxy) Risk=0;
+        if (Plane==Universe) for (auto& Filter : Filters) Filter=0;
+        for (const auto& N : Nodes) if (N.Key==Reset) BurstOrigin=N.Center;
+        Flash=1.f;
+        bDirty=true;
+    }
+    if (Key>=Trait && Key<Trait+6)
+    {
+        const int32 N=Key-Trait;
+        if (Plane==Universe) Filters[N]=Filters[N]==0 ? 50 : Filters[N]==50 ? 70 : Filters[N]==70 ? 90 : 0;
+        if (Plane==Galaxy) Risk=Risk==N+1 ? 0 : N+1;
+        bDirty=true;
+    }
+    if (Plane==Galaxy && Key>=Previous && Key<=Jump)
+    {
+        const int32 Delta=Key==Previous ? -1 : Key==Next ? 1 : Key==JumpBack ? -32 : 32;
+        Sector=(Sector+Delta+AquilaAtlas::Sectors)%AquilaAtlas::Sectors;
+        Frame();
+        bDirty=true;
+    }
+    if (Key>=Point && Marks.IsValidIndex(Key-Point))
+    {
+        if (Plane==System) Planet=Key-Point;
+        else Travel(Key);
+    }
+    if (Plane==System && Planet>=0 && Key==Explore) Travel(Key);
+    if (Plane!=Orbit) return;
+    auto& B=Visited.FindChecked(Current).Battle;
+    if (Mode->bCargoFault) return;
+    switch (Key)
+    {
+        case Hunt: B.Hunt(); break;
+        case Defend: B.Defend(); break;
+        case Mine: B.Harvest(); break;
+        case Collect: B.Salvage(); break;
+        case Flee: if (B.bAway) B.Return(); else B.Retreat(); break;
+        case Upgrade: B.Upgrade(); break;
+        case History: bConfirm=true; break;
+        case Confirm:
+            if (bConfirm && Mode->History.IsValidIndex(Pending))
+            {
+                const auto& Fight=Mode->History[Pending];
+                if (Mode->Cargo.ClaimSite(Fight.Id))
+                {
+                    for (uint8 Bit : {1,2}) if (Fight.Lost & Bit) B.SeedWreck(!Fight.bArena);
+                    Pending=Mode->Cargo.NextSite(Mode->History);
+                }
+                else Message=TEXT("Claim failed. Reopen Atlas to refresh cargo.");
+            }
+            bConfirm=false;
+            break;
+        default: break;
+    }
+}
+
+void AAquilaAtlas::Simulate(float Seconds)
+{
+    auto& B=Visited.FindChecked(Current).Battle;
+    if (!Mode->bCargoFault)
+    {
+        B.Tick(Seconds);
+        for (int32 N : B.Delivered)
+        {
+            if (!N) continue;
+            if (Mode->Cargo.Deposit(B.Delivered)) for (auto& Grade : B.Delivered) Grade=0;
+            else Mode->bCargoFault=true;
+            break;
+        }
+    }
+    if (bAutoFrame) Follow(B,Seconds);
+    if (Stage) Stage->Render(B,B.World,Time);
+}
+
+void AAquilaAtlas::Follow(const FAquilaOrbitBattle& Battle,float Seconds)
+{
+    // Keep the contest in the open space between the two banks of orders.
+    // Flying or turning takes the camera back immediately. Home resumes framing.
+    FBox Bounds(ForceInit);
+    if (!Battle.bAway) Bounds+=Battle.Flagship;
+    if (Battle.bShuttle) Bounds+=Battle.Shuttle;
+    for (const auto& Ship : Battle.Ships) Bounds+=Ship.Position;
+    for (const auto& Debris : Battle.Wrecks) Bounds+=Debris.Position;
+    if (!Bounds.IsValid) Bounds+=FVector::ZeroVector;
+    const FVector Span=Bounds.GetExtent();
+    const double Range=FMath::Clamp(1400.+Span.Y*1.38+Span.X*.73,1640.,3390.);
+    const FVector Goal=Bounds.GetCenter()-Look.Vector()*Range;
+    Eye=FMath::Lerp(Eye,Goal,1.-FMath::Exp(-1.6*FMath::Min(double(Seconds),.12)));
+}
+
+void AAquilaAtlas::Advance(float Seconds)
+{
+    Time+=Seconds;
+    Flash=FMath::Max(0.f,Flash-Seconds*1.45f);
+    if (Warp>0.f)
+    {
+        Warp=FMath::Max(0.f,Warp-Seconds*1.52f);
+        const double T=FMath::Square(1.-Warp);
+        Eye=FMath::Lerp(Start,Destination,T*.96);
+        Look=FQuat::Slerp(Initial.Quaternion(),(Destination-Start).Rotation().Quaternion(),FMath::Min(1.,T*4.)).Rotator();
+        if (Warp<=0.f) Arrive(PendingKey);
+    }
+    else if (!FApp::IsUnattended())
+    {
+        if (auto* PC=Cast<APlayerController>(Host->GetController())) ReadInput(*PC,Seconds);
+        if (!Host->bCharting) return;
+    }
+    if (Plane==Orbit) Simulate(Seconds);
+    Draw();
+}

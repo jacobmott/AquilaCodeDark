@@ -2,6 +2,9 @@
 
 | Item | State and reopening condition |
 | --- | --- |
+| Galaxy travel and wrecks | [Star Atlas](Plans/TREASURE_ROOM.md#contested-salvage) covers travel, mining, refits and contested salvage in one play session. On request, address site and fleet persistence, regional hull designs, complete wreck inventories or orbital battle history. Preserve existing crate deliveries and one-time claims. |
+| Crew, supplies and exploration | [Treasure Room direction](Plans/TREASURE_ROOM.md). When Jake selects a supply job, follow one shipment from a world or wreck to a working crew member. Surface equipment, ship-specific holds, food, water, ammunition, weapon construction and repairs for carriers and fighters remain open. Add rooms as jobs require them. |
+| Alternate battle outcomes | Deferred by Jake on December 17, 2026. Reopen only on request. Let players take control from a replay in a separate simulation. Keep the original battle and outcome intact. |
 | Repository infrastructure setup | Wrapped; setup commit pushed and verified; exact proof in the setup handoff and publication receipt |
 | Shared Asset Ledger capture freshness | Rechecked 2026-11-15 UTC: current scan, Aquila connected, no Aquila-specific issues; unrelated service issues remain outside scope |
 | Game and website remake | Browser source pushed and retained as reference. Native foundation authorized and underway; later marketing website keeps Three.js/style, news and store links; no playable website game or deployment yet |

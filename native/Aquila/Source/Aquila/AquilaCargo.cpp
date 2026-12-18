@@ -1,0 +1,281 @@
+#include "AquilaCargo.h"
+#include "AquilaBattleRecord.h"
+#include "HAL/FileManager.h"
+#include "HAL/PlatformFileManager.h"
+#include "Math/RandomStream.h"
+#include "Misc/Crc.h"
+#include "Misc/Paths.h"
+#include "Serialization/MemoryReader.h"
+#include "Serialization/MemoryWriter.h"
+
+namespace AquilaCargo
+{
+constexpr double Times[]={9.,12.,15.};
+constexpr int32 SuitCost=5, MaxWrecks=1048576;
+constexpr uint32 Magic=0x31435141; // AQC1
+constexpr int32 MaxBytes=512+16*MaxWrecks;
+
+FString Slot(const FString& Folder,uint32 Revision)
+{
+    return Folder/((Revision&1u) ? TEXT("Cargo1.aqc") : TEXT("Cargo0.aqc"));
+}
+
+int32 Minimum(int32 Grade) { return 6+5*Grade; }
+}
+
+const TCHAR* FAquilaCargo::Resource(int32 Type)
+{
+    static const TCHAR* const Names[]={TEXT("IRON"),TEXT("COPPER"),TEXT("SILICA"),TEXT("TITANIUM"),TEXT("WATER"),TEXT("NUTRIENTS")};
+    return Type>=0 && Type<Types ? Names[Type] : TEXT("");
+}
+
+const TCHAR* FAquilaCargo::Grade(int32 Tier)
+{
+    static const TCHAR* const Names[]={TEXT("GRAY"),TEXT("GREEN"),TEXT("BLUE"),TEXT("PURPLE"),TEXT("ORANGE"),TEXT("YELLOW")};
+    return Tier>=0 && Tier<Tiers ? Names[Tier] : TEXT("");
+}
+
+int32 FAquilaCargo::Total() const
+{
+    int64 Units=0;
+    for (const auto& Row : Stock) for (int32 N : Row) Units+=N;
+    return int32(FMath::Clamp<int64>(Units,0,MAX_int32));
+}
+
+bool FAquilaCargo::Valid() const
+{
+    if (Job<INDEX_NONE || Job>2 || LastTier<INDEX_NONE || LastTier>=Tiers ||
+        Recovered.Num()>AquilaCargo::MaxWrecks || Recovered.Contains(FGuid())) return false;
+    if (Job==INDEX_NONE)
+    {
+        if (Remaining!=0. || Duration!=0. || Delivery!=INDEX_NONE) return false;
+    }
+    else if (Duration!=AquilaCargo::Times[Job] || !(Remaining>0. && Remaining<=Duration) ||
+        (Job==0 && (Delivery<0 || Delivery>1)) || (Job==1 && (!bSuit || Delivery<2 || Delivery>4)) ||
+        (Job==2 && (Delivery!=5 || Recovered.IsEmpty()))) return false;
+    int64 Units=0;
+    for (int32 T=0; T<Tiers; ++T)
+    {
+        if (Boxes[T]<0 || (Boxes[T]==MAX_int32 && (Job==2 || Delivery==T))) return false;
+        for (int32 N : Stock[T]) { if (N<0) return false; Units+=N; }
+        if (T>LastTier)
+        {
+            if (LastType[T]!=INDEX_NONE || LastAmount[T]) return false;
+        }
+        else if (LastType[T]<0 || LastType[T]>=Types || (LastTier==0 && LastAmount[T]!=10) ||
+            LastAmount[T]<AquilaCargo::Minimum(T) || LastAmount[T]>AquilaCargo::Minimum(T)+4) return false;
+    }
+    return Units<=MAX_int32;
+}
+
+// Fixed-width, bounded fields. The only variable length is the set of claimed wrecks.
+bool FAquilaCargo::Serialize(FArchive& Ar,FAquilaCargo& S)
+{
+    uint32 Tag=AquilaCargo::Magic;
+    uint8 Suit=uint8(S.bSuit);
+    Ar << Tag << S.Revision << S.Seed << S.Delivery << Suit << S.Job << S.Remaining << S.Duration << S.LastTier;
+    if (Tag!=AquilaCargo::Magic || !S.Revision || Suit>1) return false;
+    S.bSuit=Suit!=0;
+    for (int32 T=0; T<Tiers; ++T)
+    {
+        Ar << S.Boxes[T] << S.LastType[T] << S.LastAmount[T];
+        for (auto& N : S.Stock[T]) Ar << N;
+    }
+    int32 Count=S.Recovered.Num();
+    Ar << Count;
+    if (Ar.IsError() || Count<0 || Count>AquilaCargo::MaxWrecks) return false;
+    if (Ar.IsLoading())
+    {
+        if (Ar.TotalSize()-Ar.Tell()!=Count*16+4) return false;
+        for (int32 I=0; I<Count; ++I)
+        {
+            FGuid Id;
+            Ar << Id;
+            if (!Id.IsValid() || S.Recovered.Contains(Id)) return false;
+            S.Recovered.Add(Id);
+        }
+    }
+    else for (auto Id : S.Recovered) Ar << Id;
+    return !Ar.IsError() && S.Valid();
+}
+
+bool FAquilaCargo::ReadSlot(const FString& File,FAquilaCargo& State)
+{
+    TUniquePtr<IFileHandle> In(FPlatformFileManager::Get().GetPlatformFile().OpenRead(*File));
+    if (!In || In->Size()<=4 || In->Size()>AquilaCargo::MaxBytes) return false;
+    TArray<uint8> Bytes;
+    Bytes.SetNumUninitialized(int32(In->Size()));
+    if (!In->Read(Bytes.GetData(),Bytes.Num())) return false;
+    FMemoryReader Reader(Bytes,true);
+    if (!Serialize(Reader,State)) return false;
+    Reader << State.Checksum;
+    return !Reader.IsError() && Reader.AtEnd() && State.Checksum==FCrc::MemCrc32(Bytes.GetData(),Bytes.Num()-4);
+}
+
+bool FAquilaCargo::Load(const FString& Directory)
+{
+    // Invalid data leaves no writable path, even if the other slot looks usable.
+    *this=FAquilaCargo{};
+    auto& Files=IFileManager::Get();
+    if (Directory.IsEmpty() || Files.FileExists(*Directory)) return false;
+    FAquilaCargo Latest;
+    for (uint32 I=0; I<2; ++I)
+    {
+        const FString File=AquilaCargo::Slot(Directory,I);
+        if (!Files.FileExists(*File)) continue;
+        FAquilaCargo Candidate;
+        if (!ReadSlot(File,Candidate) || (Candidate.Revision&1u)!=I) return false;
+        if (Latest.Revision && (FMath::Max(Latest.Revision,Candidate.Revision)-
+            FMath::Min(Latest.Revision,Candidate.Revision)!=1)) return false;
+        if (Candidate.Revision>Latest.Revision) Latest=MoveTemp(Candidate);
+    }
+    if (!Latest.Revision) Latest.Seed=int32(FGuid::NewGuid().A);
+    Latest.Folder=Directory;
+    *this=MoveTemp(Latest);
+    return true;
+}
+
+bool FAquilaCargo::Save() const
+{
+    if (Folder.IsEmpty() || !Valid() || Revision==MAX_uint32) return false;
+    auto& Platform=FPlatformFileManager::Get().GetPlatformFile();
+    if (!Platform.CreateDirectoryTree(*Folder)) return false;
+    // Exclusive Win64 handle spans the revision check and replacement. Stale rooms
+    // must reload before spending, opening a box, or granting a delivery.
+    TUniquePtr<IFileHandle> Lock(Platform.OpenWrite(*(Folder/TEXT("Cargo.lock")),true,false));
+    FAquilaCargo Disk;
+    if (!Lock || !Disk.Load(Folder) || Disk.Revision!=Revision || Disk.Checksum!=Checksum) return false;
+    FAquilaCargo Next=*this;
+    ++Next.Revision;
+    TArray<uint8> Bytes;
+    FMemoryWriter Writer(Bytes,true);
+    if (!Serialize(Writer,Next)) return false;
+    Next.Checksum=FCrc::MemCrc32(Bytes.GetData(),Bytes.Num());
+    Writer << Next.Checksum;
+    const FString Final=AquilaCargo::Slot(Folder,Next.Revision);
+    const FString Pending=Folder/TEXT("Cargo.pending");
+    TUniquePtr<IFileHandle> Out(Platform.OpenWrite(*Pending));
+    if (!Out || !Out->Write(Bytes.GetData(),Bytes.Num()) || !Out->Flush(true)) return false;
+    Out.Reset();
+    // Only replace the inactive slot. An interrupted write leaves the current
+    // version intact. Ignore the pending file until a complete transaction commits.
+    FAquilaCargo Verified;
+    if (!ReadSlot(Pending,Verified) || Verified.Checksum!=Next.Checksum ||
+        !IFileManager::Get().Move(*Final,*Pending,true,false,false,true)) return false;
+    Revision=Next.Revision;
+    Checksum=Next.Checksum;
+    return true;
+}
+
+bool FAquilaCargo::Commit(FAquilaCargo& Next)
+{
+    if (!Next.Save()) return false;
+    *this=MoveTemp(Next);
+    return true;
+}
+
+int32 FAquilaCargo::NextSite(const TArray<FAquilaBattleRecord>& History) const
+{
+    // List returns newest first. One battle can leave either or both ships.
+    return History.IndexOfByPredicate([this](const FAquilaBattleRecord& Fight)
+    {
+        return Fight.Lost>0 && Fight.Lost<=3 && Fight.Id.IsValid() && !Recovered.Contains(Fight.Id);
+    });
+}
+
+bool FAquilaCargo::ClaimSite(FGuid WreckId)
+{
+    if (!WreckId.IsValid() || Recovered.Contains(WreckId)) return false;
+    FAquilaCargo Next=*this;
+    Next.Recovered.Add(WreckId);
+    return Commit(Next);
+}
+
+bool FAquilaCargo::Deposit(const int32 (&Delivered)[Tiers])
+{
+    // Only a docked shuttle can credit crates. Leave the Treasure Room's own
+    // trip, reserved capacity, reveal and next random roll intact.
+    FAquilaCargo Next=*this;
+    bool Any=false;
+    for (int32 T=0; T<Tiers; ++T)
+    {
+        if (Delivered[T]<0 || Boxes[T]<0 || Delivered[T]>MAX_int32-Boxes[T]) return false;
+        Next.Boxes[T]+=Delivered[T];
+        if (Delivered[T]>0) Any=true;
+    }
+    return Any && Commit(Next);
+}
+
+bool FAquilaCargo::Dispatch(int32 Source,FGuid Wreck)
+{
+    if (Job!=INDEX_NONE || Source<0 || Source>2 || (Source==1 && !bSuit) ||
+        (Source==2 && (!Wreck.IsValid() || Recovered.Contains(Wreck)))) return false;
+    FAquilaCargo Next=*this;
+    Next.Job=Source;
+    Next.Remaining=Next.Duration=AquilaCargo::Times[Source];
+    if (Source==2)
+    {
+        Next.Recovered.Add(Wreck);
+        Next.Delivery=5;
+    }
+    else
+    {
+        FRandomStream Stream(Seed);
+        const int32 Roll=Stream.RandRange(0,99);
+        Next.Delivery=Source==0 ? (Roll<75 ? 0 : 1) : (Roll<60 ? 2 : Roll<90 ? 3 : 4);
+        Next.Seed=Stream.GetCurrentSeed();
+    }
+    return Commit(Next);
+}
+
+bool FAquilaCargo::Advance(double Seconds)
+{
+    if (Job==INDEX_NONE) return true;
+    if (!FMath::IsFinite(Seconds) || Seconds<0. || !Valid()) return false;
+    if (Seconds<Remaining) { Remaining-=Seconds; return true; }
+    FAquilaCargo Next=*this;
+    for (int32 T=Job==2 ? 0 : Delivery; T<=Delivery; ++T) ++Next.Boxes[T];
+    Next.Job=Next.Delivery=INDEX_NONE;
+    Next.Remaining=Next.Duration=0.;
+    return Commit(Next);
+}
+
+bool FAquilaCargo::Open(int32 Tier)
+{
+    if (Tier<0 || Tier>=Tiers || Boxes[Tier]<=0) return false;
+    FAquilaCargo Next=*this;
+    FRandomStream Stream(Seed);
+    --Next.Boxes[Tier];
+    Next.LastTier=Tier;
+    int32 Capacity=MAX_int32-Total();
+    for (int32 T=0; T<Tiers; ++T)
+    {
+        Next.LastType[T]=INDEX_NONE;
+        Next.LastAmount[T]=0;
+        if (T>Tier) continue;
+        const int32 Type=Stream.RandRange(0,Types-1);
+        const int32 Amount=Tier ? Stream.RandRange(AquilaCargo::Minimum(T),AquilaCargo::Minimum(T)+4) : 10;
+        if (Amount>Capacity) return false;
+        Capacity-=Amount;
+        Next.LastType[T]=Type;
+        Next.LastAmount[T]=Amount;
+        Next.Stock[T][Type]+=Amount;
+    }
+    Next.Seed=Stream.GetCurrentSeed();
+    return Commit(Next);
+}
+
+bool FAquilaCargo::FitSuit()
+{
+    if (bSuit || Total()<AquilaCargo::SuitCost) return false;
+    FAquilaCargo Next=*this;
+    int32 Cost=AquilaCargo::SuitCost;
+    for (auto& Row : Next.Stock) for (int32& N : Row)
+    {
+        const int32 Spend=FMath::Min(N,Cost);
+        N-=Spend;
+        Cost-=Spend;
+    }
+    Next.bSuit=true;
+    return Commit(Next);
+}

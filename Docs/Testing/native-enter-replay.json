@@ -1,0 +1,172 @@
+{
+  "round": 59,
+  "utc": "2026-12-17T09:29:47.880401+00:00",
+  "engine": "Epic Launcher 5.9.0 CL 61469031",
+  "authority": "Standing local test approval. Isolated Windows profiles. Kept all builds and captures local. No input injection.",
+  "package": {
+    "launcher": {
+      "file": ".runtime/arena59/buildA/Windows/Aquila.exe",
+      "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+    },
+    "binary": {
+      "file": ".runtime/arena59/buildA/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "sha256": "28eebec688e838d259e67d9598477050e77c4143425f9b5de1aa1d224bcb4ca1"
+    },
+    "source": {
+      "file": ".runtime/arena59/srcA.json",
+      "sha256": "ed9488a5c6966067d5f12fb127cb418eac935b4eb785e3b33c1561ba9c848b05"
+    },
+    "art": {
+      "file": ".runtime/fighters40/art.json",
+      "sha256": "09006565ff03eba80995821215cdd4fb80741e9266e7b6cc2eee3c1b10db0c08"
+    },
+    "log": {
+      "file": ".runtime/arena59/packageA.log",
+      "sha256": "e32f6be8aba1fada829c2cf32486648c3ef721562a35ab813551d2d11d02600e"
+    }
+  },
+  "runs": [
+    {
+      "folder": ".runtime/fighter-arena/20261217T092659.530626Z",
+      "logSHA256": "62ed9fb75f73ea1b1d990e4053fb253a5e2bba5ad732f0a7deb195bdceb21157",
+      "frames": 12,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "tests": [
+        "Aquila.Windows.MemoryRoom"
+      ],
+      "replayChecks": [
+        [
+          "7102",
+          "97499651"
+        ],
+        [
+          "19354",
+          "a6bd2561"
+        ]
+      ],
+      "packs": [
+        {
+          "file": ".runtime/fighter-arena/20261217T092659.530626Z/ShipHistory/Battles-2A.aqpack",
+          "sha256": "5e28fb5db39f87935d13de1a058e6f6b83530d840ef0019791ac5f3a0ea5232f"
+        },
+        {
+          "file": ".runtime/fighter-arena/20261217T092659.530626Z/ShipHistory/Battles-6B.aqpack",
+          "sha256": "484fac28afd79cc13d5e643685a218eb12c53c6aff085ab1ab52038851cad992"
+        }
+      ],
+      "roundTrips": [
+        "fighter | 4AFB1C6B47F0BDDA4CADCDB7F1B33DB7 | returned at 6.367 | selection and possession preserved",
+        "carrier | A52E882A42574A213157FBA64E1E0FFD | returned at 5.233 | selection and possession preserved"
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T092756.489452Z",
+      "logSHA256": "38c218f682f5ee4c474c8093f406fc2a0f2c47b10fda6ed0c25bf4c408c5415d",
+      "frames": 6,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "tests": [
+        "Aquila.Windows.MovieNight"
+      ],
+      "replayChecks": [
+        [
+          "19374",
+          "ad939e29"
+        ],
+        [
+          "19360",
+          "c8a37807"
+        ],
+        [
+          "5404",
+          "f53fb4f8"
+        ]
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261217T092857.724641Z",
+      "logSHA256": "f534c2a064d7907ce000fb891935430d79244dddeba51ac94a8515061a560dcc",
+      "frames": 3,
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "tests": [
+        "Aquila.Windows.MovieNight"
+      ],
+      "replayChecks": [
+        [
+          "19374",
+          "ad939e29"
+        ],
+        [
+          "19360",
+          "c8a37807"
+        ],
+        [
+          "5404",
+          "f53fb4f8"
+        ]
+      ]
+    }
+  ],
+  "earlier": [],
+  "media": {
+    "angle": {
+      "file": ".runtime/fighter-arena/20261217T092659.530626Z/frames/angle.png",
+      "sha256": "eff933c13d3c02df3fc2b6f2fd833529fae9f7b131f39c8d9cdd48e018404982"
+    },
+    "arrival": {
+      "file": ".runtime/fighter-arena/20261217T092659.530626Z/frames/arrival.png",
+      "sha256": "4f9e0fe5a1f325e6f0bc62587aac2a32bc6a739748164ee6bd8bd3fd5eb2b295"
+    },
+    "desk": {
+      "file": ".runtime/fighter-arena/20261217T092659.530626Z/frames/desk.png",
+      "sha256": "e366ea48e1ce343e07101041cb2368f821c233d38ee1fa0ca9770bc0514aaf07"
+    },
+    "fighter": {
+      "file": ".runtime/fighter-arena/20261217T092659.530626Z/frames/fighter.png",
+      "sha256": "10744ccd8da25adc834f73e41a04868a8457b1f62fa10443a5e0eaca319fd2c3"
+    },
+    "final": {
+      "file": ".runtime/fighter-arena/20261217T092659.530626Z/frames/final.png",
+      "sha256": "2cd3410f0d4154d00d3336ea174abadcb2a6dfc4d39c1149b9a8ee0ecb107c8a"
+    },
+    "first": {
+      "file": ".runtime/fighter-arena/20261217T092659.530626Z/frames/first.png",
+      "sha256": "052b9db2122277ab1764b1fa724b7b2eb49848e717ca8dc71102fe3ed23c321c"
+    },
+    "inside-carrier": {
+      "file": ".runtime/fighter-arena/20261217T092659.530626Z/frames/inside-carrier.png",
+      "sha256": "d45d99af0750f33446811614b2044bfbabf99730c4039e01e944f13fab72ff15"
+    },
+    "inside-fighter": {
+      "file": ".runtime/fighter-arena/20261217T092659.530626Z/frames/inside-fighter.png",
+      "sha256": "96bc04de365c39cb7e802eb6830407cabcb87e74f3314bf3eb2589e92e0c63a4"
+    },
+    "log": {
+      "file": ".runtime/fighter-arena/20261217T092659.530626Z/frames/log.png",
+      "sha256": "8f75d3cf872f35b96dfe6f40b14ff4bbc9bd2387dd1365a7f1204afc457d3066"
+    },
+    "passage": {
+      "file": ".runtime/fighter-arena/20261217T092659.530626Z/frames/passage.png",
+      "sha256": "d68370618ae1296b7d4637e97623612868cdd323d3133120fe1c07866fc1efb3"
+    },
+    "returned": {
+      "file": ".runtime/fighter-arena/20261217T092659.530626Z/frames/returned.png",
+      "sha256": "c5d21fef3d1b3fa4adb9943ff5bc5d2fafea9a40de55c4cf02288497551b1ab1"
+    },
+    "theater": {
+      "file": ".runtime/fighter-arena/20261217T092659.530626Z/frames/theater.png",
+      "sha256": "db6586a4d11320635446732f26e5c2997fce0e7be4870d2c5d4f08074ffeeb17"
+    }
+  },
+  "checks": "Pressed the deck control using a ray against the visible key face. Checked spectator and walker possession, clock, pause, rate, selection, room position and original outcomes. Direct game actions for the pilot and tracked carrier views. Movie Night and Ship History checked again after restart.",
+  "limits": "No manual keyboard or mouse test, performance study or Android run. Spectator only. Alternate outcomes deferred.",
+  "protection": "Verified both original simulator wins and both real journals before and after launch. No campaign writes. No archive format change. Earlier 159 changes and index intact."
+}

@@ -1,0 +1,254 @@
+{
+  "round": 50,
+  "utc": "2026-12-14T10:16:27.657019+00:00",
+  "authority": "Jake accepted all six recommendations after round 49 and explicitly approved isolated Windows tests and local recording.",
+  "engine": "Epic Launcher 5.9.0 CL 61469031",
+  "package": {
+    "launcher": {
+      "file": ".runtime/arena50/buildD/Windows/Aquila.exe",
+      "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+    },
+    "binary": {
+      "file": ".runtime/arena50/buildD/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "sha256": "3d3d46902ca68ff64feb83a5b55a9392fcf018f0a0c1442790a52fd2028e2785"
+    },
+    "source": {
+      "file": ".runtime/arena50/srcD.json",
+      "sha256": "13c6b96b7c8b7d2664ffe572222193d0922abbc364e6e973b69c9f6672091e7c"
+    },
+    "artInputs": 1560,
+    "art": {
+      "file": ".runtime/fighters40/art.json",
+      "sha256": "09006565ff03eba80995821215cdd4fb80741e9266e7b6cc2eee3c1b10db0c08"
+    },
+    "log": {
+      "file": ".runtime/arena50/packageD.log",
+      "sha256": "2474e7788f9ec5e8e79841c625781e23a6b9ce07c06e9cb435a2091ca15c9d12"
+    },
+    "startup": "Aquila Fighter Arena – Momentum. Separate Windows Start shortcut, target and arguments checked."
+  },
+  "runs": {
+    "simulation": {
+      "folder": ".runtime/fighter-arena/20261214T101505.404753Z",
+      "logSHA256": "5cda39f31b7de80ffd9a8be8a679f4b17f77f59178f92ff840cd8c1fe55fe1cd",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "tests": [
+        "Aquila.Combat.FighterArena"
+      ],
+      "events": [
+        "Arena | swap 0 | scale 10.627 | Delta wins | 59.100 s | passes 9 | nearest 58.8 | radius 436.7",
+        "Motion | peak 193.60 | push 85.00 | span 738.7 | heights -639.3 549.5 | coast and turn 13.16",
+        "Pilot | Delta | guns 50/60 | echoes 3/3 | shield 7.15 | hull 8.23",
+        "Pilot | Glacier | guns 48/56 | echoes 3/3 | shield 0.00 | hull 0.00",
+        "Arena | swap 1 | scale 10.627 | Glacier wins | 59.100 s | passes 9 | nearest 58.8 | radius 436.7",
+        "Motion | peak 193.60 | push 85.00 | span 738.7 | heights -549.5 639.3 | coast and turn 13.16",
+        "Pilot | Delta | guns 48/56 | echoes 3/3 | shield 0.00 | hull 0.00",
+        "Pilot | Glacier | guns 51/60 | echoes 3/3 | shield 7.15 | hull 8.21",
+        "Equipment 0 | swap 0 | Glacier wins | 58.942 s",
+        "Contacts | side 0 | shield 32 | armor 19 | hull 36 | scars 9",
+        "Equipment side 0 | nose 49/60 | pulse 34/37 | missiles 3/3 | mounts 22 15 0 | 0.0 0.0 0.0",
+        "Disabled | side 0 | slot 0 | 36.442 s | last 35.433 s",
+        "Disabled | side 0 | slot 1 | 23.392 s | last 21.433 s",
+        "Contacts | side 1 | shield 53 | armor 20 | hull 17 | scars 7",
+        "Equipment side 1 | nose 47/56 | pulse 31/33 | missiles 3/3 | mounts 15 18 0 | 4.5 0.0 6.5",
+        "Disabled | side 1 | slot 0 | 25.033 s | last 24.083 s",
+        "Equipment 1 | swap 0 | Draw · Time up | 90.492 s",
+        "Equipment side 0 | nose 77/93 | pulse 66/72 | missiles 4/4 | mounts 36 36 3 | 2.0 0.0 24.4",
+        "Equipment side 1 | nose 72/84 | pulse 29/32 | missiles 4/4 | mounts 21 11 2 | 0.0 0.0 6.9",
+        "Disabled | side 1 | slot 0 | 33.842 s | last 32.792 s",
+        "Disabled | side 1 | slot 1 | 35.525 s | last 35.142 s",
+        "Disabled | side 1 | slot 2 | 52.592 s | last 23.050 s",
+        "Equipment 2 | swap 0 | Delta wins | 65.375 s",
+        "Equipment side 0 | nose 55/66 | pulse 60/61 | missiles 4/4 | mounts 0 36 25 | 0.3 1.0 30.0",
+        "Equipment side 1 | nose 52/61 | pulse 18/21 | missiles 4/4 | mounts 21 1 1 | 0.0 0.0 0.0",
+        "Disabled | side 1 | slot 0 | 33.192 s | last 32.792 s",
+        "Disabled | side 1 | slot 1 | 35.792 s | last 22.083 s",
+        "Disabled | side 1 | slot 2 | 43.708 s | last 5.000 s",
+        "Equipment 0 | swap 1 | Delta wins | 44.967 s",
+        "Contacts | side 0 | shield 30 | armor 18 | hull 21 | scars 8",
+        "Equipment side 0 | nose 34/42 | pulse 52/57 | missiles 3/3 | mounts 24 33 0 | 0.0 0.0 4.1",
+        "Contacts | side 1 | shield 34 | armor 21 | hull 39 | scars 9",
+        "Equipment side 1 | nose 38/45 | pulse 23/24 | missiles 3/3 | mounts 15 9 0 | 0.0 0.0 0.0",
+        "Disabled | side 1 | slot 0 | 21.525 s | last 21.433 s",
+        "Disabled | side 1 | slot 1 | 41.917 s | last 41.583 s",
+        "Equipment 1 | swap 1 | Draw · Time up | 90.492 s",
+        "Equipment side 0 | nose 72/84 | pulse 67/72 | missiles 4/4 | mounts 36 36 2 | 2.2 0.0 16.0",
+        "Equipment side 1 | nose 79/93 | pulse 32/35 | missiles 4/4 | mounts 26 9 2 | 0.8 0.0 7.7",
+        "Disabled | side 1 | slot 0 | 39.758 s | last 39.725 s",
+        "Disabled | side 1 | slot 1 | 41.917 s | last 41.583 s",
+        "Disabled | side 1 | slot 2 | 43.167 s | last 22.225 s",
+        "Equipment 2 | swap 1 | Delta wins | 71.292 s",
+        "Equipment side 0 | nose 55/66 | pulse 63/64 | missiles 4/4 | mounts 0 36 28 | 0.0 0.0 25.9",
+        "Equipment side 1 | nose 61/72 | pulse 21/23 | missiles 4/4 | mounts 23 0 2 | 0.0 0.0 0.0",
+        "Disabled | side 1 | slot 0 | 33.692 s | last 33.633 s",
+        "Disabled | side 1 | slot 1 | 48.550 s | last -100.000 s",
+        "Disabled | side 1 | slot 2 | 49.783 s | last 22.225 s"
+      ]
+    },
+    "FighterArena": {
+      "folder": ".runtime/fighter-arena/20261214T101522.148483Z",
+      "logSHA256": "a36dfd07cf4d64094226dcbe29010f8e397288cff1d5fad0cfc34a9427abd01f",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "tests": [
+        "Aquila.Windows.FighterArena"
+      ],
+      "events": [
+        "Scars | side 0 | count 5 | 28.400 s | first 23.392 s",
+        "Arena finished | Glacier wins | 58.942 s | checks 1814"
+      ]
+    },
+    "escorts": {
+      "folder": ".runtime/fighter-arena/20261214T101533.607054Z",
+      "logSHA256": "046a5d683ca0fbfd01ef6a6ad101f8b28d232fff63a07a3aa1e8e38221e702a1",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "tests": [
+        "Aquila.Combat.CarrierStores",
+        "Aquila.Combat.FighterRoutes",
+        "Aquila.Combat.FighterSwarm",
+        "Aquila.Combat.FighterWings"
+      ],
+      "events": [
+        "Carrier stores | kit 1 | Delta | sorties 4 | dockings 2 | seekers 9 | hull or shield hits 5 | decoys 2 | diverted 2 | plates 2",
+        "Carrier stores | kit 1 | Glacier | sorties 4 | dockings 2 | seekers 9 | hull or shield hits 6 | decoys 2 | diverted 3 | plates 2",
+        "Carrier stores | kit 0 | Delta | sorties 0 | dockings 0 | seekers 0 | hull or shield hits 0 | decoys 0 | diverted 0 | plates 0",
+        "Carrier stores | kit 0 | Glacier | sorties 0 | dockings 0 | seekers 0 | hull or shield hits 0 | decoys 0 | diverted 0 | plates 0",
+        "Fighter route | Delta | first magazine 120 | landing queue 11.93 s | longest stop 0.00 s | gate radius 213.6 m | wreck radius 526.2 m",
+        "Fighter route | Glacier | first magazine 120 | landing queue 11.93 s | longest stop 0.00 s | gate radius 213.6 m | wreck radius 394.8 m",
+        "Swarm | Delta 1 | gun shots 120 | enemy quarters 15 | first pass 28.5 | last pass 99.2 | nose 1.73 deg/frame | course 2.20 deg/frame | hull crossings 0",
+        "Swarm | Delta 2 | gun shots 120 | enemy quarters 15 | first pass 31.2 | last pass 99.0 | nose 1.73 deg/frame | course 2.20 deg/frame | hull crossings 0",
+        "Swarm | Delta | gun hits on carrier 237 | on fighters 1",
+        "Swarm | Glacier 1 | gun shots 120 | enemy quarters 15 | first pass 27.4 | last pass 98.0 | nose 1.73 deg/frame | course 2.20 deg/frame | hull crossings 0",
+        "Swarm | Glacier 2 | gun shots 120 | enemy quarters 15 | first pass 32.8 | last pass 101.8 | nose 1.73 deg/frame | course 2.20 deg/frame | hull crossings 0",
+        "Swarm | Glacier | gun hits on carrier 240 | on fighters 0",
+        "Swarm | full wing 0 | fighter gun hits on opposing fighters 54",
+        "Swarm | full wing 1 | fighter gun hits on opposing fighters 68"
+      ]
+    },
+    "Menu": {
+      "folder": ".runtime/fighter-arena/20261214T101549.960776Z",
+      "logSHA256": "bbee5e6ed57bd0e12271d44668443b554dae6e8f33be3cc7dd8a56989626f074",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "tests": [
+        "Aquila.Windows.FighterArena"
+      ],
+      "events": [
+        "Scars | side 0 | count 5 | 28.400 s | first 23.392 s",
+        "Arena finished | Glacier wins | 58.942 s | checks 1816"
+      ]
+    },
+    "Simulator": {
+      "folder": ".runtime/fighter-arena/20261214T101603.139196Z",
+      "logSHA256": "78f35e23b4f2ac8eb4db238b391c210c3f135feb97a80dba3334f96228287ca4",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "tests": [
+        "Aquila.Windows.FighterArena"
+      ],
+      "events": [
+        "Scars | side 0 | count 5 | 28.400 s | first 23.392 s",
+        "Arena finished | Glacier wins | 58.942 s | checks 1816"
+      ]
+    }
+  },
+  "media": {
+    "exchange": {
+      "file": ".runtime/fighter-arena/20261214T101522.148483Z/frames/exchange.png",
+      "sha256": "78b758603e45b50e1c9a1dd8ad3e73fee63b7265407ef31c900b5db46bab4bf5"
+    },
+    "pass": {
+      "file": ".runtime/fighter-arena/20261214T101522.148483Z/frames/pass.png",
+      "sha256": "63137d7bf9bf40af96756c719143ee60f3ae7e14bf46767964ff1f354b97ea74"
+    },
+    "turrets": {
+      "file": ".runtime/fighter-arena/20261214T101522.148483Z/frames/turrets.png",
+      "sha256": "617575094a7f4630cd5e94934e631f5b14ed381efe8a8890facb116ad74ed403"
+    },
+    "shield": {
+      "file": ".runtime/fighter-arena/20261214T101522.148483Z/frames/shield.png",
+      "sha256": "ced68278e44cb81612ecd3da8c875cbc089f96c06425f5211cefaaf7b8117cc0"
+    },
+    "offline": {
+      "file": ".runtime/fighter-arena/20261214T101522.148483Z/frames/offline.png",
+      "sha256": "5d22a06a4a07dbfef7c3a1e6d8f612540c1f661f172215e1a25b172b984e02b5"
+    },
+    "breakup": {
+      "file": ".runtime/fighter-arena/20261214T101522.148483Z/frames/breakup.png",
+      "sha256": "53dcd7ad4cd5955b88ab912d90648d391002c3f49e6499fd864c3316abf1a0e8"
+    },
+    "wings": {
+      "file": ".runtime/fighter-arena/20261214T101522.148483Z/frames/wings.png",
+      "sha256": "830bcef64718b5ce191c196509e62530299598c0af3bc57b6553af7535605ded"
+    },
+    "contact": {
+      "file": ".runtime/fighter-arena/20261214T101522.148483Z/frames/contact.png",
+      "sha256": "0147a558ea1b07d4ceaf5dbd954cd17a1f80ac9105af5ba49a5343511ff33190"
+    },
+    "result": {
+      "file": ".runtime/fighter-arena/20261214T101522.148483Z/frames/result.png",
+      "sha256": "c30139449e26faf4433a9ba947bff9502fdd8f22e12d2fc2b982c6a62db00457"
+    },
+    "vertical": {
+      "file": ".runtime/fighter-arena/20261214T101522.148483Z/frames/vertical.png",
+      "sha256": "8911601d1e6b220888ceb0b7eec7eeea9be23fef4dbd05f1e5ad033f621a3142"
+    },
+    "scar": {
+      "file": ".runtime/fighter-arena/20261214T101522.148483Z/frames/scar.png",
+      "sha256": "c3dd7cac49c57ab5ab509bf453d176140b980c1699a80f644ee71a36de762e86"
+    }
+  },
+  "preservation": "Both campaign journals compared with the baseline before and after each run, both saved victories checked. The earlier arena, 159 prior file changes and shared index remain intact.",
+  "limits": "Equipment in the standalone arena only. No injected input. Manual controls, balance, performance and Android untested. No campaign upgrades or persistence. No publication.",
+  "standardSeconds": 58.942,
+  "iterations": [
+    "First package passed the movement and combat tests. Added the follow camera update, score breakdowns, longer shield waves, visible scars and rendered checks in the next package.",
+    "The second package stopped at startup with a bounds assertion. Its Windows gallery object predated the current class layout. The isolated copy had preserved an edit timestamp from the preceding compile. Both journals, both original wins and the isolated save paths were checked.",
+    "Refreshed all changed source timestamps in the isolated build tree and switched the scratch helper to copy contents without preserving stale timestamps. The source hashes of the second and third packages match. Both editor and game versions of the gallery object were rebuilt.",
+    "The third package passed simulation. The rendered test expected full shield charges after a second. The fighters had already scored seven hits by 1.1 seconds. The earlier check now verifies full charges at 0.35 seconds.",
+    "The first scorch was difficult to read underneath a wing. Gave the mark irregular branching seams, oriented its normal outward and checked the top view after several breaches."
+  ],
+  "offlineTools": "47 checks passed in the project tools environment.",
+  "earlierChecks": [
+    {
+      "folder": ".runtime/fighter-arena/20261214T100712.598345Z",
+      "result": "ok",
+      "log": "2643570fb3fd3af4c18089b6e00f4e9f6a0aa8a74a466ea6eb35589a3797dfa8",
+      "frames": 0,
+      "journalsMatch": true
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261214T100925.061933Z",
+      "result": "fatal",
+      "log": "98e25f1a51308bb790a1347a98b128f9acffc85baf2bf801eca8184ee014ed7a",
+      "frames": 0,
+      "journalsMatch": true
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261214T101206.303845Z",
+      "result": "ok",
+      "log": "c2a5483ecf7d7d5934c420a18a29851f13e0e665b39c1228ac1b144a1dd9dc21",
+      "frames": 0,
+      "journalsMatch": true
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261214T101236.238208Z",
+      "result": "exit_request",
+      "log": "855dd3e9e105acca4398e18e4a3f5e56df54842e3722aed9f4a48597965beab4",
+      "frames": 16,
+      "journalsMatch": true
+    }
+  ]
+}

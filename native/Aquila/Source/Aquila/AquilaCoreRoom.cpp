@@ -20,14 +20,17 @@ FTransform AAquilaBoardingBay::CoreArrival() const
 void AAquilaBoardingBay::BuildAICore()
 {
     const auto Flat=FRotator::ZeroRotator;
-    auto* Room=BridgeFrame(RootComponent,CoreCenter(bDeltaTree));
+    auto* Room=BridgeFrame(RootComponent,bMemoryDeck ? FVector(-17.8,0.,0.) : CoreCenter(bDeltaTree));
+    if (bMemoryDeck) Room->SetRelativeRotation(FRotator(0,180,0));
     const auto Metal=bDeltaTree ? Bronze : Trim, Pulse=bDeltaTree ? Amber : Ice;
     const FColor Ink=bDeltaTree ? FColor(255,211,149) : FColor(177,228,255);
     Part({0,0,-.15},{18.,15.,.3},Deck,true,Flat,BoxShape,Room);
     Part({0,0,5.05},{18.,15.,.3},Graphite,true,Flat,BoxShape,Room);
     for (double End : {-1.,1.})
     {
-        Part({8.9*End,0,2.5},{.24,15.,5.},Spine,true,Flat,BoxShape,Room);
+        // The archive deck shares its aft doorway with the existing core.
+        if (!bMemoryDeck || End>0.)
+            Part({8.9*End,0,2.5},{.24,15.,5.},Spine,true,Flat,BoxShape,Room);
         Part({0,7.4*End,2.5},{18.,.24,5.},Spine,true,Flat,BoxShape,Room);
         Part({0,7.21*End,1.05},{17.8,.14,.17},Metal,false,Flat,BoxShape,Room);
         for (double X : {-6.8,-3.4,0.,3.4,6.8})
@@ -86,11 +89,15 @@ void AAquilaBoardingBay::BuildAICore()
             Part(Desk+FVector(0,0,1.51),{.26,.68,.17},Star,false,Flat,OvalShape,Room);
         }
         Sign(Side<0 ? TEXT("LOGIC RACK") : TEXT("WEAPONS TABLE"),Desk+FVector(-.77,0,2.08),.27,Ink,180,Room);
-        Sign(Side<0 ? TEXT("3 INSTALLED   /   1 OPEN") : TEXT("F   OPEN FITTINGS"),Desk+FVector(-.77,0,1.77),.15,Ink,180,Room);
+        Sign(Side<0 ? TEXT("3 INSTALLED   /   1 OPEN") : bMemoryDeck ? TEXT("STANDBY") : TEXT("F   OPEN FITTINGS"),Desk+FVector(-.77,0,1.77),.15,Ink,180,Room);
         Lamp(Desk+FVector(-1,0,3.9),Ink,850,9.,Room);
     }
-    Part({-8.71,0,1.65},{.1,2.3,3.27},Metal,false,Flat,BoxShape,Room);
-    Sign(TEXT("K   COMMAND DECK"),{-8.60,0,2.1},.21,Ink,0,Room);
+    if (bMemoryDeck) Sign(TEXT("MEMORY ROOM"),{-8.65,0,4.06},.34,Ink,0,Room);
+    else
+    {
+        Part({-8.71,0,1.65},{.1,2.3,3.27},Metal,false,Flat,BoxShape,Room);
+        Sign(TEXT("K   COMMAND DECK"),{-8.60,0,2.1},.21,Ink,0,Room);
+    }
     Lamp({-4.6,0,4.2},FColor(211,222,226),1500,15.,Room);
 }
 

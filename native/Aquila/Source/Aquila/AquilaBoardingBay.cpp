@@ -58,6 +58,13 @@ void AAquilaBoardingBay::BeginPlay()
         if (I >= Amber && I < FlightDeck) M->SetScalarParameterValue(TEXT("Glow"), I == Window ? .65f : 2.f);
         Materials.Add(M);
     }
+    if (bTreasureDeck) return;
+    if (bMemoryDeck)
+    {
+        BuildMemoryChamber();
+        BuildAICore();
+        return;
+    }
     if (bDuelDeck)
     {
         if (bDeltaTree) CommandRoom();

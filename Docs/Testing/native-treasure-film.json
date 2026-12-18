@@ -1,0 +1,214 @@
+{
+  "round": 61,
+  "utc": "2026-12-18T04:41:04.446373+00:00",
+  "engine": "Epic Launcher 5.9.0 CL 61469031",
+  "clip": {
+    "file": ".runtime/fighter-arena/20261218T043427.932572Z/Aquila-Treasure-Room.mp4",
+    "sha256": "36ed4827ec7a2103b227ef05b24d5cd9fe54282ce01073320fb08203c6e5cd41",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "70.500000",
+      "nb_read_frames": "2115",
+      "bytes": 63666249,
+      "rewards": [
+        [
+          "310",
+          "GRAY",
+          "10",
+          "10"
+        ],
+        [
+          "770",
+          "BLUE",
+          "40",
+          "45"
+        ],
+        [
+          "1430",
+          "YELLOW",
+          "125",
+          "170"
+        ],
+        [
+          "1695",
+          "ORANGE",
+          "91",
+          "261"
+        ]
+      ]
+    },
+    "poster": {
+      "file": ".runtime/fighter-arena/20261218T043427.932572Z/frames/Hold1394.png",
+      "sha256": "9ec10419fd4c2c603044101bd2cabc39c928083e0933bf2e941799fd204323a9"
+    }
+  },
+  "package": {
+    "launcher": {
+      "file": ".runtime/arena61/buildA/Windows/Aquila.exe",
+      "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+    },
+    "binary": {
+      "file": ".runtime/arena61/buildA/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "sha256": "c3c4047525ee2d6eaf796061e931f03ee1d234bb2c5800835e6a69b918ecac72"
+    },
+    "source": {
+      "file": ".runtime/arena61/srcA.json",
+      "sha256": "5cc5d34de6b729924f20aa154a55d4ac30f4cbe2913504806a69c44e3e6dce23"
+    },
+    "art": {
+      "file": ".runtime/fighters40/art.json",
+      "sha256": "09006565ff03eba80995821215cdd4fb80741e9266e7b6cc2eee3c1b10db0c08"
+    },
+    "log": {
+      "file": ".runtime/arena61/packageA.log",
+      "sha256": "0fd03a80baa543109b3ca5bc03a64e20c168e1a371964e30c12f1675af9de925"
+    },
+    "guard": {
+      "file": "scripts/ship-art-review/fighter_arena.py",
+      "sha256": "d82dfd2cbf6ac2c8520c424640d84429eafae8c25a4d5cfdb6fde9dc4882686e"
+    }
+  },
+  "firstTake": {
+    "folder": ".runtime/fighter-arena/20261218T043006.044427Z",
+    "result": {
+      "file": ".runtime/fighter-arena/20261218T043006.044427Z/result.json",
+      "sha256": "b5685b05cd7129a5a1426255795502f9b681950c68c9e414d95c14a7954a0a22"
+    },
+    "frames": 1423,
+    "exit": 124,
+    "reason": "240 second exit timer reached during capture. Increased the limit for this film to 720 seconds and restarted in a fresh profile."
+  },
+  "folder": ".runtime/fighter-arena/20261218T043427.932572Z",
+  "test": "Aquila.Windows.TreasureRoom",
+  "frames": 2115,
+  "log": {
+    "file": ".runtime/fighter-arena/20261218T043427.932572Z/game.log",
+    "sha256": "95c02487d4580ca88c6e0114e3865fc08a9d301909703bd43695b665624ef02d"
+  },
+  "result": {
+    "file": ".runtime/fighter-arena/20261218T043427.932572Z/result.json",
+    "sha256": "745f1a788cf7c9dfb1e249e541e414ad39ee7a81d1a3c0405621e441fb43ac28"
+  },
+  "exit": 0,
+  "errors": 0,
+  "warnings": 3,
+  "proof": "Treasure Room | filmed 2115 frames | 261 units | shipment and stock verified",
+  "history": {
+    "file": ".runtime/fighter-arena/20261218T043427.932572Z/ShipHistory/Battles-12.aqpack",
+    "sha256": "12d437825416207e1ab05b93caf3c0e9fc460c8cb94785a299ed46f479830fac"
+  },
+  "yellowChange": {
+    "before": 9,
+    "after": 10,
+    "revisionsSHA256": [
+      "29c3dc46c3f5b6384956ed8346e8fce3681be57086dc36c01362bdbfde8eb970",
+      "f2b7b3ffd832a1dc50e81062ccd6fe7d65da9d256785e40215ac4bffc7c84281"
+    ],
+    "gain": 125,
+    "stacks": 6,
+    "consumed": 1
+  },
+  "cargo": [
+    {
+      "file": ".runtime/fighter-arena/20261218T043427.932572Z/Cargo/Cargo0.aqc",
+      "sha256": "f2b7b3ffd832a1dc50e81062ccd6fe7d65da9d256785e40215ac4bffc7c84281",
+      "revision": 10,
+      "opened": "yellow",
+      "stacks": [
+        {
+          "grade": "gray",
+          "resource": "silica",
+          "units": 7
+        },
+        {
+          "grade": "green",
+          "resource": "iron",
+          "units": 15
+        },
+        {
+          "grade": "blue",
+          "resource": "water",
+          "units": 19
+        },
+        {
+          "grade": "purple",
+          "resource": "iron",
+          "units": 22
+        },
+        {
+          "grade": "orange",
+          "resource": "nutrients",
+          "units": 28
+        },
+        {
+          "grade": "yellow",
+          "resource": "silica",
+          "units": 34
+        }
+      ],
+      "remaining": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "units": 170
+    },
+    {
+      "file": ".runtime/fighter-arena/20261218T043427.932572Z/Cargo/Cargo1.aqc",
+      "sha256": "59e727a1d5465470e1f671d5f3c5aaf58450a495b3cb479c9c68f6c76ef589fa",
+      "revision": 11,
+      "opened": "orange",
+      "stacks": [
+        {
+          "grade": "gray",
+          "resource": "titanium",
+          "units": 10
+        },
+        {
+          "grade": "green",
+          "resource": "silica",
+          "units": 13
+        },
+        {
+          "grade": "blue",
+          "resource": "titanium",
+          "units": 18
+        },
+        {
+          "grade": "purple",
+          "resource": "copper",
+          "units": 24
+        },
+        {
+          "grade": "orange",
+          "resource": "nutrients",
+          "units": 26
+        }
+      ],
+      "remaining": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "units": 261
+    }
+  ],
+  "captions": {
+    "file": ".runtime/fighter-arena/20261218T043427.932572Z/guide.ass",
+    "sha256": "d37bec5975135f6a30f4dae11ea2b0f34b69ac6a313feda790aae9a069faf9ad"
+  },
+  "checks": "Room controls via hit tests. Two planet trips, suit trade, one carrier wreck, six crates delivered. Four real openings. Reentered the room to verify cargo. Compared saved quantities for each material in revisions 9 and 10 before the next opening, then compared revisions 10 and 11.",
+  "edit": "Silent automated Windows footage. Review camera and captions. Vale at 3x, Rime at 4x, recovery at 5x during transit only. Six seconds of the carrier fight. Opening animations in real time.",
+  "limits": "One physical crate displayed at a time. Wall lists rewards. No manual controls, performance or Android test.",
+  "protection": "Local isolated launches. No injected input. Both real journals and both original victories matched before and after both runs. No campaign or Next Duel writes. Earlier 159 changes and shared index checked."
+}

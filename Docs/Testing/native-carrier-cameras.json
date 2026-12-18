@@ -1,0 +1,222 @@
+{
+  "round": 53,
+  "utc": "2026-12-14T11:32:52.730044+00:00",
+  "authority": "Jake requested similar spectator cameras and tracking on the large ships. He approved isolated Windows checks and a local sample.",
+  "engine": "Epic Launcher 5.9.0 CL 61469031",
+  "package": {
+    "launcher": {
+      "file": ".runtime/arena53/buildE/Windows/Aquila.exe",
+      "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+    },
+    "binary": {
+      "file": ".runtime/arena53/buildE/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "sha256": "8dd79bbe16cfdddef76eb79c2303805bb5d08ca0ce32526a145243dd2414c9db"
+    },
+    "source": {
+      "file": ".runtime/arena53/srcE.json",
+      "sha256": "b99b1490b5b590ab74b3a8b8a3369355c89004466aa0efeff852df8a68da6e32"
+    },
+    "artInputs": 1560,
+    "art": {
+      "file": ".runtime/fighters40/art.json",
+      "sha256": "09006565ff03eba80995821215cdd4fb80741e9266e7b6cc2eee3c1b10db0c08"
+    },
+    "log": {
+      "file": ".runtime/arena53/packageE.log",
+      "sha256": "ee853924822245d2790d0cb71239dfb35e9f4093dee82e062c4cda188aed7998"
+    },
+    "startup": "Aquila Combat Simulator – Cameras. Separate Windows Start shortcut, target and arguments checked."
+  },
+  "runs": {
+    "Simulator": {
+      "folder": ".runtime/fighter-arena/20261214T113111.167531Z",
+      "logSHA256": "cd898575de79942121eb940416be931352789e53ea2384785464e35bb46ca67f",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "frames": 8,
+      "tests": [
+        "Aquila.Windows.CarrierCameras"
+      ],
+      "events": [
+        "Carrier seats | side 0 | mounts 60 | first 47",
+        "Carrier seats | side 1 | mounts 60 | first 18",
+        "Carrier cameras | orbit 168 | turret 87 | fighters 92 | max error 0.0002 px"
+      ],
+      "mode": "Simulator"
+    },
+    "escorts": {
+      "folder": ".runtime/fighter-arena/20261214T113139.838416Z",
+      "logSHA256": "0384d84cbf7f327c81edd74f9c238276c6f42fd1af350f83487c10cf3baec8b6",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "frames": 0,
+      "tests": [
+        "Aquila.Combat.CarrierStores",
+        "Aquila.Combat.FighterRoutes",
+        "Aquila.Combat.FighterSwarm",
+        "Aquila.Combat.FighterWings"
+      ],
+      "events": [
+        "Carrier stores | kit 1 | Delta | sorties 4 | dockings 2 | seekers 9 | hull or shield hits 5 | decoys 2 | diverted 2 | plates 2",
+        "Carrier stores | kit 1 | Glacier | sorties 4 | dockings 2 | seekers 9 | hull or shield hits 6 | decoys 2 | diverted 3 | plates 2",
+        "Carrier stores | kit 0 | Delta | sorties 0 | dockings 0 | seekers 0 | hull or shield hits 0 | decoys 0 | diverted 0 | plates 0",
+        "Carrier stores | kit 0 | Glacier | sorties 0 | dockings 0 | seekers 0 | hull or shield hits 0 | decoys 0 | diverted 0 | plates 0",
+        "Fighter route | Delta | first magazine 120 | landing queue 11.93 s | longest stop 0.00 s | gate radius 213.6 m | wreck radius 526.2 m",
+        "Fighter route | Glacier | first magazine 120 | landing queue 11.93 s | longest stop 0.00 s | gate radius 213.6 m | wreck radius 394.8 m",
+        "Swarm | Delta 1 | gun shots 120 | enemy quarters 15 | first pass 28.5 | last pass 99.2 | nose 1.73 deg/frame | course 2.20 deg/frame | hull crossings 0",
+        "Swarm | Delta 2 | gun shots 120 | enemy quarters 15 | first pass 31.2 | last pass 99.0 | nose 1.73 deg/frame | course 2.20 deg/frame | hull crossings 0",
+        "Swarm | Delta | gun hits on carrier 237 | on fighters 1",
+        "Swarm | Glacier 1 | gun shots 120 | enemy quarters 15 | first pass 27.4 | last pass 98.0 | nose 1.73 deg/frame | course 2.20 deg/frame | hull crossings 0",
+        "Swarm | Glacier 2 | gun shots 120 | enemy quarters 15 | first pass 32.8 | last pass 101.8 | nose 1.73 deg/frame | course 2.20 deg/frame | hull crossings 0",
+        "Swarm | Glacier | gun hits on carrier 240 | on fighters 0",
+        "Swarm | full wing 0 | fighter gun hits on opposing fighters 54",
+        "Swarm | full wing 1 | fighter gun hits on opposing fighters 68"
+      ],
+      "mode": "Menu"
+    },
+    "Menu": {
+      "folder": ".runtime/fighter-arena/20261214T113156.674389Z",
+      "logSHA256": "38c04f95e8a2a2eacfc86b045f96a77d91ffd6a5b31db299c5e88ca34695639e",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "frames": 8,
+      "tests": [
+        "Aquila.Windows.CarrierCameras"
+      ],
+      "events": [
+        "Carrier seats | side 0 | mounts 60 | first 29",
+        "Carrier seats | side 1 | mounts 60 | first 18",
+        "Carrier cameras | orbit 168 | turret 86 | fighters 92 | max error 0.0002 px"
+      ],
+      "mode": "Menu"
+    },
+    "fighters": {
+      "folder": ".runtime/fighter-arena/20261214T113218.828918Z",
+      "logSHA256": "7669f550a14ebbb7fe1fd2e915596ccae3a24d4ad49724f991927bbef822454e",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 3,
+      "journalsMatch": true,
+      "frames": 28,
+      "tests": [
+        "Aquila.Windows.FighterArena"
+      ],
+      "events": [
+        "Arena finished | Glacier wins | 58.942 s | checks 1816",
+        "Tracking | orbit 249 | turret 95 | no contact 87 | max error 0.0002 px"
+      ],
+      "mode": "Simulator"
+    }
+  },
+  "media": {
+    "deltaBridge": {
+      "file": ".runtime/fighter-arena/20261214T113111.167531Z/frames/deltaBridge.png",
+      "sha256": "36cdfa193e8c100b5349d06038e12c87803dd7e69b63867d22f8161040af4daa"
+    },
+    "deltaFighter": {
+      "file": ".runtime/fighter-arena/20261214T113111.167531Z/frames/deltaFighter.png",
+      "sha256": "97e1962dbc9f0f4f7fd658eaf6691405786a375bcc0610cb0e3b4834491da496"
+    },
+    "deltaOrbit": {
+      "file": ".runtime/fighter-arena/20261214T113111.167531Z/frames/deltaOrbit.png",
+      "sha256": "d2fedce8bbb45d8c28167517f4591cad6f2b06e3dbab51f192fea33b2c26cb32"
+    },
+    "deltaTurret": {
+      "file": ".runtime/fighter-arena/20261214T113111.167531Z/frames/deltaTurret.png",
+      "sha256": "d65dde7f17b5d9ba8cb0db28b3b7f58ad537b4dde40177f6964b0c7f66c8c950"
+    },
+    "glacierBridge": {
+      "file": ".runtime/fighter-arena/20261214T113111.167531Z/frames/glacierBridge.png",
+      "sha256": "e0f6cfcba5488690b83ca1c98473a3a1415be540eb935bdf6bfaf35541669817"
+    },
+    "glacierFighter": {
+      "file": ".runtime/fighter-arena/20261214T113111.167531Z/frames/glacierFighter.png",
+      "sha256": "7f4d2d037a4d2e56ce19df3d3c8ac499e293e7700a92fd51a1dcc4a38a4df5f1"
+    },
+    "glacierOrbit": {
+      "file": ".runtime/fighter-arena/20261214T113111.167531Z/frames/glacierOrbit.png",
+      "sha256": "804dc4c77f56545bc193700518ddbee94e390140628e7f5da779efa13ff2aadf"
+    },
+    "glacierTurret": {
+      "file": ".runtime/fighter-arena/20261214T113111.167531Z/frames/glacierTurret.png",
+      "sha256": "c7c6878788cfaced13fe3e49165fa0b019acebd3b08a14db34948a461161f20e"
+    }
+  },
+  "preservation": "Both campaign journals compared before and after each run. Both saved victories verified. All earlier packages, 159 prior file changes and shared index intact.",
+  "limits": "No injected input. Manual mouse, keys and clicks, performance and Android untested. No changes to combat, campaign or save formats. No publication.",
+  "viewChecks": [
+    "Both bridges entered and left while paused, returning to the same turret",
+    "Each carrier cycles forward across 60 fitted mounts with wrap and steps back. Rendered checks sample a selected mount per ship.",
+    "Independent projection of opponent and live escort compared to the marker",
+    "Third person zoom retains lock and dragging cancels it",
+    "Disabled and removed mount state simulated only after capturing live gameplay",
+    "Overview and replay clear tracking",
+    "Fighter arena regression and four escort checks"
+  ],
+  "offlineTools": "47 checks passed in the project tools environment.",
+  "iterations": [
+    "First build passed both carrier views, but the simulator panel covered the lower ship and the orbit cut off the stern.",
+    "Second build passed with a wider orbit and compact controls. The selected turret was near the edge of the frame on Glacier.",
+    "The closer camera exposed a blocked Delta view. The new test rejected 44 projections outside the turret framing margins. No saves changed.",
+    "Set the camera offset in the moving head's space. Clip close geometry behind the chosen mount. Test both the marker and the on-screen head against the player view.",
+    "The fourth build passed all four runs, but a fixed near plane clipped the back of the selected housing.",
+    "Use the real housing bounds along the current camera axis and check all eight corners. The separate pixel check rejected the black Delta view from the third build."
+  ],
+  "earlierChecks": [
+    {
+      "folder": ".runtime/fighter-arena/20261214T112036.168265Z",
+      "logSHA256": "af65e22b3d523f77efb92b5da64f5bf78a5e7fb26b171a97a08d6d6bbacbebf6",
+      "frames": 8,
+      "journalsMatch": true,
+      "exit": 0
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261214T112425.418032Z",
+      "logSHA256": "1d20f030f66fe4ffa0ec1d6239d3074c236686796b3700a8ffc0f6ae0d60c4d6",
+      "frames": 8,
+      "journalsMatch": true,
+      "exit": 0
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261214T112656.233994Z",
+      "logSHA256": "dfd7ce66c1304720bc0672b74d60bb1265336082de998bbe7eaf5f9757ae79f0",
+      "frames": 8,
+      "journalsMatch": true,
+      "exit": 255
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261214T112903.024421Z",
+      "logSHA256": "ce6105c441b576b6fd223321cb5853752521efb7e6b9de2e82e61e108932bf46",
+      "frames": 8,
+      "journalsMatch": true,
+      "exit": 0
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261214T112926.241463Z",
+      "logSHA256": "d0c8e3ef8d9b2eb84c985fad1ff427c98e0746d04fe04747a18294523b7f60e8",
+      "frames": 0,
+      "journalsMatch": true,
+      "exit": 0
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261214T112937.430668Z",
+      "logSHA256": "0011c23eb96265119e40d1a86488b3e095edfcd1230c50afb2f5171b7f9285dd",
+      "frames": 8,
+      "journalsMatch": true,
+      "exit": 0
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261214T112952.697302Z",
+      "logSHA256": "839a370e9586f4c36ebea5310361e45d54b54cba04bf5bc2851f9ff035b6c0c9",
+      "frames": 28,
+      "journalsMatch": true,
+      "exit": 0
+    }
+  ]
+}

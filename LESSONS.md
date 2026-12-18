@@ -1,5 +1,21 @@
 # Lessons
 
+## 2026-12-18 [M] A salvage claim and a delivery are different events
+
+The [orbit test](Docs/Testing/native-star-atlas.json) recovered five sealed crates. The next cargo revision spent the simulator battle ID without increasing any grade. Reserve a historical wreck once across both routes. Credit the load only after docking. Check both saved revisions so theft, retreat and replay cannot pay twice.
+
+## 2026-12-18 [M] Verify a spatial control from a second position
+
+A cursor hit at the opening viewpoint can also pass for a control that follows the camera. The [Star Atlas test](native/Aquila/Source/Aquila/AquilaAtlasTests.cpp) moved the eye, aimed at the previous world location and checked the same filter stayed there. Test parallax independently of the control action. In a walkable room, sweep the player capsule through the projection too. [Treasure Room checks](Docs/Testing/native-treasure-reveal.json).
+
+## 2026-12-17 [M] Test the battle clock separately from spectator playback
+
+Three [recorded fights](Docs/Testing/native-movie-night.json) replayed with different frame intervals and after restart. Compare simulation ticks, losses and outcome checksums. Keep cameras outside the battle data. Returning to the [Memory Room](Docs/Testing/native-enter-replay.json) must restore the viewer's position and playback controls without restarting the fight. These checks do not guarantee identical visual effects.
+
+## 2026-12-14 [M] A target marker can survive an empty camera view
+
+During the [carrier camera trials](Docs/Testing/native-carrier-cameras.json) a visible marker could cover a black frame. Exclude the interface when checking rendered ships. Inspect both ends of the hull and the firing line independently. Use the [fighter checks](Docs/Testing/native-fighter-tracking.json) to compare the selected mount's aim and its target after a camera change.
+
 ## 2026-12-12 [M] Read saved time before the scene settles
 
 The [shared parts check](Docs/Testing/native-shared-parts.json) first compared a two-second save with a running job eleven frames later. At 24 frames per second that added 458 ms. Hold the review clock while waiting for the room, compare the initial value, then resume the normal work clock. Keep the opening win unchanged and compare a separate copy for every choice.

@@ -130,6 +130,7 @@ struct FAquilaRound
     bool bEnemy = false;
     EAquilaAmmo Ammo = EAquilaAmmo::Standard;
     bool HitsShield(double Charge) const { return Charge > 0 && Ammo != EAquilaAmmo::Phase; }
+    double FighterDamage() const;
     double DamageScale = 1; // Captured at launch; upgrades never change a round already flying.
     int32 Turret = INDEX_NONE;
     EAquilaWeapon Weapon = EAquilaWeapon::TwinTurrets;
