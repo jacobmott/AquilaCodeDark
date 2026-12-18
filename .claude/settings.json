@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py -3 -I -X utf8 -c \"import os,runpy,sys;p='C:/KnowledgeHub/Scripts/game_dev_hint.py';sys.argv=[p,'claude'];os.path.isfile(p) and runpy.run_path(p,run_name='__main__')\"",
+            "timeout": 8
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py -3 -I -X utf8 -c \"import os,runpy,sys;p='C:/KnowledgeHub/Scripts/game_dev_hint.py';sys.argv=[p,'claude'];os.path.isfile(p) and runpy.run_path(p,run_name='__main__')\"",
+            "timeout": 8
+          }
+        ]
+      }
+    ]
+  }
+}
