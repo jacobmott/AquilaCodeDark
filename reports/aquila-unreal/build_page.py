@@ -487,6 +487,29 @@ def gallery_players(out, turn):
     return media, player
 
 
+def saved_session(out):
+    recap = decide.recap(
+        "The game code through Star Atlas reached the shared branch. "
+        "Saved the design choices, test results and lessons. Game builds, artwork and recordings stayed on this PC.",
+        [("Combat", "Included the fighter arena, weapons, flight changes and spectator cameras for fighters and carriers."),
+         ("History", "Included compact battle records, Movie Night and the walkable Memory Room."),
+         ("Loot", "Included the Treasure Room, world filters, mining, patrols and contested wrecks."),
+         ("Checks", "All 12 Star Atlas round runs on Windows and 47 script tests passed."),
+         ("Preserved", "Both journals, both simulator wins and the 159 earlier changes stayed intact.")],
+        dict(did="Pushed the game work and saved the decisions behind it.",
+             why="A fresh session can pick up from the tested build without repeating the investigation.",
+             working="The remote branch matched the game commit.",
+             not_working="One older ship guide still points to a missing download. Manual play, performance and Android remain untested.",
+             next="Paused until Jake chooses the next task."))
+    body = ("<p>Verified game commit <code>70e88250ea</code> on <code>origin/main</code>. "
+            "Kept earlier edits separate, including the shared lessons file.</p>"
+            "<p>New lessons cover camera framing, replay timing, floating controls and when salvage becomes cargo.</p>")
+    recap += decide.info_thread("aquila-unreal-r64-save", "Saved the game work from rounds 43 through 63.",
+                                body_html=body, short="Saved work")
+    recap += decide.whats_next("aquila-unreal-r64-next", "Game closed. No new task started.", short="Paused")
+    return page.entry(64, "Unreal session saved", recap, when="2026-12-18 UTC")
+
+
 def star_atlas(out):
     data = json.loads((HERE.parents[1] / "Docs/Testing/native-star-atlas.json").read_bytes())
     _, player = gallery_players(out, 63)
@@ -3596,6 +3619,7 @@ def main(out):
     entry = treasure_film(out) + entry
     entry = treasure_reveal(out) + entry
     entry = star_atlas(out) + entry
+    entry = saved_session(out) + entry
     doc = page.document("Aquila Unreal version", "<main>" + entry + "</main>", "aquila-unreal", folder=HERE)
     decide.require_ok(doc, root=out)
     decide.save_questions(doc, folder=HERE)

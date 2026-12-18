@@ -1,43 +1,54 @@
-# Fighters and carrier shops
+# Aquila native Unreal · Session wrap
 
-## Round 42 wrap, December 13, 2026 local
+## Round 64 · December 18, 2026
 
-[Unreal report](http://127.0.0.1:8984/?agentreport=1&paseoAgent=eb5ffb62-2d1b-46da-844a-648f95a088e3) · [Source verification](../Testing/native-fighter-publication.json) · [Restart prompt](PROMPT_2026-12-13_fighters.txt) · [Exact round 41 checkpoint](../History/aquila-unreal/20261214T011914Z.md) · [Checksum](../History/aquila-unreal/20261214T011914Z.json).
+Jake asked to wrap, save lessons and commit and push this session through Star Atlas. Paused. No open question. [Local report](http://127.0.0.1:8984/) · [Atlas tour](http://127.0.0.1:8984/media/r63-atlas.mp4) · [Controls](../../native/Aquila/README.md#star-atlas-on-windows).
 
-The [last real inbox reply](../../reports/aquila-unreal/inbox/20261213T235857Z.json) approved a separate Windows copy. Jake then requested filming in chat with the game as it stood. Both requests are complete. Keep the [approved designs](../DECISIONS.md), seated pilots, open hangars and text on walls. The earlier question about a hidden shield view stays in history. No open report request. On submission read the newest real inbox file first. Never write one.
+Feature commit <code>70e88250eaf9f14c10cf6f4d75c4c8caf0169273</code> reached <code>origin/main</code>. Verified the full remote branch ID with <code>git ls-remote</code>. It covers 107 paths including gameplay, tests, 21 evidence files, documentation, lessons and report through round 63. This follow-up commit holds the current handoff, index row, [exact previous checkpoint](../History/aquila-unreal/20261218T065342Z.md), [checksum](../History/aquila-unreal/20261218T065342Z.json) and round 64 report. Check the commit containing this handoff for the wrap revision.
 
-## Playable copies and evidence
+All 159 earlier changes remain outside our commits. The shared lessons file retains both earlier additions and the new four lessons. Only the new entries belong to this session. A concurrent dictionary instruction change reached the remote separately before our push. Private Git index, explicit paths, staged whitespace check and repository text guard. No deployment, media transfer, new paid work or external generation. This request grants no future publication authority.
 
-- The [refined fighters](../Testing/native-fighter-finish.json) are in the [round 40 Windows game](../Testing/native-fighter-player.json). Local launchers <code>.runtime/fighters40/Delta.cmd</code> and <code>.runtime/fighters40/Glacier.cmd</code> start from copies of the original victories. Progress lives under <code>.runtime/fighters40/player/&lt;carrier&gt;/NextDuel/</code>. The [round 36 player](../Testing/native-shop-startup.json) and its progress stay separate. [Controls](../../native/Aquila/README.md#open-hangars-and-occupied-cockpits).
-- Epic Launcher 5.9.0 CL 61469031. The 28 automated runs covered both walks, gallery entries, shop orders and restarts. All 22 comparable outcomes and 23 carrier files matched. The wrap rechecked existing logs, saves, 28 image comparisons, 165 game inputs and 1,560 local build assets. No launch during wrap. The build retains the earlier Fab dependency notice and automation logs contain Mass test name warnings. Manual controls, other PCs, performance and Android remain untested.
-- [Highlights](http://127.0.0.1:8984/media/r41-Both.mp4) · [Delta Tree](http://127.0.0.1:8984/media/r41-Delta.mp4) · [Glacier Tongue](http://127.0.0.1:8984/media/r41-Glacier.mp4) · [Receipts](../Testing/native-fighter-movie.json). Normal shields, silent 1080p, 30 fixed steps per second, scripted damage and fivefold open space travel. The wrap rechecked every source frame and the playback copies. [Recording inventory](../../knowledge/storage.md#recordings) covers 15,436 paths, 15,401 temporary and 35 keep. Preserve the labels. Temporary grants no deletion authority.
-- The wings change near 15 and 35 seconds in the highlights. Repair completion switches from older damaged pieces to the refined hull in one frame. The return camera briefly loses each fighter around 22 seconds in the full runs. The faint outline behind Glacier remains unexplained. Its shield uses the earlier hull at 108% scale. No comparison with shields hidden. [Surface study and flight observations](../../knowledge/architecture.md#fighter-surface-studies).
+## Standing owner direction · December 17, 2026
 
-## Source and boundaries
+Jake in chat after round 54. “No, no. What I'm saying is you don't you don't need to keep asking me. I approve. If you need to open the game and test something, go ahead.”
 
-Verified <code>43566e7cab</code> on <code>origin/main</code> for exactly 115 paths. This follow-up holds the handoff, prompt, archive, receipt, task row and local report update. Check the branch against its upstream on resume. Preserve all 159 prior changes, 12 tracked and 147 untracked. The hashes and publication checks stay under <code>.runtime/unreal-wrap42/</code>. No builds, art, inboxes, recordings or raw ledger records in Git. No deployment or backup.
+Standing approval for opening Aquila when needed for local tests. Do not ask per feature. This supersedes the earlier launch pause and per-feature limits. It does not start another task. An explicit read, report and wait remains a stop. No authority for spending, paid work, external generation, deletion, transfer, deployment, commits, pushes or publication. Keep assets, recordings and builds local.
 
-All 47 tests passed in the project tools environment. Default Python lacked a dependency for one test. Six report scripts passed syntax checks. HTTP checks covered 276 media links and 33 video ranges. Paseo showed round 42 without a pending question. The tab disappeared before a separate browser playback check. Local video decoding passed. The startup checker flags one earlier missing download linked by the ship guide.
+Epic Games Launcher Unreal 5.9 only. Before each launch verify project, engine, build, both real journals and both original simulator wins. Use the guarded launcher and isolated saves. Never inject input. Refuse unsaved level changes explicitly. The live journal at revision 151681 links to 151680. The desktop journal is separate. Windows 172 ended in defeat with helm Hold. Keep the original victories intact.
 
-Aquila closed. Leave unrelated editor sessions alone. Both real journals still match revision 151681, parent 151680. Windows 172 ended in defeat, helm Hold. Use [Launcher 5.9 only](../AI/Unreal/README.md). Verify project, build and live schemas. Fail on unsaved changes. All approvals spent. No new work until Jake chooses.
+## Playable state and evidence
+
+Windows Start **Aquila – Star Atlas** points to the guarded launcher with <code>.runtime/arena63/buildC/Windows/Aquila.exe</code>. Use the latest shortcut for all rooms and modes. Older copies stay local. The simulator archive and cargo share an isolated personal profile. Leave the game closed until needed for an active request.
+
+- [Rounds 43–47](../History/aquila-unreal/20261214T093409Z.md) and [48–50](../History/aquila-unreal/20261214T103108Z.md) cover the isolated fighter duel, loadouts, momentum, turret failures, shield impacts and hull damage.
+- [Rounds 51–53](../History/aquila-unreal/20261217T061828Z.md) cover fighter and carrier cameras. A projected marker alone missed a black view. Inspect the ship and firing line.
+- [Rounds 54–58](../History/aquila-unreal/20261217T092350Z.md) and [Enter Replay](../Testing/native-enter-replay.json) cover Movie Night, the Memory Room and free spectator movement. Checks compared outcomes across render intervals and restarts. The 100,000-record storage trial used synthetic records. Changing history requires a separate request.
+- [Rounds 59–61](../History/aquila-unreal/20261218T045818Z.md) and [round 62](../Testing/native-treasure-reveal.json) cover the Treasure Room. Both DirectX 11 and 12 passed after fixing the graphics wait and checking projection clearance. Six grades, animated opening, rotating models and saved stock.
+- [Round 63](../Testing/native-star-atlas.json) joins galaxy filters to system danger, planet travel, mining, local refits and contested salvage. All 12 automated Windows runs across three packages passed, including five on C. The 47.5-second tour delivered five crates. Raiders escaped with nine. Verified all 1,424 frames, the local video and 1,466 temporary files including report copies. The map is generated by sector. The route test sampled it.
+
+Delivered crates and one-time claims survive quitting. Uncollected loot, local ore and refits last one session. Leaving orbit withdraws the fleet. Returning advances at most three minutes of missed salvage. Six specialties share existing hull models. Orbit combat runs separately and has no history recording. Guard against double claims across both dispatch routes.
+
+Before commit, 209 package inputs and 1,560 art inputs matched the build snapshot. Git flagged Windows line endings in eight new C++ files. Converted them to LF and verified every source against the tested copy allowing only those line endings. No game relaunch during wrap. All 47 script tests passed again. Manual controls, sustained performance and Android remain untested. Startup check still reports the unrelated missing concept generator download in the ship hull guide. Report remains local on port 8984. No game, build or recording job outstanding.
+
+## Decisions and next choices
+
+Harvested through December 18. See [decisions](../DECISIONS.md), [lessons](../../LESSONS.md), [architecture](../../knowledge/architecture.md#star-atlas-and-contested-orbits), [supply plan](../Plans/TREASURE_ROOM.md) and [backlog](../BACKLOG.md). No global memory edits. Preserve seated pilots, open hangars and wall lettering. Separate AI core work deferred. D&B paused. Earlier fighter repair comparison, return camera and Glacier outline remain open only if Jake requests one. [Round 42](../History/aquila-unreal/20261214T074641Z.md) preserves the earlier boundary. Do not resume work from historical approvals.
+
+Last actual [inbox receipt](../../reports/aquila-unreal/inbox/20261213T235857Z.json). Later directions came through chat. Read the newest actual receipt after “submitted”. Never create one.
 
 ## Restart prompt
 
 ```text
-Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Unreal round 42. Fighter review wrapped.
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Unreal round 64 wrapped and pushed.
 Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-12-12_unreal.md in full.
-Report http://127.0.0.1:8984/?agentreport=1&paseoAgent=eb5ffb62-2d1b-46da-844a-648f95a088e3 (reports/aquila-unreal/).
-Last real inbox read was reports/aquila-unreal/inbox/20261213T235857Z.json. Jake requested filming in chat.
-Source 43566e7cab reached origin/main. Preserve 159 earlier changes. Keep builds, assets and recordings local.
-Round 40 passed 28 automated Windows runs. Round 41 filmed both fighters with normal shields.
-Manual controls, performance and Android untested. Aquila closed. No game job running.
-Report 8984 and Research Console 8776 answered. No listener on 8953.
-Epic Launcher 5.9 only. Recheck both real journals before each authorized launch. Never inject input. Preserve both original simulator wins.
-Keep seated pilots, open hangars and wall lettering. AI core rooms deferred. D&B paused.
-Jake chooses whether to stay paused or authorize one of these checks.
-1. Compare the older damaged models with the refined fighters at repair completion.
-2. Investigate the return camera losing each fighter.
-3. Compare Glacier’s outline with shield glow on and off in an isolated copy.
-No further launch, spend, generation, deletion, transfer, deployment or publication authority.
+Report http://127.0.0.1:8984/?agentreport=1&paseoAgent=2765ab9c-492c-4afb-bd8e-a2b378ed7afd
+Last real inbox read reports/aquila-unreal/inbox/20261213T235857Z.json. No open question.
+Star Atlas passed automated Windows checks. Manual controls, performance and Android untested. Game closed.
+Epic Launcher 5.9 only. Check both journals and original wins before each launch. Never inject input.
+Preserve 159 earlier changes. Keep builds, assets and recordings local. No new publication authority.
+Jake chooses whether to stay paused or revisit one topic.
+1. Handling and camera checks.
+2. Persistent wrecks and regional refits.
+3. Crew supply and repair jobs.
 Do not start any of this. Read, say where things stand, then wait.
 ```
