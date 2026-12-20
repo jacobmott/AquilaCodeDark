@@ -228,7 +228,7 @@ FString AAquilaBoardingBay::HangarHint(FVector WalkerLocation) const
     {
         const auto Local=ShuttleFrame->GetComponentTransform().InverseTransformPosition(WalkerLocation)/100.;
         if (FMath::Abs(Local.X)<5. && Local.Y>=11. && Local.Y<=35. && Local.Z<7.)
-            return TEXT("Walk down the ramp to explore     F  Reboard and depart");
+            return TEXT("Drive down the ramp to explore     F  Reboard and depart");
         return TEXT("Crew airlock at rear wall     /     Return to Peregrine's ramp to depart");
     }
     if (!bOutbound && AtStand()) return TEXT("Berth 01     F  Land and lower ramp");

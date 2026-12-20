@@ -7,7 +7,6 @@
 #include "Camera/CameraTypes.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/InputComponent.h"
-#include "Components/SkeletalMeshComponent.h"
 #include "Engine/Canvas.h"
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
@@ -60,7 +59,9 @@ void AAquilaBoardingWalker::BeginPlay()
     FString Start;
     FParse::Value(FCommandLine::Get(),TEXT("AquilaBoardingStart="),Start);
     bStartAtBridge=Start.Equals(TEXT("Bridge"),ESearchCase::IgnoreCase);
-    bStartWalkingReview=Start.Equals(TEXT("Walk"),ESearchCase::IgnoreCase);
+    const auto* Mode=GetWorld()->GetAuthGameMode<AAquilaGameMode>();
+    bStartWalkingReview=(Mode && Mode->bRobotSurvey) || Start.Equals(TEXT("Walk"),ESearchCase::IgnoreCase);
+    if (Mode && Mode->bRobotSurvey && FApp::IsUnattended()) bOffscreen=true;
     // Register the bay's lights after the entry world finishes starting, as on later ship changes.
     GetWorldTimerManager().SetTimerForNextTick(FTimerDelegate::CreateUObject(this,&AAquilaBoardingWalker::BoardShip,
         Ship.Equals(TEXT("DeltaTree"),ESearchCase::IgnoreCase)));
@@ -93,7 +94,7 @@ void AAquilaBoardingWalker::BoardShip(bool bDelta)
     if (HasHangar() && GetWorld()->GetGameViewport())
         if (const auto Window=GetWorld()->GetGameViewport()->GetWindow())
         {
-            const TCHAR* Title=bStartWalkingReview && HasSurveyFlight() ? TEXT("Aquila - Hangar Walk") :
+            const TCHAR* Title=bStartWalkingReview && HasSurveyFlight() ? TEXT("Aquila - Robot Survey") :
                 HasSurveyFlight() ? TEXT("Aquila - Spectator Camera") : TEXT("Aquila - Carrier Hangars");
             Window->SetTitle(FText::FromString(Title));
         }
@@ -173,7 +174,12 @@ void AAquilaBoardingWalker::ResetRamp()
         Bay->ResetHangar();
         if (HasSurveyFlight()) ResetSurveyCameras();
         SetShuttleSeat(HasSurveyFlight() || Bay->IsPiloting());
-        if (bStartWalkingReview && HasSurveyFlight()) StartWalkingReview();
+        if (bStartWalkingReview && HasSurveyFlight())
+        {
+            StartWalkingReview();
+            if (auto* Session=GetWorld()->GetAuthGameMode<AAquilaGameMode>(); Session && Session->bScoutLink)
+                ToggleWalkingCamera();
+        }
         return;
     }
     SetActorLocationAndRotation(FVector(0,2730,294), FRotator(0,-90,0), false, nullptr, ETeleportType::TeleportPhysics);
@@ -344,7 +350,9 @@ void AAquilaBoardingWalker::Tick(float Seconds)
     Super::Tick(Seconds);
     auto* PC = Cast<APlayerController>(Controller);
     if (!PC) return;
-    if (!bCaptured && !bOffscreen && !SpectatorLook && !(DuelHost && DuelHost->InWalkingRoom() && FApp::IsUnattended()))
+    // The vault keeps its pointer free so an engraved mark can be read without turning.
+    const bool Vault=DuelHost && DuelHost->InWalkingRoom() && !DuelHost->InMemoryRoom();
+    if (!Vault && !bCaptured && !bOffscreen && !SpectatorLook && !(DuelHost && DuelHost->InWalkingRoom() && FApp::IsUnattended()))
     {
         bCaptured = true;
         PC->SetInputMode(FInputModeGameOnly());
@@ -364,7 +372,7 @@ void AAquilaBoardingWalker::Tick(float Seconds)
         const double Right=Manual ? int32(PC->IsInputKeyDown(EKeys::D))-int32(PC->IsInputKeyDown(EKeys::A)) : 0.;
         Bay->UpdateHangar(Seconds,Forward,Right,GetActorLocation(),bAboardShuttle);
         SyncHangarPilot();
-        if (WalkIdle) UpdateWalkingBody();
+        if (!RobotParts.IsEmpty()) UpdateWalkingBody(Seconds);
         if (HasSurveyFlight() && !bAboardShuttle && !bRiding)
         {
             CheckBoardingProgress();
@@ -392,7 +400,7 @@ void AAquilaBoardingWalker::Tick(float Seconds)
     {
         Look=FRotator(0.,WalkingOrbit ? WalkLook.Yaw : DeckLook.Yaw,0.);
     }
-    else if (!LookingAtPilot())
+    else if (!LookingAtPilot() && (!Vault || PC->IsInputKeyDown(EKeys::RightMouseButton)))
     {
         Look.Yaw += DX * OnFootLook;
         Look.Pitch = FMath::Clamp(FRotator::NormalizeAxis(Look.Pitch) + DY * OnFootLook, -84., 84.);
@@ -434,8 +442,8 @@ void AAquilaBoardingWalker::ReturnToDuel()
 
 void AAquilaBoardingWalker::CalcCamera(float Seconds, FMinimalViewInfo& View)
 {
-    if (WalkIdle && (SpectatorLook || bExterior || SurveyView!=ESurveyView::Walking))
-        GetMesh()->SetVisibility(!bAboardShuttle && (SpectatorLook || bExterior || SurveyView!=ESurveyView::Personal));
+    if (SpectatorLook || bExterior || SurveyView!=ESurveyView::Walking)
+        ShowSurveyRobot(!bAboardShuttle && (SpectatorLook || bExterior || SurveyView!=ESurveyView::Personal));
     if (SpectatorLook)
     {
         View.Location=SpectatorEye;
@@ -463,7 +471,8 @@ void AAquilaBoardingWalker::CalcCamera(float Seconds, FMinimalViewInfo& View)
         {
             // Temporary lens only. Leave the player's walk direction and normal camera untouched.
             View.Rotation=(*PilotLook-View.Location).Rotation();
-            View.FOV=12.f;
+            // Frame the optic, shoulder drive and control grip from the gallery rail.
+            View.FOV=3.5f;
         }
         else if (DuelHost) DuelHost->FrameDelivery(*this,View);
         return;
@@ -496,7 +505,7 @@ FString AAquilaBoardingWalker::LocationName() const
         if (bHangarOverview) return TEXT("Lower hangar  /  Deck overview");
         if (bExterior) return bDockFocus ? TEXT("Side hangar doors") : IsDeltaTree() ? TEXT("Delta Tree exterior") : TEXT("Glacier Tongue exterior");
         if (HasSurveyFlight() && SurveyView==ESurveyView::Hangar) return TEXT("Lower hangar  /  Overlook");
-        if (HasSurveyFlight() && SurveyView==ESurveyView::Walking) return TEXT("On foot  /  Walking orbit");
+        if (HasSurveyFlight() && SurveyView==ESurveyView::Walking) return TEXT("Survey robot  /  Orbit");
         if (HasSurveyFlight() && SurveyView==ESurveyView::Shuttle) return Bay->SurveyShipName(ParkedCameraTarget)+TEXT("  /  Orbit camera");
         if (bAboardShuttle && HasSurveyFlight()) return TEXT("Peregrine  /  Window seat");
         if (bAboardShuttle) return Y>Bay->HangarDoorY()*100. ? TEXT("Peregrine  /  Port approach") : TEXT("Peregrine  /  Lower hangar");
@@ -620,7 +629,7 @@ FString AAquilaBoardingWalker::BoardingHint() const
     if (IsDroneView()) return TEXT("Tab   Return to tactical station");
     if (bExterior) return TEXT("");
     if (bRiding) return bGoingUp ? TEXT("Lift to Command deck") : TEXT("Lift to Junction 01");
-    if (InLift()) return LiftProgress==0 ? TEXT("F   Ride to Command deck") : TEXT("Walk out to bridge    /    F   Return to junction");
+    if (InLift()) return LiftProgress==0 ? TEXT("F   Ride to Command deck") : TEXT("Move to bridge    /    F   Return to junction");
     if (bManualBridge && AtTactical())
     {
         if (!Bay->DroneLocked()) return TEXT("T   Lock training drone");
@@ -636,6 +645,8 @@ void AAquilaBoardingHUD::DrawHUD()
     Super::DrawHUD();
     auto* Walker = PlayerOwner ? Cast<AAquilaBoardingWalker>(PlayerOwner->GetPawn()) : nullptr;
     if (!Walker || !Canvas || (Walker->IsWatchingBridge() && !Walker->HasSurveyFlight())) return;
+    // On the dispatch route the robot's socket carries the control guide.
+    if (const auto* Mode=GetWorld()->GetAuthGameMode<AAquilaGameMode>(); Mode && Mode->bRobotSurvey) return;
     const float S = FMath::Clamp(Canvas->ClipX / 1440.f, .75f, 1.5f);
     const FLinearColor Cyan(.44f,.88f,.94f), Ink(.012f,.025f,.038f,.86f);
     DrawRect(Ink,20*S,20*S,256*S,58*S);
@@ -659,9 +670,9 @@ void AAquilaBoardingHUD::DrawHUD()
     else if (Walker->IsFlyingShuttle() && !Walker->IsOutside())
         Help+=TEXT("W/S  thrust     A/D  strafe     V  camera     Tab  exterior     R  restart");
     else if (Walker->HasHangar() && !Walker->IsOutside())
-        Help+=TEXT("WASD  walk     Mouse  look     F  interact     V  hangar view     Tab  exterior     R  restart");
+        Help+=TEXT("WASD  move     Mouse  look     F  interact     V  hangar view     Tab  exterior     R  restart");
     else Help+=Walker->IsOutside() ? TEXT("Mouse  orbit     Wheel  zoom     V  ship / berth     Tab  aboard     Esc  menu") :
-        TEXT("WASD  walk     Mouse  look     Tab  exterior     R  ramp     Esc  menu");
+        TEXT("WASD  move     Mouse  look     Tab  exterior     R  ramp     Esc  menu");
     float HelpWidth,HelpHeight;
     GetTextSize(Help,HelpWidth,HelpHeight,GEngine->GetSmallFont(),1.02f*S);
     DrawRect(Ink,20*S,Canvas->ClipY-52*S,HelpWidth+20*S,32*S);

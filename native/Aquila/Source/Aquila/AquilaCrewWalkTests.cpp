@@ -1,10 +1,8 @@
 #if WITH_DEV_AUTOMATION_TESTS && PLATFORM_WINDOWS
 #include "AquilaBoarding.h"
 #include "AquilaBoardingBay.h"
-#include "Animation/AnimSingleNodeInstance.h"
-#include "Animation/AnimSequence.h"
 #include "Camera/PlayerCameraManager.h"
-#include "Components/SkeletalMeshComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -24,8 +22,9 @@ class FCrewWalkPlaytest : public IAutomationLatentCommand
     float PreviousRate=1.;
     double Deadline=0.,Until=0.,Distance=0.,PeakStep=0.;
     FRotator Chosen;
+    FQuat PreviousWheel=FQuat::Identity;
     FVector Previous,Station,FreeEye;
-    bool SawAisle=false,SawStride=false,LastShip=false;
+    bool SawAisle=false,SawWheelTurn=false,LastShip=false;
 
     static void Key(APlayerController& PC,FKey K,bool Down)
     {
@@ -83,20 +82,26 @@ public:
             Chosen=View(*PC).Rotation;
             Test.TestTrue(TEXT("Ordinary ramp start assigns a destination with automatic walking and the player orbit"),
                 !Walk->bManualWalk && !Walk->CrewWaypoints.IsEmpty() && Walk->SurveyView==AAquilaBoardingWalker::ESurveyView::Walking);
-            Distance=PeakStep=0.; SawAisle=SawStride=false;
+            if (!Test.TestTrue(TEXT("Survey robot prepared and visible"),Walk->SurveyRobotReady())) return true;
+            PreviousWheel=Walk->RobotParts[1]->GetRelativeTransform().GetRotation();
+            Distance=PeakStep=0.; SawAisle=SawWheelTurn=false;
             Deadline=FPlatformTime::Seconds()+105.;
             Photo(*Walk,TEXT("crew-ramp")); Step=EStep::RampWalk; break;
         case EStep::RampWalk:
         {
             const double Travel=FVector::Dist2D(Here,Previous);
             Distance+=Travel; PeakStep=FMath::Max(PeakStep,Travel); Previous=Here;
-            auto* Animation=Walk->GetMesh()->GetSingleNodeInstance();
-            SawStride|=Animation && Animation->GetCurrentAsset()==Walk->WalkStride && Walk->GetVelocity().Size2D()>100.;
+            if (!SawWheelTurn && Walk->SurveyRobotReady())
+            {
+                const FQuat Wheel=Walk->RobotParts[1]->GetRelativeTransform().GetRotation();
+                SawWheelTurn=Walk->GetVelocity().Size2D()>100. && !Wheel.Equals(PreviousWheel,.001);
+                PreviousWheel=Wheel;
+            }
             if (!View(*PC).Rotation.Equals(Chosen,.02)) { Test.AddError(TEXT("Crew movement turned the walking camera")); return true; }
             if (!SawAisle && Here.X>3690.) { SawAisle=true; Photo(*Walk,TEXT("crew-aisle")); }
             if (!Walk->CrewWaypoints.IsEmpty()) break;
-            Test.TestTrue(TEXT("Without movement input, the character walked the aisle and airlock to the crew post"),
-                SawAisle && SawStride && Walk->bCrossedLock && Walk->CompletedBoardingRoute() && Distance>14000.
+            Test.TestTrue(TEXT("Without movement input, the survey robot crossed the aisle and airlock to the crew post"),
+                SawAisle && SawWheelTurn && Walk->bCrossedLock && Walk->CompletedBoardingRoute() && Distance>14000.
                 && PeakStep<300. && FVector::Dist2D(Goal,Here)<60. && Walk->GetCharacterMovement()->IsMovingOnGround());
             Test.AddInfo(FString::Printf(TEXT("Crew duty | %s | %.2f m walked | largest sampled step %.2f m | post error %.2f m"),
                 Ship,Distance/100.,PeakStep/100.,FVector::Dist2D(Goal,Here)/100.));

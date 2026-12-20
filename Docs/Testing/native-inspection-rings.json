@@ -1,0 +1,518 @@
+{
+  "round": 78,
+  "inspection": {
+    "frames": {
+      "approach": 2475,
+      "pin": 2523,
+      "dismissed": 2542,
+      "hover": 2512,
+      "installed": 2547
+    },
+    "seconds": {
+      "approach": 0.4,
+      "pin": 5.2,
+      "dismissed": 7.1,
+      "hover": 4.1,
+      "installed": 7.6
+    },
+    "reduced": false
+  },
+  "utc": "2026-12-19T11:06:12.284627+00:00",
+  "engine": "Epic Games Launcher 5.9.0 CL 61469031",
+  "runs": [
+    {
+      "folder": ".runtime/fighter-arena/20261219T105140.516540Z",
+      "test": "Extraction",
+      "buildTag": "AB",
+      "frames": 20,
+      "success": true,
+      "reducedFlag": false,
+      "messages": [
+        "Inlay | dispatch gate verified",
+        "Station | eye level and arrival | planet bearing 0.00753 degrees | wheel 1152 | cutter 226",
+        "Station | physical targets | no panels | moved eye | blocked reverse ray | nine cameras",
+        "Station | five loading grips | free flight to freight | original fit restored",
+        "Info ring | approach, quiet, pin, exit, second click, outside, camera, cargo | reduced 0",
+        "Inlay | dispatch objects, bridge, recycler face, outside edge, hover exit, no mutation",
+        "Modules | installed, restored and removed local recycler, crates intact"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T105140.516540Z/game.log",
+        "sha256": "0892c5c0deccf8984d5917f676744b22b98da7af110997922ed8295aa4410764"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T105140.516540Z/result.json",
+        "sha256": "a0cbe6dd9745d55855a322dd3e0086125d2b2be4d164f7cb7fd1c1786a16e338"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261219T105219.299441Z",
+      "test": "TreasureRoom",
+      "buildTag": "AB",
+      "frames": 6,
+      "success": true,
+      "reducedFlag": false,
+      "messages": [
+        "Treasure Room | information rim, safe center ray, pin, transfer, dismissal and rearm verified",
+        "Treasure Room | inspection ray, locked route, seal, six prizes, inventory and menu cursor verified",
+        "Treasure Room | verified both planets, gear, delayed pickup, six grades, unique wreck and return | 171 units"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T105219.299441Z/game.log",
+        "sha256": "52a444083f005a5ce2dacacf6da593139fbe8bf1da93af0d436e9ad9e36e58aa"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T105219.299441Z/result.json",
+        "sha256": "c6e132b1b707b188b181570d5404f15d3f4034c46f6750b93646057fe5fdf6ba"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261219T105234.851281Z",
+      "test": "StarAtlas",
+      "buildTag": "AB",
+      "frames": 9,
+      "success": true,
+      "reducedFlag": false,
+      "messages": [
+        "Star Atlas | verified galaxy and sector boundaries, mining, patrol, theft, return and 5 boxes"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T105234.851281Z/game.log",
+        "sha256": "8e8c529fe6e45b8b54e52c0dee13bbb2c039e48ab74cf852b74bf33a74b2bb7f"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T105234.851281Z/result.json",
+        "sha256": "ec20371ead4afb7e3b471b7207a3967489296603a7c07dd83e27db2ac8e59245"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261219T105252.733519Z",
+      "test": "Shipyard",
+      "buildTag": "AB",
+      "frames": 0,
+      "success": true,
+      "reducedFlag": false,
+      "messages": [
+        "Shipyard | module recovery, offline cap, rollback, stale collection and relay checked",
+        "Shipyard | prior save and mixed revisions upgraded",
+        "Shipyard | campaign resume, loss, freight, progression and stale writes checked"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T105252.733519Z/game.log",
+        "sha256": "3f79706ba05f9da98f60acb096c90511216f320d991a16cfe8e30de4bef91362"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T105252.733519Z/result.json",
+        "sha256": "f9c75e51fc83996dd00b2cd99312b8bfb9b62149969c70e079f0d4cebc006f50"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261219T105305.891131Z",
+      "test": "Extraction",
+      "buildTag": "AB",
+      "frames": 3993,
+      "success": true,
+      "reducedFlag": false,
+      "messages": [
+        "Info ring | approach | 2475",
+        "Inlay | installation | 2512",
+        "Info ring | pin | 2523",
+        "Info ring | dismissed | 2542",
+        "Module collection | 25 to 26 supplies | 70.10 real seconds | 8 sealed"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T105305.891131Z/game.log",
+        "sha256": "803f5ec84199ca80d19730b2bd1c11643c720e31ee11b753347bedbfc7a585b1"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T105305.891131Z/result.json",
+        "sha256": "dc2a19d676b38c94b5f919fa9434864eaecc12d963f57220158338f08e2c0642"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261219T110452.506928Z",
+      "test": "Extraction",
+      "buildTag": "AB",
+      "frames": 20,
+      "success": true,
+      "reducedFlag": true,
+      "messages": [
+        "Inlay | dispatch gate verified",
+        "Station | eye level and arrival | planet bearing 0.00753 degrees | wheel 1152 | cutter 226",
+        "Station | physical targets | no panels | moved eye | blocked reverse ray | nine cameras",
+        "Station | five loading grips | free flight to freight | original fit restored",
+        "Info ring | approach, quiet, pin, exit, second click, outside, camera, cargo | reduced 1",
+        "Inlay | dispatch objects, bridge, recycler face, outside edge, hover exit, no mutation",
+        "Modules | installed, restored and removed local recycler, crates intact"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T110452.506928Z/game.log",
+        "sha256": "e1b130bc3f0a71e723fc9980376c95a1617207fd67d186f6ff9ffae42d10998a"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T110452.506928Z/result.json",
+        "sha256": "e3c5d473158cdc6b94864c35bb92a3873386f6a3ffc871233a0404e859ae9622"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261219T110505.949262Z",
+      "test": "TreasureRoom",
+      "buildTag": "AB",
+      "frames": 6,
+      "success": true,
+      "reducedFlag": true,
+      "messages": [
+        "Treasure Room | information rim, safe center ray, pin, transfer, dismissal and rearm verified",
+        "Treasure Room | inspection ray, locked route, seal, six prizes, inventory and menu cursor verified",
+        "Treasure Room | verified both planets, gear, delayed pickup, six grades, unique wreck and return | 172 units"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T110505.949262Z/game.log",
+        "sha256": "759fcbd1f06acb44d2f3480557e19516859fe522e372b5a0eceadae02683fc66"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T110505.949262Z/result.json",
+        "sha256": "3d2070d89370f7d0745fb16a69e46c29838038020c40ebf9df3de9c98acbee63"
+      }
+    }
+  ],
+  "views": [
+    "Arrival",
+    "Central ring",
+    "Ship fitting",
+    "Recycler",
+    "Freight",
+    "Shipyard",
+    "Navigation",
+    "Service pier",
+    "Inspection gantry"
+  ],
+  "checks": "Dispatch menu center rays, galaxy and planet selections, hover on bridge, recycler inlay inside and outside edge, release, pin, unpin, approach, dismiss without spending or navigating, installed and loose tips, nine station cameras, treasure routes, latch and rewards.",
+  "inlay": {
+    "first": 2512,
+    "quiet": {
+      "file": ".runtime/fighter-arena/20261219T105305.891131Z/frames/Loop2510.png",
+      "sha256": "9e4746613d9ace38913b45d4c050ae03edaca30ed154cc311bfa9fa985768413"
+    },
+    "inspect": {
+      "file": ".runtime/fighter-arena/20261219T105305.891131Z/frames/Loop2518.png",
+      "sha256": "167961a228d0228195a407e3162daa71bb916ccccd58b1ca1e20246eac9bf704"
+    },
+    "pinned": {
+      "file": ".runtime/fighter-arena/20261219T105305.891131Z/frames/Loop2530.png",
+      "sha256": "18a6d6976f897189894030fba1c5d9837012a3755c9690644fb86ab1cc5731e1"
+    },
+    "after": {
+      "file": ".runtime/fighter-arena/20261219T105305.891131Z/frames/Loop2543.png",
+      "sha256": "2d6dee5cc5a387ca519a8c79824ae114d8a269d1264eae247052927bddb3e87a"
+    },
+    "source": [
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasInlays.cpp",
+        "sha256": "a9b646f3f834d74fa1d76ef772b1fc61f96ce67a8edd81e9670181ca5f56630a"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasMark.cpp",
+        "sha256": "6dd3a5f5f0dbda10b5752fdbbb0f29d71b36e2d443d86e662167e607190f2da8"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaInspection.cpp",
+        "sha256": "e4bad6d48919cca3d9cd4d63ada0b2acbfa8e22bc6f21729cb572e82f870ce24"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasDispatch.cpp",
+        "sha256": "18004a7c05522549a86ecdc6cd7989d7682e20caee8068167adcc00b34250a71"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasDocks.cpp",
+        "sha256": "0f8747da246cca1b08aa6de148a7a3d09cc49e42de82abd8a6b8a85e2b116f03"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasInstruments.cpp",
+        "sha256": "42fd14b3320edb646799fa23ee14d92288f928eabdb6494e1ac10f20ea74f174"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasModules.cpp",
+        "sha256": "c3590b231e097c395c917d5cd6cfb5e3eeb956a66c8afa3666282c7369b042d7"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasSearch.cpp",
+        "sha256": "ffe66675b218ffc7c2d561a236f1563d27c08eb8cf9e6c1aa2a6f03a65c4db57"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaTreasurePanels.cpp",
+        "sha256": "94353487b3a6e0ec8d2d7654da325c4f77174af0bea55531972f233f4feea99a"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaTreasureRoom.cpp",
+        "sha256": "a373cf29c551412a4d72018e5a982aa7ba2e428b8324cdcaec8c282a912c447a"
+      }
+    ]
+  },
+  "modules": {
+    "previousTrip": {
+      "file": "Docs/Testing/native-engraved-controls.json",
+      "sha256": "4fc0b797e4bc2a044651f579433f6d5a12413f36475ed183fbd8e9db088b928f"
+    },
+    "sameRouteThroughReturn": true,
+    "before": 25,
+    "collected": 1,
+    "after": 26,
+    "secondsUntilCollected": 70.1,
+    "unopened": 8,
+    "reloaded": true,
+    "rules": "First green or higher crate also awards the recycler. Blue or higher also awards a freight relay. Local, once per type and base."
+  },
+  "control": "Live Windows automation in a fresh profile. Scripted menu, projected chart and deck selections, camera moves. No input injection or seeded rewards.",
+  "source": {
+    "nativeInputs": 237,
+    "changesSinceRound76": [
+      "native/Aquila/Source/Aquila/AquilaAtlas.cpp",
+      "native/Aquila/Source/Aquila/AquilaAtlas.h",
+      "native/Aquila/Source/Aquila/AquilaAtlasDispatch.cpp",
+      "native/Aquila/Source/Aquila/AquilaAtlasDockFlight.cpp",
+      "native/Aquila/Source/Aquila/AquilaAtlasInlays.cpp",
+      "native/Aquila/Source/Aquila/AquilaAtlasInstruments.cpp",
+      "native/Aquila/Source/Aquila/AquilaAtlasMark.cpp",
+      "native/Aquila/Source/Aquila/AquilaExtractionTests.cpp",
+      "native/Aquila/Source/Aquila/AquilaExtractionTour.inl",
+      "native/Aquila/Source/Aquila/AquilaInspection.cpp",
+      "native/Aquila/Source/Aquila/AquilaInspection.h",
+      "native/Aquila/Source/Aquila/AquilaTreasureLight.cpp",
+      "native/Aquila/Source/Aquila/AquilaTreasureManifest.cpp",
+      "native/Aquila/Source/Aquila/AquilaTreasurePanels.cpp",
+      "native/Aquila/Source/Aquila/AquilaTreasureRoom.cpp",
+      "native/Aquila/Source/Aquila/AquilaTreasureRoom.h",
+      "native/Aquila/Source/Aquila/AquilaTreasureTests.cpp"
+    ],
+    "manifest": {
+      "file": ".runtime/arena67/srcAB.json",
+      "sha256": "1146c3b8e442d12b43e926deb178690091130cd0815c9d4646ee813501312046"
+    },
+    "route": {
+      "file": "native/Aquila/Source/Aquila/AquilaExtractionTour.inl",
+      "sha256": "7008dea71d732248b12eb89e96b58e0e6a3f93c9e68b9f008d9110aafeec7988"
+    },
+    "launcher": {
+      "file": "scripts/ship-art-review/fighter_arena.py",
+      "sha256": "d68d9ec4f7d004d7570fc4ef61baf87ff064cf993ce3261e2c9ed6a309301757"
+    },
+    "encoder": {
+      "file": "scripts/ship-art-review/extraction_film.py",
+      "sha256": "a6d1a36cd5b401bbef3480cb98da049fad7820e7577212e7353cfe720e11a94f"
+    }
+  },
+  "binary": {
+    "file": ".runtime/arena67/buildAB/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "13c945dfcff2ecf99497794ae8c9acb2381da1cd64e577ed3564d11b1fb49c14"
+  },
+  "package": {
+    "file": ".runtime/arena67/buildAB/Windows/Aquila.exe",
+    "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+  },
+  "log": {
+    "file": ".runtime/fighter-arena/20261219T105305.891131Z/game.log",
+    "sha256": "803f5ec84199ca80d19730b2bd1c11643c720e31ee11b753347bedbfc7a585b1"
+  },
+  "result": {
+    "file": ".runtime/fighter-arena/20261219T105305.891131Z/result.json",
+    "sha256": "dc2a19d676b38c94b5f919fa9434864eaecc12d963f57220158338f08e2c0642"
+  },
+  "events": [
+    "Extraction filter | galaxy Xanen | 1433 | speed 70 blast 50 | score 94",
+    "Extraction launch | Xanen | Alneth 000108 | planet Iovos 2 | Xanen silk | 7 supplies out",
+    "Extraction clear | frames 443 | hull 100.0 shield 89.3 wing 0.0 | cargo 3 field 2",
+    "Extraction hold | 7 | ore 3 | time left 47.0",
+    "Extraction home | 8 crates 6 ore | 25 supplies | 5 green",
+    "Extraction award | GRAY | SILICA | 7",
+    "Extraction award | GREEN | NUTRIENTS | 13",
+    "Extraction filmed | 3633 frames | 8 crates | 6 ore | grade 1 | stock 20 | sealed 7"
+  ],
+  "cargo": {
+    "delivered": 8,
+    "ore": 6,
+    "opened": 1,
+    "grade": 1,
+    "sealed": 7,
+    "reloadedUnits": 20,
+    "awards": [
+      {
+        "grade": "GRAY",
+        "item": "SILICA",
+        "amount": 7
+      },
+      {
+        "grade": "GREEN",
+        "item": "NUTRIENTS",
+        "amount": 13
+      }
+    ]
+  },
+  "timing": "30 Hz game clock. Four seconds of recovery sampled at 5x. Final mining wait sampled at 10x. Normal in-game 20-second service actions. Omits most of a real minute of production. No loading wait before deck.",
+  "seal": {
+    "file": ".runtime/fighter-arena/20261219T105305.891131Z/Aquila-Information.mp4",
+    "sha256": "07ed268c0de8903ad6b09747647123d3e3572ff6926127f8049ae5c7cd836ddc",
+    "stream": {
+      "codec_name": "h264",
+      "width": 960,
+      "height": 540,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "10/1",
+      "duration": "10.000000",
+      "nb_read_frames": "100"
+    },
+    "poster": {
+      "file": ".runtime/fighter-arena/20261219T105305.891131Z/frames/Loop2510.png",
+      "sha256": "9e4746613d9ace38913b45d4c050ae03edaca30ed154cc311bfa9fa985768413"
+    },
+    "firstSourceFrame": 2471,
+    "crop": [
+      80,
+      228,
+      960,
+      540
+    ]
+  },
+  "flight": {
+    "file": ".runtime/fighter-arena/20261219T105305.891131Z/Aquila-Flight.mp4",
+    "sha256": "c4d686087fd0c42296192674e66bc2af28596411397c18c75a54bc73775e46ce",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "12.000000",
+      "nb_read_frames": "360",
+      "bytes": 16148813,
+      "stops": {
+        "galaxies": 0,
+        "stars": 180
+      }
+    },
+    "poster": {
+      "file": ".runtime/fighter-arena/20261219T105305.891131Z/frames/Flight0115.png",
+      "sha256": "77f0f9f37734da653af349cc5f1c5f39d59af6c47c7b72d36a0cfe9d7cd64f91"
+    },
+    "mp4Chapters": 2
+  },
+  "demo": {
+    "file": ".runtime/fighter-arena/20261219T105305.891131Z/Aquila-Station.mp4",
+    "sha256": "58d8e3c0b6a0caf21457ae7ac702ea35b214a971593f46aa0538ecf01ef454d6",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "47.300000",
+      "nb_read_frames": "1419",
+      "bytes": 61622069,
+      "stops": {
+        "flyport": 0,
+        "pier": 97,
+        "relay": 277,
+        "modules": 488,
+        "recycler": 628,
+        "ready": 695,
+        "collect": 750,
+        "corvette": 1014,
+        "gantry": 1142
+      }
+    },
+    "poster": {
+      "file": ".runtime/fighter-arena/20261219T105305.891131Z/frames/Loop2524.png",
+      "sha256": "59cbf3375dc6036b9351086867947972a46050ee4d19757fa2309b00d8f0b412"
+    },
+    "mp4Chapters": 9
+  },
+  "clip": {
+    "file": ".runtime/fighter-arena/20261219T105305.891131Z/Aquila-Extraction.mp4",
+    "sha256": "edca02cc364fe2236874d05dc80ae20ea5a5cbd1ef8b7768cd9b239f3edd68da",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "121.100000",
+      "nb_read_frames": "3633",
+      "bytes": 138605382,
+      "stops": {
+        "menu": 0,
+        "universe": 44,
+        "filters": 84,
+        "galaxy": 277,
+        "planet": 414,
+        "base": 549,
+        "loadout": 669,
+        "fitting": 873,
+        "combat": 1011,
+        "salvage": 1455,
+        "fast": 1539,
+        "repairs": 1563,
+        "haul": 1750,
+        "extract": 1757,
+        "return": 1918,
+        "flyport": 1919,
+        "pier": 2016,
+        "relay": 2196,
+        "modules": 2407,
+        "recycler": 2547,
+        "ready": 2614,
+        "collect": 2669,
+        "corvette": 2933,
+        "gantry": 3061,
+        "dockend": 3338,
+        "treasure": 3374,
+        "reveal": 3471
+      }
+    },
+    "poster": {
+      "file": ".runtime/fighter-arena/20261219T105305.891131Z/frames/Loop1245.png",
+      "sha256": "8905610c4c1e54a1a9ad3670af1d032e690a14a61b7b504308f72ad41f4fe2e6"
+    },
+    "mp4Chapters": 21
+  },
+  "protection": "Checked both real journals and both original simulator wins before and after. No changes.",
+  "scale": {
+    "mainRingMetres": 1152,
+    "hullLengthsMetres": [
+      226,
+      322,
+      552,
+      1280
+    ],
+    "planetRadiusKm": 6200,
+    "referenceAltitudeKm": 430,
+    "method": "Tangent angle and bearing of a sphere, drawn on a compressed sky cap. The extraction battle still uses tactical hull sizes.",
+    "approachEndToEndMetres": 258.97,
+    "priorEndToEndMetres": 1431.48,
+    "planetDirectionChangeDegrees": 0.002029,
+    "ringInCutterLengths": 5.0973,
+    "fullDiscDegreesAtReference": 138.5026,
+    "source": [
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaOrbitStage.h",
+        "sha256": "78fb5cd5b06475e2dada05c4fb5747e7728205a6e4389d18f8ecc6bafd1331d2"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaOrbitStageHorizon.cpp",
+        "sha256": "7c7fea0565c689b191417ecbf18aad7d236aedf3e99645a317be4da1a6822cdf"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaOrbitStageYard.cpp",
+        "sha256": "0e0880ed4b42423f377ebba57c35df63cfd3e4eb770f33a55d0124e7da896983"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaOrbitStageCity.cpp",
+        "sha256": "dc72525d5c601692ad85535b39704812dc943f0c1af35014c707dbc6037c78c4"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaOrbitStagePier.cpp",
+        "sha256": "ebd74f7c1129bf6da84bf5f51f76ee0a42cd2ce305ec197a2e13b82bfa2484c6"
+      }
+    ]
+  },
+  "limits": "Other modes still have legacy UI. Ray tests against interactive volumes do not cover fine scenery occlusion. Silent. No physical input, sustained performance or Android checks."
+}

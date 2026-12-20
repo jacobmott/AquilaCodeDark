@@ -24,6 +24,10 @@ public:
     FVector Local(FVector World) const { return GetActorTransform().InverseTransformPosition(World)*.01; }
     double SightHeight() const { return Lift; }
     FVector FollowPoint() const;
+    FVector OrderPoint(bool Turret) const;
+    FVector StockPoint() const;
+    FVector OrderBadge(bool Turret) const;
+    FVector StockBadge() const;
     bool DispatchReady() const;
     bool Fits() const;
     bool HasCrewArt() const { return bCrewArt; }
@@ -42,6 +46,9 @@ private:
     UPROPERTY() TObjectPtr<USceneComponent> Accepted;
     UPROPERTY() TObjectPtr<USceneComponent> Gantry;
     UPROPERTY() TObjectPtr<USceneComponent> Curtain;
+    UPROPERTY() TObjectPtr<USceneComponent> CounterDisplay;
+    UPROPERTY() TObjectPtr<USceneComponent> Samples[2];
+    UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> DeliveryLights;
     UPROPERTY() TObjectPtr<USceneComponent> Door[10];
     UPROPERTY() TObjectPtr<USceneComponent> Mount[3];
     UPROPERTY() TObjectPtr<UStaticMeshComponent> Body;
@@ -58,6 +65,9 @@ private:
         FRotator Angles=FRotator::ZeroRotator,bool Solid=false,bool Round=false);
     void Sign(const FString& Text,FVector At,double Height,double Yaw,FColor Tint,USceneComponent* Parent=nullptr);
     void MakeDispatch(int32 Slot);
+    void MakeFixtures(const FAquilaDuelWing& Wing);
+    void UpdateFixtures(const FAquilaDuelWing& Wing);
+    void FrameCounter(UCameraComponent& Camera) const;
     void MakeHall(const FAquilaDuelWing& Wing);
     void MakeTrolley(const FAquilaDuelWing& Wing);
 };

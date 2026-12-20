@@ -69,6 +69,7 @@ void AAquilaFlightPawn::PanByPixels(FVector2D Delta)
 
 void AAquilaFlightPawn::ZoomObserver(float Steps)
 {
+    if (Game() && Game()->Servicing) return;
     StopMovieNight();
     if (bBridge || CarrierMount!=INDEX_NONE) return;
     const double PreviousDistance = OrbitDistance;
@@ -80,6 +81,7 @@ void AAquilaFlightPawn::ZoomObserver(float Steps)
 
 void AAquilaFlightPawn::DragDesktopCamera(FVector2D Delta, FKey Button)
 {
+    if (Game() && Game()->Servicing) return;
     StopMovieNight();
     if (CarrierMount!=INDEX_NONE && Button!=EKeys::MiddleMouseButton) return;
     if (CarrierContact!=INDEX_NONE && Button!=EKeys::MiddleMouseButton)
@@ -108,6 +110,7 @@ void AAquilaFlightPawn::DragDesktopCamera(FVector2D Delta, FKey Button)
 
 void AAquilaFlightPawn::PickShip(FVector2D ViewUV)
 {
+    if (ConsolePick(ViewUV) || (Game() && (Game()->bFittingOpen || Game()->Servicing))) return;
     StopMovieNight();
     auto* PC = Cast<APlayerController>(GetController());
     if (bBridge || !PC) return;
@@ -175,7 +178,7 @@ void AAquilaFlightPawn::UpdateCamera()
                 const double Age=C.BattleTime-CrewFilmStart;
                 const double Near=FMath::SmoothStep(0.,4.,Age)*(1.-FMath::SmoothStep(7.,11.,Age));
                 const double Angle=FMath::DegreesToRadians(32.+FMath::Min(Age,15.)*7.);
-                const FVector Aim=AquilaCrewArt::Helmet(Glacier)*Near;
+                const FVector Aim=AquilaCrewArt::Optic(Glacier)*Near;
                 const FVector Offset=FVector(FMath::Cos(Angle),-FMath::Sin(Angle),.38+.08*Near).GetSafeNormal();
                 const double Width=FMath::Lerp(64.,10.,Near)*Unit;
                 const double Radius=FMath::Max(Width*1.55,15.+30.*Unit);

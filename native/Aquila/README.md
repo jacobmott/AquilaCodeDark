@@ -131,9 +131,9 @@ To reproduce the package from the prepared foundation assets and reviewed local 
 
 ### Peregrine’s automatic carrier survey
 
-For the carrier walk, run `py -B scripts/ship-art-review/hangar_run.py play --walk`. Your character starts on Peregrine’s ramp and walks through the crew airlock automatically. Delta Tree’s assignment ends at the first branch junction. Glacier Tongue’s ends at the lift lobby. After stepping out of the ordinary passenger seat, the character also walks to that station from the marked boarding lane. **Mouse** or **arrow keys** orbit the character. Mouse left, right, up and down turn the view in those directions. The wheel sets a distance between 1.5 and 10 metres. **P** switches first and third person. **C** brings the orbit behind you. **G** detaches the camera while the character continues. **R** replays the visit. **N** switches carriers.
+In **Aquila – Extraction**, select the small deck robot at dispatch. The robot leaves Peregrine’s ramp and crosses the crew airlock automatically. Delta Tree’s assignment ends at the first branch junction. Glacier Tongue’s ends at the lift lobby. After leaving the ordinary passenger seat, the robot drives to that station from the marked boarding lane. **Mouse** or **arrow keys** orbit the robot. Mouse left, right, up and down turn the view in those directions. The wheel sets a distance between 1.5 and 10 metres. **P** switches first and third person. **C** brings the orbit behind you. **G** detaches the camera while the robot continues. **R** replays the visit. **N** switches carriers.
 
-For manual walking, press **M** on foot. **WASD** moves relative to your camera. Press **M** again to let the character retrace the detour and resume duty. The yellow mannequin marks the player in this trial. Run `py -B scripts/ship-art-review/hangar_run.py verify --test crew` for the automatic visits, normal deck exits and manual handback. Use `verify --test walking` for the camera and manual walking route. [Packaged crew visits](../../Docs/Testing/native-automatic-crew-walk.json).
+Press **M** on deck to take over. **WASD** moves relative to your camera. Press **M** again to resume the assignment. **Escape** returns to dispatch. The [older survey trial](../../Docs/Testing/native-automatic-crew-walk.json) used a temporary mannequin. The [AI core](#ai-core-on-windows) can also link directly to a scout.
 
 The isolated Windows carrier build starts at berth 01 on Delta Tree. Stay in the window seat to ride. Peregrine leaves after 12 seconds, samples a buoy and returns through the side gate. While parked, **F** switches between the seat and the marked deck spot. You can also board at the ramp. Use the **mouse** to look around, **V** for another view, **R** to restart boarding or **N** to try the other carrier. The five stored craft on each ship stay in their berths.
 
@@ -159,11 +159,103 @@ Turn right at Junction 01 and follow the blue line into the Command lift. Press 
 
 Delta Tree opens fire on its own, even while you are still downstairs. Watch rounds cross the bow and flash against the shield. You can walk around and look freely. The shield recharges after ten hits, and the exercise repeats. Both views show the same rounds and target. [Packaged Windows checks](../../Docs/Testing/native-bridge-observer.json).
 
+### PvE Extraction on Windows
+
+Start **Aquila – Extraction** from Windows Start. Click the central jump gate for **PvE Extraction**. Hover over the circled **i** for a name or instruction. This mode uses the same star charts as Star Atlas, with a separate fleet and real-time waves. **Star Atlas** still opens the original patrol sandbox. Use one game window at a time for the local profile.
+
+**Flying through the charts**. On arrival the camera glides past the instruments. Right drag to look around. Use **WASD** to fly, **Q / E** to descend or rise, **Left Shift** to boost. Scroll toward or away from the pointer. The instruments stay behind as you fly. **Home** or middle click returns you to them. Look behind you for more destinations.
+
+**Scouting**. Click a glowing instrument to set a minimum. Its teeth show the current setting. Gold lights meet every selected limit. The count covers all 2,048 galaxies, then the current sector's 1,024 stars. Click a light to travel directly, even to a dim destination. **Prev** and **Next** or the left and right arrows move the sight through the results. Click the dish above the jump gate to face the current result. **Warp** or **Enter** travels to that marked result. **Clear filters** affects the current layer only.
+
+Select a planet on the chart or on the curved sample rack. Compare ore per trip, crate capacity per delivery and both incoming waves before committing to a ship. Left and right arrows cycle planets. A preview assumes enough space in the hold. The first mining delivery needs 30 seconds of active mining. While scouting, the upper breadcrumbs return to earlier maps. [Chart checks](../../Docs/Testing/native-chart-polish.json).
+
+1. Choose **Starter route** for a danger one destination or select a planet and **Plan expedition**. Click the cluster of towers over the vacant ring to found this galaxy’s base. It starts with 15 local supplies and one cutter.
+2. Click the docked ship. Click a floating store to load it or the short bar below it to unload one. Each store uses one bay. Fighters cost two supplies. Ammunition, shields, repairs and cargo pods cost one each. Each pod adds four crate spaces. Hover over the glowing jump gate for cost, stock and danger.
+3. Clicking the jump gate commits the ship and packed stores. The first group arrives immediately. Guns, fighters, mining and salvage start automatically. Use **Defend** or **Pursue**, click open space to navigate, or toggle the two recovery crews independently. Loaded salvage still in flight has not reached the hold. Use right drag, wheel, WASD and Q/E to inspect the scene. **Home** restores tracking.
+4. Clearing a wave starts a two-minute break. Each repair, reinforcement, reload or recharge spends a matching pack and advances the crews and clock by 20 seconds. Service needs more than 20 seconds remaining. Empty turrets draw spare magazines automatically. **Next wave** ends the break early.
+5. **Extract now** starts a four-second jump. Enemy fire continues in combat. A jump started in a break has a clear route. Only cargo already aboard travels. A successful return banks local supplies from ore and cargo, refunds unspent gear, and releases sealed boxes to the shared **Treasure Room**. A lost ship takes its hold and fitted gear with it.
+6. **Save and exit** or Escape in orbit suspends the trip. Reopen **PvE Extraction** to resume. This never banks a haul. After losing the last ship, click the yard wrench to work shifts toward a replacement. The base, spare ships and secured stock survive.
+
+| Hull class | Local supplies to build | Local crates secured to unlock | Starting bays | Hold without pods |
+| --- | ---: | ---: | ---: | ---: |
+| Cutter | 4 | 0 | 6 | 6 |
+| Corvette | 8 | 8 | 7 | 11 |
+| Frigate | 16 | 16 | 8 | 16 |
+| Research battleship | 30 | 30 | 9 | 21 |
+
+Build each class to unlock the following one. Opening a box does not erase the local record. **Expand** costs ten supplies per level. It adds a bay and grows the city. Level three equips the galaxy's weapon. With two bases, cycle the destination beside **Send 4**. Sending costs six supplies including fuel. The other base receives four after two expeditions or work shifts. A fitted freight relay cuts this to one for new departures. Freight never counts toward local ship unlocks.
+
+#### Salt Reach on Windows
+
+In **PvE Extraction**, select an ocean planet with a contested mine. Choose a danger-one system for a first visit. In the local yard, take at least one pack of fighter stores and leave room for two crates. Launch, then select the robot on the upper left of the bridge or press **G**. The first order spends one pack for two rifle robots, two heavy bipeds and two flying drones. Each rifle robot and heavy biped carries a small scout. The opposition has the same mix. Returning to the cameras is free. A suspended landing keeps its original squad until that trip ends.
+
+| Control | View or order |
+| --- | --- |
+| **1** / **2** | Dropship and ramp / wide view of the road |
+| **3** / **4** | Follow a robot / look through its optics |
+| **Tab** | Cycle through surviving infantry, walkers and drones. A lost feed follows another survivor if available. |
+| **5** / **6** | Mine / city approach |
+| **7** / **8** | Follow the 8 m or 6.2 m walker after it exits the dropship. |
+| **Z** / **C** | Set the followed walker to siege artillery or close assault. Flying walkers land first. |
+| **V** / **T** | Transform the followed walker for air support or restore automatic orders. |
+| **R** / **B** | Launch its scout for reconnaissance and support fire or call it back to the dock. |
+| **K** | Spend its scout on a one-way strike if a target remains. |
+| **F** | Fly freely. Right drag to look. **WASD** moves, **Q / E** descends or climbs. Hold **Left Shift** to boost. |
+| Right drag / wheel | Orbit and zoom in chase view. Elsewhere, take free control. |
+| **G** / **Escape** | Return to the battle in orbit. Use **G** again to revisit the ground. |
+| **X** | Leave the ground and start extraction immediately. Uncollected ground cargo stays behind. |
+
+Use orders in follow or optics view. Either walker can take any of the three jobs. Switching leaves its damage intact. On automatic orders, the larger walker takes off after shelling the fort. The smaller walker closes with a rotary gun and strikes with a heavy maul at short range.
+
+Scout controls also work while watching a rifle robot. The scouts launch on their own. The smaller walker’s scout dives at an enemy after scouting. Press **B** before impact to save it. Press **R** after docking to send a scout out again. A spent scout is gone for the trip.
+
+Orbital combat continues. Hold the site through the dropship’s return, about 40 seconds. A win adds up to two crates to free spaces in the ship’s hold. Jump home alive to keep them. One deployment per trip. Saving and exiting from orbit resumes on the bridge. Older builds cannot read a trip saved after a landing order.
+
+#### Engraved controls
+
+In the current Windows Extraction build, use the large central jump gate on the dispatch deck to enter PvE Extraction. The spiral opens the Star Atlas. The sealed chest opens the Treasure Room. A cyan **ⓘ** sits in each inspection socket. One sweep of light follows the rim when the pointer approaches. Hover to read. Click the mark to pin the reader in gold. Click another mark to switch. Click again, click away or press **Esc** to dismiss. A dismissal consumes the click. Click the machine itself to operate it.
+
+Windows animation preferences are read once at startup. The guarded launcher also accepts <code>--reduced-motion</code> for a single session. This suppresses the rim sweep. It leaves the static icon, hover brightness, pin and other game motion intact.
+
+The survey uses model planets and samples. The cockpit clock counts enemies, then time until the next wave or jump. Left gauges become repair controls during a break. Mining, cargo and salvage sit on the right beside the extraction gate. The idle port has no captions. Press 4, hover over the loose mill’s **ⓘ**, then move off it and click the mill to fit it. Inspect the tank for supplies. In the Treasure Room, aim at the mark on a machine, crate or prize. Right drag to look. Click the control or press F to use it. Esc closes an open reader first.
+
+#### Station cameras
+
+Click the large central ring to raise five models. Click a model to approach its district. From the arrival view, you can also click the actual ship, towers, mill or dish. Hover over its engraved **ⓘ** to see a name or cost. Move off the mark to close an unpinned reader. The controls stay at their machines.
+
+| Key | Camera | What to click |
+| --- | --- | --- |
+| 1 | Arrival | The station itself |
+| 2 | Central ring | One of the five floating models |
+| 3 | Outfitting | Equipment, unload bars, jump gate |
+| 4 | Recycler | Loose mill to fit, machine to remove, tank to collect |
+| 5 | Freight | Dish to fit or store. Planet cycles destinations. Tug sends four supplies for six. |
+| 6 | Shipyard | Hull to select or cycle, plus to build, towers to expand, wrench to work |
+| 7 | Navigation | Galaxy for universe, orrery for systems, planet for survey, beacon for next base, chest for menu |
+| 8 | Service pier | Select the balcony beside the cargo pallet or press 8 for the view beside the crew. Use middle click to return. |
+| 9 | Inspection gantry | Approach the selected ship at hull height. The camera distance follows its class. |
+
+The pier has slower foot-level flight. Hold **Left Shift** to travel across the port. Switching to or from the pier cuts between viewpoints to avoid flying through the deck. Other cameras glide. The selected hull and the two ships visible in reserve use the [same size per class](../../Docs/Plans/PVE_EXTRACTION.md#orbital-scale).
+
+**Tab** cycles cameras. **Shift + Tab** goes back. Right drag, **WASD**, **Q / E** or the wheel take control immediately. Hold **Left Shift** for speed. **Home** resets the view. Middle click or the curved arrow returns to arrival. **Esc** backs out of a district and then returns to the planet chart. Only arrival and navigation are available before founding.
+
+#### Base modules
+
+The two forward platforms hold the recycler and freight relay. Cold blue clamps mark locked hardware. Gold lights mark a recovered module. Mint lights and motion show a working machine.
+
+- **Industry**. Your first green or higher crate at this base also brings back a **Recycler**. Install it to make one local supply per minute, including while the game is closed. It stops at six. Each finished band glows green. Amber shows progress toward the next supply. Click the tank to move whole units into local stock.
+- **Logistics**. A blue or higher crate also recovers the **Freight relay**. Install it at the sending port. Existing freight keeps its original arrival time.
+- Click a running machine to store it locally and pause its effect. Progress and finished supplies stay safe.
+
+The crates remain sealed for the Treasure Room. Each base earns its own equipment once. Use this build after saving a yard. Earlier builds cannot read upgraded yard saves.
+
+[Design and limits](../../Docs/Plans/PVE_EXTRACTION.md) · [Windows evidence](../../Docs/Testing/native-extraction.json).
+
 ### Star Atlas on Windows
 
-Open **Aquila – Star Atlas** from Windows Start and select **Star Atlas**. Use this same build to open your Treasure Room. The earlier shortcuts still run earlier builds. Keep a single game window open when using the shared simulator history.
+For the latest charts, open **Aquila – Extraction** from Windows Start and select **Star Atlas**. The earlier **Aquila – Star Atlas** shortcut keeps the original charts. Use this same build to open your Treasure Room. The earlier shortcuts still run earlier builds. Keep a single game window open when using the shared simulator history.
 
-1. Hover a galaxy to see its hull family, weapon, ore and six trait scores. Click a glowing tool to set a minimum of 50, 70 or 90 out of 100. One more click switches it off. Bright gold marks the closest matches. **Clear filters** resets this layer.
+1. Fly close to a galaxy or hover over its light to inspect it. Its name, hull family, weapon, ore and scores appear beside it on hover. Active filters narrow the scores shown. Click a glowing tool to set a minimum of 50, 70 or 90 out of 100. One more click switches it off. Bright gold marks galaxies meeting every minimum. The same search controls work in [PvE Extraction](#pve-extraction-on-windows). **Clear filters** resets this layer.
 2. Click a galaxy. Choose danger 1–5 and select a star. Each galaxy has 1,024 sectors of 1,024 stars. The sector controls step by one or 32 and wrap around. Choose a planet for its minerals, patrol and local weapon. **Explore orbit** sends the fleet.
 3. **WASD** flies the camera. **Q / E** lowers or raises it. Hold **Shift** to move faster. Drag with the right mouse button to look around. Scroll toward or away from the pointer. **Home** or **Recenter** restores the overview and automatic battle framing.
 4. Click open space in orbit to move your carrier across the patrol zone. **Mine planet** starts repeated trips for local ore and sealed crates. **Refit** spends three ore. Ore and equipment stay in their galaxy. **Hunt patrol** finds enemies or closes with the ships already present. **Defend** holds position and targets nearby thieves first.
@@ -175,12 +267,12 @@ Only delivered crates and spent historical claims persist after quitting. Reopen
 
 ### Treasure Room
 
-On Windows, open **Aquila – Treasure Room** in Start and choose **Treasure Room**. This build shares the isolated personal history used by the Memory Room. Walk with **WASD**. Look at a holographic switch from its front and click or press **F**. Walk through any projection. **Esc** leaves the room.
+For the current room, start **Aquila – Extraction** and select the chest. The older **Aquila – Treasure Room** shortcut opens the earlier design. This build shares the isolated personal history used by the Memory Room. Walk with **WASD**. Right drag to look around. Point at a control from its front and click or press **F**. Aim at **ⓘ** for details. **Esc** closes information first, then leaves the room.
 
 1. Select **Send / Vale** on the left projection. Follow the moving mark through departure, loading and return. The first delivery takes nine seconds.
 2. Look at the sealed crate and click it, or use **Open Crate** on the floating controls. Watch the latch turn and the stacks float out. Each model shows a material. Its glow and label identify the grade. The largest item rises last. Select another color or use **Next Crate** to bring up the best remaining one.
 3. Select **Stock**. Each row is a resource. The columns follow the same order as the floating buttons, from gray on the left to yellow on the right. Select **Crates** to return to sealed counts.
-4. **Trade 5 / Get Suit** uses five units of any material, lowest grade first. The pressure suit unlocks Rime, an airless world. It stays equipped.
+4. **Vacuum kit** seals the mining robots for Rime, an airless world. It uses five material units, lowest grade first. Earlier suit purchases count as an installed kit.
 5. To find a wreck, finish a moving carrier duel in **Combat Simulator**. Return to the room and choose **Salvage / Wreck**. Each eligible battle supplies one full load. Archived duels with one destroyed carrier also qualify once. Watching a replay cannot add a second claim.
 
 | Shuttle job | Trial time | Sealed cargo |
@@ -215,7 +307,7 @@ Use the [guarded launcher](../../scripts/ship-art-review/fighter_arena.py) with 
 
 From the main menu choose **Combat Simulator** or **Fighter Arena**. Press **M** or select **Movie Night** for automatic camera changes. **H** hides the controls. Press **M** again or choose a camera to take over. Movie Night watches for active guns, close passes, incoming fire and breakups. It uses the same views in live and archived battles.
 
-Finish an autonomous moving carrier duel or an arena duel. Return to the main menu and choose **Ship History**. Select a hull, then **Watch** next to a battle. Destroyed hulls stay listed. The last fight of a destroyed ship is marked **Final battle**. **Next duel** keeps the winner's identity and gives the replacement opponent a new one. A fresh start creates new identities. Each standalone arena duel uses a new pair.
+Finish an autonomous moving carrier duel or an arena duel. Return to the dispatch deck and choose the dish for **Ship History**. Select a hull on the curved rack. Select the opponent from a battle to start Movie Night. Five models fit on a shelf. The engraved i shows the ship ID, opponent, time and outcome. Use the lower return lever or Escape to go back one level. Destroyed hulls stay listed. The last fight of a destroyed ship is marked **Final battle**. **Next duel** keeps the winner's identity and gives the replacement opponent a new one. A fresh start creates new identities. Each standalone arena duel uses a new pair.
 
 History opens in Movie Night. Pause, switch views or return to **History**. Watching cannot award a victory, send a wing to the shop or overwrite an original battle. The original live **Replay duel** button still starts a fresh fight.
 
@@ -235,9 +327,15 @@ py -3.14 -B -X utf8 scripts/ship-art-review/fighter_arena.py --game $game --mode
 
 ### Combat Simulator on Windows
 
-Open **Aquila Combat Simulator – Cameras** in Windows Start for the spectator build. It uses a fresh local simulator and campaign folder each time. The earlier builds remain available.
+Open **Aquila – Extraction** in Windows Start. Select the carrier to the lower left of the central gate. The older shortcuts still open earlier builds.
 
-**Watch a carrier.** Use the camera strip or press **1** for both ships, **2** for Delta Tree or **3** for Glacier Tongue. With the intercom open, the number keys still ask questions. **H** hides the panels and marker. **H** or **Escape** restores them.
+#### Simulator controls
+
+The viewing stand surrounds the camera. Delta occupies the left rail and Glacier the right. The top models switch your view. Read health from the segmented lights beside each instrument. On each part, hover over the circled i to read its purpose, cost or live status. Click the i to pin the reader. Escape, clicking the same i or clicking away closes it. That first outside click does not operate the part. Click a part away from its i to use it. [Windows checks](../../Docs/Testing/native-simulator-instruments.json).
+
+The lower rail holds the return lever, Movie Night, overview, pause, speed and replay controls. The wrench opens ship fitting from a live carrier overview. The dish near Glacier opens the intercom. Select the dish’s mark for its last message. The bridge and walking rooms keep their own controls. Historic battles have no refitting or progression commands.
+
+**Watch a carrier.** Use the ship models or press **1** for both ships, **2** for Delta Tree or **3** for Glacier Tongue. With the intercom open, the number keys still ask questions. **H** hides the instruments and tracking sight. **H** or **Escape** restores them.
 
 | View | Controls |
 | --- | --- |
@@ -245,11 +343,11 @@ Open **Aquila Combat Simulator – Cameras** in Windows Start for the spectator 
 | Turret | **T** visits a fitted turret, then advances through the mounts. **Shift + T** goes back. **L** follows the selected turret’s aim. A disabled turret loses tracking. |
 | Bridge | **P** visits the selected carrier’s bridge. Look around with the mouse and walk with **WASD**. **N** changes bridges. **Tab** or **C** returns outside. |
 
-The marker identifies the selected opponent. Spectator changes leave the pilots and helms in control. While following a carrier, **Duel panel** expands the compact score and restores all commands. **Collapse** brings back the smaller panel. [Windows checks](../../Docs/Testing/native-carrier-cameras.json) · [Local recording](../../Docs/Testing/native-carrier-cameras-video.json).
+The sight brackets the opponent. The lock’s reader names it. While following a carrier, the chip unfolds or folds the other controls. [Windows checks](../../Docs/Testing/native-carrier-cameras.json) · [Local recording](../../Docs/Testing/native-carrier-cameras-video.json).
 
 **Engine-driven duel.** The Windows desktop shortcut **Aquila Combat Simulator** opens both ships under automatic thrust at 1×. **Watch Delta engines** follows Delta’s stern. The same button next selects Glacier and then frames both ships. **Cut Delta engines** removes all Delta thrust. Its current drift and spin continue until the helm regains power. **Restore Delta engines** reconnects the helm. **Replay duel** restarts both drives. The two dedicated turret comparisons include **Watch moving duel**. Each opens on its original fixed shot. [Packaged flight and measurements](../../Docs/Testing/native-carrier-propulsion.json).
 
-Each carrier’s **Helm** line explains its current maneuver. Guns can call for a clear view. A carrier can protect its damaged side or approach an observed enemy opening. For the same event from both sides, open **Aquila Turret Power Test** and choose **Watch casing hit**. After impact, choose **Watch moving duel**. Both ships start moving with that damage and the current rounds still in flight. The regular moving duel uses the same decisions throughout. [Combat helm tests](../../Docs/Testing/native-carrier-combat-helm.json).
+Each carrier model’s reader explains its current maneuver. Guns can call for a clear view. A carrier can protect its damaged side or approach an observed enemy opening. For the same event from both sides, open **Aquila Turret Power Test** and choose **Watch casing hit**. After impact, choose **Watch moving duel**. Both ships start moving with that damage and the current rounds still in flight. The regular moving duel uses the same decisions throughout. [Combat helm tests](../../Docs/Testing/native-carrier-combat-helm.json).
 
 **Talk to the ship.** In Aquila Combat Simulator, both carriers can call out during battle. Open the intercom with **I**. Press **1** to ask how the ship feels, **2** to ask why it turned, or **3** to reassure it. From outside, **J** tunes the other ship. **M** mutes speech while the panel is open. Captions stay available. The ordinary match also carries Delta’s intercom.
 
@@ -263,9 +361,9 @@ While following a fighter, read its order and remaining cannon rounds beside the
 
 ### Fighter Arena on Windows
 
-Open **Aquila Fighter Arena – Tracking** from the Windows Start menu. The original, Upgrades, Effects, Momentum and Spectator shortcuts keep their earlier builds. Each arena copy has a **Fighter Arena** button on the main menu and in Combat Simulator. Switching from the simulator ends its current unsaved duel.
+Open **Aquila – Extraction** from Windows Start. Select the fighter on the left side of dispatch or select the fighter in Combat Simulator. Each side rail holds one fighter’s shield, armor, hull and weapon controls. Open the wrench to change a pair of loadouts. The turntables show the draft while the current duel waits. Return discards the draft. Play launches a fresh fight. Switching from the simulator ends its current unsaved duel.
 
-Choose **Follow Delta** or **Follow Glacier**. In **Orbit**, click **Track target** or press **L** to keep the opponent and your fighter in view. Scroll to zoom. Drag to release and orbit freely. Press **L** again to unlock without dragging. The green corners and name identify the target. When several different opponents are being tracked, **Next target** or **Tab** cycles them once each. One opponent flies in this duel, so no extra choice appears.
+Choose **Follow Delta** or **Follow Glacier**. In **Orbit**, click **Track target** or press **L** to keep the opponent and your fighter in view. Scroll to zoom. Drag to release and orbit freely. Press **L** again to unlock without dragging. The green sight brackets the target. Inspect the lock for its name. When several different opponents are being tracked, **Next target** or **Tab** cycles them once each. One opponent flies in this duel, so no extra choice appears.
 
 On a turret, **Track aim** or **L** follows that specific mount. When it loses its target, the view follows its direction and the marker disappears. It picks up the next contact automatically. A disabled mount loses its lock. Pilot view keeps independent mouse look. The [Windows checks](../../Docs/Testing/native-fighter-tracking.json) include a separate two-contact selection test. The [local recording](../../Docs/Testing/native-fighter-tracking-video.json) follows one live duel with the HUD hidden.
 
@@ -375,6 +473,51 @@ Check the gallery frames under `.runtime/gallery-check/` and walk frames under `
 
 The crew meshes are local. For a separately authorized rebuild, start from the verified Blender scenes and an empty output folder. Use Blender 5.3 in background mode with auto-execution disabled and [the kit exporter](../../scripts/ship-art-review/crew_kit_export.py). Pass the fresh output directory after `--`. Build the target editor with Epic Launcher 5.9. With the editor closed, run [the kit loader](../../scripts/ship-art-review/crew_kit.py) with that folder and `--project` pointing to the intended Aquila project file. Verification is the default. Use `--install` only for a first import into a project without either crew kit. The loader verifies the saved meshes in a second process. Keep the seven prepared materials in the separate packaging project.
 
+### AI core on Windows
+
+You are the ship’s AI core. Open **Aquila – Extraction** from Windows Start. Select the glowing rings below the green expedition gate. Hover over a circled **i** for help. Select the press itself to give an order.
+
+1. Select either press to start a five-second build. Each holds one starter kit. You can start both at once. Finished robots stay in your cargo save.
+2. Select the amber robot to send it to Vale. After nine seconds, select the vault to open the sealed crate in the Treasure Room.
+3. When the cargo robot is idle, select the cyan scout to see through its eye. **M** toggles control. Use **WASD** to drive and **P** to switch between eye and orbit views. **Escape** returns to dispatch.
+
+The first finished robot upgrades that cargo save. Use this version or newer to reopen it. [Windows checks](../../Docs/Testing/native-ai-core.json) · [How the presses work](../../knowledge/architecture.md#building-and-directing-robots)
+
+In the machine shop, reach the gallery beside an occupied fighter and hold **Z** to look at its pilot. Release to restore your view. Delta Tree’s robot has an amber eye. Glacier Tongue’s has a cyan eye. [Earlier pilot checks](../../Docs/Testing/native-command-chair.json) · [Model and camera](../../knowledge/architecture.md#robot-crews-and-fighter-seats)
+
+### Robot crews on Windows
+
+You operate the ship through robots. Choose **Aquila – Extraction** from Windows Start. Visit a galaxy home base and press **8** for the service pier. The robot by the rail holds a case while a recovered module awaits installation. Install the last loose module and revisit the pier to see empty clamps. Another unit patrols the lane.
+
+The survey camera follows a wheeled inspection robot along the established route. You can take over and hand control back. Seated fighter pilots are robots. The pilot camera still uses the same cockpit. [Direction](../../knowledge/architecture.md#you-are-the-ships-ai-core) · [Checks](../../Docs/Testing/native-robot-crew.json)
+
+### Carrier service and machine shop
+
+In **Aquila – Extraction** on Windows, start a carrier duel. After recovery, use the mill on the right rail. The gate goes straight to automatic service. The mill opens a counter on the winning carrier. The fighter on the left and turret on the right spend the same parts set. The crate in the middle shows the remaining stock. An order requires both a set and a vacancy. A dim sample has no available order.
+
+Hover over a circled i to inspect. Pin a reader to check the destination. Dismiss it with Escape, the same mark or a click elsewhere. That click cannot spend parts. Select the model to order. The job takes 26 seconds of simulator time. The parts are reserved immediately. Delivery fills the first matching vacancy. A turret case ends its trip at deck dispatch. The fighter cart goes to the hangar.
+
+| Control | Effect |
+| --- | --- |
+| Far left return arrow | Save and return to dispatch. Use the carrier’s wrench to resume. |
+| Tower or J | Walk from the crew deck. Use WASD to take over, F to rejoin, R to walk back at the counter. |
+| Eye or V | Walk along the gallery. F follows the cart. Hold Z near a seated pilot. Tab returns from either walk. |
+| Camera | Switch between the counter or delivery view and the destination hangar. |
+| Play or pause, P | Pause or resume work. |
+| Far right gate | Keep parts and fly, or depart after delivery. The gate locks during a job. |
+| B or T | Order a fighter or turret at the counter. |
+
+Service runs automatically after departure. The upper indicator shows progress from inspection to launch. The two arcs on each occupied berth track hull and shield. Twelve cells count ten rounds each. Four sockets track missiles. The arm checks which fighter needs work. A crossed berth stays empty. Inspect the hardware for exact counts. Escape dismisses the reader first, then pauses or resumes service. This simulator uses its own stock. Extraction repair supplies remain separate.
+
+[Isolated checks](../../Docs/Testing/native-carrier-service.json) · [Fighter delivery](http://127.0.0.1:8984/media/r81-fighter.mp4) · [Turret handoff](http://127.0.0.1:8984/media/r81-turret.mp4)
+
+The guarded Windows test starts a fresh duel with one deliberately empty mount. One fighter is lost in combat. Use a new isolated profile for each combination of Delta or Glacier and Fighter, Turret or Keep. Only deliveries support filming.
+
+```powershell
+py -3.14 -B scripts/ship-art-review/fighter_arena.py --game $verifiedGame --mode Menu --test Aquila.Windows.Service --service Delta Fighter --film
+py -3.14 -B scripts/ship-art-review/service_film.py $captureStamp
+```
+
 ### One set of parts for two jobs
 
 The [shared parts build](../../Docs/Testing/native-shared-parts.json) adds turret orders to the Windows simulator. Both jobs use the same shop. The player shortcuts in <code>.runtime/parts17/</code> are <code>Delta.cmd</code> and <code>Glacier.cmd</code>. Each first visit copies a verified victory. Returning preserves that carrier’s private progress. The earlier builds below still show their own milestones.
@@ -438,13 +581,13 @@ For a new package from the same content, run the following in an isolated build 
 py -3.14 -B -X utf8 scripts/ship-art-review/aquila_engine.py --headless -run=AquilaContent -ImpactMaterialOnly -NullRHI -nosound -stdout -FullStdOutLogOutput
 ```
 
-**Final transmission.** A dying carrier can interrupt either intercom channel, including with the intercom collapsed. Delta asks if the captain can hear her. Glacier asks the captain to stay. With voices muted, the caption still appears. The fatal impact stays alight as secondary breaches vent along the ship for six simulation seconds. Incoming rounds can still burst on its hull until the final explosion. **Replay duel** restores both ships.
+**Final transmission.** A dying carrier can interrupt either intercom channel, including with the intercom collapsed. Delta thanks you for staying. Glacier asks you to stay on the channel. With voices muted, the caption still appears. The fatal impact stays alight as secondary breaches vent along the ship for six simulation seconds. Incoming rounds can still burst on its hull until the final explosion. **Replay duel** restores both ships.
 
 In the whole-ship simulator, regular rounds burst on the first charged shield surface they cross. Phase rounds can pass the shield and burst on the first piece of metal they strike. Shots that miss the ship stay in flight.
 
 **Carrier wrecks.** The explosion separates the painted bow, decks, bridge and drives into seven identifiable sections. Fire stays attached to the exposed breaks while the sections coast and tumble. Individual fires die down over 19 to 48 simulation seconds. The large pieces keep moving until the encounter changes. Pause freezes their motion. Replay starts both carriers intact. Reviewed carrier preparation rebuilds the sections from the same hull exports and binds their original finishes.
 
-The Windows intercom plays 19 local recordings per ship. A caption shared by both ships selects the performance for the tuned carrier. The local Windows voice covers a line without a recording. The shuttle audition and first-contact acting study are separate from this dialogue. [Packaged voice checks](../../Docs/Testing/native-carrier-cast-intercom.json).
+The Windows intercom uses the carrier recordings where the words still match. A caption shared by both ships selects the performance for the tuned carrier. The local Windows voice covers a line without a recording. The shuttle audition and first-contact acting study are separate from this dialogue. [Earlier voice checks](../../Docs/Testing/native-carrier-cast-intercom.json) predate the change to peer dialogue.
 
 Windows content preparation reads the approved stereo masters. To restore only the voices, run `py -3.14 -B scripts/ship-art-review/cast_intercom.py prepare` before packaging. Add `--archive "path/to/Aquila-Ship-Dialogue.zip"` to restore from the downloaded recording bundle. Preparation checks each source against its casting receipt.
 
@@ -466,17 +609,17 @@ Choose **Configure ship**, fit either ship, then click **Start duel aboard**. Th
 
 The panel shows the fitted gear under each ship’s name. By default, Delta Tree fires standard rounds from twin burst turrets and has light plating. Glacier Tongue fires standard rounds from one kinetic cannon and has reinforced armor. Both start with an energy shield.
 
-Choose **Configure ship** and select Delta Tree or Glacier Tongue. **Clear fitting**, beside their names, strips the selected ship immediately. All equipped ports empty. Turret bodies return to that ship’s stock with standard rounds and no chips. Armor, shield and Reserve Capacitor come off. You can clear either ship while the duel is running, paused or over. **Cancel** closes fitting. When you reopen it, the ship is still bare. [Windows fitting checks](../../Docs/Testing/native-live-fitting.json).
+Choose **Configure ship** and select Delta Tree or Glacier Tongue. **Strip this ship**, on the lower rail, strips the selected ship immediately. All equipped ports empty. Turret bodies return to that ship’s stock with standard rounds and no chips. Armor, shield and Reserve Capacitor come off. You can clear either ship while the duel is running, paused or over. The return lever closes fitting. When you reopen it, the ship is still bare. [Windows fitting checks](../../Docs/Testing/native-live-fitting.json).
 
-Four distinct turret models turn in place around the ship. Click a model, then click a numbered port on the hull. The selected turret appears on that port immediately. Click more ports to place the same type. Choose **Done placing**, or click the selected model again, to inspect ports. Cyan marks fitted ports. Amber marks the selected part.
+Four distinct turret models turn in place around the ship. Click a model, then a socket on the hull or a mount in the selector. The selected turret appears on that port immediately. Click more ports to place the same type. Choose **Done placing**, or click the selected model again, to inspect ports. Amber marks the selected socket.
 
-Hover over a floating turret to see it fire at a miniature reinforced ship above the fitting hull. Click the turret to keep the example playing while you change ammunition. Hovering a different model temporarily shows that gun. Leaving it returns to the selected gun. **Done placing** releases the selection. The description scrolls toward the nearest screen edge, holds its final phrase for one second, then repeats.
+Hover over a floating turret to see it fire at a miniature reinforced ship above the fitting hull. Click the turret to keep the example playing while you change ammunition. Hovering a different model temporarily shows that gun. Leaving it returns to the selected gun. **Done placing** releases the selection. The sample’s i opens its description. The top instruments show the test target’s shield and hull.
 
 The training shield lasts two hits from the selected gun. Standard rounds knock it down and stop on reinforced armor. Piercing rounds knock it down, then damage the hull. Phase rounds cross a charged shield and stop on the armor. The two plasma guns show their own bolts. A fitted interception chip also demonstrates an incoming round. The example repeats independently of the duel and its save.
 
 A selected port supplies its ammunition and chip. Preview ammunition chosen for a different kinetic model or an empty port follows the next successful placement. Choosing ammunition for a matching fitted turret changes the rounds it will fire next. [Windows firing previews](../../Docs/Testing/native-firing-preview.json).
 
-Each reviewed hull starts with all 60 ports occupied. Select **Choose mount** to reach a numbered fitting, including overlapping ports in the current camera view. Refitting an occupied port keeps its ammunition and chip. Placing on an empty port uses a spare. With no spares, the port still opens. Choose **Move a turret here**, then click the source turret, or **Borrow full lab stock** to supply one body per port. **Return turret to stock** frees a port. Chip and inventory actions sit below the ship while a numbered port is selected. [Windows fitting checks and views](../../Docs/Testing/native-turret-gallery.json).
+Each reviewed hull starts with all 60 ports occupied. Select **Choose mount** to reach a numbered fitting, including overlapping ports in the current camera view. Refitting an occupied port keeps its ammunition and chip. Placing on an empty port uses a spare. With no spares, the port still opens. Choose **Move a turret here**, then click the source turret, or **Borrow full lab stock** to supply one body per port. **Return turret to stock** frees a port. Chip and stock controls sit on the right rail. The mount selector shows ten positions at a time, five per side. [Windows fitting checks and views](../../Docs/Testing/native-turret-gallery.json).
 
 For a burst turret or kinetic cannon, click a floating round or its name below the hull. **Standard** is a brass capsule, **Piercing** is a long silver dart, and **Phase** has violet shards inside two open rings. The selected round gets a marker, and the live turret example uses it. [Windows ammunition model checks](../../Docs/Testing/native-round-models.json).
 

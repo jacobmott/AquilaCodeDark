@@ -1,5 +1,6 @@
 #include "AquilaFlightPawn.h"
 #include "AquilaGameMode.h"
+#include "AquilaInspection.h"
 #include "Camera/CameraComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/Engine.h"
@@ -127,63 +128,6 @@ int32 AAquilaFlightPawn::FirstServiceBerth() const
     return 2*(FMath::FloorToInt(Wing->Age/2.)%Pages);
 }
 
-TSharedRef<SWidget> AAquilaFlightPawn::BuildWingService()
-{
-    const FLinearColor Back(.008f,.023f,.041f,.96f);
-    auto Pad=[this,Back](int32 Lane)
-    {
-        return SNew(SBox).WidthOverride(394)[SNew(SBorder).Padding(FMargin(18,12))
-            .BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(Back)
-            [SNew(SVerticalBox)
-                + SVerticalBox::Slot().AutoHeight()[HangarText(TAttribute<FText>::CreateLambda([this,Lane]() {
-                    if (!Game() || !Game()->Servicing) return FText::GetEmpty();
-                    const auto& W=*Game()->Servicing;
-                    const int32 I=FirstServiceBerth()+Lane;
-                    const bool Occupied=W.Slots.IsValidIndex(I) && W.Slots[I].Leg==EAquilaEscortLeg::Berthed;
-                    return FText::FromString(FString::Printf(TEXT("BERTH   %02d      /      %s"),I+1,
-                        !W.Slots.IsValidIndex(I) ? TEXT("UNFITTED") : Occupied ? TEXT("ABOARD") : TEXT("EMPTY")));
-                }),13,Ice)]
-                + SVerticalBox::Slot().AutoHeight().Padding(0,5,0,0)[HangarText(TAttribute<FText>::CreateLambda([this,Lane]() {
-                    if (!Game() || !Game()->Servicing) return FText::GetEmpty();
-                    const auto& W=*Game()->Servicing;
-                    const int32 I=FirstServiceBerth()+Lane;
-                    if (!W.Slots.IsValidIndex(I)) return INVTEXT("No fighter assigned");
-                    const auto& F=Game()->Campaign.DuelStats->Flight->Stores[int32(W.bGlacier)].Fighters[I];
-                    if (F.Leg==EAquilaEscortLeg::Vacant) return INVTEXT("Fighter lost   ·   No replacement");
-                    return FText::FromString(FString::Printf(TEXT("Hull %.0f%%  ·  %d rounds  ·  %d guided"),
-                        F.Hull*100./F.FullHull,F.ShotsLeft,F.SeekersLeft));
-                }),14,Paper)]]];
-    };
-    return SNew(SOverlay).Visibility_Lambda([this]() {
-        return Game() && Game()->Servicing && !Game()->InShop() ? EVisibility::HitTestInvisible : EVisibility::Collapsed;
-    })
-    + SOverlay::Slot().VAlign(VAlign_Top).HAlign(HAlign_Center).Padding(0,23)
-    [SNew(SBox).WidthOverride(800)[SNew(SBorder).Padding(FMargin(18,12))
-        .BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(Back)
-        [SNew(SVerticalBox)
-            + SVerticalBox::Slot().AutoHeight()[HangarText(TAttribute<FText>::CreateLambda([this]() {
-                if (!Game() || !Game()->Servicing) return FText::GetEmpty();
-                const auto& W=*Game()->Servicing;
-                return FText::FromString(FString::Printf(TEXT("%s  /  NEXT DUEL   ·   FIGHTERS %d/%d   ·   TURRETS %d/%d   ·   PARTS %d   ·   ESC %s"),
-                    *FString(W.Carrier()).ToUpper(),W.Count(),W.Slots.Num(),FAquilaTurret::MountCount-W.EmptyMounts.Num(),
-                    FAquilaTurret::MountCount,int32(W.HasParts()),Game()->bPaused ? TEXT("RESUME") : TEXT("PAUSE")));
-            }),13,Ice)]
-            + SVerticalBox::Slot().AutoHeight().Padding(0,4,0,0)[HangarText(TAttribute<FText>::CreateLambda([this]() {
-                if (!Game() || !Game()->Servicing) return FText::GetEmpty();
-                const auto& W=*Game()->Servicing;
-                using enum FAquilaDuelWing::EPhase;
-                if (W.Count()==0) return INVTEXT("No fighters aboard   /   Carrier will fight alone");
-                if (W.Phase()==Inspect) return INVTEXT("Checking recovered fighters");
-                if (W.Phase()==Repair) return INVTEXT("Repairing hulls and restoring shields");
-                if (W.Phase()==Rearm) return INVTEXT("Rearming fighters");
-                return W.Count()==1 ? INVTEXT("One fighter ready for launch") : INVTEXT("Recovered fighters ready for launch");
-            }),20,Paper)]]]]
-    + SOverlay::Slot().VAlign(VAlign_Bottom).HAlign(HAlign_Center).Padding(0,22)
-    [SNew(SHorizontalBox)
-        + SHorizontalBox::Slot().AutoWidth().Padding(0,0,12,0)[Pad(0)]
-        + SHorizontalBox::Slot().AutoWidth()[Pad(1)]];
-}
-
 void AAquilaFlightPawn::ShowServiceDeck()
 {
     const auto& Trial=Game()->HangarTrial;
@@ -194,8 +138,18 @@ void AAquilaFlightPawn::ShowServiceDeck()
     const int32 End=Trial ? 2 : FMath::Min(Start+2,Wing->Slots.Num());
     auto Occupied=[&](int32 I){ return I<End && Store.Fighters[I].Leg==EAquilaEscortLeg::Berthed; };
     const double Age=Trial ? Trial->Age : Wing->Age;
-    const int32 Active=Occupied(Start) && Occupied(Start+1) ? Start+(FMath::FloorToInt(Age/2.)%2)
-        : Occupied(Start) ? Start : Start+1;
+    const bool Repairing=Trial ? Trial->Stage==EStage::Repair : Wing->Phase()==FAquilaDuelWing::EPhase::Repair;
+    const bool Loading=Trial ? Trial->Stage==EStage::Rearm : Wing->Phase()==FAquilaDuelWing::EPhase::Rearm;
+    auto NeedsWork=[&](int32 I)
+    {
+        if (!Occupied(I)) return false;
+        if (Trial) return true;
+        const auto& F=Store.Fighters[I];
+        return (Repairing && (F.Hull<F.FullHull || F.Shield<F.FullShield)) ||
+            (Loading && (F.ShotsLeft<F.Magazine || F.SeekersLeft<F.SeekerCapacity));
+    };
+    const int32 Active=NeedsWork(Start) && NeedsWork(Start+1) ? Start+(FMath::FloorToInt(Age/2.)%2)
+        : NeedsWork(Start) ? Start : Start+1;
     constexpr double Units=100.; // Human-scale service bay, independent of the exterior's scale.
     const double Center=Active%2 ? 26. : -26.;
     if (!ServiceDeck)
@@ -287,7 +241,7 @@ void AAquilaFlightPawn::ShowServiceDeck()
         const double Bend=FMath::Clamp((F.FullHull-F.Hull)/15.,0.,1.);
         const bool Split=Bend>0. || !EscortIntact[Index];
         EscortShields[Index]->SetVisibility(false);
-        if (EscortIntact[Index]) EscortIntact[Index]->SetVisibility(!Split);
+        if (EscortIntact[Index]) EscortIntact[Index]->SetVisibility(!Split,!Trial && !bTouchLayout);
         for (int32 K=0; K<3; ++K)
         {
             auto* Part=EscortPieces[3*Index+K].Get();
@@ -296,14 +250,27 @@ void AAquilaFlightPawn::ShowServiceDeck()
             Part->SetRelativeLocationAndRotation(FVector(-2.3,2.1,1.5)*Tilt,FRotator(0.,13.*Tilt,16.*Tilt));
         }
     }
-    const bool Repairing=Trial ? Trial->Stage==EStage::Repair : Wing->Phase()==FAquilaDuelWing::EPhase::Repair;
-    const bool Loading=Trial ? Trial->Stage==EStage::Rearm : Wing->Phase()==FAquilaDuelWing::EPhase::Rearm;
     const double PhaseAge=Trial ? Age : Age-2.-(Loading ? Wing->RepairTime() : 0.);
     const double Track=Repairing ? -9.+PhaseAge*2.5 : 6.-PhaseAge*3.;
-    ServiceArm->SetVisibility((Repairing || Loading) && Occupied(Active),true);
+    ServiceArm->SetVisibility((Repairing || Loading) && NeedsWork(Active),true);
     ServiceArm->SetRelativeLocation(FVector(Track,Center,0));
-    ServiceArc->SetVisibility(Repairing && Occupied(Active),true);
+    ServiceArc->SetVisibility(Repairing && NeedsWork(Active),true);
     ServiceArc->SetRelativeScale3D(FVector(.86+.13*FMath::Sin(36.*PhaseAge),1.,1.));
+    if (!Trial && !bTouchLayout)
+    {
+        // Dolly across the service track. The marks and gauges stay bolted to
+        // the deck. Keep the near edge in frame on ultrawide displays.
+        int32 W=0,H=0;
+        if (const auto* PC=Cast<APlayerController>(GetController())) PC->GetViewportSize(W,H);
+        const double Aspect=H>0 ? double(W)/H : 16./9.;
+        const double Lens=FMath::Tan(FMath::DegreesToRadians(Camera->FieldOfView*.5));
+        const double Scale=FMath::Max(1.,Aspect*9./16.)*.63707/FMath::Max(.01,Lens);
+        const double Swing=AquilaInspection::ReducedMotion() ? 0. : -670.*FMath::Cos(.225*Age);
+        const FVector Aim(-400,0,200);
+        const FVector LensPos=Aim+FVector(-6200,Swing,6300)*Scale;
+        Camera->SetRelativeLocationAndRotation(LensPos,(Aim-LensPos).Rotation());
+        return;
+    }
     const FVector DeckEye(-3550,0,8330);
     Camera->SetRelativeLocationAndRotation(DeckEye,(FVector(0,0,310)-DeckEye).Rotation());
 }

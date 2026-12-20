@@ -42,14 +42,13 @@ AquilaShipSpeech::FClip LoadRecording(const FString& Line, bool bGlacier)
 
 AquilaShipSpeech::FClip AquilaShipSpeech::Render(const FString& Line, bool Glacier)
 {
-    // The last calls are standalone phrases from the approved cast performances.
-    const bool Final=Glacier ? Line==TEXT("Stay on this channel with me.") : Line==TEXT("Captain, can you still hear me?");
-    if (Final)
+    // Glacier's existing closing phrase comes from the reassurance take.
+    // Delta now uses a complete performance through the normal lookup below.
+    if (Glacier && Line==TEXT("Stay on this channel with me."))
     {
-        auto Take=LoadRecording(Glacier ? TEXT("I remember. Stay on this channel with me.") :
-            TEXT("That hurt. Captain, can you still hear me?"),Glacier);
-        const int32 First=FMath::RoundToInt((Glacier ? 1.02 : 1.67)*44100.)*4;
-        const int32 End=FMath::RoundToInt((Glacier ? 2.72 : 3.93)*44100.)*4;
+        auto Take=LoadRecording(TEXT("I remember. Stay on this channel with me."),true);
+        const int32 First=FMath::RoundToInt(1.02*44100.)*4;
+        const int32 End=FMath::RoundToInt(2.72*44100.)*4;
         if (Take.PCM.Num()>=End)
         {
             Take.PCM.SetNum(End,EAllowShrinking::No);

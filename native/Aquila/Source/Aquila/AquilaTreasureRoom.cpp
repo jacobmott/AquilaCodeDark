@@ -10,9 +10,6 @@
 #include "UObject/ConstructorHelpers.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
-#include "Styling/CoreStyle.h"
-#include "Widgets/Layout/SBorder.h"
-#include "Widgets/Text/STextBlock.h"
 
 AAquilaTreasureRoom::AAquilaTreasureRoom()
 {
@@ -45,6 +42,14 @@ void AAquilaFlightPawn::EnterTreasureRoom()
     if (auto* Viewport=GetWorld()->GetGameViewport()) ExteriorCapture=Viewport->GetMouseCaptureMode();
     PC->Possess(Room->Visitor);
     PC->SetControlRotation(FRotator(-3,0,0));
+    if (!FApp::IsUnattended())
+    {
+        FInputModeGameAndUI Input;
+        Input.SetHideCursorDuringCapture(false);
+        Input.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
+        PC->SetInputMode(Input);
+        PC->bShowMouseCursor=true;
+    }
     Room->Install();
 }
 
@@ -65,7 +70,6 @@ void AAquilaFlightPawn::LeaveTreasureRoom()
 
 void AAquilaTreasureRoom::EndPlay(const EEndPlayReason::Type Reason)
 {
-    ClearLoading();
     if (IsValid(Visitor)) Visitor->Destroy();
     Super::EndPlay(Reason);
 }
@@ -87,6 +91,7 @@ void AAquilaTreasureRoom::FindWreck()
 
 void AAquilaTreasureRoom::SelectBest()
 {
+    Dismiss();
     Tier=INDEX_NONE;
     Reveal=0.f;
     Shown=0;
@@ -96,14 +101,6 @@ void AAquilaTreasureRoom::SelectBest()
 
 void AAquilaTreasureRoom::Install()
 {
-    if (auto* Viewport=GetWorld()->GetGameViewport())
-    {
-        Loading=SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush"))
-            .BorderBackgroundColor(FLinearColor(.006f,.018f,.033f,1.f))
-            .HAlign(HAlign_Center).VAlign(VAlign_Center)
-            [SNew(STextBlock).Text(INVTEXT("Opening Treasure Room")).Font(FCoreStyle::GetDefaultFontStyle("Bold",25))];
-        Viewport->AddViewportWidgetContent(Loading.ToSharedRef(),20);
-    }
     BuildChamber();
     BuildLight();
     BuildPanels();
@@ -118,17 +115,10 @@ void AAquilaTreasureRoom::Install()
     Refresh();
 }
 
-void AAquilaTreasureRoom::ClearLoading()
-{
-    if (Loading && GetWorld() && GetWorld()->GetGameViewport())
-        GetWorld()->GetGameViewport()->RemoveViewportWidgetContent(Loading.ToSharedRef());
-    Loading.Reset();
-}
-
 bool AAquilaTreasureRoom::DeckReady()
 {
     if (!Loading) return true;
-    // A cold graphics cache can leave only the text visible for hundreds of offscreen frames.
+    // Wait for the control surfaces and their supporting meshes before enabling input.
     bool Ready=Keys[Garden].Plate->GetSceneProxy()!=nullptr;
     TInlineComponentArray<UStaticMeshComponent*> Parts(this);
     for (auto* Mesh : Parts)
@@ -140,7 +130,7 @@ bool AAquilaTreasureRoom::DeckReady()
     if (!Ready) ReadyFrames=0;
     else if (++ReadyFrames>=5)
     {
-        ClearLoading();
+        Loading=false;
         return true;
     }
     return false;
@@ -149,6 +139,7 @@ bool AAquilaTreasureRoom::DeckReady()
 void AAquilaTreasureRoom::Activate(int32 Key)
 {
     if (Key<0 || Key>=KeyCount || !Keys[Key].Enabled) return;
+    Dismiss();
     if (Key==Exit) { Host->LeaveTreasureRoom(); return; }
     if (Mode->bCargoFault || bOpening) return;
     auto& Hold=Mode->Cargo;
@@ -189,10 +180,14 @@ void AAquilaTreasureRoom::UpdateDeck(float Seconds)
 {
     auto* PC=Visitor ? Cast<APlayerController>(Visitor->GetController()) : nullptr;
     if (!PC) return;
-    if (!FApp::IsUnattended() && PC->WasInputKeyJustPressed(EKeys::Escape)) { Host->LeaveTreasureRoom(); return; }
+    if (!FApp::IsUnattended() && PC->WasInputKeyJustPressed(EKeys::Escape))
+    {
+        if (!Dismiss()) Host->LeaveTreasureRoom();
+        return;
+    }
     if (!DeckReady()) return;
     const auto& Hold=Mode->Cargo;
-    if (Mode->bCargoFault && Keys[Stock].Enabled) Refresh();
+    if (Mode->bCargoFault && Keys[Stock].Enabled) { Dismiss(); Refresh(); }
     if (bOpening)
     {
         Reveal=FMath::Min(1.f,Reveal+Seconds/2.6f);
@@ -215,11 +210,24 @@ void AAquilaTreasureRoom::UpdateDeck(float Seconds)
     if (Hold.Job!=INDEX_NONE && !Mode->bCargoFault) ShowRoute();
     AnimateLight(Seconds);
     if (FApp::IsUnattended()) return;
-    FMinimalViewInfo View;
-    Visitor->CalcCamera(Seconds,View);
+    FVector Origin,Aim;
+    const bool Press=PC->WasInputKeyJustPressed(EKeys::F);
+    const bool Pointer=!PC->IsInputKeyDown(EKeys::RightMouseButton) && PC->DeprojectMousePositionToWorld(Origin,Aim);
     const auto Frame=GetActorTransform();
-    const int32 Key=PointedAt(Frame.InverseTransformPosition(View.Location)*.01,
-        Frame.InverseTransformVectorNoScale(View.Rotation.Vector()));
+    int32 Mark=INDEX_NONE, Closest=INDEX_NONE;
+    int32 Key=Pointer ? PointedAt(Frame.InverseTransformPosition(Origin)*.01,
+        Frame.InverseTransformVectorNoScale(Aim),&Mark,&Closest) : INDEX_NONE;
+    if (Press && Key==INDEX_NONE && Mark==INDEX_NONE && Pinned==INDEX_NONE)
+    {
+        FMinimalViewInfo View;
+        Visitor->CalcCamera(Seconds,View);
+        Key=PointedAt(Frame.InverseTransformPosition(View.Location)*.01,
+            Frame.InverseTransformVectorNoScale(View.Rotation.Vector()),&Mark,&Closest);
+    }
+    const bool Click=Press || PC->WasInputKeyJustPressed(EKeys::LeftMouseButton);
+    const bool Consumed=Review(Mark,Click);
+    Approach(Closest,Seconds);
+    if (Consumed) Key=INDEX_NONE;
     if (Hover!=Key)
     {
         const int32 Old=Hover;
@@ -227,6 +235,5 @@ void AAquilaTreasureRoom::UpdateDeck(float Seconds)
         Highlight(Old);
         Highlight(Key);
     }
-    if (PC->WasInputKeyJustPressed(EKeys::F) || PC->WasInputKeyJustPressed(EKeys::LeftMouseButton))
-        Activate(Key);
+    if (Click && !Consumed) Activate(Key);
 }

@@ -220,7 +220,7 @@ public:
             FApp::SetVolumeMultiplier(0.f);
             Pawn.IntercomAudioProbe=[this](bool Speaker,const FString& Line,const AquilaShipSpeech::FClip& Clip) {
                 if (Step!=4 || Game.ShipMinds[int32(Glacier)].Feeling!=EAquilaShipFeeling::Dying) return;
-                const FString Expected=Glacier ? TEXT("Stay on this channel with me.") : TEXT("Captain, can you still hear me?");
+                const FString Expected=Glacier ? TEXT("Stay on this channel with me.") : TEXT("Still with me. Thank you.");
                 Test.TestTrue(TEXT("The dying carrier broke in on the opposite channel using its own cast voice"),
                     Speaker==Glacier && Pawn.bRadioGlacier!=Glacier && Expected==Line && Clip.SampleRate==44100 && Clip.Channels==2 &&
                     Pawn.ShipSpeaker && Pawn.ShipSpeaker->IsPlaying() && Clip.Duration()>1.);

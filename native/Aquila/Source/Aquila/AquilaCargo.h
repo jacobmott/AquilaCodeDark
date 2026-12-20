@@ -27,14 +27,18 @@ struct FAquilaCargo
     // Atlas sites and the Treasure Room draw from the same one-use battle IDs.
     int32 NextSite(const TArray<FAquilaBattleRecord>& History) const;
     bool ClaimSite(FGuid WreckId);
-    bool Deposit(const int32 (&Delivered)[Tiers]);
+    bool Deposit(const int32 (&Delivered)[Tiers],FGuid Receipt=FGuid());
     bool Advance(double Seconds);
     bool Open(int32 Tier);
     bool FitSuit();
+    enum ERobot { Scout, Hauler, RobotCount };
+    bool HasRobot(int32 Slot) const { return Slot>=0 && Slot<RobotCount && (Robots&(1u<<Slot)); }
+    bool FinishRobot(int32 Slot);
     int32 Total() const;
 
 private:
     FString Folder;
+    uint8 Robots=0;
     int32 Seed=0;
     int32 Delivery=INDEX_NONE;
     mutable uint32 Revision=0, Checksum=0;

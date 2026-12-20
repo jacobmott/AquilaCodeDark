@@ -23,7 +23,9 @@ public:
     virtual void EndPlay(const EEndPlayReason::Type Reason) override;
     bool Save();
     void PlayMatch();
-    void TravelToBoarding(bool bEnter);
+    void TravelToBoarding(bool bEnter,bool bLink=false);
+    bool bScoutLink=false;
+    bool bRobotSurvey=false;
     void StartDuel(FAquilaDuelLoadout Loadout = FAquilaDuelLoadout::Carriers(), bool bFly=false);
     void StartFighterArena(bool Swap=false,FAquilaArenaLoadout Loadout={});
     TOptional<FAquilaFighterArena> Arena;
@@ -55,6 +57,7 @@ public:
     void ListHistory();
     FAquilaCargo Cargo;
     bool LoadCargo();
+    FString ShipyardDirectory() const;
     bool bCargoFault=false;
     TArray<FAquilaBattleRecord> History;
     int32 UnreadableBattles=0;

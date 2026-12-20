@@ -23,6 +23,7 @@ public:
 private:
     friend class AAquilaFlightPawn;
     friend class FAquilaTreasureWalk;
+    friend class FAquilaRaidWalk;
     UPROPERTY() TObjectPtr<AAquilaBoardingWalker> Visitor;
     UPROPERTY() TObjectPtr<AAquilaFlightPawn> Host;
     UPROPERTY() TObjectPtr<AAquilaGameMode> Mode;
@@ -42,8 +43,11 @@ private:
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> Rays;
     UPROPERTY() TObjectPtr<UProceduralMeshComponent> Wave;
     UPROPERTY() TObjectPtr<UProceduralMeshComponent> BeamFan;
-    UPROPERTY() TObjectPtr<UProceduralMeshComponent> Centre;
-    UPROPERTY() TObjectPtr<UProceduralMeshComponent> Sweep[2];
+    UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> Inlay;
+    UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> LitInlay;
+    UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> HeldInlay;
+    UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> RimLight;
+    UPROPERTY() TObjectPtr<UProceduralMeshComponent> Rim;
     UPROPERTY() TObjectPtr<USceneComponent> Sides[2];
     float Spread=0.f;
     FTransform KeyPose(int32 Key) const;
@@ -52,7 +56,6 @@ private:
         USceneComponent* Mount=nullptr;
         USceneComponent* Gem=nullptr;
         UProceduralMeshComponent* Orbit=nullptr;
-        UProceduralMeshComponent* Tag=nullptr;
         UTextRenderComponent* Name=nullptr;
         UTextRenderComponent* Count=nullptr;
         int32 Type=INDEX_NONE;
@@ -76,24 +79,38 @@ private:
         bool Enabled=false;
     };
     FButton Keys[KeyCount];
+    enum { Row0=KeyCount, Track=Row0+6, SealInfo, Reward0, Marks=Reward0+6 };
+    struct FMark
+    {
+        UProceduralMeshComponent* Letter=nullptr;
+        USceneComponent* Reader=nullptr;
+        double Width=0.;
+    };
+    FMark Stamps[Marks];
+    int32 Reading=INDEX_NONE;
+    int32 Pinned=INDEX_NONE, Suppressed=INDEX_NONE, Nearby=INDEX_NONE;
+    float RimAge=0.f;
+    void Approach(int32 Index,float Seconds);
+    bool Review(int32 Mark,bool Click);
+    bool Dismiss();
+    void Engrave(int32 Index,USceneComponent* Parent,const FTransform& Pose,double Width);
+    USceneComponent* Reader(int32 Index,USceneComponent* Parent,const FTransform& Pose,double Width,double Height);
+    void Inspect(int32 Index);
+    bool InspectFromEntry(int32 Index);
+    bool InspectSeal() { return InspectFromEntry(SealInfo); }
+    bool InspectReward(int32 Grade) { return Grade>=0 && Grade<6 && InspectFromEntry(Reward0+Grade); }
     UTextRenderComponent* Status=nullptr;
-    UTextRenderComponent* Heading=nullptr;
-    UTextRenderComponent* Manifest=nullptr;
-    UTextRenderComponent* Outpost[3]={};
-    UTextRenderComponent* Receipt[6]={};
+    UTextRenderComponent* SealLabel=nullptr;
     UTextRenderComponent* Detail[6]={};
-    UTextRenderComponent* Column[6]={};
-    UTextRenderComponent* Amount[6][6]={};
-    UTextRenderComponent* Footer=nullptr;
-    UTextRenderComponent* Prompt=nullptr;
+    UTextRenderComponent* Amount[6]={};
+    UProceduralMeshComponent* Cells[6][6]={};
     UStaticMeshComponent* Shuttle=nullptr;
     FGuid WreckId;
     FString Target;
     bool bStock=false, bOpening=false;
-    TSharedPtr<class SWidget> Loading;
+    bool Loading=true;
     int32 ReadyFrames=0;
     bool DeckReady();
-    void ClearLoading();
     int32 Tier=INDEX_NONE, Hover=INDEX_NONE, Job=INDEX_NONE, Shown=0;
     float Reveal=0.f;
     static FColor Tint(int32 Grade);
@@ -106,7 +123,7 @@ private:
     void Button(int32 Index,FTransform Face,double Width,double Height,double Font);
     void Label(int32 Index,const FString& Text,bool Enabled=true);
     void Highlight(int32 Index);
-    int32 PointedAt(const FVector& Origin,const FVector& Aim) const;
+    int32 PointedAt(const FVector& Origin,const FVector& Aim,int32* Inspected=nullptr,int32* Closest=nullptr) const;
     void Activate(int32 Key);
     void Refresh();
     void ShowRoute();

@@ -115,6 +115,23 @@ bool FAquilaCargoTest::RunTest(const FString&)
     TestTrue(TEXT("Can open the shipment and exhaust all remaining sites"),
         C.Open(5) && C.Boxes[5]==2 && C.Total()>0 && C.ClaimSite(History[3].Id) &&
         Resumed.Load(Orbit) && Resumed.NextSite(History)==INDEX_NONE && Resumed.Boxes[5]==2);
+    const FGuid Receipt=FGuid::NewGuid();
+    TestTrue(TEXT("An interrupted shipyard acknowledgment cannot duplicate a deposit"),
+        Resumed.Deposit(Shipment,Receipt) && C.Load(Orbit) && C.Deposit(Shipment,Receipt) &&
+        C.Boxes[0]==17 && C.Boxes[5]==4 && C.Recovered.Contains(Receipt));
+    if (!TestTrue(TEXT("Original hold and idle presses"),Resumed.Load(Orbit) &&
+        !C.HasRobot(C.Scout) && !C.HasRobot(C.Hauler) && !C.FinishRobot(-1) && !C.FinishRobot(C.RobotCount))) return false;
+    const int32 Supplies=C.Total();
+    if (!TestTrue(TEXT("One kit per press with stale write protection"),C.FinishRobot(C.Hauler) &&
+        !C.FinishRobot(C.Hauler) && !Resumed.FinishRobot(C.Scout) && !Resumed.HasRobot(C.Scout) &&
+        Resumed.Load(Orbit) && Resumed.HasRobot(C.Hauler) && !Resumed.HasRobot(C.Scout))) return false;
+    if (!TestTrue(TEXT("Assembly preserves a real delivery and prior kit purchases"),Resumed.Dispatch(0) &&
+        Resumed.Advance(2.) && Resumed.FinishRobot(C.Scout) && C.Load(Orbit) && C.HasRobot(C.Scout) &&
+        C.HasRobot(C.Hauler) && C.Remaining==7. && !C.Dispatch(0) && C.Total()==Supplies &&
+        C.Boxes[0]==17 && C.Boxes[5]==4 && C.Recovered.Contains(Receipt))) return false;
+    if (!TestTrue(TEXT("Original vacuum kit survives first robot"),C.Load(Folder) && C.bSuit &&
+        C.FinishRobot(C.Scout) && Resumed.Load(Folder) && Resumed.bSuit && Resumed.HasRobot(C.Scout))) return false;
+    UE_LOG(LogTemp,Display,TEXT("Robots | saved both kits, pending delivery, original vacuum kit and old stock"));
     UE_LOG(LogTemp,Display,TEXT("Atlas cargo | both wreck classes | exclusive claims | atomic shipments"));
     UE_LOG(LogTemp,Display,TEXT("Cargo | six tiers | all sources | seed, rollback and reload checked"));
     return true;

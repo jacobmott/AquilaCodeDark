@@ -1,0 +1,291 @@
+{
+  "round": 71,
+  "utc": "2026-12-18T10:53:28.142627+00:00",
+  "engine": "Epic Games Launcher 5.9.0 CL 61469031",
+  "runs": [
+    {
+      "folder": ".runtime/fighter-arena/20261218T103335.675275Z",
+      "test": "Extraction",
+      "buildTag": "I",
+      "frames": 2,
+      "success": false,
+      "spatial": [
+        "Spatial chart | 2048 marks | 232 behind | 1404 far | near 144.7 px | far 2.48 px | return ray"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261218T103335.675275Z/game.log",
+        "sha256": "b1844f0d4350b576f0ea5d4fda10d344acb77799a18f58f868a398ae4bf50afc"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261218T103335.675275Z/result.json",
+        "sha256": "f56f201c0f0b1f1a7c60592cf855f175615ff41f200d9d235bac6016e5d21e66"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261218T103403.936268Z",
+      "test": "StarAtlas",
+      "buildTag": "I",
+      "frames": 9,
+      "success": true,
+      "spatial": [],
+      "log": {
+        "file": ".runtime/fighter-arena/20261218T103403.936268Z/game.log",
+        "sha256": "92eff9d17edba52aa3e8813dec978e54288c529f07cf032740ff7415ef14edeb"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261218T103403.936268Z/result.json",
+        "sha256": "d86275b4e9d6943d5508e01cf753299156b8564c8a4b1f0d9c1fa93e040156de"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261218T103628.103769Z",
+      "test": "Extraction",
+      "buildTag": "J",
+      "frames": 15,
+      "success": true,
+      "spatial": [
+        "Spatial chart | 2048 marks | 232 behind | 1404 far | near 144.7 px | far 2.48 px | return ray",
+        "Spatial chart | 1024 marks | 101 behind | 726 far | near 143.6 px | far 1.56 px | return ray"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261218T103628.103769Z/game.log",
+        "sha256": "0ec4368eecf3c0c6d5bc3f546925c5d664018dc2394a86a97ce455377dd6843b"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261218T103628.103769Z/result.json",
+        "sha256": "bdc50df414b7cb20a7af1fb8ee1906ddb27c31a6c1fc1705fcedb4699a90fcfb"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261218T103740.298160Z",
+      "test": "StarAtlas",
+      "buildTag": "J",
+      "frames": 9,
+      "success": true,
+      "spatial": [],
+      "log": {
+        "file": ".runtime/fighter-arena/20261218T103740.298160Z/game.log",
+        "sha256": "8769b7cb6304427c2f022363a69b209a6703625e8b619c4dd988c57158774d1b"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261218T103740.298160Z/result.json",
+        "sha256": "20735a94cccf15f3616e0553078a3624784e28548f29961bb2c3849ce6f5dfa4"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261218T104156.941735Z",
+      "test": "Extraction",
+      "buildTag": "K",
+      "frames": 15,
+      "success": true,
+      "spatial": [
+        "Spatial chart | 2048 marks | 232 behind | 1404 far | near 144.7 px | far 2.48 px | return ray",
+        "Spatial chart | 1024 marks | 101 behind | 726 far | near 143.6 px | far 1.56 px | return ray"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261218T104156.941735Z/game.log",
+        "sha256": "23b93d8059b05b65dae7bd1fbd6ad34f395a6d07f307fbd85fe20b05e8b90ba6"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261218T104156.941735Z/result.json",
+        "sha256": "3e60e15aa6d2683d359d47cbe9915e866ed36c61dc4ab306a61272e34f910a6c"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261218T104340.783121Z",
+      "test": "StarAtlas",
+      "buildTag": "K",
+      "frames": 9,
+      "success": true,
+      "spatial": [],
+      "log": {
+        "file": ".runtime/fighter-arena/20261218T104340.783121Z/game.log",
+        "sha256": "9106343ba3f3e022877d0032301cd5e0e06fc5b981136bc5182b84699d7ba49c"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261218T104340.783121Z/result.json",
+        "sha256": "a79af17ce7444a927c78e176c7ccdd3959a08068e1b93f290d7bf84c8d700d6d"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261218T104424.984869Z",
+      "test": "Extraction",
+      "buildTag": "K",
+      "frames": 2525,
+      "success": true,
+      "spatial": [],
+      "log": {
+        "file": ".runtime/fighter-arena/20261218T104424.984869Z/game.log",
+        "sha256": "4ecb1bd2998fa5fde8119103bb209b1a5bd23c410227f77691bf12767c6ce2ea"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261218T104424.984869Z/result.json",
+        "sha256": "820dd85d1bae22d8af94d9861626e87a2dcea2fe61edcaa8efb8df0a1395492a"
+      }
+    }
+  ],
+  "comparison": {
+    "original": {
+      "file": "Docs/Testing/native-extraction-polish-film.json",
+      "sha256": "84e6cdf2daf0076583db38c27db145f6831567388484543e41a129fcf3a5e1ca"
+    },
+    "stopsMatched": 17,
+    "galaxyMatches": 495,
+    "starMatches": 219,
+    "compareFrames": [
+      70,
+      213,
+      366,
+      2137
+    ],
+    "earlierSurvey": {
+      "file": ".runtime/fighter-arena/20261218T100203.613282Z/frames/Loop0503.png",
+      "sha256": "4d2dcca2f34f8f6bb17c68595f438c2bf2e43bd90f8b7fe6a9d6e2705f8df022"
+    }
+  },
+  "control": "Live Windows automation in a fresh profile. Scripted menu, projected chart and deck selections, camera moves. No input injection or seeded rewards.",
+  "source": {
+    "nativeInputs": 225,
+    "changesSinceRound70": [
+      "native/Aquila/Source/Aquila/AquilaAtlas.cpp",
+      "native/Aquila/Source/Aquila/AquilaAtlas.h",
+      "native/Aquila/Source/Aquila/AquilaAtlasControls.cpp",
+      "native/Aquila/Source/Aquila/AquilaAtlasDeepField.inl",
+      "native/Aquila/Source/Aquila/AquilaAtlasDocks.cpp",
+      "native/Aquila/Source/Aquila/AquilaAtlasInstruments.cpp",
+      "native/Aquila/Source/Aquila/AquilaAtlasLight.cpp",
+      "native/Aquila/Source/Aquila/AquilaAtlasSearch.cpp",
+      "native/Aquila/Source/Aquila/AquilaExtractionTests.cpp",
+      "native/Aquila/Source/Aquila/AquilaExtractionTour.inl"
+    ],
+    "manifest": {
+      "file": ".runtime/arena67/srcK.json",
+      "sha256": "5dfad94f796e033c3cd723233e9bbeaf788a0018b7eb0f07f7caf774c9f5be8c"
+    },
+    "route": {
+      "file": "native/Aquila/Source/Aquila/AquilaExtractionTour.inl",
+      "sha256": "71be63cff75968fb620dfefa186873cfba24a7e56e8f9b264d9ba691023b3e93"
+    },
+    "launcher": {
+      "file": "scripts/ship-art-review/fighter_arena.py",
+      "sha256": "824ba4f47c961cc2055e784f61e647083623fa542bd07656cd4ea02ed7d5d0b6"
+    },
+    "encoder": {
+      "file": "scripts/ship-art-review/extraction_film.py",
+      "sha256": "d95c610da790abbf9f65bfdfae3395622ccec25f41c8f6d52a941d0b57762f4c"
+    }
+  },
+  "binary": {
+    "file": ".runtime/arena67/buildK/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "39692e470099a34b425540481a9331c8c428b0422565b618c54d65b0410da0e9"
+  },
+  "package": {
+    "file": ".runtime/arena67/buildK/Windows/Aquila.exe",
+    "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+  },
+  "log": {
+    "file": ".runtime/fighter-arena/20261218T104424.984869Z/game.log",
+    "sha256": "4ecb1bd2998fa5fde8119103bb209b1a5bd23c410227f77691bf12767c6ce2ea"
+  },
+  "result": {
+    "file": ".runtime/fighter-arena/20261218T104424.984869Z/result.json",
+    "sha256": "820dd85d1bae22d8af94d9861626e87a2dcea2fe61edcaa8efb8df0a1395492a"
+  },
+  "events": [
+    "Extraction filter | galaxy Xanen | 1433 | speed 70 blast 50 | score 94",
+    "Extraction launch | Xanen | Alneth 000108 | planet Iovos 2 | Xanen silk | 7 supplies out",
+    "Extraction clear | frames 443 | hull 100.0 shield 89.3 wing 0.0 | cargo 3 field 2",
+    "Extraction hold | 7 | ore 3 | time left 47.0",
+    "Extraction home | 8 crates 6 ore | 25 supplies | 5 green",
+    "Extraction award | GRAY | COPPER | 6",
+    "Extraction award | GREEN | COPPER | 14",
+    "Extraction filmed | 2165 frames | 8 crates | 6 ore | grade 1 | stock 20 | sealed 7"
+  ],
+  "cargo": {
+    "delivered": 8,
+    "ore": 6,
+    "opened": 1,
+    "grade": 1,
+    "sealed": 7,
+    "reloadedUnits": 20,
+    "awards": [
+      {
+        "grade": "GRAY",
+        "item": "COPPER",
+        "amount": 6
+      },
+      {
+        "grade": "GREEN",
+        "item": "COPPER",
+        "amount": 14
+      }
+    ]
+  },
+  "timing": "30 Hz game clock. Four seconds of recovery sampled at 5x. Final mining wait sampled at 10x. Normal in-game 20-second service actions. No loading wait before deck.",
+  "flight": {
+    "file": ".runtime/fighter-arena/20261218T104424.984869Z/Aquila-Flight.mp4",
+    "sha256": "c93449315957940d1ad2945d54de985a59f8789d0191a5c0af9b0f52e03beb41",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "12.000000",
+      "nb_read_frames": "360",
+      "bytes": 16381617,
+      "stops": {
+        "galaxies": 0,
+        "stars": 180
+      }
+    },
+    "poster": {
+      "file": ".runtime/fighter-arena/20261218T104424.984869Z/frames/Flight0115.png",
+      "sha256": "77f0f9f37734da653af349cc5f1c5f39d59af6c47c7b72d36a0cfe9d7cd64f91"
+    },
+    "mp4Chapters": 2
+  },
+  "clip": {
+    "file": ".runtime/fighter-arena/20261218T104424.984869Z/Aquila-Extraction.mp4",
+    "sha256": "2efb65fdbb514f0b5f96ae315244f74682bd49c5f07e9c05fdeb2ca463601fa5",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "72.166667",
+      "nb_read_frames": "2165",
+      "bytes": 55783869,
+      "stops": {
+        "menu": 0,
+        "universe": 44,
+        "filters": 84,
+        "galaxy": 277,
+        "planet": 414,
+        "base": 549,
+        "loadout": 614,
+        "combat": 762,
+        "salvage": 1206,
+        "fast": 1290,
+        "repairs": 1314,
+        "haul": 1501,
+        "extract": 1508,
+        "return": 1669,
+        "corvette": 1772,
+        "treasure": 1906,
+        "reveal": 2003
+      }
+    },
+    "poster": {
+      "file": ".runtime/fighter-arena/20261218T104424.984869Z/frames/Loop0213.png",
+      "sha256": "ba4350e2a308468cfdd3a36174cdfc6da23c37e1412c0b2a1d376cedc3b3c2ab"
+    },
+    "mp4Chapters": 13
+  },
+  "protection": "Checked both real journals and both original simulator wins before and after. No changes.",
+  "issues": [
+    "First test rejected the rear approach to a danger control. Extended the visible range. Later adjusted tags around filters."
+  ],
+  "limits": "Silent. No physical input, sustained performance or Android checks."
+}

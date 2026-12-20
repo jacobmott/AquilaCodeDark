@@ -10,7 +10,7 @@
 namespace AquilaProjection
 {
 // Unlit surface masks, shared by all controls and all six display mounts in this visit.
-enum Pattern { Screen, Soft, Dial, Sun };
+enum Pattern { Screen, Soft, Dial, Sun, Information, Glint };
 UTexture2D* PatternMap(Pattern Style)
 {
     constexpr int Side=512;
@@ -25,6 +25,21 @@ UTexture2D* PatternMap(Pattern Style)
         const double R=FMath::Sqrt(U*U+V*V);
         const double Angle=FMath::Atan2(V,U);
         double A=0.,Intensity=1.;
+        if (Style==Information)
+        {
+            const double Ring=FMath::Abs(R-.827)-.077;
+            const double Dot=FMath::Sqrt(U*U+FMath::Square(V+.413))-.14;
+            const double Stem=FMath::Max(W-.127,FMath::Abs(V-.153)-.297);
+            const double Foot=FMath::Max(W-.249,FMath::Abs(V-.416)-.074);
+            const double Edge=FMath::Min(FMath::Min(Ring,Dot),FMath::Min(Stem,Foot));
+            A=Unit(.5-Edge*160.)+.17*FMath::Exp(-24.*FMath::Abs(Edge))*double(Edge>0.);
+            A=Unit(A);
+        }
+        if (Style==Glint)
+        {
+            const double Catch=FMath::Pow(Unit(.5+.5*FMath::Cos(Angle)),7.);
+            A=Catch*Unit(1.35-6.9*FMath::Abs(R-.824));
+        }
         if (Style==Screen)
         {
             const double Edge=FMath::Min3(1.-W,1.-H,(1.88-W-H)*.71);
@@ -101,6 +116,13 @@ void AAquilaTreasureRoom::BuildLight()
     Mist=PatternMap(Soft);
     Shaft=PatternMap(Sun);
     Halo=PatternMap(Dial);
+    auto* Emblem=PatternMap(Information);
+    Inlay=PaintLight(Emblem,{.38f,1.4f,1.8f,.92f});
+    LitInlay=PaintLight(Emblem,{1.45f,3.7f,4.f,1.f});
+    HeldInlay=PaintLight(Emblem,{4.2f,2.3f,.44f,1.f});
+    RimLight=PaintLight(PatternMap(Glint),FLinearColor::White);
+    Rim=Project(RootComponent,RimLight,FTransform::Identity,1.,1.,8);
+    Rim->SetVisibility(false);
     Rays=PaintLight(Shaft,FLinearColor::White);
     Flare=PaintLight(Halo,FLinearColor::White);
     Wave=Project(RootComponent,Flare,FTransform(FRotator(90,0,0),FVector(0.,0.,1.39)),1.,1.,1);
@@ -112,7 +134,6 @@ void AAquilaTreasureRoom::BuildLight()
     Sparks->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     Sparks->SetCastShadow(false);
     Sparks->RegisterComponent();
-    auto* Shade=PaintLight(Glass,{.004f,.021f,.043f,1.23f});
     for (int I=0;I<6;++I)
     {
         auto& P=Prizes[I];
@@ -124,9 +145,16 @@ void AAquilaTreasureRoom::BuildLight()
         P.Orbit=Project(P.Mount,PaintLight(Halo,Color),FTransform(FRotator(17,180,0),FVector(.18,0,.048)),1.28,1.28);
         Color.A=.34f;
         Project(P.Mount,PaintLight(Mist,Color),FTransform(FRotator(0,180,0),FVector(.2,0,0)),1.98,1.98,-1);
-        P.Tag=Project(P.Mount,Shade,FTransform(FRotator(0,180,0),FVector(-.055,0,-.72)),1.425,.402,5);
-        P.Name=Sign(TEXT(""),{-.07,0,-.625},.136,Tint(I),180,P.Mount);
-        P.Count=Sign(TEXT(""),{-.07,0,-.801},.154,FColor(243,251,255),180,P.Mount);
+        // The stable gimbal travels with the specimen while the mineral rotates inside it.
+        const FRotator Front(0,180,0);
+        Part({0,0,-.553},{.48,.48,.087},Bronze,false,FRotator::ZeroRotator,CylinderShape,P.Mount);
+        Part({0,0,-.531},{.51,.51,.018},Ice,false,FRotator::ZeroRotator,CylinderShape,P.Mount);
+        Part({0,0,-.66},{.217,.42,.19},Graphite,false,FRotator::ZeroRotator,BoxShape,P.Mount);
+        Engrave(Reward0+I,P.Mount,FTransform(Front,FVector(-.109,0,-.659)),.191);
+        auto* Display=Reader(Reward0+I,P.Mount,FTransform(Front,FVector(0.,0.,-.9)),1.39,.316);
+        P.Name=Sign(TEXT(""),{.012,0,.073},.113,Tint(I),0.,Display);
+        P.Count=Sign(TEXT(""),{.012,0,-.068},.139,FColor(243,251,255),0.,Display);
+        Display->SetVisibility(false,true);
         P.Mount->SetVisibility(false,true);
     }
     BeamFan->SetVisibility(false);
@@ -157,11 +185,8 @@ void AAquilaTreasureRoom::PreparePrizes()
 
 void AAquilaTreasureRoom::AnimateLight(float Seconds)
 {
-    const double Time=GetWorld()->GetTimeSeconds();
-    for (int I=0; I<2; ++I)
-        Sweep[I]->SetRelativeLocation({148.5,I ? 317. : -317.,77.+350.*FMath::Frac(Time*.195+.5*I)});
     const bool Open=Tier>=0 && Reveal>0.f;
-    // Split the projection around the display. Keep dispatch hit tests in the moving panel's space.
+    // Move the two equipment racks away from the emerging specimens.
     const float Previous=Spread;
     Spread=FMath::FInterpConstantTo(Spread,Open && !bStock ? 1.f : 0.f,Seconds,1.65f);
     if (Spread!=Previous)
@@ -173,7 +198,12 @@ void AAquilaTreasureRoom::AnimateLight(float Seconds)
     {
         auto& P=Prizes[I];
         const bool Visible=Open && I<Shown;
-        if (Visible!=P.Mount->IsVisible()) P.Mount->SetVisibility(Visible,true);
+        if (Visible!=P.Mount->IsVisible())
+        {
+            P.Mount->SetVisibility(Visible,true);
+            Stamps[Reward0+I].Reader->SetVisibility(false,true);
+            if (Reading==Reward0+I) Dismiss();
+        }
         if (!Visible) continue;
         const bool Hero=I==Tier;
         const double Age=FMath::Max(0.,Elapsed-2.6*(.28+I/8.5));
@@ -188,9 +218,7 @@ void AAquilaTreasureRoom::AnimateLight(float Seconds)
         P.Mount->SetRelativeScale3D(FVector((Hero ? 1.08 : .546)*(.019+.981*U+.31*Pop)));
         P.Gem->SetRelativeRotation(FRotator(5.*FMath::Sin(2.*Age),40.*Age+150.*U+57.*I,3.*FMath::Cos(Age)));
         P.Orbit->SetRelativeRotation(FRotator(10.+11.*FMath::Sin(1.4*Age),180.,-36.*Age));
-        P.Tag->SetVisibility(U>.88);
-        P.Name->SetVisibility(U>.88);
-        P.Count->SetVisibility(U>.88);
+        Stamps[Reward0+I].Letter->SetVisibility(U>.88);
     }
     if (!Open || Reveal<.148f)
     {

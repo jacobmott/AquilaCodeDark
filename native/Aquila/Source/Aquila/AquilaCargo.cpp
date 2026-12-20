@@ -12,7 +12,7 @@ namespace AquilaCargo
 {
 constexpr double Times[]={9.,12.,15.};
 constexpr int32 SuitCost=5, MaxWrecks=1048576;
-constexpr uint32 Magic=0x31435141; // AQC1
+constexpr uint32 Magic=0x31435141, WithRobots=0x32435141; // AQC1 and AQC2
 constexpr int32 MaxBytes=512+16*MaxWrecks;
 
 FString Slot(const FString& Folder,uint32 Revision)
@@ -71,11 +71,14 @@ bool FAquilaCargo::Valid() const
 // Fixed-width, bounded fields. The only variable length is the set of claimed wrecks.
 bool FAquilaCargo::Serialize(FArchive& Ar,FAquilaCargo& S)
 {
-    uint32 Tag=AquilaCargo::Magic;
-    uint8 Suit=uint8(S.bSuit);
+    // Old holds retain their exact format until the first robot is installed.
+    uint32 Tag=S.Robots ? AquilaCargo::WithRobots : AquilaCargo::Magic;
+    uint8 Suit=uint8(S.bSuit)|(S.Robots<<1);
     Ar << Tag << S.Revision << S.Seed << S.Delivery << Suit << S.Job << S.Remaining << S.Duration << S.LastTier;
-    if (Tag!=AquilaCargo::Magic || !S.Revision || Suit>1) return false;
-    S.bSuit=Suit!=0;
+    if (!S.Revision || (Tag!=AquilaCargo::Magic && Tag!=AquilaCargo::WithRobots)) return false;
+    if (Tag==AquilaCargo::Magic ? Suit>1 : (Suit<2 || Suit>7)) return false;
+    S.bSuit=(Suit&1)!=0;
+    S.Robots=Suit>>1;
     for (int32 T=0; T<Tiers; ++T)
     {
         Ar << S.Boxes[T] << S.LastType[T] << S.LastAmount[T];
@@ -191,11 +194,13 @@ bool FAquilaCargo::ClaimSite(FGuid WreckId)
     return Commit(Next);
 }
 
-bool FAquilaCargo::Deposit(const int32 (&Delivered)[Tiers])
+bool FAquilaCargo::Deposit(const int32 (&Delivered)[Tiers],FGuid Receipt)
 {
-    // Only a docked shuttle can credit crates. Leave the Treasure Room's own
-    // trip, reserved capacity, reveal and next random roll intact.
+    // Journal the expedition receipt in the same transaction as its boxes.
+    // Recovery after an interrupted shipyard acknowledgment must not pay twice.
+    if (Receipt.IsValid() && Recovered.Contains(Receipt)) return true;
     FAquilaCargo Next=*this;
+    if (Receipt.IsValid()) Next.Recovered.Add(Receipt);
     bool Any=false;
     for (int32 T=0; T<Tiers; ++T)
     {
@@ -204,6 +209,16 @@ bool FAquilaCargo::Deposit(const int32 (&Delivered)[Tiers])
         if (Delivered[T]>0) Any=true;
     }
     return Any && Commit(Next);
+}
+
+bool FAquilaCargo::FinishRobot(int32 Slot)
+{
+    if (Slot<0 || Slot>=RobotCount || HasRobot(Slot)) return false;
+    // Each press starts with one matching kit. Only a finished, saved unit
+    // consumes the kit. A duplicate or stale order never grants a second one.
+    FAquilaCargo Next=*this;
+    Next.Robots|=uint8(1u<<Slot);
+    return Commit(Next);
 }
 
 bool FAquilaCargo::Dispatch(int32 Source,FGuid Wreck)

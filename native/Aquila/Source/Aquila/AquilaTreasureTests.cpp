@@ -1,5 +1,6 @@
 #if WITH_DEV_AUTOMATION_TESTS && PLATFORM_WINDOWS
 #include "AquilaTreasureRoom.h"
+#include "AquilaInspection.h"
 #include "AquilaBoarding.h"
 #include "AquilaFlightPawn.h"
 #include "AquilaGameMode.h"
@@ -9,6 +10,7 @@
 #include "Components/CapsuleComponent.h"
 #include "Components/TextRenderComponent.h"
 #include "Materials/MaterialInterface.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "MaterialShared.h"
 #include "ProceduralMeshComponent.h"
 #include "Engine/Engine.h"
@@ -103,7 +105,56 @@ class FAquilaTreasureWalk : public IAutomationLatentCommand
         Opened=Grade;
         const FVector From(-5.4,0.,1.64);
         if (R->PointedAt(From,(FVector(-.62,0.,1.12)-From).GetSafeNormal())!=Room::OpenCrate) return false;
+        if (R->SealLabel->IsVisible() || !R->InspectSeal() || !R->SealLabel->IsVisible() ||
+            !R->SealLabel->Text.ToString().Contains(C.Grade(Grade))) return false;
+        R->Inspect(INDEX_NONE);
+        if (R->SealLabel->IsVisible() || !SameStock()) return false;
         return Press(Room::OpenCrate);
+    }
+
+    bool CheckEngravings(Room& R) const
+    {
+        const FVector Eye(-5.4,0.,1.64);
+        for (const auto& Mark : R.Stamps)
+            if (!Mark.Letter || !Mark.Reader || Mark.Reader->IsVisible() ||
+                Mark.Letter->GetCollisionEnabled()!=ECollisionEnabled::NoCollision) return false;
+        // The same switch is usable beyond the small engraved pocket, without exposing any text.
+        const auto& Vale=R.Keys[Room::Garden];
+        int32 Found=INDEX_NONE;
+        const FVector Ray=(Vale.Face.GetLocation()-Eye).GetSafeNormal();
+        if (R.PointedAt(Eye,Ray,&Found)!=Room::Garden || Found!=INDEX_NONE || Vale.Ink->IsVisible()) return false;
+        const auto* Stamp=R.Stamps[Room::Garden].Letter;
+        const auto Frame=Stamp->GetComponentTransform().GetRelativeTransform(R.GetActorTransform());
+        const FVector Center=Frame.GetLocation()*.01;
+        const FVector On=(Center-Eye).GetSafeNormal();
+        const FVector Side=Frame.GetRotation().GetRightVector()*R.Stamps[Room::Garden].Width;
+        const FVector ApproachRay=(Center+Side-Eye).GetSafeNormal();
+        int32 Nearby=INDEX_NONE;
+        R.PointedAt(Eye,ApproachRay,&Found,&Nearby);
+        if (Nearby!=Room::Garden || Found!=INDEX_NONE) return false;
+        R.Approach(Nearby,.25f);
+        if (R.Rim->IsVisible()==AquilaInspection::ReducedMotion() || Vale.Ink->IsVisible()) return false;
+        R.Approach(Nearby,.78f);
+        R.Approach(Nearby,.1f);
+        if (R.Rim->IsVisible() || R.PointedAt(Eye,On)!=INDEX_NONE ||
+            R.PointedAt(Eye,On,&Found)!=INDEX_NONE || Found!=Room::Garden) return false;
+        if (!R.Review(Found,false) || !Vale.Ink->IsVisible() || Stamp->GetMaterial(0)!=R.LitInlay.Get()) return false;
+        if (!R.Review(Found,true) || !R.Review(INDEX_NONE,false) || !Vale.Ink->IsVisible() ||
+            Stamp->GetMaterial(0)!=R.HeldInlay.Get()) return false;
+        if (!R.Review(Found,true) || !R.Review(Found,false) || Vale.Ink->IsVisible() ||
+            Stamp->GetMaterial(0)!=R.Inlay.Get()) return false;
+        if (R.Review(INDEX_NONE,false) || !R.Review(Found,true) || !R.Review(INDEX_NONE,true) ||
+            R.Pinned!=INDEX_NONE || Vale.Ink->IsVisible()) return false;
+        if (!R.Review(Found,true) || !R.Review(Room::Barren,true) || Vale.Ink->IsVisible() ||
+            R.Pinned!=Room::Barren || !R.Dismiss() || R.Dismiss()) return false;
+        UE_LOG(LogTemp,Display,TEXT("Treasure Room | information rim, safe center ray, pin, transfer, dismissal and rearm verified"));
+        if (!R.InspectFromEntry(Room::Garden) || !Vale.Ink->IsVisible()) return false;
+        // Equipment requirements must remain discoverable on a disabled route.
+        const auto& Rime=R.Keys[Room::Barren];
+        if (!R.InspectFromEntry(Room::Barren) || Vale.Ink->IsVisible() || Rime.Enabled ||
+            !Rime.Ink->IsVisible() || !Rime.Ink->Text.ToString().Contains(TEXT("VACUUM KIT"))) return false;
+        R.Inspect(INDEX_NONE);
+        return !Rime.Ink->IsVisible() && G.Cargo.Job==INDEX_NONE;
     }
 
     bool WalkThrough(const Room& R) const
@@ -146,10 +197,14 @@ class FAquilaTreasureWalk : public IAutomationLatentCommand
             {
                 const auto& Prize=R->Prizes[I];
                 if (Prize.Mount->IsVisible()!=(I<=Grade)) return false;
-                if (I<=Grade && (Prize.Type!=C.LastType[I] || Prize.Gem->GetNumChildrenComponents()!=1 ||
+                if (I>Grade) continue;
+                if (Prize.Type!=C.LastType[I] || Prize.Gem->GetNumChildrenComponents()!=1 ||
+                    Prize.Count->IsVisible() || Prize.Name->IsVisible() || !R->InspectReward(I) ||
                     !Prize.Count->IsVisible() || !Prize.Name->IsVisible() ||
-                    Prize.Count->Text.ToString()!=FString::Printf(TEXT("+%d  %s"),C.LastAmount[I],C.Resource(C.LastType[I]))))
+                    Prize.Count->Text.ToString()!=FString::Printf(TEXT("+%d  %s"),C.LastAmount[I],C.Resource(C.LastType[I])))
                     return false;
+                R->Inspect(INDEX_NONE);
+                if (Prize.Name->IsVisible() || Prize.Count->IsVisible()) return false;
             }
         }
         if (C.LastTier!=Grade || Grade<0 || Grade>=FAquilaCargo::Tiers) return false;
@@ -203,6 +258,7 @@ public:
                 !R->CrateRoot || !R->CrateLid || R->CrateRoot->IsVisible())
                 return Fail(TEXT("Fresh room unavailable"));
             if (!WalkThrough(*R)) return Fail(TEXT("Hologram collision or opacity"));
+            if (!CheckEngravings(*R)) return Fail(TEXT("Treasure engravings"));
             Snap(TEXT("arrival"));
             break;
         case 2:
@@ -226,8 +282,8 @@ public:
             if (!Received()) return Fail(TEXT("Incorrect first award"));
             Before=C;
             if (!Press(Room::Suit) || !C.bSuit || C.Total()!=Before.Total()-5)
-                return Fail(TEXT("Suit purchase"));
-            if (!Send(Room::Barren,1) || !FinishTrip()) return Fail(TEXT("Suited flight"));
+                return Fail(TEXT("Vacuum kit purchase"));
+            if (!Send(Room::Barren,1) || !FinishTrip()) return Fail(TEXT("Vacuum-rated robot flight"));
             break;
         case 7:
             if (C.Job!=INDEX_NONE) return false;
@@ -303,6 +359,8 @@ public:
             Wait=14;
             break;
         case 18:
+            if (!R->InspectFromEntry(Room::Row0) || !R->Detail[0]->IsVisible() ||
+                R->Detail[0]->Text.ToString()!=C.Resource(0)) return Fail(TEXT("Stock engraving"));
             Snap(TEXT("stock"));
             break;
         case 19:
@@ -322,6 +380,10 @@ public:
             if (!Press(Room::Exit)) return true;
             if (P.TreasureRoom || !P.GetController() || G.Session()!=EAquilaSession::Menu)
                 return Fail(TEXT("Final menu return"));
+            if (!CastChecked<APlayerController>(P.GetController())->bShowMouseCursor ||
+                G.GetWorld()->GetGameViewport()->GetMouseCaptureMode()!=P.ExteriorCapture)
+                return Fail(TEXT("Menu cursor restoration"));
+            UE_LOG(LogTemp,Display,TEXT("Treasure Room | inspection ray, locked route, seal, six prizes, inventory and menu cursor verified"));
             UE_LOG(LogTemp,Display,TEXT("Treasure Room | verified both planets, gear, delayed pickup, six grades, unique wreck and return | %d units"),C.Total());
             return true;
         }

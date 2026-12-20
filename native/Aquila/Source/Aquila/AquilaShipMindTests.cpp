@@ -10,6 +10,18 @@ bool FAquilaShipMindTest::RunTest(const FString&)
     using enum EAquilaShipFeeling;
     FAquilaCampaign C;
     C.BeginDuel(FAquilaDuelLoadout::Carriers(),true);
+    // The player's signal can reach either carrier without assuming a human on the bridge.
+    for (bool Glacier : {false,true})
+    {
+        FAquilaShipMind Peer;
+        for (auto Mood : {Steady,Hurt,Critical,Ahead,Safe})
+        {
+            Peer.Feeling=Mood;
+            Peer.Answer(C,Glacier,EAquilaShipQuestion::Feeling);
+            TestTrue(TEXT("Each carrier answers the linked core"),!Peer.LastLine.IsEmpty() &&
+                !Peer.LastLine.Contains(TEXT("Captain")) && !Peer.LastLine.Contains(TEXT("human")));
+        }
+    }
     FAquilaShipMind Minds[2];
     auto Observe=[&](double Dt){for (int32 I=0;I<2;++I) Minds[I].Observe(C,I!=0,Dt);};
     Observe(.1);
@@ -234,7 +246,7 @@ public:
             if (!Test.TestTrue(TEXT("This carrier's bridge is live before speaking"),P.DuelVisitor && !P.BeforeCore)) return Finish();
             OriginalBridge=P.DuelVisitor->GetActorLocation();
             P.bIntercomOpen=true; Listen(Take(TEXT("bridge"))); P.AskShip(EAquilaShipQuestion::Reassure);
-            Test.TestTrue(TEXT("The captain's reply reaches only this ship"),Mind.bReassured && !G.ShipMinds[1-Side].bReassured);
+            Test.TestTrue(TEXT("The core's reply reaches only the selected ship"),Mind.bReassured && !G.ShipMinds[1-Side].bReassured);
             Stage=EStep::Reply; break;
         case EStep::Core:
             P.TravelToCore();

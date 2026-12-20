@@ -487,6 +487,1045 @@ def gallery_players(out, turn):
     return media, player
 
 
+def trip_player(out, trip, turn, earlier):
+    root = HERE.parents[1]
+    comparison = trip["comparison"]
+    prior = json.loads((root / comparison["original"]["file"]).read_bytes())
+    media, player = gallery_players(out, turn)
+    clip = trip["clip"]
+    stops = clip["stream"]["stops"]
+    if stops != prior["clip"]["stream"]["stops"]:
+        raise ValueError("Match the chapter times before offering a comparison")
+    chapters = [
+        ("menu", "Start", "Open PvE Extraction with a fresh crew."),
+        ("filters", "Galaxy filters", "Watch the chart narrow to Xanen and the other matches."),
+        ("galaxy", "Danger", "Choose danger one and visit Alneth."),
+        ("planet", "Planets", "Select Iovos 2. The new survey shows five scouts first, then six scouts and a gunship."),
+        ("base", "Home base", "Found a local yard and claim the first cutter."),
+        ("loadout", "Loadout", "Seven supplies fill the six bays. The hold fits ten crates."),
+        ("combat", "Wave one", "The fighter engages the scouts while the crew mines and gathers wrecks."),
+        ("salvage", "Salvage", "The shuttle brings back crates during the break."),
+        ("fast", None, "Brief salvage wait at 5× speed."),
+        ("repairs", "Repairs", "Replace the fighter, recharge shields and reload. Each action uses 20 seconds."),
+        ("haul", None, "Final mining wait at 10× speed."),
+        ("extract", "Extract", "Watch the four-second jump. Only the cargo aboard comes home."),
+        ("return", "Unload", "Eight crates and six units of Xanen silk reach port."),
+        ("corvette", "Corvette", "Spend eight supplies on a corvette. Keep the original cutter."),
+        ("treasure", "Treasure Room", "The same cargo arrives in the Treasure Room."),
+        ("reveal", "Open crate", "One green crate opens. Seven stay sealed."),
+    ]
+    if turn == 71:
+        chapters[1:3] = [
+            ("filters", "Galaxy filters", "The camera passes the floating tools. Watch for Xanen near the center."),
+            ("galaxy", "Danger", "Narrow the field to danger one. Follow Alneth into the planetary survey."),
+        ]
+    marks = [(round(stops[key] / 30, 3), name) for key, name, _ in chapters if name]
+    seconds = float(clip["stream"]["duration"])
+    body = player("extraction", clip, 1, f"Iovos 2 · {seconds:.1f} seconds · Windows · Silent", marks)
+    previous = media(prior["clip"]["file"], f"r{earlier}-extraction.mp4")
+    poster = media(comparison["earlierSurvey"]["file"], "r69-earlier.png" if turn == 70 else f"r{earlier}-extraction.png")
+    if "<video " in body and previous and poster:
+        # One script attaches to both figures, even after the report moves the lead player.
+        script = page.copy_media(HERE / "compare-extraction.js", out, name="r70-compare.js") if turn == 70 else None
+        install = f'<script src="{script}" defer></script>' if script else ""
+        names = ("Filters", "Danger", "Planets", "Loot") if turn == 70 else ("Approach", "Galaxies", "Stars", "Loot")
+        stops_html = "".join(f'<button type="button" data-pause-at="{frame/30:.5f}">{title}</button>'
+                             for frame, title in zip(comparison["compareFrames"], names))
+        controls = f"""<div data-trip-compare hidden>
+        <div class="switch70" role="group" aria-label="Choose a playthrough">
+          <button type="button" data-cut="media/r{turn}-extraction.mp4" data-poster="media/r{turn}-extraction.png" aria-pressed="true">{"Polished" if turn == 70 else "Deep space"}</button>
+          <button type="button" data-cut="{previous}" data-poster="{poster}" aria-pressed="false">{"Original" if turn == 70 else "Previous"}</button>
+        </div>
+        <div class="switch70" role="group" aria-label="Pause for comparison"><span>Pause at</span>{stops_html}</div>
+        </div>"""
+        guide = " ".join(f'<span data-trip-at="{stops[key]/30:.3f}"{"" if key=="menu" else " hidden"}>{html.escape(line)}</span>'
+                        for key, _, line in chapters)
+        body = body.replace("<figure>", '<figure class="trip70">' + controls, 1)
+        body = body.replace("</figcaption>", f'</figcaption><div class="guide70">{guide}</div>', 1)
+        body += f"""<style>
+        .trip70 [data-trip-compare]:not([hidden]),.trip70 .switch70{{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem}}
+        .trip70 [data-trip-compare]{{justify-content:space-between;margin:.2rem 0 .65rem;line-height:1.5}}
+        .trip70 .switch70 span{{font-size:.85rem;margin-right:.25rem}}
+        .trip70 .switch70 button{{color:inherit;background:transparent;border:1px solid #8492a894;border-radius:.5rem;
+            font:inherit;font-size:.9rem;padding:.38rem .72rem;cursor:pointer}}
+        .trip70 button[aria-pressed=true],.trip70 button[aria-current=time]{{color:white;background:#0b5559;border-color:#32bcb8}}
+        .trip70 button:focus-visible{{outline:2px solid #13b6ad;outline-offset:2px}}
+        .trip70 .guide70{{padding:.55rem .8rem;background:#14b8a610;border-left:3px solid #14b8a6;margin:.4rem 0}}
+        .trip70 .guide70 [hidden]{{display:none}}
+        </style>{install}
+        <p><a href="media/r{turn}-extraction.mp4" download="Aquila-Iovos-{turn}.mp4">Save {"polished" if turn == 70 else "deep space"} trip</a>
+        · <a href="{previous}" download="Aquila-Iovos-{earlier}.mp4">Save {"original" if turn == 70 else "previous"} trip</a></p>"""
+    elif not previous or not poster:
+        body += "<p>Original trip unavailable locally.</p>"
+    return body
+
+
+def compare_extraction(out):
+    root = HERE.parents[1]
+    trip = json.loads((root / "Docs/Testing/native-extraction-polish-film.json").read_bytes())
+    intro = decide.recap(
+        "Watch the full trip to Iovos 2 again. Pause on the planets and switch between Original and Polished. "
+        "Both runs stay at the same point in the trip.",
+        [("Filters", "Speed 70 and blast radius 50 found 495 galaxies. The crew chose Xanen."),
+         ("Danger", "219 stars in this sector match danger one."),
+         ("Survey", "Compare six worlds, ore yields and both waves before launch."),
+         ("Battle", "The cutter and its fighter faced five scouts. The ship left before the second wave."),
+         ("Home", "Eight crates reached port. The crew built a corvette and opened one green crate.")],
+        dict(did="Recorded a fresh trip with the same route, cutter and camera moves.",
+             why="Compare each change without hunting for the same scene twice.",
+             working="All 17 timing marks line up across both trips.",
+             not_working="Silent Windows capture. Scripted choices leave manual controls untested.",
+             next="Repeat the full trip after each polish pass."))
+    body = trip_player(out, trip, 70, 68)
+    body += ("<p>New crate roll gave nine water and eleven iron. The original gave ten titanium and twelve water. "
+             "The game ran combat and rolled both rewards. "
+             "Brief salvage and mining waits play at 5× and 10×.</p>")
+    intro += decide.info_thread("aquila-unreal-r70-compare", "Watch the whole trip or pause at Planets and switch versions.",
+                                body_html=body, short="Compare both trips")
+    intro += decide.whats_next("aquila-unreal-r70-next", "Home base and fitting are next on the polish list.",
+                               short="Next pass")
+    return page.entry(70, "Iovos 2 · Before and after chart polish", intro, when="2026-12-18 UTC")
+
+
+def civilization_direction():
+    intro = decide.recap(
+        "You’re the AI core. The machines we’ve built belong to your home civilization. "
+        "In another galaxy, an armored figure might have a human inside. A ship might be alive.",
+        [("Home", "Milky Way is the working name for your galaxy, where AI dominates."),
+         ("Our fleet", "The shipyard builds robots that can change jobs in battle."),
+         ("Other crews", "Humans could fight in powered suits."),
+         ("Other fleets", "Some civilizations might grow their ships and weapons."),
+         ("Variety", "Local materials shape which technologies work. Different settlements can use them differently.")],
+        dict(did="Saved the AI fleet as one civilization in a larger universe.",
+             why="Travel can change how you fight, repair and decide when to leave.",
+             working="The atlas already pairs local resources with ships and weapons.",
+             not_working="It doesn’t yet assign civilizations to galaxies.",
+             next="Compare how two civilizations handle the same damage before another wave."))
+    intro += decide.info_thread(
+        "aquila-unreal-r89-home", "The same hole in a hull could lead to two different decisions.",
+        body_html=("<p>Imagine the next wave is coming. Your robots can fit a spare plate.</p>"
+                   "<p>A living ship might regrow armor by consuming the harvest you came to collect.</p>"
+                   "<p>With a full hold, jumping home early might be worth more than winning the fight.</p>"
+                   "<p>This example is open. The game still uses the previous build.</p>"),
+        short="A repair example")
+    intro += decide.whats_next("aquila-unreal-r89-next",
+                               "The first civilization beyond home remains open. No new build planned yet.", short="Other civilizations")
+    return page.entry(89, "The AI core’s home galaxy", intro, when="2026-12-20 UTC")
+
+
+def walker_review(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-walkers.json").read_bytes())
+    intro = decide.recap(
+        "Two big robots replace the tanks. Either can break a fort, fight up close or unfold wings and fly. "
+        "Each carries a scout. Even the rifle robots have one.",
+        [("Deploy", "Press G above an ocean world. One fighter pack sends six robots."),
+         ("Size", "The 8 m gunner and 6.2 m brawler step past the infantry at the ramp."),
+         ("Siege", "A scout marks the gun position. Three shells break through its armor."),
+         ("Assault", "The rotary gun fires on approach. A hammer blow lands only within reach."),
+         ("Flight", "Wings open, legs fold and jets lift the same robot above the fight.")],
+        dict(did="Gave each heavy robot three jobs. Both sides also launch scouts.",
+             why="A survivor can cover a missing role without waiting for another drop.",
+             working="All six guards survived. Two mine crates came home among nine delivered.",
+             not_working="Only the gun positions can fall. You still deploy a fixed squad.",
+             next="Give the core a way to assign roles before the ramp opens."))
+    _, player = gallery_players(out, 88)
+    take = run["landing"]
+    stream = take["stream"]
+    body = player("walkers", take, 1, f'Salt Reach · {float(stream["duration"]):.1f} seconds · Silent',
+                  [(round(stream["stops"][key]/30, 3), title) for key, title in
+                   [("orbital", "Deploy"), ("drop", "Descent"), ("ramp", "Ramp"), ("chase", "Infantry"),
+                    ("field", "Walkers"), ("sensor", "Siege cannon"), ("mine", "Close combat"), ("city", "Transform"),
+                    ("flight", "Air support"), ("lift", "Cargo pickup"), ("return", "Orbit"),
+                    ("jump", "Jump"), ("home", "Home port")]])
+    body += ("<p>Watch for the green scout on the gunner’s back at 19 seconds, between the folded wings.</p>"
+             "<p>Start a fresh trip for walkers. Older saves keep their original squads.</p>"
+             "<p>Press 7 or 8 to follow a heavy robot. Use Tab to switch between survivors.</p>"
+             "<p>Z selects siege, C assault, V flight and T automatic orders. Damage carries across every change.</p>"
+             "<p>Use R to scout and fire, B to recall and dock, or K for a one-way strike.</p>"
+             "<p>The smaller walker automatically sends its scout on a one-way strike. Recall it before impact to keep it.</p>"
+             "<p>Two early tests assumed a casualty and an uninterrupted switch. Both assumptions failed.</p>"
+             "<p>Eight final Windows runs passed. Reload preserved a successful switch and one interrupted by destruction.</p>"
+             "<p>Both real journals and both original wins stayed intact.</p>"
+             "<p>Below, the shipyard and full extraction repeat the previous route without a landing.</p>")
+    body += inspection_tours(player, run)
+    intro += decide.info_thread("aquila-unreal-r88-walkers", "Watch the gunner leave the ramp, shell the fort and take flight.",
+                                body_html=body, short="Walkers and scouts")
+    intro += decide.whats_next("aquila-unreal-r88-next",
+                               "My pick is assigning jobs aboard the dropship. Waiting for your direction.", short="Plan the drop")
+    return page.entry(88, "Walkers take flight", intro, when="2026-12-20 UTC")
+
+
+def squad_review(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-mixed-squad.json").read_bytes())
+    intro = decide.recap(
+        "Two rifle robots run off the ramp. Two tanks roll after them. Two drones rise above the road. "
+        "Ride with any survivor while both squads fight for the mine.",
+        [("Deploy", "On an ocean world, press G in orbit. The whole squad costs one fighter pack."),
+         ("Infantry", "Humanoid robots take the flanks and fire their rifles on the move."),
+         ("Tanks", "Thick armor and heavy guns hold the road."),
+         ("Drones", "Twin rotors lift them above the tanks. Their guns can reach farther."),
+         ("Watch", "Press Tab to change robots, 3 to follow, 4 for optics or F to fly freely.")],
+        dict(did="Added walking infantry and flying drones to both squads at Salt Reach.",
+             why="The fight now reaches above the road and out to both flanks.",
+             working="Five robots survived. Nine crates reached home, including two from the mine.",
+             not_working="Both sides use a fixed mix. You cannot choose the lineup yet.",
+             next="Choose which machines board the dropship before launch."))
+    _, player = gallery_players(out, 87)
+    take = run["landing"]
+    stream = take["stream"]
+    body = player("squad", take, 1, f'Salt Reach · {float(stream["duration"]):.1f} seconds · Silent',
+                  [(round(stream["stops"][key]/30, 3), title) for key, title in
+                   [("orbital", "Deploy"), ("drop", "Descent"), ("ramp", "Open the ramp"), ("chase", "Infantry"),
+                    ("field", "Drone chase"), ("sensor", "Rifle optics"), ("mine", "Crossfire"), ("city", "Drone down"),
+                    ("flight", "Free flight"), ("lift", "Cargo pickup"), ("return", "Orbit"),
+                    ("jump", "Jump"), ("home", "Home port")]])
+    body += ("<p>Blue lights mark your machines. Orange fire comes from the raiders.</p>"
+             "<p>All three types fired on both sides. Windows tests checked saves midstride, during banking and during a drone crash.</p>"
+             "<p>Resuming a previous landing keeps its original tanks. Start a new trip for the mixed squad.</p>"
+             "<p>Manual controls, sustained performance and Android remain untested. Both original victories and both real journals stayed intact.</p>"
+             "<p>Below, the shipyard tour and full extraction repeat the previous route without a landing. Some waits shortened.</p>")
+    body += inspection_tours(player, run)
+    intro += decide.info_thread("aquila-unreal-r87-squad", "Follow the infantry down the ramp, then fly above them with a drone.",
+                                body_html=body, short="Mixed squad")
+    intro += decide.whats_next("aquila-unreal-r87-next",
+                               "My pick is squad selection at the dropship. Waiting for your direction.", short="Choose your squad")
+    return page.entry(87, "Infantry and drones at Salt Reach", intro, when="2026-12-20 UTC")
+
+
+def landing_review(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-salt-reach.json").read_bytes())
+    intro = decide.recap(
+        "Six guards land outside Salt Reach. Ride with one, watch from the mine or fly around the fight. "
+        "Your ship keeps fighting overhead. Get home alive to keep the cargo.",
+        [("Find the mine", "Open PvE Extraction and choose an ocean world. Start at danger one."),
+         ("Deploy", "Select the upper left bridge robot or press G. One fighter pack buys one squad."),
+         ("Watch", "Six camera views plus free flight. Tab follows the next surviving guard."),
+         ("Defend", "Beat the raiders and hold the road until the dropship returns."),
+         ("Extract", "Jump early and the unfinished shipment stays behind.")],
+        dict(did="Built the first ground battle on an inhabited planet.",
+             why="You can watch your machines defend the mine while the orbital battle continues.",
+             working="Five guards survived. Two crates from the mine brought the total home to nine.",
+             not_working="All ocean worlds share one site. You cannot build the army or give individual orders yet.",
+             next="Decide whether to divert fighters from orbit to cover the guards."))
+    _, player = gallery_players(out, 86)
+    take = run["landing"]
+    stream = take["stream"]
+    body = player("guards", take, 1, f'Salt Reach · {float(stream["duration"]):.1f} seconds · Silent',
+                  [(round(stream["stops"][key]/30, 3), title) for key, title in
+                   [("orbital", "Deploy"), ("drop", "Descent"), ("ramp", "Ramp down"), ("chase", "Chase"),
+                    ("field", "Wide"), ("sensor", "Guard optics"), ("mine", "Mine"), ("city", "City"),
+                    ("flight", "Free flight"), ("lift", "Cargo pickup"), ("return", "Orbit"),
+                    ("jump", "Jump"), ("home", "Home port")]])
+    body += ("<h3>Ground cameras</h3>"
+             "<p>1 dropship · 2 battlefield · 3 follow · 4 guard optics · 5 mine · 6 city</p>"
+             "<p>In follow view, right drag orbits the guard. Scroll to zoom.</p>"
+             "<p>F frees the camera. Right drag to look. WASD to fly. Q and E change height. Shift boosts.</p>"
+             "<p>G switches between the surface and orbit. X starts extraction from the ground.</p>"
+             "<p>One landing per trip. Allow 40 seconds and leave two spaces in the hold.</p>"
+             "<p>After deploying, finish the trip with this build. Older builds cannot read that saved battle.</p>"
+             "<p>Automated Windows runs checked all five danger levels, reloads, full holds and early departure. "
+             "Manual controls, sustained performance and Android remain untested.</p>"
+             "<p>Both original victories and both real journals stayed intact.</p>"
+             "<p>Below, a separate run repeats the earlier route without sending guards. Recovery and production waits shortened.</p>")
+    body += inspection_tours(player, run)
+    intro += decide.info_thread("aquila-unreal-r86-landing", "Follow the dropship down to Salt Reach.",
+                                body_html=body, short="First landing")
+    intro += decide.whats_next("aquila-unreal-r86-next",
+                               "Next pick. Send fighters down and risk leaving your ship exposed. Waiting for your direction.", short="Cover the guards")
+    return page.entry(86, "Guard the mine at Salt Reach", intro, when="2026-12-20 UTC")
+
+
+def shore_trial(out):
+    script = page.copy_media(HERE / "shore.js", out, name="r85-shore.js")
+    intro = decide.recap(
+        "Your ship fights above the planet while your robot army protects miners below. "
+        "Both need the same fighters. Try moving them when the third wave arrives.",
+        [("Survey", "The island city needs the same minerals to repair its sea walls."),
+         ("Build", "Spend four kits on guards, assault squads or shields."),
+         ("Choose", "Share the mine, defend your claim or seize the city’s foundry."),
+         ("Command", "Your squads fight automatically. Send fighters down and your hull takes more hits."),
+         ("Extract", "Only crates aboard the returning ship reach your base.")],
+        dict(did="Built a strategy trial in this report. The Windows game stays unchanged.",
+             why="Every squad you build costs some of your ship’s protection.",
+             working="Try all three approaches and see the next wave’s cost before you commit.",
+             not_working="The trial covers one landing. Civilizations have no lasting history here.",
+             next="A first game version could follow the same order from orbit down to a robot’s eye."))
+    body = f"""<p>Salt Reach · You arrive with two crates. The city holds the foundry beside your landing site.</p>
+        <div id="shore85">Enable scripts to try this landing.</div><script src="{script}" defer></script>
+        <p>Try the starting guards. Fight twice. Send fighters down for waves three and four, then extract.</p>
+        <p>You'll bring back ten crates with one hull point left. Staying another wave loses everything.</p>
+        <p>For a different landing, reset and build assault squads. Taking the foundry draws extra fire from orbit.</p>
+        <p>Winning one mine leaves the civilization alive. Conquest could span several visits, with each world remembering your actions.</p>
+        <p>Checked extraction from all 405 reachable decisions. Costs and timing are examples. This trial never touches your saves.</p>"""
+    intro += decide.info_thread("aquila-unreal-r85-shore", "Try commanding the mine and the ship at the same time.",
+                                body_html=body, short="Play Salt Reach")
+    intro += decide.whats_next("aquila-unreal-r85-next",
+                               "Proposed first landing. One settlement, one mine and a shuttle you can follow from orbit. Awaiting your direction.",
+                               short="First landing")
+    return page.entry(85, "Robot armies on inhabited worlds", intro, when="2026-12-20 UTC")
+
+
+def core_review(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-ai-core.json").read_bytes())
+    intro = decide.recap(
+        "You’re the ship’s AI core. Build two robots. Send one for cargo and see the hangar through the other’s eye.",
+        [("Find yourself", "Open the glowing rings below the green gate at dispatch."),
+         ("Build", "Select each press once. Both starter kits can assemble at the same time."),
+         ("Freight", "Select the amber robot. Nine seconds later, the vault holds one sealed crate from Vale."),
+         ("Scout", "When freight is idle, select the cyan robot. M takes control, WASD drives and P changes cameras."),
+         ("Other ships", "Delta Tree and Glacier Tongue speak to you as a fellow AI.")],
+        dict(did="Replaced the captain’s chair with a working core and two robot presses.",
+             why="Your ship and its robots are how you see and act.",
+             working="Both robots and the sealed crate stayed in the save after the scout returned.",
+             not_working="The first two kits come loaded. Replacement parts and manufacturing costs remain open.",
+             next="Watch the machines assemble, then switch from the scout’s eye to a view behind it."))
+    _, player = gallery_players(out, 84)
+    take = run["core"]
+    stream = take["stream"]
+    body = player("core", take, 1, f'Your core and its robots · {float(stream["duration"]):.1f} seconds · Silent',
+                  [(round(stream["stops"][key]/30, 3), title) for key, title in
+                   [("dispatch", "Your core"), ("presses", "Loaded kits"), ("assembly", "Assembly"),
+                    ("ready", "Robots ready"), ("vale", "Send for cargo"), ("hold", "Treasure Room"),
+                    ("delivery", "Crate stored"), ("scout", "Scout camera"), ("orbit", "Follow the robot")]])
+    body += ("<p>Each build takes five seconds. Green lights mean ready. Hover over a circled i for details.</p>"
+             "<p>The miniature tug shows the timed Vale shipment. The vault lights up when the crate arrives.</p>"
+             "<p>Finishing your first robot upgrades the cargo save. Older builds cannot open it.</p>"
+             "<p>Both saved victories and both real journals stayed intact. New intercom lines use Windows speech. Audio remains untested.</p>")
+    body += inspection_tours(player, run)
+    intro += decide.info_thread("aquila-unreal-r84-core", "You’re the ship’s AI core. Here’s your first pair of robots at work.",
+                                body_html=body, short="Build and command")
+    intro += decide.whats_next("aquila-unreal-r84-next",
+                               "Proposed next job. Follow one robot carrying ammunition from the mill to a fighter. Waiting for your direction.",
+                               short="Ammunition delivery")
+    return page.entry(84, "You are the ship’s AI core", intro, when="2026-12-20 UTC")
+
+
+def captain_review(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-command-chair.json").read_bytes())
+    intro = decide.recap(
+        "You’re still human. Your captain has a mechanical body. The fighter pilots have matching joints and camera eyes.",
+        [("Find the chair", "Select the little chair below the green gate at dispatch."),
+         ("Captain", "Look for twin antennae, gold trim and a blue camera eye."),
+         ("Fighters", "Delta Tree uses amber. Glacier Tongue uses cyan. Both robots grip the original controls."),
+         ("Life support", "No pressure suits, breathing hoses or oxygen supply. Water remains cargo."),
+         ("Return", "Select the arrow or press Escape. The wheeled robot to the right still opens the deck survey.")],
+        dict(did="Built the command chair and replaced both suited figures in their cockpits.",
+             why="Exposed drives and grippers show how the ship operates in a vacuum.",
+             working="Checked both galleries, both cockpit views and the chair with motion on and off.",
+             not_working="The chair turns. The seated bodies hold fixed poses. How the human connects to the body remains open.",
+             next="Watch the chair, compare both pilots and follow the latest trip to Iovos 2."))
+    media, player = gallery_players(out, 83)
+    take = run["captain"]
+    body = player("captain", take, 1, "Command chair · 7.8 seconds · Silent",
+                  [(round(take["stream"]["stops"][key]/30, 3), title) for key, title in
+                   [("dispatch", "Dispatch"), ("chair", "Chair"), ("optic", "Camera eye"), ("side", "Side view")]])
+    body += ("<p>Reduced motion holds one angle. In the machine shop, hold Z beside an occupied fighter to inspect the pilot.</p>"
+             "<p>Release Z to restore the gallery view. The closer lens keeps the camera at the rail.</p>")
+    for number, side, title in [(2, "Delta", "Delta Tree"), (3, "Glacier", "Glacier Tongue")]:
+        picture = media(run["pilots"][side]["file"], f"r83-{side.lower()}.png")
+        if picture:
+            body += page.figure(picture, f"83.{number}", title + " · Seated pilot through the canopy")
+        else:
+            body += f"<p>{title} · Local picture unavailable.</p>"
+    body += ("<p>The first two checks exposed a surface error. I fixed it and checked all seven finishes on each body.</p>"
+             "<p>The ship still uses the original seats, glass and shields. Both saved victories stayed intact.</p>")
+    body += inspection_tours(player, run, start=4)
+    intro += decide.info_thread("aquila-unreal-r83-captain", "See the captain from three angles and both fighter pilots at their controls.",
+                                body_html=body, short="Command chair and pilots")
+    intro += decide.whats_next("aquila-unreal-r83-next",
+                               "Proposed next pass. Let the captain’s eye follow nearby activity. Waiting for your direction.",
+                               short="Eye movement")
+    return page.entry(83, "The captain’s robotic body", intro, when="2026-12-19 UTC")
+
+
+def robot_review(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-robot-crew.json").read_bytes())
+    intro = decide.recap(
+        "You’re human. Each ship’s AI core runs its machines. Whether you have a body remains open.",
+        [("Dispatch", "Open Aquila – Extraction from Windows Start. Select the small robot on the right."),
+         ("Ride along", "Press P to see through its lens. Press N to visit the other carrier."),
+         ("Take over", "Press M on deck. Drive with WASD. Press M again to hand control back. Escape returns to dispatch."),
+         ("Fighters", "Robots fill the existing pilot seats. The sealed pilot models stay."),
+         ("Mining", "Rime needs a vacuum kit for mining robots. Earlier suit purchases still count.")],
+        dict(did="Replaced the survey mannequin and both pier workers with wheeled robots.",
+             why="The ship can show you what it’s doing through its own machines.",
+             working="Both robots reached their posts. Both carriers still service fighters and deliver replacements.",
+             not_working="The first recording lost two Glacier views. The robot now waits on the ramp until visible, up to eight seconds.",
+             next="Watch both routes, the pier and the full trip below. Robot production and pilotless fighters remain future work."))
+    _, player = gallery_players(out, 82)
+    survey = run["survey"]
+    body = player("survey", survey, 1, "Glacier Tongue and Delta Tree · 21 seconds · Silent",
+                  [(round(f/30, 3), key.replace("-", " · ").title()) for key, f in survey["stream"]["stops"].items()])
+    body += ("<p>The camera follows the robot through each airlock. The recording speeds up both drives and keeps every other frame.</p>"
+             "<h3>Service pier</h3>")
+    body += player("robots", run["robots"], 2, "Recovered hardware · 5 seconds · Silent",
+                   [(0, "Patrol"), (round(run["robots"]["stream"]["stops"]["case"]/30, 3), "Module case")])
+    body += ("<p>One unit patrols. The other holds a case while a module awaits installation. The case shows stock. It moves no cargo.</p>"
+             "<p>Press 8 at your base to visit the pier.</p>")
+    body += inspection_tours(player, run, start=3)
+    intro += decide.info_thread("aquila-unreal-r82-robots", "Ride with the inspection robot, then visit the service pier.",
+                                body_html=body, short="Robot routes and full trip")
+    intro += decide.whats_next("aquila-unreal-r82-next",
+                               "Proposed next pass. Follow one magazine from the mill into a fighter. Waiting for your direction.",
+                               short="Robot resupply")
+    return page.entry(82, "The ship is alive", intro, when="2026-12-19 UTC")
+
+
+def service_review(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-carrier-service.json").read_bytes())
+    intro = decide.recap(
+        "One set of parts. Delta replaces a fighter. Glacier sends a turret to dispatch and flies with one fighter.",
+        [("Find the shop", "Open Aquila – Extraction from Windows Start. Win a carrier duel. After recovery, pick the mill on the right rail."),
+         ("Inspect", "The crate between the models shows your stock. Pin its circled i to check both vacancies."),
+         ("Spend", "Close the reader first. Select the fighter or turret itself to spend the set."),
+         ("Save", "The far right gate keeps unused parts for later. The far left arrow saves and exits."),
+         ("Watch", "A cross marks an empty berth. The arcs show hull and shields. The bars count ammunition.")],
+        dict(did="Moved orders onto the counter and service gauges onto the hangar deck.",
+             why="You can see what you lost and what the last set of parts will replace.",
+             working="Both carriers passed all three choices. The next duel used only delivered equipment.",
+             not_working="Manual controls, first use, sustained performance and Android remain untested.",
+             next="Watch both deliveries. The station and full extraction trip follow."))
+    media, player = gallery_players(out, 81)
+
+    def delivery(key, number, title, steps):
+        take = run[key]
+        stops = take["stream"]["stops"]
+        labels = ["Counter", "Stock", "Inspect", "Order", *steps, "Service bay", "Survivor",
+                  "Rearm" if key == "fighter" else "Repair", "Ready", "Next duel"]
+        if len(stops) != len(labels):
+            raise ValueError("Check service chapters")
+        caption = f'{title} · {float(take["stream"]["duration"]):.1f} seconds · Silent'
+        return player(key, take, number, caption, [(round(f/30, 3), label) for f, label in zip(stops.values(), labels)])
+
+    body = delivery("fighter", 1, "Delta Tree · Fighter for berth 2", ["Assemble", "Follow cart", "Berth 2"])
+    body += "<p>Watch the ammunition bars fill on the returning fighter. The new fighter already has a full magazine.</p>"
+    body += delivery("turret", 2, "Glacier Tongue · Turret for mount 60", ["Pack", "Transfer", "Dispatch"])
+    body += ("<p>Glacier hands the case to dispatch. The freight lift is still a proposal.</p>"
+             "<p>The survivor enters with 36% hull. The arm repairs it while the other berth stays empty.</p>")
+    body += "<h3>What launched next</h3><table><thead><tr><th>Choice</th><th>Fighters</th><th>Turrets</th><th>Parts left</th></tr></thead><tbody>"
+    for action, name in [("Fighter", "Fighter"), ("Turret", "Turret"), ("Keep", "Keep parts")]:
+        data = run["choices"][action]
+        body += f'<tr><td>{name}</td><td>{data["sorties"]}</td><td>{data["mounts"]}</td><td>{data["sets"]}</td></tr>'
+    body += "</tbody></table>"
+    photo = media(run["keep"]["file"], "r81-keep.png")
+    if photo:
+        body += page.figure(photo, "81.3", "Delta keeps the parts. The second berth stays empty.")
+    body += ("<p>Each test started with a vacant turret mount. Each carrier then lost a fighter in combat.</p>"
+             "<p>Automated Windows footage. No cursor or injected input. Both delivery clips speed up the 26-second job and skip waits.</p>"
+             "<p>Both carriers resumed a saved fighter order without spending twice.</p>"
+             "<p>The shop belongs to the carrier simulator. The extraction trip below still uses its own repair supplies.</p>")
+    body += inspection_tours(player, run, start=4)
+    intro += decide.info_thread("aquila-unreal-r81-delivery",
+                                "Watch one set of parts change the next fight.", body_html=body, short="Both deliveries")
+    intro += decide.whats_next("aquila-unreal-r81-next",
+                               "Next proposal. Let crew members carry ammunition and run the repair arm.",
+                               short="Crew at work")
+    return page.entry(81, "A fighter or a turret", intro, when="2026-12-19 UTC")
+
+
+def service_proposal():
+    intro = decide.recap(
+        "One fighter lost. One turret down. One set of parts left. Make that choice right on the carrier.",
+        [("See the loss", "Light the empty berth and the vacant turret mount."),
+         ("Check survivors", "Put hull and ammunition gauges on each occupied berth. Keep repairs automatic."),
+         ("Inspect", "Hover over the circled i for the cost and destination. Pinning spends nothing."),
+         ("Choose", "Select the fighter cradle or the turret case to place the order. Keep the parts by leaving both untouched."),
+         ("Follow", "Watch the cart reach the hangar or the case reach dispatch. Check the next duel for the delivered replacement.")],
+        dict(did="Checked the carrier service bay and machine shop after the simulator pass.",
+             why="The rooms already show the work. Flat panels still carry the orders and progress.",
+             working="A shared parts supply, a 26-second delivery and the next duel already exist.",
+             not_working="The proposed controls are still a plan. Extraction uses a separate repair system.",
+             next="Start with one victory. Compare replacing the fighter, replacing the turret and keeping the parts."))
+    intro += decide.whats_next("aquila-unreal-r80-service",
+                               "Check both carriers for free inspection and correct deliveries. Repeat the full extraction trip.",
+                               short="Service bay and machine shop")
+    return page.entry(80, "One set of parts left", intro, when="2026-12-19 UTC")
+
+
+def simulator_review(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-simulator-instruments.json").read_bytes())
+    intro = decide.recap(
+        "Fit a gun on the hull. Pick a ship from the archive shelf to revisit its battles.",
+        [("Enter", "Open Aquila – Extraction from Windows Start. Pick the carrier on the lower left of the dispatch deck."),
+         ("Inspect", "Hover over the circled i for details. Click to pin them. Gold means pinned."),
+         ("Fit", "Select the wrench. Pick a rotating gun, then a mount on the carrier."),
+         ("Fighters", "Turntables show both fighters. Test equipment choices before starting another fight."),
+         ("Revisit", "Select the dish at dispatch. Pick a ship, then an opponent to start Movie Night.")],
+        dict(did="Moved the simulator, equipment and Ship History controls onto physical parts.",
+             why="The old panels covered the ships. Each control now carries its own explanation.",
+             working="Mounted a Pulse repeater on Delta. Replaying the fighter duel gave the same result.",
+             not_working="Manual input, first use, sustained performance and Android remain untested.",
+             next="Watch the new controls in the first clip. The station and full extraction trip follow."))
+    _, player = gallery_players(out, 79)
+    take = run["console"]
+    shots = take["stream"]["stops"]
+    names = ["Both carriers", "Delta", "Glacier", "Movie Night", "Inspect", "Fitting", "Switch ship",
+             "Armor", "Shield", "Pulse repeater", "Mounts", "Installed", "Fighter Arena", "Equipment",
+             "Ship History", "Inspect ship", "Opponents", "Final battle", "Replay"]
+    if len(shots) != len(names):
+        raise ValueError("Check the simulator chapters")
+    body = player("archive", take, 1, f'Simulator · {float(take["stream"]["duration"]):.1f} seconds · Silent',
+                  [(round(frame/30, 3), title) for frame, title in zip(shots.values(), names)])
+    body += ("<p>Automated Windows footage without a cursor. The clip skips most of the fighter battle and replay.</p>"
+             "<p>The first click outside a pinned reader closes it. Press the part again to operate it.</p>"
+             "<p>Upper ship models change cameras. Lights show shield and hull strength. H hides the stand. The archive covers supported simulator duels. Extraction battles stay out of Ship History.</p>")
+    body += "<p>The full trip predates two fixes. The shelf reader now clears its brace. Returning to dispatch clears the fighters. The revised build passed the extraction test.</p>"
+    body += inspection_tours(player, run)
+    intro += decide.info_thread("aquila-unreal-r79-instruments",
+                                "Watch the gun fit, then follow a fighter from equipment to its battle record.",
+                                body_html=body, short="Simulator and archive")
+    intro += decide.whats_next("aquila-unreal-r79-next", "Ready for review. A first-time player still needs to try the instruments without guidance.",
+                               short="First use")
+    return page.entry(79, "Choose the ship, then its opponent", intro, when="2026-12-19 UTC")
+
+
+def inspection_review(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-inspection-rings.json").read_bytes())
+    intro = decide.recap(
+        "Hover over the circled i to read. Click to keep the details open. Gold means pinned.",
+        [("Approach", "A light travels once around the nearest rim. The letter stays still."),
+         ("Read", "The reader opens on the machine. Move away to close it."),
+         ("Pin", "A pinned reader stays open when you move away. Click another mark to switch."),
+         ("Close", "Click the same mark, click away or press Escape. Closing never spends supplies."),
+         ("Operate", "Click the machine itself to give an order.")],
+        dict(did="Replaced the T on the dispatch deck, charts, combat gauges, station and treasure controls.",
+             why="The old mark looked like branding. The new one signals where to find details.",
+             working="Windows checks covered inspection, pinning, dismissal and reduced motion. The full trip reached the Treasure Room.",
+             not_working="Small marks remain harder to read from far away. No first-time player test yet.",
+             next="Start with the slow close-up. The station tour and full trip follow."))
+    _, player = gallery_players(out, 78)
+    cues = run["inspection"]["seconds"]
+    body = player("seal", run["seal"], 1, "Recycler · 10 seconds · One third speed · Silent",
+                  [(cues[key], title) for key, title in [
+                      ("approach", "Approach"), ("hover", "Read"), ("pin", "Pin"),
+                      ("dismissed", "Close"), ("installed", "Install")]])
+    body += ("<p>Watch the rim change from cyan to white to gold. The machine stays loose until the last step.</p>"
+             "<p>Reduced motion skips the sweep. The steady light and gold pin still work.</p>")
+    body += inspection_tours(player, run)
+    intro += decide.info_thread("aquila-unreal-r78-mark", "Watch the reader stay open when the pointer leaves.",
+                                body_html=body, short="Inspect the recycler")
+    intro += decide.whats_next("aquila-unreal-r78-next", "No decision needed. The remaining question is whether new players find the mark unaided.",
+                               short="First use")
+    return page.entry(78, "The circled i is on the hardware", intro, when="2026-12-19 UTC")
+
+
+def inspection_tours(player, run, start=2):
+    def movie(key, film, number, title, names):
+        stream = film["stream"]
+        caption = f'{title} · {float(stream["duration"]):.1f} seconds · Silent'
+        return player(key, film, number, caption,
+                      [(round(stream["stops"][cue]/30, 3), name) for cue, name in names])
+
+    marks = [("flyport", "Arrival"), ("pier", "Service pier"), ("relay", "Freight"),
+             ("modules", "Loose mill"), ("recycler", "Installed"), ("ready", "Full collar"),
+             ("collect", "Collect"), ("corvette", "Build corvette"), ("gantry", "Inspect hull")]
+    body = "<h3>Station tour</h3>"
+    body += movie("station", run["demo"], start, "Shipyard", marks)
+    body += "<h3>Full trip to Iovos 2</h3>"
+    body += movie("extraction", run["clip"], start+1, "Dispatch deck to the Treasure Room", [
+        ("filters", "Galaxy filters"), ("galaxy", "Danger"), ("planet", "Survey"), ("base", "Found base"),
+        ("loadout", "Central ring"), ("fitting", "Fit cutter"), ("combat", "Wave one"),
+        ("salvage", "Recover"), ("repairs", "Repair"), ("extract", "Jump home"),
+        *marks, ("treasure", "Treasure Room"), ("reveal", "Open cargo")])
+    body += ("<p>Automated Windows footage. The test aims at the same surfaces as a mouse. The recording has no cursor.</p>"
+             "<p>Recovery and mining waits run at 5× and 10×. The tour and full trip skip most of the production minute.</p>"
+             "<p>Manual controls, sustained performance and Android remain untested.</p>")
+    return body
+
+
+def information_mark(out):
+    intro = decide.recap(
+        "Engrave a circled i. Give its rim one soft pulse when the machine comes into focus.",
+        [("Meaning", "The T looks like a brand. The i invites inspection."),
+         ("At rest", "Keep the symbol upright in a dark socket."),
+         ("Approach", "Light only the nearest machine’s rim. Leave the others quiet."),
+         ("Hover", "Extend the reader from its hinge. Hold the light steady while reading."),
+         ("Click", "Pin the detail. Click again or press Escape to close. Only the machine body performs the action.")],
+        dict(did="Built an interactive comparison using the previous shipyard view.",
+             why="More glow might draw attention without explaining what the letter means.",
+             working="Try the recycler, supply tank and return arrow.",
+             not_working="The game still has the T. No first-time player has tested this proposal.",
+             next="Check whether a new player finds the production rate without a hint."))
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-engraved-controls.json").read_bytes())
+    media, _ = gallery_players(out, 76)
+    # Reuse the existing capture. The report adds controls without changing the image or the game.
+    poster = media(run["seal"]["poster"]["file"], "r76-seal.png")
+    script = page.copy_media(HERE / "inspect-mark.js", out, name="r77-inspect.js")
+    if poster:
+        body = f'''<div id="inspect77">
+          <div class="modes" role="group" aria-label="Compare inspection marks">
+            <button type="button" data-mode="old" aria-pressed="false">Original T</button>
+            <button type="button" data-mode="new" aria-pressed="true">Circled i</button>
+            <button type="button" data-again>Replay light</button>
+          </div>
+          <div class="scene" role="group" aria-label="Station inspection preview">
+            <img src="{poster}" width="1600" height="900" alt="Green recycler on the left, supply tank on the right and return arrow below." draggable="false">
+          </div>
+          <p class="note">Browser mockup over a still. Hover for details. Click to keep them open. No game actions.</p>
+        </div><script src="{script}" defer></script>'''
+    else:
+        body = "<p>Local station view unavailable.</p>"
+    body += (
+        '<p>The current marks already pulse together. Spinning them would make the letters harder to read.</p>'
+        '<p><a href="https://www.nngroup.com/articles/info-tips-bad/">Nielsen Norman Group</a> found people associate a circled i with details and a question mark with support.</p>'
+        '<p><a href="https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/113">Xbox recommends clear focus</a> and '
+        '<a href="https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/117">limiting distracting motion</a>. '
+        '<a href="https://fluent2.microsoft.design/components/web/react/core/infolabel/usage">Microsoft Fluent</a> keeps selected details open until dismissal.</p>'
+        '<p>The single pulse is a design suggestion. Reduced motion keeps the steady outline.</p>')
+    intro += decide.info_thread("aquila-unreal-r77-mark", "Compare the two marks on the same machines.",
+                                body_html=body, short="Try the marks")
+    intro += decide.whats_next("aquila-unreal-r77-next", "The next check would be a first-time player finding help unaided. Game unchanged.",
+                               short="First use")
+    return page.entry(77, "Make the help mark recognizable at rest", intro, when="2026-12-19 UTC")
+
+
+def engraved_review(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-engraved-controls.json").read_bytes())
+    intro = decide.recap(
+        "Hover over the pulsing T to read. Click the machine itself to use it.",
+        [("Dispatch", "The central jump gate opens PvE Extraction."),
+         ("Survey", "Check a planet’s T for terrain and yield."),
+         ("Dock", "The loose mill explains installation. The fitted machine explains removal."),
+         ("Combat", "Lamps around each gauge show stock or damage. The gauges become service controls between waves."),
+         ("Treasure", "Inspect the seal before opening a crate. Each prize carries its own mark.")],
+        dict(did="Replaced floating instructions with physical controls along the extraction route.",
+             why="An object should show what it does before you need to read.",
+             working="The Windows run followed the same route and returned with eight sealed crates.",
+             not_working="Older screens outside this route still use panels. Small marks can be hard to see at a distance.",
+             next="Start with the slow replay. The station tour and full trip follow."))
+    _, player = gallery_players(out, 76)
+    body = player("seal", run["seal"], 1, "Recycler · 9 seconds · One third speed · Silent", [])
+    body += ("<p>The T stays on the mill. A reader extends from its edge, then closes when the pointer leaves.</p>"
+             "<p>Hovering never spends supplies. The control beside the T still works.</p>")
+
+    body += inspection_tours(player, run)
+    intro += decide.info_thread("aquila-unreal-r76-mark", "Watch the T on the recycler before the crew fits it.",
+                                body_html=body, short="Inspect the mill")
+    intro += decide.whats_next("aquila-unreal-r76-next", "No decision needed. The older simulator and history screens still need their own pass.",
+                               short="Other rooms")
+    return page.entry(76, "The pulsing T belongs to the machine", intro, when="2026-12-19 UTC")
+
+
+def orbital_scale_review(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-orbital-scale.json").read_bytes())
+    intro = decide.recap(
+        "The ring now spans five cutter lengths. Stand beside two crew members, then look up at the ship.",
+        [("Arrival", "The planet fills the distance behind the docks."),
+         ("Pier", "Press 8 for the view beside the airlock and rover."),
+         ("Hull", "Press 9 to inspect the ship from the gantry."),
+         ("Berths", "A cutter stays 226 metres long when parked."),
+         ("Movement", "Camera travel between districts takes nearly twice as long.")],
+        dict(did="Added inhabited decks, train lines, maintenance crews and two cameras.",
+             why="The old planet and shrinking ships made the port look like a toy.",
+             working="The same extraction route brought back eight crates and enough supplies for a corvette.",
+             not_working="Combat still uses separate ship sizes. The planet has no playable surface.",
+             next="Judge the sense of size from both the pier and the approach."))
+    _, player = gallery_players(out, 75)
+
+    def movie(key, film, number, title, names):
+        stream = film["stream"]
+        caption = f'{title} · {float(stream["duration"]):.1f} seconds · Silent'
+        return player(key, film, number, caption,
+                      [(round(stream["stops"][cue]/30, 3), name) for cue, name in names])
+
+    marks = [("flyport", "Arrival"), ("pier", "Beside the crew"), ("relay", "Freight"),
+             ("modules", "Approach recycler"), ("recycler", "Install"), ("ready", "Tank ready"),
+             ("collect", "Collect"), ("corvette", "Build corvette"), ("gantry", "Inspect hull")]
+    body = movie("station", run["demo"], 1, "Orbital shipyard", marks)
+    body += "<h3>Same trip home</h3>"
+    if all((out / "media" / f"r{turn}-station.png").is_file() for turn in (73, 75)):
+        body += page.grid(page.figure("media/r73-station.png", "75.2", "Before · Cutter almost spans the ring"),
+                          page.figure("media/r75-station.png", "75.3", "Now · Same ring, smaller cutter, distant horizon"))
+    else:
+        body += "<p>Local comparison unavailable.</p>"
+    body += ("<p>The ring measures 1,152 metres across. The outer docks extend farther.</p>"
+             "<p>The horizon follows a planet 12,400 kilometres wide from 430 kilometres up. "
+             "The game draws the distant surface closer to keep the scene compact.</p>"
+             "<p>The three smaller hull lengths and orbit are provisional. The research battleship keeps its 1,280 metres.</p>"
+             "<h3>Full trip to Iovos 2</h3>")
+    body += movie("extraction", run["clip"], 4, "Galaxy search to the Treasure Room", [
+        ("filters", "Galaxy filters"), ("galaxy", "Danger"), ("planet", "Planet"), ("base", "Found base"),
+        ("loadout", "Central ring"), ("fitting", "Fit cutter"), ("combat", "Wave one"),
+        ("salvage", "Recover"), ("repairs", "Repair"), ("extract", "Jump home"),
+        *marks, ("treasure", "Treasure Room"), ("reveal", "Open cargo")])
+    body += ("<p>Automated Windows run. Both cuts skip most of the real minute before collection. "
+             "Short recovery and mining waits run at 5× and 10×.</p>"
+             "<p>All nine camera views passed. Manual controls, long sessions and Android remain untested.</p>")
+    intro += decide.info_thread("aquila-unreal-r75-yard", "Watch the crew signal from the service pier.",
+                                body_html=body, short="Shipyard and full trip")
+    intro += decide.whats_next("aquila-unreal-r75-next", "No decision needed. Smaller ship sizes can change after review.",
+                               short="Scale review")
+    return page.entry(75, "On the deck of the orbital shipyard", intro, when="2026-12-19 UTC")
+
+
+def orbital_scale():
+    intro = decide.recap(
+        "No. The planet spans only about eight and a half cutter lengths. "
+        "Even the cutter changes size when it moves to a spare berth.",
+        [("Planet", "At this ratio, a 100-metre cutter would put us beside a world only 847 metres across."),
+         ("Ring", "The selected cutter stretches almost four fifths of the way across the main ring."),
+         ("Berth", "The parked cutter keeps about one fifth of its selected length."),
+         ("Camera", "The opening sweep looks down from above and crosses more than a ring width in 3.2 seconds."),
+         ("Reference", "A person beside a hatch would give the eye a familiar measure.")],
+        dict(did="Checked the dimensions and camera path used for the recorded trip.",
+             why="The yard and ship look like miniatures.",
+             working="The camera moves around real geometry.",
+             not_working="Two ships side by side use different scales depending on which one you select.",
+             next="Keep ship sizes consistent and compare the view from a docking arm."))
+    rows = []
+    for label, span in (("Planet diameter", 7780), ("Main ring across its centre line", 1152),
+                        ("Selected cutter", 918), ("Same cutter in reserve", 187)):
+        rows.append(f'<tr><td>{label}</td><td>{span:,}</td>'
+                    f'<td style="width:42%"><div style="width:{100*span/7780:.3f}%;height:0.65em;'
+                    'border-radius:2px;background:currentColor"></div></td></tr>')
+    body = ('<table><thead><tr><th>Part</th><th>Scene units</th><th>Same scale</th></tr></thead>'
+            '<tbody>' + "".join(rows) + '</tbody></table>'
+            '<p>These are model settings. The ring excludes the outer docks. Hull fittings can extend past the stated length.</p>'
+            '<p>The planet also sits close. Its direction changes by 11 degrees during the opening camera move, even before camera rotation.</p>'
+            '<p><a href="media/r73-station.mp4">Watch the original approach</a>. '
+            'At 23 seconds the corvette takes the main berth. Look for the cutter at the side.</p>')
+    intro += decide.info_thread("aquila-unreal-r74-scale", "The scale changes within the same yard.",
+                                body_html=body, short="Compare sizes")
+    intro += decide.whats_next("aquila-unreal-r74-next", "Scale review only. No game changes.",
+                                short="Current build unchanged")
+    return page.entry(74, "Why the shipyard feels small", intro, when="2026-12-19 UTC")
+
+
+def orbital_city(out):
+    game = json.loads((HERE.parents[1] / "Docs/Testing/native-orbital-city.json").read_bytes())
+    intro = decide.recap(
+        "Click the station itself. The ship takes you to fitting. The spinning mill leads to the supply tank. "
+        "The two towers lead to shipbuilding and star charts.",
+        [("Explore", "Click the central ring to raise five moving models, then pick a destination."),
+         ("Look around", "Tab cycles seven views. Right drag to look. Fly with WASD and change height with Q and E."),
+         ("Fit", "Load a model by clicking it. Pull the small bar below to unload one."),
+         ("Collect", "Amber shows progress. Each green band holds one supply. Click the tank to collect."),
+         ("Return", "Middle click returns to the station. Home resets the view.")],
+        dict(did="Replaced the home port panels with machinery, ships, cargo and working lights.",
+             why="The old screens followed the camera and hid the station.",
+             working="The crew fitted the cutter, brought cargo home, installed the recycler and built a corvette.",
+             not_working="Other screens still have panels. Manual controls, long sessions and Android remain untested.",
+             next="Check which parts players recognise before hovering."))
+    _, player = gallery_players(out, 73)
+
+    def movie(key, data, number, title, names):
+        stops = data["stream"]["stops"]
+        caption = f'{title} · {float(data["stream"]["duration"]):.1f} seconds · Silent'
+        return player(key, data, number, caption, [(round(stops[cue]/30, 3), text) for cue, text in names])
+
+    marks = [("flyport", "Fly around the base"), ("relay", "Freight dock"), ("modules", "Approach recycler"),
+             ("recycler", "Install"), ("ready", "Tank ready"), ("collect", "Unload"), ("corvette", "Shipyard")]
+    body = movie("station", game["demo"], 1, "Station tour", marks)
+    body += ("<p>Hover for a short name or cost. The models stay behind when you move away.</p>"
+             "<p>The relay needs a blue crate. This trip brought green and gray crates.</p>"
+             "<h3>Full trip to Iovos 2</h3>")
+    body += movie("extraction", game["clip"], 2, "From galaxy search to the Treasure Room", [
+        ("filters", "Galaxy filters"), ("galaxy", "Danger"), ("planet", "Planet"), ("base", "Found base"),
+        ("loadout", "Central ring"), ("fitting", "Change loadout"), ("combat", "Wave one"),
+        ("salvage", "Recover"), ("repairs", "Repair"), ("extract", "Jump home"),
+        *marks, ("treasure", "Treasure Room"), ("reveal", "Open cargo")])
+    result = game["modules"]
+    body += (f"<p>Local stock rose from {result['before']} to {result['after']} and held after reload. "
+             f"All {result['unopened']} crates were still sealed at collection.</p>"
+             "<p>Automated Windows trip. Both films skip most of the real minute before collection. "
+             "Short recovery and mining waits run at 5× and 10×.</p>"
+             "<p>Separate checks covered camera changes, all five stores, loss, rebuilding and freight. "
+             "Click areas approximate the shapes. A free camera angle can hide part of a control.</p>")
+    intro += decide.info_thread("aquila-unreal-r73-station", "Watch the cargo land, then follow the camera to the two forward docks.",
+                                body_html=body, short="Station and full trip")
+    intro += decide.whats_next("aquila-unreal-r73-next", "The survey and battle controls still need the same treatment. Work paused here.",
+                               short="Other screens")
+    return page.entry(73, "Inside the orbital shipyard", intro, when="2026-12-19 UTC")
+
+
+def base_modules(out):
+    game = json.loads((HERE.parents[1] / "Docs/Testing/native-base-modules.json").read_bytes())
+    supply = game["modules"]
+    intro = decide.recap(
+        "Two pieces of loot can upgrade each base. Fit a recycler to make supplies or a relay to send freight faster. "
+        "Remove either and it stays in local storage.",
+        [("Recover", "Bring back a green or better crate for a recycler. Blue or better also earns a relay."),
+         ("Install", "Open Modules at home and fit each device in its own socket."),
+         ("Produce", "The recycler makes one supply per minute, even offline. It stops at six."),
+         ("Collect", "Move whole supplies to local stock. Removing the recycler saves partial work."),
+         ("Ship", "New outgoing freight takes one shift instead of two. The price stays the same.")],
+        dict(did="Added two working devices to the front of the orbital yard.",
+             why="Bring home loot that keeps helping the crew between trips.",
+             working="The cutter earned a recycler, installed it and collected a supply. All eight crates stayed sealed.",
+             not_working="Rates and rewards are provisional. Manual controls, long sessions and Android remain untested.",
+             next="Try the starting rates before adding more types of equipment."))
+    _, player = gallery_players(out, 72)
+    def movie(key, data, number, title, names):
+        stops = data["stream"]["stops"]
+        return player(key, data, number, title, [(round(stops[cue]/30, 3), text) for cue, text in names])
+    body = movie("modules", game["demo"], 1, "First supply · 10 seconds · Silent", [
+        ("dock", "Home"), ("modules", "Sockets"), ("recycler", "Install"),
+        ("ready", "Ready"), ("collect", "Collect")])
+    body += (f"<p>Stock rose from {supply['before']} to {supply['after']} and held after reloading. "
+             "The clip skips most of the real minute before collection.</p>"
+             "<h3>Full trip to Iovos 2</h3>")
+    body += movie("extraction", game["clip"], 2, "Xanen · Windows · 80.6 seconds · Silent", [
+        ("menu", "Start"), ("filters", "Galaxies"), ("galaxy", "Stars"), ("planet", "Planets"),
+        ("base", "Home base"), ("loadout", "Fitting"), ("combat", "Wave one"), ("salvage", "Salvage"),
+        ("repairs", "Repairs"), ("extract", "Extract"), ("return", "Return"), ("modules", "Modules"),
+        ("collect", "Collect"), ("corvette", "Corvette"), ("treasure", "Treasure Room"), ("reveal", "Open crate")])
+    body += ("<p>Automated camera and orders. Brief salvage and mining waits play at 5× and 10×. "
+             "Separate tests used controlled cargo and times for freight, offline production and double collection.</p>"
+             "<p>Older yard saves open with empty sockets. After saving, use the new build to reopen that yard.</p>")
+    intro += decide.info_thread("aquila-unreal-r72-demo", "Watch the first supply reach the base.",
+                                body_html=body, short="Recycler and full trip")
+    intro += decide.whats_next("aquila-unreal-r72-next", "Saved water condensers, parts fabricators, salvage scanners and repair gantries for later review.",
+                               short="Future loot")
+    return page.entry(72, "Loot that powers your base", intro, when="2026-12-18 UTC")
+
+
+def flight_review(out):
+    record = json.loads((HERE.parents[1] / "Docs/Testing/native-deep-space.json").read_bytes())
+    intro = decide.recap(
+        "Fly past the controls and around a spiral galaxy. The second flight crosses a star field. "
+        "The full trip follows the same cutter through extraction and the Treasure Room.",
+        [("Depth", "The closest tools sweep past you while distant lights barely shift."),
+         ("Flight", "Use WASD to move, right drag to look and the wheel to travel toward the pointer."),
+         ("Search", "The tools stay where you found them. Click a light to travel there."),
+         ("Return", "Press Home or click the middle mouse button to return to the controls."),
+         ("Trip", "The cutter visits Iovos 2 again, fights five scouts and brings eight crates home.")],
+        dict(did="Rebuilt both destination views in three dimensions. Removed the fixed header, side columns and bottom bar.",
+             why="Choose a destination while flying among the stars.",
+             working="Both charts passed the flight test, including turning back to select a tool from behind.",
+             not_working="Compressed distances. Bright stars can obscure small labels. Manual controls, sustained performance and Android untested.",
+             next="Compare the galaxy and star views at the same moment in both trips."))
+    _, player = gallery_players(out, 71)
+    body = player("flight", record["flight"], 2, "Free flight · 12 seconds · Silent",
+                  [(0, "Galaxies"), (6, "Star systems")])
+    if "<video " in body:
+        body += '<p><a href="media/r71-flight.mp4" download="Aquila-Star-Flight.mp4">Save the flythrough</a></p>'
+    body += ("<h3>Full trip · From Xanen to the Treasure Room</h3>"
+             "<p>Pause at Galaxies or Stars, then switch between Deep space and Previous.</p>")
+    body += trip_player(out, record, 71, 70)
+    body += ("<p>Both clips use the game camera on Windows. Automated orders guide the cutter. "
+             "Short salvage and mining waits play at 5× and 10×. The green crate gave fourteen green copper and six gray copper.</p>")
+    intro += decide.info_thread("aquila-unreal-r71-flight", "Watch the flight, then compare the two trips.",
+                                body_html=body, short="Full trip and comparison")
+    intro += decide.whats_next("aquila-unreal-r71-next", "Next planned pass covers the home base and ship fitting.",
+                               short="Next pass")
+    return page.entry(71, "Flying through galaxies and star systems", intro, when="2026-12-18 UTC")
+
+
+def chart_polish(out):
+    root = HERE.parents[1]
+    report = json.loads((root / "Docs/Testing/native-chart-polish.json").read_bytes())
+    recap = decide.recap(
+        "The chart now shows which galaxies meet every limit. Step through the matches, then compare six planets and both waves. "
+        "Open Aquila – Extraction in Windows Start. Choose PvE Extraction to try it.",
+        [("Search", "Speed 70 and blast radius 50 found 495 galaxies. Raising every filter to 90 found none."),
+         ("Travel", "Use the arrow keys to browse. Click the result name to center it. Enter starts the jump."),
+         ("Survey", "Compare ore on the left. Pick a planet there or click the planet itself."),
+         ("Danger", "Check the scouts, gunships, corvettes and frigates in each wave before risking a ship."),
+         ("Return", "The upper links take you back to the same sector with your filters intact.")],
+        dict(did="Improved galaxy search, sector navigation, planet surfaces and trip forecasts.",
+             why="A bright star should tell you where to look. The survey should tell you what you risk.",
+             working="Windows checks covered every galaxy, one full sector and all six planets in the selected system.",
+             not_working="Manual controls, sustained performance and Android remain untested.",
+             next="Home base and fitting are next in the playthrough."))
+    views = [
+        ("destination", "Planet forecast", "Aelen 4 yields three ore. A full mining delivery here can also bring three crates."),
+        ("earlier", "Earlier view", "The previous playthrough at Iovos 2 showed one planet’s yield and the first wave."),
+        ("finder", "Galaxies", "The gold marker tracks the selected result. Green bars show the traits you filtered."),
+        ("systems", "Danger", "204 systems match danger five in this sector. The first two waves bring 13 and 14 ships."),
+        ("survey", "Ore comparison", "Compare the six planets before picking one. Each texture wraps around a sphere."),
+        ("empty", "No matches", "With no matches, the warp control disappears. Lower a minimum or clear the filters."),
+    ]
+    buttons, frames = [], []
+    for i, (key, title, caption) in enumerate(views, 1):
+        source = root / report["captures"][key]["file"]
+        media = page.copy_media(source, out, name=f"r69-{key}.png") if source.is_file() else None
+        buttons.append(f'<button type="button" data-chart-view="{i}" aria-pressed="{str(i == 1).lower()}">{title}</button>')
+        view = page.figure(media, f"69.{i}", caption) if media else "<p>Local view missing.</p>"
+        frames.append(f'<div data-chart-frame="{i}">{view}</div>')
+    script = page.copy_media(HERE / "chart-views.js", out, name="r69-views.js")
+    gallery = f"""<div id="charts69"><style>
+        #charts69 .nav69{{display:flex;gap:.45rem;flex-wrap:wrap;margin:.5rem 0 .8rem}}
+        #charts69 button{{border:1px solid #8c9bac91;background:transparent;color:inherit;font:inherit;font-size:.9rem;
+            padding:.45rem .75rem;border-radius:.5rem;cursor:pointer}}
+        #charts69 button[aria-pressed=true]{{background:#094c56;color:white;border-color:#31cdb9}}
+        #charts69 button:focus-visible{{outline:2px solid #109784;outline-offset:2px}}
+        #charts69 [hidden]{{display:none}}
+        #charts69 figure{{margin:0}}
+        #charts69 img{{width:100%;max-height:none}}
+        </style><div class="nav69" role="group" aria-label="Chart views">{"".join(buttons)}</div>
+        {"".join(frames)}</div><script src="{script}" defer></script>"""
+    gallery += ("<p>The separate Star Atlas mode still shows patrols. Both modes use the new map in the latest Windows build.</p>"
+                "<p>Packaged game views from isolated test profiles. Automated choices checked the controls at their positions in space.</p>")
+    recap += decide.info_thread("aquila-unreal-r69-chart", "Compare the planet survey with the earlier view, then check the search and wave counts.",
+                                body_html=gallery, short="See the new charts")
+    recap += decide.whats_next("aquila-unreal-r69-next", "Next pass could show what each loadout change does to the docked ship.",
+                               short="Shipyard and fitting")
+    return page.entry(69, "Star charts · Choosing an extraction site", recap, when="2026-12-18 UTC")
+
+
+def extraction_film(out):
+    record = json.loads((HERE.parents[1] / "Docs/Testing/native-extraction-film.json").read_bytes())
+    _, player = gallery_players(out, 68)
+    clip = record["clip"]
+    stops = dict(clip["stream"]["stops"])
+    seconds = float(clip["stream"]["duration"])
+    content = decide.recap(
+        "Watch the cutter clear five scouts over Iovos 2. The crew salvages wrecks and jumps home before wave two. "
+        "Follow the cargo into the Treasure Room.",
+        [("Route", "Speed 70+ and blast radius 50+ lead to Xanen. Danger one narrows the star search."),
+         ("Launch", "Seven supplies fit a cutter with room for ten crates."),
+         ("Fight", "One fighter helps the cutter while miners and a salvage shuttle work."),
+         ("Extraction", "The jump takes four seconds. Only cargo aboard gets home."),
+         ("Reward", "Eight crates unlocked the corvette. One green crate opened in the Treasure Room.")],
+        dict(did="Filmed one Windows trip from the galaxy map to the first open crate.",
+             why="See the whole loop with the same ship and cargo.",
+             working="The game saved the haul. Reopening cargo confirmed both the rewards and the remaining crates.",
+             not_working="Silent recording. The route uses automated orders, so manual controls remain untested.",
+             next="Use the chapter buttons to jump to any part of the run."))
+    stops["hit"] = stops["combat"] + 210
+    stops["awards"] = stops["reveal"] + 75
+    chapters = [
+        ("menu", "Start", "Open PvE Extraction with an empty hold."),
+        ("filters", "Galaxy filters", "Raise speed to 70 and blast radius to 50. The closest matches glow gold."),
+        ("galaxy", "Danger", "Choose danger one in Xanen. Look for a bright star."),
+        ("planet", "Planet", "Iovos 2 has Xanen silk. Five scouts patrol the planet."),
+        ("base", "Base", "Found a shipyard in this galaxy to get a cutter."),
+        ("loadout", "Loadout", "All six bays filled. The cargo pod adds space for four crates."),
+        ("combat", "Wave one", "The cutter holds position. Its fighter meets the scouts while the mining crew heads out."),
+        ("hit", None, "The shuttle collects crates under fire. Watch the cargo count on the right."),
+        ("salvage", "Salvage", "Two minutes before wave two. The shuttle brings back crates from the wrecks."),
+        ("fast", None, "Salvage at 5× speed."),
+        ("repairs", "Repairs", "Replace the fighter, recharge shields and reload. Each action costs 20 seconds."),
+        ("extract", "Extract", "Leave before the gunship arrives. Collection stops when the four-second jump starts."),
+        ("return", "Home", "Eight crates and six units of Xanen silk secured. The corvette is now available."),
+        ("corvette", "Corvette", "Spend eight local supplies to build a corvette. The cutter stays docked."),
+        ("treasure", "Treasure Room", "Five green crates and three gray crates arrived. Open a green one."),
+        ("reveal", "Open crate", "One green crate reveals two resource stacks."),
+        ("awards", None, "10 titanium and 12 water saved. Seven crates stay sealed."),
+    ]
+    marks = [(round(stops[key] / 30, 3), name) for key, name, _ in chapters if name]
+    body = player("extraction", clip, 1, f"Iovos 2 · Windows · {seconds:.1f} seconds · Silent", marks)
+    if "r68-extraction.mp4" in body:
+        script = page.copy_media(HERE / "extraction-playback.js", out, name="r68-guide.js")
+        lines = "".join(f'<span data-at="{stops[key] / 30:.3f}"{"" if key == "menu" else " hidden"}>{html.escape(text)}</span>'
+                        for key, _, text in chapters)
+        guide = f'<div data-extraction-guide>{lines}</div>'
+        body = body.replace("</figcaption>", "</figcaption>" + guide)
+        body += f"""<style>
+            [data-extraction-guide]{{margin:.2rem 0;padding:.5rem .8rem;border-left:3px solid #14b8a6;background:#14b8a610}}
+            .play29 button[aria-current=time]{{border-color:#14b8a6;background:#14b8a62b;font-weight:600}}
+        </style><script src="{script}" defer></script>
+        <p><a href="media/r68-extraction.mp4" download="Aquila-Extraction.mp4">Save the chaptered video</a></p>"""
+    body += ("<p>Separate Windows profile. Scripted choices and camera moves. The game resolved the battle and rolled the loot. "
+             "Short waits run at 5× for salvage and 10× for the final mining trip.</p>")
+    content += decide.info_thread("aquila-unreal-r68-loop", "Watch one extraction from galaxy search to loot reveal.",
+                                  body_html=body, short="Watch the run")
+    content += decide.whats_next("aquila-unreal-r68-next", "Recording complete. No further run planned.", short="Playback ready")
+    return page.entry(68, "PvE Extraction · One trip to Iovos 2", content, when="2026-12-18 UTC")
+
+
+def native_extraction(out):
+    root = HERE.parents[1]
+    record = json.loads((root / "Docs/Testing/native-extraction.json").read_bytes())
+    content = decide.recap(
+        "Open Aquila – Extraction from Windows Start. Select PvE Extraction, then Starter route and Found base. "
+        "Fit the cutter and launch. The first test crew escaped wave two with eight crates and five ore. "
+        "That unlocked the corvette.",
+        [("Bases", "Each galaxy has its own shipyard. Freight costs six supplies to move four over two trips or shifts."),
+         ("Progress", "Build a cutter, corvette, frigate and research battleship. Each class needs more local recoveries."),
+         ("Waves", "The system sets the danger. Miners work while the salvage shuttle races for wrecks."),
+         ("Repairs", "Each break lasts two minutes. A repair spends one pack and advances the clock by 20 seconds."),
+         ("Extraction", "Jump anytime. Survive four seconds to secure your cargo. A destroyed ship takes everything aboard with it.")],
+        dict(did="Built a persistent Windows campaign with three shipyard levels and four ship classes.",
+             why="Give every expedition a cost and every safe return a purpose.",
+             working="Seven automated Windows checks passed, including ship loss, rebuilding, cargo, freight and the original patrols.",
+             not_working="Manual controls, long sessions and Android remain untested. These trips have no battle replay yet.",
+             next="Choose Starter route for an easy first planet. Or use the chart to choose your own."))
+    stops = [
+        ("port", "The cutter uses six bays. Its cargo pod raises capacity from six crates to ten."),
+        ("combat", "Five scouts engage. Both recovery crews are already working."),
+        ("service", "The fighter is down. Seven crates remain outside. Two minutes until the gunship arrives."),
+        ("jump", "Eight crates aboard. Enemy ships can still hit the cutter until the jump finishes."),
+        ("return", "The same cutter returns with five ore. Its eight crates unlock corvette construction."),
+        ("loss", "A danger five system destroys the second base’s cutter. Dock work funds its replacement."),
+    ]
+    screens = []
+    for i, (key, caption) in enumerate(stops, 1):
+        source = root / record["captures"][key]["file"]
+        if source.is_file():
+            path = page.copy_media(source, out, name="r67-" + key + ".png")
+            screens.append(page.figure(path, f"67.{i}", caption))
+        else:
+            screens.append("<p>This view is missing from this PC.</p>")
+    body = ("<p>Save and exit suspends the trip. Only Extract now takes the cargo home.</p>"
+            "<p>Reopening from the menu during a jump delivered the haul once. The Treasure Room received eight sealed crates.</p>"
+            + "".join(screens) +
+            "<p>These views come from a separate Windows test profile. The starter ship, prices and timing are first-pass choices.</p>")
+    content += decide.info_thread("aquila-unreal-r67-flight", "See the cutter survive one trip and a second base lose its ship.",
+                                  body_html=body, short="See the expedition")
+    content += decide.whats_next("aquila-unreal-r67-next",
+                                "The first playtest can judge whether another wave feels worth risking the ship.",
+                                short="First playtest")
+    return page.entry(67, "PvE Extraction · From home port to wave two", content, when="2026-12-18 UTC")
+
+
+def wave_trial(out):
+    script = page.copy_media(HERE / "waves.js", out, name="r66-waves.js")
+    content = decide.recap(
+        "System danger sets the first wave. Your ship stays as strong as you built it. "
+        "Miners keep working while you fight. Wrecks add a second haul. "
+        "Spend the break fixing damage, grabbing cargo or getting out.",
+        [("First contact", "Five scouts guard the easiest planet. Six scouts and a gunship follow."),
+         ("Warning", "The dock previews two waves. In orbit, you can see who comes next."),
+         ("Break", "Two minutes buy four orders. Each repair leaves less time to gather wreckage."),
+         ("Escape", "You can leave during combat. Survive the last hit to keep your cargo."),
+         ("Shipyard", "Start small. Bring enough home to build a corvette, then a frigate, then a research battleship.")],
+        dict(did="Added a playable wave trial with five danger levels.",
+             why="You should know what you risk by staying another minute.",
+             working="Fight, mine, salvage, repair fighters and hulls, leave early or build a larger ship.",
+             not_working="This runs in the report. Windows still uses the earlier patrols.",
+             next="Try leaving with 30 seconds left. Then stay and see what the gunship changes."))
+    body = f"""<div id="waves66">This planning trial is archived. The current game has real-time waves.</div><script src="{script}" defer></script>
+        <p>Use the starting cutter. Fight twice, then salvage three times. You have eight crates and 30 seconds left.</p>
+        <p>Extract and you can build a corvette. Wait and fight once without repairs, and the ninth crate costs your ship.</p>
+        <p>Spend those last 30 seconds on shields instead. Fight once, then fight and salvage. Extract with ten crates.</p>
+        <p>Five thousand simulated trips checked escape forecasts during combat and repairs.</p>
+        <p>Ship classes, timings, costs and damage are trial values. Each fight takes two orders here.</p>"""
+    content += decide.info_thread("aquila-unreal-r66-waves", "See who arrives next and decide what to leave behind.",
+                                  body_html=body, short="Play the waves")
+    content += decide.whats_next("aquila-unreal-r66-next",
+                                  "A first game test would pit one small ship against two waves above one planet.",
+                                  short="First flight")
+    return page.entry(66, "Planetary raids · One more wave", content, when="2026-12-18 UTC")
+
+
+def extraction_trial(out):
+    script = page.copy_media(HERE / "extraction.js", out, name="r65-extraction.js")
+    recap = decide.recap(
+        "Your ship is your loadout. Each galaxy needs its own home base. "
+        "You choose one ship, pack supplies and decide when to leave. "
+        "The shuttle gets loot aboard. Only getting the ship home secures it.",
+        [("Home", "Your city, other ships and supplies left in port survive a failed trip."),
+         ("Fit", "A cargo pod takes a bay that could carry repairs, ammunition or another fighter sortie."),
+         ("Stay", "A second wreck can fill your hold and leave you without enough protection to get out."),
+         ("Loss", "A destroyed ship takes everything aboard with it. Use a spare or build another ship."),
+         ("Freight", "In this trial, shipping four supplies costs two extra and takes two days.")],
+        dict(did="Built a playable planning trial here in the report.",
+             why="Test whether one more haul feels worth risking a ship.",
+             working="Try two galaxies, separate shipyards, supply runs, extraction, ship loss and rebuilding.",
+             not_working="The Windows game still banks crates at shuttle docking. The trial leaves your saves untouched.",
+             next="Launch with the starting loadout. Loot one wreck and check the escape forecast."))
+    body = f"""<div id="excursion65">Archived planning trial. The current round has the playable version.</div><script src="{script}" defer></script>
+        <p>Try the same trip twice. First, leave after one wreck. Next, take the second haul and check your escape.</p>
+        <p>All numbers are proposals. Each turn represents an automatic encounter. The trial uses supplies to stand in for sealed cargo.</p>"""
+    recap += decide.info_thread("aquila-unreal-r65-extraction", "Fit one research ship and try to bring it home.",
+                                body_html=body, short="Play the trial")
+    recap += decide.whats_next("aquila-unreal-r65-next",
+                               "The first game change would keep the haul aboard until the carrier gets home.",
+                               short="Extraction in Star Atlas")
+    return page.entry(65, "PvE extraction · One ship out, one ship home", recap, when="2026-12-18 UTC")
+
+
 def saved_session(out):
     recap = decide.recap(
         "The game code through Star Atlas reached the shared branch. "
@@ -3620,6 +4659,31 @@ def main(out):
     entry = treasure_reveal(out) + entry
     entry = star_atlas(out) + entry
     entry = saved_session(out) + entry
+    entry = extraction_trial(out) + entry
+    entry = wave_trial(out) + entry
+    entry = native_extraction(out) + entry
+    entry = extraction_film(out) + entry
+    entry = chart_polish(out) + entry
+    entry = compare_extraction(out) + entry
+    entry = flight_review(out) + entry
+    entry = base_modules(out) + entry
+    entry = orbital_city(out) + entry
+    entry = orbital_scale() + entry
+    entry = orbital_scale_review(out) + entry
+    entry = engraved_review(out) + entry
+    entry = information_mark(out) + entry
+    entry = inspection_review(out) + entry
+    entry = simulator_review(out) + entry
+    entry = service_proposal() + entry
+    entry = service_review(out) + entry
+    entry = robot_review(out) + entry
+    entry = captain_review(out) + entry
+    entry = core_review(out) + entry
+    entry = shore_trial(out) + entry
+    entry = landing_review(out) + entry
+    entry = squad_review(out) + entry
+    entry = walker_review(out) + entry
+    entry = civilization_direction() + entry
     doc = page.document("Aquila Unreal version", "<main>" + entry + "</main>", "aquila-unreal", folder=HERE)
     decide.require_ok(doc, root=out)
     decide.save_questions(doc, folder=HERE)

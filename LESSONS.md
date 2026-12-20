@@ -1,5 +1,81 @@
 # Lessons
 
+## 2026-12-19 [M] Test a robot’s survival separately from its orders
+
+At Salt Reach the new squad won with all six guards. A camera test still required a casualty. Another test expected a destroyed walker to finish switching weapons after reload. Check camera fallback by losing one feed for one lens update outside the film. Prove an early switch finishes while the robot lives. Then compare damage, remaining ticks, poses and rewards on both sides of a late reload, including when the robot dies. [Walker checks](Docs/Testing/native-walkers.json).
+
+## 2026-12-19 [M] Keep a saved squad on its original combat rules
+
+The [mixed squad checks](Docs/Testing/native-mixed-squad.json) restored a tracked squad after infantry and drones joined new trips. Both saves used the same planet and clock. Their formations differed. Check the version before reconstructing the squad. Compare midstride poses, drone bank and fall height on reload as well as the final cargo.
+
+## 2026-12-19 [M] Rebuild the squad without paying the player twice
+
+In the [landing checks](Docs/Testing/native-salt-reach.json), a mid-battle save rebuilt each robot’s track position, aim, damage and shots. A restored victory issued no second crate. Keep reconstruction separate from the cargo handoff. The danger level and clock are enough only while the squad follows fixed orders. Save future orders with their times and keep the old simulator available for older trips.
+
+## 2026-12-19 [J] The player is the ship’s AI core
+
+Treat each robot as a machine the player can build, direct and see through. A view from a body does not make that body the player. Keep the [core’s identity](knowledge/architecture.md#you-are-the-ships-ai-core) consistent in dispatch, the intercom and camera changes. The human captain premise is retired.
+
+## 2026-12-19 [M] Check material density on runtime meshes
+
+The first [command chair and gallery runs](Docs/Testing/native-command-chair.json) completed with passing automation and exit code zero. Both process results still reported a material streaming error. The new rigid models skipped the editor’s UV density calculation. Set the slot density from the real UV scale and check every finish in the packaged game. Keep rejecting results with engine errors even when screenshots look right.
+
+## 2026-12-19 [M] Check the robot before moving off the ramp
+
+Both robots reached their posts, yet the first Glacier recording hid the robot on the ramp and in the aisle. A warm repeat concealed the problem. Hold automatic departure until the robot renders, with an escape for manual control and a bounded wait. Check recorded views as well as route completion. Keep the rejected run in the [Windows evidence](Docs/Testing/native-robot-crew.json).
+
+## 2026-12-19 [M] Follow the returning fighter during service
+
+The first Delta delivery filled berth two with a new fighter. Both fighters launched with full magazines, yet the arm moved to the already stocked berth. The animation alternated between occupied berths while the simulation reloaded the survivor. Select the fighter that needs the current work, then inspect the [service footage](Docs/Testing/native-carrier-service.json) as well as the next launch.
+
+## 2026-12-19 [M] Check instrument clearance against a moving ship
+
+The first simulator pass hit the intended control centers, yet the engine instrument covered part of Delta Tree. Changing the viewing distance and moving the drive controls onto the outer rail cleared the hull. Looking straight up left the fighter draft reader in silhouette. Use the same key light direction as the normal arena view. Test the projected command and the information socket separately, then check the actual [rendered views](Docs/Testing/native-simulator-instruments.json).
+
+## 2026-12-19 [M] Test the next click after reading
+
+The recycler and cargo tests now keep the reader pinned while the pointer leaves its mark. Verify the first outside click closes it without triggering an order. A second click on the mark should keep it closed until the pointer leaves or the mark is selected again. Gauge arrays rebuild as the wave changes, so identify a pinned control by its mount and action. [Windows checks](Docs/Testing/native-inspection-rings.json).
+
+## 2026-12-19 [J] The T reads as a letter
+
+After round 76 Jake could see the T but found no invitation to inspect it. Check recognition before teaching a control. [Help mark study](Docs/Plans/PVE_EXTRACTION.md#finding-object-information). No replacement approved yet.
+
+## 2026-12-19 [J] Give the text its own small target
+
+Jake, after Unreal round 75. Let the shape and movement explain the object. Inset a pulsing T into its surface. Hover on that mark for words. Never hang an instruction above a machine just because the whole part has focus. [Interaction rule](Docs/Plans/PVE_EXTRACTION.md#inspection-by-touch).
+
+## 2026-12-19 [M] Check the controls independently of the background
+
+One cold Windows capture showed the planet and a ship while the instanced menu hardware was still absent. An earlier camera check passed with a brace crossing a repair gauge. Wait for the actual instrument batches and inspect the rendered frame. Check the whole T in a close-up. A support can split the letter while its invisible hit area still works. Test the T, its outside edge and the body as separate targets. Recheck the fitted machine after its loose part disappears. [Windows evidence](Docs/Testing/native-engraved-controls.json).
+
+## 2026-12-19 [M] Measure scale from a moving eye
+
+The [old yard](Docs/Testing/native-orbital-city.json) drew a cutter at 918 units when selected and 187 when parked. Its opening sweep moved the planet's bearing by 11 degrees. The [new yard](Docs/Testing/native-orbital-scale.json) keeps one length per class. With the revised orbit, the direction to the planet changed by 0.00753 degrees between arrival and the pier. Compare world directions before applying camera rotation. Check an eye-level view as well as an overview so crew, hatches and rails have a visible scale.
+
+## 2026-12-18 [M] Check fill lines from the moving camera
+
+The [shipyard tests](Docs/Testing/native-orbital-city.json) could select the recycler tank while its shell hid the fill. Moving the lights outside helped from one side. Half a turn still hid the marks. Wrap each band around the tank, then check the empty, charging and ready states during the approach as well as from the parked camera. A hit test only proves the control can receive a click.
+
+## 2026-12-18 [M] Check the saved socket before diagnosing an installation failure
+
+The [first module test](Docs/Testing/native-base-modules.json) reported a failed install. The last two shipyard revisions showed the same recovered recycler, first stored and then fitted. The test had combined the installation and the exit into a single assertion. The exit needed **Back to yard** before **Menu**. Check the write and each navigation step separately, then reopen the port to verify the result.
+
+## 2026-12-18 [M] Check the instruments from both sides
+
+The first [deep space run](Docs/Testing/native-deep-space.json) could select the nearest danger control on arrival. Flying 59 metres past the starting view and looking back put that same control beyond its drawing limit. Check that the tool stays put during a sideways move, disappears when behind the camera and answers a selection ray on the return. Inspect a real frame with a selected off-centre galaxy too. A valid ray can still leave the description crossing a filter.
+
+## 2026-12-18 [M] Match the route without fixing the rewards
+
+All 17 event times matched in the [first extraction](Docs/Testing/native-extraction-film.json) and the [chart polish run](Docs/Testing/native-extraction-polish-film.json). Both brought eight crates home. The first green crate gave titanium and water on one trip, water and iron on the other. Compare actual event times before linking the players. Check each reward against that trip’s reloaded stock.
+
+## 2026-12-18 [M] Use an empty chart search to catch missing stars
+
+The [chart checks](Docs/Testing/native-chart-polish.json) passed the route with no background stars on one launch. In a search with zero matches, the same clear patch of sky had 105 bright blue pixels on the previous build and zero on the affected one. Wait for the chart meshes to render before allowing selection. Keep an independent image check on that patch at 1600 by 900. The final run measured 105 again.
+
+## 2026-12-18 [M] A returning ship needs a durable delivery receipt
+
+The [extraction checks](Docs/Testing/native-extraction.json) paused a jump under fire with eight crates at risk and reloaded the hold before landing. The yard first stores the outcome and a pending shipment. Commit the shipment ID and sealed boxes together in the Treasure Room before clearing that shipment. The cargo test retried the same ID after a reload. The sealed count stayed unchanged. The patrol sandbox still credits a shuttle at docking.
+
 ## 2026-12-18 [M] A salvage claim and a delivery are different events
 
 The [orbit test](Docs/Testing/native-star-atlas.json) recovered five sealed crates. The next cargo revision spent the simulator battle ID without increasing any grade. Reserve a historical wreck once across both routes. Credit the load only after docking. Check both saved revisions so theft, retreat and replay cannot pay twice.

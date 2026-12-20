@@ -83,7 +83,7 @@ class FAquilaArenaPlaytest : public IAutomationLatentCommand
     {
         const auto Local=LocalCamera();
         Test.TestTrue(TEXT("Look around the occupied seat without moving the pilot"),
-            Local.GetLocation().Equals(AquilaCrewArt::Helmet(Pawn.ArenaView==1),.002) &&
+            Local.GetLocation().Equals(AquilaCrewArt::Optic(Pawn.ArenaView==1),.002) &&
             Local.GetRotation().Equals(Pawn.ArenaLook.Quaternion(),.001) &&
             Pawn.EscortIntact[Pawn.ArenaView*FAquilaCarrierStores::MaxFighters]->GetChildComponent(0)->IsVisible());
     }

@@ -71,6 +71,7 @@ public:
         : Test(T),G(Game),P(Pawn),Path(MoveTemp(Dir)) {}
     virtual bool Update() override
     {
+        if (Phase==3 && P.Atlas && !P.Atlas->ChartReady()) return false;
         if (++Frames>6000) return Fail(TEXT("Timed out"));
         if (Film && Phase>=3 && Phase<=23 && (Phase!=3 || Wait<49))
             FScreenshotRequest::RequestScreenshot(Path/FString::Printf(TEXT("Chart%04d.png"),Take++),true,false);
@@ -116,6 +117,7 @@ public:
             Wait=12;
             break;
         case 2:
+            if (P.Lobby && !P.Lobby->ChartReady()) return false;
             if (!Film && !bMenuShot) { bMenuShot=true; Snap(TEXT("menu")); return false; }
             P.EnterAtlas();
             if (!P.bCharting || P.Atlas->Pending!=0) return Fail(TEXT("Atlas entry or carrier loss"));

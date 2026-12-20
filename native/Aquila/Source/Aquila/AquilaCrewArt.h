@@ -7,6 +7,9 @@
 // Visual replacements only. The original intact fighter still supplies physics and the shield.
 namespace AquilaCrewArt
 {
+    // One cached robot per fighter, anchored at its camera eye.
+    UStaticMesh* Operator(int32 Variant);
+
     inline bool Installed(bool Glacier)
     {
         const TCHAR* Ship=Glacier ? TEXT("Glacier") : TEXT("Delta");
@@ -15,7 +18,7 @@ namespace AquilaCrewArt
     }
 
     // In local fighter metres. The exporter mirrors Y going from Blender to Unreal.
-    inline FVector Helmet(bool Glacier)
+    inline FVector Optic(bool Glacier)
     {
         return Glacier ? FVector(.5,0.,4.2) : FVector(5.75,0.,4.8);
     }

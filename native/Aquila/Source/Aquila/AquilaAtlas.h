@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "AquilaOrbitBattle.h"
+#include "AquilaShipyard.h"
 #include "GameFramework/Actor.h"
 #include "AquilaAtlas.generated.h"
 
@@ -40,11 +41,37 @@ public:
 
 private:
     friend class AAquilaFlightPawn;
+    friend class FAquilaConsoleWalk;
+    friend class FAquilaServiceWalk;
+    friend class FAquilaRobotTour;
+    friend class FAquilaCoreWalk;
+    friend struct FAquilaConsole;
     friend class FAquilaAtlasWalk;
-    enum Layer { Universe, Galaxy, System, Orbit };
-    enum Order { Menu=1, Home, Reset, Previous, Next, JumpBack, Jump, Explore, History, Confirm,
-        Hunt, Defend, Mine, Collect, Flee, Upgrade, Resume, Hold, Bread=30, Trait=40, Point=100 };
-    enum Brush { Fog, Spiral, Nova, Ring, Panel, Chevron, Burst, Rail, Force, Diamond, Glyphs };
+    friend class FAquilaRaidWalk;
+    enum class EGroundLens { Lander, Field, Chase, Sensor, Mine, City, Free };
+    static constexpr int32 SendGuards=260;
+    bool bGround=false;
+    EGroundLens GroundLens=EGroundLens::Lander;
+    FVector OrbitEye=FVector::ZeroVector;
+    FRotator OrbitLook=FRotator::ZeroRotator;
+    int32 Watched=0;
+    double Arm=11.,Pan=0.,ChaseTilt=0.;
+    UPROPERTY() TObjectPtr<UProceduralMeshComponent> Coast;
+    UPROPERTY() TObjectPtr<UProceduralMeshComponent> Sky;
+    void ToggleSurface();
+    void SetLens(EGroundLens Lens);
+    void GroundInput(APlayerController& PC,float Seconds);
+    void FlySurface(FVector Motion,double Yaw,double Pitch,double Wheel);
+    void UpdateLens();
+    void DrawLanding();
+    void BuildCoast();
+    enum Layer { Universe, Galaxy, System, Orbit, Berth, Raid };
+    enum Order { ReadOnly=0, Menu=1, Home, Reset, Previous, Next, JumpBack, Jump, Explore, History, Confirm,
+        Hunt, Defend, Mine, Collect, Flee, Upgrade, Resume, Hold, Bread=30, Trait=40,
+        LocalBase=50, FoundBase, Chart, Growth, Shift, Freight, NextPort, Launch, Extract, StartWave,
+        PortNext, FitRecycler=62, FitRelay, CashSupply,
+        SelectHull=66, BuildHull=70, Pack=74, Unpack=79, Service=84, Earlier=88, Later, WarpTo, Locate, Survey=92, Point=100 };
+    enum Brush { Fog, Spiral, Nova, Ring, Panel, Chevron, Burst, Rail, Force, Diamond, Bracket, Line, Glyphs };
     struct Node { int32 Key; FVector Center; double HalfWidth,HalfHeight; FString Tip; };
     struct Cache { int32 Ore=0; bool Equipped=false; };
     UPROPERTY() TObjectPtr<AAquilaFlightPawn> Host;
@@ -56,7 +83,30 @@ private:
     UPROPERTY() TArray<TObjectPtr<UProceduralMeshComponent>> Plates;
     UPROPERTY() TArray<TObjectPtr<UTextRenderComponent>> Words;
     UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Beads;
+    UPROPERTY() TArray<TObjectPtr<UProceduralMeshComponent>> Worlds;
     TArray<FAquilaAtlasMark> Marks;
+    // The two map layers remember independent choices across breadcrumb travel.
+    TArray<int32> Results;
+    int32 Selection[2]={INDEX_NONE,INDEX_NONE};
+    int32 ResultIndex=INDEX_NONE;
+    float TurningTime=0.f, Approach=0.f;
+    void ChartFlight(float Seconds);
+    void WriteAt(FVector At,FQuat Facing,const FString& Text,double Height,FColor Tint);
+    void Beacon(int32 Key,FVector At,double Radius,const FString& Name,const FString& Hint,int32 Symbol,bool On=false);
+    void Compass();
+    void Armillary(FVector At,double Radius,FLinearColor Hue,double Seed,bool Active);
+    void Dive();
+    FRotator ScanFrom=FRotator::ZeroRotator,ScanTo=FRotator::ZeroRotator;
+    bool Searching() const;
+    int32 MapReadyFrames=0;
+    bool ChartReady() const { return MapReadyFrames>=4; }
+    void PrepareChart();
+    void Rank();
+    void StepResult(int32 Direction);
+    void DrawResults(FString Hint);
+    void GuideMark(int32 Key,bool Hover);
+    void DrawSurvey();
+    FString TrafficHint(int32 Danger) const;
     TArray<Node> Nodes;
     TMap<int64,FAquilaAtlasSite> Visited;
     TMap<int32,Cache> Stores;
@@ -73,6 +123,45 @@ private:
     bool bTurning=false;
     FString Message;
 
+    FAquilaShipyard Yard;
+    bool bCampaign=false, bPortFault=false;
+    int32 FreightTarget=INDEX_NONE, HomePort=INDEX_NONE;
+    float SinceCheckpoint=0.f;
+    FString Outcome;
+    int32 ReturnedCases=0;
+    float ArrivalTime=0.f;
+    void OpenCampaign();
+    bool Deliver();
+    void SaveRun();
+    void DockAt(int32 G,int32 SystemId,int32 PlanetId);
+    void PatrolRoute(int32 G);
+    void AtStage(int32 LayerIndex);
+    void ReturnToMap(int32 LayerIndex);
+    bool CampaignOrder(int32 Key);
+    void RunRaid(float Seconds);
+    // The player can leave any camera and fly freely without moving the machines.
+    enum EDockView { ApproachView, Concourse, Outfitting, Industry, Logistics, Construction, Navigation, Pier, Gantry, ViewCount };
+    enum EDockOrder { Visit=200, Inspect=220, ExitDeck=240, EmptySocket, Tank, HullInfo, ChartInfo, FreightInfo, Manifest };
+    int32 Deck=ApproachView;
+    float Course=0.f, OpenTime=0.f, Notice=0.f, Discharge=0.f;
+    FVector ApproachEye=FVector::ZeroVector;
+    FQuat ApproachAim=FQuat::Identity;
+    FString Feedback;
+    int32 LastDockOrder=INDEX_NONE;
+    void VisitDeck(int32 ViewIndex,bool Cut=false);
+    void FlyDock(float Seconds);
+    bool DockInput(APlayerController& PC);
+    void DockProp(int32 Key,int32 Kind,FVector At,double Radius,const FString& Hint,bool Lit=true);
+    void DockTarget(int32 Key,FVector At,double Radius,const FString& Hint);
+    void DrawModules(const FAquilaBase& Base);
+    void DrawFitting(const FAquilaBase& Base);
+    void DrawConstruction(const FAquilaBase& Base);
+    void DrawServices(const FAquilaBase* Base);
+    void DrawDockLights(FVector At,double R,int32 Material,double Phase);
+    void DrawTank(const FAquilaBase& Base,int64 Now);
+    void DrawPort();
+    void DrawRaid();
+
     void Boot();
     void Frame();
     void Travel(int32 Key);
@@ -87,7 +176,6 @@ private:
     void Rebuild();
     void Draw();
     void FiltersAndSectors();
-    void Lens(int32 Key,double X,double Y,const FString& Name,const FString& Hint,bool On,int32 Symbol);
     void Details();
     void Commands();
     void DrawField();
@@ -98,8 +186,39 @@ private:
     int32 Group(FLinearColor Light,float Power,bool bBox=false);
     void Stamp(int32 Index,FVector Pos,double Radius);
     void Mask(int32 Pattern,FVector At,double W,double H,FLinearColor Tint,double Roll=0.,int32 LayerIndex=1);
-    void Label(double X,double Y,const FString& Text,double Size,FColor Tint,double Width);
     void Gem(FVector At,double Radius,FLinearColor Color,float Glow,bool bLit=false);
-    void Button(int32 Key,double X,double Y,const FString& Text,const FString& Hint,bool bOn=false,
-        double Width=192.,int32 Symbol=Diamond);
+    // The same local surface transform drives the machining, light and pointer test.
+    struct Inlay { int32 Key; FVector Center; FQuat Face; double Width; FString Hint; };
+    UPROPERTY() TObjectPtr<AAquilaOrbitStage> Tools;
+    UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> InlayLight;
+    TArray<Inlay> Inlays;
+    FVector SurveyRay=FVector::ZeroVector;
+    int32 Reading=INDEX_NONE;
+    int32 PinIndex=INDEX_NONE,PinKey=INDEX_NONE,QuietIndex=INDEX_NONE;
+    FVector PinAnchor=FVector::ZeroVector;
+    int32 ApproachMark=INDEX_NONE,LightIndex=INDEX_NONE;
+    float LightStart=0.f;
+    double LensPixel=0.;
+    bool bInvite=true;
+    void ResetInspection();
+    bool DismissInspection();
+    bool InspectClick(FVector Ray);
+    FVector MarkAnchor(const Inlay& Item) const;
+    void DrawMark(int32 Index,bool Active,double Pulse);
+    enum EDispatch { Expedition=1, Match, Simulator, Arena, Map, Treasure, Memory, HistoryBook, Boarding,
+        ResumeDelta, ResumeGlacier, ShopDelta, ShopGlacier, ShipCore, CoreBack, ScoutPress, FreightPress, CargoHatch };
+    bool bCoreOpen=false;
+    double Assembling[2]={-1.,-1.};
+    void DrawCore();
+    void CoreStand();
+    void CoreLight(FVector Center,double Radius,FQuat Face);
+    void UpdatePresses();
+    void DrawDispatch();
+    void PrepareTools();
+    void Metal(int32 Material,FVector At,FVector Size,FQuat Face=FQuat::Identity);
+    void Instrument(int32 Key,FVector At,double Radius,int32 Kind,const FString& Hint,bool On,FQuat Face);
+    void Etch(int32 Key,FVector Surface,FQuat Face,double Width,const FString& Hint);
+    int32 FindInlay(FVector Ray,int32* Nearby=nullptr) const;
+    void ShowReading();
+    void DockSeal(int32 Key,FVector At,double Width,const FString& Tip,double Yaw=180.,double Pitch=19.);
 };

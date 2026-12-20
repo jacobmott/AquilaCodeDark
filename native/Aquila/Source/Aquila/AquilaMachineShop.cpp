@@ -66,7 +66,8 @@ UStaticMeshComponent* AAquilaMachineShop::Visual(const TCHAR* Part,USceneCompone
 {
     auto* Mesh=NewObject<UStaticMeshComponent>(this);
     Mesh->SetupAttachment(Parent ? Parent : RootComponent.Get());
-    Mesh->SetStaticMesh(AquilaHulls::LoadRigPart(Glacier,Part,TEXT("Crew")));
+    Mesh->SetStaticMesh(FCString::Strcmp(Part,TEXT("Pilot"))==0 ? AquilaCrewArt::Operator(Glacier ? 1 : 0) :
+        AquilaHulls::LoadRigPart(Glacier,Part,TEXT("Crew")));
     Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     Mesh->SetGenerateOverlapEvents(false);
     Mesh->SetCastShadow(false);
@@ -83,7 +84,7 @@ bool AAquilaMachineShop::PilotInReach(FVector Visitor) const
 
 FVector AAquilaMachineShop::PilotPosition() const
 {
-    return Body->GetComponentTransform().TransformPosition(AquilaCrewArt::Helmet(Glacier)*100.);
+    return Body->GetComponentTransform().TransformPosition(AquilaCrewArt::Optic(Glacier)*100.);
 }
 
 void AAquilaMachineShop::Build(const FAquilaDuelWing& W)
@@ -115,6 +116,7 @@ void AAquilaMachineShop::Build(const FAquilaDuelWing& W)
     MakeTrolley(W);
     if (W.MountJob!=INDEX_NONE || !W.EmptyMounts.IsEmpty())
         MakeDispatch(W.MountJob!=INDEX_NONE ? W.MountJob : W.EmptyMounts[0]);
+    MakeFixtures(W);
 
     // The first shop frame can already accept an order. Prioritize this room,
     // including the hidden assembly pieces, without waiting on the game thread.
@@ -408,6 +410,7 @@ void AAquilaMachineShop::Display(const FAquilaDuelWing& W,UCameraComponent& Came
         Cargo->SetRelativeLocation({Travel*100.,2370.*Transfer,450.+60.*FMath::Sin(PI*Transfer)});
         Cover->SetRelativeLocation({0.,0.,425.*(1.-ShopEase(T,1.,9.))});
     }
+    UpdateFixtures(W);
     for (int32 I=0; I<3; ++I)
     {
         const double Side=I==1 ? 1. : I==2 ? -1. : 0.;
@@ -423,6 +426,11 @@ void AAquilaMachineShop::Display(const FAquilaDuelWing& W,UCameraComponent& Came
         for (int32 K=0;K<5;++K)
             Door[I*5+K]->SetRelativeLocation({3100.+K*50.,(I ? 1. : -1.)*FMath::Lerp(220.+440.*K,2440.,Open),0.});
     FVector Eye,Focus;
+    if (!DeckView && !W.HasOrder())
+    {
+        FrameCounter(Camera);
+        return;
+    }
     if (Dispatch && !DeckView)
     {
         const double Transfer=ShopEase(T,18.,26.);

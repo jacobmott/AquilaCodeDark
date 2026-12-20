@@ -1,6 +1,7 @@
 #include "AquilaBoardingBay.h"
 #include "AquilaGunRig.h"
 #include "AquilaGameMode.h"
+#include "Engine/World.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/PointLightComponent.h"
@@ -39,7 +40,9 @@ void AAquilaBoardingBay::BeginPlay()
     Sphere = LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Sphere.Sphere"));
     Cylinder = LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
     auto* Glow = LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Foundation/M_Glow.M_Glow"));
-    bHangar = bShopDeck || (!bDuelDeck && FParse::Param(FCommandLine::Get(),TEXT("AquilaHangar")));
+    const auto* Session=GetWorld()->GetAuthGameMode<AAquilaGameMode>();
+    bHangar = bShopDeck || (!bDuelDeck && ((Session && Session->bRobotSurvey) ||
+        FParse::Param(FCommandLine::Get(),TEXT("AquilaHangar"))));
     bAutomaticFlight = bShopDeck || (bHangar && !FParse::Param(FCommandLine::Get(),TEXT("AquilaManualHangar")));
     auto* Paint = bHangar ? LoadObject<UMaterialInterface>(nullptr,TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial")) : nullptr;
     const FLinearColor Colors[] = {{.40f,.53f,.62f},{.14f,.23f,.29f},{.075f,.13f,.17f},{.09f,.135f,.155f},{.028f,.046f,.059f},

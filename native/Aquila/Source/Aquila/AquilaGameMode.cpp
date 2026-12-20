@@ -27,7 +27,9 @@ void AAquilaGameMode::InitGame(const FString& MapName, const FString& Options, F
     FString Mode, Demo;
     FParse::Value(Args, TEXT("AquilaMode="), Mode);
     const FString TravelMode = UGameplayStatics::ParseOption(Options, TEXT("AquilaView"));
-    if (!TravelMode.IsEmpty()) Mode = TravelMode;
+    bScoutLink=TravelMode==TEXT("ScoutLink");
+    bRobotSurvey=bScoutLink || TravelMode==TEXT("RobotSurvey");
+    if (!TravelMode.IsEmpty()) Mode = bRobotSurvey ? FString(TEXT("Boarding")) : TravelMode;
     const bool bDesktop = PLATFORM_WINDOWS && !FParse::Param(Args, TEXT("AquilaTouchUI"));
     if (bDesktop)
     {
@@ -126,10 +128,12 @@ void AAquilaGameMode::PlayMatch()
     UE_LOG(LogTemp, Display, TEXT("Aquila native campaign started. Sequence %d, %s"), Campaign.Sequence, *SaveStatus);
 }
 
-void AAquilaGameMode::TravelToBoarding(bool bEnter)
+void AAquilaGameMode::TravelToBoarding(bool bEnter,bool bLink)
 {
     if ((bEnter && ActiveSession != EAquilaSession::Menu) || (!bEnter && ActiveSession != EAquilaSession::Boarding)) return;
-    UGameplayStatics::OpenLevel(this, TEXT("/Engine/Maps/Entry"), true, bEnter ? TEXT("AquilaView=Boarding") : TEXT("AquilaView=Menu"));
+    if (bEnter && Cargo.Job!=INDEX_NONE && (bCargoFault || !Cargo.Save())) return;
+    const TCHAR* Target=bLink ? TEXT("AquilaView=ScoutLink") : TEXT("AquilaView=RobotSurvey");
+    UGameplayStatics::OpenLevel(this, TEXT("/Engine/Maps/Entry"), true, bEnter ? Target : TEXT("AquilaView=Menu"));
 }
 
 void AAquilaGameMode::StartFighterArena(bool Swap,FAquilaArenaLoadout Loadout)
@@ -268,6 +272,11 @@ bool AAquilaGameMode::ReturnToMenu()
     SaveStatus.Reset();
     bPaused = false;
     return true;
+}
+
+FString AAquilaGameMode::ShipyardDirectory() const
+{
+    return HistoryDirectory.IsEmpty() ? FString() : FPaths::GetPath(HistoryDirectory)/TEXT("Shipyards");
 }
 
 bool AAquilaGameMode::LoadCargo()

@@ -351,7 +351,7 @@ FString AAquilaBoardingWalker::SurveyCameraControls() const
 {
     if (SpectatorLook) return FString::Printf(TEXT("WASD  Fly    R / F  Rise / fall    Right-drag or arrows  Look    Shift  Fast    Wheel  Speed  %.0f m/s"),SpectatorSpeed);
     if (!bExterior && SurveyView==ESurveyView::Walking)
-        return (bManualWalk ? FString(TEXT("WASD  Walk    M  Resume duty    ")) : FString())+
+        return (bManualWalk ? FString(TEXT("WASD  Drive    M  Resume duty    ")) : FString())+
             TEXT("Mouse or arrows  Orbit    Wheel  Zoom    C  Behind    P  First person    G  Detach    R  Restart");
     FString Help=(bExterior || SurveyView==ESurveyView::Shuttle) ? TEXT("Mouse or arrows  Orbit") : TEXT("Mouse or arrows  Look");
     if (UsesFullShuttleOrbit())
@@ -363,8 +363,8 @@ FString AAquilaBoardingWalker::SurveyCameraControls() const
     else if (SurveyView==ESurveyView::Hangar || bAboardShuttle) Help+=TEXT("V  Orbit Peregrine");
     else
     {
-        if (bManualWalk) Help+=TEXT("WASD  Walk    M  Resume duty    ");
-        Help+=Bay->OnHangarDeck(GetActorLocation()) ? TEXT("P  Walking orbit    V  Hangar overlook") : TEXT("P  Walking orbit    V  Orbit Peregrine");
+        if (bManualWalk) Help+=TEXT("WASD  Drive    M  Resume duty    ");
+        Help+=Bay->OnHangarDeck(GetActorLocation()) ? TEXT("P  Robot orbit    V  Hangar overlook") : TEXT("P  Robot orbit    V  Orbit Peregrine");
     }
     return Help+TEXT("    Tab  Carrier    R  Restart");
 }

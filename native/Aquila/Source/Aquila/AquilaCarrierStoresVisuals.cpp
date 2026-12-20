@@ -103,7 +103,7 @@ void AAquilaFlightPawn::BuildFighterModel(int32 Index,bool Glacier,UMaterialInte
         EscortIntact[Index]=Intact;
         if (HasCrew)
         {
-            auto* Pilot=FighterPart(*this,Intact,AquilaHulls::LoadRigPart(Glacier,TEXT("Pilot"),TEXT("Crew")));
+            auto* Pilot=FighterPart(*this,Intact,AquilaCrewArt::Operator(Glacier ? 1 : 0));
             Pilot->SetRelativeScale3D(FVector::OneVector);
         }
         for (int32 K=0; K<3; ++K)

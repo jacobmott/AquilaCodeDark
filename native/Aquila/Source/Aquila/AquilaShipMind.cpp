@@ -22,17 +22,17 @@ const TCHAR* FAquilaShipMind::FeelingLine(bool Glacier) const
     switch (Feeling)
     {
     case Hurt: return Glacier ? TEXT("I felt that through the deck. Give me a moment to steady myself.")
-                              : TEXT("That hurt. Captain, can you still hear me?");
-    case Critical: return Glacier ? TEXT("My hull is failing. You still have my attention, Captain.")
-                                  : TEXT("Captain, I'm scared. I don't know how much more of this I can take.");
+                              : TEXT("That hurt. Is our link still up?");
+    case Critical: return Glacier ? TEXT("My hull is failing. I'm keeping this link open.")
+                                  : TEXT("I'm scared. How much more can my hull take?");
     case Ahead: return Glacier ? TEXT("They're losing ground. I think we can bring everyone home.")
                                : TEXT("Did you see that? We're getting the better of them!");
     case Safe: return Glacier ? TEXT("The firing has stopped. I'd like a little quiet with you.")
-                              : TEXT("We made it. Oh, Captain. It's good to hear you again.");
+                              : TEXT("We made it! It's good to hear you again.");
     case Silent: return TEXT("");
-    case Dying: return Glacier ? TEXT("Stay on this channel with me.") : TEXT("Captain, can you still hear me?");
-    default: return Glacier ? TEXT("I'm listening, Captain. What are you thinking?")
-                            : TEXT("I'm here, Captain. You've got my full attention.");
+    case Dying: return Glacier ? TEXT("Stay on this channel with me.") : TEXT("Still with me. Thank you.");
+    default: return Glacier ? TEXT("Your signal is clear. What are you thinking?")
+                            : TEXT("I'm here. Your signal came through loud and clear.");
     }
 }
 
@@ -87,9 +87,9 @@ void FAquilaShipMind::Answer(const FAquilaCampaign& C,bool Glacier,EAquilaShipQu
     if (Q==EAquilaShipQuestion::Reassure)
     {
         const bool Worried=Feeling==EAquilaShipFeeling::Hurt || Feeling==EAquilaShipFeeling::Critical;
-        if (bReassured) Say(Glacier ? TEXT("I remember. Stay on this channel with me.") : TEXT("Still with me. Thank you."));
+        if (bReassured) Say(Glacier ? TEXT("I remember. Stay on this channel with me.") : TEXT("I can still hear you. That helps."));
         else if (Worried) Say(Glacier ? TEXT("I hear you. It helps to have someone here.") : TEXT("Thank you. I'm still scared, but I can hear you."));
-        else Say(Glacier ? TEXT("Then stay a while. I like the company.") : TEXT("I'm glad it's you out there, Captain."));
+        else Say(Glacier ? TEXT("Then stay a while. I like the company.") : TEXT("I'm glad you opened this channel."));
         bReassured=true;
         return;
     }

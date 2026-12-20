@@ -36,6 +36,14 @@ void AAquilaBoardingWalker::ToggleManualWalk()
 
 void AAquilaBoardingWalker::TickCrewWalk(double Seconds)
 {
+    // Keep the robot on the ramp while its view loads. Manual control,
+    // a different camera or a blocked lens must never strand an assignment.
+    if (SurveyStartDeadline>0.)
+    {
+        if (!bManualWalk && !bExterior && !SpectatorLook && SurveyView==ESurveyView::Walking &&
+            FPlatformTime::Seconds()<SurveyStartDeadline && !SurveyBodyDrawn()) return;
+        SurveyStartDeadline=0.;
+    }
     const FVector Here=GetActorLocation();
     if (bManualWalk)
     {
@@ -80,8 +88,8 @@ void AAquilaBoardingWalker::TickCrewWalk(double Seconds)
 FString AAquilaBoardingWalker::CrewWalkHint() const
 {
     if (bManualWalk) return Bay->CanBoardSurvey(GetActorLocation())
-        ? TEXT("Manual walking    /    F  Board Peregrine") : TEXT("Manual walking");
+        ? TEXT("Remote drive    /    F  Board Peregrine") : TEXT("Remote drive");
     const TCHAR* Destination=IsDeltaTree()?TEXT("first branch junction"):TEXT("lift lobby");
     return FString(CrewWaypoints.IsEmpty() && ManualFootsteps.IsEmpty()
-        ? TEXT("On duty at the ") : TEXT("Walking to the "))+Destination;
+        ? TEXT("Robot on duty at the ") : TEXT("Robot heading to the "))+Destination;
 }

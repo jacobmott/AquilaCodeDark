@@ -81,62 +81,101 @@ def check_packs(directory, expected):
     return files
 
 
-def launch(game, mode, test=None, *, history=False, reopen=None, film=False, reel=False, dx11=False):
+def launch(game, mode, test=None, *, history=False, reopen=None, film=False, reel=False, dx11=False,
+           reduced_motion=False, service=None, landing=False):
+    extraction = test == "Aquila.Windows.Extraction"
+    if landing:
+        require(extraction and mode == "Menu", "Landing review requires the extraction test from Menu")
     check()
     check_package(game)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
     run = ROOT / ".runtime/fighter-arena" / stamp
     require(run.resolve() == run, "Unexpected link in arena folder")
     run.mkdir(parents=True)
+    if service is not None or test == "Aquila.Windows.Service":
+        require(test == "Aquila.Windows.Service" and mode == "Menu" and service and
+                service[0] in ("Delta", "Glacier") and service[1] in ("Fighter", "Turret", "Keep") and
+                not (service[1] == "Keep" and film), "Service needs a carrier and a choice. Film a delivery only.")
+    core = test == "Aquila.Windows.Core"
+    if core:
+        require(mode == "Menu", "Open the core from dispatch")
+    survey = test == "Aquila.Windows.RobotSurvey"
+    if survey:
+        require(mode == "Menu", "Start the robot survey on the dispatch deck")
+    console = test == "Aquila.Windows.Console"
     movie = test == "Aquila.Windows.MovieNight"
     room = test == "Aquila.Windows.MemoryRoom"
     treasure = test == "Aquila.Windows.TreasureRoom"
     atlas = test == "Aquila.Windows.StarAtlas"
     require(not reel or treasure, "The short reel requires the Treasure Room test")
     film = film or reel
-    require(not film or room or treasure or atlas, "Choose a room or Star Atlas review for capture")
+    require(not film or core or service or survey or console or room or treasure or atlas or extraction, "Choose a supported film test")
     require(not history or not test, "Playtest history cannot be used for automation")
     require(not reopen or (movie and reopen.parent == run.parent and reopen.is_dir()), "Invalid reopen test")
     profile = run.parent / "local-history" if history else reopen or run
     require(profile.resolve() == profile and all((profile / k).resolve() == profile / k
-            for k in ("NextDuel", "ShipHistory", "Campaign", "Cargo")), "Unexpected link in isolated profile")
+            for k in ("NextDuel", "ShipHistory", "Campaign", "Cargo", "Shipyards")), "Unexpected link in isolated profile")
     args = [str(game), f"-AquilaMode={mode}", f"-AquilaDuelDir={profile / 'NextDuel'}",
             f"-AquilaSaveDir={profile / 'Campaign'}", f"-UserDir={run / 'User'}",
             f"-abslog={run / 'game.log'}", "-windowed", "-NoSplash", "-ForceRes", "-ResX=1600", "-ResY=900"]
     if dx11:
         require(treasure, "Alternate renderer is only used for the isolated Treasure Room checks")
         args += ["-d3d11"]
+    if reduced_motion:
+        args += ["-AquilaReducedMotion"]
     frames = run / "frames"
     result = run / "result.json"
     if test:
         frames.mkdir()
         names = ESCORT_TESTS if test == "escorts" else (test,)
-        if movie or room or treasure or atlas:
-            args += ["-AquilaHistoryTest"]
+        if service:
+            args += [f"-AquilaServiceSide={service[0]}", f"-AquilaServiceJob={service[1]}"]
             if film:
+                args += ["-AquilaServiceFilm"]
+        if core:
+            args.append("-AquilaHistoryTest")
+            if film:
+                args.append("-AquilaCoreFilm")
+        if survey and film:
+            args.append("-AquilaRobotFilm")
+        if movie or room or treasure or atlas or extraction or console:
+            args += ["-AquilaHistoryTest"]
+            if landing:
+                args.append("-AquilaLandingReview")
+                if film:
+                    args.append("-AquilaLandingFilm")
+            elif film and console:
+                args += ["-AquilaConsoleFilm"]
+            elif film and extraction:
+                args += ["-AquilaExtractionTour"]
+            elif film:
                 args += ["-AquilaAtlasTour" if atlas else "-AquilaTreasureFilm" if treasure else "-AquilaMemoryFilm"]
                 if reel:
                     args += ["-AquilaRewardReel"]
             if reopen:
                 args += ["-ReopenHistory"]
         args += ["-AgentMode", "-RenderOffscreen", "-nosound", "-UseFixedTimeStep", "-FPS=30",
-                 "-ExitTimeout=720" if film and (treasure or atlas) else "-ExitTimeout=240",
+                 "-ExitTimeout=1140" if film and extraction else "-ExitTimeout=720" if film and (treasure or atlas or service or core) else "-ExitTimeout=240",
                  "-NoProgressTimeout=480" if film else "-NoProgressTimeout=120", f"-ResultFile={result}",
                  f"-AquilaArenaFrames={frames}", f"-ExecCmds=Automation RunTests {'+'.join(names)}; SoftQuit"]
     before = protected_state()
     write(run / "before.json", before)
     print(run, flush=True)
     try:
-        code = subprocess.run(args, cwd=game.parent, timeout=900 if film else 300 if test else None,
+        code = subprocess.run(args, cwd=game.parent, timeout=1320 if film and extraction else 900 if film else 300 if test else None,
                               creationflags=subprocess.CREATE_NO_WINDOW).returncode
     finally:
         after = protected_state()
         write(run / "after.json", after)
         images = sorted(frames.glob("*.png"))
         if images:
-            register(images, "temporary", "Star Atlas Windows checks" if atlas else
+            register(images, "temporary", "AI core and robot assembly" if core else
+                     "Automatic deck robot tour" if survey else
+                     "Salt Reach landing review" if landing else
+                     "Carrier service and parts" if service else "PvE extraction Windows checks" if extraction else
+                     "Star Atlas Windows checks" if atlas else
                      "Treasure Room Windows checks" if treasure else
-                     "Ship History Windows checks" if movie or room else "Carrier camera Windows checks" if test == "Aquila.Windows.CarrierCameras"
+                     "Ship History Windows checks" if movie or room or console else "Carrier camera Windows checks" if test == "Aquila.Windows.CarrierCameras"
                      else "Fighter arena Windows checks")
         require(after == before, "Journal changes detected. Inspect before any further launch.")
     if not test:
@@ -148,7 +187,72 @@ def launch(game, mode, test=None, *, history=False, reopen=None, film=False, ree
     for name in names:
         require(f"Result={{Success}} Name={{{name.split('.')[-1]}}} Path={{{name}}}" in log, f"Missing pass for {name}")
     require("Aquila native campaign started" not in log and "Aquila save:" not in log and
-            (movie or not any((run / "NextDuel").glob("*"))) and not any((profile / "Campaign").glob("*")), "Unexpected save activity")
+            (movie or service or not any((run / "NextDuel").glob("*"))) and not any((profile / "Campaign").glob("*")), "Unexpected save activity")
+    if core:
+        from core_film import verify_core
+        verify_core(images, log, film)
+        require(len(list((profile / "Cargo").glob("*.aqc"))) == 2, "Missing core cargo snapshots")
+    if survey:
+        from robot_film import check_views
+        check_views(images, log, film)
+    if service:
+        side, job = service
+        from service_film import verify_service
+        verify_service(run, log, images, side, job, film)
+    if console:
+        require(len(images) >= (300 if film else 10) and
+                all(p.name == f"Desk{i:04d}.png" for i, p in enumerate(images)) and
+                f"Console verified | {len(images)} frames" in log, "Incomplete simulator console review")
+    if landing:
+        from landing_film import verify_landing
+        verify_landing(images, log, film)
+    elif extraction and film:
+        if "Chart flight |" in log:
+            flight = [p for p in images if p.stem.startswith("Flight")]
+            require(len(flight) == 360 and "Chart flight | 360 frames" in log and
+                    all(p.name == f"Flight{i:04d}.png" for i, p in enumerate(flight)), "Incomplete free flight")
+            images = [p for p in images if not p.stem.startswith("Flight")]
+        stops = ("menu", "universe", "filters", "galaxy", "planet", "base", "loadout", "combat", "salvage",
+                 "repairs", "extract", "return", "corvette", "treasure", "reveal")
+        require(len(images) > 900 and f"Extraction filmed | {len(images)} frames |" in log and
+                all(p.name == f"Loop{i:04d}.png" for i, p in enumerate(images)) and
+                all(f"Extraction stop | {key} |" in log for key in stops) and
+                "Extraction launch | Xanen | Alneth 000108 | planet Iovos 2 |" in log and
+                "Extraction home |" in log and "Extraction award |" in log, "Incomplete extraction playthrough")
+    elif extraction:
+        expected = {"menu", "frontier", "port", "combat", "service", "second", "jump", "return", "freight", "loss"}
+        if "Chart scan |" in log:
+            require("Chart scan | verified filters, cycling, chart rays, return and no matches" in log,
+                    "Incomplete route search")
+            expected.update(("finder", "systems", "survey", "destination", "empty"))
+        if "Modules | installed, restored and removed local recycler, crates intact" in log:
+            expected.update(("modules", "recycler"))
+        if "Inlay | dispatch gate verified" in log:
+            require("Inlay | dispatch objects, bridge, recycler face, outside edge, hover exit, no mutation" in log,
+                    "Incomplete engraving checks")
+            expected.add("gate")
+        if "Station | eye level and arrival" in log:
+            expected.add("pier")
+            if "nine cameras" in log:
+                expected.add("gantry")
+        require("Extraction | verified two ports" in log and {p.stem for p in images} == expected,
+                "Incomplete extraction route")
+        if "Atlas | chart geometry ready" in log:
+            # Text and translucent spirals can appear before the instanced stars.
+            # With every threshold at 90 the center contains no bright results.
+            from PIL import Image
+            with Image.open(frames / "empty.png") as image:
+                require(image.size == (1600, 900), "Unexpected survey dimensions")
+                pixels = image.convert("RGB").load()
+                stars = 0
+                for y in range(150, 420):
+                    for x in range(390, 1150):
+                        r, _, b = pixels[x, y]
+                        if b > 120 and r > 35 and b > 1.13 * r:
+                            stars += 1
+                require(stars > 20, "Missing chart stars on cold start")
+        require(len(list((profile / "Shipyards").glob("*.aqy"))) == 2 and
+                len(list((profile / "Cargo").glob("*.aqc"))) == 1, "Check expedition saves and cargo credits")
     if atlas:
         require("Star Atlas | verified" in log, "Incomplete orbit test")
         stops = {"universe", "galaxy", "planet", "mine", "fight", "salvage", "repair", "clear"}
@@ -197,20 +301,28 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game", type=Path, required=True)
     parser.add_argument("--history", action="store_true", help="Keep the personal simulator archive between manual sessions")
+    parser.add_argument("--reduced-motion", action="store_true", help="Disable the inspection ring sweep for this launch")
     parser.add_argument("--reel", action="store_true", help="Record the four Treasure Room openings")
-    parser.add_argument("--film", action="store_true", help="Film the isolated Star Atlas, Treasure Room or Memory Room review")
+    parser.add_argument("--film", action="store_true", help="Film an isolated review, including service deliveries")
+    parser.add_argument("--landing", action="store_true", help="Review the Salt Reach landing in the Menu extraction test")
+    parser.add_argument("--service", nargs=2, metavar=("CARRIER", "CHOICE"),
+                        help="Delta or Glacier, then Fighter, Turret or Keep")
     parser.add_argument("--mode", choices=("Menu", "FighterArena", "Simulator"), default="FighterArena")
     parser.add_argument("--test", choices=("Aquila.Combat.FighterArena", "Aquila.Windows.FighterArena",
                                           "Aquila.Windows.CarrierCameras", "Aquila.Combat.BattleRecord",
                                           "Aquila.Combat.ArchiveScale", "Aquila.Windows.MemoryRoom",
                                           "Aquila.Combat.Cargo", "Aquila.Windows.TreasureRoom",
                                           "Aquila.Combat.OrbitBattle", "Aquila.Windows.StarAtlas",
-                                          "Aquila.Windows.MovieNight", "escorts"))
+                                          "Aquila.Combat.OrbitWaves", "Aquila.Combat.Shipyard",
+                                          "Aquila.Windows.Extraction", "Aquila.Windows.MovieNight", "Aquila.Windows.Console", "Aquila.Windows.Service", "Aquila.Windows.RobotSurvey",
+                                          "Aquila.Windows.Core", "Aquila.Combat.ShipMind", "escorts"))
     options = parser.parse_args()
     if options.test == "Aquila.Windows.CarrierCameras" and options.mode == "FighterArena":
         parser.error("Carrier cameras require --mode Simulator or --mode Menu")
-    if options.test in ("Aquila.Windows.MovieNight", "Aquila.Windows.MemoryRoom",
+    if options.test in ("Aquila.Windows.Console", "Aquila.Windows.MovieNight", "Aquila.Windows.MemoryRoom",
                         "Aquila.Windows.StarAtlas", "Aquila.Combat.OrbitBattle",
+                        "Aquila.Windows.Extraction", "Aquila.Combat.OrbitWaves", "Aquila.Combat.Shipyard",
                         "Aquila.Windows.TreasureRoom", "Aquila.Combat.Cargo") and options.mode != "Menu":
         parser.error("The archive and cargo tests start in Menu")
-    launch(options.game.resolve(), options.mode, options.test, history=options.history, film=options.film, reel=options.reel)
+    launch(options.game.resolve(), options.mode, options.test, history=options.history, film=options.film,
+           reel=options.reel, reduced_motion=options.reduced_motion, service=options.service, landing=options.landing)

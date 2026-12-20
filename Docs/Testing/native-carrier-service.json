@@ -1,0 +1,711 @@
+{
+  "round": 81,
+  "utc": "2026-12-19T13:35:54.535727+00:00",
+  "engine": "Epic Games Launcher 5.9.0 CL 61469031",
+  "runs": [
+    {
+      "folder": ".runtime/fighter-arena/20261219T131512.435685Z",
+      "test": "Service",
+      "buildTag": "AI",
+      "frames": 8,
+      "success": true,
+      "reducedFlag": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T131512.435685Z/game.log",
+        "sha256": "f14b8201c2cfcd2249dbf173e6a5a9486bb15a615e3560c1e83f2680c9f88d61"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T131512.435685Z/result.json",
+        "sha256": "26e10dfd6112ec33b76c7325827d1da9caf84228ebd8f6c2f430de4ee714f5eb"
+      },
+      "side": "Delta",
+      "job": "Fighter",
+      "emptyBerth": 2,
+      "vacantMount": 59,
+      "repair": 0.0,
+      "rearm": 4.0,
+      "saved": {
+        "file": ".runtime/fighter-arena/20261219T131512.435685Z/NextDuel/Delta.json",
+        "sha256": "d95a5d1099c11fa472bdc3e7b514fefb2bed31c7973a6955998cc52f79728087"
+      },
+      "replacementSorties": 1,
+      "partsMask": 2
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261219T131539.902571Z",
+      "test": "Service",
+      "buildTag": "AI",
+      "frames": 8,
+      "success": true,
+      "reducedFlag": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T131539.902571Z/game.log",
+        "sha256": "edb054033df07495b24e7a35fb713e74af2cde6510401e96969d459af4b2bf1c"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T131539.902571Z/result.json",
+        "sha256": "e54356edc42e2d436725c4bd72363ad718410237fcc5a76fdeba1dd448d7af8c"
+      },
+      "side": "Glacier",
+      "job": "Turret",
+      "emptyBerth": 1,
+      "vacantMount": 60,
+      "repair": 6.0,
+      "rearm": 0.0,
+      "saved": {
+        "file": ".runtime/fighter-arena/20261219T131539.902571Z/NextDuel/Glacier.json",
+        "sha256": "d002390d6ba09d30609abd38f0b3ef4455b7deab33360618ec19c8ec04a065af"
+      },
+      "replacementSorties": 0,
+      "partsMask": 1
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261219T131837.114159Z",
+      "test": "Service",
+      "buildTag": "AJ",
+      "frames": 8,
+      "success": true,
+      "reducedFlag": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T131837.114159Z/game.log",
+        "sha256": "6d46bcad5f97dfbbcb3c27dc2e04ea7a3340d3d628478d54c9b8f98e7b2a95b6"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T131837.114159Z/result.json",
+        "sha256": "a6fe22a64beb67eed9d51ac35bf326a759f8ea6cd112b041c83a64af6e8ea5f6"
+      },
+      "side": "Delta",
+      "job": "Keep",
+      "emptyBerth": 2,
+      "vacantMount": 59,
+      "repair": 0.0,
+      "rearm": 4.0,
+      "saved": {
+        "file": ".runtime/fighter-arena/20261219T131837.114159Z/NextDuel/Delta.json",
+        "sha256": "95e8fc0d0af5f3e73ed32b4b069e748b0fd9af26a26ed7b9c09bb86249a52311"
+      },
+      "replacementSorties": 0,
+      "partsMask": 3
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261219T131906.410130Z",
+      "test": "Service",
+      "buildTag": "AJ",
+      "frames": 8,
+      "success": true,
+      "reducedFlag": true,
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T131906.410130Z/game.log",
+        "sha256": "462c2b21e116dedb1f364850cac51d0902a3e6ad609b657159e938fc5953afbc"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T131906.410130Z/result.json",
+        "sha256": "120832650476b8c55f0d90720485c50b47cc2c34864423a96f87ba8832f148b2"
+      },
+      "side": "Glacier",
+      "job": "Keep",
+      "emptyBerth": 1,
+      "vacantMount": 60,
+      "repair": 6.0,
+      "rearm": 0.0,
+      "saved": {
+        "file": ".runtime/fighter-arena/20261219T131906.410130Z/NextDuel/Glacier.json",
+        "sha256": "e67d73770d93a385906bb585c1ebe2c5f604db533e385702f931a82456917052"
+      },
+      "replacementSorties": 0,
+      "partsMask": 3
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261219T131930.464724Z",
+      "test": "Service",
+      "buildTag": "AJ",
+      "frames": 552,
+      "success": true,
+      "reducedFlag": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T131930.464724Z/game.log",
+        "sha256": "fa0849d294c7dc018076b457a28511e43af7492f8eedbe07983204ef4b24dd5f"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T131930.464724Z/result.json",
+        "sha256": "bfa534f5a078f539e91053d9db520f27014501063faf352c2cb2ceeb55a213bf"
+      },
+      "side": "Delta",
+      "job": "Fighter",
+      "emptyBerth": 2,
+      "vacantMount": 59,
+      "repair": 0.0,
+      "rearm": 4.0,
+      "saved": {
+        "file": ".runtime/fighter-arena/20261219T131930.464724Z/NextDuel/Delta.json",
+        "sha256": "d95a5d1099c11fa472bdc3e7b514fefb2bed31c7973a6955998cc52f79728087"
+      },
+      "replacementSorties": 1,
+      "partsMask": 2
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261219T132056.465131Z",
+      "test": "Service",
+      "buildTag": "AJ",
+      "frames": 552,
+      "success": true,
+      "reducedFlag": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T132056.465131Z/game.log",
+        "sha256": "bb32d71c5e2f36e0dd01a877ca32e644564f569cdd865a30391f26c0b6b28066"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T132056.465131Z/result.json",
+        "sha256": "150b477a66e4dbef0cc3cdcc0ef253f9d864540063c3a96c200091417cfcee41"
+      },
+      "side": "Glacier",
+      "job": "Turret",
+      "emptyBerth": 1,
+      "vacantMount": 60,
+      "repair": 6.0,
+      "rearm": 0.0,
+      "saved": {
+        "file": ".runtime/fighter-arena/20261219T132056.465131Z/NextDuel/Glacier.json",
+        "sha256": "d002390d6ba09d30609abd38f0b3ef4455b7deab33360618ec19c8ec04a065af"
+      },
+      "replacementSorties": 0,
+      "partsMask": 1
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261219T132231.667742Z",
+      "test": "Service",
+      "buildTag": "AJ",
+      "frames": 8,
+      "success": true,
+      "reducedFlag": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T132231.667742Z/game.log",
+        "sha256": "e8206a3497fc9fc3028a789dcaf77c1ae468e0df950ebf41d2c055a2748263f7"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T132231.667742Z/result.json",
+        "sha256": "3ca8b5f9ad9e0e3f42b18a5a622a011606ed7c0f0ecf1205e1ebb070de877bb5"
+      },
+      "side": "Delta",
+      "job": "Turret",
+      "emptyBerth": 2,
+      "vacantMount": 59,
+      "repair": 0.0,
+      "rearm": 4.0,
+      "saved": {
+        "file": ".runtime/fighter-arena/20261219T132231.667742Z/NextDuel/Delta.json",
+        "sha256": "ca833000f9cca16241fc9ea231d2d51782f39bc88330f70434de27e9b3706150"
+      },
+      "replacementSorties": 0,
+      "partsMask": 2
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261219T132252.841551Z",
+      "test": "Service",
+      "buildTag": "AJ",
+      "frames": 8,
+      "success": true,
+      "reducedFlag": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T132252.841551Z/game.log",
+        "sha256": "362735ce10c1623d7f5af54ca75d9ab3b991235eb7d945baaef7b5749e0e6714"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T132252.841551Z/result.json",
+        "sha256": "5732dbcc9942dc4de351983994521e346d46464924b29ad2e16746c3a0839f99"
+      },
+      "side": "Glacier",
+      "job": "Fighter",
+      "emptyBerth": 1,
+      "vacantMount": 60,
+      "repair": 6.0,
+      "rearm": 0.0,
+      "saved": {
+        "file": ".runtime/fighter-arena/20261219T132252.841551Z/NextDuel/Glacier.json",
+        "sha256": "d1d5a3ea45c113bc455fafdc0e39e5be2bad82cc58ae615d202ba48a6cb77a1e"
+      },
+      "replacementSorties": 1,
+      "partsMask": 1
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261219T132317.071876Z",
+      "test": "Console",
+      "buildTag": "AJ",
+      "frames": 12,
+      "success": true,
+      "reducedFlag": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T132317.071876Z/game.log",
+        "sha256": "41478148b7cb1a8c4833c282be8c89c86951018c9f582670e9127436df13a260"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T132317.071876Z/result.json",
+        "sha256": "dcd583cd2a45e4701cffdb5a1b37660e86e99e417a13e43e9744bb7d5f747f5c"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261219T132326.805350Z",
+      "test": "Extraction",
+      "buildTag": "AJ",
+      "frames": 3993,
+      "success": true,
+      "reducedFlag": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T132326.805350Z/game.log",
+        "sha256": "b3cd12ea660d485f8e5e455eaa6f6e001e2d5ace4d3aedfd2d98fc940e675e86"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T132326.805350Z/result.json",
+        "sha256": "c53a9044d249c7a0a7abd37be29bc38db31f9395482aaa80b3a4edcb8f823965"
+      }
+    },
+    {
+      "folder": ".runtime/arena67/restart81/20261219T133419.813817Z/Delta/first",
+      "test": "MachineShop",
+      "buildTag": "AJ",
+      "frames": 3,
+      "success": true,
+      "reducedFlag": false,
+      "log": {
+        "file": ".runtime/arena67/restart81/20261219T133419.813817Z/Delta/first/game.log",
+        "sha256": "0c0321c521ae9b2c105055cc55a5094379767d7424d7923bc63d072f5668a36a"
+      },
+      "result": {
+        "file": ".runtime/arena67/restart81/20261219T133419.813817Z/Delta/first/result.json",
+        "sha256": "412efeb6652802d9df1ca4ea89e9ba5dacb9446c7113bf77e0501454df459865"
+      },
+      "verified": {
+        "file": ".runtime/arena67/restart81/20261219T133419.813817Z/Delta/first/verified.json",
+        "sha256": "46db514f4d7e82a1db8d8a390cb2d44dd693b8b1bd3e925acdf60eade3a02271"
+      },
+      "events": [
+        "Shop site | Delta Tree | fits=1 roof margin=1.10",
+        "Shop clearances | Delta Tree | envelope 38.00 x 35.61 x 11.82 m | fits=1 | berth=2",
+        "Shop order | Delta Tree | duel=2 berth=2 parts=2 mount=0",
+        "Shop graphics ready | meshes 763 polls 0 seconds 0.000",
+        "Shop graphics visible | assembly"
+      ]
+    },
+    {
+      "folder": ".runtime/arena67/restart81/20261219T133419.813817Z/Delta/reopen",
+      "test": "MachineShop",
+      "buildTag": "AJ",
+      "frames": 7,
+      "success": true,
+      "reducedFlag": false,
+      "log": {
+        "file": ".runtime/arena67/restart81/20261219T133419.813817Z/Delta/reopen/game.log",
+        "sha256": "4d57897c9efa66de1bd2c5ebb0656c5faf26442913a64e48842960c481228144"
+      },
+      "result": {
+        "file": ".runtime/arena67/restart81/20261219T133419.813817Z/Delta/reopen/result.json",
+        "sha256": "f5ada6b41056f1d80f2c39d04b13f5e381ae9334dc269afab11c702294c14b6a"
+      },
+      "verified": {
+        "file": ".runtime/arena67/restart81/20261219T133419.813817Z/Delta/reopen/verified.json",
+        "sha256": "997549b4ff3226aa299a2e449848ce973997ef1fa010ac32c08a913e89b9dd1c"
+      },
+      "events": [
+        "Shop site | Delta Tree | fits=1 roof margin=1.10",
+        "Shop clearances | Delta Tree | envelope 38.00 x 35.61 x 11.82 m | fits=1 | berth=2",
+        "Shop delivered | Delta Tree | berth=2 aboard=3 mount=0",
+        "Shop resumed | time 2.000 berth 2 parts 2",
+        "Shop graphics ready | meshes 732 polls 0 seconds 0.000",
+        "Shop graphics visible | gallery",
+        "Shop graphics visible | transfer",
+        "Shop walk | distance 59.94 x 42.94 y -31.00 z 8.92",
+        "Shop graphics visible | crossed",
+        "Shop graphics visible | delivered",
+        "Shop second | sorties 2 replacement 1",
+        "Shop third | winner Glacier Tongue parts 2"
+      ]
+    },
+    {
+      "folder": ".runtime/arena67/restart81/20261219T133503.620312Z/Glacier/first",
+      "test": "MachineShop",
+      "buildTag": "AJ",
+      "frames": 3,
+      "success": true,
+      "reducedFlag": false,
+      "log": {
+        "file": ".runtime/arena67/restart81/20261219T133503.620312Z/Glacier/first/game.log",
+        "sha256": "c07ace8238f3932e239d1e43eb90dcd3981bb3744944c01d286251563f8210ea"
+      },
+      "result": {
+        "file": ".runtime/arena67/restart81/20261219T133503.620312Z/Glacier/first/result.json",
+        "sha256": "cbd563e8973830089a01b261c4fe6c4697fb9c04e4ec350915ab3fac4838bf50"
+      },
+      "verified": {
+        "file": ".runtime/arena67/restart81/20261219T133503.620312Z/Glacier/first/verified.json",
+        "sha256": "253a9e9892521cfd94bef5757d4740ebab256e60ac2ad45e10f696f20842ca82"
+      },
+      "events": [
+        "Shop site | Glacier Tongue | fits=1 roof margin=0.10",
+        "Shop clearances | Glacier Tongue | envelope 41.00 x 22.04 x 9.91 m | fits=1 | berth=1",
+        "Shop order | Glacier Tongue | duel=2 berth=1 parts=1 mount=0",
+        "Shop graphics ready | meshes 763 polls 0 seconds 0.000",
+        "Shop graphics visible | assembly"
+      ]
+    },
+    {
+      "folder": ".runtime/arena67/restart81/20261219T133503.620312Z/Glacier/reopen",
+      "test": "MachineShop",
+      "buildTag": "AJ",
+      "frames": 7,
+      "success": true,
+      "reducedFlag": false,
+      "log": {
+        "file": ".runtime/arena67/restart81/20261219T133503.620312Z/Glacier/reopen/game.log",
+        "sha256": "30e4cc9436eab823ae5c689af9ac8894f53166a550c6ba259a0099423fa03888"
+      },
+      "result": {
+        "file": ".runtime/arena67/restart81/20261219T133503.620312Z/Glacier/reopen/result.json",
+        "sha256": "4d8bf80140ad72d7cd835c807dd51ca31cdf21b2098f1aefdd1f4b12aeac051e"
+      },
+      "verified": {
+        "file": ".runtime/arena67/restart81/20261219T133503.620312Z/Glacier/reopen/verified.json",
+        "sha256": "8d98d3cfdf973e7f78ce0031be114588633ed572304725da85c7a14cae15395c"
+      },
+      "events": [
+        "Shop site | Glacier Tongue | fits=1 roof margin=0.10",
+        "Shop clearances | Glacier Tongue | envelope 41.00 x 22.04 x 9.91 m | fits=1 | berth=1",
+        "Shop delivered | Glacier Tongue | berth=1 aboard=3 mount=0",
+        "Shop resumed | time 2.000 berth 1 parts 1",
+        "Shop graphics ready | meshes 732 polls 0 seconds 0.000",
+        "Shop graphics visible | gallery",
+        "Shop graphics visible | transfer",
+        "Shop walk | distance 59.94 x 42.94 y -31.00 z 8.92",
+        "Shop graphics visible | crossed",
+        "Shop graphics visible | delivered",
+        "Shop second | sorties 2 replacement 1",
+        "Shop third | winner Glacier Tongue parts 1"
+      ]
+    }
+  ],
+  "buildTag": "AJ",
+  "source": {
+    "manifest": {
+      "file": ".runtime/arena67/srcAJ.json",
+      "sha256": "e2bc6694cbb2dd8dc2561f399df7cc02eb862ed27b941ab3e66eff32d5ce42e7"
+    },
+    "changedSinceRound79": [
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlas.h",
+        "sha256": "f44e22e15b682df7ed6d6ab508171450216c8dd3d2c1fad0f7bf319603c2a9f9"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaConsole.cpp",
+        "sha256": "ebf4e62d632d87211bbda93b3e17bb6ed56bcf443342532d3598afa242c13de3"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaConsole.h",
+        "sha256": "121f5ddba91b3f90e077e8e97cf7296acfde330897c5d896424075bf34486d07"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaConsolePilot.cpp",
+        "sha256": "0e5b3d08fb734f1c69035461d0bb71fd4cebd535ac2a2042c6e20187d9c85ace"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaFlightPawn.cpp",
+        "sha256": "84cd959b06bb84d66a7253298696894b4ce9108bc461b75545518ee88b8d6a07"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaFlightPawn.h",
+        "sha256": "9e3fc9335116d2dea2d6953897eb486798f067c29f6bac195f2923d3ba1959ee"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaHangarView.cpp",
+        "sha256": "61b7a2d521d58050523020ecca369b380bd0a071558aad6a8a7f761205e4e0fb"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaMachineShop.cpp",
+        "sha256": "9c8f44dd205694cecf548742f6bbfb68d0efc133d97b3d10fdb2298233d8af21"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaMachineShop.h",
+        "sha256": "1e8ae672588b115cb6de23ad8ccebf467cf6c96d5eb7e64002172384beba449c"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaObserverCamera.cpp",
+        "sha256": "d03517cf2d09bcbe5d89aa330711407010bf8db601b96575010bd6addbedd8bc"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaServiceBay.cpp",
+        "sha256": "c5e0abdf9e9489aecf8ed7c62fe973431b7f067c062c22078a0b87b7464ff1c1"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaServiceTests.cpp",
+        "sha256": "599e2144627208fa8f420fa2a522479c2426388be36febde10ae724d762c6520"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaShopFixtures.cpp",
+        "sha256": "af5d56fe3c0eac21fe6db93bc691934f1393cbf6543b92ae722f2af08b96f158"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaShopInstruments.cpp",
+        "sha256": "de085a7f884c0071611acc9a6c29bb2992ccd325d0e26105ab104bee06c854f3"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaShopView.cpp",
+        "sha256": "27d5a9b11dc00c3a26a8b7e45f8fd04c4abb6bc235464f2962a7a194e21ed233"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaShopWalk.cpp",
+        "sha256": "4362b481fa926a5ba105fe09a4bb4c9bf5ddccca892916c2cc552af1c803dffc"
+      }
+    ],
+    "tools": [
+      {
+        "file": "scripts/ship-art-review/fighter_arena.py",
+        "sha256": "a6df7997062051cddf3b45eb638b376b7803287736404173e80e0d705cab8863"
+      },
+      {
+        "file": "scripts/ship-art-review/extraction_film.py",
+        "sha256": "df79936d5cd3197e7c0ab8fd07dd79b2424edde8e509f6b7b828314e584303e6"
+      },
+      {
+        "file": "scripts/ship-art-review/service_film.py",
+        "sha256": "1841a03167f71ac5f01ff68d4fc10bf3e7893da9e2b5005be3239b3072d9fefa"
+      }
+    ],
+    "was": {
+      "file": "Docs/Testing/native-simulator-instruments.json",
+      "sha256": "c6a32f55725068a3604326ed4a0b4b347a3571c009d7069a23faaa2cb1b541d2"
+    }
+  },
+  "binary": {
+    "file": ".runtime/arena67/buildAJ/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "a9ce954397ed7c6300e12d79c5cdd92a95214e2156a0452090a1ae2a32981135"
+  },
+  "package": {
+    "file": ".runtime/arena67/buildAJ/Windows/Aquila.exe",
+    "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+  },
+  "fighter": {
+    "file": ".runtime/fighter-arena/20261219T131930.464724Z/Aquila-Service.mp4",
+    "sha256": "49d5461323aa1e60b4c52877c63e7737283fb2b850bdaa3ab78914ca7d68f5c5",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "18.400000",
+      "nb_read_frames": "552",
+      "bytes": 16993251,
+      "stops": {
+        "overview": 0,
+        "stock": 34,
+        "inspect": 70,
+        "order": 114,
+        "assembly": 138,
+        "transfer": 214,
+        "delivered": 320,
+        "bay": 351,
+        "berth": 378,
+        "service": 420,
+        "ready": 485,
+        "launch": 512
+      }
+    },
+    "poster": {
+      "file": ".runtime/fighter-arena/20261219T131930.464724Z/frames/Bay0283.png",
+      "sha256": "e70a3dba1152c0f8c8799bda9518c261b34de3b139aa23fa67fab67a24a6f9d8"
+    },
+    "mp4Chapters": 12
+  },
+  "turret": {
+    "file": ".runtime/fighter-arena/20261219T132056.465131Z/Aquila-Service.mp4",
+    "sha256": "fe68cbdde8242c499fd3cebd74196324fd68e78753ff96d46f38e1abd879d92f",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "18.400000",
+      "nb_read_frames": "552",
+      "bytes": 13190626,
+      "stops": {
+        "overview": 0,
+        "stock": 34,
+        "inspect": 70,
+        "order": 114,
+        "assembly": 138,
+        "transfer": 214,
+        "delivered": 320,
+        "bay": 351,
+        "berth": 378,
+        "service": 420,
+        "ready": 485,
+        "launch": 512
+      }
+    },
+    "poster": {
+      "file": ".runtime/fighter-arena/20261219T132056.465131Z/frames/Bay0328.png",
+      "sha256": "70a9d99a49abd8391c3c6ed6eb28ea64b4f7ae5bc51bb9e199e5c6d8321122c4"
+    },
+    "mp4Chapters": 12
+  },
+  "keep": {
+    "file": ".runtime/fighter-arena/20261219T131837.114159Z/frames/Bay0006.png",
+    "sha256": "07c6c5693ddd93b8d387e35744fc3eac7c5e3dd30ad9eaee4d88cd0e3f0b95b6"
+  },
+  "choices": {
+    "Keep": {
+      "sorties": 1,
+      "mounts": 59,
+      "sets": 1
+    },
+    "Fighter": {
+      "sorties": 2,
+      "mounts": 59,
+      "sets": 0
+    },
+    "Turret": {
+      "sorties": 1,
+      "mounts": 60,
+      "sets": 0
+    }
+  },
+  "clip": {
+    "file": ".runtime/fighter-arena/20261219T132326.805350Z/Aquila-Extraction.mp4",
+    "sha256": "75a504fbee74c5c563c1be4c7deb504e2cbbd4ac92e228670752cbe31c8817ee",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "121.100000",
+      "nb_read_frames": "3633",
+      "bytes": 138550315,
+      "stops": {
+        "menu": 0,
+        "universe": 44,
+        "filters": 84,
+        "galaxy": 277,
+        "planet": 414,
+        "base": 549,
+        "loadout": 669,
+        "fitting": 873,
+        "combat": 1011,
+        "salvage": 1455,
+        "fast": 1539,
+        "repairs": 1563,
+        "haul": 1750,
+        "extract": 1757,
+        "return": 1918,
+        "flyport": 1919,
+        "pier": 2016,
+        "relay": 2196,
+        "modules": 2407,
+        "recycler": 2547,
+        "ready": 2614,
+        "collect": 2669,
+        "corvette": 2933,
+        "gantry": 3061,
+        "dockend": 3338,
+        "treasure": 3374,
+        "reveal": 3471
+      }
+    },
+    "poster": {
+      "file": ".runtime/fighter-arena/20261219T132326.805350Z/frames/Loop1245.png",
+      "sha256": "8905610c4c1e54a1a9ad3670af1d032e690a14a61b7b504308f72ad41f4fe2e6"
+    },
+    "mp4Chapters": 21
+  },
+  "demo": {
+    "file": ".runtime/fighter-arena/20261219T132326.805350Z/Aquila-Station.mp4",
+    "sha256": "ed4066a8884125c31fa6d0731bb5cb16a04ce77940ca3baffd6a1b9bdcb12594",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "47.300000",
+      "nb_read_frames": "1419",
+      "bytes": 61511077,
+      "stops": {
+        "flyport": 0,
+        "pier": 97,
+        "relay": 277,
+        "modules": 488,
+        "recycler": 628,
+        "ready": 695,
+        "collect": 750,
+        "corvette": 1014,
+        "gantry": 1142
+      }
+    },
+    "poster": {
+      "file": ".runtime/fighter-arena/20261219T132326.805350Z/frames/Loop2525.png",
+      "sha256": "0057fbb02a783591b57bae1d9f6dee668d1bfc71121e7fa918b47f1d8bd0933c"
+    },
+    "mp4Chapters": 9
+  },
+  "flight": {
+    "file": ".runtime/fighter-arena/20261219T132326.805350Z/Aquila-Flight.mp4",
+    "sha256": "c4d686087fd0c42296192674e66bc2af28596411397c18c75a54bc73775e46ce",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "12.000000",
+      "nb_read_frames": "360",
+      "bytes": 16148813,
+      "stops": {
+        "galaxies": 0,
+        "stars": 180
+      }
+    },
+    "poster": {
+      "file": ".runtime/fighter-arena/20261219T132326.805350Z/frames/Flight0115.png",
+      "sha256": "77f0f9f37734da653af349cc5f1c5f39d59af6c47c7b72d36a0cfe9d7cd64f91"
+    },
+    "mp4Chapters": 2
+  },
+  "checks": "Each carrier wins a new duel with one deliberately vacant turret mount. One fighter is lost in combat. Verify safe inspection, pins, full and empty berths, delivery lock, saved parts, repair and rearm, subsequent fighter sorties and occupied mounts. Mid-job save and resume uses separate fresh wins.",
+  "events": [
+    "Extraction filter | galaxy Xanen | 1433 | speed 70 blast 50 | score 94",
+    "Extraction launch | Xanen | Alneth 000108 | planet Iovos 2 | Xanen silk | 7 supplies out",
+    "Extraction clear | frames 443 | hull 100.0 shield 89.3 wing 0.0 | cargo 3 field 2",
+    "Extraction hold | 7 | ore 3 | time left 47.0",
+    "Extraction home | 8 crates 6 ore | 25 supplies | 5 green",
+    "Extraction award | GRAY | TITANIUM | 9",
+    "Extraction award | GREEN | SILICA | 14",
+    "Extraction filmed | 3633 frames | 8 crates | 6 ore | grade 1 | stock 23 | sealed 7"
+  ],
+  "cargo": {
+    "delivered": 8,
+    "ore": 6,
+    "opened": 1,
+    "grade": 1,
+    "sealed": 7,
+    "reloadedUnits": 23,
+    "awards": [
+      {
+        "grade": "GRAY",
+        "item": "TITANIUM",
+        "amount": 9
+      },
+      {
+        "grade": "GREEN",
+        "item": "SILICA",
+        "amount": 14
+      }
+    ]
+  },
+  "modules": {
+    "before": 25,
+    "after": 26,
+    "secondsUntilCollected": 70.05
+  },
+  "control": "Scripted game actions in an isolated package. No injected input. Silent, accelerated and cut. The trip repeats the prior route with the same chapter timing.",
+  "protection": "Both journals and both original wins checked and unchanged before and after every launch.",
+  "limits": "Manual controls, accessibility with a first-time player, sustained performance and Android untested. Simulator orders only. Turret delivery stops at dispatch. Extraction uses separate stores."
+}

@@ -187,7 +187,7 @@ void AAquilaFlightPawn::AddShipIntercom()
             .OnClicked_Lambda([Action=MoveTemp(Action)](){Action();return FReply::Handled();});
     };
     auto Text=[](const TCHAR* S){return FText::FromString(S);};
-    auto Normal=[this](){return !InMemoryRoom() && Game() && (Game()->Session()==EAquilaSession::Match || Game()->Session()==EAquilaSession::Simulator) &&
+    auto Normal=[this](){return !InMemoryRoom() && Game() && (Game()->Session()==EAquilaSession::Match || (Game()->Session()==EAquilaSession::Simulator && (DuelVisitor || bTouchLayout))) &&
         !Game()->bFittingOpen && !Game()->Servicing && !TrialStation && !bHideCarrierHud;};
     auto Expanded=[this](){return bIntercomOpen ? EVisibility::Visible : EVisibility::Collapsed;};
     IntercomOverlay=SNew(SOverlay).Visibility(EVisibility::SelfHitTestInvisible)

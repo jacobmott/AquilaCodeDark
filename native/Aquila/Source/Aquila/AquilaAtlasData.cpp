@@ -80,6 +80,9 @@ int32 Match(const FAquilaAtlasWorld& Site,const int32 (&Filters)[6])
         Total+=Score;
         ++Count;
     }
-    return Count ? (Worst+Total/Count)/2 : 70;
+    if (!Count) return 70;
+    // A high mean cannot turn a failed minimum into a gold match.
+    const int32 Score=(Worst+Total/Count)/2;
+    return Worst<75 ? FMath::Min(Score,64) : Score;
 }
 }

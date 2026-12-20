@@ -22,6 +22,14 @@ bool FAquilaOrbitBattleTest::RunTest(const FString&)
         if (D.Danger<1 || D.Danger>5 || (D.Traits[1]>=90)!=(Score>=75))
             return TestTrue(TEXT("Bad risk or trait match"),false);
     }
+    // One shortfall must stay dim, even when every other trait is exceptional.
+    int32 Hard[6]={90,90,90,90,90,90};
+    FAquilaAtlasWorld Edge;
+    for (auto& V : Edge.Traits) V=100;
+    Edge.Traits[5]=89;
+    TestTrue(TEXT("Minimum applies to every trait"),AquilaAtlas::Match(Edge,Hard)<75);
+    Edge.Traits[5]=90;
+    TestTrue(TEXT("Inclusive limit"),AquilaAtlas::Match(Edge,Hard)>=75);
     for (bool Present : Tech) TestTrue(TEXT("Specialty present"),Present);
     TestTrue(TEXT("Full brightness range"),Brightest==100 && Dimmest<20);
     const auto Volcanic=AquilaAtlas::Describe(0,0,0);

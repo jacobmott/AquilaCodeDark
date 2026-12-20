@@ -1,0 +1,410 @@
+{
+  "round": 87,
+  "utc": "2026-12-20T02:27:58.739091+00:00",
+  "engine": "Epic Games Launcher 5.9.0 CL 61469031",
+  "runs": [
+    {
+      "folder": ".runtime/fighter-arena/20261220T020750.974315Z",
+      "test": "Landing",
+      "buildTag": "AW",
+      "frames": 13,
+      "automationPassed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261220T020750.974315Z/game.log",
+        "sha256": "6779bda1c011b105520cdf9ce7f5b35868e99dce5607b5ccc93cf12d04642413"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261220T020750.974315Z/result.json",
+        "sha256": "e03af34de8dffe8ab0849f583c5e0ab9d48ee975f5f1de90e04140570a619518"
+      },
+      "accepted": true
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261220T020811.104045Z",
+      "test": "OrbitWaves",
+      "buildTag": "AW",
+      "frames": 0,
+      "automationPassed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261220T020811.104045Z/game.log",
+        "sha256": "4e4d27d00b5d24d5ebb0dd26d1e7aa9c5e7d1eb99618e13add2fc5ddd5166348"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261220T020811.104045Z/result.json",
+        "sha256": "a4e0a4c0175b95c5851547275a1d12afc5e0e6c1c41d73a7425a49be2146e6c0"
+      },
+      "accepted": true
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261220T020817.467658Z",
+      "test": "Shipyard",
+      "buildTag": "AW",
+      "frames": 0,
+      "automationPassed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261220T020817.467658Z/game.log",
+        "sha256": "1788a631d7212d0820189ccfbca5a8b37960e374669974b1f924d4a345eadd70"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261220T020817.467658Z/result.json",
+        "sha256": "37477b59ee091096e60270e61b304d06ed7bf577591059e1565d2cc3caf6bce7"
+      },
+      "accepted": true
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261220T020828.196522Z",
+      "test": "Landing",
+      "buildTag": "AW",
+      "frames": 1483,
+      "automationPassed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261220T020828.196522Z/game.log",
+        "sha256": "9debab9c501ecfd25f0f7da475ce71332b31e9fb0b5bbcf428052c09513d3608"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261220T020828.196522Z/result.json",
+        "sha256": "90af615815c9315d81d5115a155a3d3c84b32b04c07539f46f781e49dc4416e7"
+      },
+      "accepted": true
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261220T021220.286283Z",
+      "test": "Landing",
+      "buildTag": "AW",
+      "frames": 13,
+      "automationPassed": true,
+      "reducedMotion": true,
+      "log": {
+        "file": ".runtime/fighter-arena/20261220T021220.286283Z/game.log",
+        "sha256": "c27b70088fc14bef10b8d09b2f127f7e6197e909d52f0d841113db978bd1e55e"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261220T021220.286283Z/result.json",
+        "sha256": "11f0afe30fa1ad2d4ae1ac281f02b0d52231bc995825feb93d95f1c87de1c0a1"
+      },
+      "accepted": true
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261220T021241.664961Z",
+      "test": "Extraction",
+      "buildTag": "AW",
+      "frames": 20,
+      "automationPassed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261220T021241.664961Z/game.log",
+        "sha256": "dc62f13fd0b2b418f7ae8841d9de5a19ac1ae2fb8aa5e7034af70ff657dbf9b9"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261220T021241.664961Z/result.json",
+        "sha256": "147e620a1279f15f5832bb8dc4f3b84df1fe2cf5f516f5532627e1c32ef8e9e1"
+      },
+      "accepted": true
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261220T021259.472187Z",
+      "test": "StarAtlas",
+      "buildTag": "AW",
+      "frames": 9,
+      "automationPassed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261220T021259.472187Z/game.log",
+        "sha256": "73e5a506453a4154d54c5f77d37f7c8dbb60353c9045990ed2226ab567fe5a25"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261220T021259.472187Z/result.json",
+        "sha256": "707cc65e088fda144c76e951b763b57edba9068645c5372702c6629be85fbb20"
+      },
+      "accepted": true
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261220T021322.817617Z",
+      "test": "Extraction",
+      "buildTag": "AW",
+      "frames": 3993,
+      "automationPassed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261220T021322.817617Z/game.log",
+        "sha256": "beec01e72b98d9d6efaf32627a130f499ca32b8a36e093e230c30b6bc9179d65"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261220T021322.817617Z/result.json",
+        "sha256": "accfb5a91f2f35681f53838a207844bd9e344a8206295aeb4dbe625847ab98b8"
+      },
+      "accepted": true
+    }
+  ],
+  "buildTag": "AW",
+  "source": {
+    "manifest": {
+      "file": ".runtime/arena67/srcAW.json",
+      "sha256": "b6b4b6cd6de06572c96b19878c1f92c9beaeb35de881ee7567b3330e9a65df6a"
+    },
+    "changedSinceRound86": [
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasDocks.cpp",
+        "sha256": "5f191084957c3ea00e1816d7d1e29187c28dfed650568c1dc64654f69cac9906"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLanding.cpp",
+        "sha256": "37ec98437952796e830277b614f19f7a044f439734bf14c7162792c1472e6922"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLanding.h",
+        "sha256": "0e92e083218bf83c1c1482cac0b68eb5f58a725067d96233a3661961ef9c4898"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLandingDrone.h",
+        "sha256": "cb9a5a907fc752f2e2a1ca18c02e568315ea59105e0754addd9b22697ae24efe"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLandingInfantry.h",
+        "sha256": "515620d3f845656e6a70485dd3f31b85f4dd478208e6475ae41ad9b6eb86b81b"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLandingScene.cpp",
+        "sha256": "65f6e13ca5838d855d31f3d0cab9ea476f3ca0be1c42105e17be82b4dfd9f8aa"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLandingSquad.cpp",
+        "sha256": "e2434af48291f4cfb890e62cbb1819c1b1def673fd2b58222c57adcd1d039651"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLandingTour.inl",
+        "sha256": "392979429db04ca2c5459a0af6eaf288ed6aad1fc6b0ef8eb1c3ef1ef7d7f5b4"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLandingViews.cpp",
+        "sha256": "cb0b68884c437f7e4e210b39019aed608b4a810fbdf1d519351bbd0df9d79d5e"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaOrbitWaves.cpp",
+        "sha256": "de3999b42b9c1b95f95598e55b2bc71ff1580d9cba5f6e2ca4ba2ac57e4e48b8"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaOrbitWaveTests.cpp",
+        "sha256": "58604be9a38955b7af6b76a9f67dd4d30568784b18a6a29717eb5a07a306e78b"
+      }
+    ],
+    "tools": [
+      {
+        "file": "scripts/ship-art-review/fighter_arena.py",
+        "sha256": "6daea996828d2255b42cc70e3db013acdc05d93205118acf7fd4571291d63a73"
+      },
+      {
+        "file": "scripts/ship-art-review/extraction_film.py",
+        "sha256": "84559432ec99c86c91731d0990771dc38e25bbde481f7f9e7e662947c26fdf46"
+      },
+      {
+        "file": "scripts/ship-art-review/landing_film.py",
+        "sha256": "4ab672364c719a0bc8be2b5e6269ded4c0b6119cd0766da10afbf15e2b22522f"
+      }
+    ],
+    "was": {
+      "file": "Docs/Testing/native-salt-reach.json",
+      "sha256": "f31f770ad8187e29979e4dae04adae163aabc0dda5ad8090d09605a7b6878964"
+    }
+  },
+  "binary": {
+    "file": ".runtime/arena67/buildAW/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "0967eb5d0fbe613c8a16befa67488096bf23c21d83f46b90da2ab25870f548be"
+  },
+  "package": {
+    "file": ".runtime/arena67/buildAW/Windows/Aquila.exe",
+    "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+  },
+  "landing": {
+    "file": ".runtime/fighter-arena/20261220T020828.196522Z/Aquila-Landing.mp4",
+    "sha256": "a82ea09c1f46a43440c47e72b1b1b7e1375eaf59fc2a46bc580a2cb630214107",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "49.433333",
+      "nb_read_frames": "1483",
+      "bytes": 53270783,
+      "stops": {
+        "orbital": 0,
+        "drop": 49,
+        "ramp": 259,
+        "chase": 296,
+        "field": 401,
+        "sensor": 499,
+        "mine": 576,
+        "city": 659,
+        "flight": 743,
+        "lift": 939,
+        "return": 1247,
+        "jump": 1302,
+        "home": 1422
+      }
+    },
+    "poster": {
+      "file": ".runtime/fighter-arena/20261220T020828.196522Z/frames/Land0324.png",
+      "sha256": "781d1ac8086966a1afa36186cc8f731d6b38ca564ba3207d14d96994a0b6e1ef"
+    },
+    "mp4Chapters": 13
+  },
+  "site": {
+    "name": "Salt Reach",
+    "danger": 1,
+    "teamComposition": {
+      "infantry": 2,
+      "tanks": 2,
+      "drones": 2
+    },
+    "guards": 6,
+    "raiders": 6,
+    "guardsSurviving": 5,
+    "shoreCrates": 2,
+    "totalDelivered": 9
+  },
+  "clip": {
+    "file": ".runtime/fighter-arena/20261220T021322.817617Z/Aquila-Extraction.mp4",
+    "sha256": "c46e63c525752b98d166db15df08291c18a45f9db73a53045f352f8d5c9ad022",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "121.100000",
+      "nb_read_frames": "3633",
+      "bytes": 139130075,
+      "stops": {
+        "menu": 0,
+        "universe": 44,
+        "filters": 84,
+        "galaxy": 277,
+        "planet": 414,
+        "base": 549,
+        "loadout": 669,
+        "fitting": 873,
+        "combat": 1011,
+        "salvage": 1455,
+        "fast": 1539,
+        "repairs": 1563,
+        "haul": 1750,
+        "extract": 1757,
+        "return": 1918,
+        "flyport": 1919,
+        "pier": 2016,
+        "relay": 2196,
+        "modules": 2407,
+        "recycler": 2547,
+        "ready": 2614,
+        "collect": 2669,
+        "corvette": 2933,
+        "gantry": 3061,
+        "dockend": 3338,
+        "treasure": 3374,
+        "reveal": 3471
+      }
+    },
+    "poster": {
+      "file": ".runtime/fighter-arena/20261220T021322.817617Z/frames/Loop1245.png",
+      "sha256": "cc0963c040b6f9cd148384771675bf067b3c9ccd533b738da37d3e083fa09798"
+    },
+    "mp4Chapters": 21
+  },
+  "demo": {
+    "file": ".runtime/fighter-arena/20261220T021322.817617Z/Aquila-Station.mp4",
+    "sha256": "0cba6125ae820c28426041f5fd2ead8216b71a51431a3d8c041b3548e6faa1d9",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "47.300000",
+      "nb_read_frames": "1419",
+      "bytes": 61773078,
+      "stops": {
+        "flyport": 0,
+        "pier": 97,
+        "relay": 277,
+        "modules": 488,
+        "recycler": 628,
+        "ready": 695,
+        "collect": 750,
+        "corvette": 1014,
+        "gantry": 1142
+      }
+    },
+    "poster": {
+      "file": ".runtime/fighter-arena/20261220T021322.817617Z/frames/Loop2049.png",
+      "sha256": "3ae91448293c68b2ba711436855a7aa234ad2d411f30d6a796f2dcbf9561dea0"
+    },
+    "mp4Chapters": 9
+  },
+  "flight": {
+    "file": ".runtime/fighter-arena/20261220T021322.817617Z/Aquila-Flight.mp4",
+    "sha256": "c4d686087fd0c42296192674e66bc2af28596411397c18c75a54bc73775e46ce",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "12.000000",
+      "nb_read_frames": "360",
+      "bytes": 16148813,
+      "stops": {
+        "galaxies": 0,
+        "stars": 180
+      }
+    },
+    "poster": {
+      "file": ".runtime/fighter-arena/20261220T021322.817617Z/frames/Flight0115.png",
+      "sha256": "77f0f9f37734da653af349cc5f1c5f39d59af6c47c7b72d36a0cfe9d7cd64f91"
+    },
+    "mp4Chapters": 2
+  },
+  "checks": "Mixed teams and weapons, live infantry strides, banked flight and disabled drones, optics, follow and free views. Resume tested during running, banking, a fall and combat. Original tracked and undeployed trips checked separately. Hold capacity, interrupted jump and cargo checks across five danger bands.",
+  "events": [
+    "Extraction filter | galaxy Xanen | 1433 | speed 70 blast 50 | score 94",
+    "Extraction launch | Xanen | Alneth 000108 | planet Iovos 2 | Xanen silk | 7 supplies out",
+    "Extraction clear | frames 443 | hull 100.0 shield 89.3 wing 0.0 | cargo 3 field 2",
+    "Extraction hold | 7 | ore 3 | time left 47.0",
+    "Extraction home | 8 crates 6 ore | 25 supplies | 5 green",
+    "Extraction award | GRAY | TITANIUM | 6",
+    "Extraction award | GREEN | IRON | 12",
+    "Extraction filmed | 3633 frames | 8 crates | 6 ore | grade 1 | stock 18 | sealed 7"
+  ],
+  "cargo": {
+    "delivered": 8,
+    "ore": 6,
+    "opened": 1,
+    "grade": 1,
+    "sealed": 7,
+    "reloadedUnits": 18,
+    "awards": [
+      {
+        "grade": "GRAY",
+        "item": "TITANIUM",
+        "amount": 6
+      },
+      {
+        "grade": "GREEN",
+        "item": "IRON",
+        "amount": 12
+      }
+    ]
+  },
+  "modules": {
+    "before": 25,
+    "after": 26,
+    "secondsUntilCollected": 69.93
+  },
+  "control": "Silent isolated Windows automation. The landing recording runs at 30 frames per second. Extraction uses the same stops as round 86. Recovery and mining run faster and the station tour skips most of the production minute.",
+  "protection": "Both real journals and both original simulator victories checked and unchanged.",
+  "limits": "Fixed squad for one fighter pack per trip. One shared colony across ocean worlds. No army manufacturing, diplomacy, lasting conquest, manual control checks, audio, sustained performance or Android results."
+}

@@ -70,6 +70,7 @@ void FAquilaOrbitBattle::Drop(const FVector& Position,bool bLarge,int32 Extra)
 
 void FAquilaOrbitBattle::SeedWreck(bool bLarge)
 {
+    if (bRaid) return;
     Drop(FVector(100.,200.,-35.),bLarge);
 }
 
@@ -81,14 +82,14 @@ void FAquilaOrbitBattle::Spawn(bool bLarge,bool bFriendly,bool bRaider,int32 Slo
     S.bRaider=bRaider;
     S.Phase=Stream.FRandRange(0.f,6.28f);
     S.Facing=bFriendly ? Facing : -FVector::RightVector;
-    if (bFriendly) S.Position=Flagship+FVector(265.,60.,110.);
+    if (bFriendly) S.Position=Flagship+FVector(Slot ? -265. : 265.,60.,110.);
     else if (bRaider) S.Position=FVector(Stream.FRandRange(-390.f,390.f),930.,90.);
     else S.Position=FVector(320.*(Slot%3-1),680.+Slot%2*150.,(Slot-1)*85.);
 }
 
 void FAquilaOrbitBattle::Navigate(FVector Goal)
 {
-    if (bAway || Goal.ContainsNaN()) return;
+    if (Locked() || Goal.ContainsNaN()) return;
     Goal.Z=0.;
     Waypoint=Goal.GetClampedToMaxSize(960.);
     bMoving=true;
@@ -98,10 +99,10 @@ void FAquilaOrbitBattle::Navigate(FVector Goal)
 
 void FAquilaOrbitBattle::Hunt()
 {
-    if (bAway) return;
+    if (Locked()) return;
     bMoving=false;
     bHunting=true;
-    if (!Threats())
+    if (!bRaid && !Threats())
     {
         const int32 Capitals=World.Danger<2 ? 0 : FMath::Max(1,World.Danger-2);
         for (int32 I=0; I<Capitals; ++I) Spawn(true,false,false,I);
@@ -112,7 +113,7 @@ void FAquilaOrbitBattle::Hunt()
 
 void FAquilaOrbitBattle::Defend()
 {
-    if (bAway) return;
+    if (Locked()) return;
     bMoving=false;
     bHunting=false;
     Status=TEXT("Holding position. Covering the shuttle.");
@@ -120,22 +121,23 @@ void FAquilaOrbitBattle::Defend()
 
 void FAquilaOrbitBattle::Harvest()
 {
-    if (bAway) return;
-    bSalvaging=false;
+    if (Locked()) return;
+    if (!bRaid) bSalvaging=false;
     bHarvesting=!bHarvesting;
     Status=bHarvesting ? TEXT("Mining runs ordered.") : TEXT("Mining paused.");
 }
 
 void FAquilaOrbitBattle::Salvage()
 {
-    if (bAway) return;
-    bHarvesting=false;
+    if (Locked()) return;
+    if (!bRaid) bHarvesting=false;
     bSalvaging=!bSalvaging;
     Status=bSalvaging ? TEXT("Collecting wrecks. Keep watch.") : TEXT("Salvage paused.");
 }
 
 void FAquilaOrbitBattle::Retreat()
 {
+    if (bRaid) { Extract(); return; }
     if (bAway) return;
     bAway=true;
     bMoving=bHunting=bHarvesting=bSalvaging=bShuttle=false;
@@ -168,7 +170,7 @@ void FAquilaOrbitBattle::Return()
 
 void FAquilaOrbitBattle::Upgrade()
 {
-    if (bUpgraded || bAway) return;
+    if (bRaid || bUpgraded || bAway) return;
     if (Ore<3) { Status=TEXT("Mine 3 local ore for a refit."); return; }
     Ore-=3;
     bUpgraded=true;
@@ -177,12 +179,13 @@ void FAquilaOrbitBattle::Upgrade()
 
 void FAquilaOrbitBattle::Tick(float Seconds)
 {
-    if (!FMath::IsFinite(Seconds) || Seconds<=0.f) return;
+    if (bExtracted || bLost || !FMath::IsFinite(Seconds) || Seconds<=0.f) return;
     Remainder+=FMath::Min(Seconds,120.f);
     while (Remainder>=AquilaOrbit::StepSeconds)
     {
         Remainder-=AquilaOrbit::StepSeconds;
         Step();
+        if (bExtracted || bLost) { Remainder=0.; break; }
     }
 }
 
@@ -191,6 +194,7 @@ void FAquilaOrbitBattle::Step()
     using namespace AquilaOrbit;
     Time+=StepSeconds;
     Shots.RemoveAll([](FAquilaOrbitShot& S){ S.Life-=Delta; return S.Life<=0.f; });
+    if (bRaid) { RaidStep(); return; }
     if (bAway)
     {
         Hull=FMath::Min(100.f,Hull+4.f*Delta);
@@ -225,15 +229,16 @@ void FAquilaOrbitBattle::Recover()
     LaunchDelay-=Delta;
     if (!bShuttle)
     {
-        if (LaunchDelay>0.f || !(bHarvesting || (bSalvaging && !Wrecks.IsEmpty()))) return;
+        if (bRaid && Landed>=Fit.Capacity()) return;
+        if (LaunchDelay>0.f || !((!bRaid && bHarvesting) || (bSalvaging && !Wrecks.IsEmpty()))) return;
         Shuttle=Flagship;
         ShuttleHull=100.f;
         bShuttle=true;
     }
     // A loaded shuttle always finishes its trip, even after a change of orders.
     const int32 Index=NearestWreck(Shuttle);
-    const bool bMine=!Payload && bHarvesting;
-    const bool bPickUp=!Payload && bSalvaging && Index!=INDEX_NONE;
+    const bool bMine=!bRaid && !Payload && bHarvesting;
+    const bool bPickUp=!Payload && bSalvaging && Index!=INDEX_NONE && (!bRaid || Landed<Fit.Capacity());
     const FVector Goal=bMine ? Port : bPickUp ? Wrecks[Index].Position : Flagship;
     if (!Move(Shuttle,ShuttleFacing,Goal,bMine || (Payload && bOre) ? World.MiningSpeed : 380.f)) return;
     if (bMine)
@@ -245,7 +250,7 @@ void FAquilaOrbitBattle::Recover()
     else if (bPickUp)
     {
         auto& W=Wrecks[Index];
-        Payload=FMath::Min(W.Crates,4);
+        Payload=FMath::Min(W.Crates,bRaid ? FMath::Min(4,Fit.Capacity()-Landed) : 4);
         bOre=false;
         bHeavy=W.bLarge;
         W.Crates-=Payload;
@@ -290,7 +295,9 @@ void FAquilaOrbitBattle::Fight()
     };
     auto Fire=[this](const FVector& From,FAquilaOrbitShip& Victim,float Force,bool bPierce)
     {
-        const float Armor=(Victim.bLarge ? 3.3f : 1.f)*(1.f+.08f*(World.Danger-1)+.0015f*World.Traits[5]);
+        constexpr float RaidArmor[]={.57f,.92f,1.4f,2.f};
+        const float Plating=bRaid ? RaidArmor[Victim.ClassIndex] : (Victim.bLarge ? 3.3f : 1.f);
+        const float Armor=Plating*(1.f+.08f*(World.Danger-1)+.0015f*World.Traits[5]);
         Shots.Add({From,Victim.Position,true,false,Victim.Shield>0.f && !bPierce,.22f});
         if (bPierce) Victim.Hull=FMath::Max(0.f,Victim.Hull-Force/Armor);
         else AquilaOrbit::Strike(Victim.Shield,Victim.Hull,Force/Armor);
@@ -312,11 +319,20 @@ void FAquilaOrbitBattle::Fight()
             else if (!bMoving && Distance>1.) Facing=(Mark->Position-Flagship)/Distance;
             if (Cooldown<=0.f && Distance<=850.)
             {
+                if (bRaid && !Ammo && Fit.Gear[1]>0)
+                {
+                    Ammo=Magazine();
+                    --Fit.Gear[1];
+                }
+                const bool bEmpty=bRaid && !Ammo;
+                if (bRaid && !bEmpty) --Ammo;
                 const float Force=Tech==2 ? 32.f+.20f*World.Traits[2] :
                     Tech==4 && Mark->bLarge ? 48.f : Tech==3 ? 22.f : 29.f;
-                Fire(Flagship,*Mark,Force,Tech==3);
-                Cooldown=Tech==0 ? .47f : .73f;
-                if (Tech==1 || Tech==4)
+                // The nose gun keeps firing after the last magazine. Loaded turrets add the heavy volley.
+                const float Output=bRaid ? (bEmpty ? 5.f : Force*(1.f+.48f*Fit.Tier)) : Force;
+                Fire(Flagship,*Mark,Output,Tech==3 && !bEmpty);
+                Cooldown=bEmpty ? 1.3f : Tech==0 ? .47f : .73f;
+                if (!bEmpty && (Tech==1 || Tech==4))
                 {
                     const double Radius=160.+World.Traits[1]*(Tech==1 ? 4. : 2.);
                     for (auto& Other : Ships)
@@ -395,9 +411,11 @@ void FAquilaOrbitBattle::Fight()
             float& Barrier=Wing ? Wing->Shield : Shield;
             float& Body=Wing ? Wing->Hull : Hull;
             Shots.Add({S.Position,Goal,false,false,!bIntercept && Barrier>0.f,.22f});
-            const float Force=(S.bLarge ? 8.f : 5.f)*(1.f+.1f*(World.Danger-1)+.002f*World.Traits[3]);
+            const float Guns=bRaid ? (5.f+1.6f*S.ClassIndex)*(1.f+.055f*(Wave-1)) : S.bLarge ? 8.f : 5.f;
+            const float Force=Guns*(1.f+.1f*(World.Danger-1)+.002f*World.Traits[3]);
+            const float HullScale=bRaid ? .23f/(1.f+.36f*Fit.Tier) : .29f;
             if (bIntercept) ShuttleHull=FMath::Max(0.f,ShuttleHull-Force);
-            else Strike(Barrier,Body,Wing ? Force : Force*.29f);
+            else Strike(Barrier,Body,Wing ? Force*(bRaid ? .84f : 1.f) : Force*HullScale);
             S.Cooldown=S.bLarge ? .86f : .71f;
         }
     }
@@ -407,7 +425,12 @@ void FAquilaOrbitBattle::Fight()
         const auto& S=Ships[I];
         if (S.Hull>0.f) continue;
         Shots.Add({S.Position,S.Position,S.bFriendly,true,false,.8f});
-        Drop(S.Position,S.bLarge,S.Haul);
+        if (bRaid)
+        {
+            constexpr int32 Yield[]={1,2,4,8};
+            Wrecks.Add({S.Position,S.bLarge,Yield[S.ClassIndex]+S.Haul});
+        }
+        else Drop(S.Position,S.bLarge,S.Haul);
         Ships.RemoveAt(I);
     }
     if (bShuttle && ShuttleHull<=0.f)
@@ -422,7 +445,11 @@ void FAquilaOrbitBattle::Fight()
     if (!bAway && Hull<=0.f)
     {
         Shots.Add({Flagship,Flagship,true,true,false,.8f});
-        Drop(Flagship,true);
-        Retreat();
+        if (bRaid) LoseShip();
+        else
+        {
+            Drop(Flagship,true);
+            Retreat();
+        }
     }
 }

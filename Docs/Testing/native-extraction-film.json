@@ -1,0 +1,108 @@
+{
+  "round": 68,
+  "utc": "2026-12-18T08:20:30.039504+00:00",
+  "engine": "Epic Games Launcher 5.9.0 CL 61469031",
+  "basis": "Docs/Testing/native-extraction.json",
+  "control": "Live Windows automation in a fresh profile. Scripted menu, projected chart and deck selections, camera moves. No input injection or seeded rewards.",
+  "source": {
+    "nativeInputs": 220,
+    "captureOnlyChanges": [
+      "native/Aquila/Source/Aquila/AquilaExtractionTests.cpp",
+      "native/Aquila/Source/Aquila/AquilaTreasureRoom.h"
+    ],
+    "manifest": {
+      "file": ".runtime/arena67/srcC.json",
+      "sha256": "2a42277da0874c9f946168220d81bfb8d10d2d6cccef521d99db597eedb1207a"
+    },
+    "route": {
+      "file": ".runtime/arena67/film68/route.inl",
+      "sha256": "b59cb7b0c0488949041ebe5675bc2387e28e73d688e23dab04b7a722f390fabd"
+    }
+  },
+  "package": {
+    "file": ".runtime/arena67/buildC/Windows/Aquila.exe",
+    "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+  },
+  "log": {
+    "file": ".runtime/fighter-arena/20261218T081419.391530Z/game.log",
+    "sha256": "4f5f87fbcc29875d1014fadcf9e6f31650ee6cd47b758c1f6e945717c9125f05"
+  },
+  "result": {
+    "file": ".runtime/fighter-arena/20261218T081419.391530Z/result.json",
+    "sha256": "e77424ce2633c7fea588d0b0b231f2521f19c403943a73c57b1245e1ad6aa56e"
+  },
+  "events": [
+    "Extraction filter | galaxy Xanen | 1433 | speed 70 blast 50 | score 94",
+    "Extraction launch | Xanen | Alneth 000108 | planet Iovos 2 | Xanen silk | 7 supplies out",
+    "Extraction clear | frames 443 | hull 100.0 shield 89.3 wing 0.0 | cargo 3 field 2",
+    "Extraction hold | 7 | ore 3 | time left 47.0",
+    "Extraction home | 8 crates 6 ore | 25 supplies | 5 green",
+    "Extraction award | GRAY | TITANIUM | 10",
+    "Extraction award | GREEN | WATER | 12",
+    "Extraction filmed | 2165 frames | 8 crates | 6 ore | grade 1 | stock 22 | sealed 7"
+  ],
+  "cargo": {
+    "delivered": 8,
+    "ore": 6,
+    "opened": 1,
+    "grade": 1,
+    "sealed": 7,
+    "reloadedUnits": 22,
+    "awards": [
+      {
+        "grade": "GRAY",
+        "item": "TITANIUM",
+        "amount": 10
+      },
+      {
+        "grade": "GREEN",
+        "item": "WATER",
+        "amount": 12
+      }
+    ]
+  },
+  "timing": "30 Hz game clock. Four seconds of recovery sampled at 5x. Final mining wait sampled at 10x. Normal in-game 20-second service actions. No loading wait before deck.",
+  "clip": {
+    "file": ".runtime/fighter-arena/20261218T081419.391530Z/Aquila-Extraction.mp4",
+    "sha256": "cb495b6ae5fc364cad05ddb99b4e24c203ceeae3a7dce8e8112a5f4d56125046",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "72.166667",
+      "nb_read_frames": "2165",
+      "bytes": 52134057,
+      "stops": {
+        "menu": 0,
+        "universe": 44,
+        "filters": 84,
+        "galaxy": 277,
+        "planet": 414,
+        "base": 549,
+        "loadout": 614,
+        "combat": 762,
+        "salvage": 1206,
+        "fast": 1290,
+        "repairs": 1314,
+        "haul": 1501,
+        "extract": 1508,
+        "return": 1669,
+        "corvette": 1772,
+        "treasure": 1906,
+        "reveal": 2003
+      }
+    },
+    "poster": {
+      "file": ".runtime/fighter-arena/20261218T081419.391530Z/frames/Loop0912.png",
+      "sha256": "0e5259117401944aa1441b7514fd7a0d1d76b5d4bb8b9a5d9bc6fee8406085b4"
+    },
+    "mp4Chapters": 13
+  },
+  "protection": "Checked both real journals and both original simulator wins before and after. No changes.",
+  "issues": [
+    "First capture build stopped at a shadowed local variable. Renamed the capture counter before packaging."
+  ],
+  "limits": "Silent. No physical input, sustained performance or Android checks."
+}

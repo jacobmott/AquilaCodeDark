@@ -1,0 +1,724 @@
+{
+  "round": 79,
+  "utc": "2026-12-19T12:29:40.844247+00:00",
+  "engine": "Epic Games Launcher 5.9.0 CL 61469031",
+  "runs": [
+    {
+      "folder": ".runtime/fighter-arena/20261219T120242.449006Z",
+      "test": "Console",
+      "buildTag": "AC",
+      "frames": 12,
+      "success": true,
+      "reducedFlag": false,
+      "messages": [
+        "Movie Night | 1.067 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Ship history | Saved to Ship History | 4AC4AB4246F905E623A6C08ED295A8F4 | 7076 ticks | lost 1 | 7e6f0999",
+        "Movie Night | 0.000 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Ship history | Replay complete · result verified | 7076 ticks | 7e6f0999",
+        "Console verified | 12 frames | carrier, fitting, mounted Pulse, wing discard, archive, verified replay"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T120242.449006Z/game.log",
+        "sha256": "e664bf3f81345c60fe0a57fb4b35b9074ed27f12544820d0e832dac5f925de84"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T120242.449006Z/result.json",
+        "sha256": "15a49d8b3f4e51e2f59636bde89349751d4871bcad63042c9301f57ab2a39fe6"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261219T120728.166083Z",
+      "test": "Console",
+      "buildTag": "AD",
+      "frames": 12,
+      "success": true,
+      "reducedFlag": false,
+      "messages": [
+        "Movie Night | 1.400 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Ship history | Saved to Ship History | 9AF509E54A93BFC8F397C7B570215A32 | 7076 ticks | lost 1 | 7e6f0999",
+        "Movie Night | 0.000 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Ship history | Replay complete · result verified | 7076 ticks | 7e6f0999",
+        "Console verified | 12 frames | carrier, fitting, mounted Pulse, wing discard, archive, verified replay"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T120728.166083Z/game.log",
+        "sha256": "4d08c98132d62902638ca8fa8de02949c45546987870692012805a660853ff12"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T120728.166083Z/result.json",
+        "sha256": "395bce8c52ba192ff09f6bf0f05464f2588de4520af160a025bd53f8fb491cc2"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261219T120952.023057Z",
+      "test": "Console",
+      "buildTag": "AE",
+      "frames": 12,
+      "success": true,
+      "reducedFlag": false,
+      "messages": [
+        "Movie Night | 1.400 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Ship history | Saved to Ship History | 3FD879A54B76F4701C145D8DEF8A08B4 | 7076 ticks | lost 1 | 7e6f0999",
+        "Movie Night | 0.000 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Ship history | Replay complete · result verified | 7076 ticks | 7e6f0999",
+        "Console verified | 12 frames | carrier, fitting, mounted Pulse, wing discard, archive, verified replay"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T120952.023057Z/game.log",
+        "sha256": "3cb020e6b3af378df23401a117af7a6b9f006530f5eee65ddf0f98a27df90a34"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T120952.023057Z/result.json",
+        "sha256": "e3079e8be715321d62251977608f6430ad0b2d49c0702d2a16e6a7028b8f0163"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261219T121039.784941Z",
+      "test": "Console",
+      "buildTag": "AE",
+      "frames": 658,
+      "success": true,
+      "reducedFlag": false,
+      "messages": [
+        "Movie Night | 4.100 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Ship history | Saved to Ship History | 4D0F83174D315C748510A1B7E1F03283 | 7096 ticks | lost 1 | e715fa56",
+        "Movie Night | 0.000 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Ship history | Replay complete · result verified | 7096 ticks | e715fa56",
+        "Console verified | 658 frames | carrier, fitting, mounted Pulse, wing discard, archive, verified replay"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T121039.784941Z/game.log",
+        "sha256": "863d482fecff8f967d75676a42c20d369334a306a102e4b668fe75a7a97da101"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T121039.784941Z/result.json",
+        "sha256": "ff4dffc9bd74f19ce77b6a4087dc7650dada49b67b165672f5cd97651ed21388"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261219T121232.440282Z",
+      "test": "Extraction",
+      "buildTag": "AE",
+      "frames": 3993,
+      "success": true,
+      "reducedFlag": false,
+      "messages": [
+        "Module collection | 25 to 26 supplies | 70.47 real seconds | 8 sealed",
+        "Extraction filmed | 3633 frames | 8 crates | 6 ore | grade 1 | stock 20 | sealed 7"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T121232.440282Z/game.log",
+        "sha256": "840579a4be372a4c28b6818c410484dac1652477a1525acff3b8ebcb2750497b"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T121232.440282Z/result.json",
+        "sha256": "e5934aa7167939d9bdad5f3804ed798d3aec136b9479b8f6ecc82eeee65c8c3c"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261219T122442.872285Z",
+      "test": "Console",
+      "buildTag": "AG",
+      "frames": 658,
+      "success": true,
+      "reducedFlag": false,
+      "messages": [
+        "Movie Night | 4.100 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Ship history | Saved to Ship History | 8C88B881437B800AB2DDB2985B8733B9 | 7092 ticks | lost 1 | 59d8020d",
+        "Movie Night | 0.000 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Ship history | Replay complete · result verified | 7092 ticks | 59d8020d",
+        "Console verified | 658 frames | carrier, fitting, mounted Pulse, wing discard, archive, verified replay"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T122442.872285Z/game.log",
+        "sha256": "04d0d825d7d7d0b62ddef04bbc303bd1947c2625fae0a448ffbcdc54dc8b5cfb"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T122442.872285Z/result.json",
+        "sha256": "26af9574491016f136aca2bfe6adb925029ce127a07ceae27d0d61151868e447"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261219T122643.206107Z",
+      "test": "Console",
+      "buildTag": "AG",
+      "frames": 12,
+      "success": true,
+      "reducedFlag": true,
+      "messages": [
+        "Movie Night | 1.400 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Ship history | Saved to Ship History | 6687E98E4D6C9BC782809D932175BFFF | 7080 ticks | lost 1 | 0273f58c",
+        "Movie Night | 0.000 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Ship history | Replay complete · result verified | 7080 ticks | 0273f58c",
+        "Console verified | 12 frames | carrier, fitting, mounted Pulse, wing discard, archive, verified replay"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T122643.206107Z/game.log",
+        "sha256": "2855a5541f4b192ac31bdf2b681769168aaf28d53321b7dea89ebdfef8f80ebe"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T122643.206107Z/result.json",
+        "sha256": "ac818960bdb5cccd0bea85aa3e94e117bcb6fe60a31b4f7c2d61f990c8311f8d"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261219T122700.356436Z",
+      "test": "FighterArena",
+      "buildTag": "AG",
+      "frames": 28,
+      "success": true,
+      "reducedFlag": false,
+      "messages": [],
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T122700.356436Z/game.log",
+        "sha256": "23dbeedd4ba41691d0444931a3798052b550ce7f44b1c504b8ebcd10ec9306ab"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T122700.356436Z/result.json",
+        "sha256": "7c326aed6e313bc0b135533febe9f35cc50036c8829a1fdcd96e3f2bccb8b198"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261219T122732.691329Z",
+      "test": "CarrierCameras",
+      "buildTag": "AG",
+      "frames": 8,
+      "success": true,
+      "reducedFlag": false,
+      "messages": [],
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T122732.691329Z/game.log",
+        "sha256": "5e4f104dee2d6730092e4f1b14b80396ca51a838fc118294523233d6ade622a1"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T122732.691329Z/result.json",
+        "sha256": "465029b4c333edd8aa68a68f226bf38974b321b0a200a299d14d8affbb40bfb7"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261219T122758.008761Z",
+      "test": "Extraction",
+      "buildTag": "AG",
+      "frames": 20,
+      "success": true,
+      "reducedFlag": false,
+      "messages": [],
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T122758.008761Z/game.log",
+        "sha256": "d89302ee11988886cba294e237a478e090209ca3d06949ea94b75bd3ad796ad2"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T122758.008761Z/result.json",
+        "sha256": "0a7618aa6c484a66fc92a48d6ef6d827471b1469964c79f4c1f185ff67d360a7"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261219T122814.072175Z",
+      "test": "MemoryRoom",
+      "buildTag": "AG",
+      "frames": 12,
+      "success": true,
+      "reducedFlag": false,
+      "messages": [
+        "Memory Room | 0 hulls | 0 encounters",
+        "Movie Night | 0.000 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Movie Night | 3.000 | view Turret | reason Turret firing | side 1 | slot 1 | cut 2",
+        "Movie Night | 3.700 | view Orbit | reason Shield hit | side 1 | slot -1 | cut 3",
+        "Movie Night | 7.333 | view Orbit | reason Shield hit | side 0 | slot -1 | cut 4",
+        "Movie Night | 11.933 | view Pilot | reason Guns firing | side 1 | slot -1 | cut 5",
+        "Movie Night | 15.000 | view Wide | reason Close pass | side -1 | slot -1 | cut 6",
+        "Movie Night | 18.067 | view Pilot | reason Guns firing | side 0 | slot -1 | cut 7",
+        "Movie Night | 21.133 | view Wide | reason Close pass | side -1 | slot -1 | cut 8",
+        "Movie Night | 24.200 | view Orbit | reason Pursuit | side 0 | slot -1 | cut 9",
+        "Movie Night | 27.267 | view Wide | reason Close pass | side -1 | slot -1 | cut 10",
+        "Movie Night | 30.333 | view Orbit | reason Pursuit | side 0 | slot -1 | cut 11",
+        "Movie Night | 33.400 | view Turret | reason Turret firing | side 0 | slot 0 | cut 12",
+        "Movie Night | 34.933 | view Wide | reason Close pass | side -1 | slot -1 | cut 13",
+        "Movie Night | 38.000 | view Orbit | reason Shield hit | side 1 | slot -1 | cut 14",
+        "Movie Night | 41.067 | view Wide | reason Close pass | side -1 | slot -1 | cut 15",
+        "Movie Night | 44.133 | view Pilot | reason Guns firing | side 0 | slot -1 | cut 16",
+        "Movie Night | 47.200 | view Wide | reason Close pass | side -1 | slot -1 | cut 17",
+        "Movie Night | 50.267 | view Orbit | reason Pursuit | side 0 | slot -1 | cut 18",
+        "Movie Night | 53.333 | view Wide | reason Close pass | side -1 | slot -1 | cut 19",
+        "Movie Night | 56.400 | view Orbit | reason Pursuit | side 0 | slot -1 | cut 20",
+        "Ship history | Saved to Ship History | 07E7EA714EBF1D3582BDB9BDDA585283 | 7102 ticks | lost 1 | 97499651",
+        "Movie Night | 59.467 | view Breakup | reason Fighter lost | side 0 | slot -1 | cut 21",
+        "Movie Night | 0.000 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Movie Night | 3.000 | view Turret | reason Turret firing | side 1 | slot 1 | cut 2",
+        "Movie Night | 3.700 | view Orbit | reason Shield hit | side 1 | slot -1 | cut 3",
+        "Movie Night | 6.367 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Movie Night | 10.408 | view Orbit | reason Pursuit | side 0 | slot -1 | cut 2",
+        "Movie Night | 14.350 | view Wide | reason Close pass | side -1 | slot -1 | cut 3",
+        "Movie Night | 18.292 | view Pilot | reason Guns firing | side 0 | slot -1 | cut 4",
+        "Movie Night | 20.917 | view Wide | reason Close pass | side -1 | slot -1 | cut 5",
+        "Movie Night | 24.858 | view Orbit | reason Hull hit | side 0 | slot -1 | cut 6",
+        "Movie Night | 27.483 | view Wide | reason Close pass | side -1 | slot -1 | cut 7",
+        "Movie Night | 31.425 | view Turret | reason Turret firing | side 0 | slot 0 | cut 8",
+        "Movie Night | 34.050 | view Wide | reason Close pass | side -1 | slot -1 | cut 9",
+        "Movie Night | 37.992 | view Pilot | reason Guns firing | side 1 | slot -1 | cut 10",
+        "Movie Night | 40.617 | view Wide | reason Close pass | side -1 | slot -1 | cut 11",
+        "Movie Night | 44.558 | view Pilot | reason Guns firing | side 1 | slot -1 | cut 12",
+        "Movie Night | 47.183 | view Wide | reason Close pass | side -1 | slot -1 | cut 13",
+        "Movie Night | 51.125 | view Pilot | reason Guns firing | side 1 | slot -1 | cut 14",
+        "Movie Night | 53.750 | view Wide | reason Close pass | side -1 | slot -1 | cut 15",
+        "Movie Night | 57.692 | view Orbit | reason Hull hit | side 0 | slot -1 | cut 16",
+        "Movie Night | 59.000 | view Breakup | reason Fighter lost | side 0 | slot -1 | cut 17",
+        "Ship history | Replay complete · result verified | 7102 ticks | 97499651",
+        "Ship history | Saved to Ship History | E33A7E4B433A165CC6F2F494E0C432E5 | 19354 ticks | lost 1 | a6bd2561",
+        "Movie Night | 0.000 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Memory Room | 4 hulls | 2 encounters",
+        "Movie Night | 0.000 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Movie Night | 0.000 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Movie Night | 0.000 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Movie Night | 0.000 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Movie Night | 3.833 | view Turret | reason Battery firing | side 0 | slot 47 | cut 2",
+        "Movie Night | 5.233 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Movie Night | 0.000 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Movie Night | 3.833 | view Turret | reason Battery firing | side 0 | slot 47 | cut 2",
+        "Movie Night | 6.000 | view Impact | reason Deck under fire | side 0 | slot -1 | cut 3",
+        "Movie Night | 9.833 | view Orbit | reason Tracking opponent | side 1 | slot -1 | cut 4",
+        "Movie Night | 13.942 | view Impact | reason Incoming fire | side 0 | slot -1 | cut 5",
+        "Movie Night | 18.050 | view Orbit | reason Tracking opponent | side 1 | slot -1 | cut 6",
+        "Movie Night | 22.158 | view Escort | reason Fighters outbound | side 0 | slot 0 | cut 7",
+        "Movie Night | 26.267 | view Impact | reason Incoming fire | side 0 | slot -1 | cut 8",
+        "Movie Night | 30.375 | view Orbit | reason Tracking opponent | side 1 | slot -1 | cut 9",
+        "Movie Night | 34.483 | view Impact | reason Incoming fire | side 0 | slot -1 | cut 10",
+        "Movie Night | 38.592 | view Escort | reason Fighter attack | side 1 | slot 0 | cut 11",
+        "Movie Night | 42.692 | view Impact | reason Incoming fire | side 0 | slot -1 | cut 12",
+        "Movie Night | 46.800 | view Orbit | reason Tracking opponent | side 1 | slot -1 | cut 13",
+        "Movie Night | 50.908 | view Impact | reason Incoming fire | side 0 | slot -1 | cut 14",
+        "Movie Night | 55.017 | view Escort | reason Fighter attack | side 1 | slot 1 | cut 15",
+        "Movie Night | 59.125 | view Impact | reason Incoming fire | side 0 | slot -1 | cut 16",
+        "Movie Night | 63.233 | view Orbit | reason Tracking opponent | side 1 | slot -1 | cut 17",
+        "Movie Night | 67.342 | view Impact | reason Incoming fire | side 1 | slot -1 | cut 18",
+        "Movie Night | 71.450 | view Escort | reason Fighter attack | side 0 | slot 0 | cut 19",
+        "Movie Night | 75.558 | view Impact | reason Incoming fire | side 0 | slot -1 | cut 20",
+        "Movie Night | 79.667 | view Orbit | reason Tracking opponent | side 1 | slot -1 | cut 21",
+        "Movie Night | 83.775 | view Impact | reason Incoming fire | side 1 | slot -1 | cut 22",
+        "Movie Night | 87.883 | view Escort | reason Fighter attack | side 1 | slot 0 | cut 23",
+        "Movie Night | 91.992 | view Impact | reason Incoming fire | side 1 | slot -1 | cut 24",
+        "Movie Night | 96.100 | view Orbit | reason Tracking opponent | side 0 | slot -1 | cut 25",
+        "Movie Night | 100.208 | view Impact | reason Incoming fire | side 1 | slot -1 | cut 26",
+        "Movie Night | 104.317 | view Turret | reason Battery firing | side 1 | slot 19 | cut 27",
+        "Movie Night | 107.058 | view Impact | reason Deck under fire | side 1 | slot -1 | cut 28",
+        "Movie Night | 111.158 | view Orbit | reason Tracking opponent | side 0 | slot -1 | cut 29",
+        "Movie Night | 115.267 | view Impact | reason Incoming fire | side 0 | slot -1 | cut 30",
+        "Movie Night | 119.375 | view Orbit | reason Tracking opponent | side 1 | slot -1 | cut 31",
+        "Movie Night | 123.483 | view Impact | reason Incoming fire | side 1 | slot -1 | cut 32",
+        "Movie Night | 127.592 | view Orbit | reason Tracking opponent | side 0 | slot -1 | cut 33",
+        "Movie Night | 131.700 | view Impact | reason Incoming fire | side 0 | slot -1 | cut 34",
+        "Movie Night | 135.808 | view Escort | reason Fighters outbound | side 1 | slot 0 | cut 35",
+        "Movie Night | 139.917 | view Impact | reason Incoming fire | side 1 | slot -1 | cut 36",
+        "Movie Night | 142.658 | view Breakup | reason Core failing | side 0 | slot -1 | cut 37",
+        "Ship history | Replay complete · result verified | 19354 ticks | a6bd2561",
+        "Movie Night | 0.000 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Movie Night | 0.000 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Memory Room | verified both replay results, doorway, controls and menu return"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T122814.072175Z/game.log",
+        "sha256": "4f8c58b5011ed7fb505b433bc7d64b2b1ab01ba65e2110aa11b28f3356711506"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T122814.072175Z/result.json",
+        "sha256": "074f3e07423fd23078f9d4bfea5b62868a18b38eaee2618c7de17d44824ae696"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261219T122843.930096Z",
+      "test": "MovieNight",
+      "buildTag": "AG",
+      "frames": 6,
+      "success": true,
+      "reducedFlag": false,
+      "messages": [
+        "Movie Night | 0.000 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Movie Night | 3.000 | view Orbit | reason Shield hit | side 1 | slot -1 | cut 2",
+        "Ship history | Saved to Ship History | 758523E94355801C2E1DAF88FA1B8BD5 | 5404 ticks | lost 2 | f53fb4f8",
+        "Movie Night | 0.000 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Movie Night | 3.833 | view Turret | reason Battery firing | side 0 | slot 47 | cut 2",
+        "Movie Night | 5.983 | view Impact | reason Deck under fire | side 0 | slot -1 | cut 3",
+        "Movie Night | 9.900 | view Orbit | reason Tracking opponent | side 1 | slot -1 | cut 4",
+        "Movie Night | 13.817 | view Impact | reason Incoming fire | side 0 | slot -1 | cut 5",
+        "Movie Night | 17.733 | view Orbit | reason Tracking opponent | side 1 | slot -1 | cut 6",
+        "Movie Night | 21.650 | view Escort | reason Fighters outbound | side 0 | slot 0 | cut 7",
+        "Movie Night | 25.567 | view Turret | reason Battery firing | side 1 | slot 28 | cut 8",
+        "Movie Night | 26.350 | view Impact | reason Deck under fire | side 1 | slot -1 | cut 9",
+        "Movie Night | 30.267 | view Orbit | reason Tracking opponent | side 0 | slot -1 | cut 10",
+        "Movie Night | 34.183 | view Impact | reason Incoming fire | side 1 | slot -1 | cut 11",
+        "Movie Night | 38.100 | view Escort | reason Fighter attack | side 0 | slot 0 | cut 12",
+        "Movie Night | 42.017 | view Impact | reason Incoming fire | side 0 | slot -1 | cut 13",
+        "Movie Night | 45.933 | view Orbit | reason Tracking opponent | side 1 | slot -1 | cut 14",
+        "Movie Night | 49.850 | view Impact | reason Incoming fire | side 0 | slot -1 | cut 15",
+        "Movie Night | 53.767 | view Escort | reason Fighter attack | side 0 | slot 0 | cut 16",
+        "Movie Night | 57.683 | view Impact | reason Incoming fire | side 0 | slot -1 | cut 17",
+        "Movie Night | 61.600 | view Orbit | reason Tracking opponent | side 1 | slot -1 | cut 18",
+        "Movie Night | 65.517 | view Impact | reason Incoming fire | side 0 | slot -1 | cut 19",
+        "Movie Night | 69.433 | view Escort | reason Fighter attack | side 0 | slot 0 | cut 20",
+        "Movie Night | 73.350 | view Turret | reason Battery firing | side 1 | slot 18 | cut 21",
+        "Movie Night | 74.917 | view Impact | reason Deck under fire | side 1 | slot -1 | cut 22",
+        "Movie Night | 78.833 | view Orbit | reason Tracking opponent | side 0 | slot -1 | cut 23",
+        "Movie Night | 82.750 | view Impact | reason Incoming fire | side 1 | slot -1 | cut 24",
+        "Movie Night | 86.667 | view Escort | reason Fighter attack | side 0 | slot 0 | cut 25",
+        "Movie Night | 90.583 | view Impact | reason Incoming fire | side 0 | slot -1 | cut 26",
+        "Movie Night | 94.500 | view Orbit | reason Tracking opponent | side 1 | slot -1 | cut 27",
+        "Movie Night | 98.417 | view Impact | reason Incoming fire | side 1 | slot -1 | cut 28",
+        "Movie Night | 102.333 | view Escort | reason Fighter attack | side 1 | slot 1 | cut 29",
+        "Movie Night | 106.250 | view Impact | reason Incoming fire | side 0 | slot -1 | cut 30",
+        "Movie Night | 110.167 | view Orbit | reason Tracking opponent | side 1 | slot -1 | cut 31",
+        "Movie Night | 114.083 | view Impact | reason Incoming fire | side 1 | slot -1 | cut 32",
+        "Movie Night | 118.000 | view Orbit | reason Tracking opponent | side 0 | slot -1 | cut 33",
+        "Movie Night | 121.917 | view Impact | reason Incoming fire | side 1 | slot -1 | cut 34",
+        "Movie Night | 125.833 | view Orbit | reason Tracking opponent | side 0 | slot -1 | cut 35",
+        "Movie Night | 129.750 | view Impact | reason Incoming fire | side 0 | slot -1 | cut 36",
+        "Movie Night | 133.667 | view Turret | reason Battery firing | side 0 | slot 9 | cut 37",
+        "Movie Night | 135.233 | view Impact | reason Deck under fire | side 0 | slot -1 | cut 38",
+        "Movie Night | 139.150 | view Escort | reason Fighters outbound | side 1 | slot 0 | cut 39",
+        "Movie Night | 141.500 | view Breakup | reason Core failing | side 0 | slot -1 | cut 40",
+        "Ship history | Saved to Ship History | EA417D2648A019F1D453BF84902F85A3 | 19360 ticks | lost 1 | c8a37807",
+        "Ship history | Saved to Ship History | 0F47D979455A25758CAC64B93316DAAF | 19374 ticks | lost 1 | ad939e29",
+        "Movie Night | 0.000 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Movie Night | 3.833 | view Turret | reason Battery firing | side 0 | slot 47 | cut 2",
+        "Movie Night | 6.000 | view Impact | reason Deck under fire | side 0 | slot -1 | cut 3",
+        "Ship history | Replay complete · result verified | 19374 ticks | ad939e29",
+        "Movie Night | 0.000 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Movie Night | 3.833 | view Turret | reason Battery firing | side 0 | slot 47 | cut 2",
+        "Movie Night | 6.000 | view Impact | reason Deck under fire | side 0 | slot -1 | cut 3",
+        "Ship history | Replay complete · result verified | 19360 ticks | c8a37807",
+        "Movie Night | 0.000 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Movie Night | 3.000 | view Orbit | reason Shield hit | side 1 | slot -1 | cut 2",
+        "Movie Night | 5.800 | view Turret | reason Turret firing | side 0 | slot 0 | cut 3",
+        "Ship history | Replay complete · result verified | 5404 ticks | f53fb4f8",
+        "Movie Night test | verified 3 replays | reopen 0"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T122843.930096Z/game.log",
+        "sha256": "81d330379aa59ac10a32f4365128ab732f375e06549d84cbaad5435f738befb6"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T122843.930096Z/result.json",
+        "sha256": "5c40e7c8d9ea35a234c4e431bfaa5ccce89aebf10f77e215e673f47203cf713e"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261219T122917.186829Z",
+      "test": "MovieNight",
+      "buildTag": "AG",
+      "frames": 3,
+      "success": true,
+      "reducedFlag": false,
+      "messages": [
+        "Movie Night | 0.000 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Movie Night | 3.833 | view Turret | reason Battery firing | side 0 | slot 47 | cut 2",
+        "Movie Night | 6.000 | view Impact | reason Deck under fire | side 0 | slot -1 | cut 3",
+        "Ship history | Replay complete · result verified | 19374 ticks | ad939e29",
+        "Movie Night | 0.000 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Movie Night | 3.833 | view Turret | reason Battery firing | side 0 | slot 47 | cut 2",
+        "Movie Night | 6.000 | view Impact | reason Deck under fire | side 0 | slot -1 | cut 3",
+        "Ship history | Replay complete · result verified | 19360 ticks | c8a37807",
+        "Movie Night | 0.000 | view Wide | reason Both ships | side -1 | slot -1 | cut 1",
+        "Movie Night | 3.000 | view Orbit | reason Shield hit | side 1 | slot -1 | cut 2",
+        "Movie Night | 5.800 | view Turret | reason Turret firing | side 0 | slot 0 | cut 3",
+        "Ship history | Replay complete · result verified | 5404 ticks | f53fb4f8",
+        "Movie Night test | verified 3 replays | reopen 1"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261219T122917.186829Z/game.log",
+        "sha256": "8c2f9c18f06353d4c59da7804e962fe7dddcd777312449f6c1d13e8e01108b5f"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261219T122917.186829Z/result.json",
+        "sha256": "f679f652f2abadefa6314cad16a506ef26072512be386b20c5e8e10fb72de842"
+      }
+    }
+  ],
+  "buildTag": "AG",
+  "tripBuild": {
+    "tag": "AE",
+    "manifest": {
+      "file": ".runtime/arena67/srcAE.json",
+      "sha256": "70662eccdb4646838a13755566407d6b0788630992c2644e1288d5135abd38fa"
+    },
+    "changesSinceFilming": [
+      "AquilaArchiveDeck.cpp",
+      "AquilaFlightPawn.cpp"
+    ]
+  },
+  "source": {
+    "manifest": {
+      "file": ".runtime/arena67/srcAG.json",
+      "sha256": "5255079cd752e43f91e97fefe1566f0f56f7c63b60f627ad5f4acfad2759c336"
+    },
+    "changedSinceRound78": [
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaArchiveDeck.cpp",
+        "sha256": "6230dc08e2d5bf187063682f18f840cd8b57c87c21a30ada62e0010bfbcdb437"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaArenaCamera.cpp",
+        "sha256": "d87e01404cab4cb08214b2cd6d05fe54a706d18c3bc3f9017a468650cc5eeaaf"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlas.h",
+        "sha256": "a98a415489179272f0a22573262957c0bba58faa8d97e62a0b89be3272b51086"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasDispatch.cpp",
+        "sha256": "f3950a33ec92d20100b410538eea57e92ca962e38e29244da4a9765a162f3d1b"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasInlays.cpp",
+        "sha256": "9e9d102ac4db6fd3b30faa959a51f6ef0ef3df7786ecaf8700f416c5d973a768"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaBench.cpp",
+        "sha256": "2174bfa58780d912fbad965c2f5600f78fb10d05e8385947dbe575654e6143c5"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaConsole.cpp",
+        "sha256": "3272a2e27d01badf69a560a822fe09bed0ef840dbb903bdc75b6a7ed97a855ff"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaConsole.h",
+        "sha256": "e8950a8f1c0c2dc43f6cf3e02b5bc6fcef758889e2505693abf26bb8f119b30d"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaConsolePilot.cpp",
+        "sha256": "8506965d2c68f2ed0aeae996b53d9ebab12d81b2d57ca4c78379753235d5eb5e"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaConsoleTests.cpp",
+        "sha256": "dbb0362ef3b6018ed671cc50e9577cd20733e295252b730492c0b2e001d0e4d4"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaFlightPawn.cpp",
+        "sha256": "4362a2c00e20b198b3fe73d52046b79a6968ddffc0d9098b40bf2bbd229397ef"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaFlightPawn.h",
+        "sha256": "82c2052577bab28176e43dbb09f7f7f4895cdf2babca8064f73e033d8e5624f3"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaIntercom.cpp",
+        "sha256": "61fe19c327e350be8325ff686df28586f66776b55d3df05420118098c6095ca3"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaObserverCamera.cpp",
+        "sha256": "18cf239c700718e77f9150cd343b825c35d3abf40cdba3ce4215274f0972692a"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaOrbitStage.h",
+        "sha256": "a1ae180c77eda913a0493a004b7d96a7b8ba3686d4c5f69b475f827dea40b2ad"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaSimulatorUI.cpp",
+        "sha256": "6b3a3e3ed6dcb48c2408ea0cf4301d793945e700eea29a8b259dcdd21f75c90d"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaWingConsole.cpp",
+        "sha256": "ef7c49a9ee4c8d53a0bb8cb9693a7fb7dca95d82396bd871cd8a9ab9d8607fca"
+      }
+    ],
+    "launcher": {
+      "file": "scripts/ship-art-review/fighter_arena.py",
+      "sha256": "0407ef271cff403258988e2b792ed59f76f1787d5ed90d00cce56e4261267641"
+    },
+    "was": {
+      "file": "Docs/Testing/native-inspection-rings.json",
+      "sha256": "cc01c2bf29888203ad43f2e95c759bf834f1df3e95c4bbabfc31992b33e9cc4b"
+    }
+  },
+  "binary": {
+    "file": ".runtime/arena67/buildAG/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "a643a11707a4c23b3c4f6c501bc93779e15f46a5cb7ada5b65fd473ad353448f"
+  },
+  "package": {
+    "file": ".runtime/arena67/buildAG/Windows/Aquila.exe",
+    "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+  },
+  "console": {
+    "file": ".runtime/fighter-arena/20261219T122442.872285Z/Aquila-Simulator.mp4",
+    "sha256": "47a328c3443b6a7b553565586fa17ca8c6d1425fbb661c5e4399ba68a923089e",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "21.933333",
+      "nb_read_frames": "658",
+      "stops": {
+        "simulator": 0,
+        "delta": 30,
+        "glacier": 56,
+        "movie": 82,
+        "inspect": 105,
+        "fitting": 147,
+        "second": 177,
+        "armor": 212,
+        "shield": 245,
+        "sample": 275,
+        "mounts": 320,
+        "fitted": 345,
+        "arena": 379,
+        "equipment": 414,
+        "ships": 448,
+        "identity": 481,
+        "battles": 517,
+        "record": 542,
+        "replay": 583
+      }
+    },
+    "poster": {
+      "file": ".runtime/fighter-arena/20261219T122442.872285Z/frames/Desk0430.png",
+      "sha256": "af0614fc62e261eecc8215677236d5a1abfa3ffd73815703d08736eb883caba2"
+    },
+    "mp4Chapters": 19
+  },
+  "clip": {
+    "file": ".runtime/fighter-arena/20261219T121232.440282Z/Aquila-Extraction.mp4",
+    "sha256": "46935f5af32f0c373dbdd0c3cc41c4bfe05b25817a13efdfc0b9f99502478afc",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "121.100000",
+      "nb_read_frames": "3633",
+      "bytes": 138057087,
+      "stops": {
+        "menu": 0,
+        "universe": 44,
+        "filters": 84,
+        "galaxy": 277,
+        "planet": 414,
+        "base": 549,
+        "loadout": 669,
+        "fitting": 873,
+        "combat": 1011,
+        "salvage": 1455,
+        "fast": 1539,
+        "repairs": 1563,
+        "haul": 1750,
+        "extract": 1757,
+        "return": 1918,
+        "flyport": 1919,
+        "pier": 2016,
+        "relay": 2196,
+        "modules": 2407,
+        "recycler": 2547,
+        "ready": 2614,
+        "collect": 2669,
+        "corvette": 2933,
+        "gantry": 3061,
+        "dockend": 3338,
+        "treasure": 3374,
+        "reveal": 3471
+      }
+    },
+    "poster": {
+      "file": ".runtime/fighter-arena/20261219T121232.440282Z/frames/Loop1245.png",
+      "sha256": "020ab16fa4076d926ab52bfa291bf5c110438343c40b697322982e62c90e6d90"
+    },
+    "mp4Chapters": 21
+  },
+  "demo": {
+    "file": ".runtime/fighter-arena/20261219T121232.440282Z/Aquila-Station.mp4",
+    "sha256": "99f3512e8c2ec061edcf39b3e25c1a364af665a6c8c0dc4e9522a99fdc4dae19",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "47.300000",
+      "nb_read_frames": "1419",
+      "bytes": 60788161,
+      "stops": {
+        "flyport": 0,
+        "pier": 97,
+        "relay": 277,
+        "modules": 488,
+        "recycler": 628,
+        "ready": 695,
+        "collect": 750,
+        "corvette": 1014,
+        "gantry": 1142
+      }
+    },
+    "poster": {
+      "file": ".runtime/fighter-arena/20261219T121232.440282Z/frames/Loop2525.png",
+      "sha256": "04f25f7d71ecc4713fb74ebecac75fe734b95534664e031191b21da98398c43c"
+    },
+    "mp4Chapters": 9
+  },
+  "flight": {
+    "file": ".runtime/fighter-arena/20261219T121232.440282Z/Aquila-Flight.mp4",
+    "sha256": "c4d686087fd0c42296192674e66bc2af28596411397c18c75a54bc73775e46ce",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "12.000000",
+      "nb_read_frames": "360",
+      "bytes": 16148813,
+      "stops": {
+        "galaxies": 0,
+        "stars": 180
+      }
+    },
+    "poster": {
+      "file": ".runtime/fighter-arena/20261219T121232.440282Z/frames/Flight0115.png",
+      "sha256": "77f0f9f37734da653af349cc5f1c5f39d59af6c47c7b72d36a0cfe9d7cd64f91"
+    },
+    "mp4Chapters": 2
+  },
+  "checks": "Fresh archive, carrier cameras, intercom folding, pin and command separation, both carrier benches, armor and shield tools, pulse fitting, fighter draft and cancel, live duel record and verified replay. Tested projected part and inlay centers. Hull sockets also have a ten-position selector.",
+  "events": [
+    "Extraction filter | galaxy Xanen | 1433 | speed 70 blast 50 | score 94",
+    "Extraction launch | Xanen | Alneth 000108 | planet Iovos 2 | Xanen silk | 7 supplies out",
+    "Extraction clear | frames 443 | hull 100.0 shield 89.3 wing 0.0 | cargo 3 field 2",
+    "Extraction hold | 7 | ore 3 | time left 47.0",
+    "Extraction home | 8 crates 6 ore | 25 supplies | 5 green",
+    "Extraction award | GRAY | COPPER | 7",
+    "Extraction award | GREEN | COPPER | 13",
+    "Extraction filmed | 3633 frames | 8 crates | 6 ore | grade 1 | stock 20 | sealed 7"
+  ],
+  "cargo": {
+    "delivered": 8,
+    "ore": 6,
+    "opened": 1,
+    "grade": 1,
+    "sealed": 7,
+    "reloadedUnits": 20,
+    "awards": [
+      {
+        "grade": "GRAY",
+        "item": "COPPER",
+        "amount": 7
+      },
+      {
+        "grade": "GREEN",
+        "item": "COPPER",
+        "amount": 13
+      }
+    ]
+  },
+  "modules": {
+    "before": 25,
+    "after": 26,
+    "secondsUntilCollected": 70.47
+  },
+  "control": "Live isolated game with scripted game orders and camera cuts. No injected input. Silent. Simulator omits most combat time. Extraction repeats earlier chapter timing, shortened waits.",
+  "protection": "Both journals and both original wins checked and unchanged before and after each run.",
+  "guard": "Post-run process checks flagged 49628 and 8492. Both absent on inspection. Verified state again before proceeding.",
+  "firstReview": {
+    "file": ".runtime/fighter-arena/20261219T121039.784941Z/Aquila-Simulator.mp4",
+    "sha256": "781a17a66c431b87058c797175f533922b7436ed113d059d1b51ff9ca3bb59d5",
+    "issue": "A structural brace obscured part of the final battle reader. The revised view brings it forward."
+  },
+  "limits": "Manual controls, first use, sustained performance and Android untested. Walking decks, trials, service and standalone Match retain their own interfaces."
+}

@@ -7,7 +7,7 @@
 class AAquilaBoardingBay;
 class AAquilaFlightPawn;
 class SAquilaMouseLook;
-class UAnimSequence;
+class UStaticMeshComponent;
 
 UCLASS()
 class AAquilaBoardingWalker : public ACharacter
@@ -41,6 +41,10 @@ public:
     bool IsDroneView() const { return bDroneView && bExterior; }
     bool TracksDrone() const;
     int32 ShieldReading() const;
+#if WITH_DEV_AUTOMATION_TESTS
+    bool SurveyRobotReady(bool bVisible=true) const;
+    bool CheckSurveyRobot();
+#endif
 private:
     TOptional<FVector> PilotLook;
     friend class FReviewedBoardingWalk;
@@ -49,6 +53,8 @@ private:
     friend class FSurveyCameraPlaytest;
     friend class FWalkingOrbitPlaytest;
     friend class FCrewWalkPlaytest;
+    friend class FAquilaRobotTour;
+    friend class FAquilaCoreWalk;
     UPROPERTY() TObjectPtr<AAquilaBoardingBay> Bay;
     UPROPERTY() TObjectPtr<AAquilaFlightPawn> DuelHost;
     void ReturnToDuel();
@@ -70,7 +76,11 @@ private:
     void ToggleWalkingCamera();
     void StartWalkingReview();
     void PrepareWalkingBody();
-    void UpdateWalkingBody();
+    void UpdateWalkingBody(float Seconds);
+    void MoveSurveyRobot(double DistanceCm,double Gaze);
+    bool SurveyBodyDrawn() const;
+    double SurveyStartDeadline=0.;
+    void ShowSurveyRobot(bool bShow);
     void CalcWalkingCamera(FMinimalViewInfo& View);
     void AssignCrewWalk(bool bFromRamp);
     void TickCrewWalk(double Seconds);
@@ -122,8 +132,9 @@ private:
     FRotator FollowLook=FRotator::ZeroRotator, DeckLook=FRotator::ZeroRotator;
     FRotator WalkLook=FRotator(-12.,0.,0.);
     double WalkRange=420.;
-    UPROPERTY() TObjectPtr<UAnimSequence> WalkIdle;
-    UPROPERTY() TObjectPtr<UAnimSequence> WalkStride;
+    UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> RobotParts;
+    FVector RobotLast=FVector::ZeroVector;
+    double RobotPhase=0.,RobotGaze=0.;
     double SeatFov=78., DeckFov=82., GalleryFov=82., FollowRange=100.;
     bool bReviewCameraInput=false;
     bool bUprightOrbitComparison=false;

@@ -10,15 +10,6 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "Misc/CommandLine.h"
-#include "Styling/CoreStyle.h"
-#include "Widgets/Input/SButton.h"
-#include "Widgets/Layout/SBorder.h"
-#include "Widgets/Layout/SBox.h"
-#include "Widgets/Layout/SScaleBox.h"
-#include "Widgets/Notifications/SProgressBar.h"
-#include "Widgets/SBoxPanel.h"
-#include "Widgets/SOverlay.h"
-#include "Widgets/Text/STextBlock.h"
 
 bool AAquilaFlightPawn::OrderShop(bool Turret)
 {
@@ -170,12 +161,16 @@ void AAquilaFlightPawn::ShowShop(float Seconds)
                 ShopDeck->FinishSpawning(Deck);
             }
         }
-        if (!ShopDeck || !ShopDeck->ShopDeckReady()) G->WingError=TEXT("Crew route unavailable");
+        if (!ShopDeck || !ShopDeck->ShopDeckReady()) G->WingError=TEXT("Robot route unavailable");
         if (!Workshop->Fits()) G->WingError=TEXT("Check fighter clearance before ordering");
     }
     Workshop->Display(Wing,*Camera,bDeckView);
     auto* PC=Cast<APlayerController>(ShopVisitor ? ShopVisitor->GetController() : GetController());
     if (!PC) return;
+    if (!ShopVisitor && PC->WasInputKeyJustPressed(EKeys::Escape) && CloseReading()) return;
+    // A shortcut that would spend parts dismisses the pinned inspection first.
+    if (!ShopVisitor && (PC->WasInputKeyJustPressed(EKeys::B) || PC->WasInputKeyJustPressed(EKeys::T))
+        && CloseReading()) return;
     if (PC->WasInputKeyJustPressed(EKeys::B)) OrderShop();
     else if (PC->WasInputKeyJustPressed(EKeys::T)) OrderShop(true);
     if (PC->WasInputKeyJustPressed(EKeys::P)) G->Command(8);
@@ -226,138 +221,4 @@ void AAquilaFlightPawn::ShowShop(float Seconds)
     FVector Delta=Workshop->Point(Goal,Workshop->WalkY,0.)-Here;
     Delta.Z=0.;
     if (Delta.Size()>20.) ShopVisitor->GetCharacterMovement()->RequestDirectMove(Delta.GetSafeNormal()*350.,false);
-}
-
-namespace
-{
-const FLinearColor PaperShop(.89f,.956f,1.f), AquaShop(.21f,.88f,1.f), GoldShop(1.f,.69f,.23f);
-TSharedRef<SWidget> ShopLabel(TAttribute<FText> Text,int32 Size,FLinearColor Color=PaperShop)
-{
-    return SNew(STextBlock).Text(Text).Font(FCoreStyle::GetDefaultFontStyle("Bold",Size)).ColorAndOpacity(Color);
-}
-}
-
-TSharedRef<SWidget> AAquilaFlightPawn::BuildShopPanel()
-{
-    const auto* White=FCoreStyle::Get().GetBrush("WhiteBrush");
-    const FLinearColor Back(.005f,.014f,.026f,.96f);
-    auto Button=[](TAttribute<FText> Title,FOnClicked Action,bool Primary=false)
-    {
-        return SNew(SButton).OnClicked(Action).ContentPadding(FMargin(18,11))
-            .ButtonColorAndOpacity(Primary ? FLinearColor(.035f,.65f,.64f) : FLinearColor(.12f,.27f,.38f))
-            .HAlign(HAlign_Center)[ShopLabel(Title,15)];
-    };
-    auto Order=Button(INVTEXT("Build fighter"),FOnClicked::CreateLambda([this](){
-        OrderShop(); return FReply::Handled();
-    }),true);
-    Order->SetVisibility(TAttribute<EVisibility>::CreateLambda([this](){
-        if (!Game() || !Game()->InShop()) return EVisibility::Collapsed;
-        const auto& Wing=Game()->Servicing.GetValue();
-        return Wing.CanOrder(false) ? EVisibility::Visible : EVisibility::Collapsed;
-    }));
-    auto Turret=Button(INVTEXT("Build turret"),FOnClicked::CreateLambda([this](){
-        OrderShop(true); return FReply::Handled();
-    }),true);
-    Turret->SetVisibility(TAttribute<EVisibility>::CreateLambda([this](){
-        return Game() && Game()->InShop() && Game()->Servicing->CanOrder(true) ?
-            EVisibility::Visible : EVisibility::Collapsed;
-    }));
-    auto Next=Button(TAttribute<FText>::CreateLambda([this](){
-        return Game() && Game()->InShop() && (Game()->Servicing->CanOrder(false) || Game()->Servicing->CanOrder(true)) ?
-            INVTEXT("Save parts and fly") : INVTEXT("Next duel");
-    }),FOnClicked::CreateLambda([this](){ EndShop(false); return FReply::Handled(); }));
-    Next->SetEnabled(TAttribute<bool>::CreateLambda([this](){
-        return Game() && Game()->InShop() && !Game()->Servicing->InProgress();
-    }));
-    return SNew(SOverlay).Visibility_Lambda([this](){
-        return Game() && Game()->InShop() ? EVisibility::SelfHitTestInvisible : EVisibility::Collapsed;
-    })
-    + SOverlay::Slot().VAlign(VAlign_Top).HAlign(HAlign_Center).Padding(0,16)
-    [SNew(SBox).WidthOverride(1024)[SNew(SBorder).BorderImage(White).BorderBackgroundColor(Back).Padding(FMargin(19,12))
-        [SNew(SVerticalBox)
-        + SVerticalBox::Slot().AutoHeight()
-        [ShopLabel(TAttribute<FText>::CreateLambda([this](){
-            if (!Game() || !Game()->InShop()) return FText::GetEmpty();
-            const auto& W=Game()->Servicing.GetValue();
-            return FText::FromString(FString::Printf(TEXT("%s  /  MACHINE SHOP   ·   DUEL %02d   ·   PARTS %d/1   ·   FIGHTERS %d/%d   ·   TURRETS %d/%d"),
-                *FString(W.Carrier()).ToUpper(),W.Supply.Duel,int32(W.HasParts()),W.Count(),W.Slots.Num(),
-                FAquilaTurret::MountCount-W.EmptyMounts.Num(),FAquilaTurret::MountCount));
-        }),14,AquaShop)]
-        + SVerticalBox::Slot().AutoHeight().Padding(0,5,0,7)
-        [ShopLabel(TAttribute<FText>::CreateLambda([this](){
-            const auto* G=Game();
-            if (!G || !G->InShop()) return FText::GetEmpty();
-            if (!G->WingError.IsEmpty()) return FText::FromString(G->WingError);
-            if (G->bPaused) return INVTEXT("Paused   /   P to resume");
-            const auto& W=G->Servicing.GetValue();
-            const FText Destination=ShopDestination();
-            if (!Destination.IsEmpty() && !W.InProgress()) return Destination;
-            if (W.MountJob!=INDEX_NONE)
-            {
-                const TCHAR* Stage=W.Work<10. ? TEXT("Packing order") : W.Work<18. ? TEXT("Moving to dispatch") :
-                    W.InProgress() ? TEXT("Deck handoff") : TEXT("Turret delivered");
-                return FText::FromString(FString::Printf(TEXT("%s    /    Turret slot %02d    ·    %d%%"),
-                    Stage,W.MountJob+1,int32(100.*W.Work/W.DeliverySeconds)));
-            }
-            if (!W.HasOrder())
-            {
-                if (!W.EmptyMounts.IsEmpty())
-                {
-                    const FString Slots=W.Vacancy()!=INDEX_NONE ?
-                        FString::Printf(TEXT("Berth %02d or turret slot %02d"),W.Vacancy()+1,W.EmptyMounts[0]+1) :
-                        FString::Printf(TEXT("Turret slot %02d"),W.EmptyMounts[0]+1);
-                    return FText::FromString(W.HasParts() ? Slots+TEXT("    /    One set buys one job") :
-                        TEXT("No parts left    /    Turret slot ")+FString::Printf(TEXT("%02d empty"),W.EmptyMounts[0]+1));
-                }
-                if (W.Vacancy()==INDEX_NONE) return INVTEXT("No empty berths");
-                if (!W.HasParts()) return INVTEXT("No parts left   /   Continue with the surviving wing");
-                return FText::FromString(FString::Printf(TEXT("Berth %02d empty    ·    One set of parts builds one fighter"),W.Vacancy()+1));
-            }
-            const TCHAR* Phase=W.Work<4. ? TEXT("Positioning fuselage") : W.Work<9. ? TEXT("Joining wings") :
-                W.Work<12. ? TEXT("Checking assembly") : W.Work<13. ? TEXT("Opening hangar") :
-                W.Work<25. ? TEXT("Transferring to hangar") : W.InProgress() ? TEXT("Securing cart") : TEXT("Fighter delivered");
-            return FText::FromString(FString::Printf(TEXT("%s    /    Berth %02d    ·    %d%%"),Phase,W.Job+1,
-                int32(100.*W.Work/W.DeliverySeconds)));
-        }),20)]
-        + SVerticalBox::Slot().AutoHeight()[SNew(SBox).HeightOverride(5)[SNew(SProgressBar)
-            .FillColorAndOpacity(GoldShop).Percent_Lambda([this]()->TOptional<float>{
-                return Game() && Game()->InShop() ? float(Game()->Servicing->Work/FAquilaDuelWing::DeliverySeconds) : 0.f;
-            })]]]]]
-    + SOverlay::Slot().VAlign(VAlign_Bottom).HAlign(HAlign_Center).Padding(0,20)
-    [SNew(SBorder).BorderImage(White).BorderBackgroundColor(Back).Padding(10)
-        [SNew(SVerticalBox)
-        + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[SNew(SHorizontalBox)
-            .Visibility_Lambda([this](){return ShopVisitor ? EVisibility::Collapsed : EVisibility::Visible;})
-            + SHorizontalBox::Slot().AutoWidth().Padding(3,0)[Button(INVTEXT("Crew route"),
-                FOnClicked::CreateLambda([this](){WalkShop(true);return FReply::Handled();}))]
-            + SHorizontalBox::Slot().AutoWidth().Padding(3,0)[Button(INVTEXT("Walk gallery"),
-                FOnClicked::CreateLambda([this](){WalkShop();return FReply::Handled();}))]
-            + SHorizontalBox::Slot().AutoWidth().Padding(3,0)[Button(TAttribute<FText>::CreateLambda([this](){
-                return bDeckView ? INVTEXT("Follow cart") : INVTEXT("Hangar view");
-            }),FOnClicked::CreateLambda([this](){bDeckView=!bDeckView;return FReply::Handled();}))]
-            + SHorizontalBox::Slot().AutoWidth().Padding(3,0)[Button(INVTEXT("Save and exit"),
-                FOnClicked::CreateLambda([this](){EndShop(true);return FReply::Handled();}))]]
-        + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0,6,0,0)[SNew(SHorizontalBox)
-            .Visibility_Lambda([this](){return ShopVisitor ? EVisibility::Collapsed : EVisibility::Visible;})
-            + SHorizontalBox::Slot().AutoWidth().Padding(3,0)[Order]
-            + SHorizontalBox::Slot().AutoWidth().Padding(3,0)[Turret]
-            + SHorizontalBox::Slot().AutoWidth().Padding(3,0)[Next]]
-        + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(6,6,6,0)
-        [ShopLabel(TAttribute<FText>::CreateLambda([this](){
-            if (!Game() || !Game()->InShop()) return FText::GetEmpty();
-            const auto& W=*Game()->Servicing;
-            FString Options;
-            if (W.CanOrder(false)) Options+=TEXT("B   Fighter     ·     ");
-            if (W.CanOrder(true)) Options+=TEXT("T   Turret     ·     ");
-            if (!ShopVisitor) return FText::FromString(Options+TEXT("J   Crew route     ·     V   Gallery     ·     P   Pause     ·     Autosave"));
-            if (ShopVisitor->LookingAtPilot()) return INVTEXT("Pilot     ·     Release Z to return");
-            if (Workshop && Workshop->PilotInReach(ShopVisitor->GetActorLocation()))
-            {
-                if (ShopLeg==EShopLeg::Gallery) return INVTEXT("Hold Z   Pilot     ·     WASD   Walk     ·     Tab   Leave gallery");
-                if (ShopLeg==EShopLeg::Delivery) return INVTEXT("Hold Z   Pilot     ·     R   Walk back     ·     Tab   Shop controls");
-            }
-            if (ShopLeg!=EShopLeg::Gallery) return FText::FromString(ShopWalkHint());
-            return bFollowCart ? INVTEXT("Following delivery     ·     Mouse   Look     ·     WASD   Take over     ·     Tab   Leave gallery") :
-                FText::FromString(Options+TEXT("WASD   Walk     ·     Mouse   Look     ·     F   Follow     ·     Tab   Leave gallery"));
-        }),13,AquaShop)]]];
 }

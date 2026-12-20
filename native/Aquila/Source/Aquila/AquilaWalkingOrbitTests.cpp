@@ -1,12 +1,9 @@
 #if WITH_DEV_AUTOMATION_TESTS && PLATFORM_WINDOWS
 #include "AquilaBoarding.h"
 #include "AquilaBoardingBay.h"
-#include "Animation/AnimSequence.h"
-#include "Animation/AnimSingleNodeInstance.h"
 #include "Camera/PlayerCameraManager.h"
-#include "Components/SkeletalMeshComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/GameViewportClient.h"
-#include "Engine/SkeletalMesh.h"
 #include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
@@ -24,10 +21,11 @@ class FWalkingOrbitPlaytest : public IAutomationLatentCommand
     FKey Held;
     uint64 AfterFrame=0;
     double Deadline=0.;
-    bool Requested=false,Second=false,SawStride=false;
+    bool Requested=false,Second=false,SawWheelTurn=false;
     int32 Waypoint=0,Samples=0;
     double LowestClearance=1000.,WorstHeading=0.;
     FRotator Chosen;
+    FQuat PreviousWheel=FQuat::Identity;
     TArray<FVector2D> Route;
 
     static void Key(APlayerController& PC,FKey Button,bool Down)
@@ -117,7 +115,7 @@ class FWalkingOrbitPlaytest : public IAutomationLatentCommand
         Tap(PC,EKeys::P);
         const auto First=View(PC);
         Test.TestTrue(TEXT("P returns to a clear first-person eye on the same spot"),
-            Walk.SurveyView==EView::Personal && !Walk.GetMesh()->IsVisible() && First.Location.Equals(Walk.GetPawnViewLocation(),2.));
+            Walk.SurveyView==EView::Personal && Walk.SurveyRobotReady(false) && First.Location.Equals(Walk.GetPawnViewLocation(),2.));
         Tap(PC,EKeys::F);
         Tap(PC,EKeys::P);
         Test.TestTrue(TEXT("The walking toggle leaves a seated passenger in the cabin"),Walk.IsAboardShuttle() && Walk.SurveyView==EView::Personal);
@@ -174,17 +172,17 @@ public:
             }
             if (!Walk->GetCharacterMovement()->IsMovingOnGround()) return false;
             const auto Initial=View(*PC);
-            if (!Test.TestTrue(TEXT("The real boarding pawn starts standing on Peregrine's ramp in third person"),
-                Walk->SurveyView==EView::Walking && !Walk->IsAboardShuttle() && Walk->WalkIdle && Walk->WalkStride
-                && Walk->GetMesh()->GetSkeletalMeshAsset() && Walk->GetMesh()->IsVisible()
+            if (!Test.TestTrue(TEXT("The survey robot starts on Peregrine's ramp in third person"),
+                Walk->SurveyView==EView::Walking && !Walk->IsAboardShuttle() && Walk->SurveyRobotReady()
                 && FVector::Dist(Walk->GetActorLocation(),Bay.RampStart().GetLocation())<70.)) return true;
             Test.AddInfo(FString::Printf(TEXT("Walking start | %s | eye %.2f m | body %s"),Walk->IsDeltaTree()?TEXT("Delta Tree"):TEXT("Glacier Tongue"),
-                FVector::Dist(Initial.Location,Focus(*Walk))/100.,*GetNameSafe(Walk->GetMesh()->GetSkeletalMeshAsset())));
+                FVector::Dist(Initial.Location,Focus(*Walk))/100.,TEXT("SurveyRobot")));
             const double Door=Bay.HangarDoorY(),Stand=Door-137.;
             const double Lock=Walk->IsDeltaTree()?-42.:0.;
             Route={{0,Stand+50.},{38.,Stand+50.},{38.,Door-186.},{0,Door-186.},{0,Lock},{0,Walk->IsDeltaTree()?-72.:-18.},
                    {0,Door-186.},{38.,Door-186.},{38.,Stand+50.}};
-            Waypoint=Samples=0; SawStride=false; WorstHeading=0.; LowestClearance=1000.;
+            PreviousWheel=Walk->RobotParts[1]->GetRelativeTransform().GetRotation();
+            Waypoint=Samples=0; SawWheelTurn=false; WorstHeading=0.; LowestClearance=1000.;
             Capture(*Walk,TEXT("walking-ramp"));
             Step=EStep::Controls; break;
         }
@@ -197,8 +195,12 @@ public:
             if (!Clear(*PC,*Walk)) { Test.AddError(TEXT("Walking camera or lens entered scenery or lost its pivot")); return true; }
             ++Samples;
             WorstHeading=FMath::Max(WorstHeading,FMath::Abs(FMath::FindDeltaAngleDegrees(Chosen.Yaw,Current.Rotation.Yaw)));
-            auto* Animation=Walk->GetMesh()->GetSingleNodeInstance();
-            SawStride |= Animation && Animation->GetCurrentAsset()==Walk->WalkStride && Walk->GetVelocity().Size2D()>100.;
+            if (!SawWheelTurn && Walk->SurveyRobotReady())
+            {
+                const FQuat Wheel=Walk->RobotParts[1]->GetRelativeTransform().GetRotation();
+                SawWheelTurn=Walk->GetVelocity().Size2D()>100. && !Wheel.Equals(PreviousWheel,.001);
+                PreviousWheel=Wheel;
+            }
             const FVector Position=Walk->GetActorLocation()/100.;
             const FVector2D To=Route[Waypoint]-FVector2D(Position.X,Position.Y);
             if (To.Size()>1.1)
@@ -241,12 +243,12 @@ public:
             break;
         }
         case EStep::Finish:
-            Test.TestTrue(TEXT("The walking body animates and the world heading holds through turns, stops and doorways"),
-                SawStride && Samples>40 && WorstHeading<.02);
+            Test.TestTrue(TEXT("The survey robot rolls and the world heading holds through turns, stops and doorways"),
+                SawWheelTurn && Samples>40 && WorstHeading<.02);
             Test.TestTrue(TEXT("Returning to the open deck restores the player's clear 10 m zoom"),
                 FMath::IsNearlyEqual(FVector::Dist(Focus(*Walk),View(*PC).Location),1000.,1.));
             Test.AddInfo(FString::Printf(TEXT("Walking route | %s | %d poses | minimum range %.3f m | worst heading drift %.5f deg | walk animation %d"),
-                Walk->IsDeltaTree()?TEXT("Delta Tree"):TEXT("Glacier Tongue"),Samples,LowestClearance/100.,WorstHeading,int32(SawStride)));
+                Walk->IsDeltaTree()?TEXT("Delta Tree"):TEXT("Glacier Tongue"),Samples,LowestClearance/100.,WorstHeading,int32(SawWheelTurn)));
             if (Second) return true;
             Second=true; Tap(*PC,EKeys::N); Step=EStep::Start;
             AfterFrame=GFrameCounter+5;

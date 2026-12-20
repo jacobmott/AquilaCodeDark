@@ -8,6 +8,8 @@ struct FAquilaAtlasWorld
     int32 Galaxy = 0, System = 0, Planet = 0, Danger = 1, Tech = 0;
     int32 Traits[6] = {}; // speed, radius, density, kinetic, explosive, shield
     FString Name, Resource, Weapon, Hull, Terrain;
+    // Salt Reach is the prototype colony on each ocean world.
+    bool HasColony() const { return (System+Planet)%6==1; }
     int32 OrePerTrip=3;
     float MiningSpeed=380.f;
     FLinearColor Surface=FLinearColor::White;

@@ -398,6 +398,7 @@ void AAquilaFlightPawn::ResetSessionView()
 {
     StopMovieNight();
     bHistoryOpen=false;
+    StowConsole();
     ClearCarrierLens();
     bHideCarrierHud=false;
     bCarrierDetails=false;
@@ -435,6 +436,8 @@ void AAquilaFlightPawn::ResetSessionView()
         Planet->SetVisibility(bMatch);
         Planet->SetCollisionEnabled(bMatch ? ECollisionEnabled::QueryOnly : ECollisionEnabled::NoCollision);
     }
+    // Dispatch takes over the menu tick. Retire arena models and lights before it does.
+    if (ArenaPods && Game()->Session()==EAquilaSession::Menu) RenderCampaign(0.f);
     UpdateCursor();
     if (FSlateApplication::IsInitialized()) FSlateApplication::Get().SetUserFocusToGameViewport(0);
 }
@@ -583,6 +586,10 @@ void AAquilaFlightPawn::RenderCampaign(float Seconds)
 void AAquilaFlightPawn::Tick(float Seconds)
 {
     Super::Tick(Seconds);
+    if (ConsoleView && ConsoleMode()!=ConsoleView) StowConsole();
+    const bool WasDispatching=OnDispatchDeck();
+    DispatchDeck(Seconds);
+    if (WasDispatching || OnDispatchDeck()) return;
     if (bCharting)
     {
         Atlas->Advance(Seconds);
@@ -615,16 +622,18 @@ void AAquilaFlightPawn::Tick(float Seconds)
     if (Game() && Game()->InShop())
     {
         ShowShop(Seconds);
+        if (Game()->InShop()) DrawConsole(Seconds);
         return;
     }
     if (Workshop || ShopVisitor) CloseShopView();
     if (Game() && Game()->Servicing)
     {
         if (auto* ControllerPC=Cast<APlayerController>(GetController()))
-            if (ControllerPC->WasInputKeyJustPressed(EKeys::Escape)) Game()->Command(8);
+            if (ControllerPC->WasInputKeyJustPressed(EKeys::Escape) && !CloseReading()) Game()->Command(8);
         ObserverOrigin=FVector(0,0,2500000);
         RenderCampaign(0.f);
         ShowServiceDeck();
+        DrawConsole(Seconds);
         return;
     }
     if (ServiceDeck && ServiceDeck->IsVisible())
@@ -644,12 +653,8 @@ void AAquilaFlightPawn::Tick(float Seconds)
     auto* G = Game();
     auto* PC = Cast<APlayerController>(GetController());
     if (!G || !PC) return;
-    if (bHistoryOpen && PC->WasInputKeyJustPressed(EKeys::Escape))
-    {
-        bHistoryOpen=false;
-        return;
-    }
-    if (((G->Arena && !G->ArenaDraft) || CarrierCamerasAvailable()) && PC->WasInputKeyJustPressed(EKeys::M))
+    if (PC->WasInputKeyJustPressed(EKeys::Escape) && CloseReading()) return;
+    if (((G->Arena && !G->ArenaDraft) || (!bIntercomOpen && CarrierCamerasAvailable())) && PC->WasInputKeyJustPressed(EKeys::M))
         ToggleMovieNight();
     if (bMovieNight)
         for (const FKey& Key : {EKeys::One,EKeys::Two,EKeys::Three,EKeys::Home,EKeys::C,EKeys::P,EKeys::O,
@@ -668,6 +673,7 @@ void AAquilaFlightPawn::Tick(float Seconds)
         }
         FrameArena();
         RenderCampaign(Seconds);
+        DrawConsole(Seconds);
         return;
     }
     if (bStartTurretTrial)
@@ -759,6 +765,7 @@ void AAquilaFlightPawn::Tick(float Seconds)
     else TouchWalk = FVector2D::ZeroVector;
     UpdateCamera();
     RenderCampaign(Seconds);
+    DrawConsole(Seconds);
     FString Capture;
     if (!bCaptured && AliveTime > 12 && FParse::Value(FCommandLine::Get(), TEXT("AquilaCapture="), Capture))
     {
@@ -911,7 +918,7 @@ void AAquilaFlightPawn::BuildOverlay()
     // Only the panel collapses. Open space still receives orbit and bridge look across the viewport.
     Overlay = SNew(SOverlay).Visibility_Lambda([this]() { return bCharting || DuelVisitor || InWalkingRoom() ? EVisibility::Collapsed : EVisibility::SelfHitTestInvisible; })
         + SOverlay::Slot()[SAssignNew(MouseLook, SAquilaMouseLook)
-            .Visibility_Lambda([this]() { return Game() && Game()->Session() != EAquilaSession::Menu && !Game()->Arena && !Game()->InShop() ? EVisibility::Visible : EVisibility::Collapsed; })
+            .Visibility_Lambda([this]() { return Game() && Game()->Session() != EAquilaSession::Menu && !Game()->Arena && !ShopVisitor ? EVisibility::Visible : EVisibility::Collapsed; })
             .OnDrag_UObject(this, &AAquilaFlightPawn::DragDesktopCamera)
             .OnPick_UObject(this, &AAquilaFlightPawn::PickShip).OnZoom_UObject(this, &AAquilaFlightPawn::ZoomObserver)]
         + SOverlay::Slot()[SNew(SScaleBox)
@@ -919,16 +926,11 @@ void AAquilaFlightPawn::BuildOverlay()
             .Stretch(EStretch::ScaleToFit).HAlign(HAlign_Fill).VAlign(VAlign_Fill)
             [SNew(SBox).WidthOverride(1600).HeightOverride(900).Visibility(EVisibility::SelfHitTestInvisible)
                 .HAlign(HAlign_Center).VAlign(VAlign_Center)[SNew(SBox).WidthOverride(1080)[Panel]]]]
-        + SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Center).Padding(64,0,0,0)[BuildModeMenu()]
-        + SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)[BuildShipHistory()]
-        + SOverlay::Slot()[BuildCarrierMarker()]
-        + SOverlay::Slot().HAlign(HAlign_Fill).VAlign(VAlign_Top).Padding(12,10,426,0)[BuildCarrierCameras()]
-        + SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(12)[BuildCarrierStatus()]
-        + SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(12)[BuildDuelPanel()]
-        + SOverlay::Slot()[BuildArenaPanel()]
-        + SOverlay::Slot()[BuildWingService()]
-        + SOverlay::Slot()[BuildShopPanel()]
-        + SOverlay::Slot()[BuildFittingView()];
+        + SOverlay::Slot()[SNew(SAquilaMouseLook)
+            .Visibility_Lambda([this]() { return Game() && Game()->Arena ? EVisibility::Visible : EVisibility::Collapsed; })
+            .OnDrag_UObject(this,&AAquilaFlightPawn::DragArenaCamera)
+            .OnPick_UObject(this,&AAquilaFlightPawn::PickFighterControl)
+            .OnZoom_UObject(this,&AAquilaFlightPawn::ZoomArenaCamera)];
     GEngine->GameViewport->AddViewportWidgetContent(Overlay.ToSharedRef(), 10);
 }
 
@@ -1084,6 +1086,8 @@ void AAquilaFlightPawn::EndPlay(const EEndPlayReason::Type Reason)
     if (IsValid(MemoryRoom)) MemoryRoom->Destroy();
     if (IsValid(ReplayRoom)) ReplayRoom->Destroy();
     if (IsValid(Atlas)) Atlas->Destroy();
+    if (IsValid(Lobby)) Lobby->Destroy();
+    if (IsValid(ConsoleDeck)) ConsoleDeck->Destroy();
     if (IsValid(TreasureRoom)) TreasureRoom->Destroy();
     if (IsValid(ShopVisitor)) ShopVisitor->Destroy();
     if (IsValid(Workshop)) Workshop->Destroy();

@@ -10,6 +10,7 @@
 void AAquilaFlightPawn::CalcCamera(float DeltaTime,FMinimalViewInfo& View)
 {
     Super::CalcCamera(DeltaTime,View);
+    if (OnDispatchDeck()) { Lobby->CameraView(View); return; }
     if (bCharting) { Atlas->CameraView(View); return; }
     View.PerspectiveNearClipPlane=CarrierNear>0.f ? CarrierNear : ArenaNear;
 }
@@ -179,6 +180,18 @@ void AAquilaFlightPawn::FrameArena()
 #endif
     ArenaNear=-1.f;
     ArenaMarker=FVector::ZeroVector;
+    if (Game()->ArenaDraft)
+    {
+        // An empty sector behind the two physical fitting cradles. The fight
+        // waits at its actual location, including the previous spectator lens.
+        ObserverOrigin=(Delta.Position+Glacier.Position)*.5;
+        Camera->SetFieldOfView(65.f);
+        // Face the same key light used by the observer. Looking straight
+        // up silhouettes the pilot and makes every engraving unreadable.
+        const FRotator Bench(-32.,-52.,0.);
+        Camera->SetRelativeLocationAndRotation(Bench.Vector()*42000.,Bench);
+        return;
+    }
     if (ArenaView!=INDEX_NONE && Game()->bArenaReady)
     {
         const auto& F=Arena.Pilot(ArenaView);
@@ -203,9 +216,9 @@ void AAquilaFlightPawn::FrameArena()
         float Fov=65.f;
         if (ArenaLens==EAquilaArenaLens::Pilot)
         {
-            LocalEye=AquilaCrewArt::Helmet(ArenaView!=0);
+            LocalEye=AquilaCrewArt::Optic(ArenaView!=0);
             Facing=ArenaLook.Quaternion();
-            // Clear only the local helmet. Keep the pilot, arms, console and canopy in the scene.
+            // Clear the optic housing while keeping the arms, console and canopy in view.
             ArenaNear=float(.208*Unit);
             Fov=106.f;
         }
@@ -279,7 +292,7 @@ void AAquilaFlightPawn::FrameArena()
     const FVector Span=View.UnrotateVector((Delta.Position-ObserverOrigin)*ExteriorScale).GetAbs();
     const double HalfWidth=FMath::Tan(FMath::DegreesToRadians(Camera->FieldOfView*.5));
     const double Radius=Scale*25.;
-    const double Fit=FMath::Max((Span.Y+Radius)/.84,(Span.Z+Radius)*Aspect/.68)/HalfWidth;
+    const double Fit=FMath::Max((Span.Y+Radius)/(bHideArenaHud ? .84 : .734),(Span.Z+Radius)*Aspect/.68)/HalfWidth;
     const double Distance=Span.X+FMath::Sqrt(FMath::Square(Fit)+FMath::Square(Scale*165.));
     Camera->SetRelativeLocationAndRotation(-View.Vector()*Distance,View);
 }
