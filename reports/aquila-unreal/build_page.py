@@ -587,6 +587,32 @@ def compare_extraction(out):
     return page.entry(70, "Iovos 2 · Before and after chart polish", intro, when="2026-12-18 UTC")
 
 
+def extraction_checkpoint():
+    intro = decide.recap(
+        "Saved the game through the walker battles and the plan for other civilizations. "
+        "Only source, test records and documentation went to Git.",
+        [("Play", "Start Aquila – Extraction to use the latest Windows build."),
+         ("Source", "The remote branch has the game changes from rounds 65 through 89."),
+         ("Notes", "Saved 19 lessons, design decisions, open ideas and test results."),
+         ("Protection", "Left 159 earlier changes untouched. Both journals and original wins remain intact."),
+         ("Next", "No new work started.")],
+        dict(did="Saved a checkpoint for extraction, home bases, the AI core and ground combat.",
+             why="You can return to this point before the next changes.",
+             working="The latest build passed eight automated Windows runs.",
+             not_working="Manual controls, long sessions and Android remain untested.",
+             next="Wait for your next direction."))
+    intro += decide.info_thread(
+        "aquila-unreal-r90-save", "Verified the game source on the remote branch.",
+        body_html=("<p>Source revision <code>852e939716</code> on <code>origin/main</code>.</p>"
+                   "<p>All 73 Python tests and three report test suites passed.</p>"
+                   "<p>Milky Way remains a working name. No second civilization chosen.</p>"
+                   "<p>The ship guide still links to a missing local download.</p>"),
+        short="Checkpoint")
+    intro += decide.whats_next("aquila-unreal-r90-next",
+                               "Paused until you choose the next task.", short="Ready to resume")
+    return page.entry(90, "Extraction checkpoint", intro, when="2026-12-20 UTC")
+
+
 def civilization_direction():
     intro = decide.recap(
         "You’re the AI core. The machines we’ve built belong to your home civilization. "
@@ -4684,6 +4710,7 @@ def main(out):
     entry = squad_review(out) + entry
     entry = walker_review(out) + entry
     entry = civilization_direction() + entry
+    entry = extraction_checkpoint() + entry
     doc = page.document("Aquila Unreal version", "<main>" + entry + "</main>", "aquila-unreal", folder=HERE)
     decide.require_ok(doc, root=out)
     decide.save_questions(doc, folder=HERE)

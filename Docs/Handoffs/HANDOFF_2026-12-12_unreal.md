@@ -1,12 +1,26 @@
 # Aquila native Unreal · Session wrap
 
-## Round 64 · December 18, 2026
+## Round 90 · Verified extraction checkpoint · December 19, 2026
 
-Jake asked to wrap, save lessons and commit and push this session through Star Atlas. Paused. No open question. [Local report](http://127.0.0.1:8984/) · [Atlas tour](http://127.0.0.1:8984/media/r63-atlas.mp4) · [Controls](../../native/Aquila/README.md#star-atlas-on-windows).
+[Round 89](../History/aquila-unreal/20261220T033833Z.md) · [Checksum](../History/aquila-unreal/20261220T033833Z.json) · [Civilizations](../Plans/PVE_EXTRACTION.md#civilizations-across-galaxies) · [Extraction](../Plans/PVE_EXTRACTION.md).
 
-Feature commit <code>70e88250eaf9f14c10cf6f4d75c4c8caf0169273</code> reached <code>origin/main</code>. Verified the full remote branch ID with <code>git ls-remote</code>. It covers 107 paths including gameplay, tests, 21 evidence files, documentation, lessons and report through round 63. This follow-up commit holds the current handoff, index row, [exact previous checkpoint](../History/aquila-unreal/20261218T065342Z.md), [checksum](../History/aquila-unreal/20261218T065342Z.json) and round 64 report. Check the commit containing this handoff for the wrap revision.
+Jake requested a wrap, commit and push after round 89. Verified source <code>852e9397164ee4c63ac99df3995034e586267eb2</code> on <code>origin/main</code>. This handoff and round 90 report form the follow-up commit. No further publication authority. Rounds 65–89 cover extraction and waves, orbital cities, base modules, physical controls, service bays, the AI core and ground combat. The player’s home civilization is predominantly AI. Milky Way remains provisional. Human exoskeletons and living ships elsewhere are possibilities.
 
-All 159 earlier changes remain outside our commits. The shared lessons file retains both earlier additions and the new four lessons. Only the new entries belong to this session. A concurrent dictionary instruction change reached the remote separately before our push. Private Git index, explicit paths, staged whitespace check and repository text guard. No deployment, media transfer, new paid work or external generation. This request grants no future publication authority.
+Private index, 159 earlier changes preserved. Only this session’s 19 lessons entered the shared lessons file in Git. The local list is <code>.runtime/wrap90/prior-changes.txt</code>. Keep their worktree edits. Nothing was staged at the start.
+
+All 73 Python tests and three report suites passed during wrap. No new game run. Source matches the 272 tested build inputs after normalizing line endings. Three files in Git use LF where the Windows build used CRLF. Use the original local build copy for those byte hashes. All 116,910 recording inventory entries classified. No missing recordings.
+
+## Playable build · Round 88
+
+[Checks](../Testing/native-walkers.json) · [Controls](../../native/Aquila/README.md#salt-reach-on-windows). Windows Start **Aquila – Extraction** uses <code>.runtime/arena67/buildAY/Windows/Aquila.exe</code>. Previous shortcut under <code>.runtime/arena67/round87-original.lnk</code>.
+
+Press G above an ocean world. One fighter pack sends two rifle robots, two walkers and two gun drones. Follow the 8 m or 6.2 m walker with 7 or 8. Z siege, C assault, V flight, T auto. Each biped carries a scout. R recon, B recall, K one-way strike. WVE4 records up to 128 orders. Older trips keep their squads. Fixed roster, one shared site.
+
+[Walkers](http://127.0.0.1:8984/media/r88-walkers.mp4) · [Station](http://127.0.0.1:8984/media/r88-station.mp4) · [Full trip](http://127.0.0.1:8984/media/r88-extraction.mp4). Silent automation, shortened extraction waits. Six survived with nine crates. Separate trip delivered eight. Two early test assumptions failed. Eight final Windows runs passed. Both journals and original victories unchanged. Verified 43 chapter jumps in Paseo.
+
+## Previous trips
+
+Jake wants a fresh [full playthrough](../Plans/PVE_EXTRACTION.md#repeat-the-playthrough) after every polish pass. Keep earlier comparisons. [Round 75](../Testing/native-orbital-scale.json) fixed shipyard scale and added a planetary horizon. [Round 73](../Testing/native-orbital-city.json) made the base interactive. [Round 72](../Testing/native-base-modules.json) added local production and faster freight. [Isolated save rules](../../knowledge/architecture.md#pve-extraction-on-windows). Older builds cannot use upgraded saves.
 
 ## Standing owner direction · December 17, 2026
 
@@ -16,9 +30,9 @@ Standing approval for opening Aquila when needed for local tests. Do not ask per
 
 Epic Games Launcher Unreal 5.9 only. Before each launch verify project, engine, build, both real journals and both original simulator wins. Use the guarded launcher and isolated saves. Never inject input. Refuse unsaved level changes explicitly. The live journal at revision 151681 links to 151680. The desktop journal is separate. Windows 172 ended in defeat with helm Hold. Keep the original victories intact.
 
-## Playable state and evidence
+## Earlier playable state and evidence
 
-Windows Start **Aquila – Star Atlas** points to the guarded launcher with <code>.runtime/arena63/buildC/Windows/Aquila.exe</code>. Use the latest shortcut for all rooms and modes. Older copies stay local. The simulator archive and cargo share an isolated personal profile. Leave the game closed until needed for an active request.
+Windows Start **Aquila – Star Atlas** points to the guarded launcher with <code>.runtime/arena63/buildC/Windows/Aquila.exe</code>. Use the Extraction shortcut for current play. Older copies stay local. The simulator archive and cargo share an isolated personal profile. Leave the game closed until needed for an active request.
 
 - [Rounds 43–47](../History/aquila-unreal/20261214T093409Z.md) and [48–50](../History/aquila-unreal/20261214T103108Z.md) cover the isolated fighter duel, loadouts, momentum, turret failures, shield impacts and hull damage.
 - [Rounds 51–53](../History/aquila-unreal/20261217T061828Z.md) cover fighter and carrier cameras. A projected marker alone missed a black view. Inspect the ship and firing line.
@@ -28,27 +42,29 @@ Windows Start **Aquila – Star Atlas** points to the guarded launcher with <cod
 
 Delivered crates and one-time claims survive quitting. Uncollected loot, local ore and refits last one session. Leaving orbit withdraws the fleet. Returning advances at most three minutes of missed salvage. Six specialties share existing hull models. Orbit combat runs separately and has no history recording. Guard against double claims across both dispatch routes.
 
-Before commit, 209 package inputs and 1,560 art inputs matched the build snapshot. Git flagged Windows line endings in eight new C++ files. Converted them to LF and verified every source against the tested copy allowing only those line endings. No game relaunch during wrap. All 47 script tests passed again. Manual controls, sustained performance and Android remain untested. Startup check still reports the unrelated missing concept generator download in the ship hull guide. Report remains local on port 8984. No game, build or recording job outstanding.
+Startup check still reports the unrelated missing concept generator download in the ship hull guide. Report local on port 8984. No game, build or recording job outstanding.
 
 ## Decisions and next choices
 
-Harvested through December 18. See [decisions](../DECISIONS.md), [lessons](../../LESSONS.md), [architecture](../../knowledge/architecture.md#star-atlas-and-contested-orbits), [supply plan](../Plans/TREASURE_ROOM.md) and [backlog](../BACKLOG.md). No global memory edits. Preserve seated pilots, open hangars and wall lettering. Separate AI core work deferred. D&B paused. Earlier fighter repair comparison, return camera and Glacier outline remain open only if Jake requests one. [Round 42](../History/aquila-unreal/20261214T074641Z.md) preserves the earlier boundary. Do not resume work from historical approvals.
+Harvested through December 19. See [decisions](../DECISIONS.md), [lessons](../../LESSONS.md), [architecture](../../knowledge/architecture.md#star-atlas-and-contested-orbits), [supply plan](../Plans/TREASURE_ROOM.md) and [backlog](../BACKLOG.md). No global memory edits. Preserve seated robot pilots, open hangars and wall lettering. Separate physical AI core room deferred. D&B paused. Earlier fighter repair comparison, return camera and Glacier outline remain open only if Jake requests one. [Round 42](../History/aquila-unreal/20261214T074641Z.md) preserves the earlier boundary. Do not resume work from historical approvals.
 
 Last actual [inbox receipt](../../reports/aquila-unreal/inbox/20261213T235857Z.json). Later directions came through chat. Read the newest actual receipt after “submitted”. Never create one.
 
 ## Restart prompt
 
 ```text
-Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Unreal round 64 wrapped and pushed.
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Unreal round 90. Source 852e939716 verified on origin/main. Player is the AI core. Milky Way provisional. Last game build round 88.
 Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-12-12_unreal.md in full.
 Report http://127.0.0.1:8984/?agentreport=1&paseoAgent=2765ab9c-492c-4afb-bd8e-a2b378ed7afd
 Last real inbox read reports/aquila-unreal/inbox/20261213T235857Z.json. No open question.
-Star Atlas passed automated Windows checks. Manual controls, performance and Android untested. Game closed.
+Windows Start Aquila – Extraction. Walker orders, scouts, older saves and full extraction checked. Game closed. No build or capture running.
+Manual controls, audio, long runs and Android untested. Startup check still flags a missing download in the ship guide.
 Epic Launcher 5.9 only. Check both journals and original wins before each launch. Never inject input.
 Preserve 159 earlier changes. Keep builds, assets and recordings local. No new publication authority.
-Jake chooses whether to stay paused or revisit one topic.
-1. Handling and camera checks.
+Jake wants a fresh full playthrough after every polish pass. Next choices remain open.
+1. Compare civilizations or assign squad roles before landing.
 2. Persistent wrecks and regional refits.
-3. Crew supply and repair jobs.
+3. A robot delivers ammunition from mill to fighter.
+4. Replacement robot recipes and costs.
 Do not start any of this. Read, say where things stand, then wait.
 ```
