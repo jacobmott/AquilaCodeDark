@@ -587,6 +587,88 @@ def compare_extraction(out):
     return page.entry(70, "Iovos 2 · Before and after chart polish", intro, when="2026-12-18 UTC")
 
 
+def civilization_checkpoint():
+    intro = decide.recap(
+        "Saved the three civilization ideas and where we left off. You still play the ship’s AI core.",
+        [("Digital", "The Milky Way has AI and people who digitized their minds."),
+         ("Biological", "Living brains do the work of computers."),
+         ("Cybernetic", "Nerves and processors share the work of thinking."),
+         ("Open ideas", "Psychic abilities and rescuing a navigator remain proposals."),
+         ("Game", "The latest playable version still includes the flying walkers and scouts.")],
+        dict(did="Updated the design notes and restart instructions.",
+             why="The next session can distinguish your decisions from possible encounters.",
+             working="The previous Windows build passed eight automated runs.",
+             not_working="The game has no new playable civilization yet.",
+             next="Wait for your next direction."))
+    intro += decide.info_thread(
+        "aquila-unreal-r93-wrap", "Saved the civilization notes with the previous three checkpoints.",
+        body_html=("<p>The report keeps earlier rounds in its history. No new game run.</p>"
+                   "<p>The ship guide still links to a missing local download.</p>"), short="Session wrap")
+    intro += decide.whats_next("aquila-unreal-r93-next",
+                               "First contact remains open until you choose the next task.", short="Next session")
+    return page.entry(93, "Civilization checkpoint", intro, when="2026-12-20 UTC")
+
+
+def three_civilizations():
+    intro = decide.recap(
+        "A biological civilization could build a steel ship. Its navigator might calculate every jump in her head. "
+        "In a cybernetic civilization, part of her mind could live in the ship itself.",
+        [("Home", "In the Milky Way, digitized humans live alongside AI. Little biological life remains."),
+         ("Biology", "People with specialized brains could take on the work of computers."),
+         ("Links", "Cables could join people to the ship. Telepathy could let them share what they see."),
+         ("Influence", "Some minds might even take control of others."),
+         ("Cybernetics", "Nerves and processors could share a single memory.")],
+        dict(did="Saved three paths for intelligence in different galaxies.",
+             why="Who thinks aboard the ship changes what the crew needs to survive.",
+             working="You still play the AI core and control your robots.",
+             not_working="The other civilizations are design ideas. The game has no new faction yet.",
+             next="Explore what each fleet would save from a wreck."))
+    body = (
+        "<p>Imagine a scout finds the only safe passage home. Its ship is breaking apart.</p>"
+        "<table><thead><tr><th>Civilization</th><th>How the route could survive</th></tr></thead><tbody>"
+        "<tr><td>Digital</td><td>The core sends its map to another ship before power fails.</td></tr>"
+        "<tr><td>Biological</td><td>The navigator shares the memory of the passage with another mind.</td></tr>"
+        "<tr><td>Cybernetic</td><td>The pilot remembers the stars. An implant remembers the turns. Rescue both.</td></tr>"
+        "</tbody></table><p>These are possible rescue stories. The current game still uses the same extraction rules.</p>")
+    intro += decide.info_thread("aquila-unreal-r92-minds",
+                                "Where the memory lives could decide what you risk going back for.",
+                                body_html=body, short="The way home")
+    intro += decide.whats_next("aquila-unreal-r92-next",
+                               "The first encounter with another civilization remains open.", short="First contact")
+    return page.entry(92, "Three paths for intelligence", intro, when="2026-12-20 UTC")
+
+
+def resume_extraction():
+    intro = decide.recap(
+        "I’d compare two ships after the same hit. Robots could bolt on spare armor. "
+        "A living ship could regrow its hull by spending part of the harvest.",
+        [("Home", "You play the AI core of a ship run by robots."),
+         ("Travel", "Galaxies already offer different resources, weapons and hulls."),
+         ("Ground", "The walkers can switch jobs during a fight."),
+         ("Supply", "The shipyard can turn recovered equipment into supplies over time."),
+         ("Risk", "Cargo aboard your ship stays at risk until you get home.")],
+        dict(did="Checked the saved game work and the last design notes.",
+             why="The next choice is which part of the game to build out.",
+             working="The last Windows build passed eight automated runs.",
+             not_working="Living ships are still a proposal.",
+             next="Pick a direction below or describe another idea in chat."))
+    intro += decide.question(
+        "aquila-unreal-r91-direction", "Which part of Aquila should we work on next?",
+        [("civilizations", "Compare AI and living ships (my recommendation)"),
+         ("roles", "Assign walker roles before landing"),
+         ("wrecks", "Keep wrecks between visits"),
+         ("delivery", "Deliver ammunition to a fighter"),
+         ("robots", "Build replacement robots from recovered materials")],
+        short="Next task",
+        why="I’d try the same wave with both ships. Repair costs could change when you choose to leave.")
+    intro += decide.info_thread(
+        "aquila-unreal-r91-state", "The checkpoint is intact. No new gameplay changes.",
+        body_html="<p>Both commits are on the main branch. The game is closed.</p>", short="Saved work")
+    intro += decide.whats_next("aquila-unreal-r91-next",
+                               "Waiting for your choice before starting a new feature.", short="Next build")
+    return page.entry(91, "Back to Aquila", intro, when="2026-12-20 UTC")
+
+
 def extraction_checkpoint():
     intro = decide.recap(
         "Saved the game through the walker battles and the plan for other civilizations. "
@@ -4711,6 +4793,9 @@ def main(out):
     entry = walker_review(out) + entry
     entry = civilization_direction() + entry
     entry = extraction_checkpoint() + entry
+    entry = resume_extraction() + entry
+    entry = three_civilizations() + entry
+    entry = civilization_checkpoint() + entry
     doc = page.document("Aquila Unreal version", "<main>" + entry + "</main>", "aquila-unreal", folder=HERE)
     decide.require_ok(doc, root=out)
     decide.save_questions(doc, folder=HERE)

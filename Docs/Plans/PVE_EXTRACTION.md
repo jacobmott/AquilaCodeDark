@@ -4,11 +4,19 @@ December 18, 2026 · Unreal round 67 · [Windows controls](../../native/Aquila/R
 
 ## Civilizations across galaxies
 
-December 19, 2026 · Unreal round 89 · Jake’s direction in chat. The player is an AI core from a predominantly AI civilization. Its working home galaxy name is **Milky Way**. The automated shipyards, seated robot pilots, transforming walkers and their scouts express how this civilization works. The decision to remove human crews applies to our ships. It leaves room for human civilizations elsewhere.
+December 19, 2026 · Unreal round 92 · Jake’s direction in chat, expanding round 89. The player remains the ship’s AI core. Three galaxies illustrate different paths for intelligence. A dominant civilization can coexist with other inhabitants.
 
-A galaxy’s resources shape what its inhabitants can build, fly and fight with. Humans in powered exoskeletons are one possibility. A civilization with living ships and biological weapons is another. These ideas can overlap. Neither is a confirmed second civilization. The galaxy’s dominant civilization need not describe every inhabited planet.
+| Civilization | Where thought happens | What that means aboard ship |
+| --- | --- | --- |
+| Digital · Milky Way | Native AI and digitized humans share a largely synthetic civilization. Little biological life remains. | The core operates the ship through sensors, robot pilots, automated yards, walkers and scouts. The player’s personal origin stays open. |
+| Biological | Living brains do the computing. Digital computers are absent or rudimentary. | Some humans could be born with specialized abilities for navigation or coordination. Cables can link them to the ship. Telepathy could let people share senses. Mind control is a separate possibility. |
+| Cybernetic | Living minds and digital systems develop together. Both participate in thought. | A pilot could remember, perceive and act through a combination of nerves and processors. A powered suit alone tells us little about that relationship. |
 
-**Example for discussion.** Both fleets lose armor before the next wave. Our machines could fit a spare plate. A living ship might consume part of the harvest to regrow its shell. The same damage would change the choice between staying and extracting. The repair cost is an example, still open.
+Jake’s earlier proposal for living hulls and weapons remains open. A biological civilization can also build a metal ship. Local materials still shape construction, travel, weapons and repairs. The robot crew decision applies to our fleet. No new playable origins or galaxy names are assigned in the build.
+
+**One example for discussion.** A scout discovers a safe passage home just before the carrier is lost. Our core could transmit its map. A biological navigator might share the route directly with another mind. A cybernetic navigator might remember the stars while an implant remembers the exact path between them. A rescue crew would need both. These are story possibilities. Existing ship loss, cargo and replay rules stay unchanged.
+
+The earlier repair example also remains open. A living hull might consume some of the harvest to regrow armor before another wave. That cost could change when a crew decides to extract.
 
 **Variation.** Let local materials explain why a technology works. Vary what different settlements build from those materials. Keep discoveries recognizable on return. [The current atlas](../../native/Aquila/Source/Aquila/AquilaAtlasData.cpp) pairs a resource, hull and weapon across six specialties. It has no civilization assignments yet. No galaxy renamed or saves changed.
 

@@ -445,6 +445,37 @@
    "state": "open",
    "answer": null,
    "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r91-direction",
+   "short": "Next task",
+   "ask": "Which part of Aquila should we work on next?",
+   "why": "I’d try the same wave with both ships. Repair costs could change when you choose to leave.",
+   "options": [
+    {
+     "v": "civilizations",
+     "label": "Compare AI and living ships (my recommendation)"
+    },
+    {
+     "v": "roles",
+     "label": "Assign walker roles before landing"
+    },
+    {
+     "v": "wrecks",
+     "label": "Keep wrecks between visits"
+    },
+    {
+     "v": "delivery",
+     "label": "Deliver ammunition to a fighter"
+    },
+    {
+     "v": "robots",
+     "label": "Build replacement robots from recovered materials"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
   }
  ]
 }

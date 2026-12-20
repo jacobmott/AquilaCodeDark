@@ -1,14 +1,12 @@
 # Aquila native Unreal · Session wrap
 
-## Round 90 · Verified extraction checkpoint · December 19, 2026
+## Round 93 · Civilization checkpoint · December 19, 2026
 
-[Round 89](../History/aquila-unreal/20261220T033833Z.md) · [Checksum](../History/aquila-unreal/20261220T033833Z.json) · [Civilizations](../Plans/PVE_EXTRACTION.md#civilizations-across-galaxies) · [Extraction](../Plans/PVE_EXTRACTION.md).
+[Round 92](../History/aquila-unreal/20261220T040621Z.md) · [Checksum](../History/aquila-unreal/20261220T040621Z.json) · [Civilizations](../Plans/PVE_EXTRACTION.md#civilizations-across-galaxies) · [Extraction](../Plans/PVE_EXTRACTION.md).
 
-Jake requested a wrap, commit and push after round 89. Verified source <code>852e9397164ee4c63ac99df3995034e586267eb2</code> on <code>origin/main</code>. This handoff and round 90 report form the follow-up commit. No further publication authority. Rounds 65–89 cover extraction and waves, orbital cities, base modules, physical controls, service bays, the AI core and ground combat. The player’s home civilization is predominantly AI. Milky Way remains provisional. Human exoskeletons and living ships elsewhere are possibilities.
+Jake chose civilizations in chat after round 91. The Milky Way has AI and digitized people. Another galaxy relies on living brains with minimal digital computing. A third merges minds with machines. Intelligence can differ even when hulls look alike. Psychic abilities and rescuing a navigator remain proposals. The player remains the ship’s AI core. No new playable civilizations.
 
-Private index, 159 earlier changes preserved. Only this session’s 19 lessons entered the shared lessons file in Git. The local list is <code>.runtime/wrap90/prior-changes.txt</code>. Keep their worktree edits. Nothing was staged at the start.
-
-All 73 Python tests and three report suites passed during wrap. No new game run. Source matches the 272 tested build inputs after normalizing line endings. Three files in Git use LF where the Windows build used CRLF. Use the original local build copy for those byte hashes. All 116,910 recording inventory entries classified. No missing recordings.
+Jake requested this wrap, commit and push after round 92. This checkpoint covers the design decision, plan, architecture note, report builder, question history, HTML, handoffs and three archived checkpoints. Round 93 verified over HTTP and in Paseo. No game changes, new launch or recording. No further publication authority. Keep all 159 earlier changes separate. The previous handoff <code>3d4884ca0b</code> and game source <code>852e939716</code> reached <code>origin/main</code>.
 
 ## Playable build · Round 88
 
@@ -53,16 +51,16 @@ Last actual [inbox receipt](../../reports/aquila-unreal/inbox/20261213T235857Z.j
 ## Restart prompt
 
 ```text
-Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Unreal round 90. Source 852e939716 verified on origin/main. Player is the AI core. Milky Way provisional. Last game build round 88.
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Unreal round 93. Civilization checkpoint. Player is the AI core. Milky Way provisional. Last game build round 88.
 Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-12-12_unreal.md in full.
 Report http://127.0.0.1:8984/?agentreport=1&paseoAgent=2765ab9c-492c-4afb-bd8e-a2b378ed7afd
-Last real inbox read reports/aquila-unreal/inbox/20261213T235857Z.json. No open question.
+Last real inbox read reports/aquila-unreal/inbox/20261213T235857Z.json. Chat chose digital, biological and cybernetic civilizations. No live question.
 Windows Start Aquila – Extraction. Walker orders, scouts, older saves and full extraction checked. Game closed. No build or capture running.
 Manual controls, audio, long runs and Android untested. Startup check still flags a missing download in the ship guide.
 Epic Launcher 5.9 only. Check both journals and original wins before each launch. Never inject input.
 Preserve 159 earlier changes. Keep builds, assets and recordings local. No new publication authority.
 Jake wants a fresh full playthrough after every polish pass. Next choices remain open.
-1. Compare civilizations or assign squad roles before landing.
+1. First contact between civilizations or walker roles before landing.
 2. Persistent wrecks and regional refits.
 3. A robot delivers ammunition from mill to fighter.
 4. Replacement robot recipes and costs.

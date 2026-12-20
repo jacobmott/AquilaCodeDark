@@ -30,7 +30,7 @@ The [Treasure Room](../native/Aquila/Source/Aquila/AquilaTreasurePanels.cpp) use
 
 ### You are the ship’s AI core
 
-[Home civilization](../Docs/Plans/PVE_EXTRACTION.md#civilizations-across-galaxies), round 89. Keep the player’s AI identity separate from the inhabitants at a destination. The [atlas](../native/Aquila/Source/Aquila/AquilaAtlasData.cpp) currently derives a technology specialty from the galaxy and danger from the system. Neither identifies who lives there. Robot crews and mirrored forces at Salt Reach describe the current build. Other civilizations remain design work.
+[Civilizations](../Docs/Plans/PVE_EXTRACTION.md#civilizations-across-galaxies), round 92. Keep the player’s AI identity separate from the inhabitants at a destination. Digital, biological and cybernetic describe where intelligence resides. Hull material, armor and weapons alone cannot identify a civilization. The [atlas](../native/Aquila/Source/Aquila/AquilaAtlasData.cpp) currently derives a technology specialty from the galaxy and danger from the system. Neither identifies who lives there. Robot crews and mirrored forces at Salt Reach describe the current build. Other civilizations remain design work.
 
 December 19, 2026. Jake’s round 84 [player direction](../Docs/Plans/PVE_EXTRACTION.md#robot-crews) supersedes the human captain and [earlier staffing](game-direction.md). You are the mind of a living ship. Its hull, sensors, workshops and robots are ways you act and perceive. You decide where to go, what to construct and when to extract. Keep the choice to observe, delegate or take direct control. Other ships address you as a peer. Each has its own voice and experiences damage to its own hull.
 
