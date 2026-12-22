@@ -476,6 +476,29 @@
    "state": "open",
    "answer": null,
    "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r103-frames",
+   "short": "Raw frames",
+   "ask": "When may I permanently delete unused raw frames from verified Aquila recordings?",
+   "why": "I recommend ongoing cleanup because each playthrough leaves more frames. You cannot recover every original detail from compressed video.",
+   "options": [
+    {
+     "v": "ongoing",
+     "label": "Now and after future checks (my recommendation)"
+    },
+    {
+     "v": "once",
+     "label": "Once for existing recordings"
+    },
+    {
+     "v": "keep",
+     "label": "Keep everything"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
   }
  ]
 }

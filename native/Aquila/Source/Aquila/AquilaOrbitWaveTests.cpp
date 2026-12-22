@@ -56,6 +56,7 @@ bool FAquilaOrbitWaveTest::RunTest(const FString&)
         return Tag;
     };
     const auto Ocean=Coast(1);
+#include "AquilaContactTests.inl"
     B.BeginRaid(AquilaAtlas::Describe(0,Ocean.System,(Ocean.Planet+1)%AquilaAtlas::Planets),Stock);
     TestTrue(TEXT("Inland deployment refused without spending stores"),
         !B.World.HasColony() && !B.DeployGuards() && B.Fit.Gear[0]==1 && !B.Landing.Tick);
@@ -223,6 +224,194 @@ bool FAquilaOrbitWaveTest::RunTest(const FString&)
     }
 
 #include "AquilaWalkerTests.inl"
+    // One berth for both tools. Keep its occupant through replay even
+    // halfway through the fall, without issuing a new order or award.
+    StartCoast(1);
+    B.Opening.Roles[0]=EAquilaWalkerOrder::Siege;
+    B.Opening.Roles[1]=EAquilaWalkerOrder::Flight;
+    if (!TestTrue(TEXT("A forester needs the guard landing"),
+        !B.StartLogging() && B.DeployGuards() && B.ToolBerthOpen())) return false;
+    Copy=B;
+    Copy.Extract();
+    TestFalse(TEXT("No logging during a jump"),Copy.StartLogging());
+    while (B.Landing.Tick<300) B.Tick(1.f/30.f);
+    Copy=B;
+    Copy.Tick(1.f/30.f);
+    TestFalse(TEXT("No worker after descent"),Copy.StartLogging());
+    Copy=B;
+    TestTrue(TEXT("A drill fills the only berth"),Copy.StartDrill() && !Copy.StartLogging());
+    if (!TestTrue(TEXT("Logging locks the berth without another pack"),B.StartLogging() &&
+        !B.StartDrill() && !B.StartLogging() && !B.Fit.Gear[0])) return false;
+    Copy=B;
+    Copy.bDrilling=true;
+    TestFalse(TEXT("Cannot save two workers"),Save(Copy,Other));
+    Copy=B;
+    Copy.Landing.bSecondRun=true;
+    TestFalse(TEXT("Cannot save a second cut in the woods"),Save(Copy,Other));
+    B.Tick(10.f);
+    if (!TestTrue(TEXT("Saw and guard progress survive an interrupted cut"),
+        Save(B,Bytes) && RaidTag(Bytes)==0x41455657 && Restore(Copy,Bytes) && Copy.bLogging &&
+        !Copy.bDrilling && !Copy.DrilledIron() && !Copy.HarvestedTimber() && SameLanding(B.Landing,Copy.Landing) &&
+        Save(Copy,Other) && Bytes==Other)) return false;
+    Copy.Tick(4.f);
+    TestFalse(TEXT("No second trip from the clearing"),Copy.OrderSecondRun());
+    Copy.Extract();
+    Copy.Tick(5.f);
+    TestTrue(TEXT("Early jump abandons logs"),Copy.bExtracted && !Copy.HarvestedTimber() && !Copy.ShoreCargo);
+    B.Tick(21.f);
+    if (!TestTrue(TEXT("Only timber travels with forest crates, once"),
+        B.HarvestedTimber()==2 && !B.DrilledIron() && Save(B,Bytes) && Restore(Copy,Bytes) &&
+        Copy.HarvestedTimber()==2 && !Copy.DrilledIron() && Copy.Landed==2 && !Copy.StartLogging())) return false;
+    StartCoast(5);
+    if (!TestTrue(TEXT("Logging under heavy fire"),B.DeployGuards() && B.StartLogging())) return false;
+    B.Tick(40.1f);
+    TestTrue(TEXT("Overrun guards lose timber"),!B.Landing.bWon && !B.HarvestedTimber());
+    UE_LOG(LogTemp,Display,TEXT("Forest | one berth | deadline | interrupted cut | early jump | loss | replay verified"));
+
+    // WVE8 records only opted-in drills. The landing and its earned cargo
+    // stay on the existing 30 Hz clock, whether or not the miner is visible.
+    StartCoast(1);
+    if (!TestTrue(TEXT("Drill requires a walker deployment"),!B.StartDrill() && B.DeployGuards())) return false;
+    Copy=B;
+    Copy.Landing.Begin(1,false,true);
+    TestFalse(TEXT("A legacy tank landing cannot dispatch a drill"),Copy.StartDrill());
+    Copy=B;
+    Copy.Extract();
+    TestFalse(TEXT("Jump blocks a new drill"),Copy.StartDrill());
+    for (int32 I=1;I<FAquilaOrbitBattle::DrillDeadline;++I) B.Tick(1.f/30.f);
+    if (!TestTrue(TEXT("Undrilled automatic landing still uses WVE4"),
+        B.Landing.Tick==300 && Save(B,Bytes) && RaidTag(Bytes)==0x34455657 &&
+        Restore(Copy,Bytes) && !Copy.bDrilling)) return false;
+    Copy.Tick(1.f/30.f);
+    TestFalse(TEXT("Drill cannot start after tick 300"),Copy.StartDrill());
+    if (!TestTrue(TEXT("Drill accepted exactly once at tick 300"),B.StartDrill() && !B.StartDrill())) return false;
+    B.Tick(10.f);
+    if (!TestTrue(TEXT("Restore an active drill with no early iron"),Save(B,Bytes) &&
+        RaidTag(Bytes)==0x38455657 && Restore(Copy,Bytes) && Copy.bDrilling &&
+        SameLanding(B.Landing,Copy.Landing) && !Copy.DrilledIron() && Save(Copy,Other) && Bytes==Other)) return false;
+    Copy.Extract();
+    Copy.Tick(4.1f);
+    TestTrue(TEXT("Leaving before pickup yields no iron"),Copy.bExtracted && !Copy.DrilledIron());
+    for (int32 Free=0;Free<=2;++Free)
+    {
+        Copy=B;
+        Copy.Landed=Copy.Delivered[0]=Copy.Fit.Capacity()-Free;
+        Copy.Tick(21.f);
+        if (!TestTrue(TEXT("Each returned shore crate carries one iron without extra slots"),
+            Copy.Landing.bWon && Copy.ShoreCargo==Free && Copy.Landed==Copy.Fit.Capacity() &&
+            Copy.DrilledIron()==Free && Save(Copy,Bytes) && Restore(Copy,Bytes) &&
+            Copy.DrilledIron()==Free && !Copy.StartDrill())) return false;
+    }
+    StartCoast(5);
+    if (!TestTrue(TEXT("Dispatch drill under heavy fire"),B.DeployGuards() && B.StartDrill())) return false;
+    B.Tick(40.1f);
+    TestTrue(TEXT("An overrun mine yields no iron"),!B.Landing.bWon && !B.DrilledIron());
+    {
+        for (int32 Band=1;Band<=5;++Band)
+        {
+            FAquilaLandingPlan Defense;
+            Defense.Roles[0]=EAquilaWalkerOrder::Siege;
+            Defense.Roles[1]=EAquilaWalkerOrder::Flight;
+            FAquilaLanding Ground;
+            Ground.Begin(Band,false,false,Defense);
+            while (Ground.Tick<Ground.SecondOpen) Ground.Step();
+            auto Single=Ground;
+            while (Single.Tick<Single.FinishTick()) Single.Step();
+            Ground.bSecondRun=true;
+            while (Ground.Tick<Ground.FinishTick()) Ground.Step();
+            UE_LOG(LogTemp,Display,TEXT("Mine defense | danger %d | single %d guards %d foes | double %d guards %d foes"),
+                Band,Single.FriendlyAlive(),Single.EnemyAlive(),Ground.FriendlyAlive(),Ground.EnemyAlive());
+            TestTrue(TEXT("Reinforcements never restore a lost guard"),Ground.FriendlyAlive()<=Single.FriendlyAlive());
+            int32 FirstWins=0,SecondWins=0,Overruns=0,WithScouts=0;
+            for (int32 Pair=0;Pair<16;++Pair)
+            {
+                Defense.Roles[0]=EAquilaWalkerOrder(Pair/4);
+                Defense.Roles[1]=EAquilaWalkerOrder(Pair%4);
+                Ground.Begin(Band,false,false,Defense);
+                while (Ground.Tick<Ground.SecondOpen) Ground.Step();
+                Single=Ground;
+                while (Single.Tick<Single.FinishTick()) Single.Step();
+                Ground.bSecondRun=true;
+                // Compare the same surviving squad with and without live support orders.
+                auto Supported=Ground;
+                while (Supported.Tick<960) Supported.Step();
+                for (int32 Slot=0;Slot<6;++Slot)
+                {
+                    const auto& Unit=Supported.Units[Slot];
+                    if (Unit.HP && Unit.Scout.Mode==EAquilaScoutMode::Docked &&
+                        (Unit.Heavy() || Unit.Role==EAquilaGroundRole::Infantry))
+                        Supported.Command(Slot,EAquilaWalkerOrder::Scout);
+                }
+                while (Supported.Tick<Supported.FinishTick()) Supported.Step();
+                WithScouts+=int32(Supported.bWon);
+                while (Ground.Tick<Ground.FinishTick()) Ground.Step();
+                FirstWins+=int32(Single.bWon);
+                SecondWins+=int32(Ground.bWon);
+                Overruns+=int32(Single.bWon && !Ground.bWon);
+                if (Single.bWon && !Ground.bWon)
+                    UE_LOG(LogTemp,Display,TEXT("Overrun | danger %d | roles %d %d"),Band,Pair/4,Pair%4);
+            }
+            UE_LOG(LogTemp,Display,TEXT("Patrol test | danger %d | 16 pairs | single %d double %d lost %d scouts %d"),
+                Band,FirstWins,SecondWins,Overruns,WithScouts);
+        }
+        StartCoast(1);
+        B.Opening.Roles[0]=EAquilaWalkerOrder::Siege;
+        B.Opening.Roles[1]=EAquilaWalkerOrder::Flight;
+        if (!TestTrue(TEXT("Hold the first load"),B.DeployGuards() && B.StartDrill())) return false;
+        auto AdvanceTo=[](FAquilaOrbitBattle& Run,int32 Frame)
+        {
+            const int32 Steps=Frame-Run.Landing.Tick;
+            for (int32 I=0;I<Steps;++I) Run.Tick(1.f/30.f);
+            return Run.Landing.Tick==Frame;
+        };
+        if (!TestTrue(TEXT("Second order opens only once the bin fills"),
+            AdvanceTo(B,689) && !B.OrderSecondRun() && Save(B,Bytes))) return false;
+        Bytes[3]=0x39;
+        TestFalse(TEXT("Reject a second order before its window"),Restore(Copy,Bytes));
+        if (!AdvanceTo(B,690)) return false;
+        Copy=B;
+        Copy.Landed=Copy.Delivered[0]=Copy.Fit.Capacity();
+        TestFalse(TEXT("No room for either load"),Copy.OrderSecondRun());
+        Copy=B;
+        Copy.Extract();
+        TestFalse(TEXT("Departure blocks the second load"),Copy.OrderSecondRun());
+        Copy=B;
+        if (!TestTrue(TEXT("Last decision tick and saved second order"),
+            AdvanceTo(Copy,889) && Copy.OrderSecondRun() && !Copy.OrderSecondRun() &&
+            Save(Copy,Bytes) && RaidTag(Bytes)==0x39455657 && Restore(Copy,Bytes) &&
+            Copy.Landing.bSecondRun && !Copy.OrderSecondRun())) return false;
+        Copy=B;
+        if (!TestTrue(TEXT("Declining keeps the original landing and exact save format"),
+            AdvanceTo(Copy,890) && !Copy.OrderSecondRun() && AdvanceTo(Copy,1200) &&
+            Copy.DrilledIron()==2 && Save(Copy,Bytes) && RaidTag(Bytes)==0x38455657)) return false;
+        if (!TestTrue(TEXT("Four attackers arrive after the first load and a second order cannot stack"),
+            B.OrderSecondRun() && !B.OrderSecondRun() && B.Landing.FinishTick()==1920 &&
+            AdvanceTo(B,959) && B.Landing.Units.Num()==12 && AdvanceTo(B,960) &&
+            B.Landing.Units.Num()==16 && B.Landing.EnemyAlive()>=4 &&
+            AdvanceTo(B,1090) && Save(B,Bytes) && Restore(Copy,Bytes) &&
+            SameLanding(B.Landing,Copy.Landing))) return false;
+        Copy.Extract();
+        Copy.Tick(4.1f);
+        TestTrue(TEXT("Leaving during the second trip costs both loads"),
+            Copy.bExtracted && !Copy.DrilledIron() && !Copy.ShoreCargo && !Copy.Landed);
+        if (!TestTrue(TEXT("Guards stay on duty past the original extraction time"),
+            AdvanceTo(B,1201) && !B.ShoreCargo && !B.DrilledIron() && B.Landing.Ramp()==1. &&
+            B.Landing.Command(2,EAquilaWalkerOrder::Assault) && Save(B,Bytes) &&
+            Restore(Copy,Bytes) && SameLanding(B.Landing,Copy.Landing))) return false;
+        if (!TestTrue(TEXT("Neither load pays until the delayed pickup"),
+            AdvanceTo(B,1919) && !B.DrilledIron() && AdvanceTo(B,1920) && AdvanceTo(Copy,1920))) return false;
+        if (!TestTrue(TEXT("Resumed defenders and uninterrupted defenders agree"),
+            SameLanding(B.Landing,Copy.Landing))) return false;
+        if (!TestTrue(TEXT("Second load doubles iron only"),
+            B.DrilledIron()==4 && B.ShoreCargo==2 && B.Landed==2)) return false;
+        if (!TestTrue(TEXT("After extraction both saves have identical cargo"),
+            Save(B,Bytes) && Save(Copy,Other) && Bytes==Other && Restore(Copy,Bytes))) return false;
+        Copy.Tick(4.f);
+        TestTrue(TEXT("No repeat payout"),Copy.Landed==2 && Copy.DrilledIron()==4 && !Copy.OrderSecondRun());
+        Bytes[3]=0x38;
+        TestFalse(TEXT("Older drill cannot outlive its landing clock"),Restore(Copy,Bytes));
+        UE_LOG(LogTemp,Display,TEXT("Second pickup | both deadlines | four attackers | delayed pickup | four iron | replay verified"));
+    }
     for (int32 Risk=1;Risk<=5;++Risk)
     {
         const auto Site=FindSite(Risk);

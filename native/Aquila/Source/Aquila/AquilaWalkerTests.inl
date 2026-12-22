@@ -32,6 +32,7 @@
             const auto& X=A.Units[I];
             const auto& Y=C.Units[I];
             if (X.Flight!=Y.Flight || X.bSiege!=Y.bSiege || X.Size!=Y.Size || X.bHeavyFrame!=Y.bHeavyFrame ||
+                X.bRampLaunch!=Y.bRampLaunch ||
                 X.Swing!=Y.Swing || X.Cool!=Y.Cool || X.ModeTicks!=Y.ModeTicks || X.Order!=Y.Order ||
                 X.Scout.Mode!=Y.Scout.Mode || X.Scout.Age!=Y.Scout.Age || X.Scout.Flash!=Y.Scout.Flash ||
                 X.Scout.Target!=Y.Scout.Target || X.Scout.bLaunched!=Y.Scout.bLaunched ||
@@ -45,6 +46,60 @@
         return Save(B,Bytes) && RaidTag(Bytes)==0x34455657 && Restore(Copy,Bytes) &&
             SameWalkers(B.Landing,Copy.Landing) && Save(Copy,Other) && Bytes==Other;
     };
+    // A preflight role belongs to the initial state. It costs no live command.
+    for (int32 Pair=0;Pair<16;++Pair)
+    {
+        StartCoast(1);
+        const Job Left=Job(Pair/4), Right=Job(Pair%4);
+        B.Opening.Roles[0]=Left;
+        B.Opening.Roles[1]=Right;
+        if (!TestTrue(TEXT("Preserve both orders before descent without spending a pack"),
+            Save(B,Bytes) && RaidTag(Bytes)==(Pair ? 0x35455657u : 0x31455657u) &&
+            Restore(Copy,Bytes) && Copy.Opening.Roles[0]==Left && Copy.Opening.Roles[1]==Right &&
+            !Copy.Landing.Tick && Copy.Fit.Gear[0]==1 && B.DeployGuards() && Copy.DeployGuards() &&
+            !B.DeployGuards() && !B.Fit.Gear[0] && SameWalkers(B.Landing,Copy.Landing))) return false;
+        const auto& Team=B.Landing;
+        const auto& Big=Team.Units[2];
+        const auto& Small=Team.Units[3];
+        if (!TestTrue(TEXT("Only allied loadouts change. Keep both frames, HP and scout docks"),
+            Team.Orders.IsEmpty() && Big.Order==Left && Small.Order==Right &&
+            Big.bSiege==(Left!=Job::Assault) && Small.bSiege==(Right==Job::Siege) &&
+            Big.HP==184 && Small.HP==228 && Team.Units[7].Order==Job::Auto && Team.Units[10].Order==Job::Auto &&
+            FMath::IsNearlyEqual(Big.Size*(Big.bSiege ? 8. : 6.2),8.) &&
+            FMath::IsNearlyEqual(Small.Size*(Small.bSiege ? 8. : 6.2),6.2) &&
+            Big.Scout.Mode==Mode::Docked && Small.Scout.Mode==Mode::Docked)) return false;
+        B.Tick(10.f);
+        TestTrue(TEXT("No conversion on ramp"),!Big.Flight && !Small.Flight && !Big.ModeTicks && !Small.ModeTicks);
+        B.Tick(2.5f);
+        if (!TestTrue(TEXT("Only assigned fliers take off. Initial roles survive combat reload"),
+            (Big.Flight>.99)==(Left==Job::Flight) && (Small.Flight>.99)==(Right==Job::Flight) &&
+            Save(B,Bytes) && RaidTag(Bytes)==(Pair ? 0x35455657u : 0x34455657u) &&
+            Restore(Copy,Bytes) && SameWalkers(Team,Copy.Landing))) return false;
+        const Job Switch=Left==Job::Auto ? Job::Assault : Job::Auto;
+        if (!TestTrue(TEXT("Override an opening role and restore the new order"),
+            B.Landing.Command(2,Switch) && Team.Orders.Num()==1 && Save(B,Bytes) &&
+            Restore(Copy,Bytes) && Copy.Opening.Roles[0]==Left && SameWalkers(Team,Copy.Landing))) return false;
+        B.Tick(28.f);
+        Copy.Tick(28.f);
+        if (!TestTrue(TEXT("Planned squad settles the same manifest after reload"),
+            Team.Tick==Team.End && SameWalkers(Team,Copy.Landing) && Save(B,Bytes) && Save(Copy,Other) &&
+            Bytes==Other && Restore(Copy,Bytes) && SameWalkers(Team,Copy.Landing))) return false;
+    }
+    StartCoast(1);
+    B.Opening.Roles[0]=Job::Strike;
+    TestTrue(TEXT("Reject scout commands as starting roles"),!B.DeployGuards() && B.Fit.Gear[0]==1 && !Save(B,Bytes));
+    B.Opening.Roles[0]=Job::Siege;
+    if (!Save(B,Bytes)) return false;
+    // Immediately after the six grade counts, before the flagship vector.
+    Other=Bytes;
+    B.Opening.Roles[0]=Job::Flight;
+    if (!Save(B,Bytes)) return false;
+    int32 RoleByte=0;
+    while (RoleByte<Bytes.Num() && Bytes[RoleByte]==Other[RoleByte]) ++RoleByte;
+    if (!TestTrue(TEXT("One encoded role changed"),RoleByte<Bytes.Num() && Bytes[RoleByte]==uint8(Job::Flight))) return false;
+    Bytes[RoleByte]=255;
+    TestFalse(TEXT("Unknown saved orders cannot be loaded"),Restore(Copy,Bytes));
+    UE_LOG(LogTemp,Display,TEXT("Landing plans | 16 pairs | preflight, override, reload, settlement verified"));
     StartCoast(1);
     if (!TestTrue(TEXT("WVE4 deploys two intact forts and twelve machines"),
         B.DeployGuards() && B.Landing.bWalkers && B.Landing.Units.Num()==12 &&

@@ -1,4 +1,5 @@
 #include "AquilaShipyard.h"
+#include "AquilaCargo.h"
 
 namespace AquilaShipyard
 {
@@ -92,6 +93,24 @@ bool FAquilaShipyard::Pick(int32 G,int32 Tier)
     }
     AquilaShipyard::Select(Base,Tier);
     Next.Status=FString::Printf(TEXT("%s %d selected."),FAquilaRaidFit::Name(Tier),Base.Berths[Tier][0]);
+    return Commit(Next);
+}
+
+bool FAquilaShipyard::RefitCutter(int32 G,int32 ExpectedSerial,EAquilaCutterKit Design)
+{
+    if (!CanEdit(G)) return false;
+    const auto& B=Bases.FindChecked(G);
+    if (B.Fit.Tier || B.Berths[0].IsEmpty() || B.Berths[0][0]!=ExpectedSerial)
+        return Fail(TEXT("Select this cutter at the yard."));
+    if (!B.CanFit(Design,AquilaAtlas::Describe(G).Tech))
+        return Fail(TEXT("Design unavailable at this port."));
+    if (B.Retrofitted.Contains(ExpectedSerial)) return Fail(TEXT("Already installed."));
+    if (B.Stock<AquilaShipyard::KitPrice) return Fail(TEXT("Not enough local supplies."));
+    FAquilaShipyard Next=*this;
+    auto& Base=Next.Bases.FindChecked(G);
+    Base.Retrofitted.Add(ExpectedSerial,Design);
+    Base.Stock-=AquilaShipyard::KitPrice;
+    Next.Status=FString::Printf(TEXT("Cutter %d refitted."),ExpectedSerial);
     return Commit(Next);
 }
 
@@ -210,13 +229,15 @@ bool FAquilaShipyard::Work(int32 G)
     return Commit(Next);
 }
 
-bool FAquilaShipyard::Launch(const FAquilaAtlasWorld& Site)
+bool FAquilaShipyard::Launch(const FAquilaAtlasWorld& Site,FGuid Escort,const FAquilaLandingPlan& Plan)
 {
     const int32 G=Site.Galaxy;
     if (!CanEdit(G) || Site.System<0 || Site.System>=AquilaAtlas::Stars*AquilaAtlas::Sectors ||
         Site.Planet<0 || Site.Planet>=AquilaAtlas::Planets) return false;
     const auto& B=Bases.FindChecked(G);
     const int32 T=B.Fit.Tier;
+    if (!Plan.Valid() || (Plan.Custom() && (!Site.HasColony() || !B.Fit.Gear[0])))
+        return Fail(TEXT("Walker orders need a contested mine and fighter stores."));
     if (!B.Fleet[T]) return Fail(TEXT("Build or select a docked ship first."));
     if (B.Stock<B.Fit.Cost()) return Fail(TEXT("Not enough supplies for this loadout."));
     FAquilaShipyard Next=*this;
@@ -226,8 +247,211 @@ bool FAquilaShipyard::Launch(const FAquilaAtlasWorld& Site)
     --Base.Fleet[T];
     Base.Berths[T].RemoveAt(0);
     Next.Battle.BeginRaid(AquilaAtlas::Describe(G,Site.System,Site.Planet),Base.Fit);
+    Next.Battle.Kit=Base.Kit(Next.Serial);
+    if (ExpectWarning(Next.Battle.World))
+        Next.Battle.Ambush=FAquilaOrbitBattle::EAmbush::Incoming;
+    if (const auto* W=WreckAt(Site))
+    {
+        Next.Battle.Recovery=FAquilaOrbitBattle::ERecovery::Ready;
+        Next.Battle.RecoveryGrade=W->Grade;
+    }
+    Next.Battle.Opening=Plan;
+    Next.CrewTicket=Escort;
+    if (Escort.IsValid()) Next.Battle.ScoutRounds=FAquilaCargo::MagazineSize;
     Next.bActive=true;
     Next.Status=FString::Printf(TEXT("%s %d deployed."),FAquilaRaidFit::Name(T),Next.Serial);
+    return Commit(Next);
+}
+
+FString FAquilaLostShip::Label() const
+{
+    return FString::Printf(TEXT("%s %d wreck\n1 %s crate"),FAquilaRaidFit::Name(Tier),Serial,FAquilaCargo::Grade(Grade));
+}
+
+const FAquilaLostShip* FAquilaShipyard::WreckAt(const FAquilaAtlasWorld& Site) const
+{
+    return Wrecks.FindByPredicate([&](const auto& W)
+    {
+        return W.Galaxy==Site.Galaxy && W.System==Site.System && W.Planet==Site.Planet;
+    });
+}
+
+const FAquilaLostShip* FAquilaShipyard::FirstWreck(int32 Galaxy) const
+{
+    return Wrecks.FindByPredicate([Galaxy](const auto& W){return Galaxy==INDEX_NONE || W.Galaxy==Galaxy;});
+}
+
+bool FAquilaShipyard::ValidRecovery() const
+{
+    const auto* W=bActive ? WreckAt(Battle.World) : nullptr;
+    return Battle.RecoveryValid(W ? W->Grade : INDEX_NONE);
+}
+
+int64 FAquilaShipyard::Address(const FAquilaAtlasWorld& Site)
+{
+    return (int64(Site.Galaxy)*AquilaAtlas::Stars*AquilaAtlas::Sectors+Site.System)*AquilaAtlas::Planets+Site.Planet;
+}
+
+FAquilaShipyard::EVisit FAquilaShipyard::LastVisit(const FAquilaAtlasWorld& Site) const
+{
+    return Site.HasColony() ? Visits.FindRef(Address(Site)) : EVisit::Unknown;
+}
+
+int32 FAquilaShipyard::OfferedOre(const FAquilaAtlasWorld& Site) const
+{
+    const auto Last=LastVisit(Site);
+    return Last==EVisit::Shared ? 2 : Last==EVisit::Guards ? 0 : 1;
+}
+
+EAquilaCutterKit FAquilaShipyard::OfferedDesign(const FAquilaAtlasWorld& Site) const
+{
+    using Kit=EAquilaCutterKit;
+    const auto* Base=Bases.Find(Site.Galaxy);
+    if (!Base || LastVisit(Site)!=EVisit::Shared) return Kit::Stock;
+    const auto Design=Kit(AquilaShipyard::Partner(Site));
+    return Base->CanFit(Design,Site.Tech) ? Kit::Stock : Design;
+}
+
+bool FAquilaShipyard::Mayday(const FAquilaAtlasWorld& Site) const
+{
+    const auto* Base=Bases.Find(Site.Galaxy);
+    return Base && LastVisit(Site)==EVisit::Shared &&
+        (Base->Plans & ~Base->Rescued & AquilaShipyard::Partner(Site))!=0;
+}
+
+bool FAquilaShipyard::Helped(const FAquilaAtlasWorld& Site) const
+{
+    const auto* Base=Bases.Find(Site.Galaxy);
+    return Base && LastVisit(Site)==EVisit::Shared && (Base->Rescued&AquilaShipyard::Partner(Site));
+}
+
+bool FAquilaShipyard::ExpectWarning(const FAquilaAtlasWorld& Site) const
+{
+    return Helped(Site) && !(Bases.FindChecked(Site.Galaxy).Warned&AquilaShipyard::Partner(Site));
+}
+
+bool FAquilaShipyard::TrailAvailable() const
+{
+    if (!bActive || !Helped(Battle.World)) return false;
+    const auto& Base=Bases.FindChecked(Battle.World.Galaxy);
+    const uint8 Bit=AquilaShipyard::Partner(Battle.World);
+    using Trap=FAquilaOrbitBattle::EAmbush;
+    // The current ambush only enters port memory when this sortie ends.
+    return !(Base.Depots&Bit) && ((Base.Warned&Bit) ||
+        Battle.Ambush==Trap::Evaded || Battle.Ambush==Trap::Hit);
+}
+
+bool FAquilaShipyard::AcceptTrail()
+{
+    if (bFault || !TrailAvailable() || !Battle.CanHail() || Battle.bSharedMine ||
+        Battle.Trace!=FAquilaOrbitBattle::ETrace::None) return false;
+    FAquilaShipyard Next=*this;
+    Next.Battle.Trace=FAquilaOrbitBattle::ETrace::First;
+    Next.Battle.Status=TEXT("Follow the violet signal [B]. Stop to scan.");
+    return Commit(Next);
+}
+
+bool FAquilaShipyard::Restored(const FAquilaAtlasWorld& Site) const
+{
+    const auto* Base=Bases.Find(Site.Galaxy);
+    if (!Base || !Site.HasColony()) return false;
+    if (bActive && Battle.Supplied() && Address(Battle.World)==Address(Site)) return true;
+    return Base->RestoredAt[AquilaShipyard::Partner(Site)-1]==AquilaShipyard::LocalAddress(Site);
+}
+
+bool FAquilaShipyard::CanVisitShore() const
+{
+    // An invitation belongs to this town, on a later flight with no other commitment.
+    return !bFault && bActive && Battle.CanHail() && !Battle.bSharedMine &&
+        Battle.Trace==FAquilaOrbitBattle::ETrace::None && Battle.Rescue==FAquilaOrbitBattle::ERescue::None &&
+        Restored(Battle.World) && Helped(Battle.World);
+}
+
+bool FAquilaShipyard::FerryOpen(const FAquilaAtlasWorld& Site) const
+{
+    const auto* Base=Bases.Find(Site.Galaxy);
+    return Base && Restored(Site) && (Base->Ferries&AquilaShipyard::Partner(Site));
+}
+
+bool FAquilaShipyard::ReopenFerry()
+{
+    if (!CanVisitShore() || FerryOpen(Battle.World)) return false;
+    FAquilaShipyard Next=*this;
+    Next.Bases.FindChecked(Battle.World.Galaxy).Ferries|=AquilaShipyard::Partner(Battle.World);
+    return Commit(Next);
+}
+
+bool FAquilaShipyard::CanRebuild() const
+{
+    if (bFault || !bActive || !Battle.CanHail() || Battle.bSharedMine || !Helped(Battle.World)) return false;
+    const auto& Base=Bases.FindChecked(Battle.World.Galaxy);
+    const uint8 Bit=AquilaShipyard::Partner(Battle.World);
+    if (Base.RestoredAt[Bit-1]!=INDEX_NONE) return false;
+    if (Battle.HasCache()) return TrailAvailable();
+    // A previous trip may already have banked the cache, including in an AQYA save.
+    return Battle.Trace==FAquilaOrbitBattle::ETrace::None &&
+        (Base.Depots&Bit) && Base.Stock>=AquilaShipyard::DepotReward;
+}
+
+bool FAquilaShipyard::ReturnSupplies()
+{
+    if (!CanRebuild()) return false;
+    FAquilaShipyard Next=*this;
+    using Leg=FAquilaOrbitBattle::ETrace;
+    if (Battle.HasCache()) Next.Battle.Trace=Leg::Given;
+    else
+    {
+        Next.Bases.FindChecked(Battle.World.Galaxy).Stock-=AquilaShipyard::DepotReward;
+        Next.Battle.Trace=Leg::Funded;
+    }
+    Next.Battle.Status=Battle.World.LinkedEnvoy() ? TEXT("Relay restored. Five supplies delivered.") :
+        TEXT("Sea wall restored. Five supplies delivered.");
+    return Commit(Next);
+}
+
+bool FAquilaShipyard::AcceptRescue()
+{
+    if (bFault || !bActive || !Battle.CanHail() || Battle.bSharedMine ||
+        Battle.Rescue!=FAquilaOrbitBattle::ERescue::None || !Mayday(Battle.World)) return false;
+    FAquilaShipyard Next=*this;
+    Next.Battle.Rescue=FAquilaOrbitBattle::ERescue::Seeking;
+    Next.Battle.AirLeft=FAquilaOrbitBattle::AirTicks;
+    Next.Battle.Status=TEXT("Distress beacon. Approach [B] and hold for three seconds.");
+    return Commit(Next);
+}
+
+FString FAquilaShipyard::MineBrief(const FAquilaAtlasWorld& Site) const
+{
+    if (FerryOpen(Site) && LastVisit(Site)==EVisit::Shared)
+        return TEXT("Ferry running\n1 crate and 2 ore");
+    if (Restored(Site) && LastVisit(Site)==EVisit::Shared)
+        return Site.LinkedEnvoy() ? TEXT("Relay online\n1 crate and 2 ore") :
+            TEXT("Sea wall restored\n1 crate and 2 ore");
+    if (Mayday(Site)) return Site.LinkedEnvoy() ? TEXT("Mayday  /  Mera\nTwo crew adrift. Hail [H]") :
+        TEXT("Mayday  /  Tide Choir\nTwo singers adrift. Hail [H]");
+    const auto Design=OfferedDesign(Site);
+    if (Design!=EAquilaCutterKit::Stock)
+        return Design==EAquilaCutterKit::Silk ? TEXT("Salt Reach  /  Trusted\n1 crate + 2 ore or silk plans") :
+            TEXT("Salt Reach  /  Trusted\n1 crate + 2 ore or ice plans");
+    switch (LastVisit(Site))
+    {
+        case EVisit::Shared: return TEXT("Salt Reach  /  Trusted\n1 crate and 2 ore");
+        case EVisit::Guards: return TEXT("Salt Reach  /  Wary\n1 crate. No ore. Rebuild trust.");
+        default: return TEXT("Salt Reach  /  First contact\n1 crate and 1 ore");
+    }
+}
+
+bool FAquilaShipyard::SignMine(bool TakePlan)
+{
+    if (bFault || !bActive || !Battle.CanShare()) return false;
+    FAquilaShipyard Next=*this;
+    if (TakePlan)
+    {
+        Next.PendingDesign=OfferedDesign(Battle.World);
+        if (Next.PendingDesign==EAquilaCutterKit::Stock) return false;
+    }
+    if (!Next.Battle.ShareMine(TakePlan ? 0 : OfferedOre(Battle.World))) return false;
+    if (TakePlan) Next.Battle.Status=TEXT("Crate and cutter plans aboard. Extract to keep both.");
     return Commit(Next);
 }
 
@@ -235,8 +459,10 @@ FString FAquilaShipyard::Receipt() const
 {
     if (LastGalaxy==INDEX_NONE) return FString();
     const TCHAR* Name=FAquilaRaidFit::Name(LastTier);
-    if (bLastLost) return FString::Printf(TEXT("%s %d lost with %d crates. Base safe."),Name,LastSerial,LastHaul);
-    return FString::Printf(TEXT("%s %d home. %d crates, +%d supplies."),Name,LastSerial,LastHaul,LastGain);
+    const FString Cargo=AquilaShipyard::CrateCount(LastHaul);
+    if (bLastLost) return FString::Printf(TEXT("%s %d lost with %s. Base safe."),Name,LastSerial,*Cargo);
+    return FString::Printf(TEXT("%s %d home. %s, +%d %s."),Name,LastSerial,*Cargo,LastGain,
+        LastGain==1 ? TEXT("supply") : TEXT("supplies"));
 }
 
 bool FAquilaShipyard::Resolve()
@@ -249,26 +475,64 @@ bool FAquilaShipyard::Resolve()
     Next.LastHaul=Battle.Landed;
     Next.bLastLost=Battle.bLost;
     Next.LastGain=0;
+    // The settlement saw the action even if the ship was lost or jumped early.
+    // Never count an inspection, declined offer, orbit-only visit or receipt retry.
+    if (Battle.bSharedMine || Battle.Landing.Tick)
+        Next.Visits.Add(Address(Battle.World),Battle.bSharedMine ? EVisit::Shared : EVisit::Guards);
     auto& Base=Next.Bases.FindChecked(Next.LastGalaxy);
+    if (Battle.Ambush!=FAquilaOrbitBattle::EAmbush::None)
+        Base.Warned|=AquilaShipyard::Partner(Battle.World);
+    // The crew received the shipment in orbit. A later ship loss cannot undo it.
+    if (Battle.Supplied())
+    {
+        const uint8 Bit=AquilaShipyard::Partner(Battle.World);
+        Base.Depots|=Bit;
+        Base.RestoredAt[Bit-1]=AquilaShipyard::LocalAddress(Battle.World);
+    }
     const int32 PriorModules=Base.Recovered;
+    // A docked recovery is part of the exposed hold. Resolve the source and
+    // destination together, including when the rescue ship itself was lost.
+    if (Battle.Recovery==FAquilaOrbitBattle::ERecovery::Aboard)
+    {
+        const auto* Source=WreckAt(Battle.World);
+        if (!Source) return Fault();
+        Next.Wrecks.RemoveAt(int32(Source-Wrecks.GetData()));
+    }
     if (Battle.bLost)
     {
         ++Base.Losses;
+        Base.Retrofitted.Remove(Serial);
+        int32 Grade=FAquilaCargo::Tiers-1;
+        while (Grade>0 && !Battle.Delivered[Grade]) --Grade;
+        Next.Wrecks.Add({Battle.World.Galaxy,Battle.World.System,Battle.World.Planet,Serial,Next.LastTier,Grade});
         if (!Base.Fleet[Next.LastTier])
             for (int32 I=3; I>=0; --I)
                 if (Base.Fleet[I]) { AquilaShipyard::Select(Base,I); break; }
     }
     else
     {
+        Base.Plans|=uint8(PendingDesign);
         ++Base.Fleet[Next.LastTier];
         Base.Berths[Next.LastTier].Insert(Serial,0);
         ++Base.Trips;
         Base.Secured+=Battle.Landed;
         Next.LastGain=Battle.Ore+Battle.Landed;
         Base.Stock+=Next.LastGain+Battle.Fit.Cost();
+        if (Battle.HasCache())
+        {
+            Base.Depots|=AquilaShipyard::Partner(Battle.World);
+            Base.Stock+=AquilaShipyard::DepotReward;
+        }
+        if (Battle.Rescue==FAquilaOrbitBattle::ERescue::Aboard)
+        {
+            Base.Rescued|=AquilaShipyard::Partner(Battle.World);
+            Base.Stock+=AquilaShipyard::RescueReward;
+        }
         if (Battle.Landed)
         {
             Next.DeliveryId=FGuid::NewGuid();
+            Next.DeliveryIron=Battle.DrilledIron();
+            Next.DeliveryTimber=Battle.HarvestedTimber();
             for (int32 I=0; I<6; ++I) Next.Delivery[I]=Battle.Delivered[I];
             // Salvaged hardware belongs to this port. Award it once in the
             // return transaction, independent of retries in the Treasure Room.
@@ -280,7 +544,18 @@ bool FAquilaShipyard::Resolve()
             }
         }
     }
+    if (CrewTicket.IsValid())
+    {
+        // Even an empty return or defeat requires a durable crew receipt.
+        Next.DeliveryId=CrewTicket;
+        Next.bScoutLost=Battle.bLost || Battle.ScoutRounds==INDEX_NONE;
+    }
+    Next.PendingDesign=EAquilaCutterKit::Stock;
     Next.Status=Next.Receipt();
+    if (!Battle.bLost && Battle.HasCache()) Next.Status+=TEXT(" Raider cache. Five extra supplies.");
+    if (Battle.Supplied()) Next.Status+=Battle.World.LinkedEnvoy() ? TEXT(" Relay restored.") : TEXT(" Sea wall restored.");
+    if (!Battle.bLost && Battle.Rescue==FAquilaOrbitBattle::ERescue::Aboard)
+        Next.Status+=TEXT(" Two rescued. Four extra supplies.");
     const int32 NewModules=Base.Recovered&~PriorModules;
     if (NewModules&AquilaShipyard::Recycler) Next.Status+=TEXT(" Recycler recovered.");
     if (NewModules&AquilaShipyard::Relay) Next.Status+=TEXT(" Freight relay recovered.");
@@ -296,6 +571,10 @@ bool FAquilaShipyard::AckDelivery()
     if (bFault || bActive || !DeliveryId.IsValid()) return false;
     FAquilaShipyard Next=*this;
     Next.DeliveryId=FGuid();
+    Next.DeliveryIron=0;
+    Next.DeliveryTimber=0;
+    Next.CrewTicket.Invalidate();
+    Next.bScoutLost=false;
     for (auto& N : Next.Delivery) N=0;
     return Commit(Next);
 }

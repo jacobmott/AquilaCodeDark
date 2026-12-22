@@ -58,6 +58,11 @@ AquilaShipSpeech::FClip AquilaShipSpeech::Render(const FString& Line, bool Glaci
     }
     FClip Recording = LoadRecording(Line, Glacier);
     if (!Recording.PCM.IsEmpty()) return Recording;
+    return LocalVoice(Line,Glacier,Glacier ? -1 : 0);
+}
+
+AquilaShipSpeech::FClip AquilaShipSpeech::LocalVoice(const FString& Line,bool Male,int32 Rate)
+{
 #if PLATFORM_WINDOWS
     constexpr int32 SampleRate = 22050;
     using Microsoft::WRL::ComPtr;
@@ -77,10 +82,10 @@ AquilaShipSpeech::FClip AquilaShipSpeech::Render(const FString& Line, bool Glaci
     ComPtr<ISpObjectToken> Selected;
     if (SUCCEEDED(CoCreateInstance(CLSID_SpObjectTokenCategory,nullptr,CLSCTX_INPROC_SERVER,IID_PPV_ARGS(Category.GetAddressOf()))) &&
         SUCCEEDED(Category->SetId(SPCAT_VOICES,false)) &&
-        SUCCEEDED(Category->EnumTokens(Glacier ? L"Language=409;Gender=Male" : L"Language=409;Gender=Female",nullptr,Tokens.GetAddressOf())) &&
+        SUCCEEDED(Category->EnumTokens(Male ? L"Language=409;Gender=Male" : L"Language=409;Gender=Female",nullptr,Tokens.GetAddressOf())) &&
         Tokens->Next(1,Selected.GetAddressOf(),nullptr)==S_OK)
         Voice->SetVoice(Selected.Get());
-    Voice->SetRate(Glacier ? -1 : 0);
+    Voice->SetRate(Rate);
     if (FAILED(Voice->Speak(*Line,SPF_IS_NOT_XML,nullptr))) return {};
     STATSTG Stat{};
     if (FAILED(Memory->Stat(&Stat,STATFLAG_NONAME)) || Stat.cbSize.QuadPart==0 || Stat.cbSize.QuadPart>SampleRate*2*60 ||

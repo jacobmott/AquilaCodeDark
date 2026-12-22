@@ -4,6 +4,7 @@
 
 void AAquilaAtlas::DrawRaid()
 {
+    if (Call!=ECall::Closed) { DrawContact(); return; }
     // Patrol and extraction share the same pilot's chair. Its sockets change
     // tools with the mission, never the underlying orders or save state.
     Commands();
@@ -17,7 +18,7 @@ void AAquilaAtlas::Commands()
     const auto& B=RaidMode ? Yard.Battle : Visited.FindChecked(Current).Battle;
     const auto& D=B.World;
     const bool Jumping=B.EscapeLeft>0.f;
-    const bool Clear=B.BreakLeft>0.f && !Jumping;
+    const bool Clear=B.BreakLeft>0.f && !Jumping && !B.Armed();
     const bool Active=!B.bAway && !Jumping;
     const bool Fault=bPortFault || Mode->bCargoFault;
 
@@ -84,15 +85,130 @@ void AAquilaAtlas::Commands()
         TEXT("Menu. Open delivered crates in the Treasure Room."),false);
     Socket({98.,65.,33.},3.8,Home,Tool::Beacon,
         TEXT("Resume automatic framing. Drag right to look. Scroll to zoom. Click space to set course."),bAutoFrame);
-    if (RaidMode && D.HasColony() && !Jumping)
+    using RecoveryState=FAquilaOrbitBattle::ERecovery;
+    if (RaidMode && B.Recovery!=RecoveryState::None && !Jumping)
+    {
+        const auto* W=Yard.WreckAt(D);
+        const bool Ready=B.Recovery==RecoveryState::Ready;
+        const bool Aboard=B.Recovery==RecoveryState::Aboard;
+        const TCHAR* Hint=Aboard ? TEXT("Crate aboard\nJump home to keep it.") :
+            B.Recovery==RecoveryState::Inbound ? TEXT("Crate inbound\nWait for docking.") :
+            !Ready ? TEXT("Shuttle assigned\nOne slot reserved.") :
+            B.FreeSlots()<=0 ? TEXT("Hold full\nTry next trip.") :
+            TEXT("Send shuttle  [R]\nWait for a green light.");
+        const FVector Signal(135.,22.,43.);
+        Strut(Steel,{135.,22.,54.},Signal,3.);
+        Socket(Signal,6.6,WreckSignal,Tool::Tug,(W ? W->Label()+TEXT("\n") : FString())+Hint,
+            !Ready || B.FreeSlots()>0);
+        Strut(Dark,{132.,19.,34.},{132.,28.,34.},2.1);
+        Strut(Aboard ? Mint : Ready ? Amber : Ice,{130.8,19.6,33.8},{130.8,27.4,33.8},1.2);
+    }
+    using Aid=FAquilaOrbitBattle::ERescue;
+    using TrailState=FAquilaOrbitBattle::ETrace;
+    const TCHAR* TrailHint=B.Supplied() ? (D.LinkedEnvoy() ? TEXT("Relay restored.\nFive supplies delivered.") :
+        TEXT("Sea wall restored.\nFive supplies delivered.")) :
+        B.HasCache() ? TEXT("Jump to keep five supplies.\nHail [H] to give them back.") :
+        B.Trace==TrailState::Depot ? TEXT("Depot found. Dock [B]\nStop to take supplies.") :
+        B.Trace==TrailState::Second ? TEXT("Second signal [B]\nStop to find the depot.") :
+        TEXT("First signal [B]\nStop at each violet light.");
+    const FString RescueHint=B.Assisting() ? FString::Printf(
+        TEXT("Air  %d s     Approach [B]\nHold still  %.1f / 3 s\nJumping now leaves them."),(B.AirLeft+29)/30,B.Transfer/30.) :
+        B.Rescue==Aid::Aboard ? TEXT("Two aboard. Jump home.\nFour extra supplies.") :
+        TEXT("Beacon lost. Try again next trip.");
+    if (RaidMode && B.CanHail())
+    {
+        Strut(Steel,{135.,45.,55.},{135.,45.,44.},4.);
+        FString Hail;
+        if (Yard.CanVisitShore())
+        {
+            Hail=D.LinkedEnvoy() ? TEXT("Call Kes [H]") : TEXT("Call Neri [H]");
+            Hail+=B.CanShare() ? TEXT("\nOre [1]   Visit [2]") : TEXT("\nVisit [2]");
+            Hail+=TEXT("\nLand [Enter]   Orbit [G]");
+            Hail+=Yard.FerryOpen(D) ? TEXT("\nFerry [B]   Ride [R]") : TEXT("\nBeacon [B]   Ride [R]");
+            Hail+=TEXT("\nBells [2,4] Dive [6] Lens [3]");
+        }
+        else if (Yard.CanRebuild())
+        {
+            Hail=B.HasCache() ? TEXT("Keep five by jumping home.\nHail [H]   Give back [2]") :
+                TEXT("Send five from port [H]\nOre [1]   Rebuild [2]");
+            Hail+=D.LinkedEnvoy() ? TEXT("\nRestore the relay") : TEXT("\nRepair the sea wall");
+            Hail+=TEXT("\nConfirm [Enter]   End [Esc]");
+        }
+        else if (B.Trace!=TrailState::None) Hail=FString(TEXT("Hail [H]   Leave [Esc]\n"))+TrailHint;
+        else if (Yard.TrailAvailable() && !B.bSharedMine)
+        {
+            Hail=B.Ambush==FAquilaOrbitBattle::EAmbush::Hit ?
+                TEXT("Mine blast  /  45 damage") : B.Ambush==FAquilaOrbitBattle::EAmbush::Evaded ?
+                TEXT("Clear of the mines") : TEXT("Raider trail");
+            Hail+=D.LinkedEnvoy() ? TEXT("\nCall Kes [H]") : TEXT("\nCall Neri [H]");
+            Hail+=B.CanShare() ? TEXT("\nOre [1]   Trail [2]") : TEXT("\nTrail [2]");
+            Hail+=TEXT("\nAgree [Enter]   End [Esc]\nFollow signal [B]");
+        }
+        else if (B.Rescue!=Aid::None) Hail=TEXT("Hail [H]   Leave [Esc]\n")+RescueHint;
+        else if (!B.bSharedMine && Yard.Mayday(D))
+        {
+            Dial({135.,45.,44.},6.6,18,18,Amber);
+            Hail=Yard.MineBrief(D)+
+                TEXT("\nOre [1]   Rescue [2]\nAgree [Enter]   End [Esc]\nApproach [B]   Hold 3 s");
+        }
+        else if (Yard.PendingDesign!=EAquilaCutterKit::Stock)
+            Hail=Yard.PendingDesign==EAquilaCutterKit::Silk ? TEXT("Silk drive plans  [H]\n1 crate aboard. Extract to keep both.") :
+                TEXT("Ice shield plans  [H]\n1 crate aboard. Extract to keep both.");
+        else if (B.bSharedMine)
+            Hail=FString::Printf(TEXT("Salt Reach  /  Agreement  [H]\n1 crate and %d ore aboard.\nNo landing. Extract to keep them."),B.SignedOre);
+        else
+            Hail=Yard.MineBrief(D)+TEXT("\nHail [H]   Leave [Esc]")+
+                (Yard.OfferedDesign(D)!=EAquilaCutterKit::Stock ? TEXT("\nOre [1]   Plans [2]\nAfter reply, agree [Enter]") :
+                    TEXT("\nAfter each reply\nTalk [1]   Agree [Enter]"));
+        Socket({135.,45.,44.},6.6,HailMine,Tool::Dish,Hail,true);
+    }
+    if (RaidMode && B.Armed())
+    {
+        const FVector Route(135.,-45.,44.);
+        Strut(Steel,{135.,-45.,55.},Route,4.);
+        const int32 Left=(B.Fuse()+29)/30;
+        const FString Guidance=FString::Printf(TEXT("Blast in %d s  /  %s\n%s\nOutside red ring is safe."),Left,
+            B.Exposed() ? TEXT("Danger") : TEXT("Clear"),
+            Jumping ? TEXT("Jump charging.") : TEXT("Follow blue lights [B]"));
+        Socket(Route,6.6,Jumping ? INDEX_NONE : EvadeMines,Tool::Beacon,Guidance,true);
+        Dial(Route,6.6,Left,8,B.Exposed() ? Scarlet : Mint);
+    }
+    else if (RaidMode && B.Trace!=TrailState::None)
+    {
+        const FVector Signal(135.,-45.,44.);
+        Strut(Steel,{135.,-45.,55.},Signal,4.);
+        Socket(Signal,6.6,B.Tracking() && !Jumping ? TrackSignal : INDEX_NONE,
+            B.Supplied() ? Tool::Tower : B.HasCache() ? Tool::Crate : Tool::Beacon,TrailHint,true);
+        Dial(Signal,6.6,B.Supplied() ? 16 : 4*int32(B.Trace),16,B.Tracking() ? Amber : Mint);
+    }
+    else if (RaidMode && B.Rescue!=Aid::None)
+    {
+        const FVector Signal(135.,-45.,44.);
+        Strut(Steel,{135.,-45.,55.},Signal,4.);
+        Socket(Signal,6.6,B.Assisting() ? ApproachPod : INDEX_NONE,Tool::Pod,RescueHint,B.Rescue!=Aid::Missed);
+        Dial(Signal,6.6,B.Assisting() ? (B.AirLeft+29)/30 : 18,18,
+            B.Transfer ? Mint : B.AirLeft<=150 ? Scarlet : Amber);
+    }
+    else if (RaidMode && D.HasColony() && !Jumping && !B.bSharedMine)
     {
         const bool Started=B.Landing.Tick>0;
         FString H=TEXT("Salt Reach  /  G\n");
-        if (!Started) H+=B.Fit.Gear[0]>0 ? TEXT("Infantry, walkers and drones.\nCosts one fighter pack.\nHold for 40 s. Up to two crates.") :
+        if (!Started) H+=B.Fit.Gear[0]>0 ? TEXT("One pack. Mine becomes wary.\nHold 40 s for up to two crates.\nWithin 10 s of G on the surface\nL for timber or M for iron.") :
             TEXT("Pack fighter stores for a landing.");
-        else if (B.Landing.Tick<FAquilaLanding::End)
+        else if (B.Landing.Tick<B.Landing.FinishTick())
             H+=FString::Printf(TEXT("Guard robots %d / opposition %d\nReconnect. Early jump leaves them."),B.Landing.FriendlyAlive(),B.Landing.EnemyAlive());
-        else H+=B.Landing.bWon ? FString::Printf(TEXT("Mine held. %d crates aboard."),B.ShoreCargo) : TEXT("Mine overrun.");
+        else H+=B.Landing.bWon ? FString::Printf(TEXT("Road held. %d crates aboard."),B.ShoreCargo) : TEXT("Road overrun.");
+        if (B.ToolBerthOpen()) H+=TEXT("\nL for timber or M for iron.");
+        if (B.HarvestedTimber()) H+=FString::Printf(TEXT("\n%d timber aboard. Jump to keep."),B.HarvestedTimber());
+        else if (B.bLogging && B.Landing.Tick<B.Landing.FinishTick()) H+=TEXT("\nL on surface for forester views.");
+        else if (B.DrilledIron()) H+=FString::Printf(TEXT("\n%d iron aboard. Jump to keep."),B.DrilledIron());
+        else if (Started && B.bDrilling && B.Landing.Tick<B.Landing.FinishTick())
+        {
+            H+=TEXT("\nM on surface for miner views.");
+            if (B.Landing.bSecondRun) H+=TEXT("\nDefend both loads until pickup.");
+            else if (B.Landing.Tick<=B.Landing.SecondClose) H+=TEXT("\nN on return for a second load.");
+        }
+        if (!Started && B.Opening.Custom()) H+=TEXT("\n")+B.Opening.Summary();
         H+=TEXT("\n7/8 walker   V fly  C assault  Z siege\nR scout   B dock   K strike   G orbit");
         Strut(Steel,{135.,-45.,55.},{135.,-45.,44.},4.);
         Socket({135.,-45.,44.},6.6,SendGuards,Tool::SurveyRobot,H,Started || B.Fit.Gear[0]>0);
@@ -163,8 +279,10 @@ void AAquilaAtlas::Commands()
     };
     if (RaidMode)
     {
-        Health(0,{96.,-64.,-10.},3.56,Tool::Fighter,
-            FString::Printf(TEXT("Fighters %.0f%%"),B.WingHealth()),B.WingHealth());
+        FString Wing=FString::Printf(TEXT("Fighters %.0f%%"),B.WingHealth());
+        if (Yard.CrewTicket.IsValid()) Wing+=B.ScoutRounds<0 ? TEXT("\nScout lost. Hauler aboard.") :
+            FString::Printf(TEXT("\nScout / %d heavy rounds"),B.ScoutRounds);
+        Health(0,{96.,-64.,-10.},3.56,Tool::Fighter,Wing,B.WingHealth());
         Health(1,{108.,-60.,-15.},4.,Tool::Magazine,
             FString::Printf(TEXT("%d shots left"),B.Ammo),100.*B.Ammo/(22+Fit.Tier*4));
     }
@@ -231,9 +349,17 @@ void AAquilaAtlas::Commands()
     const FVector GatePort(123.,44.,-34.);
     if (RaidMode)
     {
-        const FString JumpHint=Clear ? TEXT("Extract. Clear route.") : TEXT("Extract under fire.");
+        FString JumpHint=Clear ? TEXT("Extract. Clear route.") : TEXT("Extract under fire.");
+        if (B.Armed() && B.Exposed() && B.Fuse()<=120) JumpHint+=TEXT("\nBlast before departure!");
+        if (B.Assisting()) JumpHint+=TEXT("\nLeave both survivors behind.");
+        if (B.Tracking()) JumpHint+=TEXT("\nLeave the cache. Retry later.");
+        if (B.HasCache()) JumpHint+=TEXT("\nKeep five or hail [H] to return them.");
+        if (B.Supplied()) JumpHint+=TEXT("\nFive already delivered to Salt Reach.");
+        if (B.Rescue==Aid::Aboard) JumpHint+=TEXT("\nBring two home for four supplies.");
         Socket(GatePort,6.5,Jumping ? INDEX_NONE : Extract,Tool::Gate,
-            Jumping ? Phase : JumpHint+TEXT("\nSurvive four seconds. Only cargo aboard comes home."),!Fault);
+            Jumping ? Phase : JumpHint+TEXT("\nSurvive four seconds. Only cargo aboard comes home.")+
+                (B.Recovery==RecoveryState::Ordered || B.Recovery==RecoveryState::Inbound ?
+                    TEXT("\nWreck crate will stay behind.") : TEXT("")),!Fault);
         Dial(GatePort,6.5,Jumping ? FMath::CeilToInt(B.EscapeLeft*4.f) : 16,16,
              Jumping ? Blue : Clear ? Mint : Amber);
     }

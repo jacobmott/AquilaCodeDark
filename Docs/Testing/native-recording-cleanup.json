@@ -1,0 +1,62 @@
+{
+  "round": 104,
+  "scope": "Aquila Unreal walkthroughs watched through round 102 and the screened raw frames from round 103. Jake confirmed all walkthroughs in chat. No automatic expiry for future footage.",
+  "startedUTC": "2026-12-20T22:50:23.193645+00:00",
+  "completedUTC": "2026-12-20T22:50:39.441354+00:00",
+  "priorInventorySHA256": "4ee02fd6b399602cbdd5f2f6b0c746ae95770d367d9901410ca055efcad3c7e2",
+  "reviewedPathsSHA256": "94f9a933b6c537b7a67cc695457856597fc1bb728e3e062c4cedd4900c95c0b1",
+  "removalReceipts": {
+    "batches": 63,
+    "receiptHashesSHA256": "2d9abd85a0b3e28b7abc5bacaa2834a3b2b3187ebc33dae54f7eb42fdfac18f4"
+  },
+  "before": {
+    "paths": 162134,
+    "distinctContents": 98830,
+    "distinctFiles": 162024,
+    "bytesCountingHardLinksOnce": 258242999014,
+    "unclassified": 0,
+    "temporary": 162099,
+    "keep": 35
+  },
+  "removed": {
+    "frames": {
+      "count": 118329,
+      "bytes": 197103474316
+    },
+    "report": {
+      "count": 111,
+      "bytes": 5688345899
+    },
+    "originals": {
+      "count": 110,
+      "bytes": 5684766913
+    },
+    "intermediate": {
+      "count": 33,
+      "bytes": 1126969040
+    }
+  },
+  "removedFiles": 118583,
+  "removedBytes": 209603556168,
+  "after": {
+    "paths": 43551,
+    "distinctContents": 35992,
+    "distinctFiles": 43441,
+    "bytesCountingHardLinksOnce": 48639442846,
+    "unclassified": 0,
+    "temporary": 43516,
+    "keep": 35
+  },
+  "afterInventorySHA256": "712ca81bf263cdf4751fb1da6b93b7fb9b32b15a848b60163c53940ec2af209d",
+  "driveFreeBefore": 56811020288,
+  "driveFreeImmediatelyAfter": 266635718656,
+  "checks": [
+    "Fresh inventory matched the previous scan byte for byte. Only temporary single-link local files were selected.",
+    "Confirmed 68 complete frame sequences in 43 capture runs. Omitted frames with report or test references.",
+    "Checked fingerprints and HTTP range replies for 111 report copies. Read stream headers and decoded the first frame of 143 source and intermediate exports.",
+    "Previewed report without selected files. Verified no selected Git paths. Compared identity, size, modification times and hard link counts at removal.",
+    "All 43,551 remaining inventory paths retained their content hashes and labels. No unexpected missing, replaced or unclassified files.",
+    "The separate game-direction source, test stills and all 35 keep registrations remain intact. Historical receipts describe the files at capture time."
+  ],
+  "limits": "Recorded file sizes differ from spare disk space. No game launch, no new recording. Original inventory labels and individual retirement receipts stay local."
+}

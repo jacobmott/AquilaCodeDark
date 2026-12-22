@@ -281,7 +281,7 @@ FString AAquilaGameMode::ShipyardDirectory() const
 
 bool AAquilaGameMode::LoadCargo()
 {
-    if (Cargo.Job!=INDEX_NONE && !bCargoFault) return true;
+    if ((Cargo.Job!=INDEX_NONE || Cargo.Order()!=INDEX_NONE) && !bCargoFault) return true;
     bCargoFault=HistoryDirectory.IsEmpty() || !Cargo.Load(FPaths::GetPath(HistoryDirectory)/TEXT("Cargo"));
     return !bCargoFault;
 }
@@ -292,6 +292,8 @@ void AAquilaGameMode::Tick(float Seconds)
     // One real-time shuttle. Fast combat and spectator replays never accelerate it.
     if (!bCargoFault && Cargo.Job!=INDEX_NONE && !InReplay() && (!bPaused || ActiveSession==EAquilaSession::Menu))
         bCargoFault=!Cargo.Advance(Seconds);
+    if (!bCargoFault && Cargo.Order()!=INDEX_NONE && !InReplay() && (!bPaused || ActiveSession==EAquilaSession::Menu))
+        bCargoFault=!Cargo.AdvanceWork(Seconds);
     if (bPaused || bFittingOpen || ActiveSession == EAquilaSession::Menu || ActiveSession == EAquilaSession::Boarding) return;
     PhasePaths.Reset();
     if (ReplayFinished())
@@ -415,7 +417,7 @@ void AAquilaGameMode::Command(int32 Id)
 
 void AAquilaGameMode::EndPlay(const EEndPlayReason::Type Reason)
 {
-    if (Cargo.Job!=INDEX_NONE && !bCargoFault && !Cargo.Save())
+    if ((Cargo.Job!=INDEX_NONE || Cargo.Order()!=INDEX_NONE) && !bCargoFault && !Cargo.Save())
         UE_LOG(LogTemp,Warning,TEXT("Cargo | Could not checkpoint the flight. Keeping the last saved position."));
     SaveShop();
     Save();

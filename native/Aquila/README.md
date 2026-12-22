@@ -185,9 +185,161 @@ Select a planet on the chart or on the curved sample rack. Compare ore per trip,
 
 Build each class to unlock the following one. Opening a box does not erase the local record. **Expand** costs ten supplies per level. It adds a bay and grows the city. Level three equips the galaxy's weapon. With two bases, cycle the destination beside **Send 4**. Sending costs six supplies including fuel. The other base receives four after two expeditions or work shifts. A fitted freight relay cuts this to one for new departures. Freight never counts toward local ship unlocks.
 
+#### Cutter trials on Windows
+
+Found a base and select a cutter. Use **T** at the station or the wrench above the right side of the fitting ring. Practice is free. You can test both designs anywhere. Hover over the wrench’s circled **i** to check local availability.
+
+1. **1** runs the stock cutter, **2** the silk drive and **3** the ice shield. Press again to restart. The shuttle goes for one wreck crate. The ship starts its four-second jump at nine seconds. Anything still outside stays behind.
+2. **Space** switches between intercepting and holding position, then repeats the run. Compare each tactic separately. The trial keeps the latest results until you leave. No supplies, ships or real wrecks change hands.
+3. A silk port such as Xanen sells the drive. An ice port sells the shield. Any port can learn [foreign designs](#trading-for-cutter-plans-on-windows). Finish a trial for a design the port knows. **Enter** shows the four-supply price. Press **Y** to pay, **Enter** again to cancel or **Esc** to return to the fitting ring. You can also click the corresponding controls.
+4. The refit follows the selected cutter through launch, reload and safe return. It does not consume a fitting bay. Losing that cutter destroys its equipment. Earlier builds cannot read a yard containing refitted cutters.
+
+Silk increases pursuit and waypoint speed by 85%. The ice shield recharges while holding position. A green link shows when the cutter shields a nearby shuttle. Pursuit, movement and jumping break the link. Both designs work independently of level-three regional weapons. [Windows checks](../../Docs/Testing/native-cutter-refits.json).
+
+#### Recovering a lost ship’s cargo on Windows
+
+Losing a ship in **PvE Extraction** leaves a signal at its planet. The highest-grade sealed crate aboard survives. An empty ship leaves a gray crate of scrap. You lose the hull, fitted gear, ore and robots. The loss itself pays nothing.
+
+1. On the universe chart, press **R** or choose the tug in the gold rings. It leads to the oldest outstanding wreck. On a galaxy chart the search stays in that galaxy. Surveying a system also marks planets with wrecks. Following the signal takes you to the dock without launching.
+2. Select a spare or build a replacement. The wrench in construction adds two supplies per shift when stock is below eight. Inspect the launch gate to check the lost ship’s class, number and crate grade.
+3. In orbit, press **R** or choose the overhead tug. One free slot is required. A loaded shuttle finishes its current trip before heading to your wreck. Ordinary salvage operates separately on the same shuttle.
+4. Wait for the light under the tug to turn green. Jump safely to bank the crate. Leaving before docking keeps the signal for a later trip. If the shuttle falls, its replacement retries.
+
+One wreck per expedition, oldest first at that planet. After docking, the recovered crate faces the same risks as other cargo. Losing the replacement retires the old signal and leaves one new wreck with the best crate aboard.
+
+Older completed losses have no saved location. Only new losses leave signals. Older builds cannot read saves containing wrecks. Patrol salvage and simulator claims keep their original rules.
+
+#### First contact on Windows
+
+In **PvE Extraction**, launch at an ocean world with a contested mine. Before deploying guards, press **H** or select the dish above the right side of the bridge. The local delegate can be biological or cybernetic. The call pauses ships, mining, salvage and the wave clock together.
+
+The bridge drops away. Aquila speaks for your digital core. The Tide Choir or Mera answers above the planet. Neither hologram is a button. The conversation has no labels, subtitles, cursor or control panel. Listen for the pauses.
+
+1. After the greeting, press **1** or left-click to ask about the split. Hearing the offer costs nothing.
+2. After the delegate finishes, press **Enter** or left-click again to agree. Leave one slot free beyond any cargo on the returning shuttle. One sealed crate at the site's danger grade and the agreed ore enter your exposed hold.
+3. Right-click, **H** or **Escape** ends the conversation at any time. After signing, **H** recalls the receipt. Jump home safely to keep your share.
+
+Windows uses the installed English speech voices. The game sends no microphone input. Reduced motion holds a wide shot and keeps the speaking animation.
+
+Walking away before signing leaves **G** available. Sending guards spends one fighter pack for a chance at two crates and ends negotiations. Signing rules out a landing for this trip and needs no fighter pack. Orbital enemies remain hostile.
+
+#### Return visits on Windows
+
+Each mine remembers its last encounter with you. Check the offer before launch or hail the delegate again.
+
+| Last action here | Your next deal | What changes if you sign |
+| --- | --- | --- |
+| None | One crate and one ore | The settlement trusts you. |
+| Signed a deal | One crate and two ore, with a possible offer of plans instead of ore | You keep their trust. |
+| Sent guards | One crate and no ore | You regain their trust. |
+
+An early jump or a lost ship still counts. Only safe extraction banks the shipment. If you neither sign nor send guards, the old terms stay. Other mines have their own terms, even in the same region.
+
+Earlier saves start with no recorded visits. An unfinished landing or deal counts when the trip ends. Older builds cannot load a yard once it records a visit.
+
+#### Trading for cutter plans on Windows
+
+Return to the same ocean mine after a peaceful deal. The Tide Choir offers ice shield plans. Mera offers silk drive plans. They offer only designs your port still needs. Inspect the bridge dish for the offer and controls before opening the channel.
+
+1. Press **H** before landing. After the greeting, **2** asks for plans. **1** or a left click asks for ore.
+2. Listen to the terms. Press **Enter** or click to sign. **Escape** leaves an unsigned offer without spending anything. Both deals give you one crate. Choosing plans gives the settlement both units of ore.
+3. Extract safely. The shipyard in that galaxy learns the design. If the ship falls, the plans are lost even if you salvage the crate. You can negotiate again.
+4. With a cutter selected at that port, press **T** and try **2** for silk or **3** for ice. Each installation costs four supplies. One kit per cutter. Your port keeps the plans if you lose a fitted ship.
+
+Earlier builds cannot read saves with plans aboard or learned. [Windows trade checks](../../Docs/Testing/native-design-trade.json).
+
+#### Answering a distress call on Windows
+
+Bring home a partner’s cutter plans. Return to a mine where your last deal with that partner was peaceful. Look for the gold lamps on the dish. The Tide Choir has two singers adrift. Mera has two relay engineers to save.
+
+1. Press **H** before landing. After the greeting, **2** asks about the pod. **1** or a click still requests the ore deal.
+2. After the reply, **Enter** or a click accepts. **Escape** ends the call. Leaving before acceptance costs nothing. The air clock pauses during calls. Accepting commits the trip to rescue and rules out troops and trade.
+3. You have **18 seconds**. Press **B** or select the pod instrument to approach the gold ring. Hold still beside the pod for **three continuous seconds**. Moving resets that progress. Weapons keep firing. Green lights and a rising chime confirm both passengers boarded. **H** lets you tell their partner.
+4. Extract safely to earn **four supplies** for this port. Passengers use no cargo slots. A timeout, early departure or ship loss pays nothing. Return to retry. Each partner rewards one rescue per regional port.
+
+Saves with a rescue in progress or completed need this build or later. [Windows rescue checks](../../Docs/Testing/native-partner-rescue.json).
+
+#### Escaping the ambush on Windows
+
+After bringing the two survivors home, return to a friendly ocean mine belonging to that partner in the same region. On arrival Neri, a Tide Choir singer, or Kes, a relay engineer, calls automatically. The crew speaks first above the planet. Combat pauses. The channel closes after Aquila replies. **H** or **Escape** skips the call and starts the countdown.
+
+1. **Eight seconds** from the end of the call. The red ring stays at the entry point. Press **B**, click the blue beacon or select the lit destination to follow the crew’s route. You can also choose your own course.
+2. Keep the center of your ship **outside the ring** when the mines explode. The alarm drops in pitch when you cross to safety. Weapons stay active. A hit costs 45 points, shields first. An early jump works only if it finishes before the blast.
+3. After the blast, press **H** to speak to the crew again. You can still trade or land as usual. A return, early jump or loss settles the warning once per partner at this regional port. No second rescue payment.
+
+Active trips from older saves continue unchanged. Earlier builds cannot read saves with this warning. [Windows checks](../../Docs/Testing/native-crew-warning.json).
+
+#### Tracking raiders on Windows
+
+After surviving the mine blast, press **H** to call Neri or Kes. If you already left, return to a friendly ocean mine of that partner in the same region. You can pick up the trail there, including from a round 108 save.
+
+1. Wait for both voices. **1** keeps the ore trade. **2** asks about the raiders. After the reply, **Enter** accepts. **H** or **Escape** closes the call. Accepting the trail rules out a landing or ore deal this trip.
+2. Press **B** or click the violet signal. Stop beside it to scan. Repeat at the second signal. You can steer and stop manually. Rising notes confirm both scans. Combat continues.
+3. Approach the revealed depot with **B** or steer to its bay. Stop to take the cache. The cargo disappears from the bay and the lights turn green.
+4. Jump home for **five supplies** at this port. The cache uses no crate slot. Leaving early or losing the ship leaves the route open for another attempt. One delivery per partner at this regional port.
+
+Keep older builds away from saves with an active trail or delivered cache. [Windows depot checks](../../Docs/Testing/native-raider-depot.json).
+
+#### Rebuilding Salt Reach on Windows
+
+1. With the cache aboard, **jump home** to keep all five supplies or press **H** to call the crew. In the call, **2** asks how the crew could use them.
+2. Wait for the reply. **H** or **Escape** before confirmation leaves the cache aboard. **Enter** or a fresh click after the offer sends all five immediately. The settlement keeps them even if you lose the ship afterward.
+3. Watch the paired gates close for Neri, or see Kes raise the island relay. **H** closes the call. Revisit this mine and hail the crew to see what changed. Regular trade reopens on the next trip.
+
+If you already banked the cache, you can instead send **five supplies from port** on a later friendly visit to that partner in the same region. Keep five spare after fitting the ship. Press **H**, then **2** after the greeting. The crew confirms the cost before you agree. One repair per partner per regional port, only at the chosen mine. Keep earlier builds away from saves with a repair. [Windows checks](../../Docs/Testing/native-rebuilding.json).
+
+#### A peaceful landing on Windows
+
+1. Return on a later flight to the exact friendly mine you helped rebuild. Keep your guards aboard. Press **H** to hail Neri or Kes. After the greeting, **2** asks to visit. **1** still opens the ore deal if you have room.
+2. Wait for both voices. **Enter** or a new click accepts the invitation. **Escape** or **H** declines. The raid pauses while you talk and while the shuttle is away. Reloading resumes in orbit.
+3. Watch the approach and tour, or pick a view after touchdown. **1** shows the shuttle, **2** the repair, **3** the steps and **4** the harbour. **F** holds the current view. Fly with **WASD**, rise with **E** and descend with **Q**. Right drag turns. Scroll moves forward or back. Hold **Shift** to fly faster.
+4. **G** or **Escape** returns to orbit. During approach either key cancels the landing. During ascent either skips the rest of the flight. You can trade after returning. The visit itself spends no supplies and grants no cargo.
+
+[Windows landing checks](../../Docs/Testing/native-waterfront.json).
+
+#### The first ferry home on Windows
+
+1. Return to the friendly town whose sea wall or relay you repaired. Hail with **H**, ask to visit with **2** after the greeting and accept with **Enter** after the invitation.
+2. After touchdown, press **B** to light the pier beacon. The route stays open even if you leave before the ferry docks. You can also leave the beacon dark and decide another day.
+3. Follow the crossing automatically, choose any shore view or fly freely. **B** returns to the ferry camera. **G** or **Escape** takes you back to orbit. You can still call to trade.
+
+On later visits, the families are home and the ferry runs regularly. Only that repaired town changes. No supplies spent or cargo awarded for signalling. Earlier saves load with the beacon off. Keep earlier builds away from saves with an open route. [Windows checks](../../Docs/Testing/native-ferry.json).
+
+#### The outer islands on Windows
+
+1. [Visit a repaired town](#the-first-ferry-home-on-windows). Once down, press **B** if the ferry route is closed.
+2. **R** reserves the next crossing. Press it again while waiting to cancel. Boarding waits for the open ramp and for arriving families to step ashore.
+3. At the islands, **1** or **B** shows the jetty. **2** rings the lighthouse bell. **3** shows the bridge. **4** plays the grove chimes. Try both bells in either order, then press **3** or **5** to see the water light up. **5** overlooks both islands.
+4. Fly freely with **WASD**, **Q** and **E**. Hold the right mouse button to look around. The ferry waits for you.
+5. Once the side gate opens, **R** sails back to town. **G** or **Escape** takes you back to orbit at any point.
+
+The route survives a reload. Bell progress lasts for this visit. The ride spends no supplies and awards no cargo. [Windows checks](../../Docs/Testing/native-islands.json).
+
+#### The submerged observatory on Windows
+
+1. [Ride to the islands](#the-outer-islands-on-windows) and ring the two bells with **2** and **4**, in either order. The hatch rises beside the bridge. **3** shows it from above while you are on the surface.
+2. Press **6** to dive. An early request waits for the hatch to open. **6** again cancels or takes you back to the surface.
+3. Underwater, use **1** for the reef, **2** for the lens and **3** to light the chart. Six planets appear. Look for a pale ring around the one you are visiting. **4** shows the passing fish and **5** looks down on the chamber. Free camera controls work underwater.
+4. **R** returns to town by ferry. **G** or **Escape** leaves for orbit, even from below. The hatch and chart reset on leaving the shore visit. The saved ferry route remains available.
+
+[Windows checks](../../Docs/Testing/native-observatory.json).
+
 #### Salt Reach on Windows
 
-In **PvE Extraction**, select an ocean planet with a contested mine. Choose a danger-one system for a first visit. In the local yard, take at least one pack of fighter stores and leave room for two crates. Launch, then select the robot on the upper left of the bridge or press **G**. The first order spends one pack for two rifle robots, two heavy bipeds and two flying drones. Each rifle robot and heavy biped carries a small scout. The opposition has the same mix. Returning to the cameras is free. A suspended landing keeps its original squad until that trip ends.
+In **PvE Extraction**, select an ocean planet with a contested mine. Choose a danger-one system for a first visit. In the local yard, take at least one pack of fighter stores and leave room for two crates.
+
+**Before launch**, press **G** at the base or select the robot on the fitting deck. Choose a pad below each walker or use the left and right arrow keys to cycle the 8 m and 6.2 m frames respectively. Inspect a circled **i** to read the order without selecting it. The green mark shows the choice.
+
+| Control from left to right | Opening order |
+| --- | --- |
+| Circular arrow | Auto. The taller walker starts in siege mode and later flies. The shorter walker closes for assault. |
+| Cannon | Siege. Keep a cannon on the ground to shell the battery and enemy units. |
+| Double chevron | Assault. Advance with the rotary gun and maul. |
+| Wings | Air support. Walk clear of the ramp, then take off. |
+
+Use **G**, **Escape** or the central return arrow to go back to fitting. Dismiss pinned information first. Review both orders at the launch gate. The preview is free. Leaving the site clears an unlaunched plan. Launch saves both roles for this trip, including after a restart. Both automatic choices keep the earlier deployment. Older builds cannot resume trips with custom roles.
+
+**In orbit**, choose [first contact](#first-contact-on-windows) or send guards. To deploy, select the robot on the upper left of the bridge or press **G**. The first order spends one pack for two rifle robots, two heavy bipeds and two flying drones. Each rifle robot and heavy biped carries a small scout. The opposition has the same mix. Returning to the cameras is free. A suspended landing keeps its original squad until that trip ends.
 
 | Control | View or order |
 | --- | --- |
@@ -196,6 +348,8 @@ In **PvE Extraction**, select an ocean planet with a contested mine. Choose a da
 | **Tab** | Cycle through surviving infantry, walkers and drones. A lost feed follows another survivor if available. |
 | **5** / **6** | Mine / city approach |
 | **7** / **8** | Follow the 8 m or 6.2 m walker after it exits the dropship. |
+| **M** | Dispatch the [iron miner](#mountain-mine-on-windows) in the first ten seconds. Press again to switch cameras. |
+| **N** | During the return countdown, send the miner back for a second load. Hold 24 seconds longer. |
 | **Z** / **C** | Set the followed walker to siege artillery or close assault. Flying walkers land first. |
 | **V** / **T** | Transform the followed walker for air support or restore automatic orders. |
 | **R** / **B** | Launch its scout for reconnaissance and support fire or call it back to the dock. |
@@ -210,6 +364,25 @@ Use orders in follow or optics view. Either walker can take any of the three job
 Scout controls also work while watching a rifle robot. The scouts launch on their own. The smaller walker’s scout dives at an enemy after scouting. Press **B** before impact to save it. Press **R** after docking to send a scout out again. A spent scout is gone for the trip.
 
 Orbital combat continues. Hold the site through the dropship’s return, about 40 seconds. A win adds up to two crates to free spaces in the ship’s hold. Jump home alive to keep them. One deployment per trip. Saving and exiting from orbit resumes on the bridge. Older builds cannot read a trip saved after a landing order.
+
+#### Forest on Windows
+
+1. In PvE Extraction, visit a contested ocean mine at Salt Reach. Try danger one. Pack fighter stores and leave two cargo spaces.
+2. Press **G** in orbit to send the guards. Press **L** on the surface within ten seconds to send the forester. It shares the dropship with the guards. **M** picks the [miner](#mountain-mine-on-windows) instead. The first worker selected keeps the berth.
+3. Press **L** again to switch between the tracking camera and the robot’s saw or rack. Follow a walker with **7** or **8**. **G** switches between the ground and orbit. On the surface, **L** returns to the forester.
+4. Hold the road until pickup at 40 seconds. Jump home alive. Each ground crate that fits carries one timber. The sealed crates keep their own rewards. With the shuttle docked, select **Stock** in the Treasure Room to see your timber.
+
+One tree per landing. Timber has no recipe yet. Use the updated build to resume forest saves. [Windows checks](../../Docs/Testing/native-forest.json).
+
+#### Mountain mine on Windows
+
+1. In PvE Extraction, choose an ocean world with a contested mine. Pack one set of fighter stores and leave two spaces free. Try danger one.
+2. In orbit, press **G** to send the guards. Press **M** during the first ten seconds of descent. The miner rides on the same dropship. It waits for the squad to clear the ramp.
+3. Follow the miner into the mountain. Press **M** to alternate between the exterior camera and the cutter’s view. **7** or **8** follows a walker. **G** switches between orbit and the surface. On the surface, **M** returns to an active miner. Changing views leaves both fights running.
+4. When the first bin fills, stay on any surface camera for the countdown. Let it expire for the usual 40-second landing. Press **N** for another trip. The same guards face four new attackers. They keep their damage and any scouts they have left. The dropship waits another 24 seconds at no extra cost in fighter stores.
+5. Hold the mine until the dropship returns to orbit. Jump home alive. Each ground crate that fits adds one iron per load. One free slot can bring back two iron on a second run. Two slots can bring back four. Two iron pay for a [fighter magazine](#fighter-workshop-on-windows). The crates stay sealed. A lost fight, full hold, early jump or destroyed ship costs both loads.
+
+Skipping **M** keeps the earlier guard trip. Keep older builds away from saves with a second order or extra iron awaiting delivery. [First load](../../Docs/Testing/native-mountain-mine.json) · [Second load](../../Docs/Testing/native-second-load.json).
 
 #### Engraved controls
 
@@ -485,6 +658,23 @@ The first finished robot upgrades that cargo save. Use this version or newer to 
 
 In the machine shop, reach the gallery beside an occupied fighter and hold **Z** to look at its pilot. Release to restore your view. Delta Tree’s robot has an amber eye. Glacier Tongue’s has a cyan eye. [Earlier pilot checks](../../Docs/Testing/native-command-chair.json) · [Model and camera](../../knowledge/architecture.md#robot-crews-and-fighter-seats)
 
+### Fighter workshop on Windows
+
+Open **Aquila – Extraction** and select the AI core below the expedition gate. Build both starter robots. Open crates in the Treasure Room for iron, copper and silica. The independent Vale shuttle remains available in the Treasure Room even if you lose both robots.
+
+1. Select the mill between the return arrow and vault. Inspect the circled **i** on the three rounds for your iron count. Select the rounds to start. Watch two billets reach the mill and the cargo robot deliver one magazine. A paid job resumes after restart.
+2. The fighter stays parked until you select its small model. Amber lamps mean loaded. Green means both robots will join your next **new** extraction. Select again before launch to stand down. Escape returns to the presses, then dispatch.
+3. Use the expedition gate. Inspect the fighter gauge in orbit for remaining heavy rounds. The scout flies the lead fighter. The hauler rides the ship. After twelve heavy shots the fighter uses ordinary ammunition. Any unused heavy rounds expire at trip end.
+4. Losing that fighter costs the scout, even if you refit the wing. Losing the ship costs both robots. Select a lost robot’s press to rebuild. Inspect its mark for required and held materials. Only one paid order can run at a time.
+
+| Order | Cost from opened crates | Time |
+| --- | --- | --- |
+| Fighter magazine | 2 iron | 12 seconds |
+| Scout | 2 iron and 1 silica | 5 seconds |
+| Cargo robot | 4 iron and 2 copper | 5 seconds |
+
+The first two kits stay free. The workshop uses available grades from lowest to highest. Paid orders consume materials immediately and cannot be canceled. Older builds cannot load saves with workshop orders, deployed crews or missing robots. [Windows checks](../../Docs/Testing/native-workshop.json)
+
 ### Robot crews on Windows
 
 You operate the ship through robots. Choose **Aquila – Extraction** from Windows Start. Visit a galaxy home base and press **8** for the service pier. The robot by the rail holds a case while a recovered module awaits installation. Install the last loose module and revisit the pier to see empty clamps. Another unit patrols the lane.
@@ -509,7 +699,7 @@ Hover over a circled i to inspect. Pin a reader to check the destination. Dismis
 
 Service runs automatically after departure. The upper indicator shows progress from inspection to launch. The two arcs on each occupied berth track hull and shield. Twelve cells count ten rounds each. Four sockets track missiles. The arm checks which fighter needs work. A crossed berth stays empty. Inspect the hardware for exact counts. Escape dismisses the reader first, then pauses or resumes service. This simulator uses its own stock. Extraction repair supplies remain separate.
 
-[Isolated checks](../../Docs/Testing/native-carrier-service.json) · [Fighter delivery](http://127.0.0.1:8984/media/r81-fighter.mp4) · [Turret handoff](http://127.0.0.1:8984/media/r81-turret.mp4)
+[Isolated fighter delivery and turret handoff checks](../../Docs/Testing/native-carrier-service.json)
 
 The guarded Windows test starts a fresh duel with one deliberately empty mount. One fighter is lost in combat. Use a new isolated profile for each combination of Delta or Glacier and Fighter, Turret or Keep. Only deliveries support filming.
 

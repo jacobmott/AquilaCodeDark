@@ -95,6 +95,27 @@ def evidence(root, files):
     return refs
 
 
+def retired_reviews(root, missing):
+    """Count completed removals only for the exact temporary registration.
+
+    Keep the original labels. A change in content, a later registration or a
+    replacement at the same path must still be visible to the next review.
+    """
+    retired = {}
+    for path in sorted(local(root, STORE / "retired").glob("*.json")):
+        receipt = json.loads(local(root, path).read_bytes())
+        if receipt.get("schema") != 1 or not receipt.get("completedUTC") or not receipt.get("purpose"):
+            raise ValueError(f"Invalid review removal receipt: {path}")
+        for item in receipt["files"]:
+            key = item["path"], item["sha256"]
+            registration = missing.get(key)
+            if (registration and registration["retention"] == "temporary"
+                    and registration["registeredUTC"] == item["registeredUTC"]
+                    and not os.path.lexists(root / item["path"])):
+                retired[key] = item["bytes"]
+    return retired
+
+
 def inventory(root=ROOT):
     store = local(root, STORE)
     labels = {}
@@ -139,8 +160,11 @@ def inventory(root=ROOT):
                    unclassified=sum(f["retention"] == "unclassified" for f in files),
                    temporary=sum(f["retention"] == "temporary" for f in files),
                    keep=sum(f["retention"] == "keep" for f in files))
-    data = dict(summary=summary, files=files, missingOrReplaced=[
-        dict(path=name, sha256=digest) for name, digest in sorted(labels)])
+    retired = retired_reviews(root, labels)
+    data = dict(summary=summary, files=files,
+                retiredReviews=dict(paths=len(retired), bytes=sum(retired.values())),
+                missingOrReplaced=[dict(path=name, sha256=digest)
+                                   for name, digest in sorted(labels) if (name, digest) not in retired])
     write_json(store / "inventory.json", data)
     return data
 
@@ -159,6 +183,7 @@ def main():
         register(paths, "temporary" if args.review else "keep", args.purpose)
     result = inventory()
     print(json.dumps(result["summary"]))
+    print("Completed review removals:", json.dumps(result["retiredReviews"]))
     print("Missing or replaced:", len(result["missingOrReplaced"]))
     print(STORE / "inventory.json")
 

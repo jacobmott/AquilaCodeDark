@@ -45,22 +45,103 @@ private:
     friend class FAquilaServiceWalk;
     friend class FAquilaRobotTour;
     friend class FAquilaCoreWalk;
+    friend class FAquilaWorkshopWalk;
     friend struct FAquilaConsole;
     friend class FAquilaAtlasWalk;
     friend class FAquilaRaidWalk;
-    enum class EGroundLens { Lander, Field, Chase, Sensor, Mine, City, Free };
+    enum class EGroundLens { Lander, Field, Chase, Sensor, Mine, City, Free, Miner, Cutter };
     static constexpr int32 SendGuards=260;
+    enum EContactOrder { HailMine=261, ProposeSplit, SignSplit, EndCall, ProposeDesign, ProposeRescue,
+        ApproachPod, EvadeMines, ProposeDepot=290, TrackSignal, ProposeRebuild, ProposeVisit };
+    enum class ECall { Closed, Greeting, Terms, DesignTerms, RescueTerms, Warning, DepotTerms, RebuildTerms, Restoring, VisitTerms };
+    bool HearingTerms() const
+    {
+        return Call==ECall::Terms || Call==ECall::DesignTerms || Call==ECall::RescueTerms ||
+            Call==ECall::DepotTerms || Call==ECall::RebuildTerms || Call==ECall::VisitTerms;
+    }
+    ECall Call=ECall::Closed;
+    TSharedPtr<struct FAquilaExchange> Exchange;
+    UPROPERTY() TObjectPtr<class UAudioComponent> ChannelAudio;
+    UPROPERTY() TObjectPtr<UProceduralMeshComponent> Projections;
+    FVector BridgeEye=FVector::ZeroVector;
+    FRotator BridgeLook=FRotator::ZeroRotator;
+    bool bBridgeCursor=false;
+    float ChannelTime=0.f;
+    void CloseChannel();
+    void BeginExchange();
+    void AdvanceExchange(float Seconds);
+    void PlayRadio(const TArray<int16>& Stereo,int32 Rate);
+    void BeaconTone();
+    void MineTone();
+    bool HeardExchange() const;
+    bool ContactOrder(int32 Key);
+    void DrawContact();
+    void ContactInput(APlayerController& PC);
     bool bGround=false;
+    // A shore visit is a view of a paused sortie. Its clock never enters a save.
+    bool bVisiting=false;
+    double ShoreTime=0.,LiftTime=-1.,NextSurf=0.;
+    enum class EShoreView { Tour, Pier, Repair, Steps, Harbour, Free, Ferry };
+    EShoreView ShoreView=EShoreView::Tour;
+    double FerryTime=-1.;
+    bool bFirstCrossing=false;
+    bool SignalFerry();
+    void FerryCamera();
+    void DrawFerry();
+    enum class EPassage { None, Waiting, Outbound, Exploring, Returning };
+    EPassage Passage=EPassage::None;
+    double DockTime=0.,BellTime=-100.;
+    int32 IslandView=0,Chimes=0,LastChime=0;
+    bool RideFerry();
+    void AdvanceFerry(double Seconds);
+    void IslandCamera();
+    void VisitLookout(int32 View);
+    void DrawIslands();
+    double HatchAt=-1.,DiveAt=-1.,ChartAt=-1.;
+    bool bDepthScene=false;
+    bool BelowWater() const { return DiveAt>=0. && ShoreTime>=DiveAt; }
+    bool ToggleObservatory();
+    void DeepCamera();
+    void DrawHatch();
+    void DrawObservatory();
+    void DrawReef();
+    void OceanSound();
+    UPROPERTY() TObjectPtr<class UTexture2D> DuskTexture;
+    UPROPERTY() TObjectPtr<class UTexture2D> WaterTexture;
+    UPROPERTY() TObjectPtr<class UTexture2D> SandTexture;
+    void BeginVisit();
+    void LiftOff();
+    void EndVisit();
+    void AdvanceVisit(float Seconds);
+    void ShoreCamera();
+    void ShoreSound(bool Engines);
+    void DrawPier();
+    FVector Shuttle() const;
     EGroundLens GroundLens=EGroundLens::Lander;
     FVector OrbitEye=FVector::ZeroVector;
     FRotator OrbitLook=FRotator::ZeroRotator;
     int32 Watched=0;
     double Arm=11.,Pan=0.,ChaseTilt=0.;
     UPROPERTY() TObjectPtr<UProceduralMeshComponent> Coast;
+    UPROPERTY() TObjectPtr<UProceduralMeshComponent> MineTerrain;
+    UPROPERTY() TObjectPtr<UProceduralMeshComponent> ForestTerrain;
+    void BuildForest();
+    void DrawForester();
+    bool FollowForester();
+    void ForesterCamera();
+    void BuildMineTerrain();
+    void DrawIronMine();
+    bool FollowMiner();
+    bool SendMinerBack();
+    void MinerCamera();
     UPROPERTY() TObjectPtr<UProceduralMeshComponent> Sky;
+    bool bInlet=false;
+    UPROPERTY() TObjectPtr<class UTexture2D> BeachTexture;
+    UPROPERTY() TObjectPtr<class UTexture2D> InletTexture;
     void ToggleSurface();
     void SetLens(EGroundLens Lens);
     void GroundInput(APlayerController& PC,float Seconds);
+    void PanSurface(APlayerController& PC,float Seconds);
     void FlySurface(FVector Motion,double Yaw,double Pitch,double Wheel);
     void UpdateLens();
     void DrawLanding();
@@ -69,7 +150,7 @@ private:
     enum Order { ReadOnly=0, Menu=1, Home, Reset, Previous, Next, JumpBack, Jump, Explore, History, Confirm,
         Hunt, Defend, Mine, Collect, Flee, Upgrade, Resume, Hold, Bread=30, Trait=40,
         LocalBase=50, FoundBase, Chart, Growth, Shift, Freight, NextPort, Launch, Extract, StartWave,
-        PortNext, FitRecycler=62, FitRelay, CashSupply,
+        PortNext, FitRecycler=62, FitRelay, CashSupply, WreckSignal,
         SelectHull=66, BuildHull=70, Pack=74, Unpack=79, Service=84, Earlier=88, Later, WarpTo, Locate, Survey=92, Point=100 };
     enum Brush { Fog, Spiral, Nova, Ring, Panel, Chevron, Burst, Rail, Force, Diamond, Bracket, Line, Glyphs };
     struct Node { int32 Key; FVector Center; double HalfWidth,HalfHeight; FString Tip; };
@@ -140,7 +221,11 @@ private:
     bool CampaignOrder(int32 Key);
     void RunRaid(float Seconds);
     // The player can leave any camera and fly freely without moving the machines.
-    enum EDockView { ApproachView, Concourse, Outfitting, Industry, Logistics, Construction, Navigation, Pier, Gantry, ViewCount };
+    enum EDockView { ApproachView, Concourse, Outfitting, Industry, Logistics, Construction, Navigation, Pier, Gantry, Muster, ViewCount };
+    static constexpr int32 RoleSwitch=270;
+    FAquilaLandingPlan Draft;
+    double WingPreview[2]={};
+    void DrawMuster();
     enum EDockOrder { Visit=200, Inspect=220, ExitDeck=240, EmptySocket, Tank, HullInfo, ChartInfo, FreightInfo, Manifest };
     int32 Deck=ApproachView;
     float Course=0.f, OpenTime=0.f, Notice=0.f, Discharge=0.f;
@@ -155,6 +240,11 @@ private:
     void DockTarget(int32 Key,FVector At,double Radius,const FString& Hint);
     void DrawModules(const FAquilaBase& Base);
     void DrawFitting(const FAquilaBase& Base);
+    enum ERefitOrder { OpenTrial=280, TryStock, TrySilk, TryIce, ChangeTactic, QuoteKit, BuyKit, LeaveTrial };
+    TSharedPtr<struct FAquilaRefitTrial> Trial;
+    void RefitOrder(int32 Key);
+    void RefitInput(APlayerController& PC);
+    void DrawTrial();
     void DrawConstruction(const FAquilaBase& Base);
     void DrawServices(const FAquilaBase* Base);
     void DrawDockLights(FVector At,double R,int32 Material,double Phase);
@@ -206,8 +296,10 @@ private:
     FVector MarkAnchor(const Inlay& Item) const;
     void DrawMark(int32 Index,bool Active,double Pulse);
     enum EDispatch { Expedition=1, Match, Simulator, Arena, Map, Treasure, Memory, HistoryBook, Boarding,
-        ResumeDelta, ResumeGlacier, ShopDelta, ShopGlacier, ShipCore, CoreBack, ScoutPress, FreightPress, CargoHatch };
-    bool bCoreOpen=false;
+        ResumeDelta, ResumeGlacier, ShopDelta, ShopGlacier, ShipCore, CoreBack, ScoutPress, FreightPress, CargoHatch,
+        Workshop, CutMagazine, ArmFighter };
+    bool bCoreOpen=false, bWorkshop=false;
+    void DrawWorkshop();
     double Assembling[2]={-1.,-1.};
     void DrawCore();
     void CoreStand();

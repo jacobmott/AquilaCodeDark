@@ -23,6 +23,7 @@ namespace AquilaYardArt
 
     struct FPlating
     {
+        int32 Half=0;
         TArray<FVector> Vertices,Normals;
         TArray<int32> Indices;
 
@@ -46,9 +47,29 @@ namespace AquilaYardArt
 
         void Loft(std::initializer_list<FStation> Rows)
         {
-            for (const auto* P=Rows.begin(); P!=Rows.end(); ++P)
+            // Each loft is monotone along the keel. Insert the break station
+            // once in the pooled mesh, closing the cut with the usual end cap.
+            if (!Half) { Join(Rows.begin(),Rows.end()); return; }
+            TArray<FStation,TInlineAllocator<8>> Clipped;
+            for (auto* P=Rows.begin();P!=Rows.end();++P)
             {
-                const bool First=P==Rows.begin(), Last=P+1==Rows.end();
+                if (P!=Rows.begin() && P[-1].X<0. && P->X>0.)
+                {
+                    const auto& A=P[-1];
+                    const double F=-A.X/(P->X-A.X);
+                    Clipped.Add({0.,FMath::Lerp(A.Y,P->Y,F),FMath::Lerp(A.Z,P->Z,F),
+                        FMath::Lerp(A.Width,P->Width,F),FMath::Lerp(A.Height,P->Height,F)});
+                }
+                if (P->X*Half>=0.) Clipped.Add(*P);
+            }
+            if (Clipped.Num()>1) Join(Clipped.GetData(),Clipped.GetData()+Clipped.Num());
+        }
+
+        void Join(const FStation* Begin,const FStation* End)
+        {
+            for (const auto* P=Begin; P!=End; ++P)
+            {
+                const bool First=P==Begin, Last=P+1==End;
                 const FVector Axis(P->X,P->Y,P->Z);
                 for (int32 I=0; I<8; ++I)
                 {
@@ -66,9 +87,10 @@ namespace AquilaYardArt
         }
     };
 
-    static void Build(UProceduralMeshComponent* Mesh,int32 Tier)
+    static void Build(UProceduralMeshComponent* Mesh,int32 Tier,int32 Half)
     {
         FPlating Skin,Spine;
+        Skin.Half=Spine.Half=Half;
         if (Tier==0)
         {
             // Cutter. Blunt bow, exposed engine yoke and two raised salvage booms.
@@ -115,6 +137,34 @@ namespace AquilaYardArt
     }
 }
 
+void AAquilaOrbitStage::PlateHull(int32 Tier,const FVector& At,const FQuat& Turn,double Size,int32 Half)
+{
+    using namespace AquilaOrbitArt;
+    const int32 Kind=Tier+(Half<0 ? 4 : Half>0 ? 8 : 0);
+    int32 Index=DrawnHulls;
+    while (Index<HullClasses.Num() && HullClasses[Index]!=Kind) ++Index;
+    if (Index==HullPool.Num())
+    {
+        auto* Hull=NewObject<UProceduralMeshComponent>(this);
+        Hull->SetupAttachment(RootComponent);
+        Hull->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        Hull->SetGenerateOverlapEvents(false);
+        Hull->SetCanEverAffectNavigation(false);
+        Hull->SetCastShadow(false);
+        AquilaYardArt::Build(Hull,Tier,Half);
+        Hull->SetMaterial(0,Effects[Alloy]->GetMaterial(0));
+        Hull->SetMaterial(1,Effects[Dark]->GetMaterial(0));
+        Hull->RegisterComponent();
+        HullPool.Add(Hull);
+        HullClasses.Add(Kind);
+    }
+    HullClasses.Swap(DrawnHulls,Index);
+    HullPool.Swap(DrawnHulls,Index);
+    auto* Hull=HullPool[DrawnHulls++].Get();
+    Hull->SetRelativeTransform(FTransform(Turn,At,FVector(Size)));
+    Hull->SetVisibility(true);
+}
+
 void AAquilaOrbitStage::DrawHull(int32 Tier,const FVector& At,const FQuat& Turn,double Length,bool Friendly)
 {
     using namespace AquilaOrbitArt;
@@ -140,29 +190,8 @@ void AAquilaOrbitStage::DrawHull(int32 Tier,const FVector& At,const FQuat& Turn,
     }
 
     // Pool immutable geometry by class. No collision, navigation or per-frame mesh cooking.
-    int32 Index=DrawnHulls;
-    while (Index<HullClasses.Num() && HullClasses[Index]!=Tier) ++Index;
-    if (Index==HullPool.Num())
-    {
-        auto* Hull=NewObject<UProceduralMeshComponent>(this);
-        Hull->SetupAttachment(RootComponent);
-        Hull->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-        Hull->SetGenerateOverlapEvents(false);
-        Hull->SetCanEverAffectNavigation(false);
-        Hull->SetCastShadow(false);
-        AquilaYardArt::Build(Hull,Tier);
-        Hull->SetMaterial(0,Effects[Alloy]->GetMaterial(0));
-        Hull->SetMaterial(1,Effects[Dark]->GetMaterial(0));
-        Hull->RegisterComponent();
-        HullPool.Add(Hull);
-        HullClasses.Add(Tier);
-    }
-    HullClasses.Swap(DrawnHulls,Index);
-    HullPool.Swap(DrawnHulls,Index);
-    auto* Hull=HullPool[DrawnHulls++].Get();
     const double Size=Length/1000.;
-    Hull->SetRelativeTransform(FTransform(Turn,At,FVector(Size)));
-    Hull->SetVisibility(true);
+    PlateHull(Tier,At,Turn,Size,0);
     const int32 Trim=Friendly ? Blue : Scarlet;
     const int32 Bridge=Friendly ? Mint : Amber;
     auto Local=[&](FVector V){return At+Turn.RotateVector(V*Size);};
@@ -653,6 +682,7 @@ void AAquilaOrbitStage::RenderYard(const FAquilaAtlasWorld& World,const FAquilaB
         const FVector Hero=AquilaDockArt::Anchor(Tier);
         const double Length=AquilaDockArt::HullLength(Tier);
         DrawHull(Tier,Hero,Aim,Length,true);
+        if (!Tier) DrawCutterKit(Yard->Kit(Yard->Berths[0][0]),Hero,Aim,false);
         // Only the full-size home ship gets inspection detail. Keep the
         // original research hull, distant silhouettes and combat art intact.
         if (Tier<3)

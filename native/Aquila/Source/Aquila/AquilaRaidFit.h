@@ -2,6 +2,9 @@
 
 #include "CoreMinimal.h"
 
+// Separate from the level-three regional gun and the consumable fitting plan.
+enum class EAquilaCutterKit : uint8 { Stock, Silk, Ice };
+
 // Packed at the local berth. Only unused stores and fitted pods survive a return.
 struct FAquilaRaidFit
 {

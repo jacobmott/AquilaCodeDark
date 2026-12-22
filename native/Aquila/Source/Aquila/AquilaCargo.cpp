@@ -13,6 +13,8 @@ namespace AquilaCargo
 constexpr double Times[]={9.,12.,15.};
 constexpr int32 SuitCost=5, MaxWrecks=1048576;
 constexpr uint32 Magic=0x31435141, WithRobots=0x32435141; // AQC1 and AQC2
+constexpr uint32 Workshop=0x33435141; // AQC3 distinguishes spent starter kits and paid orders.
+constexpr uint32 WithTimber=0x34435141; // AQC4 adds a timber balance to the workshop layout.
 constexpr int32 MaxBytes=512+16*MaxWrecks;
 
 FString Slot(const FString& Folder,uint32 Revision)
@@ -44,7 +46,7 @@ int32 FAquilaCargo::Total() const
 
 bool FAquilaCargo::Valid() const
 {
-    if (Job<INDEX_NONE || Job>2 || LastTier<INDEX_NONE || LastTier>=Tiers ||
+    if (Timber<0 || !WorkshopValid() || Job<INDEX_NONE || Job>2 || LastTier<INDEX_NONE || LastTier>=Tiers ||
         Recovered.Num()>AquilaCargo::MaxWrecks || Recovered.Contains(FGuid())) return false;
     if (Job==INDEX_NONE)
     {
@@ -71,12 +73,26 @@ bool FAquilaCargo::Valid() const
 // Fixed-width, bounded fields. The only variable length is the set of claimed wrecks.
 bool FAquilaCargo::Serialize(FArchive& Ar,FAquilaCargo& S)
 {
-    // Old holds retain their exact format until the first robot is installed.
-    uint32 Tag=S.Robots ? AquilaCargo::WithRobots : AquilaCargo::Magic;
+    // Retain the earlier layout for every hold without timber.
+    uint32 Tag=S.Timber ? AquilaCargo::WithTimber :
+        (S.Lost || S.Work!=INDEX_NONE || S.Rack!=Empty) ? AquilaCargo::Workshop :
+        S.Robots ? AquilaCargo::WithRobots : AquilaCargo::Magic;
     uint8 Suit=uint8(S.bSuit)|(S.Robots<<1);
     Ar << Tag << S.Revision << S.Seed << S.Delivery << Suit << S.Job << S.Remaining << S.Duration << S.LastTier;
-    if (!S.Revision || (Tag!=AquilaCargo::Magic && Tag!=AquilaCargo::WithRobots)) return false;
-    if (Tag==AquilaCargo::Magic ? Suit>1 : (Suit<2 || Suit>7)) return false;
+    if (!S.Revision || Suit>7) return false;
+    if (Tag==AquilaCargo::Workshop || Tag==AquilaCargo::WithTimber)
+    {
+        uint8 State=S.Rack;
+        Ar << S.Lost << S.Work << S.Elapsed << State << S.Magazine;
+        if (Ar.IsError() || State>Deployed) return false;
+        S.Rack=ELoad(State);
+        if (Tag==AquilaCargo::WithTimber)
+        {
+            Ar << S.Timber;
+            if (Ar.IsError() || S.Timber<1) return false;
+        }
+    }
+    else if (Tag==AquilaCargo::Magic ? Suit>1 : (Tag!=AquilaCargo::WithRobots || Suit<2)) return false;
     S.bSuit=(Suit&1)!=0;
     S.Robots=Suit>>1;
     for (int32 T=0; T<Tiers; ++T)
@@ -194,26 +210,48 @@ bool FAquilaCargo::ClaimSite(FGuid WreckId)
     return Commit(Next);
 }
 
-bool FAquilaCargo::Deposit(const int32 (&Delivered)[Tiers],FGuid Receipt)
+bool FAquilaCargo::FitsHarvest(const int32 (&Delivered)[Tiers],int32 Iron,int32 Wood)
 {
-    // Journal the expedition receipt in the same transaction as its boxes.
-    // Recovery after an interrupted shipyard acknowledgment must not pay twice.
-    if (Receipt.IsValid() && Recovered.Contains(Receipt)) return true;
-    FAquilaCargo Next=*this;
-    if (Receipt.IsValid()) Next.Recovered.Add(Receipt);
+    if (!Iron && !Wood) return true;
+    if (Wood ? (Iron || Wood<1 || Wood>2) : (Iron!=1 && Iron!=2 && Iron!=4)) return false;
+    // One timber or up to two iron per shore crate. Both crates must match
+    // the site's danger grade. Gray salvage never counts.
+    const int32 Required=Wood ? Wood : (Iron==4 ? 2 : 1);
+    for (int32 I=1;I<Tiers;++I) if (Delivered[I]>=Required) return true;
+    return false;
+}
+
+// Only mutate the copy about to be committed. The same receipt covers the
+// sealed cargo, harvest and returning crew when present.
+bool FAquilaCargo::AddManifest(const int32 (&Delivered)[Tiers],int32 Iron,int32 Wood,bool AllowEmpty,bool ShipLost)
+{
+    if (!FitsHarvest(Delivered,Iron,Wood) || Stock[0][0]>MAX_int32-Iron || Timber>MAX_int32-Wood) return false;
     bool Any=false;
     for (int32 T=0; T<Tiers; ++T)
     {
         if (Delivered[T]<0 || Boxes[T]<0 || Delivered[T]>MAX_int32-Boxes[T]) return false;
-        Next.Boxes[T]+=Delivered[T];
-        if (Delivered[T]>0) Any=true;
+        Boxes[T]+=Delivered[T];
+        if (Delivered[T]) Any=true;
     }
-    return Any && Commit(Next);
+    Stock[0][0]+=Iron;
+    Timber+=Wood;
+    return Any ? !ShipLost : AllowEmpty;
+}
+
+bool FAquilaCargo::Deposit(const int32 (&Delivered)[Tiers],FGuid Receipt,int32 Iron,int32 Wood)
+{
+    // Journal the expedition receipt in the same transaction as its boxes.
+    // Recovery after an interrupted shipyard acknowledgment must not pay twice.
+    if ((Iron || Wood) && !Receipt.IsValid()) return false;
+    if (Receipt.IsValid() && Recovered.Contains(Receipt)) return true;
+    FAquilaCargo Next=*this;
+    if (Receipt.IsValid()) Next.Recovered.Add(Receipt);
+    return Next.AddManifest(Delivered,Iron,Wood,false,false) && Commit(Next);
 }
 
 bool FAquilaCargo::FinishRobot(int32 Slot)
 {
-    if (Slot<0 || Slot>=RobotCount || HasRobot(Slot)) return false;
+    if (Slot<0 || Slot>=RobotCount || HasRobot(Slot) || NeedsReplacement(Slot)) return false;
     // Each press starts with one matching kit. Only a finished, saved unit
     // consumes the kit. A duplicate or stale order never grants a second one.
     FAquilaCargo Next=*this;

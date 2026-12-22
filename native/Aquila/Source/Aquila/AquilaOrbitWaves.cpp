@@ -85,7 +85,7 @@ float FAquilaOrbitBattle::WingHealth() const
 
 void FAquilaOrbitBattle::Service(int32 Index)
 {
-    if (!bRaid || Locked() || Index<0 || Index>3) return;
+    if (!bRaid || Locked() || Armed() || Index<0 || Index>3) return;
     if (BreakLeft<=0.f) { Status=TEXT("Wait for a break between waves."); return; }
     if (FMath::RoundToInt(BreakLeft*30.f)<=600) { Status=TEXT("Too late to start a 20 second service."); return; }
     if (!Fit.Gear[Index]) { Status=TEXT("No spare packs for this job."); return; }
@@ -117,14 +117,16 @@ void FAquilaOrbitBattle::Service(int32 Index)
 
 void FAquilaOrbitBattle::SkipBreak()
 {
-    if (bRaid && !Locked() && BreakLeft>0.f) OpenWave();
+    if (bRaid && !Locked() && !Armed() && BreakLeft>0.f) OpenWave();
 }
 
 void FAquilaOrbitBattle::Extract()
 {
     if (!bRaid || Locked()) return;
+    MissPod();
     EscapeLeft=4.f;
     bMoving=bHunting=bSalvaging=bHarvesting=bMiner=bShuttle=false;
+    LeaveBeacon();
     if (Payload) Wrecks.Add({Shuttle,bHeavy,Payload});
     Payload=0;
     Status=Threats() ? TEXT("Jump charging under fire.") : TEXT("Clear route. Charging jump.");
@@ -132,9 +134,11 @@ void FAquilaOrbitBattle::Extract()
 
 void FAquilaOrbitBattle::LoseShip()
 {
+    MissPod();
     bLost=true;
     bMoving=bHunting=bSalvaging=bHarvesting=bMiner=bShuttle=false;
     EscapeLeft=0.f;
+    LeaveBeacon();
     Wrecks.Add({Flagship,true,24+Landed+Payload});
     Payload=0;
     // Retain the manifest only for the loss receipt. The host never credits a lost ship.
@@ -144,7 +148,7 @@ void FAquilaOrbitBattle::LoseShip()
 void FAquilaOrbitBattle::MineStep()
 {
     // Reserve the salvage shuttle's entire returning load before dispatching any ore.
-    const int32 Free=Fit.Capacity()-Landed-Payload;
+    const int32 Free=FreeSlots();
     bMiner=bHarvesting && Free>0;
     if (!bMiner) return;
     ++MiningTicks;
@@ -165,30 +169,202 @@ void FAquilaOrbitBattle::MineStep()
     Status=TEXT("Mining cargo aboard. Extract to secure it.");
 }
 
+bool FAquilaOrbitBattle::CanHail() const
+{
+    return bRaid && !Locked() && !Armed() && World.HasColony() && !Landing.Tick;
+}
+
+bool FAquilaOrbitBattle::CanShare() const
+{
+    // The shuttle already owns the space for its entire incoming load.
+    return CanHail() && Rescue==ERescue::None && Trace==ETrace::None && !bSharedMine && FreeSlots()>0;
+}
+
+bool FAquilaOrbitBattle::ShareMine(int32 Amount)
+{
+    if (!CanShare() || Amount<0 || Amount>2) return false;
+    // Only the exposed hold changes. No inventory credit until a safe jump.
+    bSharedMine=true;
+    ++Landed;
+    ++Delivered[World.Danger];
+    SignedOre=Amount;
+    Ore+=SignedOre;
+    Status=FString::Printf(TEXT("Salt Reach agreement. 1 crate and %d ore aboard. Extract to keep your share."),SignedOre);
+    return true;
+}
+
 bool FAquilaOrbitBattle::DeployGuards()
 {
-    if (!bRaid || Locked() || !World.HasColony() || Landing.Tick || Fit.Gear[0]<1) return false;
+    if (!CanHail() || Rescue!=ERescue::None || Trace!=ETrace::None ||
+        bSharedMine || Fit.Gear[0]<1 || !Opening.Valid()) return false;
     --Fit.Gear[0];
-    Landing.Begin(World.Danger);
+    Landing.Begin(World.Danger,false,false,Opening);
     Status=TEXT("Guards descending. Watch the mine or stay in orbit.");
+    return true;
+}
+
+bool FAquilaOrbitBattle::ToolBerthOpen() const
+{
+    return bRaid && !Locked() && !Armed() && World.HasColony() && !bSharedMine &&
+        Rescue==ERescue::None && Trace==ETrace::None && !bDrilling && !bLogging &&
+        Landing.bWalkers && Landing.Tick>=1 && Landing.Tick<=DrillDeadline;
+}
+
+bool FAquilaOrbitBattle::StartLogging()
+{
+    if (!ToolBerthOpen()) return false;
+    bLogging=true;
+    Status=TEXT("Forester dispatched. Guard the road until the timber returns.");
+    return true;
+}
+
+bool FAquilaOrbitBattle::StartDrill()
+{
+    if (!ToolBerthOpen()) return false;
+    bDrilling=true;
+    Status=TEXT("Iron drill dispatched. Hold the mine until pickup.");
+    return true;
+}
+
+bool FAquilaOrbitBattle::CanOrderSecondRun() const
+{
+    return bRaid && bDrilling && !Locked() && !Armed() && !Landing.bSecondRun &&
+        Landing.Tick>=Landing.SecondOpen && Landing.Tick<=Landing.SecondClose &&
+        Landing.FriendlyAlive()>0 && FreeSlots()>0;
+}
+
+bool FAquilaOrbitBattle::OrderSecondRun()
+{
+    if (!CanOrderSecondRun()) return false;
+    Landing.bSecondRun=true;
+    Status=TEXT("Second load ordered. Hold the mine for both loads.");
     return true;
 }
 
 void FAquilaOrbitBattle::GroundStep()
 {
-    if (!Landing.Tick || Landing.Tick>=FAquilaLanding::End) return;
+    if (!Landing.Tick || Landing.Tick>=Landing.FinishTick()) return;
     Landing.Step();
-    if (Landing.Tick!=FAquilaLanding::End) return;
+    if (Landing.Tick!=Landing.FinishTick()) return;
     if (!Landing.bWon)
     {
-        Status=TEXT("Mine overrun. No ground cargo.");
+        Status=bLogging ? TEXT("Road overrun. Timber lost.") : TEXT("Mine overrun. No ground cargo.");
         return;
     }
     // Respect the salvage shuttle's reservation. Normal mining is a separate route.
-    ShoreCargo=FMath::Clamp(Fit.Capacity()-Landed-Payload,0,2);
+    ShoreCargo=FMath::Clamp(FreeSlots(),0,2);
     Landed+=ShoreCargo;
     Delivered[World.Danger]+=ShoreCargo;
     Status=ShoreCargo ? TEXT("Ground cargo aboard. Extract to keep it.") : TEXT("Mine held. No free cargo slots.");
+    if (DrilledIron()) Status=FString::Printf(TEXT("Mine held. %d iron aboard. Extract to keep it."),DrilledIron());
+    if (bLogging) Status=HarvestedTimber() ?
+        FString::Printf(TEXT("Road held. %d timber aboard. Extract to keep it."),HarvestedTimber()) :
+        TEXT("Road held. No space for timber.");
+}
+
+bool FAquilaOrbitBattle::TakeRoute()
+{
+    if (!Armed() || Locked()) return false;
+    Navigate(SafePoint());
+    Status=TEXT("Following the blue lights. Weapons free.");
+    return true;
+}
+
+bool FAquilaOrbitBattle::AmbushValid() const
+{
+    if (Ambush==EAmbush::None) return true;
+    if (!bRaid || !World.HasColony() || Rescue!=ERescue::None) return false;
+    if (Incoming() || Armed())
+    {
+        if (bSharedMine || Landing.Tick || Wave!=1 || Fuse()<=0 || Fuse()>FuseTicks) return false;
+        return !Incoming() || (Time==0. && Remainder==0. && Flagship==MineCenter() &&
+            !bLost && !bExtracted && !EscapeLeft && !bHunting && !bMoving);
+    }
+    return (Ambush==EAmbush::Evaded || Ambush==EAmbush::Hit) && Fuse()<=0;
+}
+
+FVector FAquilaOrbitBattle::SignalPoint() const
+{
+    const double Side=World.LinkedEnvoy() ? 1. : -1.;
+    if (Trace==ETrace::First) return {580.*Side,-260.,0.};
+    if (Trace==ETrace::Second) return {560.*Side,360.,0.};
+    return {-260.*Side,610.,0.};
+}
+
+bool FAquilaOrbitBattle::FollowSignal()
+{
+    if (!Tracking() || Locked()) return false;
+    const FVector Target=SignalPoint();
+    const FVector Offset=Flagship-Target;
+    if (Offset.SizeSquared2D()<=210.*210.) Defend();
+    else Navigate(Target+Offset.GetSafeNormal2D()*175.);
+    return true;
+}
+
+void FAquilaOrbitBattle::TraceStep()
+{
+    if (!Tracking() || bMoving || bHunting || FVector::DistSquared2D(Flagship,SignalPoint())>210.*210.) return;
+    if (Trace==ETrace::First)
+    {
+        Trace=ETrace::Second;
+        Status=TEXT("Drive signature matched. Follow the second signal [B].");
+    }
+    else if (Trace==ETrace::Second)
+    {
+        Trace=ETrace::Depot;
+        Status=TEXT("Raider depot located. Approach the loading bay [B].");
+    }
+    else
+    {
+        Trace=ETrace::Aboard;
+        Status=TEXT("Cache aboard. Jump to keep five supplies or hail [H] to give them back.");
+    }
+}
+
+bool FAquilaOrbitBattle::ApproachPod()
+{
+    if (!Assisting() || Locked()) return false;
+    // Stop short, leaving room for a tractor beam between the hulls.
+    if (FVector::DistSquared(Flagship,Lifeboat())<=285.*285.) Defend();
+    else Navigate(Lifeboat()+(Flagship-Lifeboat()).GetSafeNormal2D()*210.);
+    return true;
+}
+
+void FAquilaOrbitBattle::MissPod()
+{
+    if (!Assisting()) return;
+    Rescue=ERescue::Missed;
+    AirLeft=Transfer=0;
+    Status=TEXT("Rescue beacon lost.");
+}
+
+void FAquilaOrbitBattle::RescueStep()
+{
+    if (!Assisting()) return;
+    --AirLeft;
+    Transfer=InReach() ? Transfer+1 : 0;
+    if (Transfer==TransferTicks)
+    {
+        Rescue=ERescue::Aboard;
+        AirLeft=0;
+        Status=TEXT("Two survivors aboard. Jump home.");
+    }
+    else if (!AirLeft) MissPod();
+}
+
+bool FAquilaOrbitBattle::RescueValid() const
+{
+    if (Rescue!=ERescue::None && (!bRaid || !World.HasColony() || bSharedMine || Landing.Tick)) return false;
+    switch (Rescue)
+    {
+        case ERescue::None:
+        case ERescue::Missed: return !AirLeft && !Transfer;
+        case ERescue::Aboard: return !AirLeft && Transfer==TransferTicks;
+        case ERescue::Seeking:
+            return !Locked() && AirLeft>0 && AirLeft<=AirTicks && Transfer>=0 &&
+                Transfer<TransferTicks && Transfer<=AirTicks-AirLeft && (!Transfer || InReach());
+        default: return false;
+    }
 }
 
 void FAquilaOrbitBattle::RaidStep()
@@ -206,6 +382,8 @@ void FAquilaOrbitBattle::RaidStep()
         }
         return;
     }
+    RescueStep();
+    TraceStep();
     Recover();
     GroundStep();
     MineStep();
@@ -231,11 +409,25 @@ bool FAquilaOrbitBattle::SerializeRaid(FArchive& Ar)
         bRaid=true;
     }
     if (!bRaid || bAway || bOre) return false;
-    // WVE1 remains byte-for-byte unchanged on trips without a landing.
+    // Keep WVE1 through WVE4 byte-for-byte for automatic deployments.
     constexpr uint32 Original=0x31455657, WithLanding=0x32455657, MixedLanding=0x33455657, Walkers=0x34455657;
-    uint32 Tag=!Landing.Tick ? Original : Landing.bWalkers ? Walkers : Landing.bMixed ? MixedLanding : WithLanding;
+    constexpr uint32 Planned=0x35455657;
+    constexpr uint32 Shared=0x36455657;
+    constexpr uint32 Returning=0x37455657;
+    // WVE9 holds the dropship for a second load. The two routes are
+    // identical up to the last decision tick, so no extra clock is needed.
+    constexpr uint32 Drilling=0x38455657, Second=0x39455657;
+    // WVEA keeps the same guard orders as a single drill, with a different cargo.
+    constexpr uint32 Forest=0x41455657;
+    if (Ar.IsSaving() && (bDrilling || bLogging) &&
+        (bSharedMine || !Landing.bWalkers || !Landing.Tick || (bDrilling && bLogging))) return false;
+    if (Ar.IsSaving() && Landing.bSecondRun && !bDrilling) return false;
+    uint32 Tag=bLogging ? Forest : bDrilling ? (Landing.bSecondRun ? Second : Drilling) : bSharedMine ? (SignedOre==1 ? Shared : Returning) : Opening.Custom() ? Planned : !Landing.Tick ? Original :
+        Landing.bWalkers ? Walkers : Landing.bMixed ? MixedLanding : WithLanding;
     Ar << Tag << World.Galaxy << World.System << World.Planet;
-    if (Ar.IsError() || (Tag!=Original && Tag!=WithLanding && Tag!=MixedLanding && Tag!=Walkers) || World.Galaxy<0 || World.Galaxy>=AquilaAtlas::Galaxies ||
+    if (Ar.IsError() || (Tag!=Original && Tag!=WithLanding && Tag!=MixedLanding && Tag!=Walkers && Tag!=Planned &&
+        Tag!=Shared && Tag!=Returning && Tag!=Drilling && Tag!=Second && Tag!=Forest) ||
+        World.Galaxy<0 || World.Galaxy>=AquilaAtlas::Galaxies ||
         World.System<0 || World.System>=AquilaAtlas::Stars*AquilaAtlas::Sectors ||
         World.Planet<0 || World.Planet>=AquilaAtlas::Planets) return false;
     if (Ar.IsLoading()) World=AquilaAtlas::Describe(World.Galaxy,World.System,World.Planet);
@@ -277,7 +469,7 @@ bool FAquilaOrbitBattle::SerializeRaid(FArchive& Ar)
         !(Time>=0. && Time<=3600000. && Remainder>=0. && Remainder<1./30.) ||
         MiningTicks<0 || MiningTicks>=2700 || !Percent(Shield) || !Percent(Hull) || !Percent(ShuttleHull) ||
         !Timer(Cooldown) || !Timer(LaunchDelay) || (Hull==0.f)!=bLost || (bLost && EscapeLeft>0.f) ||
-        (bExtracted && EscapeLeft>0.f) || (Locked() && (bMiner || bShuttle || bSalvaging || bHarvesting)) ||
+        (bExtracted && EscapeLeft>0.f) || (Departing() && (bMiner || bShuttle || bSalvaging || bHarvesting)) ||
         (bMoving && bHunting) || Payload<0 || Payload>4 || (Payload && !bShuttle) ||
         Landed<0 || Landed>Fit.Capacity()-Payload || Ore<0 || Ore>5*Landed ||
         Stolen<0 || Stolen>10*Wave || Raids<0 || Raids>2*Wave) return false;
@@ -289,16 +481,54 @@ bool FAquilaOrbitBattle::SerializeRaid(FArchive& Ar)
         Counted+=N;
     }
     if (Counted!=Landed) return false;
-    if (Tag!=Original)
+    bSharedMine=Tag==Shared || Tag==Returning;
+    bDrilling=Tag==Drilling || Tag==Second;
+    bLogging=Tag==Forest;
+    if (!bSharedMine && SignedOre) return false;
+    bool Started=Tag!=Original && !bSharedMine;
+    if (Tag==Planned || bSharedMine || bDrilling || bLogging)
+    {
+        // A pending plan survives a quit in orbit, even before spending the fighter pack.
+        for (auto& Role:Opening.Roles)
+        {
+            uint8 Value=uint8(Role);
+            Ar << Value;
+            Role=EAquilaWalkerOrder(Value);
+        }
+        if (Ar.IsError() || !World.HasColony() || !Opening.Valid()) return false;
+        if (bSharedMine)
+        {
+            // WVE6 always gave one ore. A return agreement stores the exact
+            // quantity. Never replay the transfer when loading either version.
+            if (Tag==Shared) SignedOre=1;
+            else
+            {
+                Ar << SignedOre;
+                if (Ar.IsError() || (SignedOre!=0 && SignedOre!=2)) return false;
+            }
+            if (Landing.Tick || !Delivered[World.Danger] || Ore<SignedOre || Ore>SignedOre+5*(Landed-1)) return false;
+        }
+        else if (Tag==Planned)
+        {
+            Started=Landing.Tick>0;
+            if (!Flag(Started) || !Opening.Custom() || (Ar.IsSaving() && Started && !Landing.bWalkers)) return false;
+        }
+    }
+    if (Started)
     {
         // Replay the bounded surface clock and accepted orders only. The
         // cargo handoff belongs to GroundStep and must never run here.
         int32 At=Landing.Tick;
         Ar << At << ShoreCargo;
-        if (Ar.IsError() || !World.HasColony() || At<1 || At>FAquilaLanding::End ||
+        if (Ar.IsLoading())
+        {
+            Landing.Begin(World.Danger,Tag==WithLanding,Tag==MixedLanding,Opening);
+            Landing.bSecondRun=Tag==Second;
+        }
+        if (Ar.IsError() || !World.HasColony() || At<(Landing.bSecondRun ? Landing.SecondOpen : 1) ||
+            At>Landing.FinishTick() ||
             ShoreCargo<0 || ShoreCargo>2 || ShoreCargo>Delivered[World.Danger]) return false;
-        if (Ar.IsLoading()) Landing.Begin(World.Danger,Tag==WithLanding,Tag==MixedLanding);
-        if (Tag==Walkers)
+        if (Tag==Walkers || Tag==Planned || bDrilling || bLogging)
         {
             int32 Count=Landing.Orders.Num();
             Ar << Count;
@@ -319,7 +549,7 @@ bool FAquilaOrbitBattle::SerializeRaid(FArchive& Ar)
             }
         }
         if (Ar.IsLoading()) while (Landing.Tick<At) Landing.Step();
-        if (Landing.Tick!=At || (ShoreCargo && (At!=FAquilaLanding::End || !Landing.bWon))) return false;
+        if (Landing.Tick!=At || (ShoreCargo && (At!=Landing.FinishTick() || !Landing.bWon))) return false;
     }
     else if (ShoreCargo) return false;
 

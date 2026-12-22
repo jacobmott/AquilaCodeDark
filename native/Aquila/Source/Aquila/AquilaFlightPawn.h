@@ -135,6 +135,7 @@ private:
     friend class FAquilaServiceWalk;
     friend class FAquilaRobotTour;
     friend class FAquilaCoreWalk;
+    friend class FAquilaWorkshopWalk;
     friend struct FAquilaConsole;
     UPROPERTY() TObjectPtr<AAquilaAtlas> ConsoleDeck;
     struct FConsoleHit { int32 Key; FVector2D UV; double Radius; int32 Priority; };

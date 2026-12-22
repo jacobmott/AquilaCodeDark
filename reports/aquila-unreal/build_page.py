@@ -32,6 +32,8 @@ def visual_review(out):
 
     def show(src, number, caption, poster=None):
         if not src:
+            if poster:
+                return page.figure(poster, f"19.{number}", f"{caption} · Temporary playback removed after review.")
             return f"<p>{html.escape(caption)} Local view unavailable.</p>"
         figure = page.figure(src, f"19.{number}", caption)
         return figure.replace("<video ", f'<video poster="{poster}" ') if poster else figure
@@ -160,9 +162,10 @@ def visual_review(out):
         short="Crew route", anchors_html=rooms,
         why="The crew sees both rooms on one walk. A repeated shape could lead you from the shuttle to the cart.")
 
-    evidence = show(local("r19-flight.mp4", load(records["flight"])["clip"]), 1,
-                    "Earlier Windows flight · Delta comes close at 6 seconds. Watch the orange flash at 8.44 seconds.",
-                    local("r19-flash.png", records["flightPoster"]))
+    # The flight master belongs to the earlier game-direction review. Keep its
+    # still here without importing the other report's footage again.
+    evidence = show(local("r19-flash.png", records["flightPoster"]), 1,
+                    "Delta in flight · Flash at 8.44 seconds · Temporary playback removed after review.")
     evidence += """<p>Both editable hulls and their game exports agree within 0.0001 m.
     The distances measure the center of the light. Camera angle and glow size change the visible gap.</p>
     <table><thead><tr><th>Fighter</th><th>Left center to hull</th><th>Right center to hull</th></tr></thead><tbody>"""
@@ -474,9 +477,12 @@ def gallery_players(out, turn):
 
     def player(key, data, number, caption, marks, *, label_turn=turn):
         clip = media(data["file"], f"r{turn}-{key}.mp4")
-        if not clip:
-            return f"<p>{caption} · Local video unavailable.</p>"
         poster = media(data["poster"]["file"], f"r{turn}-{key}.png")
+        if not clip:
+            if turn <= 102:
+                note = f"{caption} · Temporary playback removed after review."
+                return page.figure(poster, f"{label_turn}.{number}", note) if poster else f"<p>{note}</p>"
+            return f"<p>{caption} · Local video unavailable.</p>"
         view = page.figure(clip, f"{label_turn}.{number}", caption).replace(" muted loop playsinline", " muted playsinline")
         if poster:
             view = view.replace("<video ", f'<video poster="{poster}" ')
@@ -556,7 +562,7 @@ def trip_player(out, trip, turn, earlier):
         <p><a href="media/r{turn}-extraction.mp4" download="Aquila-Iovos-{turn}.mp4">Save {"polished" if turn == 70 else "deep space"} trip</a>
         · <a href="{previous}" download="Aquila-Iovos-{earlier}.mp4">Save {"original" if turn == 70 else "previous"} trip</a></p>"""
     elif not previous or not poster:
-        body += "<p>Original trip unavailable locally.</p>"
+        body += "<p>Original playback removed after review.</p>"
     return body
 
 
@@ -585,6 +591,1327 @@ def compare_extraction(out):
     intro += decide.whats_next("aquila-unreal-r70-next", "Home base and fitting are next on the polish list.",
                                short="Next pass")
     return page.entry(70, "Iovos 2 · Before and after chart polish", intro, when="2026-12-18 UTC")
+
+
+def surface_checkpoint():
+    intro = decide.recap(
+        "The forest and mountain mine work on Windows. You can bring timber home, but there's no way to spend it yet. "
+        "My next pick is letting guards build cover from timber.",
+        [("Forest", "One worker cuts one tree per landing."),
+         ("Mine", "The miner can make a second trip if the guards hold the road."),
+         ("Cargo", "Timber and iron reach storage when the shuttle gets home safely."),
+         ("Checks", "The last Windows build passed 15 automated checks and a full trip with shorter waits."),
+         ("Pause", "The game is closed. No build or capture is running.")],
+        dict(did="Saved the restart instructions and the last playable build’s test results.",
+             why="The next session can pick up with combat and gathering resources.",
+             working="You can follow either worker and switch back to the guards.",
+             not_working="Timber has no use yet. Manual controls, speakers, long runs and Android remain untested.",
+             next="Wait for your choice before starting another change."))
+    intro += decide.info_thread(
+        "aquila-unreal-r122-wrap", "Saved the forest checkpoint and separated this session’s work from 159 earlier changes.",
+        body_html=("<p>All 38 local tests for recording and playback tools passed. Both journals and the original wins remain intact.</p>"
+                   "<p>The ship guide still links to a missing download. Builds, assets and recordings stay local.</p>"),
+        short="Session handoff")
+    intro += decide.whats_next(
+        "aquila-unreal-r122-next",
+        "Timber cover could help guards hold the road during a second mining trip. Waiting for your direction.",
+        short="Next session")
+    return page.entry(122, "Forest and mine checkpoint", intro, when="2026-12-22 UTC")
+
+
+def forest_run(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-forest.json").read_bytes())
+    intro = decide.recap(
+        "Your robot can now fell a pine, cut two logs and haul them out of the forest. "
+        "The guards have to hold the road until pickup. Lose the fight or jump early and the timber stays behind.",
+        [("Pack", "Choose a contested ocean mine at danger one. Bring fighter stores and leave two cargo spaces."),
+         ("Dispatch", "Press G in orbit, then L within ten seconds of sending the guards."),
+         ("Choose", "The dropship takes one worker. L sends the forester. M sends the miner."),
+         ("Watch", "L switches between the tracking camera and the robot’s own view. Use 7 or 8 to follow a walker."),
+         ("Return", "Hold for 40 seconds, then jump home alive. Each ground crate that fits carries one timber.")],
+        dict(did="Built a coastal forest, a logging robot and a place for timber in the hold.",
+             why="You can follow the logs from the tree to the ship while your guards fight.",
+             working="Two timber reached port. Reloading kept every crate sealed.",
+             not_working="One tree per landing. Timber has no use yet. Manual play and speaker checks remain open.",
+             next="My pick is to use timber to build cover for your guards."))
+    _, player = gallery_players(out, 121)
+    clip = run["forest"]
+    times = clip["stream"]["stops"]
+    cues = [("fitting", "Fitting"), ("pair", "Walkers"), ("swap", "Set roles"), ("wings", "Air support"),
+            ("brief", "Flight orders"), ("ready", "Launch"), ("orbital", "Send guards"), ("drop", "Descent"),
+            ("ramp", "Ramp"), ("chase", "Guards"), ("forester", "Forester"), ("turn", "Leave the ramp"),
+            ("grove", "Forest trail"), ("clearing", "Clearing"), ("saw", "Saw camera"), ("fall", "Fell the tree"),
+            ("trim", "Cut logs"), ("grip", "Lift log"), ("stack", "Second log"), ("haul", "Haul timber"),
+            ("rack", "Rack camera"), ("trail", "Return trail"), ("board", "Board"), ("lift", "Lift off"),
+            ("return", "Timber aboard"), ("jump", "Extract"), ("home", "Home")]
+    body = player("forest", clip, 1, f'From the forest to orbit · {float(clip["stream"]["duration"]):.1f} seconds · Silent',
+                  [(round(times[key]/30, 3), title) for key, title in cues])
+    battle = next(r for r in run["runs"] if r["test"] == "ForestFilm" and r["passed"] and r["buildTag"] == run["buildTag"])
+    body += (f'<p>Choose Fell the tree for the cut or Second log to watch the crane. '
+             f'{battle["survivors"]} guards survived. The ship returned with {battle["crates"]} sealed crates and {battle["timber"]} timber.</p>'
+             "<p>With the shuttle docked, select Stock in the Treasure Room to check the timber count. "
+             "Sealed crates still roll their own contents. Use the updated game for forest saves.</p>"
+             f'<p>{run["finalRuns"]} automated Windows checks passed on the final build. '
+             "They covered saving mid-fall, switching views, both mine routes, cargo limits and retries after delivery. "
+             "Both original wins and both journals stayed intact.</p>"
+             "<p>A name clash stopped the first build. I fixed it, then changed the camera because the tree hid the robot. "
+             "I also fixed black patches on the leaves.</p>")
+    cargo = run["cargo"]
+    contents = " and ".join(f'{row["amount"]} {row["item"].lower()}' for row in cargo["awards"])
+    body += (f'<p>The separate full playthrough returned {cargo["delivered"]} crates and {cargo["ore"]} ore. '
+             f'One crate gave {contents}. Reload kept {cargo["sealed"]} sealed.</p>')
+    body += inspection_tours(player, run)
+    intro += decide.info_thread("aquila-unreal-r121-forest", "The forester brought two logs back to the dropship.",
+                                body_html=body, short="Watch the harvest")
+    intro += decide.whats_next("aquila-unreal-r121-next",
+                               "A timber barricade could protect the landing road on your next trip. That choice stays open.", short="Next")
+    return page.entry(121, "Timber from the forest", intro, when="2026-12-22 UTC")
+
+
+def second_load(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-second-load.json").read_bytes())
+    intro = decide.recap(
+        "When the first bin fills, you can send the miner back for twice the iron. "
+        "Four more attackers come down the road. Your guards keep their damage and any scouts they have left. "
+        "Lose the fight or jump early and both loads stay behind.",
+        [("Start", "At a contested ocean mine, send guards with G. Press M within ten seconds."),
+         ("One load", "Let the countdown expire. The dropship returns after 40 seconds."),
+         ("Two loads", "Press N during the countdown on any surface camera. Hold another 24 seconds."),
+         ("Defend", "Use 7 or 8 to follow a walker. Press M to check the miner."),
+         ("Extract", "Jump home alive. Each ground crate that fits brings two iron after a second trip.")],
+        dict(did="Added a second cut into the same seam and a counterattack during the return trip.",
+             why="Keeping the dropship on the ground puts the first load at risk.",
+             working="Four iron reached the workshop. Reloading kept the crates sealed.",
+             not_working="Iron only. No manual play or speaker checks yet.",
+             next="My pick is a forest where robots cut and carry timber."))
+    _, player = gallery_players(out, 120)
+    ore = run["mine"]
+    times = ore["stream"]["stops"]
+    cues = [("fitting", "Fitting"), ("pair", "Walkers"), ("swap", "Set roles"),
+            ("wings", "Air support"), ("brief", "Flight orders"), ("ready", "Launch"),
+            ("orbital", "Send guards"), ("drop", "Descent"), ("ramp", "Ramp"), ("chase", "Guards"),
+            ("miner", "Miner"), ("turn", "Leave the pad"), ("portal", "Mountain"), ("enter", "Cave mouth"),
+            ("tunnel", "Tunnel"), ("face", "Iron vein"), ("cut", "Cut iron"), ("optic", "Cutter camera"),
+            ("bin", "Fill the bin"), ("commit", "Decide"), ("back", "Reverse"), ("rear", "Rear camera"),
+            ("loaded", "Send again"), ("out", "Haul out"), ("daylight", "Daylight"), ("returning", "Unload"),
+            ("counter", "Counterattack"), ("guard", "Defend"), ("again", "Second approach"),
+            ("secondface", "Deeper seam"), ("secondcut", "Cut again"), ("secondbin", "Second load"),
+            ("secondback", "Reverse"), ("secondout", "Haul out"), ("board", "Board"),
+            ("lift", "Lift off"), ("return", "Iron aboard"), ("jump", "Extract"), ("home", "Home")]
+    body = player("mine", ore, 1, f'Two loads under fire · {float(ore["stream"]["duration"]):.1f} seconds · Silent',
+                  [(round(times[key]/30, 3), title) for key, title in cues])
+    battle = next(event for event in run["runs"] if event["test"] == "SecondFilm" and event["passed"] and event["buildTag"] == run["buildTag"])
+    body += (f'<p>Jump to Decide for the countdown or Counterattack for the fight. '
+             f'{battle["survivors"]} guards survived. The ship brought home {battle["crates"]} crates in all.</p>'
+             "<p>One fighter pack covers both trips. One free space allows two iron. Two spaces allow four. "
+             "Use the updated game for saved second trips.</p>"
+             f'<p>{run["finalRuns"]} automated Windows checks passed on the final build. '
+             "They covered the order window, an early jump, a full hold and a save during the attack. "
+             "Both journals and both original wins stayed intact.</p>")
+    checks = next(test for test in run["runs"] if test["test"] == "OrbitWaves" and test["buildTag"] == run["buildTag"])
+    body += ("<h3>Which guards held the mine?</h3>"
+             "<p>Each number counts winning walker pairs out of 16. Both walkers kept their opening roles. "
+             "The last column sends available scouts back out when the four attackers arrive.</p>"
+             "<table><thead><tr><th>Danger</th><th>One load</th><th>Two loads</th><th>Two with scouts</th></tr></thead><tbody>")
+    for band, scouts in zip(checks["patrol"], checks["scoutWins"], strict=True):
+        body += (f'<tr><td>{band["danger"]}</td><td>{band["singleWins"]}</td>'
+                 f'<td>{band["doubleWins"]}</td><td>{scouts}</td></tr>')
+    body += ("</tbody></table><p>These are ground battles with fixed opening orders. "
+             "The counts do not predict your odds with different orders or damage in orbit.</p>"
+             "<p>At danger three, two pairs held after sending scouts again. "
+             "Follow a walker or rifle robot and press R to launch an available scout.</p>"
+             "<p>Four early checks failed around pickup. The first patrol overwhelmed the guards even at danger one. "
+             "I lightened the patrol’s armor and adjusted the camera and countdown inside the cave.</p>")
+    cargo = run["cargo"]
+    contents = " and ".join(f'{row["amount"]} {row["item"].lower()}' for row in cargo["awards"])
+    body += (f'<p>The separate full playthrough returned {cargo["delivered"]} crates and {cargo["ore"]} ore. '
+             f'One crate gave {contents}. Reload kept {cargo["sealed"]} sealed. '
+             "Chapter times match round 119.</p>")
+    body += inspection_tours(player, run)
+    intro += decide.info_thread("aquila-unreal-r120-second", "The miner made two trips while the same squad held the road.",
+                                body_html=body, short="Watch both loads")
+    intro += decide.whats_next("aquila-unreal-r120-next",
+                               "A forest would give the robots a different job. Wood has no storage or recipe yet.", short="Next")
+    return page.entry(120, "A second load under fire", intro, when="2026-12-21 UTC")
+
+
+def mine_run(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-mountain-mine.json").read_bytes())
+    intro = decide.recap(
+        "You can now follow a mining robot into the mountain at Salt Reach. "
+        "The robot cuts iron and backs out with a full bin. "
+        "Defend the pickup and jump home to keep the iron.",
+        [("Prepare", "Choose an ocean world with a contested mine. Bring one fighter pack and leave two cargo spaces."),
+         ("Dispatch", "In orbit, press G to send guards. Press M within ten seconds."),
+         ("Watch", "Press M again to switch between the miner and its cutter camera."),
+         ("Fight", "Use 7 or 8 to follow a walker. The miner keeps working."),
+         ("Return", "Each ground crate brings one iron. Two iron make a fighter magazine.")],
+        dict(did="Added a mountain, a working drill and a way to supply the workshop.",
+             why="You can follow the same cargo from the rock face back to your ship.",
+             working="The iron survived a reload. The crates stayed sealed.",
+             not_working="One trip per landing. Only iron so far. Speaker playback untested.",
+             next="My pick is to let you risk a second pickup under fire."))
+    _, player = gallery_players(out, 119)
+    ore = run["mine"]
+    times = ore["stream"]["stops"]
+    cues = [("fitting", "Fitting"), ("pair", "Walkers"), ("swap", "Set roles"),
+            ("wings", "Air support"), ("brief", "Flight orders"), ("ready", "Launch"),
+            ("orbital", "Send guards"), ("drop", "Descent"), ("ramp", "Ramp"), ("chase", "Guards"),
+            ("miner", "Miner"), ("turn", "Leave the pad"), ("portal", "Mountain"), ("enter", "Cave mouth"),
+            ("tunnel", "Tunnel"), ("face", "Iron vein"), ("cut", "Cut iron"), ("optic", "Cutter camera"),
+            ("bin", "Fill the bin"), ("back", "Reverse"), ("rear", "Rear camera"), ("loaded", "Full bin"), ("out", "Haul out"), ("daylight", "Daylight"),
+            ("returning", "Return to ship"), ("lift", "Lift off"), ("return", "Iron aboard"),
+            ("jump", "Extract"), ("home", "Home")]
+    body = player("mine", ore, 1, f'From the cave to the ship · {float(ore["stream"]["duration"]):.1f} seconds · Silent',
+                  [(round(times[key]/30, 3), label) for key, label in cues])
+    body += ("<p>Choose Mountain for the approach or Cut iron for the drill. "
+             "The walkers start on siege and air support.</p>"
+             "<p>Earlier views hid the ramp and clipped rock when the miner reversed. Both views now clear the mountain.</p>"
+             "<p>The miner rides with the guards. No extra pack. "
+             "A full hold, a lost battle or jumping before pickup earns no iron. "
+             "Use the new build for saved mining trips.</p>"
+             f'<p>{run["finalRuns"]} automated Windows checks passed on the final build. '
+             "They covered a saved drill order, camera switches, cargo limits, earlier landings and delivery retries. "
+             "Both journals and both original wins stayed intact.</p>")
+    cargo = run["cargo"]
+    contents = " and ".join(f'{row["amount"]} {row["item"].lower()}' for row in cargo["awards"])
+    body += (f'<p>The separate full trip returned {cargo["delivered"]} crates and {cargo["ore"]} ore. '
+             f'One crate gave {contents}. Reload kept {cargo["sealed"]} sealed. '
+             "Chapter times match round 114.</p>")
+    body += inspection_tours(player, run)
+    intro += decide.info_thread("aquila-unreal-r119-mine", "Two iron reached the workshop without opening a crate.",
+                                body_html=body, short="Follow the miner")
+    intro += decide.whats_next("aquila-unreal-r119-next",
+                               "Next choice stays open. Another load would keep the guards exposed longer.", short="Next")
+    return page.entry(119, "Iron from the mountain", intro, when="2026-12-21 UTC")
+
+
+def resource_sites():
+    intro = decide.recap(
+        "Keep the list small. Follow your robots into the forest, inside the mountain and down to the water. "
+        "Give the planet an ordinary city. A military base can be a separate, optional location.",
+        [("Forest", "Cut trees and haul out wood."),
+         ("Mountain", "Enter a cave and mine different deposits of iron, copper, silica or titanium."),
+         ("Lake", "Pump water into tanks."),
+         ("Ocean", "Robots could catch fish for food."),
+         ("City", "A city can be home to a friendly or hostile civilization.")],
+        dict(did="Recorded the places and jobs you described.",
+             why="A robot’s camera should show where the cargo came from.",
+             working="The ship already stores the four mining materials, water and nutrients.",
+             not_working="Wood has no cargo entry. The new gathering jobs remain unbuilt.",
+             next="My pick is to follow one miner underground and back to the dropship."))
+    intro += decide.info_thread(
+        "aquila-unreal-r118-resources", "Salt Reach currently awards sealed crates for defending the mine.",
+        body_html=("<p>I checked the cargo rules. Crates roll their contents when opened. "
+                   "I’d keep that surprise for salvage and let miners bring back what you saw them cut. "
+                   "Fish could supply nutrients.</p><p>Design only. The game and saves are unchanged.</p>"),
+        short="What comes home")
+    intro += decide.whats_next(
+        "aquila-unreal-r118-next",
+        "First proposed test. Guard the cave entrance while a robot cuts iron. Leave with one load or risk another.",
+        short="Mining first")
+    return page.entry(118, "Where robots gather resources", intro, when="2026-12-21 UTC")
+
+
+def unit_cameras():
+    intro = decide.recap(
+        "Build the places your units can reach. Their cameras give you eyes on the ground. "
+        "You might see city lights from the mine. To see inside the freight yard, send a unit there.",
+        [("Scope", "We only need detailed ground where your units operate."),
+         ("Resources", "Give the mine a loading yard and a road the ore travels."),
+         ("Military base", "A scout over the ridge could spot patrols leaving the gate."),
+         ("City", "An attack could reach the docks that normally receive the ore."),
+         ("Extraction", "Take a load now or hold the road for another while the ship fights overhead.")],
+        dict(did="Recorded how your units determine which parts of a planet need detail.",
+             why="Sending a scout should let you see something you could otherwise miss.",
+             working="You can already switch between robots and look through their eyes.",
+             not_working="The free camera and fixed views can still reveal ground ahead of your squad.",
+             next="My pick is to connect the mine to a nearby base by one road."))
+    intro += decide.info_thread(
+        "aquila-unreal-r117-areas", "Salt Reach already sends two cargo skimmers out when the road clears.",
+        body_html=("<p>I checked the landing and camera code. Today the skimmers appear after the fighting. "
+                   "The squad has no convoy to protect on that road yet.</p>"
+                   "<p>My proposal keeps room to look around your robots. "
+                   "If the only scout watching the base goes down, that view goes with it. "
+                   "Switch to another unit or return to orbit.</p>"
+                   "<p>Design only. The Windows game stays unchanged.</p>"),
+        short="What the squad sees")
+    intro += decide.whats_next(
+        "aquila-unreal-r117-next",
+        "I’d test whether spotting one approaching patrol changes when you leave Salt Reach.",
+        short="One patrol")
+    return page.entry(117, "Where your units can go", intro, when="2026-12-21 UTC")
+
+
+def planet_surface(out):
+    intro = decide.recap(
+        "Yes. Each system has six planets. Only the ocean world lets you land. "
+        "Every ocean world uses the same coast, Salt Reach. You can fight for its mine on your first trip. "
+        "Later, you can visit a town you helped repair.",
+        [("Descent", "Follow the dropship to a pad beside the water."),
+         ("Squad", "Two walkers, two rifle robots and two drones face six raiders."),
+         ("Command", "Look through robot eyes, send scouts or switch walkers between artillery, close combat and flight."),
+         ("Risk", "The battle in orbit continues while your squad fights below."),
+         ("Reward", "Win and bring home up to two crates if you have room and escape alive.")],
+        dict(did="Checked the landing rules and the last Windows tests.",
+             why="Recent additions expanded the peaceful visit. The ground battle still centers on one mine.",
+             working="As the AI core, you can switch between the ground and your ship during combat.",
+             not_working="No walking character, choice of landing site or whole planet to explore.",
+             next="My pick is a second landing site with different terrain and defenses."))
+    root = HERE.parents[1] / "Docs/Testing"
+    earlier = json.loads((root / "native-walkers.json").read_bytes())["landing"]
+    media, _ = gallery_players(out, 88)
+    ramp = media(earlier["poster"]["file"], "r88-walkers.png")
+    body = ("<p>Bring one pack of fighter stores. Press G above a contested ocean mine to send guards. "
+            "The dropship returns after about 40 seconds. Jumping early leaves the mine cargo behind.</p>")
+    body += page.figure(ramp, "116.1", "Walkers leaving the dropship · Round 88") if ramp else "<p>Ramp view unavailable.</p>"
+    body += ("<p>For a peaceful descent, return to the friendly mine where you repaired the sea wall or relay. "
+             "Hail with H, choose 2 after the greeting and press Enter after the invitation. "
+             "Orbital combat pauses for this visit.</p>")
+    film = json.loads((root / "native-observatory.json").read_bytes())["observatory"]
+    stops = film["stream"]["stops"]
+    _, player = gallery_players(out, 114)
+    marks = [("descent", "Shuttle descent"), ("landing", "Harbor"), ("board", "Ferry"),
+             ("islands", "Outer islands"), ("lighthouse", "Lighthouse"), ("bells", "Grove"),
+             ("dive", "Dive"), ("stars", "Underwater observatory"), ("ascent", "Lift off")]
+    body += player("observatory", film, 2, "Peaceful visit · Round 114",
+                   [(round(stops[key]/30, 3), title) for key, title in marks],
+                   label_turn=116).replace(" muted playsinline", " playsinline")
+    body += ("<p>Round 114 passed automated Windows checks for combat landings and shore visits. "
+             "No new game build or manual test this round.</p>")
+    intro += decide.info_thread("aquila-unreal-r116-surface", "The mine fight needs no rescue or quest.",
+                                body_html=body, short="Mine and harbor")
+    intro += decide.whats_next("aquila-unreal-r116-next",
+                               "Give the landing choice a cost. A safer approach could take longer under fire in orbit. Proposal only.",
+                               short="Ground combat")
+    return page.entry(116, "What’s on a planet?", intro, when="2026-12-21 UTC")
+
+
+def combat_priority():
+    intro = decide.recap(
+        "Combat and extraction come first. Keep side quests occasional. The navigator story can wait.",
+        [("Prepare", "Choose what to carry into a fight."),
+         ("Fight", "Give the AI core meaningful orders during each wave."),
+         ("Salvage", "Protect the shuttle while it brings cargo aboard."),
+         ("Extract", "Weigh another wave against the haul already aboard."),
+         ("Refit", "Use what came home to prepare for the next fight.")],
+        dict(did="Changed the development priority.",
+             why="Fighting and getting home with cargo matter on every expedition.",
+             working="Guns aim automatically. The flagship can pursue or defend.",
+             not_working="Holding the flagship back still leaves fighters chasing enemies.",
+             next="My pick is a separate order to recall fighters during combat."))
+    intro += decide.info_thread(
+        "aquila-unreal-r115-priority", "The last expedition cleared its first wave with full hull and no fighters left.",
+        body_html=("<p>Shields still had 89.3% charge. That was one automated fight.</p>"
+                   "<p>Compare the same wave twice. Keep attacking once, then recall the fighters in the second run. "
+                   "Check survivors, hull damage, cargo recovered and time to clear.</p>"
+                   "<p>Planning only. The current game and existing quests stay unchanged.</p>"),
+        short="First wave")
+    intro += decide.whats_next("aquila-unreal-r115-next",
+                               "Fighter recall is a proposal. No quest work planned.", short="Combat first")
+    return page.entry(115, "Combat and extraction first", intro, when="2026-12-21 UTC")
+
+
+def observatory(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-observatory.json").read_bytes())
+    intro = decide.recap(
+        "Ring both bells to open the observatory by the bridge. Dive through the hatch and wake the lens. "
+        "Six planets rise over the reef. Look for the pale ring around the world you’re visiting.",
+        [("Visit", "Hail the repaired town with H, choose 2 after the greeting and press Enter after the reply."),
+         ("Cross", "After landing, open the ferry with B if needed, then press R to ride."),
+         ("Open", "Ring both bells with 2 and 4 in either order."),
+         ("Dive", "Press 6 to descend, then 3 to light the star chart."),
+         ("Return", "Press 6 to surface, R to sail back to town or G for orbit.")],
+        dict(did="Added a flooded observatory at both towns.",
+             why="The answer from the second bell leads to a discovery.",
+             working="Explore freely, light the chart and watch the fish. The ferry waits.",
+             not_working="Models remain temporary. Manual controls, speakers, long sessions and Android remain untested.",
+             next="My pick is to follow a lost navigator’s signal from the chart."))
+    media, player = gallery_players(out, 114)
+    film = run["observatory"]
+    stream = film["stream"]
+    labels = [("contact", "Hail Neri"), ("terms", "Ask to ride"), ("reply", "The invitation"),
+              ("descent", "Approach"), ("landing", "Touchdown"), ("ticket", "Wait at the pier"),
+              ("board", "Board the ferry"), ("channel", "Through the channel"), ("islands", "First sight"),
+              ("berth", "Docking"), ("jetty", "Island jetty"), ("lighthouse", "Lighthouse bell"),
+              ("bridge", "Across the bridge"), ("bells", "Grove chimes"), ("harmony", "The hatch rises"),
+              ("overlook", "Both islands"), ("hatch", "Open hatch"), ("dive", "Dive"),
+              ("reef", "The reef"), ("lens", "Inside the observatory"), ("stars", "Wake the lens"),
+              ("shoal", "Passing fish"), ("surface", "Surface"), ("return", "Board for town"),
+              ("crossing", "Return crossing"), ("pier", "At the pier"), ("ascent", "Lift off"),
+              ("orbit", "Return to orbit"), ("jump", "Jump home"), ("home", "Home port")]
+    view = player("observatory", film, 1, f'Neri’s observatory · {float(stream["duration"]):.1f} seconds · Stereo',
+                  [(round(stream["stops"][key]/30, 3), title) for key, title in labels])
+    body = view.replace(" muted playsinline", " playsinline")
+    body += ("<p>Choose “Grove chimes” to watch the hatch open. Jump to “Wake the lens” for the six notes.</p>"
+             "<p>Underwater, 1 shows the reef, 2 the lens, 4 the fish and 5 the view from above. "
+             "The chart stays lit until you leave for orbit. Both bells reset then too.</p>"
+             "<p>The recording begins after reloading the open ferry route. Earlier flights used shorter waits. "
+             "Two crates and 22 supplies stayed in storage.</p>"
+             f'<p>{run["finalRuns"]} of {run["finalAttempts"]} automated Windows runs passed on the final build. '
+             "One reduced motion run stopped during repairs. A separate island run stopped after one frame. "
+             "Cause unknown. Three retries passed for each. "
+             "Both journals and original wins stayed intact. Recordings stay local until you finish watching.</p>")
+    cargo = run["cargo"]
+    awards = " and ".join(f'{a["amount"]} {a["item"].lower()}' for a in cargo["awards"])
+    body += (f'<p>A separate fresh trip brought home {cargo["delivered"]} crates and {cargo["ore"]} ore. '
+             f'Opening one yielded {awards}. Reload kept {cargo["sealed"]} sealed.</p>')
+    relay = media(run["relay"]["file"], "r114-relay.png")
+    body += page.figure(relay, "114.2", "Kes’s star chart · Reduced motion") if relay else "<p>Chart view unavailable.</p>"
+    body += inspection_tours(player, run, start=3)
+    intro += decide.info_thread("aquila-unreal-r114-observatory",
+                                "Neri shows Aquila where to find the stars beneath the waves.",
+                                body_html=body, short="Dive beneath the bridge")
+    intro += decide.whats_next("aquila-unreal-r114-next",
+                               "My pick is to follow a lost navigator’s signal from the star chart. Awaiting your direction.",
+                               short="Next")
+    return page.entry(114, "The submerged observatory", intro, when=run["utc"][:10]+" UTC")
+
+
+def islands(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-islands.json").read_bytes())
+    intro = decide.recap(
+        "Ride the ferry to two islands. Ring the lighthouse bell and the chimes across the bridge. "
+        "Listen for the answer and watch the water light up. Stay as long as you like.",
+        [("Visit", "Hail a repaired town with H, choose 2 after the greeting and press Enter after the reply."),
+         ("Ride", "After landing, press B to open the route if needed, then R for the next boat."),
+         ("Explore", "Choose 1 for the jetty, 3 for the bridge or 5 to see both islands."),
+         ("Listen", "Press 2 and 4 in either order to play both bells."),
+         ("Return", "Press R to sail back to town or G to leave for orbit.")],
+        dict(did="Added the crossing, two islands and a musical bridge at both towns.",
+             why="Aquila can explore the places the rescued families came from.",
+             working="The ferry waits while you explore. Your cargo and supplies stay safe.",
+             not_working="Models remain temporary. Manual controls, physical speakers, long sessions and Android remain untested.",
+             next="My pick is a submerged observatory that opens when both bells ring."))
+    media, player = gallery_players(out, 113)
+    film = run["islands"]
+    stream = film["stream"]
+    labels = [("contact", "Hail Neri"), ("terms", "Ask to ride"), ("reply", "The invitation"),
+              ("descent", "Approach"), ("landing", "Touchdown"), ("ticket", "Wait at the pier"),
+              ("board", "Board the ferry"), ("channel", "Through the channel"), ("islands", "First sight"),
+              ("berth", "Docking"), ("jetty", "Island jetty"), ("lighthouse", "Lighthouse bell"),
+              ("bridge", "Across the bridge"), ("bells", "Grove chimes"), ("harmony", "The water lights up"),
+              ("overlook", "Both islands"), ("return", "Board for town"), ("crossing", "Return crossing"),
+              ("pier", "Back at the pier"), ("ascent", "Lift off"), ("orbit", "Return to orbit"),
+              ("jump", "Jump home"), ("home", "Home port")]
+    view = player("islands", film, 1, f'Neri’s islands · {float(stream["duration"]):.1f} seconds · Stereo',
+                  [(round(stream["stops"][key]/30, 3), title) for key, title in labels])
+    body = view.replace(" muted playsinline", " playsinline")
+    body += ("<p>Choose “Lighthouse bell” for the first note or “Grove chimes” for the answer.</p>"
+             "<p>The recording starts above the planet after reloading the open route. Earlier flights used shorter waits.</p>"
+             "<p>Press R again while waiting to cancel. On the first crossing, families leave the boat before you board. "
+             "Fly freely on arrival. Both bells reset when you leave for orbit.</p>"
+             "<p>The trip costs nothing. Two crates and 22 supplies stayed in storage.</p>"
+             f'<p>All {run["finalRuns"]} automated Windows runs passed on the final build. '
+             "Both journals and original wins stayed intact. Recordings stay local until you finish watching.</p>")
+    cargo = run["cargo"]
+    awards = " and ".join(f'{a["amount"]} {a["item"].lower()}' for a in cargo["awards"])
+    body += (f'<p>A separate fresh trip brought home {cargo["delivered"]} crates and {cargo["ore"]} ore. '
+             f'Opening one yielded {awards}. Reload kept {cargo["sealed"]} sealed.</p>')
+    relay = media(run["relay"]["file"], "r113-relay.png")
+    body += page.figure(relay, "113.2", "Kes’s crossing · Reduced motion") if relay else "<p>Crossing view unavailable.</p>"
+    body += inspection_tours(player, run, start=3)
+    intro += decide.info_thread("aquila-unreal-r113-islands",
+                                "Neri invites Aquila to play the bells on two islands.",
+                                body_html=body, short="Play the bells")
+    intro += decide.whats_next("aquila-unreal-r113-next",
+                               "My pick is to let both bells open a submerged observatory beneath the bridge. Awaiting your direction.",
+                               short="Next")
+    return page.entry(113, "The outer islands", intro, when=run["utc"][:10]+" UTC")
+
+
+def ferry(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-ferry.json").read_bytes())
+    intro = decide.recap(
+        "Light the beacon to bring families home. Watch the ferry cross the bay, extend its ramp and reunite two families. "
+        "The ferry keeps running when you come back.",
+        [("Return", "Go back to the friendly town whose sea wall or relay you repaired."),
+         ("Ask", "Press H to hail the crew, then 2 after the greeting."),
+         ("Land", "Press Enter after the invitation and wait for touchdown."),
+         ("Signal", "Press B to open the route. Leave the light off to decide later."),
+         ("Leave", "Press G to fly back to orbit. You can still trade.")],
+        dict(did="Added a working ferry at both repaired towns.",
+             why="Families who left during the raids can come home.",
+             working="Only the town you signalled changes. Reloading keeps the ferry running.",
+             not_working="The figures remain temporary. Manual controls, speakers, long sessions and Android remain untested.",
+             next="My pick is a ride to the outer islands."))
+    media, player = gallery_players(out, 112)
+    film = run["ferry"]
+    stream = film["stream"]
+    labels = [("contact", "Hail Neri"), ("terms", "Ask to land"), ("reply", "The invitation"),
+              ("descent", "Approach"), ("pier", "Over the pier"), ("landing", "Touchdown"),
+              ("waterfront", "The sea wall"), ("steps", "On the steps"), ("harbour", "Harbour view"),
+              ("beacon", "Light the beacon"), ("crossing", "First crossing"), ("berth", "Alongside"),
+              ("ramp", "Ramp open"), ("families", "Coming ashore"), ("reunion", "Together again"),
+              ("sailing", "Ferry departs"), ("ascent", "Lift off"), ("orbit", "Return to orbit"),
+              ("jump", "Jump home"), ("home", "Home port")]
+    view = player("ferry", film, 1, f'Neri’s harbour · {float(stream["duration"]):.1f} seconds · Stereo',
+                  [(round(stream["stops"][key]/30, 3), title) for key, title in labels])
+    body = view.replace(" muted playsinline", " playsinline")
+    body += ("<p>Choose “Light the beacon” to jump to the crossing. Listen for the ferry answering the two high notes.</p>"
+             "<p>The recording starts on the fifth flight. The first four trips used shorter waits.</p>"
+             "<p>Once you signal, you can leave early. On return, the families are ashore. "
+             "Press B again to follow the regular service. The raid stays paused during your visit.</p>"
+             "<p>Opening the route costs nothing. Two crates and 22 supplies remained in storage.</p>"
+             f'<p>All {run["finalRuns"]} automated Windows runs passed on this build. '
+             "Both journals and original wins stayed intact. Recordings stay local until you finish watching.</p>")
+    cargo = run["cargo"]
+    awards = " and ".join(f'{a["amount"]} {a["item"].lower()}' for a in cargo["awards"])
+    body += (f'<p>A separate fresh trip brought home {cargo["delivered"]} crates and {cargo["ore"]} ore. '
+             f'Opening one yielded {awards}. Reload kept {cargo["sealed"]} sealed.</p>')
+    relay = media(run["relay"]["file"], "r112-relay.png")
+    body += page.figure(relay, "112.2", "Families at Kes’s pier · Reduced motion") if relay else "<p>Pier view unavailable.</p>"
+    body += inspection_tours(player, run, start=3)
+    intro += decide.info_thread("aquila-unreal-r112-ferry",
+                                "Two adults and two children cross the bay to meet their families.",
+                                body_html=body, short="First crossing")
+    intro += decide.whats_next("aquila-unreal-r112-next",
+                               "My pick is to ride the ferry to the outer islands. Awaiting your direction.",
+                               short="Next")
+    return page.entry(112, "The first ferry home", intro, when=run["utc"][:10]+" UTC")
+
+
+def waterfront(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-waterfront.json").read_bytes())
+    intro = decide.recap(
+        "Neri and Kes invite you down after you rebuild their town. "
+        "Talk above the planet, then take a shuttle to the pier. Stay as long as you like.",
+        [("Return", "Fly back to the same friendly town after the repair trip."),
+         ("Hail", "Press H and wait for both voices."),
+         ("Choose", "Press 2 to ask to land or 1 to trade when you have room."),
+         ("Land", "Press Enter after the invitation. Escape declines it."),
+         ("Explore", "Use 1 to 4 for views, or fly freely. Press G to return to orbit.")],
+        dict(did="Added a peaceful shuttle flight to the sea wall and island relay.",
+             why="You can see who came home after your shipment arrived.",
+             working="Both towns welcomed Aquila. Your ship, supplies and cargo stayed safe during the visit.",
+             not_working="Models remain temporary. Manual controls, speakers, long sessions and Android remain untested.",
+             next="My pick is a ferry bringing families home to the pier."))
+    media, player = gallery_players(out, 111)
+    film = run["waterfront"]
+    stream = film["stream"]
+    labels = [("contact", "Hail Neri"), ("terms", "Ask to visit"), ("reply", "Invitation"),
+              ("descent", "Approach"), ("pier", "Over the pier"), ("landing", "Touchdown"),
+              ("waterfront", "Sea wall"), ("steps", "On the steps"), ("harbour", "Harbour view"),
+              ("ascent", "Lift off"), ("orbit", "Back in orbit"), ("jump", "Jump"), ("home", "Home port")]
+    view = player("waterfront", film, 1, f'Neri’s waterfront · {float(stream["duration"]):.1f} seconds · Stereo',
+                  [(round(stream["stops"][key]/30, 3), title) for key, title in labels])
+    body = view.replace(" muted playsinline", " playsinline")
+    body += ("<p>The recording starts on the fifth trip. The first four trips used shorter waits. "
+             "The crew speaks in orbit. On the surface, listen for the engines, surf and chimes.</p>"
+             "<p>After touchdown, move with W, A, S and D. E rises and Q descends. Hold the right mouse button and drag to turn. "
+             "Reduced motion uses fixed views.</p>"
+             "<p>The raid pauses during your visit. Reloading brings you back to orbit. "
+             "You still had two crates and 22 supplies after returning home.</p>"
+             f'<p>All {run["finalRuns"]} automated Windows runs passed on this build. '
+             "Both journals and original wins stayed intact. Recordings stay local until you finish watching.</p>")
+    cargo = run["cargo"]
+    awards = " and ".join(f'{a["amount"]} {a["item"].lower()}' for a in cargo["awards"])
+    body += (f'<p>A separate fresh trip brought home {cargo["delivered"]} crates and {cargo["ore"]} ore. '
+             f'Opening one yielded {awards}. Reload kept {cargo["sealed"]} sealed.</p>')
+    relay = media(run["relay"]["file"], "r111-relay.png")
+    body += page.figure(relay, "111.2", "Kes’s island relay from the water · Reduced motion") if relay else "<p>Relay view unavailable.</p>"
+    body += inspection_tours(player, run, start=3)
+    intro += decide.info_thread("aquila-unreal-r111-waterfront",
+                                "Follow the amber lights to the pier and see the town you helped rebuild.",
+                                body_html=body, short="Waterfront")
+    intro += decide.whats_next("aquila-unreal-r111-next",
+                               "My pick is to reopen the ferry route and bring families home. Awaiting your direction.",
+                               short="Next")
+    return page.entry(111, "A peaceful landing", intro, when=run["utc"][:10]+" UTC")
+
+
+def rebuilding(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-rebuilding.json").read_bytes())
+    intro = decide.recap(
+        "Give back the supplies and watch the town rebuild between the two holograms. "
+        "Neri seals the sea wall. Kes reconnects the islands. Come back to hear what changed.",
+        [("Keep", "Jump home safely with the cache for five supplies."),
+         ("Call", "With the cache aboard, press H to speak to the crew."),
+         ("Ask", "After both voices finish, press 2 to hear their plan."),
+         ("Choose", "Press Enter after the offer to give all five, or Escape to keep them aboard."),
+         ("Visit", "Return to the same friendly mine and hail the crew again.")],
+        dict(did="The recovered supplies can repair the settlement that helped Aquila.",
+             why="The people who saved your ship can use those parts to get home.",
+             working="Both repairs survived a reload. The town kept its shipment even after a ship loss.",
+             not_working="The speakers still use temporary hologram models. Physical audio output remains untested.",
+             next="My pick is a peaceful landing to visit the restored waterfront."))
+    media, player = gallery_players(out, 110)
+    film = run["rebuild"]
+    stream = film["stream"]
+    labels = [("contact", "The breach"), ("terms", "Aquila offers help"), ("reply", "Before high tide"),
+              ("pledge", "Send five"), ("rising", "Gates closing"), ("restored", "Lights on"),
+              ("jump", "Leave orbit"), ("home", "Home port"), ("receipt", "Delivery receipt"),
+              ("return", "Return visit"), ("thanks", "Neri’s answer")]
+    view = player("rebuild", film, 1, f'Neri’s sea wall · {float(stream["duration"]):.1f} seconds · Stereo',
+                  [(round(stream["stops"][key]/30, 3), title) for key, title in labels])
+    body = view.replace(" muted playsinline", " playsinline")
+    body += ("<p>The recording starts after the depot pickup. The next visit follows a shortened flight.</p>"
+             "<p>Confirming delivers the whole cache immediately. Port stock stayed at 22 instead of rising to 27. "
+             "Each partner can rebuild one settlement per region. Only that mine changes.</p>"
+             "<p>If you already brought the cache home, you can send five spare supplies on a later friendly visit. "
+             "The crew asks before you spend them. That option and the amount are provisional.</p>"
+             f'<p>All {run["finalRuns"]} automated Windows runs passed on this build. '
+             "Both journals and original wins stayed intact.</p>")
+    cargo = run["cargo"]
+    awards = " and ".join(f'{a["amount"]} {a["item"].lower()}' for a in cargo["awards"])
+    body += (f'<p>A separate fresh trip brought home {cargo["delivered"]} crates and {cargo["ore"]} ore. '
+             f'Opening one yielded {awards}. Reload kept {cargo["sealed"]} sealed.</p>')
+    relay = media(run["relay"]["file"], "r110-relay.png")
+    body += page.figure(relay, "110.2", "Kes with the island relay restored · Reduced motion") if relay else "<p>Relay view unavailable.</p>"
+    body += inspection_tours(player, run, start=3)
+    intro += decide.info_thread("aquila-unreal-r110-rebuilding",
+                                "Watch the gates close and the lights come back on.",
+                                body_html=body, short="Rebuilding")
+    intro += decide.whats_next("aquila-unreal-r110-next",
+                               "My pick is to land peacefully and see the repairs from the waterfront. Awaiting your direction.",
+                               short="Next")
+    return page.entry(110, "Rebuilding Salt Reach", intro, when=run["utc"][:10]+" UTC")
+
+
+def raider_depot(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-raider-depot.json").read_bytes())
+    intro = decide.recap(
+        "The crew you rescued can trace the raiders. Take the ore or follow two signals to their hidden depot. "
+        "Get home with the cache to earn five supplies.",
+        [("Call", "Press H after the mine blast or return to a friendly mine later."),
+         ("Choose", "After the reply, press 1 for ore or 2 for the trail."),
+         ("Agree", "Wait for the offer, press Enter, then close the call with H."),
+         ("Scan", "Press B for each violet light, then once more for the depot."),
+         ("Return", "When the bay turns green, jump home with the supplies.")],
+        dict(did="Neri and Kes can help Aquila track the ships that laid the mines.",
+             why="Following the raiders puts the ship at risk for a bigger return.",
+             working="Both routes resumed midflight and paid once after a safe jump.",
+             not_working="The holograms still use temporary models. Physical speakers remain untested.",
+             next="My pick is to let you return the supplies to the crew’s settlement."))
+    _, player = gallery_players(out, 109)
+    film = run["depot"]
+    stream = film["stream"]
+    labels = [("contact", "Call Neri"), ("terms", "Ask about the raiders"), ("reply", "Two echoes"),
+              ("signed", "Take the trail"), ("trail", "First light"), ("course", "Approach"),
+              ("signal", "Second signal"), ("depot", "Depot revealed"), ("aboard", "Cache aboard"),
+              ("home", "Home port"), ("receipt", "Five supplies")]
+    view = player("depot", film, 1, f'Neri’s trail · {float(stream["duration"]):.1f} seconds · Stereo',
+                  [(round(stream["stops"][key]/30, 3), title) for key, title in labels])
+    body = view.replace(" muted playsinline", " playsinline")
+    body += ("<p>The recording starts after the escape on Aquila’s fourth trip. "
+             "Neri hears echoes in the static. Kes picks up engine signals through the relay.</p>"
+             "<p>Click a signal or steer there yourself. Stop nearby to scan. "
+             "Listen for a rising note at each stop and three notes when the cache comes aboard.</p>"
+             "<p>Taking the trail rules out a trade or landing that trip. Losing the ship leaves the trail open. "
+             "Each partner offers one cache per regional port. The reward is provisional.</p>"
+             f'<p>{run["finalRuns"]} of {run["finalAttempts"]} automated Windows runs passed. '
+             "One rescue stopped without a result. Three repeats passed on the same build. Cause unknown.</p>"
+             "<p>The test crew declined, called back and accepted. Port stock rose from 22 to 27. "
+             "Both journals and original wins stayed intact.</p>")
+    cargo = run["cargo"]
+    awards = " and ".join(f'{a["amount"]} {a["item"].lower()}' for a in cargo["awards"])
+    body += (f'<p>A separate fresh trip brought home {cargo["delivered"]} crates and {cargo["ore"]} ore. '
+             f'Opening one yielded {awards}. Reload kept {cargo["sealed"]} sealed.</p>')
+    body += inspection_tours(player, run)
+    intro += decide.info_thread("aquila-unreal-r109-depot",
+                                "Aquila follows two echoes to the raiders’ loading bay.",
+                                body_html=body, short="Depot")
+    intro += decide.whats_next("aquila-unreal-r109-next",
+                               "My pick is to offer a choice between keeping the supplies and helping rebuild the settlement. Awaiting your direction.",
+                               short="Next")
+    return page.entry(109, "The raiders’ hidden depot", intro, when=run["utc"][:10]+" UTC")
+
+
+def crew_warning(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-crew-warning.json").read_bytes())
+    intro = decide.recap(
+        "Someone you saved calls back. Raiders mined your entry point. "
+        "Follow the blue lights or steer your own way out. You have eight seconds after the call.",
+        [("Return", "Visit a friendly mine after bringing the crew home."),
+         ("Listen", "Neri or Kes interrupts with a warning. The fight pauses while you talk."),
+         ("Move", "Press B or click the blue beacon to take their route."),
+         ("Escape", "Stay outside the red ring when the mines go off. Your guns keep firing."),
+         ("Reply", "Press H after the blast to tell the crew how you fared.")],
+        dict(did="Gave two survivors a chance to return the favor.",
+             why="Your earlier rescue changes what happens on a later trip.",
+             working="Aquila cleared both minefields after reloading midflight.",
+             not_working="The survivors share the current hologram models and local voices. Speakers remain untested.",
+             next="My pick is to trace the raiders to a hidden depot."))
+    _, player = gallery_players(out, 108)
+    film = run["warning"]
+    stream = film["stream"]
+    labels = [("contact", "Neri calls"), ("reply", "Aquila answers"), ("mines", "Eight seconds"),
+              ("course", "Blue lights"), ("clear", "Outside the ring"), ("blast", "Detonation"),
+              ("hail", "Call back"), ("jump", "Jump home"), ("home", "Home port"), ("receipt", "Receipt")]
+    view = player("warning", film, 1, f'Neri’s warning · {float(stream["duration"]):.1f} seconds · Stereo',
+                  [(round(stream["stops"][key]/30, 3), title) for key, title in labels])
+    body = view.replace(" muted playsinline", " playsinline")
+    body += ("<p>Neri sings in the Tide Choir. Kes worked on Mera’s relay. Each calls once per regional port. "
+             "The recording starts on the fourth trip, after two trades and a rescue.</p>"
+             "<p>Escape skips the call and starts the clock. The lower tone means you’re clear. "
+             "A hit costs 45 points, shields first. A blast can destroy your ship as the jump completes.</p>"
+             "<p>Afterward, trade and landing reopen. The crew responds differently if you got hit. "
+             "Earlier saves load. Use the new build for saves with the warning.</p>"
+             f'<p>All {run["finalRuns"]} automated Windows checks passed on the final build. '
+             "The crew called first in both runs. Steering off the marked course worked too. "
+             "Both journals and original wins stayed intact.</p>")
+    cargo = run["cargo"]
+    awards = " and ".join(f'{a["amount"]} {a["item"].lower()}' for a in cargo["awards"])
+    body += (f'<p>A separate fresh trip brought home {cargo["delivered"]} crates and {cargo["ore"]} ore. '
+             f'Opening one yielded {awards}. Reload kept {cargo["sealed"]} sealed.</p>')
+    body += inspection_tours(player, run)
+    intro += decide.info_thread("aquila-unreal-r108-warning",
+                                "The singer you rescued warns Aquila about three mines.",
+                                body_html=body, short="Warning")
+    intro += decide.whats_next("aquila-unreal-r108-next",
+                               "My pick is to follow the raiders’ trail to a hidden depot. Awaiting your direction.",
+                               short="Next")
+    return page.entry(108, "The crew calls back", intro, when=run["utc"][:10]+" UTC")
+
+
+def partner_rescue(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-partner-rescue.json").read_bytes())
+    intro = decide.recap(
+        "The Tide Choir needs you. Two singers have 18 seconds of air. "
+        "Find their pod, hold beside it for three seconds and bring them home. Mera can call about two engineers too.",
+        [("Return", "Bring home their cutter plans, then visit the same friendly mine."),
+         ("Answer", "Press H before landing. Your partner speaks first."),
+         ("Choose", "After the greeting, press 2 for rescue terms or 1 for ore."),
+         ("Accept", "After the reply, press Enter to agree. Escape closes the call."),
+         ("Fly", "Press B to approach the gold ring. Stay still until both are aboard, then jump home.")],
+        dict(did="Added a voiced distress call and a rescue under fire.",
+             why="You can return a favor to someone who helped you.",
+             working="Both crews made it home. Each port paid four supplies once.",
+             not_working="The holograms still need better models. Manual controls and speakers remain unchecked.",
+             next="My pick is to have a rescued crew guide you past an ambush."))
+    _, player = gallery_players(out, 107)
+    film = run["rescue"]
+    stream = film["stream"]
+    labels = [("contact", "Mayday"), ("terms", "How much time?"), ("reply", "The offer"),
+              ("accepted", "Answer"), ("bridge", "Gold ring"), ("course", "Approach"),
+              ("tether", "Hold"), ("aboard", "Two aboard"), ("thanks", "Call back"),
+              ("jump", "Jump"), ("home", "Home port"), ("receipt", "Payment")]
+    body = player("rescue", film, 1, f'Tide Choir · {float(stream["duration"]):.1f} seconds · Stereo',
+                  [(round(stream["stops"][key]/30, 3), title) for key, title in labels])
+    body = body.replace(" muted playsinline", " playsinline")
+    body += ("<p>The fight and air clock pause during calls. No controls appear between the holograms. "
+             "After pickup, press H to tell the Choir.</p>"
+             "<p>Moving breaks the hold. Keep firing while the green lights fill. "
+             "The passengers need no cargo slots. Accepting rules out trade and landing that trip.</p>"
+             "<p>Running out of air, leaving early or losing the ship lets you retry. "
+             "Each partner pays once per region. Timing and reward remain open.</p>"
+             f'<p>All {run["finalRuns"]} automated Windows checks on the final build passed. '
+             "Both rescues resumed during boarding. Each port went from 18 supplies to 22. Both crates stayed sealed.</p>"
+             "<p>The first run showed the pod’s underside. Both windows now face the bridge. "
+             "The recording starts after two trades and uses local game voices.</p>")
+    cargo = run["cargo"]
+    awards = " and ".join(f'{a["amount"]} {a["item"].lower()}' for a in cargo["awards"])
+    body += (f'<p>A separate fresh trip returned {cargo["delivered"]} crates and {cargo["ore"]} ore. '
+             f'One crate yielded {awards}. Reload kept {cargo["sealed"]} sealed. Both journals and original wins stayed intact.</p>')
+    body += inspection_tours(player, run)
+    intro += decide.info_thread("aquila-unreal-r107-rescue",
+                                "Hear the Choir call for help and watch both singers reach safety.",
+                                body_html=body, short="Rescue")
+    intro += decide.whats_next("aquila-unreal-r107-next",
+                               "My pick is a warning from the rescued crew before your next ambush. Awaiting your direction.",
+                               short="Next")
+    return page.entry(107, "Mayday over Salt Reach", intro, when=run["utc"][:10]+" UTC")
+
+
+def design_trade(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-design-trade.json").read_bytes())
+    intro = decide.recap(
+        "Return to a mine that trusts you. Take two ore now, or teach your shipyard a new cutter design. "
+        "You get a crate either way. Bring the plans home safely.",
+        [("Return", "Visit the same mine after a peaceful deal."),
+         ("Hail", "Press H before landing. Wait for the delegate to finish."),
+         ("Choose", "Press 2 to ask for plans or 1 for ore."),
+         ("Sign", "After the offer, press Enter to agree. Escape leaves the call."),
+         ("Fit", "Jump home. Press T with a cutter selected to try the design.")],
+        dict(did="Added two spoken deals above Salt Reach.",
+             why="Peace can change what your shipyard builds.",
+             working="Both designs survived the trip home, installation and another launch.",
+             not_working="The hologram models still need replacing. Manual controls and speakers remain unchecked.",
+             next="My pick is a rescue where you can repay the favor."))
+    media, player = gallery_players(out, 106)
+
+    def meeting(key, number, title):
+        film = run[key]
+        stream = film["stream"]
+        marks = [("contact", "The choice"), ("terms", "Aquila asks"),
+                 ("reply", "The price"), ("signed", "Plans aboard")]
+        view = player(key, film, number, f'{title} · {float(stream["duration"]):.1f} seconds · Stereo',
+                      [(round(stream["stops"][cue]/30, 3), label) for cue, label in marks])
+        return view.replace(" muted playsinline", " playsinline")
+
+    body = meeting("choir", 1, "Tide Choir · Ice shield")
+    body += ("<p>Hold your cutter still on defense to shield a nearby shuttle. "
+             "The Choir offers the plans at ports that need them.</p>")
+    body += meeting("mera", 2, "Mera · Silk drive · Reduced motion")
+    body += ("<p>Mera’s drive makes pursuit and travel to a waypoint 85% faster. "
+             "The dish shows the controls before you call. Both meetings use the game’s voices.</p>"
+             "<p>Loss before the jump costs the plans. Once learned, the design stays at that port even after a cutter falls.</p>"
+             "<p>Try silk with 2 or ice with 3. After the trial, Enter shows the price. Y spends four supplies. "
+             "One refit per ship. Prices remain open.</p>"
+             f'<p>All {run["finalRuns"]} Windows checks on the final build passed. '
+             "Both trades survived reloading. Each port went from 18 supplies to 14 after fitting.</p>"
+             "<p>Both journals and original wins stayed intact. Long sessions and Android remain untested.</p>")
+    body += "<h3>Back at the shipyard</h3>"
+    for key, number, title in (("choir", 3, "Xanen · Ice shield installed at a silk port"),
+                               ("mera", 4, "Thalrum · Silk drive installed at an ice port")):
+        shot = media(run[key]["installed"]["file"], f"r106-{key}-installed.png")
+        body += page.figure(shot, f"106.{number}", title) if shot else "<p>Installation view unavailable.</p>"
+    cargo = run["cargo"]
+    awards = " and ".join(f'{a["amount"]} {a["item"].lower()}' for a in cargo["awards"])
+    body += (f'<p>The separate stock trip returned {cargo["delivered"]} crates and {cargo["ore"]} ore. '
+             f'One crate yielded {awards}. Reload kept {cargo["sealed"]} sealed.</p>')
+    body += inspection_tours(player, run, start=5)
+    intro += decide.info_thread("aquila-unreal-r106-designs",
+                                "Hear Aquila trade ore for the plans to protect a shuttle.",
+                                body_html=body, short="Trade")
+    intro += decide.whats_next("aquila-unreal-r106-next",
+                               "My pick is a distress call from a trading partner. Awaiting your direction.",
+                               short="Next")
+    return page.entry(106, "Cutter plans for ore", intro, when=run["utc"][:10]+" UTC")
+
+
+def repo_cleanup_rule():
+    intro = decide.recap(
+        "Cleanup now applies across Aquila. Remove disposable files when the work is verified. Check again before ending the session.",
+        [("Plan", "Check free space before large jobs."),
+         ("Work", "Keep temporary files separate from finished work."),
+         ("Retries", "Remove leftovers from failed attempts once they serve no purpose."),
+         ("Review", "Keep walkthroughs until you finish watching them."),
+         ("Handoff", "Note why large temporary files remain and when they can go.")],
+        dict(did="Added cleanup to the shared project instructions and session checklist.",
+             why="Temporary files can fill the drive across many small tasks.",
+             working="The same rule covers game work, art, tests and reports.",
+             not_working="No background process deletes files.",
+             next="Check ownership and dependencies before removing anything."))
+    intro += decide.info_thread(
+        "aquila-unreal-r105-rule", "The task index now points to the cleanup steps.",
+        body_html=("<p>Keep original assets, saves, test evidence and files still in use. "
+                   "Leave shared files and anything uncertain alone.</p>"
+                   "<p>No additional files removed this round.</p>"), short="Project rule")
+    intro += decide.whats_next("aquila-unreal-r105-next",
+                               "Apply this rule as work continues. No further decision needed.", short="Next session")
+    return page.entry(105, "Routine cleanup across Aquila", intro, when="2026-12-20 UTC")
+
+
+def reviewed_walkthroughs():
+    proof = json.loads((HERE.parents[1] / "Docs/Testing/native-recording-cleanup.json").read_bytes())
+    removed = proof["removed"]
+    total = proof["removedBytes"] / 1e9
+    frames = removed["frames"]
+    movies = (proof["removedBytes"] - frames["bytes"]) / 1e9
+    free = proof["driveFreeImmediatelyAfter"] / 1e9
+    intro = decide.recap(
+        f"Removed {total:.1f} GB after you confirmed watching all Aquila walkthroughs. "
+        "Future walkthroughs stay until you finish watching them.",
+        [("Raw frames", f'{frames["count"]:,} unused images accounted for {frames["bytes"]/1e9:.1f} GB.'),
+         ("Videos", f"Finished previews, working copies and report copies accounted for another {movies:.1f} GB."),
+         ("Free space", f"The drive had {free:.1f} GB available immediately afterward."),
+         ("History", "Earlier rounds keep their results. The retired walkthroughs can no longer play."),
+         ("Check", "All remaining recording files matched their original contents.")],
+        dict(did="Cleared temporary walkthroughs you had finished watching.",
+             why="Each playthrough left thousands of files on a nearly full drive.",
+             working="Game assets, builds, saves and test results stayed intact.",
+             not_working="Old walkthroughs cannot be replayed after removal.",
+             next="Keep recording a fresh full trip after each polish pass."))
+    intro += decide.info_thread(
+        "aquila-unreal-r104-reviewed", f'{proof["removedFiles"]:,} temporary files removed.',
+        body_html=(f'<p>Checked all {proof["after"]["paths"]:,} remaining files against the earlier inventory. '
+                   'No unexpected losses. All 35 files marked for keeping remain.</p>'
+                   '<p>Another report still uses one shared source. I left it in place. '
+                   'No game launch or gameplay changes.</p>'),
+        short="Storage check", follows="aquila-unreal-r103-frames")
+    intro += decide.whats_next("aquila-unreal-r104-next",
+                               "After you finish watching future walkthroughs, I’ll clear their disposable copies and unused frames.",
+                               short="Future reviews")
+    return page.entry(104, "Walkthrough cleanup", intro, when="2026-12-20 UTC")
+
+
+def recording_space():
+    intro = decide.recap(
+        "No. I marked recordings temporary and kept them. Most space goes to individual frames saved while making videos. "
+        "I recommend removing unused frames after checking playback and report history.",
+        [("Temporary recordings", "258.2 GB across the project."),
+         ("Free space", "57.6 GB left on the project drive at the check."),
+         ("Last round", "Raw frames alone added 11.3 GB."),
+         ("Review first", "Up to 197.1 GB of frames match completed recordings and passed the first screening."),
+         ("Keep", "Preserve finished videos, reports, test evidence, assets, saves and builds.")],
+        dict(did="Checked storage use and free drive space.",
+             why="Repeated playthroughs leave thousands of separate images behind.",
+             working="All 6,406 files from round 102 have storage labels.",
+             not_working="Marking a file temporary never removes it.",
+             next="Choose whether to clear unused frames once or after each round."))
+    intro += decide.question(
+        "aquila-unreal-r103-frames", "When may I permanently delete unused raw frames from verified Aquila recordings?",
+        [("ongoing", "Now and after future checks (my recommendation)"),
+         ("once", "Once for existing recordings"),
+         ("keep", "Keep everything")],
+        short="Raw frames",
+        excerpt_html=("Raw frames and video storage",
+                      "<table><thead><tr><th>Temporary files</th><th>Recorded size</th><th>Proposed action</th></tr></thead>"
+                      "<tbody><tr><td>Raw frames matching completed exports</td><td>197.10 GB</td><td>Check before removal</td></tr>"
+                      "<tr><td>Video files, including report copies</td><td>12.76 GB</td><td>Keep all</td></tr>"
+                      "<tr><td>Other temporary files in the inventory</td><td>48.35 GB</td><td>Keep all</td></tr></tbody></table>"),
+        why="I recommend ongoing cleanup because each playthrough leaves more frames. You cannot recover every original detail from compressed video.")
+    intro += decide.info_thread(
+        "aquila-unreal-r103-space", "Nothing deleted. Aquila’s storage rules require separate approval.",
+        body_html=("<p>43 test runs matched 68 completed exports by file size and frame count. "
+                   "The first check excluded shared files and known report or test references. "
+                   "The remaining 118,329 frames still need review. Actual savings may be lower.</p>"
+                   "<p>After approval, rescan and check playback, links, report rebuilds and test needs before deleting anything. "
+                   "Keep anything uncertain.</p>"), short="Disk check")
+    intro += decide.whats_next("aquila-unreal-r103-next",
+                               "Cleanup waits for your choice. Game work stays paused.", short="Approval")
+    return page.entry(103, "Recording storage", intro, when="2026-12-20 UTC")
+
+
+def regional_refits(out):
+    root = HERE.parents[1]
+    run = json.loads((root / "Docs/Testing/native-cutter-refits.json").read_bytes())
+    intro = decide.recap(
+        "Run the same rescue free at any base. The silk drive gets you into range sooner. "
+        "The ice shield protects your shuttle while you hold position.",
+        [("Practice", "Select a cutter at the station and press T."),
+         ("Pursuit", "The Xanen silk drive adds 85% to pursuit and waypoint speed."),
+         ("Defense", "Hold still to recharge the ice shield and cover the nearby shuttle."),
+         ("Price", "Silk and ice ports sell their own designs for four local supplies each."),
+         ("Risk", "Lose the cutter and its equipment goes with it.")],
+        dict(did="Added two cutter upgrades and a free rescue trial.",
+             why="Try both tactics before risking your ship or spending supplies.",
+             working="Both purchases survived a reload and worked in orbit.",
+             not_working="Earlier builds cannot read saves with the new equipment.",
+             next="Consider trading with another civilization for its design."))
+    media, player = gallery_players(out, 102)
+    film = run["refit"]
+    stream = film["stream"]
+    marks = [("yard", "Fitting wrench"), ("stock", "Standard pursuit"), ("jump", "Jump under fire"),
+             ("standard", "Standard result"), ("silk", "Silk drive"), ("drive", "Engines"),
+             ("speed", "Pursuit results"), ("hold", "Standard defense"), ("fire", "Incoming fire"),
+             ("baseline", "Defense result"), ("ice", "Shield link"), ("cover", "Jump with ice"),
+             ("cooling", "Defense results"), ("quote", "Check price"), ("paid", "Installed"),
+             ("hull", "Inspect the hull"), ("live", "Live deployment")]
+    body = player("refit", film, 1, f'Four rescues and a paid launch · {float(stream["duration"]):.1f} seconds · Silent',
+                  [(round(stream["stops"][key] / 30, 3), label) for key, label in marks])
+    body += ("<p>Windows Start · Aquila – Extraction. Press T at the station with a cutter selected. "
+             "Use 1 for stock, 2 for silk or 3 for ice. Space switches between intercept and hold.</p>"
+             "<p>Finish the local trial. Enter shows the price. Y pays once. Escape returns to the dock. "
+             "Silk ports sell drives. Ice ports sell shields. Other ports offer practice only.</p>"
+             "<p>The recording speeds through one extra silk run before checkout. "
+             "Practice left 15 supplies. Fitting left 11. Launch left four.</p>")
+    ice = media(run["ice"]["file"], "r102-ice.png")
+    body += (page.figure(ice, "102.2", "Ice radiators on the second test cutter · Reduced motion")
+             if ice else "<p>Ice cutter view unavailable.</p>")
+    body += ("<h3>Same wave, one crate saved every time</h3>"
+             "<p>Each run starts with 15% shield. The jump starts nine seconds in and lasts four seconds.</p>"
+             "<table><thead><tr><th>Order</th><th>Cutter</th><th>First shot</th><th>Shuttle docked</th>"
+             "<th>Hull damage</th><th>Shuttle health</th></tr></thead><tbody>")
+    for score in run["results"]:
+        body += (f'<tr><td>{score["order"].title()}</td><td>{score["kit"].title()}</td>'
+                 f'<td>{score["firstShotFrame"]/30:.2f} s</td><td>{score["dockFrame"]/30:.2f} s</td>'
+                 f'<td>{score["hullDamage"]}%</td><td>{score["shuttle"]}%</td></tr>')
+    cargo = run["cargo"]
+    body += ("</tbody></table><p>Every cutter sank in the first version. I tried four sites and three jump timings. "
+             "The easier wave shows the difference between both tactics. Price and combat tuning remain provisional.</p>"
+             "<p>Two early checks tried to click the inspection camera. Corrected the test route. "
+             f'All {run["finalRuns"]} final Windows checks passed, including older saves and lost ships. '
+             "Both original wins and both journals stayed unchanged. No audio check this round.</p>"
+             f'<p>The separate full trip used a stock cutter. It returned {cargo["delivered"]} crates and {cargo["ore"]} ore. '
+             f'After opening one crate, the reload kept {cargo["reloadedUnits"]} units and {cargo["sealed"]} sealed crates.</p>')
+    body += inspection_tours(player, run, start=3)
+    old, _ = gallery_players(out, 99)
+    prior = json.loads((root / run["source"]["previous"]["file"]).read_bytes())
+    last = old(prior["clip"]["file"], "r99-extraction.mp4")
+    if last:
+        body += f'<p>Compare the <a href="{last}">round 99 trip</a> at the same chapter times.</p>'
+    intro += decide.info_thread("aquila-unreal-r102-trials",
+                                "Silk fired 0.23 seconds sooner. Ice kept the cutter intact and the shuttle at 90% health.",
+                                body_html=body, short="Rescue trials")
+    intro += decide.whats_next("aquila-unreal-r102-next",
+                               "My pick is trading for a foreign design during a voiced meeting. That waits for your call.",
+                               short="Trade")
+    return page.entry(102, "Regional cutter refits", intro, when="2026-12-20 UTC")
+
+
+def cutter_refit_proposal():
+    intro = decide.recap(
+        "My pick is regional refits. Try two versions of your cutter in the same wreck rescue before spending supplies.",
+        [("Mission", "Bring a lost crate home while raiders close on your shuttle."),
+         ("Xanen silk", "A lighter drive lets you race out and intercept the raiders."),
+         ("Local ice", "A cooled shield lets you hold position under fire while the shuttle docks."),
+         ("Trial", "Keep the wreck, enemy wave and starting positions identical."),
+         ("Decision", "Compare the cargo saved and hull damage before choosing a refit.")],
+        dict(did="Checked how local materials already affect combat.",
+             why="Your choice of galaxy should change how you protect your cargo.",
+             working="The shipyard already unlocks regional weapons at city level three.",
+             not_working="You cannot try these two refits at the dock yet.",
+             next="Start with one cutter and a free practice fight."))
+    intro += decide.info_thread(
+        "aquila-unreal-r101-refits", "The existing silk and ice regions already favor speed and shield recovery.",
+        body_html=("<p>The proposal gives you a chance to fly both versions before buying. "
+                   "A practice run would leave your real ship and wreck untouched.</p>"
+                   "<p>Prices and balance remain open. No game changes this round.</p>"), short="Refits")
+    intro += decide.whats_next("aquila-unreal-r101-next",
+                               "If you pick refits, test the stock cutter first so each upgrade has a fair comparison.",
+                               short="First test")
+    return page.entry(101, "Two ways to bring a crate home", intro, when="2026-12-20 UTC")
+
+
+def hologram_art_note():
+    intro = decide.recap(
+        "Keep the meeting scene. Replace the hologram character models in a later art pass.",
+        [("Your core", "Aquila keeps speaking for you."),
+         ("Delegates", "The Tide Choir and Mera keep their voices."),
+         ("Movement", "Keep the gestures and facial animation."),
+         ("Camera", "Keep the wide views and close-ups above the planet."),
+         ("View", "No menus or labels during the conversation.")],
+        dict(did="Added the model replacements to the art backlog.",
+             why="The characters need more detail.",
+             working="Round 99 remains playable.",
+             not_working="The current models are temporary.",
+             next="Leave the artwork for later."))
+    intro += decide.info_thread(
+        "aquila-unreal-r100-art", "The meeting plan now names all three characters.",
+        body_html="<p>No game changes or new build.</p>", short="Art note")
+    intro += decide.whats_next("aquila-unreal-r100-next",
+                               "New models can wait until you return to character art.", short="Later")
+    return page.entry(100, "Hologram models for later", intro, when="2026-12-20 UTC")
+
+
+def orbital_dialogue(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-orbital-dialogue.json").read_bytes())
+    intro = decide.recap(
+        "Two holograms hover above the planet. Your core and the delegate speak face to face. No cockpit, menus or cursor.",
+        [("Call", "Press H above a contested ocean mine before sending guards."),
+         ("Ask", "After the greeting, press 1 to hear the terms."),
+         ("Agree", "After the offer, press Enter to give your word."),
+         ("Leave", "H or Escape ends the call. A signed deal still stands."),
+         ("Return", "Past visits change the greeting and the price.")],
+        dict(did="Aquila speaks for you. The Tide Choir or Mera answers.",
+             why="You wanted to meet the people who live below.",
+             working="The battle pauses. You choose whether to take the deal.",
+             not_working="Spoken lines need English Windows voices. No microphone input.",
+             next="Regional refits remain open."))
+    _, player = gallery_players(out, 99)
+
+    def meeting(key, number, title):
+        film = run[key]
+        stream = film["stream"]
+        marks = [("contact", "First words"), ("terms", "Aquila asks"),
+                 ("reply", "Their offer"), ("signed", "Agreement")]
+        view = player(key, film, number, f'{title} · {float(stream["duration"]):.1f} seconds · Stereo',
+                      [(round(stream["stops"][cue]/30, 3), label) for cue, label in marks])
+        return view.replace(" muted playsinline", " playsinline")
+
+    body = meeting("choir", 1, "The Tide Choir")
+    body += ("<p>The camera moves closer for the offer. Watch the hands, eyes and jaw as each speaker takes a turn.</p>"
+             "<p>Both meetings use the game’s stereo mix. Two local Windows voices read the scripted lines. "
+             "The delegates share one voice. The Choir speaks in layers. Mera has a faint echo.</p>")
+    body += meeting("mera", 2, "Mera · Reduced motion")
+    cargo = run["cargo"]
+    awards = " and ".join(f'{a["amount"]} {a["item"].lower()}' for a in cargo["awards"])
+    body += ("<p>Reduced motion holds the camera and hands still. The jaw and visor follow the voices.</p>"
+             "<p>Left-click once after each pause to ask, then agree. Right-click to leave.</p>"
+             f'<p>All {run["finalRuns"]} automated Windows checks passed. Both calls had six speaking turns. '
+             "Declining paid nothing. Each agreement survived a reload and counted once.</p>"
+             "<p>An early test timed out after the longer conversation. I extended the test and fixed faces showing through the projections.</p>"
+             "<p>Local speech recognition picked up both sides. Physical speakers remain unchecked. Both journals and both original wins stayed intact.</p>"
+             "<p>The separate full trip skipped the optional call and landing. "
+             f'It brought home {cargo["delivered"]} crates and {cargo["ore"]} ore. '
+             f'One crate yielded {awards}. After reloading, {cargo["sealed"]} crates remained sealed.</p>')
+    body += inspection_tours(player, run, start=3)
+    old, _ = gallery_players(out, 98)
+    prior = json.loads((HERE.parents[1] / run["source"]["previous"]["file"]).read_bytes())
+    last = old(prior["clip"]["file"], "r98-extraction.mp4")
+    if last:
+        body += f'<p>Compare the <a href="{last}">round 98 trip</a> at the same chapter times.</p>'
+    intro += decide.info_thread("aquila-unreal-r99-speech",
+                                "Hear Aquila answer the Tide Choir’s call for help.",
+                                body_html=body, short="Meetings")
+    intro += decide.whats_next("aquila-unreal-r99-next",
+                               "Waiting for your direction before changing the shipyard.",
+                               short="Next")
+    return page.entry(99, "Voices above Salt Reach", intro, when="2026-12-20 UTC")
+
+
+def wreck_recovery(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-wreck-recovery.json").read_bytes())
+    film = run["wreck"]
+    stock = run["cargo"]
+    awards = " and ".join(f'{a["amount"]} {a["item"].lower()}' for a in stock["awards"])
+    intro = decide.recap(
+        "Your cutter breaks apart. One crate survives. Take another ship back to the planet and send your shuttle.",
+        [("What survives", "Your best sealed crate. An empty hull leaves gray scrap."),
+         ("Find it", "Press R on the star chart or select the tug inside the gold rings."),
+         ("Return", "Choose a spare ship or build one. Keep one cargo slot free."),
+         ("Recover", "Press R in orbit. Wait for the tug’s light to turn green, then jump home."),
+         ("Jump early", "The signal stays if the crate hasn’t docked yet.")],
+        dict(did="New losses leave a broken hull and a signal at the planet.",
+             why="The AI core can return for cargo even after losing its ship.",
+             working="Recover one wreck per trip, oldest first at that planet. Shuttle replacements retry the order.",
+             not_working="Past losses had no saved location. Older builds cannot read a shipyard with wrecks.",
+             next="My next pick is regional refits. Try a local engine or shield before buying it."))
+    media, player = gallery_players(out, 98)
+    stream = film["stream"]
+    marks = [("cargo", "First cutter"), ("hit", "Last stand"), ("lost", "Loss receipt"),
+             ("chart", "Follow the signal"), ("rebuild", "Replacement cutter"), ("fit", "Check destination"),
+             ("wreck", "Broken hull"), ("inspect", "Recovery order"), ("send", "Send shuttle"),
+             ("inbound", "Crate inbound"), ("aboard", "Back aboard"), ("jump", "Jump home"),
+             ("home", "Delivery"), ("receipt", "Secured")]
+    body = player("wreck", film, 1, f'One loss, two cutters · {float(stream["duration"]):.1f} seconds · Silent',
+                  [(round(stream["stops"][key]/30, 3), label) for key, label in marks])
+    body += ("<p>The first cutter fell in wave two. The loss paid nothing. The second cutter brought back one green crate.</p>"
+             "<p>The game reloaded after the order, during the return flight and after docking. The crate counted once.</p>"
+             "<p>The recording shortens the losing fight, travel and shipyard work.</p>")
+    chart = media(run["second"]["file"], "r98-chart.png")
+    body += (page.figure(chart, "98.2", "Gold rings mark the lost cutter · Reduced motion") if chart else
+             "<p>Local chart view unavailable.</p>")
+    body += (f'<p>{run["finalRuns"]} automated Windows runs passed. Checked two wrecks at one planet, a loaded shuttle, early departure and another loss. '
+             "The game rejected five damaged saves. Both journals and both original wins stayed intact.</p>"
+             "<p>Only the cutter wreck got a visual check. Audio remains untested.</p>"
+             f'<p>A separate fresh trip without a landing or workshop crew returned {stock["delivered"]} crates and {stock["ore"]} ore. '
+             f'One crate yielded {awards}. Reload kept those supplies and {stock["sealed"]} sealed crates.</p>')
+    body += inspection_tours(player, run, start=3)
+    old, _ = gallery_players(out, 97)
+    prior = json.loads((HERE.parents[1] / run["source"]["previous"]["file"]).read_bytes())
+    last = old(prior["clip"]["file"], "r97-extraction.mp4")
+    visits = old(prior["visits"]["file"], "r97-visits.mp4")
+    if last and visits:
+        body += (f'<p>Compare the <a href="{last}">round 97 trip</a> at the same chapter times. '
+                 f'Or watch <a href="{visits}">four visits to Salt Reach</a>.</p>')
+    intro += decide.info_thread("aquila-unreal-r98-wreck",
+                                "Watch the second cutter find the first one above Iovos 2.",
+                                body_html=body, short="Recovery")
+    intro += decide.whats_next("aquila-unreal-r98-next",
+                               "Regional refits await your go-ahead. Start with one ship and compare how two local upgrades change the same fight.",
+                               short="Next")
+    return page.entry(98, "Recover your lost cargo", intro, when="2026-12-20 UTC")
+
+
+def return_visits(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-settlement-memory.json").read_bytes())
+    film = run["visits"]
+    stock = run["cargo"]
+    awards = " and ".join(f'{a["amount"]} {a["item"].lower()}' for a in stock["awards"])
+    intro = decide.recap(
+        "The Tide Choir used your ore to hold back the sea. Return and they offer you an extra ore.",
+        [("First deal", "One crate and one ore."),
+         ("After sharing", "One crate and two ore. The crossing lights up."),
+         ("After sending guards", "One crate without ore. The crossing closes."),
+         ("Make peace", "Accept those terms once. They trust you again next time."),
+         ("Walk away", "Leave without signing or deploying to keep the previous terms.")],
+        dict(did="Each mine remembers the last deal you signed or the guards you sent.",
+             why="Your choice changes the next offer at that mine. Nearby settlements set their own terms.",
+             working="Check the offer before launch. In orbit, press H to hail, 1 to discuss and Enter to sign.",
+             not_working="Older builds cannot load a shipyard once it records a visit.",
+             next="My next pick is a wreck you can return to salvage."))
+    media, player = gallery_players(out, 97)
+    stream = film["stream"]
+    marks = [("yard", "Fitting"), ("first", "First call"), ("split", "Equal shares"),
+             ("share", "Sign"), ("welcome", "Second visit"), ("bonus", "Extra ore"),
+             ("guards", "Send guards"), ("wary", "Third visit"), ("repair", "Their terms"),
+             ("peace", "Make peace"), ("restored", "Fourth visit"), ("reward", "Trust restored"),
+             ("trusted", "Shipment"), ("home", "Home port")]
+    body = player("visits", film, 1, f'Four visits · {float(stream["duration"]):.1f} seconds · Silent',
+                  [(round(stream["stops"][key]/30, 3), label) for key, label in marks])
+    body += ("<p>On the second visit, the core closes the call with H and deploys guards with G. "
+             "That costs one fighter pack. The trip skips part of the fight and most travel.</p>"
+             "<p>Only a safe jump banks your cargo. The mine remembers your choice even if you lose the ship.</p>")
+    guest = media(run["second"]["file"], "r97-mera.png")
+    body += (page.figure(guest, "97.2", "Mera’s relay after the landing · Reduced motion") if guest else
+             "<p>Local view of Mera unavailable.</p>")
+    body += (f'<p>{run["finalRuns"]} automated Windows runs passed. Both delegates remembered the same choices across four trips with four reloads each.</p>'
+             "<p>Checked neighboring mines, crew, early jumps, loss, repeat claims, older saves and all 16 walker pairs. "
+             "The game rejected four damaged histories. Both journals and both original wins stayed intact.</p>"
+             "<p>Ore amounts are provisional. Audio remains untested.</p>"
+             f'<p>A separate fresh trip without a landing or workshop crew returned {stock["delivered"]} crates and {stock["ore"]} ore. '
+             f'One crate yielded {awards}. Reload kept those supplies and {stock["sealed"]} sealed crates.</p>')
+    body += inspection_tours(player, run, start=3)
+    old, _ = gallery_players(out, 96)
+    prior = json.loads((HERE.parents[1] / run["source"]["previous"]["file"]).read_bytes())
+    last = old(prior["clip"]["file"], "r96-extraction.mp4")
+    call = old(prior["contact"]["file"], "r96-contact.mp4")
+    if last and call:
+        body += (f'<p>Compare the <a href="{last}">round 96 trip</a> at the same chapter times. '
+                 f'Or watch <a href="{call}">first contact</a>.</p>')
+    intro += decide.info_thread("aquila-unreal-r97-return",
+                                "Watch the Tide Choir close the crossing, then reopen it when the core makes peace.",
+                                body_html=body, short="Four visits")
+    intro += decide.whats_next("aquila-unreal-r97-next",
+                               "After a ship loss, mark the wreck on the chart. Recovery rules and regional refits remain open.",
+                               short="Next")
+    return page.entry(97, "Return to Salt Reach", intro, when="2026-12-20 UTC")
+
+
+def first_contact(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-contact.json").read_bytes())
+    film = run["contact"]
+    stock = run["cargo"]
+    awards = " and ".join(f'{a["amount"]} {a["item"].lower()}' for a in stock["awards"])
+    intro = decide.recap(
+        "The Tide Choir needs ore to mend a sea wall. Your ship’s AI can split the shipment or send guards. "
+        "Mera, a cybernetic visitor at another mine, needs a new relay.",
+        [("Hail", "In orbit over a contested ocean mine, press H or select the upper right dish."),
+         ("Offer", "Press 1 or choose the crate. Orbit pauses while you talk."),
+         ("Sign", "Press Enter or choose the gate. Each side gets one crate and one ore."),
+         ("Decline", "Close with H before signing. You can still send guards with G."),
+         ("Return", "After signing, close with H. Extract safely to keep your share.")],
+        dict(did="Added two delegates with different signals and reasons to share the mine.",
+             why="The core can get cargo without risking a ground fight.",
+             working="Signing keeps your fighter pack. You cannot claim the same shipment again after a reload.",
+             not_working="No counteroffers or lasting treaties. The orbital fleet still attacks.",
+             next="A second visit could show what happened to the sea wall."))
+    media, player = gallery_players(out, 96)
+    stream = film["stream"]
+    marks = [("yard", "Fitting"), ("bridge", "Find the dish"), ("contact", "Tide Choir"),
+             ("terms", "Equal shares"), ("inspect", "Read terms"), ("signed", "Agreement"),
+             ("receipt", "Receipt"), ("jump", "Jump"), ("home", "Home port")]
+    body = player("contact", film, 1, f'First contact · {float(stream["duration"]):.1f} seconds · Silent',
+                  [(round(stream["stops"][key]/30, 3), label) for key, label in marks])
+    body += ("<table><thead><tr><th>Choice</th><th>Fighter packs spent</th><th>Surface cargo</th></tr></thead><tbody>"
+             "<tr><td>Share</td><td>None</td><td>One sealed crate and one local ore. No landing this trip.</td></tr>"
+             "<tr><td>Send guards</td><td>One</td><td>Up to two sealed crates if the guards hold the mine.</td></tr></tbody></table>"
+             "<p>Sharing needs a free slot beyond any cargo on the returning shuttle. Losing the ship costs your share.</p>"
+             "<p>The circled i shows the terms. Dismiss a pinned note before choosing. An offer alone costs nothing.</p>")
+    guest = media(run["second"]["file"], "r96-mera.png")
+    body += (page.figure(guest, "96.2", "Mera · Cybernetic visitor · Reduced motion") if guest else
+             "<p>Local view of Mera unavailable.</p>")
+    body += ("<p>The mine determines who answers. Neither visitor claims an entire galaxy.</p>"
+             "<p>I backed the receiver with a solid disc after passing ships showed through the signal.</p>"
+             f'<p>{run["finalRuns"]} automated Windows runs passed on the final build. '
+             "Both delegates returned one crate and one ore. Home supplies rose from 15 to 17.</p>"
+             "<p>Checked all five danger grades, withdrawal, full holds, loss, repeat claims, earlier saves and all 16 walker pairs.</p>"
+             "<p>Both journals and both original wins stayed intact. Audio remains untested.</p>"
+             f'<p>A separate fresh trip without a landing or workshop crew returned {stock["delivered"]} crates and {stock["ore"]} ore. '
+             f'One crate yielded {awards}. Reload kept those supplies and {stock["sealed"]} sealed crates.</p>')
+    body += inspection_tours(player, run, start=3)
+    old, _ = gallery_players(out, 95)
+    prior = json.loads((HERE.parents[1] / run["source"]["previous"]["file"]).read_bytes())
+    last = old(prior["clip"]["file"], "r95-extraction.mp4")
+    guards = old(prior["landing"]["file"], "r95-plans.mp4")
+    if last and guards:
+        body += (f'<p>Compare the <a href="{last}">round 95 trip</a> at the same chapter times. '
+                 f'Or watch the <a href="{guards}">guard landing</a>.</p>')
+    intro += decide.info_thread("aquila-unreal-r96-contact",
+                                "Watch the core negotiate with the Tide Choir and bring its share home.",
+                                body_html=body, short="First contact")
+    intro += decide.whats_next("aquila-unreal-r96-next",
+                               "My next pick is a return visit. Let the settlement remember whether you shared or sent guards. Still open.",
+                               short="Next")
+    return page.entry(96, "First contact at Salt Reach", intro, when="2026-12-20 UTC")
+
+
+def landing_orders(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-landing-plans.json").read_bytes())
+    landing = run["landing"]
+    stock = run["cargo"]
+    awards = " and ".join(f'{a["amount"]} {a["item"].lower()}' for a in stock["awards"])
+    intro = decide.recap(
+        "You can give each walker a job before the ship leaves port. "
+        "Try putting the taller one on siege duty and sending the shorter one up for air cover.",
+        [("Open", "At an ocean base with a contested mine, press G or select the robot on the fitting deck."),
+         ("Assign", "Select a control below each walker. Left arrow cycles the taller walker’s orders. Right arrow cycles the shorter walker’s orders."),
+         ("Inspect", "Read the circled i without changing an order. Green marks your choice."),
+         ("Save", "Press G to return to fitting. Pack fighter stores. Launch saves the plan for one trip."),
+         ("Drop", "In orbit, press G to send the squad. One fighter pack covers all six robots.")],
+        dict(did="Added a staging deck with the same weapons and moving wings you see in battle.",
+             why="Set up the first attack without racing the orbital fight.",
+             working="All 16 pairs kept their starting orders after reload. Later commands still work.",
+             not_working="Leaving the site before launch clears the draft. Squad size stays fixed.",
+             next="Manual playtesting can show whether the two sets of controls are easy to read."))
+    _, player = gallery_players(out, 95)
+    stream = landing["stream"]
+    marks = [("fitting", "Find the deck"), ("pair", "Both walkers"), ("swap", "Swap guns"),
+             ("wings", "Unfold wings"), ("brief", "Air orders"), ("ready", "Review"),
+             ("orbital", "Deploy"), ("drop", "Descent"), ("ramp", "Ramp"), ("chase", "Infantry"),
+             ("field", "Takeoff"), ("sensor", "Siege cannon"), ("mine", "Air cover"),
+             ("city", "Firing line"), ("flight", "Battlefield"), ("lift", "Cargo"),
+             ("return", "Orbit"), ("jump", "Jump"), ("home", "Home port")]
+    body = player("plans", landing, 1, f'Salt Reach · {float(stream["duration"]):.1f} seconds · Silent',
+                  [(round(stream["stops"][key]/30, 3), label) for key, label in marks])
+    body += ("<table><thead><tr><th>Control</th><th>Opening order</th></tr></thead><tbody>"
+             "<tr><td>Circular arrow</td><td>Auto. The 8 m walker shells the battery, then flies. The 6.2 m walker closes in.</td></tr>"
+             "<tr><td>Cannon</td><td>Siege. Stay grounded and fire shells at range.</td></tr>"
+             "<tr><td>Two chevrons</td><td>Assault. Close with the rotary gun and maul.</td></tr>"
+             "<tr><td>Wings</td><td>Air support. Walk clear of the ramp, then take off.</td></tr></tbody></table>"
+             "<p>Both frames keep their height, armor and scout. No extra cost for swapping weapons.</p>"
+             "<p>After landing, follow a walker with 7 or 8. Use Z for siege, C for assault, V for flight or T for auto.</p>"
+             f'<p>{landing["survivors"]} guards survived. The ship brought home {landing["crates"]} crates, including two from the mine.</p>'
+             "<p>Older trips keep their original squads. Earlier builds cannot resume trips with custom orders.</p>"
+             "<p>Moved the deck inward after the sky cut into the planet. Checked the horizon again in the new view.</p>"
+             f'<p>{run["finalRuns"]} automated Windows runs passed on the final build. Both journals and original victories stayed intact.</p>'
+             "<p>The separate full trip followed round 94’s route without the optional workshop crew or a landing.</p>"
+             f'<p>The cutter returned with {stock["delivered"]} crates and {stock["ore"]} ore. '
+             f'One crate yielded {awards}. Reload kept those supplies and {stock["sealed"]} sealed crates.</p>')
+    body += inspection_tours(player, run)
+    prior = json.loads((HERE.parents[1] / run["source"]["previous"]["file"]).read_bytes())["clip"]
+    old_media, _ = gallery_players(out, 94)
+    previous = old_media(prior["file"], "r94-extraction.mp4")
+    if previous:
+        body += f'<p>Compare the <a href="{previous}">round 94 trip</a> at the same chapter times.</p>'
+    intro += decide.info_thread("aquila-unreal-r95-orders",
+                                "Watch the walkers trade weapons, then follow the smaller one off the ramp.",
+                                body_html=body, short="Landing orders")
+    intro += decide.whats_next("aquila-unreal-r95-next",
+                               "My next pick is first contact at the mine. Offer to share the ore before sending guards. Still open.", short="Next")
+    return page.entry(95, "Walker orders before launch", intro, when="2026-12-20 UTC")
+
+
+def workshop_review(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-workshop.json").read_bytes())
+    haul = run["cargo"]
+    awards = " and ".join(f'{a["amount"]} {a["item"].lower()}' for a in haul["awards"])
+    intro = decide.recap(
+        "Your cargo robot brings a fresh magazine to the fighter. You decide whether both robots join the next trip. "
+        "If you lose them, the same presses can build replacements from opened crates.",
+        [("Workshop", "Open the AI core. Select the mill between the arrow and vault."),
+         ("Magazine", "Select the three rounds. Spend 2 iron on 12 heavy shots."),
+         ("Risk", "The scout flies the lead fighter. The hauler rides the ship."),
+         ("Loss", "Losing the fighter costs the scout. Losing the ship costs both robots."),
+         ("Recovery", "Use the Treasure Room shuttle for more supplies, even with both presses empty.")],
+        dict(did="Connected opened crates, the mill, the cargo robot and the lead fighter.",
+             why="You can spend iron to hit harder and risk the two robots you built.",
+             working="The crew survived a safe jump. A separate defeat led to two paid replacements.",
+             not_working="One magazine per trip. Costs still need playtesting.",
+             next="The workshop stays optional. Ordinary trips keep their existing loadout."))
+    _, player = gallery_players(out, 94)
+    film = run["workshop"]
+    stream = film["stream"]
+    labels = [("core", "AI core"), ("mill", "Mill"), ("iron", "Iron"), ("press", "Press"),
+              ("drive", "Pickup"), ("carry", "Delivery"), ("handoff", "Handoff"), ("loaded", "Risk"),
+              ("armed", "Assigned"), ("combat", "Danger five"), ("fire", "Fighter fire"), ("loss", "Ship lost"),
+              ("scout", "Scout price"), ("assembly", "Scout"), ("hauler", "Hauler price"),
+              ("rebuild", "Hauler"), ("restored", "Both back")]
+    body = player("workshop", film, 1, f'Workshop and losses · {float(stream["duration"]):.1f} seconds · Silent',
+                  [(round(stream["stops"][key]/30, 3), title) for key, title in labels])
+    body += ("<p>Test crew started with both free kits, 8 iron, 2 copper and 1 silica.</p>"
+             "<p>The magazine turns green on delivery. Twelve amber lamps below the fighter mean the crew stays home.</p>"
+             "<p>Select the small fighter to assign both robots. The lamps turn green. Select again before launch to stand down.</p>"
+             "<p>The first twelve shots hit with 14 force before armor. Later shots use the usual 8.</p>"
+             "<p>The test skips ahead after the opening shots. The ship went down at danger level five.</p>"
+             "<table><thead><tr><th>Order</th><th>Iron</th><th>Other cost</th><th>Time</th></tr></thead><tbody>"
+             "<tr><td>Magazine</td><td>2</td><td>None</td><td>12 seconds</td></tr>"
+             "<tr><td>Scout</td><td>2</td><td>1 silica</td><td>5 seconds</td></tr>"
+             "<tr><td>Hauler</td><td>4</td><td>2 copper</td><td>5 seconds</td></tr></tbody></table>"
+             "<p>Inspect each press for prices. Orders spend stock immediately and cannot be canceled. Paid jobs resume after restart.</p>"
+             "<p>Both robots came back with zero materials left. Older builds cannot read workshop saves.</p>"
+             "<p>One early test replaced the cargo count after salvage. The corrected check keeps what the shuttle brought back.</p>"
+             f'<p>{run["finalRuns"]} Windows runs passed on the final build. Both journals and both original victories stayed intact.</p>'
+             "<p>The full trip used a separate fresh profile without the optional crew.</p>"
+             f'<p>The cutter returned with {haul["delivered"]} crates and {haul["ore"]} ore. '
+             f'One crate yielded {awards}. Reload kept the materials and {haul["sealed"]} sealed crates.</p>')
+    body += inspection_tours(player, run)
+    earlier = json.loads((HERE.parents[1] / run["source"]["previous"]["file"]).read_bytes())["clip"]
+    if run["clip"]["stream"]["stops"] != earlier["stream"]["stops"]:
+        raise ValueError("Check the full trip against round 88")
+    old_media, _ = gallery_players(out, 88)
+    earlier_movie = old_media(earlier["file"], "r88-extraction.mp4")
+    if earlier_movie:
+        body += f'<p>Same route and chapter times as the <a href="{earlier_movie}">round 88 trip</a>.</p>'
+    intro += decide.info_thread("aquila-unreal-r94-workshop",
+                                "Watch the hauler deliver a magazine, then rebuild both lost robots.",
+                                body_html=body, short="Supply run")
+    intro += decide.whats_next("aquila-unreal-r94-next",
+                               "Prices and crew risks stay provisional until a manual playtest. No decision needed.", short="Playtest")
+    return page.entry(94, "Ammunition and replacement robots", intro, when="2026-12-20 UTC")
 
 
 def civilization_checkpoint():
@@ -1290,8 +2617,7 @@ def orbital_scale():
             '<tbody>' + "".join(rows) + '</tbody></table>'
             '<p>These are model settings. The ring excludes the outer docks. Hull fittings can extend past the stated length.</p>'
             '<p>The planet also sits close. Its direction changes by 11 degrees during the opening camera move, even before camera rotation.</p>'
-            '<p><a href="media/r73-station.mp4">Watch the original approach</a>. '
-            'At 23 seconds the corvette takes the main berth. Look for the cutter at the side.</p>')
+            '<p>At 23 seconds the corvette took the main berth. The cutter sat to one side.</p>')
     intro += decide.info_thread("aquila-unreal-r74-scale", "The scale changes within the same yard.",
                                 body_html=body, short="Compare sizes")
     intro += decide.whats_next("aquila-unreal-r74-next", "Scale review only. No game changes.",
@@ -1894,7 +3220,8 @@ def memory_room(out):
              next="Use the new shortcut for both old and new battles."))
     body = player("room", data["clip"], 1, "Memory Room · Two Windows test excerpts · 17 seconds · Silent",
                   [(0, "First fighter duel"), (5, "Saved carrier duel"), (9, "Turret"), (11, "Deck impact")])
-    body += '<p><a href="media/r57-room.mp4" download="Aquila-Memory-Room.mp4">Save this preview for offline playback</a></p>'
+    if "<video " in body:
+        body += '<p><a href="media/r57-room.mp4" download="Aquila-Memory-Room.mp4">Save this preview for offline playback</a></p>'
 
     def photo(key, index, caption):
         src = media(data["media"][key]["file"], f"r57-{key}.png")
@@ -1975,8 +3302,9 @@ def movie_night(out):
             marks.append((float(at), reason.removeprefix("reason ")))
             seen.add(reason)
     body = player("movie", data["clip"], 1, "Movie Night · Live carrier duel · 30 seconds · Silent · Normal speed", marks)
-    body += """<p>The camera watches for firing turrets, close passes, incoming rounds and breakups. No preset shot times.</p>
-        <p><a href="media/r55-movie.mp4" download="MovieNight.mp4">Save this preview for offline playback</a></p>"""
+    body += "<p>The camera watches for firing turrets, close passes, incoming rounds and breakups. No preset shot times.</p>"
+    if "<video " in body:
+        body += '<p><a href="media/r55-movie.mp4" download="MovieNight.mp4">Save this preview for offline playback</a></p>'
     def still(key, number, caption):
         src = media(data["media"][key]["file"], f"r55-{key}.png")
         return page.figure(src, f"55.{number}", caption) if src else f"<p>{caption} unavailable on this PC.</p>"
@@ -2383,7 +3711,7 @@ def fighter_volley(out):
             <button class="full47" type="button">Full duel</button></div></figure>
             <script src="{script}" defer></script>"""
     else:
-        body = "<p>The local replay is unavailable on this PC.</p>"
+        body = "<p>Temporary playback removed after review.</p>"
     body += """<p>The Windows test used the same build, equipment and starting positions as the recording.</p>
         <table><thead><tr><th>Fighter</th><th>Turret shots</th><th>Turret hits</th></tr></thead>
         <tbody><tr><td>Delta Tree</td><td>8 left and 9 right</td><td>11</td></tr>
@@ -2533,6 +3861,8 @@ def fighter_arena(out):
         item = data["media"][key]
         source = root / item["file"]
         filename = "r43-" + key + source.suffix
+        if key == "fight" and not source.is_file() and not (out / "media" / filename).is_file():
+            return f"<p>{html.escape(title)} · Temporary playback removed after review.</p>"
         if source.is_file():
             src = page.copy_media(source, out, name=filename)
         elif (out / "media" / filename).is_file():
@@ -3449,7 +4779,7 @@ def delivery_camera(out):
     def player(key, row, number, caption):
         clip = media(row["file"], f"r30-{key}.mp4")
         if not clip:
-            return f"<p>{caption} · Local video unavailable.</p>"
+            return f"<p>{caption} · Temporary playback removed after review.</p>"
         poster = media(row["poster"]["file"], f"r30-{key}.png")
         view = page.figure(clip, f"30.{number}", caption).replace(" muted loop playsinline", " muted playsinline")
         return view.replace("<video ", f'<video poster="{poster}" ') if poster else view
@@ -3502,7 +4832,7 @@ def crew_playback(out):
     def player(key, row, number, title, marks):
         clip = local(row["file"], f"r29-{key}.mp4")
         if not clip:
-            return f"<p>{title} · Local video unavailable.</p>"
+            return f"<p>{title} · Temporary playback removed after review.</p>"
         poster = local(row["poster"]["file"], f"r29-{key}.png")
         view = page.figure(clip, f"29.{number}", title).replace(" muted loop playsinline", " muted playsinline")
         if poster:
@@ -3586,7 +4916,7 @@ def crew_game(out):
         take = checks["carriers"][side]["flight"]
         clip = media(take["file"], f"r28-{side}.mp4")
         if not clip:
-            return f"<p>{caption} · Local recording unavailable.</p>"
+            return f"<p>{caption} · Temporary playback removed after review.</p>"
         poster = media(take["poster"], f"r28-{side}-poster.png")
         figure = page.figure(clip, f"28.{number}", caption)
         return figure.replace("<video ", f'<video poster="{poster}" ') if poster else figure
@@ -3834,6 +5164,8 @@ def crew_route_review(out):
 
     def existing(source, code, caption):
         if not (out / source).is_file():
+            if source.endswith(".mp4"):
+                return f"<p>{html.escape(caption)} · Temporary playback removed after review.</p>"
             return f"<p>{html.escape(caption)} Local view unavailable.</p>"
         return page.figure(source, code, caption)
 
@@ -3942,7 +5274,7 @@ def shared_parts(out):
         take = checks["capture"][ship]
         clip = media(take["file"], f"r17-{ship}.mp4")
         if not clip:
-            return f"<p>{html.escape(caption)} Local recording unavailable.</p>"
+            return f"<p>{html.escape(caption)} Temporary playback removed after review.</p>"
         poster = media(take["stills"]["cart"]["file"], f"r17-{ship}-poster.png")
         figure = page.figure(clip, f"17.{number}", caption)
         return figure.replace("<video ", f'<video poster="{poster}" ') if poster else figure
@@ -4038,7 +5370,7 @@ def crew_route(out):
                    f'· Back at {cases[ship]["station"]} {mark("home")}')
         clip = media(take["file"], f"r15-{ship}.mp4")
         if not clip:
-            return f"<p>{html.escape(caption)} Local recording unavailable.</p>"
+            return f"<p>{html.escape(caption)} Temporary playback removed after review.</p>"
         poster = media(stills["ramp"]["file"], f"r15-{ship}-poster.png")
         figure = page.figure(clip, f"15.{number}", caption)
         return figure.replace("<video ", f'<video poster="{poster}" ') if poster else figure
@@ -4134,7 +5466,7 @@ def machine_shop(out):
         take = checks["capture"][ship]
         clip = media(take["file"], f"r13-{ship}.mp4")
         if not clip:
-            return f"<p>{html.escape(caption)} Local recording unavailable.</p>"
+            return f"<p>{html.escape(caption)} Temporary playback removed after review.</p>"
         poster = media(take["stills"]["moving"]["file"], f"r13-{ship}-poster.png")
         figure = page.figure(clip, f"13.{number}", caption)
         return figure.replace("<video ", f'<video poster="{poster}" ') if poster else figure
@@ -4254,7 +5586,7 @@ def next_duel(out):
         body += """<p>Unreal 5.9 recorded 29 seconds of live editor play from the saved Windows battle.
         The red edge marks recording. Sound off. No dropped frames.</p>"""
     else:
-        body = "<p>Local recording unavailable here.</p>"
+        body = "<p>Temporary playback removed after review.</p>"
     body += """<h3>Continue now or later</h3>
     <p><b>Next duel</b> saves the winner’s wing before service. Each carrier keeps its latest save.
     Both ships get standard fittings for the next fight. The opponent brings two fresh fighters.</p>"""
@@ -4796,6 +6128,35 @@ def main(out):
     entry = resume_extraction() + entry
     entry = three_civilizations() + entry
     entry = civilization_checkpoint() + entry
+    entry = workshop_review(out) + entry
+    entry = landing_orders(out) + entry
+    entry = first_contact(out) + entry
+    entry = return_visits(out) + entry
+    entry = wreck_recovery(out) + entry
+    entry = orbital_dialogue(out) + entry
+    entry = hologram_art_note() + entry
+    entry = cutter_refit_proposal() + entry
+    entry = regional_refits(out) + entry
+    entry = recording_space() + entry
+    entry = reviewed_walkthroughs() + entry
+    entry = repo_cleanup_rule() + entry
+    entry = design_trade(out) + entry
+    entry = partner_rescue(out) + entry
+    entry = crew_warning(out) + entry
+    entry = raider_depot(out) + entry
+    entry = rebuilding(out) + entry
+    entry = waterfront(out) + entry
+    entry = ferry(out) + entry
+    entry = islands(out) + entry
+    entry = observatory(out) + entry
+    entry = combat_priority() + entry
+    entry = planet_surface(out) + entry
+    entry = unit_cameras() + entry
+    entry = resource_sites() + entry
+    entry = mine_run(out) + entry
+    entry = second_load(out) + entry
+    entry = forest_run(out) + entry
+    entry = surface_checkpoint() + entry
     doc = page.document("Aquila Unreal version", "<main>" + entry + "</main>", "aquila-unreal", folder=HERE)
     decide.require_ok(doc, root=out)
     decide.save_questions(doc, folder=HERE)

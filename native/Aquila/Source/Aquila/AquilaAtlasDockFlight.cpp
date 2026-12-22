@@ -15,7 +15,8 @@ namespace AquilaDockFlight
         {{-1050.,-1234.,607.},{-26.,-685.,162.}}, // Construction cranes
         {{-924.,1234.,649.},{-33.,654.,190.}},    // Starboard observatory
         {{-877.,-109.,14.15},{-777.,-103.76,22.91}}, // Service balcony
-        {{-360.,-225.,329.},{0.,0.,215.}}        // Inspection gantry
+        {{-360.,-225.,329.},{0.,0.,215.}},       // Inspection gantry
+        {{752.,0.,539.7},{776.,0.,533.4}}       // Walker staging deck
     };
 }
 
@@ -23,11 +24,14 @@ void AAquilaAtlas::VisitDeck(int32 ViewIndex,bool Cut)
 {
     static_assert(UE_ARRAY_COUNT(AquilaDockFlight::Spots)==ViewCount);
     if (ViewIndex<0 || ViewIndex>=ViewCount) return;
+    if (ViewIndex==Muster && !AquilaAtlas::Describe(Region,Star,Planet).HasColony()) return;
     ResetInspection();
     if (!Yard.Bases.Contains(Region) && ViewIndex!=Navigation) ViewIndex=ApproachView;
     // The pedestrian camera is inside the truss. Cut through the airlock
     // instead of interpolating through equipment and crew.
-    Cut=Cut || ViewIndex==Pier || Deck==Pier;
+    Cut=Cut || ViewIndex==Pier || Deck==Pier || ViewIndex==Muster || Deck==Muster;
+    if (ViewIndex==Muster)
+        for (int32 I=0;I<2;++I) WingPreview[I]=Draft.Roles[I]==EAquilaWalkerOrder::Flight ? 1. : 0.;
     Deck=ViewIndex;
     ApproachEye=Eye;
     ApproachAim=Look.Quaternion();
@@ -41,6 +45,9 @@ void AAquilaAtlas::VisitDeck(int32 ViewIndex,bool Cut)
 
 void AAquilaAtlas::FlyDock(float Seconds)
 {
+    if (Deck==Muster)
+        for (int32 I=0;I<2;++I)
+            WingPreview[I]=FMath::Clamp(WingPreview[I]+Seconds*(Draft.Roles[I]==EAquilaWalkerOrder::Flight ? 1.2 : -1.2),0.,1.);
     Discharge=FMath::Max(0.f,Discharge-Seconds*.71f);
     Notice=FMath::Max(0.f,Notice-Seconds);
     if (Course>0.f)
@@ -70,13 +77,28 @@ void AAquilaAtlas::FlyDock(float Seconds)
 bool AAquilaAtlas::DockInput(APlayerController& PC)
 {
     const FKey Keys[]={EKeys::One,EKeys::Two,EKeys::Three,EKeys::Four,EKeys::Five,EKeys::Six,EKeys::Seven,EKeys::Eight,EKeys::Nine};
-    static_assert(UE_ARRAY_COUNT(Keys)==ViewCount);
-    for (int32 I=0; I<ViewCount; ++I)
+    static_assert(UE_ARRAY_COUNT(Keys)==Muster);
+    for (int32 I=0; I<Muster; ++I)
         if (PC.WasInputKeyJustPressed(Keys[I])) { VisitDeck(I); return true; }
+    if (PC.WasInputKeyJustPressed(EKeys::G) && Yard.Bases.Contains(Region))
+    {
+        if (!DismissInspection()) VisitDeck(Deck==Muster ? Outfitting : Muster);
+        return true;
+    }
+    if (Deck==Muster)
+    {
+        for (int32 I=0;I<2;++I)
+            if (PC.WasInputKeyJustPressed(I ? EKeys::Right : EKeys::Left))
+            {
+                if (!DismissInspection()) Choose(RoleSwitch+I*4+(int32(Draft.Roles[I])+1)%4);
+                return true;
+            }
+    }
     if (PC.WasInputKeyJustPressed(EKeys::Tab))
     {
         const bool PreviousCamera=PC.IsInputKeyDown(EKeys::LeftShift) || PC.IsInputKeyDown(EKeys::RightShift);
-        VisitDeck(Yard.Bases.Contains(Region) ? (Deck+(PreviousCamera ? ViewCount-1 : 1))%ViewCount :
+        const int32 Count=AquilaAtlas::Describe(Region,Star,Planet).HasColony() ? ViewCount : Muster;
+        VisitDeck(Yard.Bases.Contains(Region) ? (Deck+(PreviousCamera ? Count-1 : 1))%Count :
             Deck==ApproachView ? Navigation : ApproachView);
         return true;
     }

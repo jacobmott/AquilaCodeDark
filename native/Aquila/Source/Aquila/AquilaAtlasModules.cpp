@@ -86,6 +86,7 @@ void AAquilaAtlas::DrawPort()
         DockProp(Menu,DockArt::Vault,{-620.,0.,129.},92.,TEXT("Menu / Save blocked. Reopen extraction."),false);
         return;
     }
+    if (Base && Deck==Muster) { DrawMuster(); return; }
     // Keep the other districts reachable when a spectator flies away from a close camera.
     if (Deck==ApproachView || (!bAutoFrame && Base && Deck!=Concourse))
     {

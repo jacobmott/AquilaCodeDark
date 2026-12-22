@@ -17,4 +17,6 @@ namespace AquilaShipSpeech
 
     // Called off the game thread. A missing recording uses the local Windows voice.
     FClip Render(const FString& Line, bool bGlacier);
+    // Off-thread speech for local characters without a carrier performance.
+    FClip LocalVoice(const FString& Line, bool Male, int32 Rate);
 }

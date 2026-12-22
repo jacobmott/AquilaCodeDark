@@ -1,5 +1,6 @@
 #include "AquilaOrbitStage.h"
 #include "AquilaOrbitBattle.h"
+#include "AquilaInspection.h"
 #include "AquilaBurst.h"
 #include "AquilaCrewArt.h"
 #include "Camera/PlayerCameraManager.h"
@@ -98,7 +99,7 @@ void AAquilaOrbitStage::Place(int32 Index,const FTransform& Pose)
 void AAquilaOrbitStage::SetupStage()
 {
     using namespace AquilaOrbitArt;
-    Craft.SetNum(TornWing+1);
+    Craft.SetNum(LostBow+1);
     for (int32 Side=0; Side<2; ++Side)
     {
         const bool Enemy=Side==1;
@@ -110,6 +111,11 @@ void AAquilaOrbitStage::SetupStage()
     if (AquilaHulls::Layout(true).bReviewed)
         Craft[TornKeel]=AquilaHulls::LoadRigPart(true,TEXT("AftHull"),TEXT("Wreck"));
     Craft[TornWing]=AquilaHulls::LoadRigPart(false,TEXT("FighterStarboard"),TEXT("Fighter"));
+    if (AquilaHulls::Layout(false).bReviewed)
+    {
+        Craft[LostAft]=AquilaHulls::LoadRigPart(false,TEXT("AftHull"),TEXT("Wreck"));
+        Craft[LostBow]=AquilaHulls::LoadRigPart(false,TEXT("Prow"),TEXT("Wreck"));
+    }
 
     auto* Box=LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cube.Cube"));
     auto* Ball=LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Sphere.Sphere"));
@@ -145,7 +151,7 @@ void AAquilaOrbitStage::SetupStage()
         {.50f,.59f,.68f},{.06f,.09f,.14f},{.035f,.86f,2.2f},{2.8f,.10f,.035f},
         {2.9f,1.28f,.08f},{.1f,1.9f,.61f},{.08f,.46f,.96f},{3.f,2.6f,2.f},{.025f,.13f,.22f}
     };
-    for (int32 I=0; I<=Inset; ++I)
+    for (int32 I=0; I<=Leaf; ++I)
     {
         auto* Batch=NewObject<UInstancedStaticMeshComponent>(this);
         Batch->SetupAttachment(RootComponent);
@@ -154,9 +160,17 @@ void AAquilaOrbitStage::SetupStage()
         Batch->SetGenerateOverlapEvents(false);
         Batch->SetCanEverAffectNavigation(false);
         Batch->SetCastShadow(false);
-        if (I>=AquilaOrbitArt::Steel)
+        if (I>=Bark)
         {
-            const FLinearColor Paints[]={{.22f,.30f,.38f},{.026f,.049f,.089f},{2.8f,1.37f,.51f},{1.3f,1.92f,2.42f}};
+            const FLinearColor Wood[]={{.23f,.075f,.031f},{.91f,.49f,.18f},{.023f,.17f,.095f},{.17f,.43f,.12f}};
+            auto* Coat=UMaterialInstanceDynamic::Create(HullPaint,this);
+            Coat->SetVectorParameterValue(TEXT("Color"),Wood[I-Bark]);
+            Batch->SetMaterial(0,Coat);
+        }
+        else if (I>=AquilaOrbitArt::Steel)
+        {
+            const FLinearColor Paints[]={{.22f,.30f,.38f},{.026f,.049f,.089f},{2.8f,1.37f,.51f},
+                {1.3f,1.92f,2.42f},{1.52f,.15f,3.8f}};
             auto* Coat=UMaterialInstanceDynamic::Create(I<=Slate ? HullPaint : Glow,this);
             Coat->SetVectorParameterValue(TEXT("Color"),Paints[I==Inset ? 3 : I-AquilaOrbitArt::Steel]);
             if (I>Slate) Coat->SetScalarParameterValue(TEXT("Glow"),1.f);
@@ -228,7 +242,41 @@ void AAquilaOrbitStage::StartFrame(const FAquilaAtlasWorld& World,float Seconds,
     Air->SetRelativeTransform(FTransform(FRotationMatrix::MakeFromZ(Eye-Globe).ToQuat(),Globe,FVector(Halo/50.)));
 }
 
-void AAquilaOrbitStage::Render(const FAquilaOrbitBattle& Battle,const FAquilaAtlasWorld& World,float Seconds)
+void AAquilaOrbitStage::DrawCutterKit(EAquilaCutterKit Kit,FVector At,FQuat Turn,bool Active)
+{
+    using namespace AquilaOrbitArt;
+    if (Kit==EAquilaCutterKit::Stock) return;
+    auto Local=[&](double X,double Y,double Z){return At+Turn.RotateVector(FVector(X,Y,Z));};
+    for (double S : {-1.,1.})
+    {
+        if (Kit==EAquilaCutterKit::Silk)
+        {
+            // Swept propulsion nacelles. Three brass windings and a hot core.
+            Segment(Steel,Local(-9.,S*21.,11.),Local(-70.,S*58.,14.),13.);
+            Shape(Dark,Local(-80.,S*56.,14.),{82.,18.,22.},Turn);
+            for (int32 N=0;N<3;++N)
+                Shape(Amber,Local(-59.-15.*N,S*56.,14.),{5.,21.,25.},Turn);
+            Shape(Alloy,Local(-103.,S*56.,14.),{14.,22.,24.},Turn);
+            Segment(Amber,Local(-113.,S*56.,14.),Local(Active ? -172. : -126.,S*56.,14.),14.);
+            Segment(White,Local(-122.,S*56.,14.),Local(Active ? -180. : -127.,S*56.,14.),5.);
+        }
+        else
+        {
+            // Vented radiator fins arc around the forward shield emitters.
+            Segment(Steel,Local(-46.,S*33.,11.),Local(55.,S*42.,10.),10.);
+            for (int32 N=0;N<6;++N)
+            {
+                const double X=53.-16.*N;
+                const FVector Foot=Local(X,S*40.,12.);
+                const FVector Tip=Local(X-19.,S*(54.+N*3.),26.);
+                Segment(Alloy,Foot,Tip,9.);
+                Segment(Active ? Mint : Ice,Tip,Tip+Turn.GetUpVector()*6.,7.);
+            }
+        }
+    }
+}
+
+void AAquilaOrbitStage::Render(const FAquilaOrbitBattle& Battle,const FAquilaAtlasWorld& World,float Seconds,int32 LostTier)
 {
     using namespace AquilaOrbitArt;
     const auto* View=UGameplayStatics::GetPlayerCameraManager(this,0);
@@ -318,6 +366,8 @@ void AAquilaOrbitStage::Render(const FAquilaOrbitBattle& Battle,const FAquilaAtl
         if (Custom)
         {
             DrawHull(Tier,P,Turn,Length,Friend);
+            if (Flag) DrawCutterKit(Battle.Kit,P,Turn,Battle.Kit==EAquilaCutterKit::Ice ?
+                Battle.Cooling() : Battle.bHunting || Battle.bMoving);
         }
         else if (Large)
         {
@@ -385,9 +435,208 @@ void AAquilaOrbitStage::Render(const FAquilaOrbitBattle& Battle,const FAquilaAtl
         }
     }
 
+    auto Burst=[&](int32 Layer,FVector P,double Size,float Phase,EAquilaBurst Kind,float Seed)
+    {
+        const int32 Index=Shape(Layer,P,FVector(Size),Layer==Flash ? Billboard : FQuat::Identity);
+        const float Data[]={Phase,float(Kind),Seed};
+        Effects[Layer]->SetCustomData(Index,MakeArrayView(Data));
+    };
+    if (Battle.Ambush!=FAquilaOrbitBattle::EAmbush::None && !Battle.Incoming() && Battle.Fuse()>-39)
+    {
+        const bool Still=AquilaInspection::ReducedMotion();
+        const FVector Origin=Battle.MineCenter(),Guide=Battle.SafePoint();
+        const double Flight=FMath::Clamp(-Battle.Fuse()/39.,0.,1.);
+        const double Spin=Still ? 0. : (Battle.FuseTicks-Battle.Fuse())*.017;
+        if (Battle.Armed())
+        {
+            // Exactly the same radius as the combat test, in the flight plane.
+            for (int32 I=0;I<48;++I)
+            {
+                auto Edge=[&](double Index)
+                {
+                    const double A=UE_TWO_PI*Index/48.;
+                    return Origin+FVector(FMath::Cos(A),FMath::Sin(A),0.)*Battle.BlastRadius;
+                };
+                Segment(Scarlet,Edge(I),Edge(I+.84),8.);
+                if (I%6==0 && I/6*30<Battle.Fuse())
+                    Segment(Amber,Edge(I),Edge(I)+FVector(0.,0.,68.),11.);
+            }
+            const FVector Along=(Guide-Origin).GetSafeNormal();
+            const FVector Across(-Along.Y,Along.X,0.);
+            for (int32 I=1;I<=5;++I)
+            {
+                const FVector Tip=FMath::Lerp(Origin,Guide,I*.16)+FVector::UpVector*16.;
+                const bool Lit=Still || (Battle.Fuse()/5+I)%5==0;
+                for (double Side : {-1.,1.})
+                {
+                    const FVector Foot=Tip-Along*48.+Across*(Side*48.);
+                    Segment(Slate,Foot,Tip,19.);
+                    Segment(Lit ? Ice : Blue,Foot+ToEye*9.,Tip+ToEye*9.,11.);
+                }
+            }
+            Ring(Guide,123.,Spin*.3,Blue);
+            for (double Side : {-1.,1.})
+            {
+                const FVector P=Guide+Across*Side*91.;
+                Segment(Blue,P,P+FVector::UpVector*88.,13.);
+                Shape(Ice,P+FVector::UpVector*90.,FVector(23.),Billboard);
+            }
+        }
+        for (int32 I=0;I<3;++I)
+        {
+            const double A=UE_TWO_PI*I/3.-1.57;
+            const FVector P=Origin+FVector(FMath::Cos(A)*211.,FMath::Sin(A)*211.,43.);
+            if (Battle.Armed())
+            {
+                const FQuat Body=Billboard*FQuat(FVector::UpVector,Spin+.7*I);
+                Shape(Steel,P,FVector(62.),Body);
+                Shape(Dark,P,FVector(59.),Body*FQuat(FVector::UpVector,.785));
+                for (int32 J=0;J<6;++J)
+                {
+                    const FVector Axis=(Body*FQuat(FVector::UpVector,J*UE_TWO_PI/6.)).GetRightVector();
+                    Segment(Alloy,P+Axis*30.,P+Axis*55.,9.);
+                    Shape(Scarlet,P+Axis*56.,FVector(13.),Body);
+                }
+                Shape(Scarlet,P+ToEye*35.,FVector(38.),Body);
+                Shape(Amber,P+ToEye*57.,FVector(18.),Body);
+            }
+            else if (!Still)
+            {
+                // A fast shock front with slower, cooling fragments.
+                const double Fade=1.-Flight;
+                const double Travel=1.-Fade*Fade*Fade;
+                Burst(Gas,P,165.+155.*Travel,float(Flight),EAquilaBurst::Hull,4.f+I);
+                Burst(Flash,P,460.,float(Flight),EAquilaBurst::Destruction,7.f+I);
+                for (int32 J=0;J<16;++J)
+                {
+                    const double Ray=A+J*2.4;
+                    const FVector Axis=FVector(FMath::Cos(Ray),FMath::Sin(Ray),FMath::Sin(4.*Ray)).GetSafeNormal();
+                    const FVector Tip=P+Axis*(Travel*(127.+J*7.));
+                    Segment(J%3 ? Amber : Scarlet,Tip-Axis*(56.*Fade),Tip,8.*Fade);
+                }
+            }
+        }
+        if (!Battle.Armed() && Flight<.7)
+            Ring(Origin,Battle.BlastRadius*(Still ? 1. : .35+Flight),0.,Battle.Exposed() ? Scarlet : Amber);
+    }
+    if (Battle.Tracking() || Battle.ClearedBay())
+    {
+        using TrailState=FAquilaOrbitBattle::ETrace;
+        const double Clock=AquilaInspection::ReducedMotion() ? 0. : Seconds;
+        const FVector Signal=Battle.SignalPoint();
+        if (Battle.Tracking())
+        {
+            Ring(Signal,131.,Clock*.36,Violet);
+            const FVector Start=Battle.Flagship+FVector::UpVector*28.;
+            for (int32 I=0;I<12;++I)
+            {
+                const double T=(I+FMath::Frac(Clock*3.))/12.;
+                const FVector P=FMath::Lerp(Start,Signal,T);
+                Shape(Violet,P,FVector(I%3==0 ? 13. : 6.),Billboard);
+            }
+        }
+        if (Battle.Trace<TrailState::Depot)
+        {
+            // A wake in the flight plane with one or two expanding wavefronts.
+            const int32 Count=Battle.Trace==TrailState::First ? 1 : 2;
+            for (int32 I=0;I<Count;++I)
+            {
+                const double Pulse=FMath::Frac(.67*Clock+.5*I+.24);
+                Ring(Signal,32.+90.*Pulse,-Clock*.6,Ice);
+            }
+            for (double S:{-1.,1.})
+            {
+                const FVector Tip=Signal+Up*54.*S;
+                Segment(Violet,Signal+Right*37.*S,Tip,10.);
+                Segment(Violet,Signal-Right*37.*S,Tip,10.);
+            }
+            Shape(White,Signal,FVector(23.),Billboard);
+        }
+        else
+        {
+            // Twin armoured silos flank an open gantry. The empty berth stays in orbit.
+            const FQuat Turn=FRotator(0.,-19.,0.).Quaternion();
+            auto Bay=[&](double X,double Y,double Z){return Signal+Turn.RotateVector({X,Y,Z});};
+            const int32 Light=Battle.ClearedBay() ? Mint : Violet;
+            Shape(Slate,Bay(36.,0.,29.),{108.,256.,49.},Turn);
+            Shape(Steel,Bay(80.,0.,70.),{54.,189.,46.},Turn);
+            Shape(Canopy,Bay(51.,0.,78.),{31.,144.,31.},Turn);
+            for (int32 I=-3;I<=3;++I) Shape(Lamp,Bay(39.,I*17.,79.),{7.,11.,7.},Turn);
+            for (double S:{-1.,1.})
+            {
+                const double Y=115.*S;
+                Shape(Steel,Bay(2.,Y,48.),{160.,73.,88.},Turn);
+                Shape(Slate,Bay(-81.,Y,49.),{11.,61.,77.},Turn);
+                for (int32 I=0;I<4;++I)
+                {
+                    Shape(Alloy,Bay(-60.+I*42.,Y,48.),{10.,80.,99.},Turn);
+                    Shape(I==3 ? Light : Amber,Bay(-88.,Y,20.+I*18.),{5.,46.,7.},Turn);
+                }
+                Segment(Steel,Bay(42.,Y,73.),Bay(42.,Y,174.),9.);
+                Segment(Alloy,Bay(-18.,Y,85.),Bay(42.,Y,159.),6.);
+                Shape(Scarlet,Bay(42.,Y,176.),FVector(12.),Turn);
+                Segment(Steel,Bay(-4.,Y,19.),Bay(-96.,57.*S,19.),14.);
+                Shape(Light,Bay(-83.,57.*S,27.),{74.,9.,6.},Turn);
+            }
+            if (!Battle.ClearedBay()) Crate(Bay(-42.,0.,57.+5.*FMath::Sin(Clock*2.)),Turn,67.);
+            else Shape(Mint,Bay(-39.,0.,23.),{80.,59.,6.},Turn);
+        }
+    }
+    if (Battle.Assisting())
+    {
+        const bool Still=AquilaInspection::ReducedMotion();
+        const double Clock=Still ? 0. : Seconds;
+        const double Pull=double(Battle.Transfer)/Battle.TransferTicks;
+        const FVector Signal=Battle.Lifeboat();
+        const FVector Lock=Battle.Flagship+FVector::UpVector*56.;
+        const FVector Center=FMath::Lerp(Signal,Lock,FMath::SmoothStep(.36,1.,Pull));
+        const int32 Hue=Battle.Transfer ? Mint : Battle.AirLeft<=150 ? Scarlet : Amber;
+        const double Tilt=.11*FMath::Sin(Clock*1.3);
+        // Billboard depth points away from the viewer. Present both cabin windows to the bridge.
+        const FQuat Turn=Billboard*FQuat(FVector::UpVector,Tilt-.21)*FQuat(FVector::RightVector,UE_DOUBLE_PI-.18);
+        auto At=[&](double X,double Y,double Z){return Center+Turn.RotateVector({X,Y,Z});};
+        Shape(Steel,Center,{96.,80.,54.},Turn);
+        Shape(Alloy,At(0.,-5.,5.),{112.,57.,51.},Turn);
+        Shape(Dark,At(0.,4.,30.),{92.,47.,15.},Turn);
+        Shape(Amber,At(0.,-35.,19.),{86.,12.,21.},Turn);
+        for (double S : {-1.,1.})
+        {
+            Shape(Canopy,At(22.*S,6.,39.),{36.,35.,15.},Turn);
+            Shape(Ice,At(22.*S,9.,47.),{21.,16.,4.},Turn);
+            Shape(Mint,At(22.*S,-6.,47.),{11.,4.,4.},Turn);
+            Shape(Slate,At(48.*S,-23.,19.),{18.,34.,24.},Turn);
+            Segment(Amber,At(52.*S,-21.,32.),At(40.*S,34.,32.),8.);
+            Segment(White,At(41.*S,-7.,0.),At(71.*S,-39.,-4.),11.);
+            Shape(Hue,At(69.*S,-39.,-3.),FVector(13.),Turn);
+            if (Battle.Transfer)
+            {
+                const FVector From=At(44.*S,-18.,0.);
+                Segment(Mint,From,Lock,2.5);
+                Shape(White,FMath::Lerp(From,Lock,Still ? Pull : FMath::Frac(Clock*1.8)),FVector(8.),Turn);
+            }
+        }
+        Segment(Steel,At(0.,34.,0.),At(0.,62.,0.),5.);
+        Shape(Hue,At(0.,65.,0.),FVector(12.),Turn);
+        // Outer halo loses one segment per second. Inner lights fill as the pod docks.
+        Ring(Signal,131.+22.*FMath::Sin(Clock*3.),Clock*.44,Hue);
+        for (int32 I=0;I<18;++I)
+        {
+            const FQuat Dial=Billboard*FQuat(FVector::UpVector,UE_TWO_PI*I/18.);
+            const FVector Axis=Dial.GetRightVector();
+            Shape(I*30<Battle.AirLeft ? Hue : Slate,Signal+Axis*109.,{23.,7.,6.},Dial);
+            if (I*5<Battle.Transfer) Shape(Mint,Signal+Axis*94.,{20.,6.,6.},Dial);
+        }
+    }
     if (!Battle.bAway && Battle.bShuttle)
     {
         const FQuat Turn=Battle.ShuttleFacing.ToOrientationQuat();
+        if (Battle.CoveringShuttle())
+        {
+            Shape(Shell,Battle.Shuttle,{133.,113.,83.},Turn);
+            const FVector Link=Battle.Shuttle-Battle.Flagship;
+            for (int32 I=1;I<10;++I)
+                Segment(Mint,Battle.Flagship+Link*(I*.1),Battle.Flagship+Link*(I*.1+.042),3.);
+        }
         auto At=[&](double X,double Y,double Z){return Battle.Shuttle+Turn.RotateVector(FVector(X,Y,Z));};
         Shape(Alloy,At(5.,0.,0.),{87.,35.,20.},Turn);
         Shape(Canopy,At(30.,0.,11.),{39.,30.,19.},Turn);
@@ -398,13 +647,92 @@ void AAquilaOrbitStage::Render(const FAquilaOrbitBattle& Battle,const FAquilaAtl
             Shape(Mint,At(-42.,S*34.,0.),{13.,10.,12.},Turn);
             Shape(Mint,At(0.,S*40.,0.),{15.,4.,15.},Turn);
         }
-        for (int32 I=0; I<Battle.ShuttleLoad(); ++I)
+        if (Battle.Recovery==FAquilaOrbitBattle::ERecovery::Inbound)
+        {
+            Crate(At(-15.,0.,28.),Turn,36.);
+            Segment(Ice,At(-38.,-20.,13.),At(-38.,20.,13.),5.);
+        }
+        else for (int32 I=0; I<Battle.ShuttleLoad(); ++I)
             Crate(At(-5.-20.*(I/2),I%2 ? 10. : -10.,19.),Turn,17.);
         const FVector Gauge=Battle.Shuttle+Up*62.-Right*30.;
         Segment(Mint,Gauge,Gauge+Right*(.6*Battle.ShuttleHull),5.);
         Ring(Battle.Shuttle-FVector(0.,0.,25.),66.,-Seconds,Mint);
     }
 
+    // A transponder survives on the broken spine. Keep personal wrecks
+    // distinct from the small, freely contested enemy salvage markers.
+    if (LostTier!=INDEX_NONE)
+    {
+        using State=FAquilaOrbitBattle::ERecovery;
+        const FVector Site=Battle.BeaconPosition();
+        const double Drift=AquilaInspection::ReducedMotion() ? 0. : Seconds;
+        const double Length=226.+LostTier*54.;
+        for (int32 Half : {-1,1})
+        {
+            const double Tilt=Half*FMath::Sin(.24*Drift);
+            const FQuat Turn=FRotator(16.+Half*13.+Tilt*3.,74.+Half*17.,32.*Half+Tilt*8.).Quaternion();
+            const FVector Joint=Site+FVector(0.,Half*(53.+LostTier*5.),Half*19.-32.);
+            if (LostTier<3)
+            {
+                const double Scale=Length/1000.;
+                auto Offset=[&](FVector Local){return Joint+Turn.RotateVector(Local*Scale);};
+                PlateHull(LostTier,Joint,Turn,Scale,Half);
+                // The shattered plating keeps its port stripe and unlit bridge.
+                if (Half==(LostTier==2 ? -1 : 1))
+                {
+                    const FVector Bridge=LostTier==2 ? FVector(-161.,0.,158.) : FVector(110.,0.,LostTier ? 68. : 83.);
+                    Shape(Canopy,Offset(Bridge),FVector(136.,112.,58.)*Scale,Turn);
+                    Shape(Slate,Offset(Bridge+FVector(-6.,0.,33.)),FVector(98.,83.,13.)*Scale,Turn);
+                }
+                if (Half>0 && !LostTier)
+                    for (double Side:{-1.,1.})
+                        Segment(Blue,Offset({54.,Side*127.,67.}),Offset({257.,Side*101.,57.}),Length*.017);
+                if (Half<0)
+                {
+                    const double Width=LostTier==1 ? 298. : LostTier==2 ? 201. : 178.;
+                    for (double Side:{-1.,1.})
+                    {
+                        Shape(Dark,Offset({-480.,Width*Side,0.}),FVector(41.,85.,76.)*Scale,Turn);
+                        Shape(Slate,Offset({-506.,Width*Side,0.}),FVector(16.,60.,53.)*Scale,Turn);
+                        if (!LostTier) for (int32 K=0;K<3;++K)
+                            Shape(Dark,Offset({-320.+52.*K,Side*165.,82.}),FVector(26.,99.,22.)*Scale,Turn);
+                    }
+                }
+            }
+            else
+            {
+                const int32 PartIndex=Half<0 ? LostAft : LostBow;
+                if (const auto* Mesh=Craft[PartIndex].Get())
+                {
+                    const auto Bounds=Mesh->GetBounds();
+                    const double Size=Length*.29/FMath::Max(1.,Bounds.SphereRadius);
+                    const FVector Pivot=Joint+Turn.GetForwardVector()*(Half*Length*.22);
+                    Place(PartIndex,FTransform(Turn,Pivot-Turn.RotateVector(Bounds.Origin*Size),FVector(Size)));
+                }
+            }
+            for (int32 J=-2;J<=2;++J)
+            {
+                const FVector Base=Joint+Turn.RotateVector(FVector(0.,J*10.,-5.+4.*(J%2)));
+                const FVector Tip=Base+Turn.RotateVector(FVector(-Half*(16.+6.*(J%2)),3.*J,7.*Half));
+                Segment(Steel,Base,Tip,6.);
+                Shape(J%2 ? Amber : Scarlet,Tip,{4.,6.,4.},Turn);
+            }
+        }
+        if (Battle.Recovery==State::Ready || Battle.Recovery==State::Ordered)
+        {
+            const int32 Signal=Battle.Recovery==State::Ready ? Amber : Ice;
+            const FVector BoxAt=Site+FVector(0.,0.,16.);
+            Ring(Site,Length*.79,Drift*.4,Signal);
+            Crate(BoxAt,FRotator(14.,Drift*17.,32.).Quaternion(),54.);
+            for (int32 K=0;K<2;++K)
+            {
+                const FVector Apex=BoxAt+Up*(57.+K*21.+4.*FMath::Sin(Drift*2.));
+                for (double Side : {-1.,1.}) Segment(Signal,Apex,Apex+Right*(26.*Side)+Up*15.,6.);
+            }
+            if (Battle.Recovery==State::Ordered && Battle.bShuttle && !Battle.ShuttleLoad())
+                Segment(Ice,Battle.Shuttle,BoxAt,2.);
+        }
+    }
     // Keep a beacon at every claim. Bound the expensive spinning hull fragments
     // if a long fight has accumulated more wrecks than fit the tactical view.
     int32 Remaining=24;
@@ -441,12 +769,6 @@ void AAquilaOrbitStage::Render(const FAquilaOrbitBattle& Battle,const FAquilaAtl
     }
     FinishFrame();
 
-    auto Burst=[&](int32 Layer,FVector P,double Size,float Phase,EAquilaBurst Kind,float Seed)
-    {
-        const int32 Index=Shape(Layer,P,FVector(Size),Layer==Flash ? Billboard : FQuat::Identity);
-        const float Data[]={Phase,float(Kind),Seed};
-        Effects[Layer]->SetCustomData(Index,MakeArrayView(Data));
-    };
     for (const auto& S : Battle.Shots)
     {
         const int32 Color=S.bFriendly ? Blue : Scarlet;

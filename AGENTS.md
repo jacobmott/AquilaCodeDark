@@ -21,6 +21,9 @@ Refresh the inventory after engine or plugin changes.
 - Commit only when requested; push when committing unless the request explicitly says otherwise.
   Read [commit rules](.claude/rules/commits.md) first. Never stage broadly or force-push.
 - Git holds source, authored SVG templates, documentation and sanitized manifests. Asset files, secrets, generated media and scratch stay out.
+- [Clean up temporary files](knowledge/storage.md#temporary-files) throughout every task and before ending a session.
+  Remove your own disposable files once verified work no longer needs them. Protect shared, active and uncertain files.
+  Keep review walkthroughs until Jake finishes watching, then follow the [recording checks](knowledge/storage.md#recordings).
 - Read [storage](knowledge/storage.md) before transfers. Preview first; preserve both versions on conflicts. Never delete during backup.
 - Website deployment is separate from asset backup and needs explicit deployment authorization.
 - Prefer installed, signed-in tools. Preserve actual prompts, receipts, provenance and uncertainty.

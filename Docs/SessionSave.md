@@ -5,11 +5,13 @@ An explicit newsession invocation has the publication scope stated in its skill.
 
 1. Inspect this session's changes, validation, decisions, unanswered report submissions and active processes.
    Re-read shared notes before editing; preserve peer edits and the shared index.
-   If this session made or copied recordings, [refresh the local inventory](../knowledge/storage.md#recordings) after the report build.
-   Account for every take and playback copy. Temporary status never authorizes deletion.
+   [Clean up this task’s temporary files](../knowledge/storage.md#temporary-files), including leftovers from retries. Verify the result.
+   If this session made, copied or removed recordings, [refresh the local inventory](../knowledge/storage.md#recordings) after the report build.
+   Account for every take and playback copy. Keep walkthroughs until Jake finishes watching. A temporary label alone never authorizes deletion.
 2. Update the selected task's current checkpoint under `Docs/Handoffs/`.
    Include verified state, evidence, allowed scope, consumed approvals, paused/running work, open choices,
    owned dirty/unpushed paths, failures and the next permitted step or required approval.
+   For substantial temporary files still needed, record what remains, why and when cleanup can finish.
 3. Merge durable facts into the matching `knowledge/` note. Add only new lessons to `LESSONS.md`, dated and tagged
    `[J]` for owner decisions, `[M]` for measured facts or `[R]` for researched claims. Update decisions/backlog only when changed.
 4. Before shortening an existing owned checkpoint, retain its exact bytes under `Docs/History/<task>/<UTC timestamp>.md`.

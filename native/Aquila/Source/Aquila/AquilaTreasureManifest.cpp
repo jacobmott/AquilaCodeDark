@@ -11,6 +11,11 @@ void AAquilaTreasureRoom::ShowRoute()
     if (C.Job==INDEX_NONE || Mode->bCargoFault)
     {
         Shuttle->SetVisibility(false);
+        if (!Mode->bCargoFault && C.Timber && bStock)
+        {
+            Status->SetText(FText::FromString(FString::Printf(TEXT("FOREST  /  %d TIMBER"),C.Timber)));
+            return;
+        }
         Status->SetText(Mode->bCargoFault ? INVTEXT("CARGO LOCKED / EXIT TO RELOAD") : INVTEXT("DOCKED / PICK A ROUTE"));
         return;
     }
@@ -43,7 +48,9 @@ void AAquilaTreasureRoom::Refresh()
     }
     Label(Suit,C.bSuit ? TEXT("ROBOT KIT FITTED") : TEXT("VACUUM KIT / 5 UNITS\nLOWEST GRADE FIRST"),Ready && !C.bSuit && C.Total()>=5);
     Label(Exit,TEXT("EXIT"));
-    Label(Stock,FString::Printf(TEXT("%s\n%d UNITS"),bStock ? TEXT("CRATES") : TEXT("STOCK"),C.Total()),Ready);
+    // Show all stored material here. Only the graded stock can pay for a suit.
+    Label(Stock,FString::Printf(TEXT("%s\n%lld UNITS"),bStock ? TEXT("CRATES") : TEXT("STOCK"),
+        int64(C.Total())+C.Timber),Ready);
     const bool Sealed=Tier>=0 && Reveal==0.f && !bOpening;
     Label(OpenCrate,bOpening ? TEXT("UNSEALING") : Sealed ? TEXT("OPEN CRATE") : Best!=INDEX_NONE ?
         TEXT("NEXT CRATE") : C.Job==INDEX_NONE ? TEXT("NO CRATES\nSTART WITH VALE") : TEXT("SHUTTLE IN FLIGHT"),Ready && Best!=INDEX_NONE);

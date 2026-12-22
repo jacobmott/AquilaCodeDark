@@ -7,7 +7,7 @@
 namespace AquilaDeckRobot
 {
 template<typename T>
-void Draw(T&& Part,double GazeDegrees,double DrivePhase,bool Freight)
+void Draw(T&& Part,double GazeDegrees,double DrivePhase,bool Freight,bool CarryCase=true)
 {
     using namespace AquilaOrbitArt;
     auto Box=[&](int32 Paint,FVector P,FVector Size)
@@ -67,7 +67,7 @@ void Draw(T&& Part,double GazeDegrees,double DrivePhase,bool Freight)
         for (double V : {-1.,1.})
             Box(Alloy,Wrist+FVector(.042,-.037*S,V*.086),{.136,.082,.047});
     }
-    if (Freight)
+    if (Freight && CarryCase)
     {
         Box(Steel,{Reach,0.,Height},{.372,.45,.411});
         for (double S : {-1.,1.})

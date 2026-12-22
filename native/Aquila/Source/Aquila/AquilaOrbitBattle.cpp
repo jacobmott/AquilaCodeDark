@@ -92,6 +92,7 @@ void FAquilaOrbitBattle::Navigate(FVector Goal)
     if (Locked() || Goal.ContainsNaN()) return;
     Goal.Z=0.;
     Waypoint=Goal.GetClampedToMaxSize(960.);
+    if (Assisting()) Transfer=0;
     bMoving=true;
     bHunting=false;
     Status=TEXT("Moving to waypoint. Weapons free.");
@@ -100,6 +101,7 @@ void FAquilaOrbitBattle::Navigate(FVector Goal)
 void FAquilaOrbitBattle::Hunt()
 {
     if (Locked()) return;
+    if (Assisting()) Transfer=0;
     bMoving=false;
     bHunting=true;
     if (!bRaid && !Threats())
@@ -179,7 +181,7 @@ void FAquilaOrbitBattle::Upgrade()
 
 void FAquilaOrbitBattle::Tick(float Seconds)
 {
-    if (bExtracted || bLost || !FMath::IsFinite(Seconds) || Seconds<=0.f) return;
+    if (Incoming() || bExtracted || bLost || !FMath::IsFinite(Seconds) || Seconds<=0.f) return;
     Remainder+=FMath::Min(Seconds,120.f);
     while (Remainder>=AquilaOrbit::StepSeconds)
     {
@@ -204,18 +206,18 @@ void FAquilaOrbitBattle::Step()
         Shield=FMath::Min(100.f,Shield+Delta*(Threats() ? 2.f : 5.f));
 
     // More open crates shorten the interval. Cap simultaneous attackers, not wreck value.
-    const int32 Exposed=Unclaimed();
-    if (!Exposed) RaidClock=0.;
+    const int32 LooseCargo=Unclaimed();
+    if (!LooseCargo) RaidClock=0.;
     else
     {
-        RaidClock+=StepSeconds*(1.+FMath::Min(100,Exposed)*.025+.15*(World.Danger-1));
+        RaidClock+=StepSeconds*(1.+FMath::Min(100,LooseCargo)*.025+.15*(World.Danger-1));
         if (RaidClock>=9. && Threats()<7+World.Danger)
         {
             RaidClock=0.;
             ++Raids;
             Spawn(false,false,true,0);
-            if (Exposed>=18 || World.Danger>=3)
-                Spawn(Exposed>=48 || World.Danger>=4,false,false,Raids%3);
+            if (LooseCargo>=18 || World.Danger>=3)
+                Spawn(LooseCargo>=48 || World.Danger>=4,false,false,Raids%3);
             Status=TEXT("Salvagers inbound. Wrecks contested.");
         }
     }
@@ -223,19 +225,62 @@ void FAquilaOrbitBattle::Step()
     if (!bAway) Recover();
 }
 
+bool FAquilaOrbitBattle::OrderRecovery()
+{
+    if (!bRaid || Locked() || Recovery!=ERecovery::Ready || FreeSlots()<=0) return false;
+    Recovery=ERecovery::Ordered;
+    Status=TEXT("Wreck marked. One space reserved for the recovery shuttle.");
+    return true;
+}
+
+bool FAquilaOrbitBattle::RecoveryValid(int32 Grade) const
+{
+    if (Grade!=RecoveryGrade || FreeSlots()<0) return false;
+    if (Grade==INDEX_NONE) return Recovery==ERecovery::None;
+    if (!bRaid || Grade<0 || Grade>=6) return false;
+    switch (Recovery)
+    {
+        case ERecovery::Ready: return true;
+        case ERecovery::Ordered: return !Locked();
+        case ERecovery::Inbound: return !Locked() && bShuttle && Payload==1 && !bHeavy && !bOre;
+        case ERecovery::Aboard:
+            return Delivered[Grade]>(World.Danger==Grade ? ShoreCargo+int32(bSharedMine) : 0);
+        default: return false;
+    }
+}
+
+void FAquilaOrbitBattle::LeaveBeacon()
+{
+    // Undelivered cargo stays at the beacon. Never drop a second loose copy.
+    if (Recovery==ERecovery::Inbound) Payload=0;
+    if (Recovery==ERecovery::Ordered || Recovery==ERecovery::Inbound) Recovery=ERecovery::Ready;
+}
+
 void FAquilaOrbitBattle::Recover()
 {
     using namespace AquilaOrbit;
     LaunchDelay-=Delta;
+    const bool Ordered=Recovery==ERecovery::Ordered;
     if (!bShuttle)
     {
         if (bRaid && Landed>=Fit.Capacity()) return;
-        if (LaunchDelay>0.f || !((!bRaid && bHarvesting) || (bSalvaging && !Wrecks.IsEmpty()))) return;
+        if (LaunchDelay>0.f || !(Ordered || (!bRaid && bHarvesting) || (bSalvaging && !Wrecks.IsEmpty()))) return;
         Shuttle=Flagship;
         ShuttleHull=100.f;
         bShuttle=true;
     }
     // A loaded shuttle always finishes its trip, even after a change of orders.
+    if (Ordered && !Payload)
+    {
+        if (Move(Shuttle,ShuttleFacing,BeaconPosition(),380.f))
+        {
+            Recovery=ERecovery::Inbound;
+            Payload=1;
+            bHeavy=false;
+            Status=TEXT("Wreck crate inbound. Wait for docking before jumping.");
+        }
+        return;
+    }
     const int32 Index=NearestWreck(Shuttle);
     const bool bMine=!bRaid && !Payload && bHarvesting;
     const bool bPickUp=!Payload && bSalvaging && Index!=INDEX_NONE && (!bRaid || Landed<Fit.Capacity());
@@ -258,7 +303,14 @@ void FAquilaOrbitBattle::Recover()
     }
     else
     {
-        if (Payload)
+        if (Recovery==ERecovery::Inbound)
+        {
+            ++Delivered[RecoveryGrade];
+            ++Landed;
+            Recovery=ERecovery::Aboard;
+            Status=TEXT("Recovered crate aboard. Extract to secure it.");
+        }
+        else if (Payload)
         {
             if (bOre) Ore+=World.OrePerTrip;
             for (int32 I=0; I<Payload; ++I)
@@ -306,7 +358,10 @@ void FAquilaOrbitBattle::Fight()
     Cooldown-=Delta;
     if (!bAway)
     {
-        if (bMoving && Move(Flagship,Facing,Waypoint,bUpgraded && World.Tech==0 ? 286. : 177.))
+        // Silk changes thrust, never the turret cooldown. City weapons still stack.
+        const double Thrust=Kit==EAquilaCutterKit::Silk ? 1.85 : 1.;
+        if (Cooling()) Shield=FMath::Min(100.f,Shield+4.f*Delta);
+        if (bMoving && Move(Flagship,Facing,Waypoint,Thrust*(bUpgraded && World.Tech==0 ? 286. : 177.)))
         {
             bMoving=false;
             Status=TEXT("Waypoint reached. Defending this position.");
@@ -315,7 +370,7 @@ void FAquilaOrbitBattle::Fight()
         {
             const int32 Tech=bUpgraded ? World.Tech : INDEX_NONE;
             const double Distance=FVector::Dist(Mark->Position,Flagship);
-            if (bHunting && Distance>430.) Move(Flagship,Facing,Mark->Position,Tech==0 ? 200. : 115.);
+            if (bHunting && Distance>430.) Move(Flagship,Facing,Mark->Position,Thrust*(Tech==0 ? 200. : 115.));
             else if (!bMoving && Distance>1.) Facing=(Mark->Position-Flagship)/Distance;
             if (Cooldown<=0.f && Distance<=850.)
             {
@@ -387,7 +442,9 @@ void FAquilaOrbitBattle::Fight()
                 Move(S.Position,S.Facing,Mark->Position+Drift*194.,Speed);
                 if (S.Cooldown<=0.f && FVector::Dist(S.Position,Mark->Position)<565.)
                 {
-                    Fire(S.Position,*Mark,8.f,false);
+                    const bool Loaded=I==0 && ScoutRounds>0;
+                    if (Loaded) --ScoutRounds;
+                    Fire(S.Position,*Mark,Loaded ? 14.f : 8.f,false);
                     S.Cooldown=.61f;
                 }
             }
@@ -410,11 +467,19 @@ void FAquilaOrbitBattle::Fight()
         {
             float& Barrier=Wing ? Wing->Shield : Shield;
             float& Body=Wing ? Wing->Hull : Hull;
-            Shots.Add({S.Position,Goal,false,false,!bIntercept && Barrier>0.f,.22f});
+            const bool Cover=bIntercept && CoveringShuttle();
+            Shots.Add({S.Position,Goal,false,false,Cover || (!bIntercept && Barrier>0.f),.22f});
             const float Guns=bRaid ? (5.f+1.6f*S.ClassIndex)*(1.f+.055f*(Wave-1)) : S.bLarge ? 8.f : 5.f;
             const float Force=Guns*(1.f+.1f*(World.Danger-1)+.002f*World.Traits[3]);
             const float HullScale=bRaid ? .23f/(1.f+.36f*Fit.Tier) : .29f;
-            if (bIntercept) ShuttleHull=FMath::Max(0.f,ShuttleHull-Force);
+            if (bIntercept)
+            {
+                // The tether spends one ship shield point per four points blocked.
+                // Any overflow hits the shuttle on the same tick.
+                const float Blocked=Cover ? FMath::Min(4.f*Shield,Force) : 0.f;
+                Shield-=Blocked*.25f;
+                ShuttleHull=FMath::Max(0.f,ShuttleHull-(Force-Blocked));
+            }
             else Strike(Barrier,Body,Wing ? Force*(bRaid ? .84f : 1.f) : Force*HullScale);
             S.Cooldown=S.bLarge ? .86f : .71f;
         }
@@ -424,6 +489,7 @@ void FAquilaOrbitBattle::Fight()
     {
         const auto& S=Ships[I];
         if (S.Hull>0.f) continue;
+        if (I==0 && S.bFriendly) ScoutRounds=INDEX_NONE;
         Shots.Add({S.Position,S.Position,S.bFriendly,true,false,.8f});
         if (bRaid)
         {
@@ -436,11 +502,24 @@ void FAquilaOrbitBattle::Fight()
     if (bShuttle && ShuttleHull<=0.f)
     {
         Shots.Add({Shuttle,Shuttle,true,true,false,.8f});
+        if (Recovery==ERecovery::Inbound)
+        {
+            Payload=0;
+            Recovery=ERecovery::Ordered;
+        }
         Wrecks.Add({Shuttle,false,1+Payload});
         Payload=0;
         bShuttle=false;
         LaunchDelay=8.f;
         Status=TEXT("Shuttle lost. Replacement in 8 seconds.");
+    }
+    // Resolve movement before detonation, then loss before jump completion.
+    if (Armed() && Fuse()<=0)
+    {
+        const bool Hit=Exposed();
+        Ambush=Hit ? EAmbush::Hit : EAmbush::Evaded;
+        if (Hit) Strike(Shield,Hull,MineDamage);
+        Status=Hit ? TEXT("Mine blast. Check the hull.") : TEXT("Clear of the blast. Hail the crew [H].");
     }
     if (!bAway && Hull<=0.f)
     {

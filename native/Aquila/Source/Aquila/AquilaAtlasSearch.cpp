@@ -104,9 +104,11 @@ void AAquilaAtlas::DrawSurvey()
         const bool Chosen=Planet==I;
         const bool Hover=Focus==Survey+I || Focus==Point+I;
         const FString Title=Body.Name+TEXT(" / ")+Body.Terrain+
-            (bCampaign && Body.HasColony() ? TEXT("\nSalt Reach / Guard landing") : TEXT(""));
+            (bCampaign && Body.HasColony() ? TEXT("\n")+Yard.MineBrief(Body) : FString());
         const FString Yield=FString::Printf(TEXT("%d ore per trip / %s"),Body.OrePerTrip,*Body.Resource);
-        const FString Tip=Title+TEXT("\n")+Yield+TEXT("\nSelect to inspect");
+        const auto* W=bCampaign ? Yard.WreckAt(Body) : nullptr;
+        const FString Tip=Title+TEXT("\n")+Yield+TEXT("\nSelect to inspect")+
+            (W ? TEXT("\n")+W->Label() : FString());
         const auto& Globe=Marks[I];
         // Each sphere has a survey fitting embedded at a fixed latitude.
         const FQuat Plate=(Origin-Globe.Center).ToOrientationQuat()*FRotator(-30.,0.,0.).Quaternion();
@@ -118,6 +120,7 @@ void AAquilaAtlas::DrawSurvey()
         const FQuat Front=(Origin-A).ToOrientationQuat();
         const FVector Up=Front.GetUpVector(),Side=Front.GetRightVector();
         Instrument(Survey+I,A,56.,D::Planetary,Tip,Chosen || Hover,Front);
+        if (W) Armillary(A,67.,FLinearColor(1.f,.52f,.16f),.72,true);
         // Samples share the planet's mineral colour. Clamp both ends into the socket.
         Metal(M::Steel,A+Side*58.,{14.,31.,19.},Front);
         Metal(M::Dark,A+Side*72.,{26.,29.,107.},Front);

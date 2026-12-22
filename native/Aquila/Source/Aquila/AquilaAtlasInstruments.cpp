@@ -87,6 +87,15 @@ void AAquilaAtlas::Compass()
         const bool Known=Yard.Bases.Contains(G);
         Beacon(LocalBase,Pier,43.,Known ? AquilaAtlas::Region(G)+TEXT(" base") : TEXT("Starter route"),
                Known ? TEXT("Revisit your dock") : TEXT("Preview a low danger trip"),D::Tower,true);
+        if (const auto* W=Yard.FirstWreck(Plane==Universe ? INDEX_NONE : Region))
+        {
+            const auto Site=AquilaAtlas::Describe(W->Galaxy,W->System,W->Planet);
+            const FVector Signal=Mooring+FVector(1490,282,461);
+            Beacon(WreckSignal,Signal,66.,W->Label(),
+                FString::Printf(TEXT("%s  /  %s  /  Danger %d\nPlan recovery  [R]\nSend tug in orbit  [R]"),
+                    *AquilaAtlas::Region(W->Galaxy),*Site.Name,Site.Danger),D::Tug,true);
+            Armillary(Signal,92.,Ivory,.72,true);
+        }
     }
     else if (Current!=INDEX_NONE)
         Beacon(Resume,Pier,43.,TEXT("Last orbit"),TEXT("Revisit salvage site"),D::Tug,true);

@@ -97,14 +97,45 @@ def encode(stamp):
 
 
 def render(folder, prefix, count, stops, labels, *, first=0, excerpt=False):
+    observatory = prefix == "Call" and "dive" in stops
+    islands = prefix == "Call" and "islands" in stops
+    ferry = prefix == "Call" and "reunion" in stops
     if excerpt and "robots" in stops:
         name, tag, title_text = "Robots", "robots", "Service pier"
     elif excerpt and "flyport" in stops:
         name, tag, title_text = "Station", "station", "Home port"
     elif excerpt:
         name, tag, title_text = "Modules", "modules", "Base modules"
+    elif prefix == "Mill":
+        name, tag, title_text = "Workshop", "workshop", "Fighter workshop"
+    elif prefix == "Refit":
+        name, tag, title_text = "Refit", "refit", "Regional cutter trials"
+    elif prefix == "Wreck":
+        name, tag, title_text = "Wreck", "wreck", "Lost ship recovery"
+    elif prefix == "Visit":
+        name, tag, title_text = "Visits", "visits", "Return to Salt Reach"
+    elif observatory:
+        name, tag, title_text = "Contact", "contact", "The submerged observatory"
+    elif islands:
+        name, tag, title_text = "Contact", "contact", "The outer islands"
+    elif ferry:
+        name, tag, title_text = "Contact", "contact", "The first ferry home"
+    elif prefix == "Call" and "waterfront" in stops:
+        name, tag, title_text = "Contact", "contact", "A peaceful landing"
+    elif prefix == "Call" and "restored" in stops:
+        name, tag, title_text = "Contact", "contact", "Rebuilding Salt Reach"
+    elif prefix == "Call" and "depot" in stops:
+        name, tag, title_text = "Contact", "contact", "The hidden raider depot"
+    elif prefix == "Call" and "mines" in stops:
+        name, tag, title_text = "Contact", "contact", "The crew calls back"
+    elif prefix == "Call":
+        name, tag, title_text = "Contact", "contact", "Mayday over Salt Reach" if "tether" in stops else "First contact"
+    elif prefix == "Land" and "forester" in stops:
+        name, tag, title_text = "Landing", "landing", "Timber from the Salt Reach forest"
+    elif prefix == "Land" and "commit" in stops:
+        name, tag, title_text = "Landing", "landing", "Second iron run at Salt Reach"
     elif prefix == "Land":
-        name, tag, title_text = "Landing", "landing", "Salt Reach"
+        name, tag, title_text = "Landing", "landing", "Iron mine at Salt Reach" if "miner" in stops else "Salt Reach"
     elif prefix == "Core":
         name, tag, title_text = "Core", "core", "Living ship"
     elif prefix == "Chair":
@@ -125,11 +156,19 @@ def render(folder, prefix, count, stops, labels, *, first=0, excerpt=False):
         for i, (_, title) in enumerate(labels):
             print("[CHAPTER]", "TIMEBASE=1/30", f"START={bounds[i]}", f"END={bounds[i+1]}",
                   f"title={title}", sep="\n", file=out)
-    options = dict(cwd=folder, creationflags=subprocess.CREATE_NO_WINDOW, timeout=600)
+    timeout = 1200 if observatory else 900 if islands or ferry else 600
+    options = dict(cwd=folder, creationflags=subprocess.CREATE_NO_WINDOW, timeout=timeout)
+    sound_input, sound_output = [], ["-an"]
+    if prefix == "Call" and "reply" in stops:
+        sound_input = ["-i", "Channel.wav"]
+        delay = round(stops["contact"] * 1000/30)
+        sound_output = ["-map", "2:a:0", "-af", f"adelay={delay}:all=1,apad,atrim=duration={count/30:.6f}",
+                        "-c:a", "aac", "-b:a", "192k"]
     subprocess.run([
         "ffmpeg", "-v", "error", "-xerror", "-nostdin", "-n", "-framerate", "30", "-start_number", str(first),
-        "-i", f"frames/{prefix}%04d.png", "-f", "ffmetadata", "-i", metadata.name, "-map", "0:v", "-map_chapters", "1",
-        "-frames:v", str(count), "-an", "-vf", "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p",
+        "-i", f"frames/{prefix}%04d.png", "-f", "ffmetadata", "-i", metadata.name, *sound_input,
+        "-map", "0:v", "-map_chapters", "1", "-frames:v", str(count), *sound_output,
+        "-vf", "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p",
         "-c:v", "libx264", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
         "-crf", "15", "-preset", "fast", "-threads", "10", "-g", "30", "-movflags", "+faststart",
         "-metadata", f"title=Aquila | {title_text}", movie.name,

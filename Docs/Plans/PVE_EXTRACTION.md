@@ -2,6 +2,157 @@
 
 December 18, 2026 · Unreal round 67 · [Windows controls](../../native/Aquila/README.md#pve-extraction-on-windows) · [Evidence](../Testing/native-extraction.json) · [Local report](http://127.0.0.1:8984/)
 
+## Timber from the forest
+
+Round 121 · [Controls](../../native/Aquila/README.md#forest-on-windows) · [Forest run](../Testing/native-forest.json)
+
+The guards at Salt Reach protect the road to both work sites. During descent, the core can assign one robot to the free berth. Pick the forester for timber or the miner for iron. Without an order, the guards continue their usual landing. One fighter pack covers the landing and the selected worker.
+
+Follow the forester along the track to a clearing. The saw cuts through the trunk and the tree falls into the clearing. The robot cuts two logs and loads them onto its rack. Changing to a walker or returning to orbit leaves the harvest running. The road and the ship still need defending.
+
+One forest trip fits the usual 40-second landing. Each ground crate that fits carries one timber, up to two. A full hold, lost road, early jump or lost ship earns none. A successful jump banks timber separately. The stock reader shows it when the shuttle is docked. Crate contents, workshop recipes and suit payments stay unchanged. Timber has no spending use yet.
+
+## Iron from the mountain
+
+Rounds 119 and 120 · [Controls](../../native/Aquila/README.md#mountain-mine-on-windows) · [First load](../Testing/native-mountain-mine.json) · [Second load](../Testing/native-second-load.json)
+
+Jake chose the mountain mine first. At Salt Reach the core can send a wheeled miner with the existing guard deployment. Follow the machine as it leaves the ramp, turns off the road, enters the tunnel and cuts into an iron vein. Switch to its tool camera or direct a walker outside. The miner reverses out with the ore in its bin. The guard fight and the orbital raid continue.
+
+Dispatch during the first ten seconds. One trip takes 40 seconds from the guard order. As the first bin fills, the player can press **N** on a surface camera. The miner unloads, returns underground and cuts deeper into the same seam. Two drones, an assault walker and a rifle robot arrive from the east. Damaged guards and spent scouts stay that way. The dropship waits until 64 seconds for a single pickup. The second trip costs no extra fighter stores.
+
+Reserve space for incoming salvage before checking the two ground slots. Each crate that fits adds one iron per load to workshop stock. A second run doubles the iron and risks both loads. Only a safe extraction banks it. The sealed crates retain their own rewards. The deadline, yield and controls are provisional. Other deposits remain open.
+
+## Planetary areas and unit cameras
+
+December 21, 2026 · Round 117 · [Owner direction](../DECISIONS.md) · [Current landing controls](../../native/Aquila/README.md#salt-reach-on-windows)
+
+Jake wants detailed places wherever the AI core sends units. Build the resource fields they work, the routes they cross and, during an attack, the parts of a city or military base they can reach. No whole planet is required. A city visible across the bay can stay distant until a unit approaches. Give the player a live view there through that unit’s cameras.
+
+The current game has one coastal battlefield. Its fixed views and free camera can show the road before a robot arrives. The earlier request for a free camera was to follow the action. My proposal is to keep local framing around a deployed unit. Moving the camera alone should never uncover another area. Losing the only scout over a ridge should end that view. Switch to a surviving unit or back to orbit. Switching views must leave the battle running.
+
+### Places where robots work
+
+December 21, 2026 · Round 118 · [Jake’s direction](../DECISIONS.md) · [Ship cargo](TREASURE_ROOM.md)
+
+Keep the set small. A unit camera should show where the resource comes from, how the robot gathers it and what it carries away. These are places to use where they fit a world. No requirement to put every area on every planet.
+
+| Area | What the player sees through a unit |
+| --- | --- |
+| Forest | Robots cut down trees and haul out wood. |
+| Mountain mine | Robots enter a cave, mine a deposit and carry the load back outside. One kind of mine can supply different minerals. |
+| Lake | Robots draw water from the lake and fill tanks. |
+| Ocean | Robots could catch fish for food. |
+| City | A normal inhabited city. Its relationship with the player can vary. |
+| Optional military base | A separate defended site if the planet needs one. |
+
+**First job.** [Follow the miner](#iron-from-the-mountain) from the dropship into the cave and decide whether to risk a second load.
+
+Iron, copper, silica, titanium, water and nutrients are the six graded materials in the [ship’s stores](../../native/Aquila/Source/Aquila/AquilaCargo.cpp). [Timber](#timber-from-the-forest) travels separately. Fish could supply nutrients. Sealed crate rewards remain separate from materials the player watches robots collect.
+
+### Earlier proposal for a patrol at Salt Reach
+
+Follow one shipment. The mine normally sends ore down a road to the city’s freight docks. A military base overlooks the road. A dropship can see the dock cranes and traffic from the air. A scout crossing the ridge shows the base gate opening and a patrol heading toward the mine.
+
+The core could extract with the first load before the patrol arrives, or send walkers to block the road while the second loads. Taking the base could stop further patrols. Reaching the city would open the freight yard and its defended entrances. The harbor can keep working when the player leaves it alone. All these choices would happen during an ordinary expedition.
+
+If a base is added, try one patrol on the mine road. Check that the scout changes what the player can see, the patrol changes the pickup decision and only cargo aboard survives extraction. The city assault, exact rewards and any lasting territorial changes remain open.
+
+## Combat and extraction first
+
+December 21, 2026 · Round 115 · [Owner direction](../DECISIONS.md)
+
+Jake wants development to focus on fighting and the main gameplay loop. Favor changes that improve ordinary expeditions from fitting out through combat, salvage, extraction and preparing for the next run. Keep quests occasional. Leave the existing visits available and defer the navigator idea.
+
+The last [automated expedition](../Testing/native-observatory.json) cleared its first wave with full hull, 89.3% shields and 0% fighter strength. That is one result. My proposed next step is a fighter recall order during extraction combat. Compare pressing the attack with pulling the wing back in the same encounter. Check fighter survival, damage to the flagship, salvage delivered and time to clear. Keep aiming automatic. No new order has been approved or built.
+
+## The submerged observatory
+
+Round 114 · [Controls](../../native/Aquila/README.md#the-submerged-observatory-on-windows) · [Checks](../Testing/native-observatory.json)
+
+The two bells open a hatch next to the bridge. The order is up to the player. Playing the same bell twice leaves the hatch closed. Let Aquila watch the answer, dive immediately once the doors clear or go back to the ferry. Keep both voices and all conversation in orbit.
+
+The descent passes through a series of hoops. Beyond them a lens sits among glowing corals and passing fish. Activating the lens unfolds a stylized six-planet projection with a halo around the current world. The six notes, appearance, timings and controls are provisional. The display gives no supplies or cargo and does not change course. The visit ends on leaving for orbit. Keep the ferry route saved.
+
+## The outer islands
+
+Round 113 · [Controls](../../native/Aquila/README.md#the-outer-islands-on-windows) · [Checks](../Testing/native-islands.json)
+
+Once a town runs its ferry again, Aquila can ask the crew about the islands during the next orbital call. Keep all dialogue above the planet. After landing, allow boarding on the next open ramp. Let the first arrivals reach their families first. The player can cancel while waiting, leave from either shore or continue exploring without a deadline.
+
+At the island jetty the ferry waits. The lighthouse and the grove each sound a different note when their view is selected. Sound both in either order to hear a short reply and light up the bridge and water. The effect lasts for that shore visit. The two landmarks, controls, music and timing are provisional. Preserve the trade option, cargo, supplies and orbit clock.
+
+## The first ferry home
+
+Round 112 · [Controls](../../native/Aquila/README.md#the-first-ferry-home-on-windows) · [Checks](../Testing/native-ferry.json)
+
+Neri and Kes can ask Aquila to light the pier beacon. Keep the conversation in orbit. After landing at the town Aquila helped repair, let the player decide whether to guide families home. Save the decision when the beacon lights. The captain finishes the crossing even if Aquila leaves early. Return visits show regular service and the families already ashore.
+
+Keep the pier clear of controls. A pair of tones signals the boat. Its horn answers over the water. Bring it alongside before the ramp opens. Two adults and two children walk to relatives waiting on the pier. Leave them there when the ferry departs. A second signal follows the boat without starting another homecoming.
+
+The crossing adds no supply charge or cargo reward. Existing trades and the paused orbit remain available. The families, timing and beacon control are provisional.
+
+## A peaceful landing
+
+Round 111 · [Controls](../../native/Aquila/README.md#a-peaceful-landing-on-windows) · [Checks](../Testing/native-waterfront.json)
+
+On a later friendly flight to the repaired mine, the rescued crew invites Aquila down. Keep both speakers in orbit over the planet with no controls on screen. Allow either a visit or the usual ore deal. A visitor can leave, call again and trade. Signing for ore closes the invitation for that flight.
+
+Follow an unarmed shuttle to a lit pier. See the sea wall or the moving relay dish, the neighbours on the steps and the whole harbour. Keep the view clear. Offer a guided sequence, four selectable views and free flight. Reduced motion uses fixed cameras. Let the player leave at any time. These views and the provisional figures can change after playtesting.
+
+Pause orbital combat until the shuttle returns. Keep the orbit checkpoint, avoid starting ground combat and grant no reward. The visit can be repeated. Only the settlement’s repair and existing relationship unlock it.
+
+## Rebuilding Salt Reach
+
+Round 110 · [Controls](../../native/Aquila/README.md#rebuilding-salt-reach-on-windows) · [Checks](../Testing/native-rebuilding.json)
+
+The recovered cache buys a choice. Jump safely to keep five supplies or call the crew to return them. During the voiced orbital meeting, show what was damaged between the two projections. Close the opening in the Tide Choir’s sea wall or raise the mast that links the relay engineers to their islands. Bring the house lights back in sequence. Leave controls off screen. Reduced motion shows the finished repair immediately.
+
+Confirmation delivers the complete shipment. The town keeps it through a later ship loss. A safe jump does not also pay the five. Previously banked caches allow a later contribution of five available port supplies. This gives round 109 saves the same decision. One beneficiary per partner at each regional port. Remember the exact planet even if relations change. Reuse the waterfront on the surface and when visiting again. The specific projects, amount and later contribution remain provisional.
+
+## Tracking the raiders
+
+Round 109 · [Controls](../../native/Aquila/README.md#tracking-raiders-on-windows) · [Checks](../Testing/native-raider-depot.json)
+
+Use what the survivor knows about the ambush. Neri hears two echoes in the interference. Kes traces the drives through the relay. Talk in orbit above the planet, with the same two animated holograms and no controls on screen. Accept the ordinary ore deal or follow their lead. A prior warning at this regional port also opens the trail on later friendly visits to that partner.
+
+Only the next violet signal shows. Stop at each to locate the depot. Two rising tones lead to the loading bay. Docking removes the cache from the gantry. Its lights turn green. Combat and normal collection stay live. The supplies are at risk until the jump completes. On loss or an early jump, ask for the trail again. Two scans and five supplies per partner per regional port are provisional.
+
+## The crew calls back
+
+Round 108 · [Controls](../../native/Aquila/README.md#escaping-the-ambush-on-windows) · [Checks](../Testing/native-crew-warning.json)
+
+Let rescued crew repay Aquila in person. On the next friendly launch to that partner’s mines in this region, a survivor interrupts with a warning. Neri is one of the singers. Kes worked on the relay. Keep the opening free of controls, with the same two holograms over the planet. Freeze the battle until the call ends.
+
+Raiders planted three charges around the entry point. Eight seconds to move out of the red ring. Blue lights mark an escape course. The player can steer a different way or risk a four-second jump. The alarm pitch falls when the ship clears the ring. Hold other calls, landings and service until detonation. A ship touching the boundary takes the same 45 damage as a ship inside. Deduct shields first. Keep the ordinary enemies active.
+
+The survivor answers differently after a hit or a clean escape. Keep the previous terms for trade. The encounter settles once per partner and region, even on retreat or loss. No additional supplies or salvage from this event. Names, timing, damage and frequency remain provisional.
+
+## A trading partner calls for help
+
+Round 107 · [Controls](../../native/Aquila/README.md#answering-a-distress-call-on-windows) · [Checks](../Testing/native-partner-rescue.json)
+
+A trusted settlement can ask for help after its cutter plans reach your port. Let the partner speak first above the planet. Keep the ore deal available until the player accepts. Show the controls on the bridge. Pause the entire fight while either hologram speaks or the player decides.
+
+The Tide Choir hears two singers in a drifting pod. Mera has lost contact with two relay engineers. Give the ship 18 seconds to approach and hold for three uninterrupted seconds. Leave weapons active so holding position under fire matters. Air, the beam and boarding all use combat time. A second call after pickup lets Aquila confirm both passengers made it aboard.
+
+Passengers take no cargo room. Only a successful return pays four local supplies. The partner remembers that rescue across friendly mines at this port. Allow retries after failure. Each partner pays once per region. Timing, reward and reach remain provisional.
+
+## Trading for cutter plans
+
+Round 106 · [Controls](../../native/Aquila/README.md#trading-for-cutter-plans-on-windows) · [Checks](../Testing/native-design-trade.json)
+
+Give a peaceful return visit a choice with a lasting effect. Keep the usual two ore for immediate supplies or leave them with the settlement for its cutter plans. Both deals include a sealed crate. The Tide Choir shares its ice shield to protect shuttles. Mera offers the silk drive for faster pursuit. Skip offers the shipyard already knows.
+
+Aquila asks for terms above the planet. Keep controls on the bridge, outside the conversation. Only a signed deal places the plans aboard. Losing the ship leaves the ordinary wreck and costs the plans. A safe jump teaches that regional port the design. It can now fit the design at the usual price after a trial. Offers, price and regional scope are provisional.
+
+## Regional cutter refits
+
+December 20, 2026 · Round 102 · [Windows controls](../../native/Aquila/README.md#cutter-trials-on-windows) · [Checks](../Testing/native-cutter-refits.json)
+
+Jake chose a free comparison before purchase. The dock runs a simulated recovery at the same wreck. Keep the incoming wave, cutter, shuttle, orders and starting damage the same when comparing equipment. Track the time the shuttle docks, how much hull the cutter loses and whether the crate makes it home. A practice failure leaves the real fleet and cargo alone.
+
+Silk ports such as Xanen make lighter drives for pursuit. Ice ports build radiators for shield recovery and shuttle protection while holding position. Every port can demonstrate both. Installation costs four local supplies on the selected cutter. The hardware stays with that serial until the ship is destroyed. The existing city weapon remains separate. These numbers and the local purchase rule are provisional.
+
 ## Civilizations across galaxies
 
 December 19, 2026 · Unreal round 92 · Jake’s direction in chat, expanding round 89. The player remains the ship’s AI core. Three galaxies illustrate different paths for intelligence. A dominant civilization can coexist with other inhabitants.
@@ -20,13 +171,51 @@ The earlier repair example also remains open. A living hull might consume some o
 
 **Variation.** Let local materials explain why a technology works. Vary what different settlements build from those materials. Keep discoveries recognizable on return. [The current atlas](../../native/Aquila/Source/Aquila/AquilaAtlasData.cpp) pairs a resource, hull and weapon across six specialties. It has no civilization assignments yet. No galaxy renamed or saves changed.
 
+### First contact at Salt Reach
+
+December 20, 2026 · Round 96 · [Windows controls](../../native/Aquila/README.md#first-contact-on-windows) · [Checks](../Testing/native-contact.json)
+
+The digital ship core can hail a local delegate before deploying guards. The Tide Choir speaks through living minds. Mera speaks for a linked biological and digital pair. The two signals come from visiting groups at different ocean mines. Neither assigns a civilization to a whole galaxy. Names, signals and the terms below are provisional.
+
+The two parties can split the shipment. Each side gets one crate and one ore in the agreement. Only the ship's half enters play. The ship needs one free slot beyond returning salvage. It keeps its fighter stores and gives up the ground sortie. The alternative remains a fight for up to two crates at the cost of one fighter pack. Either choice leaves orbital hostiles and the risk of ship loss intact.
+
+The channel pauses the orbital clock. Closing an unsigned offer resumes the previous situation. Signing records the cargo immediately in the exposed hold. Extract to bank it. One agreement per expedition. The earlier per-wave split remains a separate report experiment.
+
+### Speaking above the planet
+
+December 20, 2026 · Round 99 · [Windows controls](../../native/Aquila/README.md#first-contact-on-windows)
+
+Jake wants every negotiation between civilizations staged in space above the other party’s planet. The AI core and delegate appear as animated holograms and speak aloud. No visible interface during the meeting. Keep instructions outside the scene. The player chooses what the core agrees to. A conversation never spends cargo on its own.
+
+The current encounters cover the Tide Choir and Mera at contested mines. Different return greetings carry the earlier choice into the conversation. The core asks for the terms, hears the price, then gives its word only if the player confirms. The player can break contact at any point. A signed offer remains binding.
+
+**Later art pass · December 20, 2026.** Jake approved the meeting scene. Replace the temporary hologram models for Aquila, the Tide Choir and Mera with more detailed characters. Keep the spoken exchange, gestures, camera framing and clear view of the planet.
+
+### Return to Salt Reach
+
+December 20, 2026 · Round 97 · [Windows terms](../../native/Aquila/README.md#return-visits-on-windows) · [Four-trip checks](../Testing/native-settlement-memory.json)
+
+The delegate reports what became of the ore. The Tide Choir held back the tide. Mera brought her relay back online. Each delegate offers an extra ore next time. Send guards and that settlement closes the crossing or cuts the link. Leave them all the ore once to restore trade. Every agreement still includes one sealed crate.
+
+Only that mine remembers. The last signed bargain or guard deployment counts even on defeat or early extraction. Nothing changes on a visit spent entirely in orbit without a deal. These amounts are initial tuning. Lasting treaties, counteroffers, ownership and playable origins remain open.
+
+### Recovering a lost shipment
+
+December 20, 2026 · Round 98 · [Windows controls](../../native/Aquila/README.md#recovering-a-lost-ships-cargo-on-windows) · [Recovery checks](../Testing/native-wreck-recovery.json)
+
+Losing a ship leaves its signal in orbit. Follow the gold rings on the chart to the same galaxy, system and planet. A replacement ship can send its shuttle to recover one sealed crate from the broken hull. The highest grade aboard survives. If the hold was empty, the shuttle packs a gray crate of scrap. The old hull stays retired. No ore, robots, equipment or supplies pass directly to the replacement.
+
+The signal persists until the crate docks and the expedition ends. Jumping while it is inbound leaves the signal. After docking, a second loss puts only the best crate on the new wreck. Recover one ship per trip in loss order at that planet. Ordinary debris and simulator claims remain separate. The yield, order and standard drift position within each orbit are provisional.
+
 ## Robot crews
 
 December 19, 2026. [You are the ship’s AI core](../../knowledge/architecture.md#you-are-the-ships-ai-core). You choose the destination, loadout, priorities and departure. You control flight, combat, recovery, processing and repairs through machines. Show your work through moving tools, loaded clamps and equipment left on deck. Keep explanations on inspection marks.
 
 Build robots from the [core at dispatch](../../native/Aquila/README.md#ai-core-on-windows). See through the scout or send the cargo robot to Vale. Fighter pilots are also robots. Water remains cargo. The mining kit protects equipment.
 
-The current pier robot holds a case when recovered equipment awaits installation. Fitting the last loose module empties its clamps. The survey robot doubles as a movable camera. The next proposed job follows an actual item between stations. Fabricating replacement robots and handling their loss remain future work.
+The pier robot holds a case while recovered equipment awaits installation. Fitting the last loose module empties its clamps. The survey robot doubles as a movable camera.
+
+December 20, 2026. The [fighter workshop](../../native/Aquila/README.md#fighter-workshop-on-windows) connects materials from opened crates to an optional orbital sortie. The cargo robot brings the magazine to the lead fighter. Losing that fighter costs its scout pilot. Losing the deployed ship costs both robots. Replace losses at the original presses. Starter kits stay free. The ground squad and simulator keep their own rules. Prices and heavy shot strength are provisional.
 
 ## Polish passes
 
@@ -43,7 +232,7 @@ Jake asked for visual and functional polish after watching the round 68 trip. Th
 
 ### Simulator and archive
 
-Round 79 applies the same inspection mark to the separate Windows simulator. [Watch carrier controls, fitting, wing equipment and replay](http://127.0.0.1:8984/media/r79-archive.mp4). The historical shelf uses individual ship identities. An opponent on the shelf represents one stored duel. The extraction trip still runs separately and has no battle recording in the ship archive.
+Round 79 applies the same inspection mark to the separate Windows simulator. [Carrier controls, fitting, wing equipment and replay checks](../Testing/native-simulator-instruments.json). The historical shelf uses individual ship identities. An opponent on the shelf represents one stored duel. The extraction trip still runs separately and has no battle recording in the ship archive.
 
 ### Carrier turnaround
 
@@ -51,7 +240,7 @@ Jake approved the physical service bay and machine shop after round 80. The [car
 
 ## Repeat the playthrough
 
-Jake wants to watch the full trip after every polish pass. Use the same route when possible. Start with a fresh isolated Windows profile. Keep the earlier film available for comparison. Show the change in context, then finish the run through the Treasure Room. If the change falls outside this path, show it separately too. Preserve the outcome the game produces, even if the cutter is lost or the loot changes.
+Jake wants to watch the full trip after every polish pass. Use the same route when possible. Start with a fresh isolated Windows profile. Compare against the earlier recorded timings and results. Link earlier footage only while it remains available. [Clear temporary footage after Jake watches it](../../knowledge/storage.md#recordings). Show the change in context, then finish the run through the Treasure Room. If the change falls outside this path, show it separately too. Preserve the outcome the game produces, even if the cutter is lost or the loot changes.
 
 The [deep space pass](../Testing/native-deep-space.json) adds two six-second flights to the same recording run. The encoder keeps these in a separate movie so the main trip stays synchronized. Show both films when reviewing chart movement.
 
@@ -151,6 +340,10 @@ Plan a destination from safety. Select a galaxy, a system and a planet. Commit o
 This changes the goal of the earlier standalone match. The loss of a single hull can end an excursion while the player's city continues. Existing match, training and history modes keep their current rules. No conversion of earlier saves is implied.
 
 ## Inhabited worlds and robot armies
+
+December 20, 2026 · Round 95 · [Walker staging deck](../../native/Aquila/README.md#salt-reach-on-windows) · [Checks](../Testing/native-landing-plans.json)
+
+The core can choose each walker's opening job at an ocean base before launch. Two physical previews show the mounted weapon or extended wings. Both frames accept Auto, Siege, Assault or Air support. The choice belongs to this expedition. It does not change armor, height, scouts or the one-pack deployment cost. A planned flier walks clear of the ramp before taking off. Live commands still work. No manufacturing costs, negotiations or permanent territory changes are attached to these orders.
 
 December 19, 2026 · Round 88 · [Walker controls](../../native/Aquila/README.md#salt-reach-on-windows) · [Checks](../Testing/native-walkers.json)
 

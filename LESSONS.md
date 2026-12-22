@@ -1,5 +1,93 @@
 # Lessons
 
+## 2026-12-21 [M] Check both sides of thin leaves and the whole fall
+
+In the first [forest run](Docs/Testing/native-forest.json), many small leaves rendered black. Giving each side its own normal and separating the two surfaces by three millimetres restored the colors. The first high camera also put the falling pine in front of the logging robot. Looking across the trunk kept the crane and the stump visible together. A framing check that only tests the tree’s endpoints misses that obstruction.
+
+## 2026-12-21 [M] Compare one load and two with the same guards
+
+The first follow-up patrol overwhelmed the danger-one siege and flight pair. The next balance pass left no winning pair at danger two without changing orders. In the [final comparison](Docs/Testing/native-second-load.json), two pairs held at danger two with their opening orders. At danger three, sending available scouts back out turned two losses into wins. Keep a copy of the squad at the decision tick. Compare the same damage, roles and spent scouts across both routes.
+
+## 2026-12-21 [M] Inspect both directions through a new passage
+
+The [mine run](Docs/Testing/native-mountain-mine.json) returned iron even when the mountain blocked the ramp camera. A second angle clipped rock when the miner backed away. Inspect the approach, the reversal and the exit separately. A successful delivery checks none of those views.
+
+## 2026-12-21 [J] Give each resource a visible source
+
+Jake wants to follow robots [doing the work](Docs/Plans/PVE_EXTRACTION.md#places-where-robots-work). A mountain mine needs an entrance and room inside for a robot to reach a deposit, extract material and carry it out.
+
+## 2026-12-21 [J] Follow the units when defining a planet
+
+Jake wants [detailed ground areas](Docs/Plans/PVE_EXTRACTION.md#planetary-areas-and-unit-cameras) wherever units can go. For each new surface view, identify which deployed unit supplies it and what the core can do there.
+
+## 2026-12-21 [J] Prioritize combat and the main loop
+
+Jake wants fighting and [repeat expeditions](Docs/Plans/PVE_EXTRACTION.md#combat-and-extraction-first) to guide the next passes. Keep side quests occasional.
+
+## 2026-12-21 [M] Leave space for the full sweep of a moving ring
+
+The [observatory](Docs/Testing/native-observatory.json) passed both routes while the outer ring crossed the corner of the fish view. Place the camera beyond the largest orbit plus its thickness. Check the turning and reduced motion views separately.
+
+## 2026-12-21 [M] Check both ends of a fixed crossing view
+
+The first reduced motion shot missed the ferry at departure even though the timed [island checks](Docs/Testing/native-islands.json) passed. A broadside view spanning both docks kept the boat visible at boarding, midchannel and arrival.
+
+## 2026-12-21 [M] Check the reunion from both sides of the pier
+
+The first ferry passed every crossing check while an adult obscured the child. The [ferry review](Docs/Testing/native-ferry.json) checks the approach, ramp, walk and reunion separately. Frame the arriving passengers from between the waiting relatives before cutting to their side.
+
+## 2026-12-20 [M] Check the full approach with fixed cameras
+
+The tracking camera kept the shuttle in view, but switching to a fixed viewpoint cropped it above the pier. Backing up both fixed cameras kept the shuttle in frame. The [landing checks](Docs/Testing/native-waterfront.json) also confirm that cancelling the descent leaves the invitation open.
+
+## 2026-12-20 [M] Once a settlement receives supplies it keeps them
+
+The prior depot rule still covers caches kept aboard. An orbital transfer ends that risk immediately. Persist the destination and which stores paid before playing the repair scene. [Rebuilding checks](Docs/Testing/native-rebuilding.json) reloaded a gift during the call and kept a funded repair through a later ship loss.
+
+## 2026-12-20 [M] Check both sides of the ambush receipt
+
+An ally can offer a trail before the ship jumps home. Check the current blast result on that sortie and the port’s warning record on later visits. Only a safe return consumes the depot. [Windows depot checks](Docs/Testing/native-raider-depot.json) covered both paths, including a loss and retry.
+
+## 2026-12-20 [M] Keep an incoming call distinct from a departing ship
+
+Both states block orders. The launch save must preserve the mining and salvage orders while an incoming warning freezes combat. A departure shuts them down. [Windows ambush checks](Docs/Testing/native-crew-warning.json) loaded the warning and resumed a moving ship with the same fuse and course.
+
+## 2026-12-20 [M] Inspect the visible side of a rescue pod
+
+The orbit camera’s right and up axes put positive local depth away from the viewer. Both cabin windows were on the far side despite a passing rescue. Turning the pod toward the bridge exposed them. [Windows checks](Docs/Testing/native-partner-rescue.json) also read the four-supply receipt at port.
+
+## 2026-12-20 [M] Separate a plan aboard from the design a port knows
+
+At Salt Reach, a trade and a reconciliation both give one crate and zero ore. A reload needs the signed plan and the prior visit to tell them apart. [Windows checks](Docs/Testing/native-design-trade.json) confirmed that a loss before return discards the plan. Losing a fitted ship later removes its hardware while the port keeps the design.
+
+## 2026-12-20 [M] Compare refits in a fight that measures the difference
+
+Every cutter sank in the first [rescue trial](Docs/Testing/native-cutter-refits.json). Comparing four sites and three jump timings found a wave where all six runs recovered the crate. Keep the orders fixed between runs. Time the first shot during pursuit and measure shuttle health while holding position. Counting rescued crates alone hides both effects.
+
+## 2026-12-20 [M] Capture the conversation from Unreal’s mixer
+
+The [orbital calls](Docs/Testing/native-orbital-dialogue.json) showed why the test needs both clocks. Let the recording follow the actual voice lengths. Give extraction its own time after the last line. Check the decoded stereo track against the game mix and inspect the first and last frames for cockpit controls.
+
+## 2026-12-20 [M] Reserve the returning load and the next wreck separately
+
+The [recovery test](Docs/Testing/native-wreck-recovery.json) had three crates on the shuttle when the core ordered a fourth from a lost ship. A ten-slot hold then had six spaces free. Keep both reservations through a reload. Once the shuttle picks up the wreck crate, count it only in the payload. If the shuttle falls before docking, leave the crate at the signal and drop only the shuttle’s own scrap.
+
+## 2026-12-20 [M] Test settlement history separately from payout
+
+The [four-trip check](Docs/Testing/native-settlement-memory.json) brought home nine crates at the Choir’s mine and eight at Mera’s on the guard trip. Only two came from either landing. Check the surface award separately from orbital salvage. Test an early jump too. The mine remembers the guards even when no ground cargo arrives.
+
+## 2026-12-20 [M] Check moving signals against the view through the cockpit
+
+The first [Salt Reach receiver](Docs/Testing/native-contact.json) passed interaction tests but a ship showed through the delegate's signal. A solid disc inside the rim separated both delegates from the mounting strut, ships and planet. Compare the reduced-motion view as well. There the fine branches stay still against the same patch of sky.
+
+## 2026-12-20 [M] Keep the orbital horizon inside the sky walls
+
+The [walker deck](Docs/Testing/native-landing-plans.json) passed all click and landing checks with a dark crescent cutting into the planet. At X 1,272 the camera’s 24,000-unit horizon crossed the sky wall at X 25,000. Moving the camera to X 752 cleared the limb. On the 1600 × 900 preview, all 770 pixels at x 765–834 and y 317–327 then exceeded 100 in blue. None did before. Check the whole silhouette at new outlying cameras.
+
+## 2026-12-20 [M] Count shuttle deliveries during service
+
+The [workshop check](Docs/Testing/native-workshop.json) lost the lead fighter and ran a 20-second service. Setting the test cargo total to one then risked overwriting salvage from the destroyed fighter. Keep the existing manifest and add the test crate to its grade and total. Verify the new fighter, receipt reload and paid replacement separately.
+
 ## 2026-12-19 [M] Test a robot’s survival separately from its orders
 
 At Salt Reach the new squad won with all six guards. A camera test still required a casualty. Another test expected a destroyed walker to finish switching weapons after reload. Check camera fallback by losing one feed for one lens update outside the film. Prove an early switch finishes while the robot lives. Then compare damage, remaining ticks, poses and rewards on both sides of a late reload, including when the robot dies. [Walker checks](Docs/Testing/native-walkers.json).

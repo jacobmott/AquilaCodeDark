@@ -12,6 +12,8 @@ void AAquilaAtlas::PrepareTools()
     // A separately cleared pool keeps a second draw or a moving combat camera
     // from leaving duplicate controls in the live simulation.
     if (Coast) Coast->SetVisibility(bGround);
+    if (MineTerrain) MineTerrain->SetVisibility(bGround && !bVisiting && Yard.Battle.bDrilling);
+    if (ForestTerrain) ForestTerrain->SetVisibility(bGround && !bVisiting && Yard.Battle.bLogging);
     if (Sky) Sky->SetVisibility(bGround);
     Inlays.Reset();
     Reading=INDEX_NONE;

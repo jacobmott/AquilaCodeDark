@@ -41,12 +41,22 @@ static Ink Dusk(float Az,float Height)
     return C;
 }
 
-static Ink Beach(float X,float Y)
+static Ink Beach(float X,float Y,bool Inlet)
 {
     const float Rock=Field(X*.056f,Y*.056f,5),Grain=Noise(X*2.6f,Y*2.6f);
     const float Main=FMath::Min(116.f-FMath::Abs(X-34.f),39.f-FMath::Abs(Y));
     const float Town=FMath::Min(53.f-FMath::Abs(X-112.f),107.f-FMath::Abs(Y));
-    const float D=FMath::Max(Main,Town)+Rock*14.f+Grain*.64f;
+    float D=FMath::Max(Main,Town)+Rock*14.f+Grain*.64f;
+    if (Inlet)
+    {
+        const float Channel=FMath::Max(FMath::Abs(X-55.f)-21.f,Y+14.f);
+        D=FMath::Min(D,Channel+Rock*2.f);
+        for (float Centre:{29.f,109.f})
+        {
+            const float Radius=FMath::Sqrt(FMath::Square(X-Centre)+FMath::Square((Y+176.f)*1.1f));
+            D=FMath::Max(D,27.f-Radius+Rock*6.f+Grain*.55f);
+        }
+    }
     if (D<0.f)
     {
         const float Waves=Field(X*.17f,Y*.65f,4);
@@ -64,9 +74,35 @@ static Ink Beach(float X,float Y)
         -.22f*FMath::Exp(-.8f*Tracks*Tracks)),Road)*Shade;
 }
 
-static UTexture2D* Raster(bool Dome)
+// Blue light penetrates the trench. Keep the wavering shafts continuous across the seam of the dome.
+static Ink Trench(bool Dome,float U,float V)
 {
-    const int32 W=Dome ? 3072 : 1792,H=Dome ? 896 : W;
+    if (Dome)
+    {
+        const float A=U*UE_TWO_PI,H=FMath::Cos(V*Arc);
+        const float X=FMath::Cos(A),Y=FMath::Sin(A);
+        const float Beam=.35f+.65f*FMath::Max(0.f,X*.7f-Y*.7f);
+        const float Rays=Field(X*14.f+H*1.8f,Y*14.f,4);
+        const float Light=FMath::SmoothStep(-.18f,1.f,H);
+        const float Surface=Field(X*(1.f-H)*53.f,Y*(1.f-H)*78.f,5);
+        const float Glint=FMath::SmoothStep(.4f,.98f,H);
+        Ink C=Ink(.002f,.016f,.057f)+Ink(.008f,.35f,.45f)*
+            (Light*(.61f+(1.f-Glint)*Rays*Beam));
+        C+=Ink(.27f,.74f,.78f)*(Glint*FMath::Max(0.f,.45f+Surface));
+        const float Ridge=.012f+Field(X*5.f,Y*5.f,5)*.12f;
+        return H<Ridge ? Ink(.003f,.026f,.064f) : C;
+    }
+    const float X=U*480.f-289.f,Y=V*480.f-45.f;
+    const float R=FMath::Sqrt(X*X+Y*Y);
+    const float Fade=1.f-FMath::SmoothStep(14.f,91.f,R);
+    const float Reef=Field(X*.23f,Y*.23f,4);
+    const float Ridge=FMath::Abs(FMath::Sin(X*.39f+Reef*4.f)+FMath::Sin(Y*.62f-Reef*6.f));
+    return Ink(.003f,.022f,.059f)+Ink(.019f,.24f,.31f)*(Fade*(.52f+.4f*Reef+.65f*FMath::Exp(-8.f*Ridge)));
+}
+
+static UTexture2D* Raster(bool Dome,bool Inlet=false,bool Depth=false)
+{
+    const int32 W=Depth ? 1536 : Dome ? 3072 : 1792,H=Dome ? (Depth ? 512 : 896) : W;
     TArray64<uint8> Pixels;
     Pixels.SetNumUninitialized(W*H*4);
     ParallelFor(H,[&](int32 J)
@@ -75,7 +111,8 @@ static UTexture2D* Raster(bool Dome)
         for (int32 I=0;I<W;++I)
         {
             const float U=(I+.5f)/W;
-            const Ink C=Dome ? Dusk(U*UE_TWO_PI,UE_HALF_PI-V*Arc) : Beach(U*480.f-220.f,V*480.f-240.f);
+            const Ink C=Depth ? Trench(Dome,U,V) :
+                Dome ? Dusk(U*UE_TWO_PI,UE_HALF_PI-V*Arc) : Beach(U*480.f-220.f,V*480.f-240.f,Inlet);
             const FColor Texel=C.ToFColor(true);
             const int32 K=(J*W+I)*4;
             Pixels[K]=Texel.B; Pixels[K+1]=Texel.G; Pixels[K+2]=Texel.R; Pixels[K+3]=255;
@@ -134,12 +171,20 @@ void AAquilaAtlas::BuildCoast()
         }
         Part->CreateMeshSection(0,P,Faces,Normals,UV,{},{},false);
         auto* Surface=UMaterialInstanceDynamic::Create(Projector,this);
-        Surface->SetTextureParameterValue(TEXT("SlateUI"),Raster(Dome));
         Surface->SetScalarParameterValue(TEXT("OpacityFromTexture"),1.f);
         Surface->SetVectorParameterValue(TEXT("TintColorAndOpacity"),FLinearColor::White);
         Part->SetMaterial(0,Surface);
         return Part;
     };
-    Sky=Make(true);
-    Coast=Make(false);
+    if (!Sky) Sky=Make(true);
+    if (!Coast) Coast=Make(false);
+    bInlet=bVisiting;
+    bDepthScene=BelowWater();
+    auto& DomeTexture=bDepthScene ? WaterTexture : DuskTexture;
+    if (!DomeTexture) DomeTexture=Raster(true,false,bDepthScene);
+    CastChecked<UMaterialInstanceDynamic>(Sky->GetMaterial(0))->SetTextureParameterValue(TEXT("SlateUI"),DomeTexture);
+    Coast->SetRelativeLocation({0.,0.,bDepthScene ? -32. : 0.});
+    auto& Texture=bDepthScene ? SandTexture : bInlet ? InletTexture : BeachTexture;
+    if (!Texture) Texture=Raster(false,bInlet,bDepthScene);
+    CastChecked<UMaterialInstanceDynamic>(Coast->GetMaterial(0))->SetTextureParameterValue(TEXT("SlateUI"),Texture);
 }

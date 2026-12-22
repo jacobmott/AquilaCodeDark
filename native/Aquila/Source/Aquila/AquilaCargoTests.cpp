@@ -38,7 +38,16 @@ bool FAquilaCargoTest::RunTest(const FString&)
             !FFileHelper::SaveArrayToFile(Bytes,*(Mirror/Leaf))) return false;
     }
     FAquilaCargo Twin;
-    if (!Twin.Load(Mirror)) return false;
+    // The twin receives timber before opening its crates. Its original rolls
+    // must still match the first hold, down to every grade and quantity.
+    const int32 Logs[FAquilaCargo::Tiers]={0,2};
+    const FGuid Forest=FGuid::NewGuid();
+    if (!TestTrue(TEXT("Only valid timber with a fresh receipt updates a legacy hold"),
+        Twin.Load(Mirror) && !Twin.Timber && !Twin.Deposit(Logs,FGuid(),0,2) &&
+        !Twin.Deposit(Logs,Forest,0,-1) && !Twin.Deposit(Logs,Forest,0,3) &&
+        !Twin.Deposit(Logs,Forest,2,2) && !Twin.Recovered.Contains(Forest) &&
+        Twin.Deposit(Logs,Forest,0,2) && Twin.Load(Mirror) && Twin.Deposit(Logs,Forest,0,2) &&
+        Twin.Timber==2 && !Twin.Total() && Twin.Boxes[1]==3 && Twin.Recovered.Contains(Forest))) return false;
     for (int32 T=5; T>=0; --T)
     {
         if (!C.Load(Folder)) return false;
@@ -62,6 +71,11 @@ bool FAquilaCargoTest::RunTest(const FString&)
         }
         TestEqual(TEXT("Cargo total persisted"),Resumed.Total(),Before+Granted);
     }
+    if (!TestTrue(TEXT("A timber balance survives opening crates without changing their rolls"),
+        Twin.Load(Mirror) && Twin.Timber==2 && Twin.Total()==C.Total() && Twin.Boxes[1]==2)) return false;
+    Twin.Timber=MAX_int32;
+    if (!TestTrue(TEXT("Overflow rejects both crates and timber"),
+        !Twin.Deposit(Logs,FGuid::NewGuid(),0,1) && Twin.Boxes[1]==2 && Twin.Load(Mirror) && Twin.Timber==2)) return false;
     TestEqual(TEXT("Gray box is fixed"),C.LastAmount[0],10);
     int32 Gray=0;
     for (int32 N : C.Stock[0]) Gray+=N;

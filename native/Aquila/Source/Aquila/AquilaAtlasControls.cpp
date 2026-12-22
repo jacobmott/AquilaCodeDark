@@ -43,6 +43,7 @@ void AAquilaAtlas::Draw()
                 {.33f,.75f,1.f,.74f},FMath::RadiansToDegrees(A),5);
         }
     }
+    else if (Trial) DrawTrial();
     else if (bGround) DrawLanding();
     else if (Plane==Berth || Plane==Raid)
     {

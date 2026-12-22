@@ -6,12 +6,23 @@ Asset Ledger records and report inboxes are ignored. No Git LFS or encoded-media
 The existing favicon, embedded-image SVG and HTML snippet are grandfathered by exact hash in `config/git-artifact-exceptions.json`.
 New or changed embedded media is refused; source-native SVG remains allowed.
 
+## Temporary files
+
+Jake made cleanup standard across this repository on December 20, 2026. Apply it during work and at session end.
+
+- Keep disposable work separate from deliverables. Prefer a task-specific scratch folder. Check free space before large captures or other high-volume jobs.
+- After verifying the result, remove your own unneeded scratch scripts, intermediate files, failed outputs and redundant copies. Include files left by retries. Check exact paths, ownership, links and dependencies first. Never sweep a whole work area based on age, location or file extension.
+- Preserve source, original assets, saves, retained builds, test evidence, receipts, requested keeps and work still in use. Leave shared or uncertain files in place. Never delete during backup.
+- Follow the [recording checks](#recordings) for footage, raw frames and report copies. Keep walkthroughs until Jake has watched them.
+- Verify the intended files are gone and dependent work still works. If substantial temporary files must remain, note why and when to revisit them in the task checkpoint.
+
 ## Recordings
 
 Jake’s rule for Aquila, December 12, 2026. Track every recording, including earlier takes, exports and copies used in reports.
 Footage made for Jake to judge is **temporary**. Keep original assets, releases and footage Jake wants retained.
 Keep unknown material until identified. A positive review does not turn a preview into a permanent asset.
-Temporary status allows planning a later cleanup. No automatic expiry or deletion.
+
+Jake clarified the rule on December 20, 2026 after Unreal round 103. Once he has watched a walkthrough made solely for his review, remove the temporary video, its playback copies and unused capture frames after the checks below. His answer “All of them” covers the existing Aquila Unreal walkthroughs through round 102. It does not cover future viewings. Use his review of a particular walkthrough or batch to establish when he has finished. Opening the page, testing playback, a temporary label or the age of a file does not establish that. No automatic expiry.
 
 Run the [inventory tool](../scripts/ship-art-review/recordings.py) from the repository root after capture and again after copying media.
 Use the actual files and describe the task or report round. For example, with PowerShell variables pointing to the files:
@@ -29,10 +40,14 @@ The scan finds common video formats and explicitly registered audio and stills. 
 Check new files marked `unclassified` and `missingOrReplaced` entries. Labels follow the exact path and SHA-256.
 Keep the local receipts under `.runtime/recordings/labels/` across cleanups. They rebuild the inventory.
 
-Before any separately approved cleanup, rescan and check report playback, rebuild inputs, test receipts, source use and hard links.
+Before cleanup, rescan and check report playback, rebuild inputs, test receipts, source use and hard links.
 The inventory flags matching report media and test records. It cannot detect every reference.
 Shared file names count once toward file bytes. Identical independent copies count separately. These totals do not estimate free space.
 Preserve required files, review history, approvals and provenance. The tool changes only local metadata.
+
+Preview the exact set first. Retain shared assets, material needed for tests, comparison data, requested keeps and all uncertain files. Keep the written report and decision history usable. Replace retired players with stills or a short notice and check a rebuild without the proposed removals. Keep historical test records unchanged. Their file references document what ran at test time. Compare event times and results against the saved records after footage is gone.
+
+Keep completed removal receipts locally under <code>.runtime/recordings/retired/</code> alongside the original labels. Record only successful removals. Each JSON receipt has schema 1, <code>completedUTC</code>, <code>purpose</code> and <code>files</code>. Copy the original <code>path</code>, <code>sha256</code>, <code>bytes</code> and <code>registeredUTC</code> for each file. Rescan after cleanup. The inventory counts matching absent temporary registrations under <code>retiredReviews</code> separately from unexpected losses. [Round 104 checks](../Docs/Testing/native-recording-cleanup.json).
 
 ## Dedicated private store
 

@@ -1,5 +1,7 @@
 #if WITH_DEV_AUTOMATION_TESTS
 #include "AquilaShipyard.h"
+#include "AquilaCargo.h"
+#include "AquilaRefitTrial.h"
 #include "Misc/AutomationTest.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Crc.h"
@@ -15,6 +17,151 @@ bool FAquilaShipyardTest::RunTest(const FString&)
     const FString Folder=Root/TEXT("Yard");
     FAquilaShipyard Y,Z;
     const auto Site=AquilaAtlas::Describe(0,0,0);
+#include "AquilaVisitTests.inl"
+#include "AquilaWreckTests.inl"
+#include "AquilaRefitTests.inl"
+#include "AquilaDesignTests.inl"
+#include "AquilaRescueTests.inl"
+    // Original flight first, then second runs with one and two available slots.
+    for (int32 ExtraSlots : {0,1,2})
+    for (bool LoseShip : {false,true})
+    {
+        FAquilaShipyard Port;
+        const FString Bay=Root/FString::Printf(TEXT("Drill%s%d"),LoseShip ? TEXT("Loss") : TEXT("Return"),ExtraSlots);
+        const auto Ocean=AquilaAtlas::Describe(0,4,3);
+        FAquilaLandingPlan Plan;
+        Plan.Roles[0]=EAquilaWalkerOrder::Siege;
+        Plan.Roles[1]=EAquilaWalkerOrder::Flight;
+        auto& Raid=Port.Battle;
+        if (!TestTrue(TEXT("Reload a drill with both opening orders intact"),
+            Ocean.Danger==1 && Ocean.HasColony() && Port.Load(Bay) && Port.Found(0) &&
+            Port.Launch(Ocean,FGuid(),Plan) && Raid.DeployGuards() && Raid.StartDrill() &&
+            Port.Save() && Port.Load(Bay) && Raid.bDrilling && !Raid.StartDrill() &&
+            Raid.Opening.Roles[0]==Plan.Roles[0] && Raid.Opening.Roles[1]==Plan.Roles[1])) return false;
+        Raid.Ships.Reset();
+        Raid.bHarvesting=Raid.bSalvaging=false;
+        const int32 GrayCrates=ExtraSlots==1 ? Raid.Fit.Capacity()-1 : 0;
+        const int32 GroundCrates=ExtraSlots ? ExtraSlots : 2;
+        const int32 ExpectedIron=ExtraSlots ? 2*ExtraSlots : 2;
+        if (ExtraSlots)
+        {
+            Raid.Landed=Raid.Delivered[0]=GrayCrates;
+            Raid.Tick(25.f);
+            if (!TestTrue(TEXT("Second order survives reload and delays all shore cargo"),
+                Raid.OrderSecondRun() && Port.Save() && Port.Load(Bay) && Raid.Landing.bSecondRun &&
+                !Raid.OrderSecondRun() && !Raid.DrilledIron() && !Raid.ShoreCargo)) return false;
+        }
+        Raid.Tick(40.1f);
+        if (!TestTrue(TEXT("The iron is still at risk until the jump"),
+            Raid.Landing.bWon && Raid.DrilledIron()==ExpectedIron && Raid.Landed==GrayCrates+GroundCrates &&
+            !Port.DeliveryIron && !Port.Resolve())) return false;
+        Raid.Extract();
+        if (LoseShip) Raid.Hull=Raid.Shield=0.f;
+        Raid.Tick(4.1f);
+        if (!TestTrue(TEXT("Only a surviving ship delivers iron"),
+            Port.Save() && Port.Load(Bay) && Port.Resolve() && !Port.Resolve() && Port.Load(Bay) &&
+            Port.ShipLost()==LoseShip && Port.DeliveryId.IsValid()!=LoseShip &&
+            Port.DeliveryIron==(LoseShip ? 0 : ExpectedIron))) return false;
+        if (LoseShip) continue;
+        FAquilaCargo Hold;
+        const FString Store=Bay/TEXT("DrillHold");
+        auto Transfer=[&](){return Hold.Deposit(Port.Delivery,Port.DeliveryId,Port.DeliveryIron);};
+        if (!TestTrue(TEXT("A crash before acknowledgment cannot duplicate crates or gray iron"),
+            Hold.Load(Store) && !Hold.Deposit(Port.Delivery,FGuid(),ExpectedIron) &&
+            !Hold.Deposit(Port.Delivery,Port.DeliveryId,3) && Transfer() &&
+            Hold.Load(Store) && Port.Load(Bay) && Transfer() && Hold.Boxes[1]==GroundCrates && Hold.Boxes[0]==GrayCrates &&
+            Hold.Stock[0][0]==ExpectedIron && Hold.Total()==ExpectedIron && Port.AckDelivery() && !Port.AckDelivery() &&
+            Port.Load(Bay) && !Port.DeliveryIron && !Port.DeliveryId.IsValid())) return false;
+    }
+    UE_LOG(LogTemp,Display,TEXT("Iron receipts | one and two runs | partial hold | departure loss | retry verified"));
+    for (int32 Spaces : {0,1,2})
+    for (bool LoseShip : {false,true})
+    {
+        FAquilaShipyard Port;
+        const FString Bay=Root/FString::Printf(TEXT("Forest%s%d"),LoseShip ? TEXT("Loss") : TEXT("Return"),Spaces);
+        FAquilaLandingPlan Plan;
+        Plan.Roles[0]=EAquilaWalkerOrder::Siege;
+        Plan.Roles[1]=EAquilaWalkerOrder::Flight;
+        auto& Raid=Port.Battle;
+        if (!TestTrue(TEXT("Assign guards and one harvester"),
+            Port.Load(Bay) && Port.Found(0) && Port.Launch(AquilaAtlas::Describe(0,4,3),FGuid(),Plan) &&
+            Raid.DeployGuards() && Raid.StartLogging() && !Raid.StartDrill())) return false;
+        Raid.Ships.Reset();
+        Raid.bHarvesting=Raid.bSalvaging=false;
+        const int32 GrayCrates=Raid.Fit.Capacity()-Spaces;
+        Raid.Landed=Raid.Delivered[0]=GrayCrates;
+        Raid.Tick(24.f);
+        if (!TestTrue(TEXT("A forest reload keeps the order without crediting cargo during the cut"),
+            Port.Save() && Port.Load(Bay) && Raid.bLogging && !Raid.bDrilling && !Raid.OrderSecondRun() &&
+            !Raid.HarvestedTimber() && !Raid.ShoreCargo && !Port.DeliveryTimber)) return false;
+        Raid.Tick(17.f);
+        if (!TestTrue(TEXT("Only shore crates that fit carry timber"),
+            Raid.Landing.bWon && Raid.ShoreCargo==Spaces && Raid.HarvestedTimber()==Spaces &&
+            Raid.Landed==GrayCrates+Spaces && !Raid.DrilledIron() && !Port.Resolve())) return false;
+        Raid.Extract();
+        if (LoseShip) Raid.Hull=Raid.Shield=0.f;
+        Raid.Tick(4.1f);
+        if (!TestTrue(TEXT("A ship lost on the way home leaves no timber delivery"),
+            Port.Save() && Port.Load(Bay) && Port.Resolve() && !Port.Resolve() && Port.Load(Bay) &&
+            Port.ShipLost()==LoseShip && Port.DeliveryId.IsValid()!=LoseShip && !Port.DeliveryIron &&
+            Port.DeliveryTimber==(LoseShip ? 0 : Spaces))) return false;
+        if (LoseShip) continue;
+        FAquilaShipyard Invalid=Port;
+        Invalid.DeliveryIron=1;
+        if (!TestTrue(TEXT("A pending delivery cannot combine both routes or count gray salvage"),
+            !Invalid.Save() && Invalid.bFault)) return false;
+        FAquilaCargo Hold;
+        const FString Store=Bay/TEXT("ForestHold");
+        auto Transfer=[&](){return Hold.Deposit(Port.Delivery,Port.DeliveryId,Port.DeliveryIron,Port.DeliveryTimber);};
+        if (!TestTrue(TEXT("Reload both sides of the timber delivery before acknowledgment"),
+            Hold.Load(Store) && Transfer() && Hold.Load(Store) && Port.Load(Bay) && Transfer() &&
+            Hold.Boxes[0]==GrayCrates && Hold.Boxes[1]==Spaces && Hold.Timber==Spaces && !Hold.Total() &&
+            Port.AckDelivery() && !Port.AckDelivery() && Port.Load(Bay) && !Port.DeliveryId.IsValid() &&
+            !Port.DeliveryTimber && !Port.DeliveryIron)) return false;
+    }
+    UE_LOG(LogTemp,Display,TEXT("Timber receipts | zero, one and two slots | departure loss | retry verified"));
+    for (bool LostDeal : {false,true})
+    {
+        FAquilaShipyard Miner;
+        const auto Ocean=AquilaAtlas::Describe(0,0,1);
+        const FString Bay=Root/(LostDeal ? TEXT("LostDeal") : TEXT("SignedDeal"));
+        if (!TestTrue(TEXT("Reload signed cargo before banking it"),
+            Miner.Load(Bay) && Miner.Found(0) && Miner.Launch(Ocean) && Miner.Battle.ShareMine() &&
+            Miner.Save() && Miner.Load(Bay) && Miner.Battle.bSharedMine && !Miner.Battle.ShareMine() &&
+            !Miner.DeliveryId.IsValid() && Miner.Bases[0].Stock==8 && !Miner.Bases[0].Secured)) return false;
+        Miner.Battle.Ships.Reset();
+        Miner.Battle.Extract();
+        if (LostDeal)
+        {
+            Miner.Battle.EscapeLeft=0.f;
+            Miner.Battle.Shield=Miner.Battle.Hull=0.f;
+            Miner.Battle.bLost=true;
+        }
+        else Miner.Battle.Tick(4.1f);
+        if (!TestTrue(TEXT("Only a safe return pays and only once"),
+            Miner.Save() && Miner.Load(Bay) && Miner.Resolve() && !Miner.Resolve() &&
+            Miner.Bases[0].Stock==(LostDeal ? 8 : 17) && Miner.Bases[0].Secured==(LostDeal ? 0 : 1) &&
+            Miner.ShipLost()==LostDeal && Miner.DeliveryId.IsValid()!=LostDeal &&
+            Miner.LastVisit(Ocean)==FAquilaShipyard::EVisit::Shared &&
+            (LostDeal || (Miner.Delivery[Ocean.Danger]==1 && Miner.AckDelivery() && !Miner.AckDelivery())))) return false;
+    }
+    {
+        FAquilaShipyard Port;
+        FAquilaLandingPlan Plan;
+        Plan.Roles[0]=EAquilaWalkerOrder::Assault;
+        Plan.Roles[1]=EAquilaWalkerOrder::Siege;
+        const auto Ocean=AquilaAtlas::Describe(0,0,1);
+        const FString Bay=Root/TEXT("WalkerBay");
+        const FGuid Crew=FGuid::NewGuid();
+        if (!TestTrue(TEXT("Reject inland and unfunded orders without charging, then combine a crew and a landing"),
+            Port.Load(Bay) && Port.Found(0) && !Port.Launch(Site,Crew,Plan) && Port.Gear(0,0,-1) &&
+            !Port.Launch(Ocean,Crew,Plan) && Port.Gear(0,0,1) && Port.Bases[0].Stock==15 &&
+            Port.Launch(Ocean,Crew,Plan) && Port.Load(Bay) && Port.CrewTicket==Crew &&
+            Port.Bases[0].Stock==8 && Port.Battle.ScoutRounds==12 && Port.Battle.DeployGuards() &&
+            Port.Save() && Port.Load(Bay) && Port.Battle.Landing.Units[2].Order==Plan.Roles[0] &&
+            Port.Battle.Landing.Units[3].Order==Plan.Roles[1] && !Port.Battle.Fit.Gear[0] &&
+            !Port.Battle.DeployGuards() && Port.Battle.ScoutRounds==12 && Port.CrewTicket==Crew)) return false;
+    }
     if (!TestTrue(TEXT("A local yard is mandatory and unique"),
         Y.Load(Folder) && !Y.Launch(Site) && !Y.Found(-1) && !Y.Found(AquilaAtlas::Galaxies) &&
         Y.Found(0) && !Y.Found(0) && !Y.Send(0,1) && Y.Found(1) && !Y.Send(0,0))) return false;

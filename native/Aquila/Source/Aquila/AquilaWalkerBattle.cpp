@@ -6,6 +6,9 @@ using Job=EAquilaWalkerOrder;
 using Role=EAquilaGroundRole;
 using Mode=EAquilaScoutMode;
 
+constexpr int32 FirstReserve=12, Counterattack=960;
+constexpr Role Reserves[]={Role::Drone,Role::Drone,Role::Walker,Role::Infantry};
+
 static FVector Body(const FAquilaGroundUnit& U)
 {
     return U.At+FVector(0.,0.,U.CenterHeight());
@@ -32,16 +35,19 @@ static void Move(FAquilaGroundUnit& U,int32 I,int32 Tick)
         return;
     }
     const bool Drone=U.Role==Role::Drone;
-    const int32 Age=Tick-(U.bEnemy ? 240 : 236+39*(I/2));
+    const bool Reserve=I>=FirstReserve;
+    const int32 Age=Tick-(Reserve ? Counterattack : U.bEnemy ? 240 : 236+39*(I/2));
     if (!U.bEnemy && Age<0) return;
     U.bVisible=true;
     const FVector Before=U.At;
-    const double Side=(U.bEnemy ? I<9 : I%2==0) ? -1. : 1.;
+    const double Side=(U.bEnemy && !Reserve ? I<9 : I%2==0) ? -1. : 1.;
     const double Dir=U.bEnemy ? -1. : 1.;
     if (U.Heavy())
     {
         // Automatic gunners redeploy as air cover once their siege work ends.
-        const bool Air=U.Order==Job::Flight || (U.Order==Job::Auto && U.bHeavyFrame && Tick>=551 && Tick<783);
+        // A pilot assigned before the drop walks clear of the ramp before unfolding.
+        const bool Air=(U.Order==Job::Flight && (!U.bRampLaunch || U.At.X>=-25.)) ||
+            (U.Order==Job::Auto && U.bHeavyFrame && Tick>=551 && Tick<783);
         const bool Siege=U.Order==Job::Siege || (U.Order!=Job::Assault && U.bHeavyFrame);
         if (U.ModeTicks>0)
         {
@@ -67,7 +73,8 @@ static void Move(FAquilaGroundUnit& U,int32 I,int32 Tick)
         const double Goal=FMath::Lerp(Stop,3.+4.5*FMath::Cos(Arc),Lift);
         const double Speed=Lift>0. ? .39 : U.bSiege ? .204 : .231;
         if (Age>0) U.At.X+=FMath::Clamp((U.bEnemy ? 19.-Goal : Goal)-U.At.X,-Speed,Speed);
-        U.At.Y=Side*(3.7+3.3*(U.bEnemy ? 1. : FMath::SmoothStep(-28.,-14.,U.At.X))+Lift*2.*FMath::Sin(Arc));
+        // The reserve walker uses the centre lane between the two original wrecks.
+        U.At.Y=Reserve ? 0. : Side*(3.7+3.3*(U.bEnemy ? 1. : FMath::SmoothStep(-28.,-14.,U.At.X))+Lift*2.*FMath::Sin(Arc));
         U.Bank=Lift*12.*FMath::Sin(Arc);
     }
     else
@@ -77,7 +84,7 @@ static void Move(FAquilaGroundUnit& U,int32 I,int32 Tick)
         const double X=U.bEnemy ? FMath::Max(19.-Stop,65.-Travel) : FMath::Min(Stop,-34.84+Travel);
         const double Fan=U.bEnemy ? 1. : FMath::SmoothStep(-31.,-14.,X);
         U.At.X=X;
-        U.At.Y=Side*FMath::Lerp(3.6,Drone ? 2.6 : 12.5,Fan);
+        U.At.Y=Side*(Reserve ? (Drone ? 6. : 9.8) : FMath::Lerp(3.6,Drone ? 2.6 : 12.5,Fan));
         if (Drone)
         {
             const double Rise=U.bEnemy ? 1. : FMath::SmoothStep(7.,72.,double(Age));
@@ -183,7 +190,31 @@ FVector FAquilaShell::Position(double Frame) const
     return FMath::Lerp(From,To,U)+FVector(0.,0.,26.*U*(1.-U));
 }
 
-void FAquilaLanding::DeployWalkers(int32 Danger)
+const TCHAR* FAquilaLandingPlan::Name(EOrder Role)
+{
+    switch (Role)
+    {
+    case EOrder::Siege: return TEXT("Siege");
+    case EOrder::Assault: return TEXT("Assault");
+    case EOrder::Flight: return TEXT("Air support");
+    default: return TEXT("Auto");
+    }
+}
+
+FString FAquilaLandingPlan::Summary() const
+{
+    return FString::Printf(TEXT("8 m  %s   /   6.2 m  %s"),Name(Roles[0]),Name(Roles[1]));
+}
+
+void FAquilaGroundUnit::MountRole(EAquilaWalkerOrder Job)
+{
+    Order=Job;
+    bRampLaunch=Job==EAquilaWalkerOrder::Flight;
+    bSiege=Job==EAquilaWalkerOrder::Siege || (bHeavyFrame && Job!=EAquilaWalkerOrder::Assault);
+    Size=(bHeavyFrame ? 8. : 6.2)/(bSiege ? 8. : 6.2);
+}
+
+void FAquilaLanding::DeployWalkers(int32 Danger,const FAquilaLandingPlan& Plan)
 {
     using namespace AquilaWalkers;
     Difficulty=FMath::Clamp(Danger,1,5);
@@ -200,8 +231,9 @@ void FAquilaLanding::DeployWalkers(int32 Danger)
         if (U.Role==Role::Armor)
         {
             U.Role=Role::Walker;
-            U.bSiege=U.bHeavyFrame=I==2 || I==7;
-            U.HP=U.bSiege ? 184 : 228;
+            U.bHeavyFrame=I==2 || I==7;
+            U.HP=U.bHeavyFrame ? 184 : 228;
+            U.MountRole(U.bEnemy ? Job::Auto : Plan.Roles[I-2]);
         }
         else
         {
@@ -221,7 +253,7 @@ void FAquilaLanding::DeployWalkers(int32 Danger)
 bool FAquilaLanding::Command(int32 Slot,EAquilaWalkerOrder Job)
 {
     using Mode=EAquilaScoutMode;
-    if (!bWalkers || Tick>=End || Orders.Num()>=128 || !Units.IsValidIndex(Slot)) return false;
+    if (!bWalkers || Tick>=FinishTick() || Orders.Num()>=128 || !Units.IsValidIndex(Slot)) return false;
     auto& U=Units[Slot];
     if (U.bEnemy || !U.HP || !U.bVisible) return false;
     if (!U.Heavy() && (U.Role!=EAquilaGroundRole::Infantry || Job<=EAquilaWalkerOrder::Flight)) return false;
@@ -230,6 +262,7 @@ bool FAquilaLanding::Command(int32 Slot,EAquilaWalkerOrder Job)
     {
         if (U.Order==Job) return false;
         U.Order=Job;
+        U.bRampLaunch=false;
         U.ModeTicks=0;
         U.Swing=0;
     }
@@ -249,7 +282,27 @@ bool FAquilaLanding::Command(int32 Slot,EAquilaWalkerOrder Job)
 void FAquilaLanding::WalkerStep()
 {
     using namespace AquilaWalkers;
-    int32 Damage[12]={};
+    // Append instead of reviving the first wave. Shell targets, fallen units,
+    // spent scouts and the surviving guards all keep their original slots.
+    if (bSecondRun && Tick==Counterattack)
+    {
+        for (Role Kind : Reserves)
+        {
+            auto& U=Units.AddDefaulted_GetRef();
+            U.bEnemy=true;
+            U.Role=Kind;
+            U.At=FVector(65.,0.,0.);
+            U.Yaw=180.;
+            U.Size=U.Heavy() ? 1. : Kind==Role::Drone ? .68 : .78;
+            const int32 Armor=U.Heavy() ? 228 : Kind==Role::Drone ? 82 : 92;
+            // A light pursuit patrol at every mine. Danger already determines
+            // how much of the squad survives the first fight to face it.
+            U.HP=Armor*37/100;
+            if (U.Heavy()) U.MountRole(Job::Assault);
+        }
+    }
+    TArray<int32,TInlineAllocator<FirstReserve+UE_ARRAY_COUNT(Reserves)>> Damage;
+    Damage.SetNumZeroed(Units.Num());
     for (int32 I=0;I<Units.Num();++I)
     {
         auto& U=Units[I];
@@ -258,6 +311,7 @@ void FAquilaLanding::WalkerStep()
         if (U.Cool>0) --U.Cool;
         if (U.Swing && ++U.Swing>36) U.Swing=0;
         Move(U,I,Tick);
+        if (I>=FirstReserve && Tick==Counterattack) U.Run=U.Pace=0.;
     }
     for (auto& F : Forts)
     {
@@ -300,7 +354,7 @@ void FAquilaLanding::WalkerStep()
     {
         auto& U=Units[I];
         if (!U.bVisible) continue;
-        if (U.Heavy() || U.Role==Role::Infantry) Support(U,Units,Tick,Damage);
+        if (U.Heavy() || U.Role==Role::Infantry) Support(U,Units,Tick,Damage.GetData());
         if (!U.HP || (!U.bEnemy && U.At.X<-20.) || Tick<342) continue;
         U.Target=Pick(Units,U);
         if (U.ModeTicks || (U.Flight>0. && U.Flight<.94)) continue;
@@ -355,5 +409,5 @@ void FAquilaLanding::WalkerStep()
     }
     for (auto& U : Units)
         if (!U.HP || (U.Target!=INDEX_NONE && !Units[U.Target].HP)) U.Target=INDEX_NONE;
-    if (Tick==End) bWon=FriendlyAlive()>0 && !EnemyAlive();
+    if (Tick==FinishTick()) bWon=FriendlyAlive()>0 && !EnemyAlive();
 }

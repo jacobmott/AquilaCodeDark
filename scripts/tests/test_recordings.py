@@ -68,6 +68,34 @@ class RecordingTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.mark(Path(path))
 
+    def test_completed_review_does_not_hide_replacements_or_later_losses(self):
+        self.mark(self.clip)
+        record = recordings.inventory(self.root)["files"][0]
+        self.clip.unlink()
+        self.assertEqual(len(recordings.inventory(self.root)["missingOrReplaced"]), 1)
+        path = self.root / recordings.STORE / "retired" / "review.json"
+        recordings.write_json(path, dict(schema=1, purpose="Reviewed", completedUTC=record["registeredUTC"],
+                                         files=[record]))
+        inventory = recordings.inventory(self.root)
+        self.assertEqual(inventory["retiredReviews"], {"paths": 1, "bytes": len(b"first take")})
+        self.assertFalse(inventory["missingOrReplaced"])
+        self.clip.write_bytes(b"replacement")
+        self.assertEqual(len(recordings.inventory(self.root)["missingOrReplaced"]), 1)
+        self.clip.write_bytes(b"first take")
+        self.assertEqual(recordings.inventory(self.root)["retiredReviews"]["paths"], 0)
+        self.mark(self.clip)
+        self.clip.unlink()
+        self.assertEqual(len(recordings.inventory(self.root)["missingOrReplaced"]), 1)
+
+    def test_removal_receipt_cannot_hide_a_missing_master(self):
+        self.mark(self.clip, role="keep")
+        record = recordings.inventory(self.root)["files"][0]
+        path = self.root / recordings.STORE / "retired" / "invalid.json"
+        recordings.write_json(path, dict(schema=1, purpose="Reviewed", completedUTC=record["registeredUTC"],
+                                         files=[record]))
+        self.clip.unlink()
+        self.assertEqual(len(recordings.inventory(self.root)["missingOrReplaced"]), 1)
+
     def test_only_successful_review_encodes_register(self):
         with patch.object(boarding_review_run, "ROOT", self.root), \
                 patch.object(boarding_review_run.subprocess, "run") as run, \

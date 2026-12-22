@@ -84,7 +84,7 @@ void AAquilaAtlas::CoreStand()
     const FQuat Face=(FVector(-1220.,0.,270.)-Center).ToOrientationQuat();
     const FVector Up=Face.GetUpVector(), Forward=Face.GetForwardVector();
     const FVector Base=Center-Up*42.;
-    const FString Hint=TEXT("You are the ship's AI core.\nBuild a scout and a cargo robot.\nLink to the scout. Send cargo orders.");
+    const FString Hint=TEXT("You are the ship's AI core.\nBuild a scout and a cargo robot.\nSupply a fighter at the mill.");
     Nodes.Add({ShipCore,Center,55.,69.,Hint});
     Tools->Segment(Steel,Base,{Base.X,0.,-393.},35.);
     Metal(Dark,Base,{94.,97.,15.},Face);
@@ -127,13 +127,18 @@ void AAquilaAtlas::DrawCore()
         FString::Printf(TEXT("Treasure Room\nSealed crates: %lld"),Sealed);
     for (double Side:{-1.,1.})
     {
-        const FVector Post(-86.,Side*48.,-4.);
+        const FVector Post(-86.,Side*68.,-4.);
         Tools->Segment(Steel,Post,Post-FVector(0.,0.,74.),15.);
         const bool Back=Side<0.;
         Instrument(Back ? CoreBack : CargoHatch,Post,28.,Back ? AquilaDockArt::Return : AquilaDockArt::Vault,
             Back ? TEXT("Back to dispatch  [Esc]") : HoldHint,!Back && Sealed>0 && !Mode->bCargoFault,
             (Eye-Post).ToOrientationQuat());
     }
+    const FVector Mill(-86.,0.,-4.);
+    const auto& Hold=Mode->Cargo;
+    Instrument(Workshop,Mill,29.,AquilaDockArt::Mill,
+        TEXT("Fighter workshop\nMill a magazine. Assign the crew.\nLose robots? Rebuild here at the presses."),
+        Hold.CanMake(FAquilaCargo::MagazineJob) || Hold.LoadState()!=FAquilaCargo::Empty,(Eye-Mill).ToOrientationQuat());
     for (int32 I=0; I<FAquilaCargo::RobotCount; ++I)
     {
         const bool Freight=I==FAquilaCargo::Hauler;
@@ -143,17 +148,29 @@ void AAquilaAtlas::DrawCore()
         const int32 Key=Freight ? FreightPress : ScoutPress;
         const int32 Hue=Freight ? Amber : Ice;
         const bool Built=Mode->Cargo.HasRobot(I);
-        const bool Busy=Assembling[I]>=0.;
-        const double Progress=Busy ? (Time-Assembling[I])/BuildSeconds : Built ? 1. : 0.;
+        const bool Rebuilding=Hold.Order()==I;
+        const bool Busy=Assembling[I]>=0. || Rebuilding;
+        const double Progress=Rebuilding ? Hold.Progress() : Busy ? (Time-Assembling[I])/BuildSeconds : Built ? 1. : 0.;
         const bool OnJob=Mode->Cargo.Job!=INDEX_NONE;
-        const bool Locked=Mode->bCargoFault || (Built && (OnJob || (!Freight && Assembling[1]>=0.)));
+        const bool Locked=Mode->bCargoFault || Hold.CrewBusy() ||
+            (Built && (OnJob || (!Freight && (Assembling[1]>=0. || Hold.Order()==FAquilaCargo::Hauler))));
         const bool Away=Freight && Built && Mode->Cargo.Job==0;
         const double Trip=Away ? 1.-Mode->Cargo.Remaining/Mode->Cargo.Duration : 0.;
         const double Phase=Away ? Trip : Progress;
-        const int32 Edge=Mode->bCargoFault ? Scarlet : Focus==Key ? White : Built && !Locked ? Mint : Hue;
+        const int32 Edge=Mode->bCargoFault ? Scarlet : Focus==Key ? White :
+            (Built && !Locked) || Hold.CanMake(I) ? Mint : Hold.NeedsReplacement(I) && !Busy ? Scarlet : Hue;
         const FVector Center=Base+FVector(0.,0.,61.);
         FString Hint=Freight ? TEXT("Cargo robot") : TEXT("Scout");
         if (Mode->bCargoFault) Hint+=TEXT("\nStorage unavailable. Reopen the core.");
+        else if (Rebuilding) Hint+=TEXT("\nBuilding replacement. Stock paid.");
+        else if (Hold.NeedsReplacement(I))
+        {
+            Hint+=TEXT(" lost.\nReplacement / 5 seconds.")+Hold.Recipe(I);
+            Hint+=Hold.CanMake(I) ? TEXT("\nSelect press to rebuild.") :
+                Hold.Order()!=INDEX_NONE ? TEXT("\nOther press in use.") : TEXT("\nOpen more crates.");
+        }
+        else if (Hold.CrewBusy()) Hint+=Hold.LoadState()==FAquilaCargo::Deployed ?
+            TEXT("\nOn expedition. Return through the gate.") : TEXT("\nAssigned to fighter. Check the mill.");
         else if (Busy) Hint+=TEXT("\nAssembling from your starter kit.");
         else if (!Built) Hint+=Freight ? TEXT("\nBuild from the loaded kit.\nBrings a sealed crate from Vale.") :
             TEXT("\nBuild from the loaded kit.\nSee through its camera and drive.");
@@ -176,7 +193,7 @@ void AAquilaAtlas::DrawCore()
         AquilaRobotPress::Draw([&](int32 Paint,FVector P,FVector Size,FQuat Turn)
         {
             Metal(Paint,Base+Face.RotateVector(P*76.),Size*76.,Face*Turn);
-        },Progress,T,Freight,Steady);
+        },Hold.CrewBusy() ? 0. : Progress,T,Freight,Steady);
         const FVector Outlet(32.,Side*73.,60.);
         const FVector End=Base+FVector(0.,-Side*55.,2.);
         Tools->Segment(Steel,Outlet,End,7.);
@@ -188,7 +205,7 @@ void AAquilaAtlas::DrawCore()
             // The miniature tug carries the case to the loading fork. A short
             // illuminated rail takes it from there to the physical hold control.
             const FVector Grip=Base+Face.RotateVector({64.,0.,63.});
-            const FVector Sill(-96.,48.,28.);
+            const FVector Sill(-96.,68.,28.);
             const FVector ArrivalPoint=Grip+FVector(0.,54.,38.);
             const double Delivery=Steady ? 0. : FMath::SmoothStep(.76,.99,Trip);
             const double Dock=Steady ? 1. : FMath::SmoothStep(.01,.53,Trip);

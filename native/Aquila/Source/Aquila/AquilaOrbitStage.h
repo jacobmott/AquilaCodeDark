@@ -7,6 +7,7 @@
 struct FAquilaAtlasWorld;
 struct FAquilaOrbitBattle;
 struct FAquilaBase;
+enum class EAquilaCutterKit : uint8;
 class UInstancedStaticMeshComponent;
 class UMaterialInstanceDynamic;
 class UStaticMeshComponent;
@@ -31,8 +32,9 @@ namespace AquilaDockArt
 
 namespace AquilaOrbitArt
 {
-    enum EModel { Delta, Glacier, DeltaFighter, GlacierFighter, DeltaPilot, GlacierPilot, TornKeel, TornWing };
-    enum EEffect { Alloy, Dark, Blue, Scarlet, Amber, Mint, Ice, White, Canopy, Shell, Gas, Flash, Steel, Slate, Lamp, Pearl, Inset };
+    enum EModel { Delta, Glacier, DeltaFighter, GlacierFighter, DeltaPilot, GlacierPilot, TornKeel, TornWing, LostAft, LostBow };
+    enum EEffect { Alloy, Dark, Blue, Scarlet, Amber, Mint, Ice, White, Canopy, Shell, Gas, Flash, Steel, Slate, Lamp, Pearl, Violet, Inset,
+        Bark, Sapwood, Pine, Leaf };
 }
 
 // Tactical scale. Ships, salvage and shuttles use the site's local centimetres.
@@ -44,7 +46,7 @@ class AAquilaOrbitStage : public AActor
 public:
     AAquilaOrbitStage();
     void Prop(int32 Kind,FVector At,double Radius,double Yaw,bool Active,FQuat Mount=FQuat::Identity);
-    void Render(const FAquilaOrbitBattle& Battle,const FAquilaAtlasWorld& World,float Seconds);
+    void Render(const FAquilaOrbitBattle& Battle,const FAquilaAtlasWorld& World,float Seconds,int32 LostTier=INDEX_NONE);
     void RenderYard(const FAquilaAtlasWorld& World,const FAquilaBase* Yard,float Seconds);
 
 private:
@@ -79,5 +81,7 @@ private:
     int32 Shape(int32 Kind,FVector Center,FVector Size,FQuat Turn=FQuat::Identity);
     void Segment(int32 Kind,FVector A,FVector B,double Width);
     void DrawHull(int32 Tier,const FVector& At,const FQuat& Turn,double Length,bool Friendly);
+    void DrawCutterKit(EAquilaCutterKit Kit,FVector At,FQuat Turn,bool Active);
+    void PlateHull(int32 Tier,const FVector& At,const FQuat& Turn,double Size,int32 Half);
     void DrawMiner(const FVector& At,const FVector& Facing,const FVector& Dock,float Seconds);
 };

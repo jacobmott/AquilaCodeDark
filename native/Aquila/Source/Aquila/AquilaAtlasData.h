@@ -10,6 +10,8 @@ struct FAquilaAtlasWorld
     FString Name, Resource, Weapon, Hull, Terrain;
     // Salt Reach is the prototype colony on each ocean world.
     bool HasColony() const { return (System+Planet)%6==1; }
+    // A visiting delegation at the mine, not ownership of a galaxy.
+    bool LinkedEnvoy() const { return (Galaxy+(System+Planet)/6)%2==0; }
     int32 OrePerTrip=3;
     float MiningSpeed=380.f;
     FLinearColor Surface=FLinearColor::White;

@@ -1,4 +1,5 @@
 #include "AquilaAtlas.h"
+#include "AquilaGameMode.h"
 #include "AquilaOrbitStage.h"
 
 namespace DockModels=AquilaDockArt;
@@ -39,7 +40,25 @@ void AAquilaAtlas::DrawFitting(const FAquilaBase& Base)
 {
     using namespace AquilaOrbitArt;
     const auto& F=Base.Fit;
+    const auto World=AquilaAtlas::Describe(Region,Star,Planet);
+    if (World.HasColony())
+    {
+        const FString Brief=TEXT("Walker orders  [G]\n")+Draft.Summary()+
+            (F.Gear[0] ? TEXT("\nDeployment affects trust.") : TEXT("\nPack fighter stores to deploy."))+
+            TEXT("\n")+Yard.MineBrief(World);
+        DockProp(Visit+Muster,DockModels::SurveyRobot,{-289.,-350.,556.},71.,Brief,Draft.Custom());
+    }
     const bool Ready=Base.Fleet[F.Tier]>0;
+    if (Ready && !F.Tier)
+    {
+        using Kit=EAquilaCutterKit;
+        const auto Fitted=Base.Kit(Base.Berths[0][0]);
+        const bool Silk=Base.CanFit(Kit::Silk,World.Tech), Ice=Base.CanFit(Kit::Ice,World.Tech);
+        const FString Local=Fitted==Kit::Silk ? TEXT("Silk drive installed") : Fitted==Kit::Ice ? TEXT("Ice shield installed") :
+            Silk && Ice ? TEXT("Silk drive and ice shield") : Silk ? TEXT("Silk drive") : Ice ? TEXT("Ice shield") : TEXT("Trials only");
+        DockProp(OpenTrial,DockModels::Wrench,{-286.,330.,548.},69.,
+            TEXT("Cutter trials  [T]\nFree wreck rescue\n")+Local,true);
+    }
     constexpr int32 Kinds[]={DockModels::Fighter,DockModels::Magazine,DockModels::Shield,DockModels::Wrench,DockModels::Pod};
     const TCHAR* Names[]={TEXT("Fighters"),TEXT("Reloads"),TEXT("Shields"),TEXT("Repairs"),TEXT("Cargo")};
     for (int32 I=0; I<5; ++I)
@@ -74,13 +93,21 @@ void AAquilaAtlas::DrawFitting(const FAquilaBase& Base)
     }
     if (Ready)
     {
+        const int32 Id=Base.Berths[F.Tier][0];
         DockTarget(HullInfo,DockModels::Anchor(F.Tier),DockModels::HullLength(F.Tier)*.18,FString::Printf(TEXT("%s %d  /  %d bays  /  %d crates"),
-            FAquilaRaidFit::Name(F.Tier),Base.Berths[F.Tier][0],Base.Bays(),F.Capacity()));
-        const bool Paid=F.Cost()<=Base.Stock;
-        const auto World=AquilaAtlas::Describe(Region,Star,Planet);
+            FAquilaRaidFit::Name(F.Tier),Id,Base.Bays(),F.Capacity())+
+            (Base.Retrofitted.Contains(Id) ? Base.Kit(Id)==EAquilaCutterKit::Silk ? TEXT("\nSilk drive  /  Faster pursuit") : TEXT("\nIce shield  /  Hold to recharge") :
+                !F.Tier ? TEXT("\nTry refits  [T]") : TEXT("")));
+        const bool Missing=Draft.Custom() && !F.Gear[0];
+        const bool Paid=F.Cost()<=Base.Stock && !Missing;
+        const auto* W=Yard.WreckAt(World);
         DockProp(Paid ? Launch : ChartInfo,DockModels::Gate,{-161.,541.,480.},102.,
             Paid ? FString::Printf(TEXT("Launch  %s  /  %d of %d\nDanger %d  /  %d stay home"),*World.Name,
-                F.Cost(),Base.Stock,World.Danger,Base.Stock-F.Cost()) :
+                F.Cost(),Base.Stock,World.Danger,Base.Stock-F.Cost())+
+                (Mode->Cargo.NextEscort().IsValid() ? TEXT("\nScout and hauler at risk.") : TEXT(""))+
+                (Draft.Custom() ? TEXT("\n")+Draft.Summary() : FString())+
+                (W ? TEXT("\n")+W->Label()+TEXT("\nSend tug in orbit  [R]") : FString()) :
+            Missing ? FString(TEXT("Pack fighter stores or set both walkers to Auto.  [G]")) :
             FString::Printf(TEXT("Need %d  /  Stock %d"),F.Cost(),Base.Stock),Paid);
     }
     else DockProp(Visit+Construction,DockModels::Tower,{0.,0.,412.},123.,TEXT("Build ship"));

@@ -50,7 +50,7 @@ int32 Acquire(const TArray<FAquilaGroundUnit>& Units,const FAquilaGroundUnit& U)
 }
 }
 
-void FAquilaLanding::Begin(int32 Danger,bool bLegacy,bool bPriorMix)
+void FAquilaLanding::Begin(int32 Danger,bool bLegacy,bool bPriorMix,const FAquilaLandingPlan& Plan)
 {
     using namespace AquilaLandingSim;
     Tick=1;
@@ -59,6 +59,7 @@ void FAquilaLanding::Begin(int32 Danger,bool bLegacy,bool bPriorMix)
     Orders.Reset();
     Shells.Reset();
     bWon=false;
+    bSecondRun=false;
     Units.Reset(2*Squad);
     for (int32 I=0;I<Squad;++I)
     {
@@ -75,7 +76,7 @@ void FAquilaLanding::Begin(int32 Danger,bool bLegacy,bool bPriorMix)
         Raider.HP=88+3*FMath::Clamp(Danger,1,5)+8*(I%3);
     }
     if (bMixed) FormUp(Danger);
-    if (bWalkers) DeployWalkers(Danger);
+    if (bWalkers) DeployWalkers(Danger,Plan);
 }
 
 int32 FAquilaLanding::FriendlyAlive() const
@@ -97,7 +98,7 @@ int32 FAquilaLanding::EnemyAlive() const
 FVector FAquilaLanding::Ship() const
 {
     const double Inbound=1.-FMath::SmoothStep(1.,180.,double(Tick));
-    const double Outbound=FMath::SmoothStep(1060.,double(End),double(Tick));
+    const double Outbound=FMath::SmoothStep(1060.,double(End),double(PickupTick()));
     // Approach along +X, then lift clear of the ramp before flying over the road.
     return FVector(-48.-90.*Inbound+105.*Outbound*Outbound,0.,42.*Inbound+60.*Outbound);
 }
@@ -106,20 +107,20 @@ FVector FAquilaLanding::Shipment(int32 Slot) const
 {
     // The skimmers lock into the bay before takeoff. Keep the final
     // offsets relative to the moving ship through the entire climb.
-    const double U=FMath::SmoothStep(892.+Slot*11.,993.+Slot*11.,double(Tick));
+    const double U=FMath::SmoothStep(892.+Slot*11.,993.+Slot*11.,double(PickupTick()));
     return Ship()+FVector(47.-50.*U,-19.+19.*FMath::SmoothStep(0.,.78,U)+(Slot ? 2. : -2.),
         1.35+.78*(1.-U)+3.2*FMath::Sin(U*UE_DOUBLE_PI));
 }
 
 double FAquilaLanding::Ramp() const
 {
-    return FMath::SmoothStep(180.,235.,double(Tick))-FMath::SmoothStep(1010.,1060.,double(Tick));
+    return FMath::SmoothStep(180.,235.,double(Tick))-FMath::SmoothStep(1010.,1060.,double(PickupTick()));
 }
 
 void FAquilaLanding::Step()
 {
     using namespace AquilaLandingSim;
-    if (Tick<=0 || Tick>=End) return;
+    if (Tick<=0 || Tick>=FinishTick()) return;
     ++Tick;
     if (bWalkers) { WalkerStep(); return; }
     if (bMixed) { MixedStep(); return; }

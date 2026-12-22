@@ -1,5 +1,13 @@
 #if WITH_DEV_AUTOMATION_TESTS && PLATFORM_WINDOWS
 #include "AquilaAtlas.h"
+#include "AquilaExchange.h"
+#include "AquilaFerry.h"
+#include "AquilaRefitTrial.h"
+#include "Audio.h"
+#include "AudioDevice.h"
+#include "Components/AudioComponent.h"
+#include "ProceduralMeshComponent.h"
+#include "Misc/FileHelper.h"
 #include "AquilaInspection.h"
 #include "AquilaOrbitStage.h"
 #include "AquilaTreasureRoom.h"
@@ -71,6 +79,15 @@ class FAquilaRaidWalk : public IAutomationLatentCommand
     {
         auto& R=*Pawn.Atlas;
         R.SurveyRay=FVector::ZeroVector;
+        if (R.Call!=A::ECall::Closed)
+        {
+            if (Key!=A::EndCall && Key!=A::ProposeSplit && Key!=A::ProposeDesign &&
+                Key!=A::ProposeRescue && Key!=A::ProposeDepot && Key!=A::ProposeRebuild &&
+                Key!=A::ProposeVisit && Key!=A::SignSplit) return false;
+            R.Choose(Key);
+            R.Draw();
+            return true;
+        }
         for (const auto& N : R.Nodes) if (N.Key==Key)
         {
             const FVector Ray=(N.Center-R.Eye).GetSafeNormal();
@@ -211,6 +228,9 @@ class FAquilaRaidWalk : public IAutomationLatentCommand
     }
 #include "AquilaExtractionTour.inl"
 #include "AquilaLandingTour.inl"
+#include "AquilaContactTour.inl"
+#include "AquilaWreckTour.inl"
+#include "AquilaRefitTour.inl"
 public:
     FAquilaRaidWalk(FAutomationTestBase& T,AAquilaGameMode& G,AAquilaFlightPawn& P,FString Folder)
         : Test(T),Mode(G),Pawn(P),Dir(MoveTemp(Folder)) {}
@@ -218,6 +238,9 @@ public:
     {
         // A visible planet is not enough. Wait for the actual dispatch models and their inlays.
         if (Phase==0 && (!Pawn.OnDispatchDeck() || !Pawn.Lobby->ChartReady())) return false;
+        if (FParse::Param(FCommandLine::Get(),TEXT("AquilaRefitReview"))) return ReviewRefit();
+        if (FParse::Param(FCommandLine::Get(),TEXT("AquilaWreckReview"))) return ReviewWreck();
+        if (FParse::Param(FCommandLine::Get(),TEXT("AquilaContactReview"))) return ReviewContact();
         if (FParse::Param(FCommandLine::Get(),TEXT("AquilaLandingReview"))) return ReviewGround();
         if (FParse::Param(FCommandLine::Get(),TEXT("AquilaExtractionTour"))) return Fly();
         if (Phase==2 && Pawn.Atlas && !Pawn.Atlas->ChartReady()) return false;

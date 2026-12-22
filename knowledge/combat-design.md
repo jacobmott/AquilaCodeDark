@@ -2,6 +2,10 @@
 
 2026-11-15. Combat vision agreed; first projectile encounter implemented. Exact balance and broader systems remain open.
 
+## Extraction priority
+
+Jake put fighting and the [main extraction loop](../Docs/Plans/PVE_EXTRACTION.md#combat-and-extraction-first) first on December 21, 2026. Keep quests occasional. The [carrier simulator](#combat-helm-in-the-windows-simulator) already supports recall. In extraction, [fighters](../native/Aquila/Source/Aquila/AquilaOrbitBattle.cpp) pursue enemies independently of the flagship's hold order. Preserve automatic targeting.
+
 ## Fitting the reviewed carriers
 
 **Next duel** is available after a single carrier wins a moving simulator fight, outstanding shots clear and its returning fighters land. The winner carries its wing and any open slots into the next fight. Keep numbered gaps through repeated wins. A carrier with no fighters fights alone. Each carrier has its own latest pre-service simulator save. Reopening it repeats service without changing the checkpoint. **Replay duel** starts fresh. A draw cannot continue. No campaign changes or recovery from the losing carrier. [Windows checks](../Docs/Testing/native-next-duel.json) · [How to play](../native/Aquila/README.md#next-duel-on-windows).

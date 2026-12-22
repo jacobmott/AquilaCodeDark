@@ -1,0 +1,2172 @@
+{
+  "round": 112,
+  "utc": "2026-12-21T06:50:15.755507+00:00",
+  "engine": "Epic Games Launcher 5.9.0 CL 61469031",
+  "runs": [
+    {
+      "folder": ".runtime/fighter-arena/20261221T061017.495211Z",
+      "test": "Shipyard",
+      "buildTag": "CB",
+      "frames": 0,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T061017.495211Z/game.log",
+        "sha256": "3794b4597c2b54d4140408d8ce1c261f6307fe27f2c772a4d35dff1bcf4f9c0a"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T061017.495211Z/result.json",
+        "sha256": "d7f939933ac8fd7d963751733b8ccfed224ce5fb6f195a4db6909ab0865335c7"
+      },
+      "scores": [
+        {
+          "order": "intercept",
+          "kit": "stock",
+          "dockFrame": 110,
+          "hullDamage": 8,
+          "shield": 0,
+          "saved": 1
+        },
+        {
+          "order": "intercept",
+          "kit": "silk",
+          "dockFrame": 107,
+          "hullDamage": 6,
+          "shield": 0,
+          "saved": 1
+        },
+        {
+          "order": "intercept",
+          "kit": "ice",
+          "dockFrame": 110,
+          "hullDamage": 8,
+          "shield": 0,
+          "saved": 1
+        },
+        {
+          "order": "hold",
+          "kit": "stock",
+          "dockFrame": 118,
+          "hullDamage": 9,
+          "shield": 0,
+          "saved": 1
+        },
+        {
+          "order": "hold",
+          "kit": "silk",
+          "dockFrame": 118,
+          "hullDamage": 9,
+          "shield": 0,
+          "saved": 1
+        },
+        {
+          "order": "hold",
+          "kit": "ice",
+          "dockFrame": 118,
+          "hullDamage": 0,
+          "shield": 21,
+          "saved": 1
+        }
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T061102.052941Z",
+      "test": "Ferry",
+      "buildTag": "CB",
+      "frames": 20,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T061102.052941Z/game.log",
+        "sha256": "7aba825792ce3dd4870d3cf22dfd8f2e598bd23f1961b7f87337284f869c483d"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T061102.052941Z/result.json",
+        "sha256": "28ae1ebe0f311b17ba62f3e4e9f11331285d3486c96651936668f8e8af44413d"
+      },
+      "audio": {
+        "file": ".runtime/fighter-arena/20261221T061102.052941Z/Channel.wav",
+        "sha256": "f2555a5699d2570db4b4df88fa71199b390a5c965558804bc1435ac52b234e1e"
+      },
+      "speechCheck": {
+        "turnLeftRight": [
+          1.198,
+          0.831,
+          1.189,
+          0.824
+        ],
+        "shoreRms": {
+          "pier": [
+            2223,
+            2054
+          ],
+          "waterfront": [
+            1401,
+            1301
+          ],
+          "steps": [
+            901,
+            1068
+          ],
+          "beacon": [
+            1911,
+            2182
+          ],
+          "crossing": [
+            1295,
+            1117
+          ],
+          "berth": [
+            897,
+            785
+          ],
+          "ramp": [
+            1292,
+            1070
+          ],
+          "families": [
+            769,
+            545
+          ],
+          "reunion": [
+            874,
+            1042
+          ],
+          "sailing": [
+            547,
+            756
+          ],
+          "ascent": [
+            1717,
+            1875
+          ]
+        },
+        "beaconAndHornHz": [
+          659.38,
+          989.29,
+          147.06,
+          109.23
+        ]
+      },
+      "delegate": "biological",
+      "stops": {
+        "contact": 0,
+        "terms": 1,
+        "reply": 2,
+        "descent": 3,
+        "pier": 4,
+        "landing": 5,
+        "waterfront": 6,
+        "steps": 7,
+        "harbour": 8,
+        "beacon": 9,
+        "crossing": 10,
+        "berth": 11,
+        "ramp": 12,
+        "families": 13,
+        "reunion": 14,
+        "sailing": 15,
+        "ascent": 16,
+        "orbit": 17,
+        "jump": 18,
+        "home": 19
+      },
+      "crew": "Neri",
+      "supplies": [
+        15,
+        17,
+        18,
+        22,
+        22,
+        22
+      ],
+      "crates": 2,
+      "restored": "sea wall",
+      "ferry": true
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T061137.979096Z",
+      "test": "Ferry",
+      "buildTag": "CB",
+      "frames": 20,
+      "passed": true,
+      "reducedMotion": true,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T061137.979096Z/game.log",
+        "sha256": "c59640ff9ba82df17ee627dd746cf518431bc892a8f5ae2534f3e2852505386c"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T061137.979096Z/result.json",
+        "sha256": "05b93bbdfc085ac181103cbe84eac50a8b9515abf255e5dd587a1cc611b17eb7"
+      },
+      "audio": {
+        "file": ".runtime/fighter-arena/20261221T061137.979096Z/Channel.wav",
+        "sha256": "f389ec66fefda8e6c12341bed82e85372949775efa3c6302bc42f876937b65be"
+      },
+      "speechCheck": {
+        "turnLeftRight": [
+          1.18,
+          0.854,
+          1.196,
+          0.842
+        ],
+        "shoreRms": {
+          "pier": [
+            2223,
+            2054
+          ],
+          "waterfront": [
+            1379,
+            1290
+          ],
+          "steps": [
+            863,
+            1056
+          ],
+          "beacon": [
+            1819,
+            2138
+          ],
+          "crossing": [
+            1287,
+            1109
+          ],
+          "berth": [
+            896,
+            785
+          ],
+          "ramp": [
+            1287,
+            1068
+          ],
+          "families": [
+            769,
+            544
+          ],
+          "reunion": [
+            840,
+            1032
+          ],
+          "sailing": [
+            547,
+            756
+          ],
+          "ascent": [
+            1717,
+            1875
+          ]
+        },
+        "beaconAndHornHz": [
+          659.38,
+          989.29,
+          147.06,
+          109.23
+        ]
+      },
+      "delegate": "cybernetic",
+      "stops": {
+        "contact": 0,
+        "terms": 1,
+        "reply": 2,
+        "descent": 3,
+        "pier": 4,
+        "landing": 5,
+        "waterfront": 6,
+        "steps": 7,
+        "harbour": 8,
+        "beacon": 9,
+        "crossing": 10,
+        "berth": 11,
+        "ramp": 12,
+        "families": 13,
+        "reunion": 14,
+        "sailing": 15,
+        "ascent": 16,
+        "orbit": 17,
+        "jump": 18,
+        "home": 19
+      },
+      "crew": "Kes",
+      "supplies": [
+        15,
+        17,
+        18,
+        22,
+        22,
+        22
+      ],
+      "crates": 2,
+      "restored": "relay",
+      "ferry": true
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T061344.501824Z",
+      "test": "Shipyard",
+      "buildTag": "CC",
+      "frames": 0,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T061344.501824Z/game.log",
+        "sha256": "2f40b3a9e02ce8a774c7e0dddd4c38730d7ceb980e24f9e54186add0ef5fa935"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T061344.501824Z/result.json",
+        "sha256": "9b8f9a6613cd0b5739344e5335cced6c549d448a6d278b4d0215650698f85c3c"
+      },
+      "scores": [
+        {
+          "order": "intercept",
+          "kit": "stock",
+          "dockFrame": 110,
+          "hullDamage": 8,
+          "shield": 0,
+          "saved": 1
+        },
+        {
+          "order": "intercept",
+          "kit": "silk",
+          "dockFrame": 107,
+          "hullDamage": 6,
+          "shield": 0,
+          "saved": 1
+        },
+        {
+          "order": "intercept",
+          "kit": "ice",
+          "dockFrame": 110,
+          "hullDamage": 8,
+          "shield": 0,
+          "saved": 1
+        },
+        {
+          "order": "hold",
+          "kit": "stock",
+          "dockFrame": 118,
+          "hullDamage": 9,
+          "shield": 0,
+          "saved": 1
+        },
+        {
+          "order": "hold",
+          "kit": "silk",
+          "dockFrame": 118,
+          "hullDamage": 9,
+          "shield": 0,
+          "saved": 1
+        },
+        {
+          "order": "hold",
+          "kit": "ice",
+          "dockFrame": 118,
+          "hullDamage": 0,
+          "shield": 21,
+          "saved": 1
+        }
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T061402.010365Z",
+      "test": "Ferry",
+      "buildTag": "CC",
+      "frames": 20,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T061402.010365Z/game.log",
+        "sha256": "6ac6fbf54b9ba17eeb33f5aece5c6553e26ee8ed12c2e862248c1b06567c54bd"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T061402.010365Z/result.json",
+        "sha256": "373ad1d15b33b85a99b7756bf0e2250dadb9bf4ca7a4d062e1c359e342ebcc2c"
+      },
+      "audio": {
+        "file": ".runtime/fighter-arena/20261221T061402.010365Z/Channel.wav",
+        "sha256": "503691ec50a558c75b936b8803de08b6c2b651256c1d0d392cda57cb925ebe2a"
+      },
+      "speechCheck": {
+        "turnLeftRight": [
+          1.198,
+          0.831,
+          1.189,
+          0.824
+        ],
+        "shoreRms": {
+          "pier": [
+            2232,
+            2056
+          ],
+          "waterfront": [
+            1401,
+            1302
+          ],
+          "steps": [
+            894,
+            1067
+          ],
+          "beacon": [
+            1912,
+            2176
+          ],
+          "crossing": [
+            1295,
+            1119
+          ],
+          "berth": [
+            901,
+            805
+          ],
+          "ramp": [
+            1291,
+            1076
+          ],
+          "families": [
+            767,
+            547
+          ],
+          "reunion": [
+            910,
+            1097
+          ],
+          "sailing": [
+            559,
+            774
+          ],
+          "ascent": [
+            1707,
+            1862
+          ]
+        },
+        "beaconAndHornHz": [
+          659.38,
+          989.29,
+          147.06,
+          109.23
+        ]
+      },
+      "delegate": "biological",
+      "stops": {
+        "contact": 0,
+        "terms": 1,
+        "reply": 2,
+        "descent": 3,
+        "pier": 4,
+        "landing": 5,
+        "waterfront": 6,
+        "steps": 7,
+        "harbour": 8,
+        "beacon": 9,
+        "crossing": 10,
+        "berth": 11,
+        "ramp": 12,
+        "families": 13,
+        "reunion": 14,
+        "sailing": 15,
+        "ascent": 16,
+        "orbit": 17,
+        "jump": 18,
+        "home": 19
+      },
+      "crew": "Neri",
+      "supplies": [
+        15,
+        17,
+        18,
+        22,
+        22,
+        22
+      ],
+      "crates": 2,
+      "restored": "sea wall",
+      "ferry": true
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T061427.524147Z",
+      "test": "Ferry",
+      "buildTag": "CC",
+      "frames": 20,
+      "passed": true,
+      "reducedMotion": true,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T061427.524147Z/game.log",
+        "sha256": "59a2620915966bef7550005aa987c2ced53700bbd183437ec62cc4654f62a01e"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T061427.524147Z/result.json",
+        "sha256": "8aa38ade0254401cd48bdd176d2cf4010bcf555bff19288e802d132402d8a83d"
+      },
+      "audio": {
+        "file": ".runtime/fighter-arena/20261221T061427.524147Z/Channel.wav",
+        "sha256": "3d7e838cf60a5338f1f93f76e91168c1757f7d874d10ed392246492aa6d19cf8"
+      },
+      "speechCheck": {
+        "turnLeftRight": [
+          1.18,
+          0.854,
+          1.196,
+          0.842
+        ],
+        "shoreRms": {
+          "pier": [
+            2223,
+            2054
+          ],
+          "waterfront": [
+            1379,
+            1290
+          ],
+          "steps": [
+            863,
+            1056
+          ],
+          "beacon": [
+            1819,
+            2138
+          ],
+          "crossing": [
+            1287,
+            1109
+          ],
+          "berth": [
+            896,
+            785
+          ],
+          "ramp": [
+            1287,
+            1068
+          ],
+          "families": [
+            769,
+            544
+          ],
+          "reunion": [
+            840,
+            1032
+          ],
+          "sailing": [
+            547,
+            756
+          ],
+          "ascent": [
+            1717,
+            1875
+          ]
+        },
+        "beaconAndHornHz": [
+          659.38,
+          989.29,
+          147.06,
+          109.23
+        ]
+      },
+      "delegate": "cybernetic",
+      "stops": {
+        "contact": 0,
+        "terms": 1,
+        "reply": 2,
+        "descent": 3,
+        "pier": 4,
+        "landing": 5,
+        "waterfront": 6,
+        "steps": 7,
+        "harbour": 8,
+        "beacon": 9,
+        "crossing": 10,
+        "berth": 11,
+        "ramp": 12,
+        "families": 13,
+        "reunion": 14,
+        "sailing": 15,
+        "ascent": 16,
+        "orbit": 17,
+        "jump": 18,
+        "home": 19
+      },
+      "crew": "Kes",
+      "supplies": [
+        15,
+        17,
+        18,
+        22,
+        22,
+        22
+      ],
+      "crates": 2,
+      "restored": "relay",
+      "ferry": true
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T061648.174465Z",
+      "test": "Shipyard",
+      "buildTag": "CD",
+      "frames": 0,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T061648.174465Z/game.log",
+        "sha256": "eb51335053e4dfb92f606d2ee14b987d21c96433e58a1cd44986345f807887ca"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T061648.174465Z/result.json",
+        "sha256": "c96793373da50e55f4e24c4782d7cedb97c46452abe53f02b3981d60810b263a"
+      },
+      "scores": [
+        {
+          "order": "intercept",
+          "kit": "stock",
+          "dockFrame": 110,
+          "hullDamage": 8,
+          "shield": 0,
+          "saved": 1,
+          "firstShotFrame": 34,
+          "shuttle": 64
+        },
+        {
+          "order": "intercept",
+          "kit": "silk",
+          "dockFrame": 107,
+          "hullDamage": 6,
+          "shield": 0,
+          "saved": 1,
+          "firstShotFrame": 27,
+          "shuttle": 69
+        },
+        {
+          "order": "intercept",
+          "kit": "ice",
+          "dockFrame": 110,
+          "hullDamage": 8,
+          "shield": 0,
+          "saved": 1,
+          "firstShotFrame": 34,
+          "shuttle": 64
+        },
+        {
+          "order": "hold",
+          "kit": "stock",
+          "dockFrame": 118,
+          "hullDamage": 9,
+          "shield": 0,
+          "saved": 1,
+          "firstShotFrame": 48,
+          "shuttle": 64
+        },
+        {
+          "order": "hold",
+          "kit": "silk",
+          "dockFrame": 118,
+          "hullDamage": 9,
+          "shield": 0,
+          "saved": 1,
+          "firstShotFrame": 48,
+          "shuttle": 64
+        },
+        {
+          "order": "hold",
+          "kit": "ice",
+          "dockFrame": 118,
+          "hullDamage": 0,
+          "shield": 21,
+          "saved": 1,
+          "firstShotFrame": 48,
+          "shuttle": 90
+        }
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T061720.486643Z",
+      "test": "Ferry",
+      "buildTag": "CD",
+      "frames": 20,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T061720.486643Z/game.log",
+        "sha256": "56b2a60a0cb39337388b1e11b9c32cc15accfafa3f705ad1f9d026558c363603"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T061720.486643Z/result.json",
+        "sha256": "ad578776003de06ea8644962d043c5075ee057978e08cbda8eb8b94165c427d9"
+      },
+      "audio": {
+        "file": ".runtime/fighter-arena/20261221T061720.486643Z/Channel.wav",
+        "sha256": "dfe3d7547e98f27f7c72a01fcf015e85e175a84fdb98abf4dcff785f2536aea1"
+      },
+      "speechCheck": {
+        "turnLeftRight": [
+          1.198,
+          0.831,
+          1.189,
+          0.824
+        ],
+        "shoreRms": {
+          "pier": [
+            2232,
+            2057
+          ],
+          "waterfront": [
+            1397,
+            1298
+          ],
+          "steps": [
+            890,
+            1062
+          ],
+          "beacon": [
+            1909,
+            2167
+          ],
+          "crossing": [
+            1299,
+            1124
+          ],
+          "berth": [
+            907,
+            814
+          ],
+          "ramp": [
+            1296,
+            1080
+          ],
+          "families": [
+            767,
+            546
+          ],
+          "reunion": [
+            902,
+            1104
+          ],
+          "sailing": [
+            559,
+            774
+          ],
+          "ascent": [
+            1706,
+            1866
+          ]
+        },
+        "beaconAndHornHz": [
+          659.38,
+          989.29,
+          147.06,
+          109.23
+        ]
+      },
+      "delegate": "biological",
+      "stops": {
+        "contact": 0,
+        "terms": 1,
+        "reply": 2,
+        "descent": 3,
+        "pier": 4,
+        "landing": 5,
+        "waterfront": 6,
+        "steps": 7,
+        "harbour": 8,
+        "beacon": 9,
+        "crossing": 10,
+        "berth": 11,
+        "ramp": 12,
+        "families": 13,
+        "reunion": 14,
+        "sailing": 15,
+        "ascent": 16,
+        "orbit": 17,
+        "jump": 18,
+        "home": 19
+      },
+      "crew": "Neri",
+      "supplies": [
+        15,
+        17,
+        18,
+        22,
+        22,
+        22
+      ],
+      "crates": 2,
+      "restored": "sea wall",
+      "ferry": true
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T061800.809346Z",
+      "test": "Ferry",
+      "buildTag": "CD",
+      "frames": 20,
+      "passed": true,
+      "reducedMotion": true,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T061800.809346Z/game.log",
+        "sha256": "98e59d026b09d68cbf244dfec00e068627393e057b3fbfda67fa83496e3fb933"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T061800.809346Z/result.json",
+        "sha256": "dbc74a865df55f97480cfb817839ff21d90199e429f4d6726d83feef049ec6b4"
+      },
+      "audio": {
+        "file": ".runtime/fighter-arena/20261221T061800.809346Z/Channel.wav",
+        "sha256": "15afac494bbfb3a72532b5f80362e1bcda3dd485b39f8d1397a3d67ef1fad38d"
+      },
+      "speechCheck": {
+        "turnLeftRight": [
+          1.18,
+          0.854,
+          1.196,
+          0.841
+        ],
+        "shoreRms": {
+          "pier": [
+            2231,
+            2049
+          ],
+          "waterfront": [
+            1373,
+            1282
+          ],
+          "steps": [
+            836,
+            1031
+          ],
+          "beacon": [
+            1828,
+            2147
+          ],
+          "crossing": [
+            1277,
+            1106
+          ],
+          "berth": [
+            878,
+            763
+          ],
+          "ramp": [
+            1287,
+            1068
+          ],
+          "families": [
+            766,
+            545
+          ],
+          "reunion": [
+            842,
+            1049
+          ],
+          "sailing": [
+            552,
+            758
+          ],
+          "ascent": [
+            1701,
+            1862
+          ]
+        },
+        "beaconAndHornHz": [
+          659.38,
+          989.29,
+          147.06,
+          109.23
+        ]
+      },
+      "delegate": "cybernetic",
+      "stops": {
+        "contact": 0,
+        "terms": 1,
+        "reply": 2,
+        "descent": 3,
+        "pier": 4,
+        "landing": 5,
+        "waterfront": 6,
+        "steps": 7,
+        "harbour": 8,
+        "beacon": 9,
+        "crossing": 10,
+        "berth": 11,
+        "ramp": 12,
+        "families": 13,
+        "reunion": 14,
+        "sailing": 15,
+        "ascent": 16,
+        "orbit": 17,
+        "jump": 18,
+        "home": 19
+      },
+      "crew": "Kes",
+      "supplies": [
+        15,
+        17,
+        18,
+        22,
+        22,
+        22
+      ],
+      "crates": 2,
+      "restored": "relay",
+      "ferry": true
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T061855.705337Z",
+      "test": "FerryFilm",
+      "buildTag": "CD",
+      "frames": 2964,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T061855.705337Z/game.log",
+        "sha256": "0834e3c2c3bb453ae0428e8faecf201836c0281fab87be42640945be05d86acc"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T061855.705337Z/result.json",
+        "sha256": "bc0c69da56f2af7644b3683568f662639839dc901944bdf66ab4a5f3a71d272c"
+      },
+      "audio": {
+        "file": ".runtime/fighter-arena/20261221T061855.705337Z/Channel.wav",
+        "sha256": "39aa36cdaf346e8b410967491c749254016a6d69f085e7528a64c4df23759f00"
+      },
+      "speechCheck": {
+        "turnLeftRight": [
+          1.198,
+          0.831,
+          1.189,
+          0.824
+        ],
+        "shoreRms": {
+          "pier": [
+            2237,
+            2051
+          ],
+          "waterfront": [
+            1392,
+            1291
+          ],
+          "steps": [
+            872,
+            1040
+          ],
+          "beacon": [
+            1898,
+            2160
+          ],
+          "crossing": [
+            1297,
+            1131
+          ],
+          "berth": [
+            914,
+            848
+          ],
+          "ramp": [
+            1300,
+            1088
+          ],
+          "families": [
+            774,
+            546
+          ],
+          "reunion": [
+            892,
+            1095
+          ],
+          "sailing": [
+            557,
+            770
+          ],
+          "ascent": [
+            1711,
+            1873
+          ]
+        },
+        "beaconAndHornHz": [
+          659.38,
+          989.29,
+          147.06,
+          109.23
+        ]
+      },
+      "delegate": "biological",
+      "stops": {
+        "contact": 0,
+        "terms": 369,
+        "reply": 473,
+        "descent": 851,
+        "pier": 998,
+        "landing": 1121,
+        "waterfront": 1235,
+        "steps": 1439,
+        "harbour": 1571,
+        "beacon": 1631,
+        "crossing": 1781,
+        "berth": 1934,
+        "ramp": 2024,
+        "families": 2171,
+        "reunion": 2339,
+        "sailing": 2561,
+        "ascent": 2676,
+        "orbit": 2748,
+        "jump": 2788,
+        "home": 2908
+      },
+      "crew": "Neri",
+      "supplies": [
+        15,
+        17,
+        18,
+        22,
+        22,
+        22
+      ],
+      "crates": 2,
+      "restored": "sea wall",
+      "ferry": true
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T062734.665425Z",
+      "test": "Waterfront",
+      "buildTag": "CD",
+      "frames": 13,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T062734.665425Z/game.log",
+        "sha256": "b9ca8d7b7b3525ce70fe0634b4056ec57ee6735df056c871f883d2692fe128fc"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T062734.665425Z/result.json",
+        "sha256": "817726c30580f9c5bbc5ebc53a4fadc9cdb74634117fefe27dfd207076dc4f78"
+      },
+      "audio": {
+        "file": ".runtime/fighter-arena/20261221T062734.665425Z/Channel.wav",
+        "sha256": "da8ba9bd85aff4cc5aa07e03809ff7727b4add6d64568339cd398ee70175e336"
+      },
+      "stops": {
+        "contact": 0,
+        "terms": 1,
+        "reply": 2,
+        "descent": 3,
+        "pier": 4,
+        "landing": 5,
+        "waterfront": 6,
+        "steps": 7,
+        "harbour": 8,
+        "ascent": 9,
+        "orbit": 10,
+        "jump": 11,
+        "home": 12
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T062810.116361Z",
+      "test": "Waterfront",
+      "buildTag": "CD",
+      "frames": 13,
+      "passed": true,
+      "reducedMotion": true,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T062810.116361Z/game.log",
+        "sha256": "d36e769f28883d181a427cef797a80ae098761435057c86abf8b5a3e92c5820b"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T062810.116361Z/result.json",
+        "sha256": "8cf08742f747a46380c4a567000a915dfd55b0368165fd94980f95d8f844c1d1"
+      },
+      "audio": {
+        "file": ".runtime/fighter-arena/20261221T062810.116361Z/Channel.wav",
+        "sha256": "8e80fe002824c1c125724b6887b45855dd41b0b08a21ee6031b6f2198465d032"
+      },
+      "stops": {
+        "contact": 0,
+        "terms": 1,
+        "reply": 2,
+        "descent": 3,
+        "pier": 4,
+        "landing": 5,
+        "waterfront": 6,
+        "steps": 7,
+        "harbour": 8,
+        "ascent": 9,
+        "orbit": 10,
+        "jump": 11,
+        "home": 12
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T062840.163020Z",
+      "test": "Rebuild",
+      "buildTag": "CD",
+      "frames": 11,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T062840.163020Z/game.log",
+        "sha256": "eeceeee11e920d72aceb55f87773dc8984f00858b62bf6c26d3b463d1a2c639a"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T062840.163020Z/result.json",
+        "sha256": "8bd00fe59d82cdacaecd0da2064fc0c53ffea3dfac170aa92d4263b6c1222996"
+      },
+      "audio": {
+        "file": ".runtime/fighter-arena/20261221T062840.163020Z/Channel.wav",
+        "sha256": "3041dcf2fd2f6441c9b8abfab9099cdc3bef2d23b39abd485021030230768cc6"
+      },
+      "stops": {
+        "contact": 0,
+        "terms": 1,
+        "reply": 2,
+        "pledge": 3,
+        "rising": 4,
+        "restored": 5,
+        "jump": 6,
+        "home": 7,
+        "receipt": 8,
+        "return": 9,
+        "thanks": 10
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T062920.879397Z",
+      "test": "Rebuild",
+      "buildTag": "CD",
+      "frames": 11,
+      "passed": true,
+      "reducedMotion": true,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T062920.879397Z/game.log",
+        "sha256": "f21c26609d7a4bdd20a1afef7eb93348af209cffb8ce68edfe061e1b6bdcb9c6"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T062920.879397Z/result.json",
+        "sha256": "6c5a0108f9ee457c9949501718620ebdc1bed2f8904870bd4b244a60d08e423a"
+      },
+      "audio": {
+        "file": ".runtime/fighter-arena/20261221T062920.879397Z/Channel.wav",
+        "sha256": "a8c714440036a3b2d52303a5d7d20d162330ae8b79d0c1f24fbae67b4167fa05"
+      },
+      "stops": {
+        "contact": 0,
+        "terms": 1,
+        "reply": 2,
+        "pledge": 3,
+        "rising": 4,
+        "restored": 5,
+        "jump": 6,
+        "home": 7,
+        "receipt": 8,
+        "return": 9,
+        "thanks": 10
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T062952.004236Z",
+      "test": "Depot",
+      "buildTag": "CD",
+      "frames": 11,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T062952.004236Z/game.log",
+        "sha256": "5899f50efc4e3bbd177dc9a048c961196c45b1076c1a66bdd08a3b7041ee06cd"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T062952.004236Z/result.json",
+        "sha256": "8b220e3fd5facc70da471d9cde6602153ce55130cffa47d41e374f6fd7ea71af"
+      },
+      "audio": {
+        "file": ".runtime/fighter-arena/20261221T062952.004236Z/Channel.wav",
+        "sha256": "c3f88bb1c95d4f9d69e062612e1bffbad1bb88fdb15eca331f6a4ffba8b6423c"
+      },
+      "stops": {
+        "contact": 0,
+        "terms": 1,
+        "reply": 2,
+        "signed": 3,
+        "trail": 4,
+        "course": 5,
+        "signal": 6,
+        "depot": 7,
+        "aboard": 8,
+        "home": 9,
+        "receipt": 10
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T063023.302307Z",
+      "test": "Depot",
+      "buildTag": "CD",
+      "frames": 11,
+      "passed": true,
+      "reducedMotion": true,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T063023.302307Z/game.log",
+        "sha256": "4780bea1f8e4ffa7ecd751f097b03212dfa30255856924f5d12b0b7de4f87cf7"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T063023.302307Z/result.json",
+        "sha256": "71caf74c1308d366b7197d53d8b7edfaf2116bcde8e56d319a36c8101e76e430"
+      },
+      "audio": {
+        "file": ".runtime/fighter-arena/20261221T063023.302307Z/Channel.wav",
+        "sha256": "50c1f6520314ee3c179275991fe301764513dbaf0f78ea6d2957a01e80804b7f"
+      },
+      "stops": {
+        "contact": 0,
+        "terms": 1,
+        "reply": 2,
+        "signed": 3,
+        "trail": 4,
+        "course": 5,
+        "signal": 6,
+        "depot": 7,
+        "aboard": 8,
+        "home": 9,
+        "receipt": 10
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T063049.215738Z",
+      "test": "Warning",
+      "buildTag": "CD",
+      "frames": 10,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T063049.215738Z/game.log",
+        "sha256": "1d1b48867bf2582f12dab77f130d9bce337770df76336cd0fdf5e68df546e107"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T063049.215738Z/result.json",
+        "sha256": "537a3d3646af78ed6cca4fee65c72f7c81eb39af23912c89f011393ec41cabe3"
+      },
+      "audio": {
+        "file": ".runtime/fighter-arena/20261221T063049.215738Z/Channel.wav",
+        "sha256": "985e8d21d81b8b2c1065b57a9c7760a6225dbbdc8723018f4cb2b2c60d677169"
+      },
+      "stops": {
+        "contact": 0,
+        "reply": 1,
+        "mines": 2,
+        "course": 3,
+        "clear": 4,
+        "blast": 5,
+        "hail": 6,
+        "jump": 7,
+        "home": 8,
+        "receipt": 9
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T063115.154481Z",
+      "test": "Warning",
+      "buildTag": "CD",
+      "frames": 10,
+      "passed": true,
+      "reducedMotion": true,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T063115.154481Z/game.log",
+        "sha256": "5c9c662c820b24529dea182704867befa8520cb3c9fa2309aae745ee412c75f7"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T063115.154481Z/result.json",
+        "sha256": "6315de1e217a206ad022d45e10995e3d8728cd4c49030110697dfd0dfb7ab4ca"
+      },
+      "audio": {
+        "file": ".runtime/fighter-arena/20261221T063115.154481Z/Channel.wav",
+        "sha256": "14cb235e91f67d80186ea6bc629552b1246e1984ed414dbed24e9c9b4af488d8"
+      },
+      "stops": {
+        "contact": 0,
+        "reply": 1,
+        "mines": 2,
+        "course": 3,
+        "clear": 4,
+        "blast": 5,
+        "hail": 6,
+        "jump": 7,
+        "home": 8,
+        "receipt": 9
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T063139.318330Z",
+      "test": "Rescue",
+      "buildTag": "CD",
+      "frames": 12,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T063139.318330Z/game.log",
+        "sha256": "03239ad960af0ef136aa757749db6ab3704032fdb85becf766e10e690a3eca0c"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T063139.318330Z/result.json",
+        "sha256": "2cc47b83134ee48482da6890f6a97b717470b2eb41b09d82c8972535de0de5f6"
+      },
+      "audio": {
+        "file": ".runtime/fighter-arena/20261221T063139.318330Z/Channel.wav",
+        "sha256": "5c66cc132f0b78a6180777046292bf47e09e5e1d4470f0a2b65b8e12fb40feac"
+      },
+      "stops": {
+        "contact": 0,
+        "terms": 1,
+        "reply": 2,
+        "accepted": 3,
+        "bridge": 4,
+        "course": 5,
+        "tether": 6,
+        "aboard": 7,
+        "thanks": 8,
+        "jump": 9,
+        "home": 10,
+        "receipt": 11
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T063211.263275Z",
+      "test": "Rescue",
+      "buildTag": "CD",
+      "frames": 12,
+      "passed": true,
+      "reducedMotion": true,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T063211.263275Z/game.log",
+        "sha256": "8f07620fd9c05ff2b5df534146e1ea357ed38b54f084d6345b11d17b10847ca7"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T063211.263275Z/result.json",
+        "sha256": "cf58633811da193551730245360d9f2459d1bc203ed6b100d279a7dfafa6d72e"
+      },
+      "audio": {
+        "file": ".runtime/fighter-arena/20261221T063211.263275Z/Channel.wav",
+        "sha256": "5c429b0fc3986909f4c32bb674692d960fa471c1e5fcce95165921b69cf0fff8"
+      },
+      "stops": {
+        "contact": 0,
+        "terms": 1,
+        "reply": 2,
+        "accepted": 3,
+        "bridge": 4,
+        "course": 5,
+        "tether": 6,
+        "aboard": 7,
+        "thanks": 8,
+        "jump": 9,
+        "home": 10,
+        "receipt": 11
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T063239.187796Z",
+      "test": "Design",
+      "buildTag": "CD",
+      "frames": 12,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T063239.187796Z/game.log",
+        "sha256": "14f885e449e19dd964e845109307d0365bc502a625e81d1cb87589b951baee93"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T063239.187796Z/result.json",
+        "sha256": "73f762165e1ff575c3d51f1176a0364e25992d2d1d392ac318ea4ea5c7897166"
+      },
+      "audio": {
+        "file": ".runtime/fighter-arena/20261221T063239.187796Z/Channel.wav",
+        "sha256": "000b17656f3ebd8762d642cd564054c438a25ffbaa122058869eb065f1a254d0"
+      },
+      "delegate": "biological",
+      "galaxy": 1433,
+      "system": 264,
+      "planet": 1,
+      "stops": {
+        "yard": 0,
+        "bridge": 1,
+        "contact": 2,
+        "terms": 3,
+        "reply": 4,
+        "signed": 5,
+        "receipt": 6,
+        "jump": 7,
+        "home": 8,
+        "quote": 9,
+        "installed": 10,
+        "flight": 11
+      },
+      "activeFrames": [
+        69,
+        161,
+        58,
+        197,
+        44,
+        161
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T063310.416330Z",
+      "test": "Design",
+      "buildTag": "CD",
+      "frames": 12,
+      "passed": true,
+      "reducedMotion": true,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T063310.416330Z/game.log",
+        "sha256": "19a271f0c777b830d2b9e427c1bb0ffbe3627e719d6093f294aec24467f0b5fb"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T063310.416330Z/result.json",
+        "sha256": "327ed6b4020c3df6a085323bf6152b0719a0d673225145194d535acf8e6fa850"
+      },
+      "audio": {
+        "file": ".runtime/fighter-arena/20261221T063310.416330Z/Channel.wav",
+        "sha256": "680d8ddd3d1ee5e360477a9d2697e5224c1423f89577ac93a21d2fe44ef94add"
+      },
+      "delegate": "cybernetic",
+      "galaxy": 1432,
+      "system": 24,
+      "planet": 1,
+      "stops": {
+        "yard": 0,
+        "bridge": 1,
+        "contact": 2,
+        "terms": 3,
+        "reply": 4,
+        "signed": 5,
+        "receipt": 6,
+        "jump": 7,
+        "home": 8,
+        "quote": 9,
+        "installed": 10,
+        "flight": 11
+      },
+      "activeFrames": [
+        55,
+        119,
+        48,
+        121,
+        44,
+        109
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T063334.560053Z",
+      "test": "Visits",
+      "buildTag": "CD",
+      "frames": 14,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T063334.560053Z/game.log",
+        "sha256": "fa03e9c5a337b6cb1d100a60ed8b75b3c9644fb4f3e0c1a3dcb7633823ddf60e"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T063334.560053Z/result.json",
+        "sha256": "6929abd5f36421d3f5957ade1b6fbb2fb80fd6526cb34a70f02e381ddd3c2523"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T063359.713198Z",
+      "test": "Visits",
+      "buildTag": "CD",
+      "frames": 14,
+      "passed": true,
+      "reducedMotion": true,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T063359.713198Z/game.log",
+        "sha256": "152995e9b4c332c3d14a97c7da55d17b1c7b24a95509e3f46befa8ff6517e073"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T063359.713198Z/result.json",
+        "sha256": "ac14dd8d362a1c1f0a24dfe0f8f4e6422808ea3601069da6ddd91beb617a2fa7"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T063421.432753Z",
+      "test": "Refit",
+      "buildTag": "CD",
+      "frames": 17,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T063421.432753Z/game.log",
+        "sha256": "cc06f393fbde374210edce26d598a89192d7213e096201b80ebc11fe46393155"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T063421.432753Z/result.json",
+        "sha256": "84dea03bf12bbd8c0d0d7cd5368df0e09ceee636ce3be65456655c166ac46fa2"
+      },
+      "stops": {
+        "yard": 0,
+        "stock": 1,
+        "jump": 2,
+        "standard": 3,
+        "silk": 4,
+        "drive": 5,
+        "speed": 6,
+        "hold": 7,
+        "fire": 8,
+        "baseline": 9,
+        "ice": 10,
+        "cover": 11,
+        "cooling": 12,
+        "quote": 13,
+        "paid": 14,
+        "hull": 15,
+        "live": 16
+      },
+      "kit": "Silk"
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T063441.214578Z",
+      "test": "Refit",
+      "buildTag": "CD",
+      "frames": 17,
+      "passed": true,
+      "reducedMotion": true,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T063441.214578Z/game.log",
+        "sha256": "73335fd0e51cf2cf4ebdefee3e04944c6735adb57806ee8f9618a062a161148f"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T063441.214578Z/result.json",
+        "sha256": "412cfe57cded6a1bda358e6891cf12807fccc4a4c180f6451a84f139173b96dc"
+      },
+      "stops": {
+        "yard": 0,
+        "stock": 1,
+        "jump": 2,
+        "standard": 3,
+        "silk": 4,
+        "drive": 5,
+        "speed": 6,
+        "hold": 7,
+        "fire": 8,
+        "baseline": 9,
+        "ice": 10,
+        "cover": 11,
+        "cooling": 12,
+        "quote": 13,
+        "paid": 14,
+        "hull": 15,
+        "live": 16
+      },
+      "kit": "Ice"
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T063459.974106Z",
+      "test": "OrbitBattle",
+      "buildTag": "CD",
+      "frames": 0,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T063459.974106Z/game.log",
+        "sha256": "8b25e74cc21ea4aa554d9851ff4e7a458d9565625fcbd7b70fd48fd153d345b2"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T063459.974106Z/result.json",
+        "sha256": "60b487ac0e7d3af1293b69cb1f68d458de510ef1948ab89b8d6526cd9f75c612"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T063507.644362Z",
+      "test": "OrbitWaves",
+      "buildTag": "CD",
+      "frames": 0,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T063507.644362Z/game.log",
+        "sha256": "9ac186ab766e337945deec91206f23d5a8eafda7616ad4f1287b51a81a8cfa57"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T063507.644362Z/result.json",
+        "sha256": "f145617e4500e4933532791fbcb5a2ba1c827d76e8efe5415a266748dc5e3a66"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T063515.270618Z",
+      "test": "Wreck",
+      "buildTag": "CD",
+      "frames": 14,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T063515.270618Z/game.log",
+        "sha256": "c9aa17bfa8fb452082b03708668294ed1c67822ce1bf54f9b6cda06044c1c1ee"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T063515.270618Z/result.json",
+        "sha256": "e49a17558a2965964613624eb77422541ac111482755eb390e5ecf68b9c6f3f8"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T063529.762991Z",
+      "test": "Wreck",
+      "buildTag": "CD",
+      "frames": 14,
+      "passed": true,
+      "reducedMotion": true,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T063529.762991Z/game.log",
+        "sha256": "575723f63c36ee86d6d0586df6a85be26b0ec56d254bf5e9ed491d966638175a"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T063529.762991Z/result.json",
+        "sha256": "d9fec9cec62c840fbe63325a33bd4d74449714a6ddea0f22eaf2c9277f3b26c8"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T063543.858928Z",
+      "test": "StarAtlas",
+      "buildTag": "CD",
+      "frames": 9,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T063543.858928Z/game.log",
+        "sha256": "42f1df5cb392d88db423cae50c2d3db2a5dc43aac0f87e24c9e99f9a1c710af2"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T063543.858928Z/result.json",
+        "sha256": "6de79a102ea0093b57bb60d48fecf6a43eafbec4ecec2d5268c67580153efffa"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T063556.863500Z",
+      "test": "Extraction",
+      "buildTag": "CD",
+      "frames": 20,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T063556.863500Z/game.log",
+        "sha256": "3d2017dd8aaa09cb47d7f9d1dc36477b43b65b9d1a54fa9c95387d585b63a6b6"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T063556.863500Z/result.json",
+        "sha256": "3e182ca436da138258f27b3155484ce89b31dcd9eaeecfef2f3807ac7450e38b"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T063609.204329Z",
+      "test": "Landing",
+      "buildTag": "CD",
+      "frames": 19,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T063609.204329Z/game.log",
+        "sha256": "dd4c23d8484e9d7702fc4b6e151b0a1c3882def2dd5a29a3592e703e69187c8e"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T063609.204329Z/result.json",
+        "sha256": "8acb6f1e88473ffb7f8054cdce1b138ab31a39c0c1eafb103e96a421669e410b"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T063625.646001Z",
+      "test": "Workshop",
+      "buildTag": "CD",
+      "frames": 17,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T063625.646001Z/game.log",
+        "sha256": "114a300f8a3adc79ba46b6edd7a15ae220603544786ed0ac058298d2e5a8c054"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T063625.646001Z/result.json",
+        "sha256": "17af6db2098d2b692ecd56b76c5d5cb4f63a75a33b5620830cf43b6b19d3629e"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T063638.646717Z",
+      "test": "Contact",
+      "buildTag": "CD",
+      "frames": 9,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T063638.646717Z/game.log",
+        "sha256": "220103fad11c07a14b2c4b57ab2f65d1876af488f6afd805992634884e10d135"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T063638.646717Z/result.json",
+        "sha256": "2028de2f2916c177998c14aea70b9ca3b368d4cd72da514c24d082facfd17a6a"
+      },
+      "audio": {
+        "file": ".runtime/fighter-arena/20261221T063638.646717Z/Channel.wav",
+        "sha256": "76d8a0daa5dc5b2d079bc9f31e820189bfc196b588b1eb91ae050b6ff825c4e6"
+      },
+      "delegate": "biological",
+      "galaxy": 1433,
+      "system": 264,
+      "planet": 1,
+      "stops": {
+        "yard": 0,
+        "bridge": 1,
+        "contact": 2,
+        "terms": 3,
+        "reply": 4,
+        "signed": 5,
+        "receipt": 6,
+        "jump": 7,
+        "home": 8
+      },
+      "activeFrames": [
+        68,
+        149,
+        37,
+        142,
+        49,
+        78
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T063658.102486Z",
+      "test": "Contact",
+      "buildTag": "CD",
+      "frames": 9,
+      "passed": true,
+      "reducedMotion": true,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T063658.102486Z/game.log",
+        "sha256": "55587883086e4ac69aa169ba4260229563b33ef22832f6e450fd1e7406a82dcb"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T063658.102486Z/result.json",
+        "sha256": "a1fdb9dcf951767cac1bca8a8ab5dca9622eee960df904dc5f709ab530507034"
+      },
+      "audio": {
+        "file": ".runtime/fighter-arena/20261221T063658.102486Z/Channel.wav",
+        "sha256": "7915d6fb1cbd193858aaa95a3101a38a8b6705502109dda666f8733d16e60ebe"
+      },
+      "delegate": "cybernetic",
+      "galaxy": 1432,
+      "system": 24,
+      "planet": 1,
+      "stops": {
+        "yard": 0,
+        "bridge": 1,
+        "contact": 2,
+        "terms": 3,
+        "reply": 4,
+        "signed": 5,
+        "receipt": 6,
+        "jump": 7,
+        "home": 8
+      },
+      "activeFrames": [
+        68,
+        117,
+        37,
+        116,
+        49,
+        66
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261221T063715.816017Z",
+      "test": "FullTrip",
+      "buildTag": "CD",
+      "frames": 3993,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261221T063715.816017Z/game.log",
+        "sha256": "4f1eb5c45c2fcf7c256723e1817b1be01fe1f241087d85dba4564262005cd6b8"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261221T063715.816017Z/result.json",
+        "sha256": "9d576cfb5b2ce59b8745b07575096e42b1dbda650a62c2c2625cf792f56e3515"
+      }
+    }
+  ],
+  "buildTag": "CD",
+  "finalRuns": 31,
+  "source": {
+    "manifest": {
+      "file": ".runtime/arena67/srcCD.json",
+      "sha256": "8356785c26496357d2a33b69f45151b2158077558fe84f1b2e5a53605956caed"
+    },
+    "changes": [
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlas.h",
+        "sha256": "22577422c1d1ce7e33a7b7414e3ee1b07ab5167ac67efbb7ff9705b738ec739e"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasContact.cpp",
+        "sha256": "0a6810fb3e5567ff39d95a968486868b71def4c08d2319f65bcb647f8dbfac15"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasDocks.cpp",
+        "sha256": "f00b636956624f616527213f776d0f55f78728fa130a56de3197fbdc92984be8"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaExtractionTests.cpp",
+        "sha256": "c7c772105c5517dd79e1ab6e9483f765436ece6c62bc1390343de1813d329fe6"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaFerry.h",
+        "sha256": "58b1d148268594320f991730f817a3790720447d794dc1e79d7f8cd7ad1181ce"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaFerryFamily.h",
+        "sha256": "f2726fc220ce8d9fec8a326d15cd0a70ebb528cc892b04f2a32e76b1a6770a5d"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaFerryScene.cpp",
+        "sha256": "ade702fb6818b275bba69b617dcd38b213192a080f9a0d337104f677a43d2e47"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaFerryTour.inl",
+        "sha256": "327998906905ee6900715c3bbd194f8b9f374d09fde46f0a767a159ec1e528f2"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaFerryVisit.cpp",
+        "sha256": "1c4a92e769e78d76c0c5064522e9b9c1b52666fb20690b523dd6c9804581ce8a"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLandingViews.cpp",
+        "sha256": "1779c5bcaa6b357bc597be35b61382626b6e009a4d3f0e2bc40857856b6e1cf7"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaRebuildTests.inl",
+        "sha256": "f1598ff9b6f27f9994dd5983994e65a02b56e242935d6d6228600bd77624a0c4"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaShipyard.cpp",
+        "sha256": "16295fad64b2218ccdade79ae3bd3d22c3e46a7127ebbd4ea2ef122cd5d99313"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaShipyard.h",
+        "sha256": "0aa289183a13feb96b67dd684a153906f087461d838b43c99b5599274d84671f"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaShipyardStorage.cpp",
+        "sha256": "c86bce40e5621540d799b584df4557fdaa1a60e5370001ad9f5faffcaff57ff2"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaShorePier.cpp",
+        "sha256": "0ec9fb30ead2546d40a6fd0e7e5b0b32bc899c4e8d0af3e4b4a1fb7881b2feee"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaShoreVisit.cpp",
+        "sha256": "a1ddbc69ed4e8f41829b7804be77c22ff1c2a33dca914d8734f521d1273e835b"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaWaterfrontTour.inl",
+        "sha256": "d7488327e7fc14c874f225928e955a1500fd18fed8e4f82b0733022a09fb83b5"
+      }
+    ],
+    "tools": [
+      {
+        "file": "scripts/ship-art-review/fighter_arena.py",
+        "sha256": "c8bbcd6d0c3175ec82fe85dd0880ffd949a6e1268fb592461e044af1e75b4bad"
+      },
+      {
+        "file": "scripts/ship-art-review/refit_film.py",
+        "sha256": "a1ff5eb081e616e7cc0ac459375c8bdc74d58c2c71c3dad949402d5f5a451744"
+      },
+      {
+        "file": "scripts/ship-art-review/contact_film.py",
+        "sha256": "e4d8031ed222c9605d4e540bfc1baa0ca950d14ea1cfbb3df1ad06a2b7c01ec7"
+      },
+      {
+        "file": "scripts/ship-art-review/extraction_film.py",
+        "sha256": "0675c7a1c9ae6ae7c9e943cc53c1dbc56a79eff0492ce2c428dee4ca1ceb4fdd"
+      }
+    ],
+    "previous": {
+      "file": "Docs/Testing/native-waterfront.json",
+      "sha256": "35f728d8cf888b0b362260c16441de559e6550b6c51dff8447ae649430353f4b"
+    }
+  },
+  "binary": {
+    "file": ".runtime/arena67/buildCD/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "f5b2416a5fb250aaa9c4756b6186c600ff67a864548c691917a904b6902bc7e0"
+  },
+  "package": {
+    "file": ".runtime/arena67/buildCD/Windows/Aquila.exe",
+    "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+  },
+  "buildLogs": [
+    {
+      "file": ".runtime/arena67/packageCB.log",
+      "sha256": "c03c3a057ca0ebab2f0ea705b72649944e24292638c0dcd3bbc32a983e162398"
+    },
+    {
+      "file": ".runtime/arena67/packageCC.log",
+      "sha256": "4376f67184d5e881df5d1fc32712583b6ca099585f3d8619ea06b198ed4423cf"
+    },
+    {
+      "file": ".runtime/arena67/packageCD.log",
+      "sha256": "e7fe40a6d072b7c8ad256bc8bb6b38bcfcc6da8e0674e9477bf98318ab47e201"
+    }
+  ],
+  "ferry": {
+    "file": ".runtime/fighter-arena/20261221T061855.705337Z/Aquila-Contact.mp4",
+    "sha256": "bcbc35e1f0f7b60e27c3cba494d5126c8c148d5591b491d421caed81362e1882",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "98.800000",
+      "nb_read_frames": "2964",
+      "bytes": 96270888,
+      "stops": {
+        "contact": 0,
+        "terms": 369,
+        "reply": 473,
+        "descent": 851,
+        "pier": 998,
+        "landing": 1121,
+        "waterfront": 1235,
+        "steps": 1439,
+        "harbour": 1571,
+        "beacon": 1631,
+        "crossing": 1781,
+        "berth": 1934,
+        "ramp": 2024,
+        "families": 2171,
+        "reunion": 2339,
+        "sailing": 2561,
+        "ascent": 2676,
+        "orbit": 2748,
+        "jump": 2788,
+        "home": 2908
+      }
+    },
+    "mp4Chapters": 20,
+    "poster": {
+      "file": ".runtime/fighter-arena/20261221T061855.705337Z/frames/Call1823.png",
+      "sha256": "c0013d08e87b63c480faa2172f71425acdda7228423ed4592a7c9a7481bb5e5f"
+    },
+    "speechReview": {
+      "endBeforeDescent": 28.366666666666667,
+      "note": "Only the orbital dialogue is speech. The local recognizer confuses Neri and ore with homophones and produced false words over ambient sounds after descent. No automatic captions shipped."
+    },
+    "sourceStart": 0,
+    "sourceEnd": 2964,
+    "mixed": {
+      "file": ".runtime/fighter-arena/20261221T061855.705337Z/Channel.wav",
+      "sha256": "39aa36cdaf346e8b410967491c749254016a6d69f085e7528a64c4df23759f00"
+    },
+    "audio": {
+      "codec": "AAC",
+      "sampleRate": 48000,
+      "channels": 2,
+      "duration": 98.8,
+      "correlation": 0.999109,
+      "localSpeechCheck": {
+        "file": ".runtime/r112/20261221T061855.705337ZAquila-Contact.json",
+        "sha256": "df39d9c5940a7de25b249206ca1cbd6d79972aff6b19dedf2565c54279526e52"
+      }
+    }
+  },
+  "relay": {
+    "file": ".runtime/fighter-arena/20261221T061800.809346Z/frames/Call0014.png",
+    "sha256": "6f6357f8138f0ab5d8508b0ca48d2aceba06ac1b0e6a8d9824fb7099f1343fd9"
+  },
+  "results": [
+    {
+      "order": "intercept",
+      "kit": "stock",
+      "dockFrame": 110,
+      "hullDamage": 8,
+      "shield": 0,
+      "saved": 1,
+      "firstShotFrame": 34,
+      "shuttle": 64
+    },
+    {
+      "order": "intercept",
+      "kit": "silk",
+      "dockFrame": 107,
+      "hullDamage": 6,
+      "shield": 0,
+      "saved": 1,
+      "firstShotFrame": 27,
+      "shuttle": 69
+    },
+    {
+      "order": "intercept",
+      "kit": "ice",
+      "dockFrame": 110,
+      "hullDamage": 8,
+      "shield": 0,
+      "saved": 1,
+      "firstShotFrame": 34,
+      "shuttle": 64
+    },
+    {
+      "order": "hold",
+      "kit": "stock",
+      "dockFrame": 118,
+      "hullDamage": 9,
+      "shield": 0,
+      "saved": 1,
+      "firstShotFrame": 48,
+      "shuttle": 64
+    },
+    {
+      "order": "hold",
+      "kit": "silk",
+      "dockFrame": 118,
+      "hullDamage": 9,
+      "shield": 0,
+      "saved": 1,
+      "firstShotFrame": 48,
+      "shuttle": 64
+    },
+    {
+      "order": "hold",
+      "kit": "ice",
+      "dockFrame": 118,
+      "hullDamage": 0,
+      "shield": 21,
+      "saved": 1,
+      "firstShotFrame": 48,
+      "shuttle": 90
+    }
+  ],
+  "clip": {
+    "file": ".runtime/fighter-arena/20261221T063715.816017Z/Aquila-Extraction.mp4",
+    "sha256": "a008d8733ecab8900a509082bced400e5dc003897742d8fd9e284074ba6bf39d",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "121.100000",
+      "nb_read_frames": "3633",
+      "bytes": 140100236,
+      "stops": {
+        "menu": 0,
+        "universe": 44,
+        "filters": 84,
+        "galaxy": 277,
+        "planet": 414,
+        "base": 549,
+        "loadout": 669,
+        "fitting": 873,
+        "combat": 1011,
+        "salvage": 1455,
+        "fast": 1539,
+        "repairs": 1563,
+        "haul": 1750,
+        "extract": 1757,
+        "return": 1918,
+        "flyport": 1919,
+        "pier": 2016,
+        "relay": 2196,
+        "modules": 2407,
+        "recycler": 2547,
+        "ready": 2614,
+        "collect": 2669,
+        "corvette": 2933,
+        "gantry": 3061,
+        "dockend": 3338,
+        "treasure": 3374,
+        "reveal": 3471
+      }
+    },
+    "mp4Chapters": 21,
+    "poster": {
+      "file": ".runtime/fighter-arena/20261221T063715.816017Z/frames/Loop1015.png",
+      "sha256": "5c435bd8b267506432aae3bd10264878e4059031765169e1a1c3ac0d78cd3c3f"
+    }
+  },
+  "demo": {
+    "file": ".runtime/fighter-arena/20261221T063715.816017Z/Aquila-Station.mp4",
+    "sha256": "22519ebdafc3bb3252064f62a8a0e2a0812f76c3160bb996485a7de36a290a27",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "47.300000",
+      "nb_read_frames": "1419",
+      "bytes": 62138347,
+      "stops": {
+        "flyport": 0,
+        "pier": 97,
+        "relay": 277,
+        "modules": 488,
+        "recycler": 628,
+        "ready": 695,
+        "collect": 750,
+        "corvette": 1014,
+        "gantry": 1142
+      }
+    },
+    "mp4Chapters": 9,
+    "poster": {
+      "file": ".runtime/fighter-arena/20261221T063715.816017Z/frames/Loop2020.png",
+      "sha256": "d4f63ec8cd4278bd1c5db2b778c28003110ba983cb3a9fe794aa91257232e0d3"
+    }
+  },
+  "flight": {
+    "file": ".runtime/fighter-arena/20261221T063715.816017Z/Aquila-Flight.mp4",
+    "sha256": "c4d686087fd0c42296192674e66bc2af28596411397c18c75a54bc73775e46ce",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "12.000000",
+      "nb_read_frames": "360",
+      "bytes": 16148813,
+      "stops": {
+        "galaxies": 0,
+        "stars": 180
+      }
+    },
+    "mp4Chapters": 2,
+    "poster": {
+      "file": ".runtime/fighter-arena/20261221T063715.816017Z/frames/Flight0184.png",
+      "sha256": "fae4581a6cca7ab6930e4368b69bb078022c7f721bc6ba25bd7f7cc375ac0bed"
+    }
+  },
+  "events": [
+    "Extraction filter | galaxy Xanen | 1433 | speed 70 blast 50 | score 94",
+    "Extraction launch | Xanen | Alneth 000108 | planet Iovos 2 | Xanen silk | 7 supplies out",
+    "Extraction clear | frames 443 | hull 100.0 shield 89.3 wing 0.0 | cargo 3 field 2",
+    "Extraction hold | 7 | ore 3 | time left 47.0",
+    "Extraction home | 8 crates 6 ore | 25 supplies | 5 green",
+    "Extraction award | GRAY | IRON | 9",
+    "Extraction award | GREEN | WATER | 13",
+    "Extraction filmed | 3633 frames | 8 crates | 6 ore | grade 1 | stock 22 | sealed 7"
+  ],
+  "cargo": {
+    "delivered": 8,
+    "ore": 6,
+    "opened": 1,
+    "grade": 1,
+    "sealed": 7,
+    "reloadedUnits": 22,
+    "awards": [
+      {
+        "grade": "GRAY",
+        "item": "IRON",
+        "amount": 9
+      },
+      {
+        "grade": "GREEN",
+        "item": "WATER",
+        "amount": 13
+      }
+    ]
+  },
+  "corrections": [
+    "The first build passed the shipyard and both crossing tests. A foreground adult obscured the reunion. Moved the camera between the relatives, widened the ramp view and adjusted arm poses and passenger spacing.",
+    "The second build showed all four arrivals but cropped the top of the adults in the close view. Widened the reunion and brought the outer buoys farther into the channel."
+  ],
+  "validation": "Both ferry routes. Check the beacon at touchdown, save before the crossing, stale writer, duplicate signal, safe ramp, four arrivals, later timetable, orbit return, cargo and stock. Separate shore visits without signalling, both repair sources and earlier saves.",
+  "finalAttempts": 31,
+  "launchNotes": [],
+  "protection": "Both journals and both original wins unchanged. Guarded Windows sessions with isolated profiles.",
+  "limits": "Automatic game orders. First four trips with shortened waits through restoration. Capture covers the fifth flight from orbital call through the crossing and return home. Offline Unreal stereo. No physical speaker, manual controls, sustained play or Android tests. Separate stock trip with shortened waits and no sound."
+}

@@ -24,6 +24,7 @@ void AAquilaFlightPawn::DispatchDeck(float Seconds)
         if (Lobby && !Lobby->IsHidden())
         {
             Lobby->bCoreOpen=false;
+            Lobby->bWorkshop=false;
             Lobby->ResetInspection();
             Lobby->SurveyRay=FVector::ZeroVector;
             Lobby->SetActorHiddenInGame(true);
@@ -43,6 +44,7 @@ void AAquilaFlightPawn::DispatchDeck(float Seconds)
     Lobby->Time+=Seconds;
     Lobby->UpdatePresses();
     if (bHistoryOpen) DrawHistoryDeck();
+    else if (Lobby->bWorkshop) Lobby->DrawWorkshop();
     else if (Lobby->bCoreOpen) Lobby->DrawCore();
     else Lobby->DrawDispatch();
     Lobby->PrepareChart();
@@ -83,16 +85,33 @@ void AAquilaFlightPawn::Dispatch(int32 Key)
     if (Lobby->bCoreOpen)
     {
         AAquilaGameMode* Mode=Game();
+        auto& Hold=Mode->Cargo;
+        if (Lobby->bWorkshop)
+        {
+            if (Key==A::CoreBack) Lobby->bWorkshop=false;
+            else if (!Mode->bCargoFault && Key==A::CutMagazine && Hold.CanMake(FAquilaCargo::MagazineJob))
+                Mode->bCargoFault=!Hold.StartWork(FAquilaCargo::MagazineJob);
+            else if (!Mode->bCargoFault && Key==A::ArmFighter &&
+                (Hold.LoadState()==FAquilaCargo::Armed || (Hold.LoadState()==FAquilaCargo::Parked && Hold.Job==INDEX_NONE)))
+                Mode->bCargoFault=!Hold.ToggleEscort();
+            return;
+        }
         if (Key==A::CoreBack) Lobby->bCoreOpen=false;
+        else if (Key==A::Workshop) Lobby->bWorkshop=true;
         else if (Key==A::CargoHatch) EnterTreasureRoom();
         else if ((Key==A::ScoutPress || Key==A::FreightPress) && !Mode->bCargoFault)
         {
             const int32 Slot=Key==A::ScoutPress ? FAquilaCargo::Scout : FAquilaCargo::Hauler;
             if (Lobby->Assembling[Slot]>=0.) return;
-            if (!Mode->Cargo.HasRobot(Slot)) Lobby->Assembling[Slot]=Lobby->Time;
+            if (Hold.NeedsReplacement(Slot))
+            {
+                if (Hold.CanMake(Slot)) Mode->bCargoFault=!Hold.StartWork(Slot);
+            }
+            else if (Hold.CrewBusy()) return;
+            else if (!Hold.HasRobot(Slot)) Lobby->Assembling[Slot]=Lobby->Time;
             else if (Slot==FAquilaCargo::Scout)
             {
-                if (Lobby->Assembling[FAquilaCargo::Hauler]<0. && Mode->Cargo.Job==INDEX_NONE)
+                if (Lobby->Assembling[FAquilaCargo::Hauler]<0. && Hold.Order()==INDEX_NONE && Hold.Job==INDEX_NONE)
                     Mode->TravelToBoarding(true,true);
             }
             else if (Mode->Cargo.Job==INDEX_NONE)

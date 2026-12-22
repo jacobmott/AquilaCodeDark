@@ -1,5 +1,7 @@
 #include "AquilaAtlas.h"
 #include "AquilaShoreColony.h"
+#include "AquilaShoreRepairs.h"
+#include "AquilaInspection.h"
 #include "AquilaLandingCraft.h"
 #include "AquilaLandingInfantry.h"
 #include "AquilaLandingDrone.h"
@@ -11,12 +13,33 @@
 void AAquilaAtlas::DrawLanding()
 {
     using namespace AquilaOrbitArt;
-    if (!Sky) BuildCoast();
+    if (!Sky || bInlet!=bVisiting || bDepthScene!=BelowWater()) BuildCoast();
     Sky->SetRelativeLocation(Eye);
+    if (bDepthScene) { DrawObservatory(); return; }
     const auto& L=Yard.Battle.Landing;
-    const double T=L.Tick/30.;
+    const double T=bVisiting ? (AquilaInspection::ReducedMotion() ? 0. : ShoreTime) : L.Tick/30.;
     const auto Box=[this](int32 Paint,FVector P,FVector Size,FQuat Q){ Metal(Paint,P,Size,Q); };
     AquilaShoreArt::Colony(Box,T);
+    if (Yard.Restored(Yard.Battle.World))
+    {
+        auto Waterfront=[&](int32 Paint,FVector P,FVector Size,FQuat Q)
+        {
+            Metal(Paint,FVector(82.,-29.,0.)+P*.78,Size*.78,Q);
+        };
+        AquilaShoreArt::Waterfront(Waterfront,Yard.Battle.World.LinkedEnvoy(),1.,
+            AquilaInspection::ReducedMotion() ? 0. : T);
+    }
+    if (bVisiting) { DrawPier(); return; }
+    if (Yard.Battle.bLogging)
+    {
+        if (!ForestTerrain) BuildForest();
+        DrawForester();
+    }
+    if (Yard.Battle.bDrilling)
+    {
+        if (!MineTerrain) BuildMineTerrain();
+        DrawIronMine();
+    }
     if (L.bWalkers)
     {
         for (int32 I=0;I<2;++I)
@@ -42,22 +65,24 @@ void AAquilaAtlas::DrawLanding()
     {
         const double X=Rocks.FRandRange(-68.f,75.f);
         const double Y=(I%2 ? -1. : 1.)*Rocks.FRandRange(28.f,40.f);
-        if (X>45. && Y>0.) continue;
+        if ((X>45. && Y>0.) || (Y<0. && X<3. && X>-44. && Yard.Battle.bDrilling) ||
+            (Y<0. && X<30. && X>-67. && Yard.Battle.bLogging)) continue;
         const double H=Rocks.FRandRange(.24f,4.5f);
         const FQuat Q=FRotator(0.,X,Y).Quaternion();
         Metal(I%3 ? Steel : Slate,{X,Y,.2*H},{1.2*H,H,H},Q);
         if (!(I%5)) Metal(Mint,{X,Y,.72*H},{.16*H,.16*H,1.24*H},Q);
     }
-    if (L.Tick<L.End)
+    if (L.Tick<L.FinishTick())
     {
+        const int32 Pickup=L.PickupTick();
         const FVector C=L.Ship();
-        const double Thrust=1.-FMath::SmoothStep(142.,193.,double(L.Tick))+FMath::SmoothStep(1040.,1090.,double(L.Tick));
+        const double Thrust=1.-FMath::SmoothStep(142.,193.,double(Pickup))+FMath::SmoothStep(1040.,1090.,double(Pickup));
         const double Scale=L.bWalkers ? 1.88 : 1.;
         auto Body=[&](int32 Paint,FVector P,FVector Size,FQuat Q){ Metal(Paint,C+P*Scale,Size*Scale,Q); };
         AquilaLandingArt::Lander(Body,T,L.Ramp(),Thrust);
         // The mine sends two skimmers when the road clears. The raid
         // checks free storage only when this shipment reaches orbit.
-        if (L.Tick>=892 && L.FriendlyAlive() && !L.EnemyAlive())
+        if (Pickup>=892 && L.FriendlyAlive() && !L.EnemyAlive())
         {
             for (int32 I=0;I<2;++I)
             {
@@ -71,7 +96,7 @@ void AAquilaAtlas::DrawLanding()
                     Metal(Mint,P+FVector(0.,1.52*S,-.64),{2.56,.04,.14});
                     Metal(Alloy,P+FVector(0.,.86*S,1.03),{2.9,.22,.14});
                     Metal(Lamp,P+FVector(-1.82,1.31*S,-.5),{.08,.23,.21});
-                    if (L.Tick<993+I*11) Metal(Blue,P+FVector(1.82,1.31*S,-.63),{.21,.29,.36});
+                    if (Pickup<993+I*11) Metal(Blue,P+FVector(1.82,1.31*S,-.63),{.21,.29,.36});
                 }
             }
         }
