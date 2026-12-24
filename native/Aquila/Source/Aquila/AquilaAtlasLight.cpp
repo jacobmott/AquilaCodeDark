@@ -165,7 +165,7 @@ void AAquilaAtlas::Mask(int32 Pattern,FVector At,double W,double H,FLinearColor 
     Surface->SetRelativeTransform(FTransform(Direction*FRotator(0,180,Roll).Quaternion(),At,FVector(1,W,H)));
 }
 
-void AAquilaAtlas::WriteAt(FVector At,FQuat Facing,const FString& Text,double WorldHeight,FColor Tint)
+void AAquilaAtlas::WriteAt(FVector At,FQuat Facing,const FString& Text,double WorldHeight,FColor Tint,bool bUnlit)
 {
     if (TextCount==Words.Num())
     {
@@ -176,6 +176,10 @@ void AAquilaAtlas::WriteAt(FVector At,FQuat Facing,const FString& Text,double Wo
         Words.Add(Part);
     }
     auto* Word=Words[TextCount++].Get();
+    // Captions share this pool with lit lettering on ships and consoles.
+    // Restore the component default on the very next non-caption use.
+    UMaterialInterface* Ink=bUnlit && PickupInk ? PickupInk.Get() : GetDefault<UTextRenderComponent>()->GetMaterial(0);
+    if (Word->GetMaterial(0)!=Ink) Word->SetTextMaterial(Ink);
     Word->SetVisibility(true);
     if (Word->Text.ToString()!=Text) Word->SetText(FText::FromString(Text));
     const float Height=float(WorldHeight);
@@ -241,7 +245,11 @@ void AAquilaAtlas::PrepareChart()
 void AAquilaAtlas::Rebuild()
 {
     // The distant sky spans several kilometres around the navigable field.
-    for (int32 I=0;I<2;++I) Swarms[I]->SetRelativeScale3D(FVector(Plane<=Galaxy ? 30. : 1.));
+    // At the yard the planet cap is 24 km from the eye, which can travel
+    // 8.2 km off centre. Keep the opaque sky walls outside that whole volume.
+    // Star points keep their existing density and location.
+    Swarms[0]->SetRelativeScale3D(FVector(Plane<=Galaxy ? 30. : Plane==Berth ? 1.5 : 1.));
+    Swarms[1]->SetRelativeScale3D(FVector(Plane<=Galaxy ? 30. : 1.));
     Marks.Reset();
     Results.Reset();
     ResultIndex=INDEX_NONE;

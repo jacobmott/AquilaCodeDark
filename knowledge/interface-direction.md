@@ -1,5 +1,55 @@
 # Interface direction: 3D world with glass overlays
 
+## Diegetic design check
+
+Use the [shared question](../AGENTS.md#game-features) in the [game-wide review](../Docs/Plans/FEATURE_DIALS.md#game-wide-review).
+
+1. **Design.** What must the player decide, by when, and from which camera? If nobody needs information, move on.
+2. **Before choosing a display**, study one relevant example below. Follow the [live Hypercho workflow](../AGENTS.md#game-dev-dictionary). Send generic technique terms only. Cite links, never copy entries. Adapt the idea to Aquila’s rules and timing.
+3. **Look for evidence in the scene.** Consider behavior, animation, visible equipment, damage, landmarks, lighting, sound and crew reactions. What changes when the [actual equipment](../Docs/Plans/PVE_EXTRACTION.md#the-station-is-the-interface) changes state? A floating icon alone does not make a cue diegetic.
+4. **Review.** Ask again across affected views. Can the player notice, understand and act in time when muted, distracted or looking elsewhere? Never rely on sound or color alone. Keep timely warnings, readable text, exact values and accessibility options. Keep a HUD fallback wherever the scene falls short.
+
+**Jake’s space check, after round 150.** A menu arranged across a 3D wall still feels flat. Give each object a purpose and a place. Could the player point to what they operate, approach it and see nearer objects move past farther ones? Change the camera angle and check again. Prefer a stamped price on the item, a crew member offering a quote or a clamp moving on the machine. Keep precise text where it belongs. Preserve the warning and accessibility fallbacks above. [Pax’s workshop](../Docs/Plans/PVE_EXTRACTION.md#open-workshop). In his [space shop](../Docs/Plans/PVE_EXTRACTION.md#floating-shop), keep only the floor. The chosen model itself travels over the edge before expanding. Preserve that visual link when changing the camera.
+
+Keep [bridge windows clear](#boarding-playtest-controls-2026-11-24) and the [command panel available on demand](#native-playtest-decision-2026-11-22). Never bury an urgent warning in a closed panel.
+
+For strategic choices, check [giving orders through play](game-direction.md#giving-orders-through-play). Look at how the player makes the choice as well as how the world displays it.
+
+**What goes where, after round 163.** Make pending decisions visible before the player touches anything. Put mutually exclusive parts together near the machine that accepts them. Hover or tap should reveal *all* valid recipients and the actual attachment point. Show what a click will do, what it replaces and what still needs a decision. Show the part travel to its mount and the guard take station. Keep equivalent cues for players without hover. Check this from the player's view with no selection, one decision left and everything ready. [Kestrel example](../Docs/Plans/PVE_EXTRACTION.md#fitting-deck-cues).
+
+**After a choice.** Show the consequence on the recipient. Let armor change the hull outline and extra capacity create visible empty bays. Let a guard show its job with a harmless demonstration, then stay by its charge. The player who misses the movement must still see the result. Keep committing the mission physically separate from changing the plan. A vacant drone dock stays a drone dock. [Kestrel example](../Docs/Plans/PVE_EXTRACTION.md#choice-feedback).
+
+### Choose an example
+
+| When | Study and adapt |
+| --- | --- |
+| Classifying a cue | [Hypercho · diegetic UI](https://hypercho.com/dictionary/games/diegetic-ui) for terminology and related techniques. Could a crew member read the instrument? |
+| Operating equipment | [PlayCraft · physical controls](https://playcraft.space/gallery/patterns/diegetic-controls/). Make a yard clamp move when it locks. |
+| Comparing offers | [PlayCraft · in-world records](https://playcraft.space/gallery/patterns/diegetic-document/). Give Pax a readable quote with exact cost and build time. |
+| Finding a route without markers | [The Level Design Book · wayfinding](https://book.leveldesignbook.com/process/blockout/wayfinding). Frame the hangar doors from each fork. |
+| Protecting the view | [PlayCraft · minimal HUD](https://playcraft.space/gallery/patterns/minimal-hud/). Keep an offscreen crew warning at the edge of the action. |
+| Missing a signal | [Xbox · multiple senses](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103). Pair a crew call with names, shapes and captions. |
+
+**Threats before launch.** When the player can only watch after launch, keep the consequence visible at the lever. Reuse the attacker and the impact location from the mission. Show what the guard cannot cover as well as the post it takes. Preserve the text warning when the pointer reaches the launch control. [Thalsir comparison](../Docs/Plans/PVE_EXTRACTION.md#thalsir-under-fire).
+
+### Blue and Gold pickup
+
+**Round 166.** Older footage calls the two-stripe dropship Gold. Windows now calls it Kestrel. The controls below apply to open expeditions. In the [Kestrel contract](../Docs/Plans/PVE_EXTRACTION.md#kestrel-in-unreal), the return decision belongs on the fitting deck. During [committed extractions](game-direction.md#extraction-commitments), show which condition the crew met, when it lifted and whether cargo made it back. Never prompt for an unavailable intervention.
+
+**[Crew recall](../Docs/Plans/PVE_EXTRACTION.md#crew-recall).** Recall now or risk another load? In the [two-ship campaign](../native/Aquila/README.md#two-dropships-on-windows), keep the four-second prompt after unloading when another trip remains. **J** calls Blue (one stripe), **N** calls Kestrel (two), from the surface or orbit. Without recall the crew continues. Full ships leave automatically.
+
+The [surface](../native/Aquila/Source/Aquila/AquilaForester.cpp) and [bridge](../native/Aquila/Source/Aquila/AquilaAtlasDocks.cpp) show the remaining time and key. The camera can stay with Kestrel while you recall Blue.
+
+| Crew cue | HUD fallback |
+| --- | --- |
+| Only the addressed crew answers when the game accepts its order. A buffered press can still fail. | Keep crew name, key and time left during pickup. Distinguish queued, accepted and expired orders. |
+| Its ramp folds and engines flare as it lifts. | Show which ship is lifting and still vulnerable. Report a loss immediately. |
+| The flagship crew counts that ship’s logs only when it reaches orbit intact. | Show **In orbit** and the recovered count per ship. The other crew’s loss cannot erase them. Losing the flagship before a [safe jump home](../Docs/Plans/PVE_EXTRACTION.md#two-dropships-at-one-forest) can. |
+
+**Hands-on check still open.** Mute sound, ignore color and follow Kestrel under fire. Can you spot Blue’s prompt and press **J** in time? Check Blue alone answers across the [surface camera change](../native/Aquila/Source/Aquila/AquilaLandingViews.cpp). Repeat from orbit with the ramp out of sight. Kestrel should keep working. Verify a loss during ascent never shows a safe load. Record the cue, fallback and test result or gap in the normal review.
+
+## Earlier interface decisions
+
 2026-11-15 UTC. Read-only reference review for the Aquila design discussion.
 
 Current controls supersede the historical refinement below: both battleship drags orbit; shuttles use left steering and right orbit.

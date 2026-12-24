@@ -1,5 +1,93 @@
 # Lessons
 
+## 2026-12-24 [J] Explain what a cargo sample orders
+
+Jake asked what he was doing at the [mining bench](Docs/Plans/PVE_EXTRACTION.md#the-last-cut). Each stack sets the miner’s last trip. Seeing the right amount of iron in a prepared flight did not establish that a new player understood this choice. Check whether the player can identify who takes the order and when the crew will leave before pulling the lever.
+
+## 2026-12-24 [J] Try unfamiliar interactions in a local browser demo
+
+Jake likes playing with a small prototype while choices are easy to change. Carry the accepted interaction into Unreal. Check the real campaign outcome separately. See the [Kestrel deck](Docs/Plans/PVE_EXTRACTION.md#kestrel-in-unreal) and [prototype workflow](knowledge/game-direction.md).
+
+## 2026-12-24 [J] Keep the launch control separate from assignments
+
+Jake wanted to see what each order changed. Leave the [guard dock](Docs/Plans/PVE_EXTRACTION.md#choice-feedback) available for returning the drone. Give launch a distinct location. Show the chosen equipment on the recipient and let the guard demonstrate its job.
+
+## 2026-12-24 [M] Check who benefits from a new target
+
+In [two Salt Reach landings](Docs/Testing/native-guard-targeting.json), one redirected shot sequence spared Gold 33 hull points. The last guard fell 29 ticks earlier. Record each ship’s hull, guards left and cargo in orbit separately. Compare the last guard’s time too. Both final guard counts were zero.
+
+## 2026-12-23 [M] Keep crew selection independent of the camera
+
+The [old recall handler](native/Aquila/Source/Aquila/AquilaLandingViews.cpp) assigned the recalled ship to the tracking camera. Follow Gold while calling Blue to catch this. A correct cargo total alone cannot expose an unwanted camera cut.
+
+## 2026-12-23 [M] Match the enemy rules when comparing crew sizes
+
+At [Salt Reach](Docs/Plans/PVE_EXTRACTION.md#one-harvester-versus-two), one machine drew a patrol and two drew waves. The normal solo crew kept all six guards. Under the same waves as the pair it lost all six. Hold the cargo target and enemy schedule constant before attributing a survival difference to speed.
+
+## 2026-12-23 [M] Watch the departure point during a change of scale
+
+The camera backed away from a [growing battleship](Docs/Testing/native-floating-yard.json). A 20 m cutoff hid the nearby shop in one frame while it still filled a corner. Keeping the floor through the expansion let it shrink beside the ship. Check the largest and smallest subjects from the start of the move through the first turn.
+
+## 2026-12-23 [J] Check depth from a second angle
+
+Jake found the [first counter](Docs/Testing/native-pax-counter.json) flat even though every part used world geometry. Check the [actual placement](knowledge/interface-direction.md#diegetic-design-check) before adding detail. In a workshop, walk from the models to the person taking the order. Equipment should pass through the foreground and reveal what lies behind it.
+
+## 2026-12-22 [M] Count separate launches as well as tests
+
+[Round 144 engine logs](Docs/Testing/native-test-audit.md#where-the-time-went) spanned 30.442 seconds for one six-frame preview and 22.674 seconds for fifteen checks in a single launch. The preview spent 23.695 seconds between the result and the final log line. Reuse the full trip where views overlap and group related logic checks when safe.
+
+## 2026-12-22 [M] Compare ship sizes from one mooring
+
+The [first open shipyard](Docs/Testing/native-open-shipyard.json) kept the real hull lengths but moved the cutter much closer. Its 226 m keel at 297 m depth filled almost as much screen as 1,280 m at 1,275 m. Keep the viewing angle, lens and berth fixed when comparing ships. Use the moving camera for close inspection.
+
+## 2026-12-22 [M] Compare a warning against the same live clock
+
+At frame 644 of the [two-ship run](Docs/Testing/native-live-dials.json), the twelve-second gate setting showed 9.5 seconds until wave two. With all defaults active at frame 720 the warning disappeared. Returning to the trial at frame 787 showed 4.8 seconds. Keep the trial handle visible while comparing. A player can check which setting changed without losing sight of the approaching wave.
+
+## 2026-12-22 [M] Show the time left after an order
+
+At frame 1570, the [earlier trip](Docs/Testing/native-techniques.json) showed that a fighter repair needed a pack and 20 seconds. The [same trip with a preview](Docs/Testing/native-systems.json) showed 92.9 seconds left after spending both. A player considering another job needs that remaining time. At the last legal tick, avoid displaying zero when a small positive margin remains.
+
+## 2026-12-22 [M] Keep warnings visible when the camera changes
+
+At [Salt Reach](Docs/Testing/native-techniques.json), wave three showed 3.0 seconds over the road and 1.0 second over Gold’s loading ramp. The [earlier run](Docs/Testing/native-forest-fleet.json) showed the current wave only at the same frames, 1670 and 1729. A signal on the gate alone disappears when following the crew. Check both sides of a camera change against the same clock.
+
+## 2026-12-22 [M] Measure damage beside the arrival clock
+
+In [forest practice](Docs/Plans/FEATURE_DIALS.md#techniques-in-play), the one-second earlier recall preserved 11 hull on Gold. Both runs saved twelve logs and lost all six guards. A faster lift matters even when the cargo count stays the same. For the next guard comparison, hold the recall times and wave pace fixed.
+
+## 2026-12-22 [M] A wave time and a ship loss measure different things
+
+Gold reached orbit 15 ticks after wave four opened in the [Windows run](Docs/Testing/native-forest-fleet.json). Both dropships survived. In the [timing drill](Docs/Plans/FEATURE_DIALS.md#what-the-drill-measures), moving the order 30 ticks earlier put Gold 15 ticks ahead. Compare timing against the same gate. Measure casualties in the real encounter.
+
+## 2026-12-22 [M] Save between dropship returns
+
+In the [two-ship forest run](Docs/Testing/native-forest-fleet.json), one ship had delivered four logs while the other still had cargo at risk. Reload at that point and try each crew first. Jumping early and losing the second ship both kept four logs. Recalling the second ship after its next load brought the total to twelve. Checking only the final total would miss when the first load became safe.
+
+## 2026-12-22 [M] Count the next wave before trusting the guard count
+
+At the [second mine pickup](Docs/Testing/native-timber-barricades.json), the harder site still had five guards, the easier one four. Both ships had full hull strength. The same battleship orders saved six iron at Danger 1 and lost all six at Danger 3. Timber walls stopped 96 damage at both sites. Three guards survived at Danger 1. At Danger 3 the walls only bought another 1.6 seconds. Compare the next wave and time to clear the ground when judging whether to stay.
+
+## 2026-12-22 [M] Compare a late pickup with staying at the same mine
+
+At the [second mine decision](Docs/Testing/native-mine-defense.json) four guards remained and the dropship still had full health. The last guard fell during lift, but the ship escaped with four iron. Staying lost all four. Check the climb separately from the order. At Danger 1 the starter cutter lost all 13 third trips that could launch across 16 opening pairs. The research battleship delayed heavy reinforcements by 24 seconds and saved all 13. That comparison used the ground fight alone.
+
+## 2026-12-22 [M] Follow both ends of the logging crew
+
+The first [campaign harvest](Docs/Testing/native-timber-haul.json) cropped a machine as the crew turned off the ramp. The outer harvester travels farther around the bend. Centering the camera between the two moving end machines kept all three in view on the way out and back. Check both turns with the widest crew.
+
+## 2026-12-22 [M] Compare pickup orders from the same fight
+
+In the first [forest crew trial](Docs/Testing/native-crew-trial.json) every crew lost its dropship before escaping with a second load. After delaying reinforcements and weakening the first patrol, both crews could save a second load at Danger 1 and 2. Fork the same landing after unloading to compare a return order with staying. Keep the same guards and damage at that point. A win on one road does not establish balance across all guard orders.
+
+## 2026-12-21 [M] Test whether the guards can hold a rare site
+
+All 16 opening pairs lost the road during a [three-trip starwood harvest](Docs/Testing/native-forest-scale.json) with starter protection. Six held with 20% more health. Test a full load against the hardest patrol before choosing the guard bonus. Separate the road fight from orbit to see where losses happen, then check the trip home.
+
+## 2026-12-21 [M] Keep the ship rack in view as the robot leaves
+
+In the [three-trip recording](Docs/Testing/native-repeat-logging.json), the same view across the bay shows two, four and six log ends. Holding that view as the empty robot drives away shows which rack belongs to the ship. Check that moment on the first trip, before cutting back to the road.
+
 ## 2026-12-21 [M] Check both sides of thin leaves and the whole fall
 
 In the first [forest run](Docs/Testing/native-forest.json), many small leaves rendered black. Giving each side its own normal and separating the two surfaces by three millimetres restored the colors. The first high camera also put the falling pine in front of the logging robot. Looking across the trunk kept the crane and the stump visible together. A framing check that only tests the tree’s endpoints misses that obstruction.

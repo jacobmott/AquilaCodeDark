@@ -1,4 +1,5 @@
 #include "AquilaAtlasData.h"
+#include "AquilaWood.h"
 
 namespace AquilaAtlas
 {
@@ -36,7 +37,20 @@ int32 Risk(int32 Galaxy,int32 System)
 {
     return 1+int32(Mix((uint32(Galaxy)*Stars*Sectors+System)^0x216C6A42u)%5);
 }
+}
 
+int32 AquilaWood::Kind(const FAquilaAtlasWorld& World)
+{
+    if (World.Danger<=1) return 0;
+    // Give each site a permanent stand. Scouting cannot consume combat or crate rolls.
+    const uint32 Star=uint32(World.Galaxy)*AquilaAtlas::Stars*AquilaAtlas::Sectors+uint32(World.System);
+    const uint32 Seed=AquilaAtlas::Mix(Star^0x964592d7u);
+    const int32 Roll=int32(AquilaAtlas::Mix(Seed+uint32(World.Planet))%100u);
+    return FMath::Min(World.Danger,5)-2+int32(Roll<PrimeChance(World.Danger));
+}
+
+namespace AquilaAtlas
+{
 FAquilaAtlasWorld Describe(int32 Galaxy,int32 System,int32 Planet)
 {
     static const TCHAR* Resources[]={TEXT("silk"),TEXT("glass"),TEXT("cores"),TEXT("steel"),TEXT("salt"),TEXT("ice")};

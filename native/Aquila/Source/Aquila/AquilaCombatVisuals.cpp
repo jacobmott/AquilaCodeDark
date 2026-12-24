@@ -1,5 +1,8 @@
 #include "AquilaFlightPawn.h"
 #include "AquilaDuelContact.h"
+#include "AquilaEnergyVisuals.h"
+#include "AquilaInspection.h"
+#include "AquilaTune.h"
 #include "AquilaSimulation.h"
 #include "AquilaGameMode.h"
 #include "Camera/CameraComponent.h"
@@ -318,6 +321,10 @@ void AAquilaFlightPawn::RenderCombatVisuals(const FAquilaCampaign& C, const FVec
     for (auto& Chips : HullChips) if (Chips) Chips->ClearInstances();
     RenderCoreFailure(C,Centers,Rotations);
     RenderCarrierWrecks(C,Origin,true);
+    const bool Still=AquilaInspection::ReducedMotion();
+    const double ImpactSize=AquilaTune::Get(AquilaTune::FightImpactSize)/100.;
+    const double Reach=AquilaTune::Get(AquilaTune::FightSparkReach)/100.;
+    const double TravelScale=Still ? .32*FMath::Min(1.,Reach) : Reach;
     const FQuat Billboard = RootComponent->GetComponentQuat().Inverse() *
         FRotationMatrix::MakeFromXY(Camera->GetRightVector(), Camera->GetUpVector()).ToQuat();
     auto DestructionFlare = [&](FVector Position, double Diameter, float Phase, float Seed, bool bSecondary = false)
@@ -361,7 +368,7 @@ void AAquilaFlightPawn::RenderCombatVisuals(const FAquilaCampaign& C, const FVec
         {
             const float Life = B.Kind==EAquilaBurst::Shield ? B.Age/ShieldFlashSeconds : Phase;
             const double Diameter = (B.Kind==EAquilaBurst::Hull ? 155. : B.Kind==EAquilaBurst::Armor ? 104. : 144.) * B.SizeScale;
-            const double Width = Diameter * (.45 + .55 * (1.-FMath::Exp(-9.*Life)));
+            const double Width = Diameter * (.45 + .55 * (1.-FMath::Exp(-9.*Life))) * ImpactSize;
             const double Height = Width * (B.Kind==EAquilaBurst::Shield ? .55 : B.Kind==EAquilaBurst::Armor ? .74 : 1.12);
             const FQuat Face = Rotations[I] * FRotationMatrix::MakeFromZ(B.Normal).ToQuat();
             const FQuat Orientation = Face * FQuat(FVector::UpVector,Seed);
@@ -371,13 +378,17 @@ void AAquilaFlightPawn::RenderCombatVisuals(const FAquilaCampaign& C, const FVec
             ImpactVolumes->SetCustomData(Index,MakeArrayView(Data));
         }
         if (B.Kind == EAquilaBurst::Shield) continue;
-        const int32 Pieces = bDeath ? 36 : (B.Kind == EAquilaBurst::Hull ? 9 : 5);
+        const bool Skim = B.Kind == EAquilaBurst::Armor && !bHideCarrierHud && !InWalkingRoom() && !Still;
+        // Keep the contact and material cue, but constrain fast peripheral debris.
+        const int32 Pieces = Still ? (bDeath ? 12 : 2) : bDeath ? 36 : (B.Kind == EAquilaBurst::Hull ? 9 : 5);
         for (int32 K = 0; K < Pieces; ++K)
         {
-            const FVector Dir = bDeath ? Random.VRand() : (Normal * 1.25 + Random.VRand()).GetSafeNormal();
+            const FVector Scatter = Random.VRand();
+            const FVector Dir = bDeath ? Scatter : Skim ? AquilaEnergy::ArmorSpark(Normal,Scatter) :
+                (Normal * 1.25 + Scatter).GetSafeNormal();
             const double Speed = Random.FRandRange(0.48f, 1.f) * (bDeath ? 1150 : 420) * B.SizeScale;
-            const double Span = (bDeath ? 90. : 36.) * (1 - Phase) * Random.FRandRange(0.5f, 1.f) * B.SizeScale;
-            const FVector Travel = Dir * (Speed * B.Age * (1 - 0.35 * Phase));
+            const double Span = (bDeath ? 90. : Skim ? 54. : 36.) * (1 - Phase) * Random.FRandRange(0.5f, 1.f) * B.SizeScale;
+            const FVector Travel = Dir * (Speed * B.Age * (1 - 0.35 * Phase) * TravelScale);
             HotFragments->AddInstance(FTransform(Dir.Rotation(), P + Travel, FVector(Span, Span * 0.12, Span * 0.12) / 100.));
         }
         if (B.Kind==EAquilaBurst::Hull && HullChips[I])

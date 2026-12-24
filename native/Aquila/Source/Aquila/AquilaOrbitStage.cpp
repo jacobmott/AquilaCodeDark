@@ -1,6 +1,7 @@
 #include "AquilaOrbitStage.h"
 #include "AquilaOrbitBattle.h"
 #include "AquilaInspection.h"
+#include "AquilaTune.h"
 #include "AquilaBurst.h"
 #include "AquilaCrewArt.h"
 #include "Camera/PlayerCameraManager.h"
@@ -340,7 +341,8 @@ void AAquilaOrbitStage::Render(const FAquilaOrbitBattle& Battle,const FAquilaAtl
 
     // Reuse original crew, hulls and carrier material slots. Symbols occupy space
     // above each ship and move with it, so a free camera can inspect any unit.
-    auto Ship=[&](FVector P,FVector Direction,bool Large,bool Friend,bool Raider,bool Flag,float Field,float Health,int32 Haul,int32 Rank)
+    const bool Reduced=AquilaInspection::ReducedMotion();
+    auto Ship=[&](FVector P,FVector Direction,bool Large,bool Friend,bool Raider,bool Flag,float Field,float Health,int32 Haul,int32 Rank,float Wait)
     {
         const int32 Side=int32(!Friend);
         const int32 Color=Raider ? Amber : Friend ? Blue : Scarlet;
@@ -417,21 +419,37 @@ void AAquilaOrbitStage::Render(const FAquilaOrbitBattle& Battle,const FAquilaAtl
         if (Health>0.f) Segment(Color,Pin-Right*Span,Pin+Right*Span*(.02*Health-1.),5.);
         if (Field>0.f) Segment(Ice,Pin-Right*Span+Up*8.,Pin+Right*Span*(.02*Field-1.)+Up*8.,4.);
         if (Haul>0) Crate(Local(-.14,0.,.18),Turn,22.);
+        const double Preview=AquilaTune::Get(AquilaTune::OrbitReady)/1000.;
+        // The jaws beside the health rail close during the final part
+        // of reload. A closed diamond means ready, not a guaranteed hit.
+        if (!Raider && Health>0.f && !Battle.bAway && Battle.BreakLeft<=0.f && Battle.EscapeLeft<=0.f && Wait<=float(Preview))
+        {
+            const FVector Center=Pin+Right*(Span+34.);
+            const double MarkerRadius=9.*AquilaTune::Scale(AquilaTune::OrbitDiamond);
+            const double Gap=Wait<=0.f ? 0. : Reduced ? 9. : 11.*FMath::SmoothStep(0.,Preview,double(Wait));
+            for (double Sign : {-1.,1.})
+            {
+                const FVector Tip=Center+Right*(Sign*(Gap+MarkerRadius));
+                for (double Edge : {-1.,1.})
+                    Segment(Wait<=0.f ? White : Friend ? Ice : Amber,Tip,Center+Up*(Edge*MarkerRadius)+Right*(Sign*Gap),4.);
+            }
+        }
     };
     if (!Battle.bAway)
-        Ship(Battle.Flagship,Battle.Facing,true,true,false,true,Battle.Shield,Battle.Hull,0,0);
+        Ship(Battle.Flagship,Battle.Facing,true,true,false,true,Battle.Shield,Battle.Hull,0,0,Battle.BatteryWait());
     for (const auto& S : Battle.Ships)
-        Ship(S.Position,S.Facing,S.bLarge,S.bFriendly,S.bRaider,false,S.Shield,S.Hull,S.Haul,S.ClassIndex);
+        Ship(S.Position,S.Facing,S.bLarge,S.bFriendly,S.bRaider,false,S.Shield,S.Hull,S.Haul,S.ClassIndex,S.Cooldown);
     if (Battle.bRaid && !Battle.bAway && Battle.EscapeLeft>0.f)
     {
         const double RadiusNow=248.+Battle.EscapeLeft*52.;
         Ring(Battle.Flagship,RadiusNow,Seconds*1.9,Mint);
         Ring(Battle.Flagship,RadiusNow+21.,-Seconds*1.9,Ice);
-        for (int32 I=0;I<12;++I)
+        const double Height=140.*AquilaTune::Scale(AquilaTune::OrbitJump);
+        for (int32 I=0;I<12 && Height>0.;++I)
         {
             const double Angle=I*UE_TWO_PI/12.+Seconds;
             const FVector At=Battle.Flagship+FVector(FMath::Cos(Angle),FMath::Sin(Angle),0.)*RadiusNow;
-            Segment(Blue,At,At+FVector(0.,0.,140.*FMath::Frac(Seconds*1.1+I*.13)),4.);
+            Segment(Blue,At,At+FVector(0.,0.,Height*FMath::Frac(Seconds*1.1+I*.13)),4.);
         }
     }
 
@@ -590,7 +608,8 @@ void AAquilaOrbitStage::Render(const FAquilaOrbitBattle& Battle,const FAquilaAtl
         const FVector Signal=Battle.Lifeboat();
         const FVector Lock=Battle.Flagship+FVector::UpVector*56.;
         const FVector Center=FMath::Lerp(Signal,Lock,FMath::SmoothStep(.36,1.,Pull));
-        const int32 Hue=Battle.Transfer ? Mint : Battle.AirLeft<=150 ? Scarlet : Amber;
+        const bool LowAir=Battle.AirLeft<=30*AquilaTune::Get(AquilaTune::CallLowAir);
+        const int32 Hue=Battle.Transfer ? Mint : LowAir ? Scarlet : Amber;
         const double Tilt=.11*FMath::Sin(Clock*1.3);
         // Billboard depth points away from the viewer. Present both cabin windows to the bridge.
         const FQuat Turn=Billboard*FQuat(FVector::UpVector,Tilt-.21)*FQuat(FVector::RightVector,UE_DOUBLE_PI-.18);
@@ -792,7 +811,7 @@ void AAquilaOrbitStage::Render(const FAquilaOrbitBattle& Battle,const FAquilaAtl
         Segment(Color,S.Start,S.End,3.);
         Segment(White,At,At+Path*FMath::Min(.17f,1.f-Phase),6.);
         FVector Impact=S.End-Path.GetSafeNormal()*33.+ToEye*19.;
-        if (Battle.bRaid)
+        if (!Reduced)
         {
             // Locate the near face of the hit, including shots aimed at a carrier's center.
             const FVector Normal=(ToEye*.55-Path.GetSafeNormal()).GetSafeNormal();

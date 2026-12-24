@@ -1,4 +1,5 @@
 #include "AquilaAtlas.h"
+#include "AquilaTune.h"
 #include "AquilaFlightPawn.h"
 #include "AquilaGameMode.h"
 #include "AquilaOrbitStage.h"
@@ -16,6 +17,9 @@ AAquilaAtlas::AAquilaAtlas()
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> Glass(
         TEXT("/Engine/EngineMaterials/Widget3DPassThrough_Translucent"));
     Projector=Glass.Object;
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> Labels(
+        TEXT("/Engine/EngineMaterials/UnlitText.UnlitText"));
+    PickupInk=Labels.Object;
 }
 
 void AAquilaFlightPawn::EnterAtlas(bool bExtraction)
@@ -73,6 +77,7 @@ void AAquilaFlightPawn::LeaveAtlas()
     if (Atlas->bCampaign)
     {
         Atlas->SaveRun();
+        Atlas->Kestrel={};
         if (Atlas->Stage) Atlas->Stage->SetActorHiddenInGame(true);
     }
     if (Atlas->Tools) Atlas->Tools->SetActorHiddenInGame(true);
@@ -98,7 +103,7 @@ void AAquilaAtlas::CameraView(FMinimalViewInfo& View) const
 {
     View.Location=GetActorLocation()+Eye;
     View.Rotation=Look;
-    View.FOV=Call==ECall::Closed ? 74.f : 51.f;
+    View.FOV=Kestrel.Step!=FAquilaKestrelDeck::Closed ? 59.f : Call==ECall::Closed ? 74.f : 51.f;
     View.AspectRatio=16.f/9.f;
     View.bConstrainAspectRatio=true;
     View.PerspectiveNearClipPlane=bGround ? .06f : Plane==Berth ? .22f : 2.f;
@@ -151,6 +156,26 @@ int32 AAquilaAtlas::Hit(FVector Ray) const
         // World-space spheres, including when looking back from behind the station.
         // Choose the first physical intersection, independent of camera roll or range.
         if (Course>0.f || Warp>0.f) return INDEX_NONE;
+        if (Deck==Construction && !bPortFault && !Mode->bCargoFault)
+        {
+            // Intersect the nearest physical object, including from a side aisle.
+            // Long hulls share the berth's heading. Deck fittings are upright.
+            const bool Outside=HullPass>=0.;
+            const FQuat Basis=Outside ? SampleHeading : YardHeading();
+            for (const auto& Target : Nodes)
+            {
+                const double Radius=Target.HalfWidth;
+                const FVector Radii(Radius,Outside && Target.Key==Consult ? Radius*.46 : Radius,Target.HalfHeight);
+                const FVector From=Basis.UnrotateVector(Eye-Target.Center)/Radii;
+                const FVector Dir=Basis.UnrotateVector(Ray)/Radii;
+                const double Along=-From.Dot(Dir);
+                const double Disc=Along*Along-Dir.SizeSquared()*(From.SizeSquared()-1.);
+                if (Disc<0. || Along<=0.) continue;
+                const double T=FMath::Max(0.,(Along-FMath::Sqrt(Disc))/Dir.SizeSquared());
+                if (T<Depth) { Depth=T; Control=Target.Key; }
+            }
+            return Control;
+        }
         for (const auto& N : Nodes)
         {
             const FVector Delta=N.Center-Eye;
@@ -214,9 +239,48 @@ bool AAquilaAtlas::PlotCourse(FVector Ray)
     return true;
 }
 
+bool AAquilaAtlas::ReadRecallInput(APlayerController& PC)
+{
+    const auto& B=Yard.Battle;
+    const auto& L=B.Landing;
+    if (Plane!=Raid || bVisiting || !L.Defended() || L.Practice.bActive) return false;
+    const bool Blue=PC.WasInputKeyJustPressed(EKeys::J);
+    const bool Gold=L.Fleet() && PC.WasInputKeyJustPressed(EKeys::N);
+    if (!Blue && !Gold) return false;
+    if (!Yard.bActive || bPortFault || Mode->bCargoFault || B.bLost || B.bExtracted ||
+        B.bAway || B.EscapeLeft>0.f || B.Incoming() || B.Armed()) return true;
+
+    const int32 EarlyTicks=FMath::RoundToInt(AquilaTune::Get(AquilaTune::GroundBuffer)*.03f);
+    for (int32 Side=0;Side<2;++Side)
+    {
+        if (!(Side ? Gold : Blue) || !L.LiftExposed(Side) || L.Lift(Side).bRecalled) continue;
+        if (L.CanRecall(Side))
+        {
+            HeldRecall[Side]=0;
+            RecallDropship(Side);
+            if (bPortFault) break;
+            continue;
+        }
+        // A full forest hold or the last drill run departs automatically.
+        const int32 NextLoad=L.StowedLoads(Side)+1;
+        const bool IsMine=L.DefendedMine();
+        if (NextLoad>=(IsMine ? L.MaxMineTrips : L.Lift(Side).TimberLoads) ||
+            (IsMine && NextLoad>L.MineTrips())) continue;
+        const int32 Pickup=IsMine ? L.MineStow+(NextLoad-1)*L.MineCycle : L.StowTick+(NextLoad-1)*L.LoggingCycle;
+        if (Pickup>L.Tick && Pickup-L.Tick<=EarlyTicks) HeldRecall[Side]=Pickup;
+    }
+    return true;
+}
+
 void AAquilaAtlas::ReadInput(APlayerController& PC,float Seconds)
 {
+    if (Kestrel.Step!=FAquilaKestrelDeck::Closed) { KestrelInput(PC); return; }
     if (Trial) { RefitInput(PC); return; }
+    if (Plane==Berth && PC.WasInputKeyJustPressed(EKeys::K))
+    {
+        if (!DismissInspection()) Choose(TimberDeck);
+        return;
+    }
     if (Plane==Berth && PC.WasInputKeyJustPressed(EKeys::T))
     {
         if (!DismissInspection()) Choose(OpenTrial);
@@ -244,6 +308,7 @@ void AAquilaAtlas::ReadInput(APlayerController& PC,float Seconds)
         if (!DismissInspection()) Choose(HailMine);
         return;
     }
+    if (ReadRecallInput(PC)) return;
     if (Plane==Raid && PC.WasInputKeyJustPressed(EKeys::G))
     {
         if (!DismissInspection()) Choose(SendGuards);
@@ -255,6 +320,8 @@ void AAquilaAtlas::ReadInput(APlayerController& PC,float Seconds)
         SurveyRay=FVector::ZeroVector;
         if (bConfirm) bConfirm=false;
         else if (Plane==Universe || Plane==Raid) Host->LeaveAtlas();
+        else if (Plane==Berth && HullPass>=0.) { HullPass=1.; InspectHull(0.f); }
+        else if (Plane==Berth && Deck==Construction && QuotedTier!=INDEX_NONE) Choose(DismissQuote);
         else if (Plane==Berth && Deck!=ApproachView) VisitDeck(Deck==Muster ? Outfitting : ApproachView);
         else if (Plane==Berth) ReturnToMap(System);
         else Choose(Bread+Plane-1);
@@ -295,7 +362,7 @@ void AAquilaAtlas::ReadInput(APlayerController& PC,float Seconds)
     LastMouse=FVector2D(X,Y);
     auto Axis=[&](FKey Positive,FKey Negative){return int32(PC.IsInputKeyDown(Positive))-int32(PC.IsInputKeyDown(Negative));};
     const double Distance=(Eye-FVector(-2800.,0.,0.)).Size();
-    const bool OnFoot=Plane==Berth && (Deck==Pier || Deck==Muster);
+    const bool OnFoot=Plane==Berth && (Deck==Pier || Deck==Muster || (Deck==Construction && HullPass<0.));
     const double Cruise=Plane<=Galaxy ? FMath::Clamp(950.+.97*Distance,950.,19400.) : Plane==Berth ? (OnFoot ? 4.5 : 243.) : 770.;
     const double Speed=Seconds*(PC.IsInputKeyDown(EKeys::LeftShift) ? (Plane<=Galaxy ? 4.*Cruise : Plane==Berth ? 850. : 1950.) : Cruise);
     const FVector Move(Axis(EKeys::W,EKeys::S),Axis(EKeys::D,EKeys::A),Axis(EKeys::E,EKeys::Q));
@@ -408,6 +475,8 @@ void AAquilaAtlas::EnterOrbit(bool bResume)
 
 void AAquilaAtlas::Choose(int32 Key)
 {
+    if (Kestrel.Step!=FAquilaKestrelDeck::Closed || Yard.TimberRun.Active()) return;
+    if (Key==TimberDeck && bCampaign && Plane==Berth && !Trial) { OpenKestrel(); return; }
     if (bVisiting) return;
     ResetInspection();
     if (Trial || (bCampaign && Plane==Berth && Key==OpenTrial)) { RefitOrder(Key); return; }
@@ -550,7 +619,7 @@ void AAquilaAtlas::Advance(float Seconds)
     Time+=Seconds;
     if (Plane<=System) PrepareChart();
     if (Plane<=Galaxy) ChartFlight(Seconds);
-    if (Plane==Berth && Warp<=0.f && !Trial) FlyDock(Seconds);
+    if (Plane==Berth && Warp<=0.f && !Trial && Kestrel.Step==FAquilaKestrelDeck::Closed) FlyDock(Seconds);
     Flash=FMath::Max(0.f,Flash-Seconds*1.45f);
     if (Warp>0.f)
     {
@@ -571,6 +640,7 @@ void AAquilaAtlas::Advance(float Seconds)
         const double T=FMath::SmoothStep(0.,1.,1.-TurningTime);
         Look=FQuat::Slerp(ScanFrom.Quaternion(),ScanTo.Quaternion(),T).Rotator();
     }
+    if (Kestrel.Step!=FAquilaKestrelDeck::Closed) AdvanceKestrel(Seconds);
     if (Trial) Trial->Advance(Seconds);
     if (Call!=ECall::Closed) AdvanceExchange(Seconds);
     if (Plane==Orbit) Simulate(Seconds);

@@ -1,5 +1,6 @@
 #include "AquilaTreasureRoom.h"
 #include "AquilaGameMode.h"
+#include "AquilaInspection.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/TextRenderComponent.h"
 #include "Engine/StaticMesh.h"
@@ -157,6 +158,19 @@ void AAquilaTreasureRoom::BuildLight()
         Display->SetVisibility(false,true);
         P.Mount->SetVisibility(false,true);
     }
+    // An assay plate under the strapped logs leaves all six mineral mounts available.
+    TimberRack=BridgeFrame(RootComponent,{0,0,0});
+    const FRotator Flat=FRotator::ZeroRotator;
+    Part({-.08,0,-.49},{.14,1.65,.27},Bronze,false,Flat,BoxShape,TimberRack);
+    Part({-.151,0,-.49},{.024,1.59,.224},Window,false,Flat,BoxShape,TimberRack);
+    for (double S : {-1.,1.})
+    {
+        Part({-.166,.77*S,-.49},{.01,.026,.152},Amber,false,Flat,BoxShape,TimberRack);
+        Part({.206*S,.374*S,-.35+.026*S},{.66,.094,.112+.052*S},Graphite,false,
+            FRotator(0,-28.9,0),BoxShape,TimberRack);
+    }
+    TimberLabel=Sign(TEXT(""),{-.17,0,-.49},.169,FColor(255,224,155),180.,TimberRack);
+    TimberRack->SetVisibility(false,true);
     BeamFan->SetVisibility(false);
     Wave->SetVisibility(false);
 }
@@ -186,6 +200,9 @@ void AAquilaTreasureRoom::PreparePrizes()
 void AAquilaTreasureRoom::AnimateLight(float Seconds)
 {
     const bool Open=Tier>=0 && Reveal>0.f;
+    const auto& Hold=Mode->Cargo;
+    const bool Haul=Open && Hold.LastTimber>0;
+    const bool Still=Haul && AquilaInspection::ReducedMotion();
     // Move the two equipment racks away from the emerging specimens.
     const float Previous=Spread;
     Spread=FMath::FInterpConstantTo(Spread,Open && !bStock ? 1.f : 0.f,Seconds,1.65f);
@@ -193,6 +210,18 @@ void AAquilaTreasureRoom::AnimateLight(float Seconds)
         for (int I=0; I<2; ++I)
             Sides[I]->SetRelativeLocation(FVector(-245.,I ? 49. : -49.,0.)*FMath::SmoothStep(0.f,1.f,Spread));
     if (Open) Elapsed+=Seconds;
+    // Only construct and name this sample once the latch and lid have both cleared.
+    if (Haul && Reveal>=.36f)
+    {
+        if (!TimberRack->IsVisible())
+        {
+            RevealTimber(Hold.LastWoodKind,Hold.LastTimber);
+            TimberRack->SetVisibility(true,true);
+        }
+        const double Lift=Still ? 1. : FMath::SmoothStep(.36,.66,double(Reveal));
+        TimberRack->SetRelativeLocation({-54.,82.,242.+52.*Lift});
+        TimberRack->SetRelativeScale3D(FVector(.01+.99*Lift));
+    }
     // The main find is last. A staggered arc leaves it room to rise through the middle.
     for (int I=0;I<6;++I)
     {
@@ -206,21 +235,22 @@ void AAquilaTreasureRoom::AnimateLight(float Seconds)
         }
         if (!Visible) continue;
         const bool Hero=I==Tier;
-        const double Age=FMath::Max(0.,Elapsed-2.6*(.28+I/8.5));
+        const double Age=Still ? 1. : FMath::Max(0.,Elapsed-2.6*(.28+I/8.5));
         const double U=FMath::SmoothStep(0.,Hero ? .55 : .47,Age);
         const double Pop=FMath::Sin(U*UE_DOUBLE_PI);
-        const double Y=Hero ? 0. : .824*(I-(Tier-1)*.5);
+        const double Y=Hero ? (Haul ? -.82 : 0.) : .824*(I-(Tier-1)*.5);
         const double Bob=(Hero ? .044 : .027)*FMath::Sin(2.85*Age+I);
-        const double Z=Hero ? (Tier==0 ? 2.51 : 2.88) : 1.557+.14*Y*Y;
+        const double Z=Hero ? (Haul ? 3.04 : Tier==0 ? 2.51 : 2.88) : 1.557+.14*Y*Y;
         const FVector PrizePosition(Hero ? -.43 : -.81+.065*FMath::Square(Y),Y,Z+Bob);
         const FVector Pos=FMath::Lerp(FVector(-.22,0.,1.39),PrizePosition,U)+FVector(-.25,0.,Hero ? .48 : .425)*Pop;
         P.Mount->SetRelativeLocation(Pos*100.);
-        P.Mount->SetRelativeScale3D(FVector((Hero ? 1.08 : .546)*(.019+.981*U+.31*Pop)));
+        const double Scale=Hero ? (Haul ? .9 : 1.08) : .546;
+        P.Mount->SetRelativeScale3D(FVector(Scale*(.019+.981*U+.31*Pop)));
         P.Gem->SetRelativeRotation(FRotator(5.*FMath::Sin(2.*Age),40.*Age+150.*U+57.*I,3.*FMath::Cos(Age)));
         P.Orbit->SetRelativeRotation(FRotator(10.+11.*FMath::Sin(1.4*Age),180.,-36.*Age));
         Stamps[Reward0+I].Letter->SetVisibility(U>.88);
     }
-    if (!Open || Reveal<.148f)
+    if (!Open || Still || Reveal<.148f)
     {
         Wave->SetVisibility(false);
         BeamFan->SetVisibility(false);
@@ -238,7 +268,8 @@ void AAquilaTreasureRoom::AnimateLight(float Seconds)
     Shine.A=float(Lift*(.34+.38*Pulse+.16*Strike));
     Rays->SetVectorParameterValue(TEXT("TintColorAndOpacity"),Shine);
     BeamFan->SetVisibility(true);
-    BeamFan->SetRelativeLocationAndRotation(FVector(-1.,0.,152.+Top*(Tier==0 ? 99. : 136.)),FRotator(0.,180.,14.*Age));
+    const FVector Fan(-1.,Haul ? -82.*Top : 0.,152.+Top*(Haul ? 152. : Tier==0 ? 99. : 136.));
+    BeamFan->SetRelativeLocationAndRotation(Fan,FRotator(0.,180.,14.*Age));
     BeamFan->SetRelativeScale3D(FVector(1.,3.3+Pulse*2.3+Strike,4.1+Pulse*2.+Strike));
     const double WaveAge=FMath::Min(1.,Age/.845);
     Wave->SetVisibility(WaveAge<1.);

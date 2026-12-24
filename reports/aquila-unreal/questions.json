@@ -499,6 +499,225 @@
    "state": "open",
    "answer": null,
    "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r133-operation",
+   "short": "Next operation",
+   "ask": "Which ground operation should we work on next?",
+   "why": "In Danger 1 ground fights, the battleship saved 13 of 13 third loads. The cutter saved none of 13.",
+   "options": [
+    {
+     "v": "mine",
+     "label": "Test a harder mine"
+    },
+    {
+     "v": "cover",
+     "label": "Build timber barricades"
+    },
+    {
+     "v": "fleet",
+     "label": "Send two dropships"
+    },
+    {
+     "v": "ore",
+     "label": "Mine copper and silica"
+    },
+    {
+     "v": "lake",
+     "label": "Collect water at a lake"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r135-landing",
+   "short": "Next landing",
+   "ask": "What should we work on next?",
+   "why": "Two dropships would let you risk part of the haul. At Danger 3, one loss cost all six iron.",
+   "options": [
+    {
+     "v": "fleet",
+     "label": "Land two dropships"
+    },
+    {
+     "v": "warning",
+     "label": "Scout the next wave"
+    },
+    {
+     "v": "yard",
+     "label": "Buy more harvesters"
+    },
+    {
+     "v": "ore",
+     "label": "Mine copper and silica"
+    },
+    {
+     "v": "water",
+     "label": "Pump lake water"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r137-practice",
+   "short": "Try the dials",
+   "ask": "Should I add live dials to a separate Windows practice landing?",
+   "why": "Real guards, hits and lost loads would show whether the timing feels right. Your campaign would stay separate.",
+   "options": [
+    {
+     "v": "native",
+     "label": "Yes, start with forest defense (my recommendation)"
+    },
+    {
+     "v": "browser",
+     "label": "Keep the browser drill for now"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r143-expedition",
+   "short": "Next expedition",
+   "ask": "What should we work on next?",
+   "why": "I’d pick the harvester. You could grow a crew between trips while keeping the same ship.",
+   "options": [
+    {
+     "v": "yard",
+     "label": "Buy another harvester"
+    },
+    {
+     "v": "guards",
+     "label": "Test guard tactics"
+    },
+    {
+     "v": "ore",
+     "label": "Mine copper and silica"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r149-next",
+   "short": "Next pass",
+   "ask": "Which gameplay pass should we start next?",
+   "why": "I’d finish the counter while the new ship views are fresh.",
+   "options": [
+    {
+     "v": "counter",
+     "label": "Finish Pax’s counter"
+    },
+    {
+     "v": "recall",
+     "label": "Crew recall responses"
+    },
+    {
+     "v": "harvest",
+     "label": "Compare one and two harvesters"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r153-next",
+   "short": "Next step",
+   "ask": "What should we work on next?",
+   "why": "I’d compare harvesters first. We can see whether the first purchase changes the fight before adjusting prices.",
+   "options": [
+    {
+     "v": "harvest",
+     "label": "One harvester versus two"
+    },
+    {
+     "v": "recall",
+     "label": "Blue and Gold recall"
+    },
+    {
+     "v": "stations",
+     "label": "A second station"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r155-next",
+   "short": "Next step",
+   "ask": "Which part should we work on next?",
+   "why": "I’d start with scouting. In the same fight, the second trip cost the solo crew its last four guards.",
+   "options": [
+    {
+     "v": "scout",
+     "label": "Scout Salt Reach"
+    },
+    {
+     "v": "recall",
+     "label": "Blue and Gold recall"
+    },
+    {
+     "v": "station",
+     "label": "A second station"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r157-next",
+   "short": "Next step",
+   "ask": "What should we work on next?",
+   "why": "I’d start with guard targeting. We can try it without making the guns stronger or the waves weaker.",
+   "options": [
+    {
+     "v": "priority",
+     "label": "Guard targeting"
+    },
+    {
+     "v": "retreat",
+     "label": "Guard retreat"
+    },
+    {
+     "v": "station",
+     "label": "A second station"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
+  },
+  {
+   "id": "aquila-unreal-r161-escort",
+   "short": "Try the guard",
+   "ask": "How does giving the guard an order this way feel?",
+   "why": "I’d judge it by whether you can predict where the guard will go before the raiders arrive.",
+   "options": [
+    {
+     "v": "keep",
+     "label": "Keep this pattern"
+    },
+    {
+     "v": "refine",
+     "label": "Keep the idea, change the interaction"
+    },
+    {
+     "v": "other",
+     "label": "Try a different approach"
+    }
+   ],
+   "state": "open",
+   "answer": null,
+   "page": "Aquila Unreal version"
   }
  ]
 }

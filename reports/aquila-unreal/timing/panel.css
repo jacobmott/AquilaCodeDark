@@ -1,0 +1,75 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#2e4953;--mint:#74edd2;--sub:#acc4cc;--gold:#ffc66d;--sky:#8ad9ff}
+body{margin:0;background:#07171e;color:#f1f8f9;font:14px/1.45 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1140px;margin:auto;padding:clamp(12px,2.5vw,28px)}
+header,.controls,.line,.readout,.sets{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+header,.line,.readout{justify-content:space-between}
+small,.readout{font:600 11px/1.5 Consolas,monospace;letter-spacing:.115em;color:var(--mint)}
+h1{margin:2px 0 0;font-size:clamp(23px,3vw,32px);line-height:1.1;letter-spacing:-.035em}
+p{margin:.5em 0}
+.intro,footer,details{color:var(--sub)}
+.intro{margin:9px 0 15px}
+button,select{background:#142d39;color:#e6f4f7;border:1px solid #375863;border-radius:6px;cursor:pointer;font:600 13px/1.25 'Segoe UI',sans-serif;min-height:33px;padding:6px 10px}
+button:hover,select:hover{background:#234452;border-color:#76acb9}
+button:disabled{cursor:default;opacity:.6}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid white;outline-offset:2px}
+.primary{background:var(--mint);color:#062722;border-color:var(--mint);min-width:79px}
+.primary:hover{background:#98ffe2}
+.sets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:0 0 12px}
+.sets button{font-size:12px;min-height:29px;font-weight:500;padding:5px 8px;flex:1 0 auto}
+.sets button[aria-pressed=true],#toggle[aria-pressed=true]{border-color:var(--mint);color:var(--mint);background:#113d3b}
+.sets kbd{font:bold 12px Consolas,monospace;color:var(--mint);margin-right:6px}
+.columns{display:grid;grid-template-columns:minmax(0,1.66fr) minmax(280px,1fr);gap:14px}
+.map,.knobs{background:#0d222b;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
+.readout{padding:10px 12px;letter-spacing:.05em;color:var(--sub)}
+.readout b{font:600 15px 'Segoe UI';color:white;margin-left:3px;letter-spacing:0}
+#gate[data-urgent=yes]{color:#ffaaa3}
+canvas{display:block;width:100%;aspect-ratio:1200/616}
+.ships{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:10px}
+.ship{display:flex;flex-direction:column;gap:5px;align-items:flex-start;text-align:left;padding:10px;color:var(--sky);border-top:2px solid currentColor}
+#gold{color:var(--gold)}
+.ship span{font-size:12px;font-weight:500;color:#e8f2fa}
+.ship[data-ready=yes]{background:#1a4947;box-shadow:0 0 0 1px var(--mint)}
+.map .line{padding:0 11px 9px;gap:6px}
+input{accent-color:var(--mint);vertical-align:middle}
+#result{padding:10px 12px;background:#16333d;font-size:14px;color:#e6f5f8}
+#result.win{color:var(--mint)}
+#result.late{color:var(--gold)}
+#previous{font-size:12px;color:var(--sub);padding:7px 12px}
+.knobs{padding:12px}
+#dials{margin:6px -4px}
+.dial{display:grid;grid-template-columns:1fr auto;padding:4px 9px;border-left:3px solid transparent;cursor:pointer;gap:0 4px}
+.dial.active{background:#183841;border-color:var(--mint)}
+.dial output{color:var(--mint);font:600 13px/20px Consolas,monospace}
+.dial input{width:100%;height:17px;margin:1px 0;cursor:ew-resize;grid-column:1/-1}
+.dial.off output{color:#fdcc82}
+#card{background:#0a1b23;padding:10px 12px;border-radius:6px;border:1px solid var(--line)}
+#watch{color:#c5dbe2;font-size:13px;margin-bottom:0}
+footer{font-size:12px;margin-top:12px}
+footer .line{justify-content:flex-start;gap:8px}
+#note{margin-top:6px;color:var(--mint)}
+b,summary{color:#e3f7fb}
+details{margin-top:10px;padding:8px 0;border-top:1px solid var(--line)}
+summary{cursor:pointer}
+@media(max-width:727px){
+ .columns{grid-template-columns:1fr;gap:8px}
+ .sets{display:flex}
+ .sets button{flex-grow:0}
+ .knobs{padding:8px 10px}
+ #dials{display:grid;grid-template-columns:1fr 1fr}
+ .dial{padding:5px 6px;font-size:12px}
+ .dial output{font-size:12px}
+ .map .line{font-size:13px}
+ .ship{padding:8px}
+}
+@media(max-width:440px){
+ .dial{grid-template-columns:1fr}
+ .readout{font-size:10px;letter-spacing:0;padding:8px}
+ .readout b{font-size:13px}
+ .ship strong{font-size:12px}
+ .controls{width:100%}
+ .controls>*{flex:1}
+ .sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .sets button:nth-child(7){grid-column:1/-1}
+ .sets button{padding:5px}
+}

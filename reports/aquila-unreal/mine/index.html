@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aquila · The last cut</title>
+<style>
+* {box-sizing:border-box}
+html,body,main {margin:0;height:100%;width:100%;overflow:hidden}
+body {background:#050d19;color:#f1fcff;font:16px/1.32 "Segoe UI",system-ui,sans-serif}
+main {display:grid;grid-template-rows:minmax(0,1fr) auto}
+canvas {display:block;width:100%;height:100%;touch-action:none;outline:none}
+canvas:focus-visible {outline:2px solid #78fff3;outline-offset:-3px}
+footer {text-align:center;padding:.4em .6em .55em;background:linear-gradient(#0c1d2a,#05121f);border-top:1px solid #264252}
+#order {font-size:clamp(14px,1.58vw,19px);font-weight:600;text-wrap:balance}
+#keys {color:#afc9dc;font-size:clamp(12px,1.33vw,15px);margin-top:.23em;text-wrap:balance}
+@media(max-height:420px){footer{padding:.24em .5em} #order{font-size:13px} #keys{font-size:11px}}
+</style>
+<script type="importmap">{"imports":{"three":"../escort/three.module.js"}}</script>
+</head>
+<body>
+<main>
+  <canvas tabindex="0" role="application" aria-label="Aquila. Set the miner’s return order. 1 for two trips, 2 for three trips, P to change planet. Enter to launch." aria-describedby="order keys">Choose the iron load before launch.</canvas>
+  <footer>
+    <div id="order" role="status" aria-live="polite">Lowering the mine into place…</div>
+    <div id="keys">Pick a stack of iron to set the last trip.</div>
+  </footer>
+</main>
+<script type="module">
+import('./orders.js').catch(error=>{
+    console.error(error);
+    document.querySelector('#order').textContent='The mine could not open.';
+    document.querySelector('#keys').textContent='Open the local report with WebGL 2 enabled.';
+});
+</script>
+</body>
+</html>

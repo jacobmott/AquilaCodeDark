@@ -1,0 +1,281 @@
+{
+  "round": 167,
+  "utc": "2026-12-24T11:32:44.048649+00:00",
+  "engine": "Epic Games Launcher 5.9.0 CL 61469031",
+  "build": "EX",
+  "files": [
+    "native/Aquila/Source/Aquila/AquilaAtlas.h",
+    "native/Aquila/Source/Aquila/AquilaExtractionTour.inl",
+    "native/Aquila/Source/Aquila/AquilaKestrel.cpp"
+  ],
+  "package": {
+    "C:\\AquilaLocal\\Unreal167\\buildEX\\Windows\\Aquila.exe": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0",
+    "C:\\AquilaLocal\\Unreal167\\buildEX\\Windows\\Aquila\\Binaries\\Win64\\Aquila.exe": "9b5ac6a50a1a72fd3f470069c7cad8e4d6ff57e1314232e8aae7bf41d5c9a285",
+    "D:\\OtherProjects\\AquilaCodeDark\\.runtime\\arena67\\packageEX.log": "1a3fb09ab2d5094de49ef1b3cd5332798295df171923ed9f80ce3a45c3b549af",
+    "D:\\OtherProjects\\AquilaCodeDark\\.runtime\\arena67\\srcEX.json": "c080169e093ae7e5f5c273c9b07eef9b3f31f301cbfa48d3b0c05770ae00efa8"
+  },
+  "attempts": {
+    "EV": "Build stopped before launch. Stage draw functions were private. Moved preview drawing to the atlas.",
+    "EW": "Build stopped before launch on a name collision. Renamed the path origin.",
+    "EX": "Built both Windows targets. Cooked, packaged and filmed in isolation."
+  },
+  "staging": {
+    "path": "C:/AquilaLocal/Unreal166/project",
+    "disposition": "Reused the previous verified staging copy for all builds. Existing packages, earlier recordings and original assets unchanged. Previous automatic removal block still recorded in native-kestrel.json. No duplicate staging tree.",
+    "bytesAfterBuild": 8520618374
+  },
+  "capture": "C:/AquilaLocal/Unreal167/captures/20261224T110001.621993Z",
+  "recording": ".runtime/fighter-arena/20261224T110001.621993Z",
+  "observations": [
+    "Chart flight | 180 frames",
+    "Chart flight | 360 frames",
+    "Extraction launch | Xanen | Alneth 000108 | planet Iovos 2 | Xanen silk | 7 supplies out",
+    "Extraction home | 8 crates 6 ore | 25 supplies | 5 green",
+    "Kestrel resumed | 7.200 seconds | Thalsir | armor | escort",
+    "Kestrel return | 3 logs | wreck 0 | 9 sealed crates | 894 frames",
+    "Kestrel resumed | 7.200 seconds | Thalsir | rack | escort",
+    "Kestrel return | 0 logs | wreck 1 | 9 sealed crates | 894 frames",
+    "Kestrel resumed | 7.200 seconds | Thalsir | rack | ramp",
+    "Kestrel return | 2 logs | wreck 0 | 10 sealed crates | 894 frames",
+    "Kestrel next crate | 2 logs still sealed",
+    "Timber opened | 8421 frames | 10 crates | 3 Pine | stock 40 | sealed 9",
+    "Extraction filmed | 8421 frames | 10 crates | 6 ore | grade 2 | stock 40 | sealed 9"
+  ],
+  "seen": {
+    "5642": "Shield arc over armored shoulder, lever focused",
+    "5857": "Armor took the hit",
+    "6538": "Exposed hull, lethal warning at lever",
+    "7066": "Wreck and no recovery",
+    "7430": "Cross moved to exposed logger",
+    "7978": "Disabled logger, rising ship and two logs safe"
+  },
+  "safeguards": {
+    "revision": 151681,
+    "parent": 151680,
+    "desktopFiles": 3,
+    "profiles": "Isolated user, duel, campaign, cargo and shipyard folders. Both journals and both original simulator wins matched before and after. No injected input."
+  },
+  "films": {
+    "trip": {
+      "file": "C:/AquilaLocal/Unreal167/captures/20261224T110001.621993Z/Aquila-Extraction.mp4",
+      "sha256": "2224c37d52da925ac9fe68c5b371b8e50aff73d1f067d9b232b46d7ecedcc50c",
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "avg_frame_rate": "30/1",
+        "duration": "280.700000",
+        "nb_frames": "8421",
+        "bytes": 277301298,
+        "stops": {
+          "menu": 0,
+          "universe": 44,
+          "filters": 84,
+          "galaxy": 277,
+          "planet": 414,
+          "base": 549,
+          "loadout": 669,
+          "fitting": 873,
+          "combat": 1011,
+          "salvage": 1455,
+          "fast": 1539,
+          "repairs": 1563,
+          "haul": 1750,
+          "extract": 1757,
+          "return": 1918,
+          "flyport": 1919,
+          "pier": 2016,
+          "relay": 2196,
+          "modules": 2407,
+          "recycler": 2547,
+          "ready": 2614,
+          "collect": 2669,
+          "yard": 2905,
+          "cutter": 2953,
+          "escort": 3208,
+          "frigate": 3463,
+          "flagship": 3718,
+          "flyby": 3808,
+          "machine": 3990,
+          "weld": 4325,
+          "keel": 4685,
+          "corvette": 4955,
+          "gantry": 5170,
+          "kestrel": 5308,
+          "timberrun": 5656,
+          "rackplan": 6201,
+          "rackrun": 6549,
+          "rampplan": 7094,
+          "ramprun": 7442,
+          "dockend": 8126,
+          "treasure": 8162,
+          "reveal": 8259
+        }
+      },
+      "marks": [
+        [
+          "menu",
+          "PvE Extraction"
+        ],
+        [
+          "combat",
+          "Wave one"
+        ],
+        [
+          "extract",
+          "Jump home"
+        ],
+        [
+          "yard",
+          "Meet Pax"
+        ],
+        [
+          "kestrel",
+          "Armor and logger escort"
+        ],
+        [
+          "timberrun",
+          "Armor under fire"
+        ],
+        [
+          "rackplan",
+          "Rack and logger escort"
+        ],
+        [
+          "rackrun",
+          "Exposed hull"
+        ],
+        [
+          "rampplan",
+          "Rack and ramp guard"
+        ],
+        [
+          "ramprun",
+          "Exposed logger"
+        ],
+        [
+          "treasure",
+          "Treasure Room"
+        ],
+        [
+          "reveal",
+          "Open the crate"
+        ]
+      ],
+      "poster": {
+        "file": "C:/AquilaLocal/Unreal167/captures/20261224T110001.621993Z/Kestrel-trip.png",
+        "sha256": "f5f9f8fb8d6d7bdec8265a8cf648b3af43be37cba413abaf2ac664ccc8c9cfc4",
+        "frame": 5608
+      }
+    },
+    "compare": {
+      "file": "C:/AquilaLocal/Unreal167/captures/20261224T110001.621993Z/Aquila-Thalsir.mp4",
+      "sha256": "98548dfcce52404e3f738e0093f087f4bc3cfdf3d2daffeca06129039f4780b2",
+      "stream": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 850,
+        "avg_frame_rate": "30/1",
+        "duration": "48.000000",
+        "nb_frames": "1440",
+        "bytes": 33527257,
+        "stops": {
+          "fitting": 0,
+          "bomber": 192,
+          "damage": 342,
+          "post": 720,
+          "intercept": 912,
+          "loss": 1062
+        }
+      },
+      "marks": [
+        [
+          "fitting",
+          "Fitting"
+        ],
+        [
+          "bomber",
+          "Bomber"
+        ],
+        [
+          "damage",
+          "Hull hit"
+        ],
+        [
+          "post",
+          "Guard post"
+        ],
+        [
+          "intercept",
+          "Intercept"
+        ],
+        [
+          "loss",
+          "Logger hit"
+        ]
+      ],
+      "poster": {
+        "file": "C:/AquilaLocal/Unreal167/captures/20261224T110001.621993Z/Kestrel-compare.png",
+        "sha256": "8aef94d579b6b202335bd970c3da045c47c0821e6cd77cd5767b77ca92cedd90",
+        "frame": 42
+      }
+    }
+  },
+  "windowsShortcuts": [
+    {
+      "name": "Extraction",
+      "path": "C:\\Users\\jacob\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Aquila – Extraction.lnk",
+      "previous": "AADF2A4C2D6BC404C842FC8E332EEA9DB8899008933DC8AC002D536CD7ADEC53",
+      "backup": "D:\\OtherProjects\\AquilaCodeDark\\.runtime\\arena67\\round167-history-original.lnk",
+      "arguments": "-3.14 -B -X utf8 \"D:\\OtherProjects\\AquilaCodeDark\\scripts\\ship-art-review\\fighter_arena.py\" --game \"C:\\AquilaLocal\\Unreal167\\buildEX\\Windows\\Aquila.exe\" --mode Menu --history",
+      "hash": "A4EAB2466EB21D996BA7BC0E4A61BD5612CD218E17F1468933B421BCE83F6F17"
+    },
+    {
+      "name": "Forest Practice",
+      "path": "C:\\Users\\jacob\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Aquila – Forest Practice.lnk",
+      "previous": "E16984E9C3A0E38B8CCA1A6563FD618406F8C0C52842A41837BD7A93BFE83E9A",
+      "backup": "D:\\OtherProjects\\AquilaCodeDark\\.runtime\\arena67\\round167-practice-original.lnk",
+      "arguments": "-3.14 -B -X utf8 \"D:\\OtherProjects\\AquilaCodeDark\\scripts\\ship-art-review\\fighter_arena.py\" --game \"C:\\AquilaLocal\\Unreal167\\buildEX\\Windows\\Aquila.exe\" --mode Menu --practice",
+      "hash": "9C4797C3AC75086368E8B7E8B76ED490250DC2F948D4E37EA8832A7CB508BE4B"
+    }
+  ],
+  "comparison": {
+    "source": "Full trip. Same campaign, in order. The second flight appears twice. All cues relative to launch at 30 fps.",
+    "frames": [
+      -72,
+      540
+    ],
+    "exclusiveEnd": true,
+    "halfSpeed": [
+      120,
+      228
+    ],
+    "flights": [
+      "timberrun",
+      "rackrun",
+      "ramprun"
+    ],
+    "method": "Compare armor against the rack with the guard on the logger. With rack unchanged, compare logger escort against ramp guard. FFmpeg combines and labels game frames. No generated imagery or sound."
+  },
+  "timing": {
+    "startUTC": "2026-12-24T10:43:20Z",
+    "combinedScriptMilliseconds": 0,
+    "notes": "No separate automated test scripts. One required full playthrough. Builds, recording, encoding, inventory and launch checks counted separately."
+  },
+  "limits": "Shorter waits. Direct campaign orders through the film route. No hand play, speaker, Android, long run or reduced motion checks. The three outcomes use fixed contract rules. Ordinary expeditions, mining and practice unchanged.",
+  "review": {
+    "report": "aquila-unreal round 167",
+    "delivery": "Local report returned 200. Both film links returned 206 for a byte range. Paseo reconnected and showed both film captions and chapter controls.",
+    "captures": "C:/AquilaLocal/Unreal167/captures/.runtime/recordings/inventory.json",
+    "capturePaths": 8785,
+    "workspace": ".runtime/recordings/inventory.json",
+    "workspacePaths": 51598,
+    "missingOrReplaced": 0,
+    "unclassified": 0,
+    "retention": "Keep source frames, exports, posters and review copies until Jake has watched them."
+  },
+  "evidence": [
+    "native/Aquila/README.md#kestrel-timber-contracts",
+    "Docs/Plans/PVE_EXTRACTION.md#thalsir-under-fire"
+  ]
+}

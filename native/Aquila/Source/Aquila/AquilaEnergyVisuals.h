@@ -7,6 +7,12 @@ class UStaticMeshComponent;
 
 namespace AquilaEnergy
 {
+    // Glancing armor sparks follow the plate. Hull hits keep their outward spray.
+    inline FVector ArmorSpark(const FVector& Normal,const FVector& Scatter)
+    {
+        return (Scatter-Normal*(Scatter | Normal)+Normal*.22).GetSafeNormal();
+    }
+
     UMaterialInterface* Material();
     FLinearColor Tint(EAquilaWeapon Weapon);
     void Style(UStaticMeshComponent& Part,EAquilaWeapon Weapon,bool bBolt,bool bGlacier);

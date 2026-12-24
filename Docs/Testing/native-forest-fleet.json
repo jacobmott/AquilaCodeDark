@@ -1,0 +1,506 @@
+{
+  "round": 136,
+  "utc": "2026-12-22T12:20:45.978554+00:00",
+  "engine": "Epic Games Launcher Unreal 5.9.0 CL 61469031",
+  "buildTag": "DO",
+  "previousPlayable": "DM",
+  "source": {
+    "manifest": {
+      "file": ".runtime/arena67/srcDO.json",
+      "sha256": "b4c2770482ff9ea7206765042e852a1e60c79e384f064fb07ae715c60966bfbc"
+    },
+    "changes": [
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlas.cpp",
+        "sha256": "9e907d1b3646de3a7da7d32256c95e064ee6b8a340cbc7af51b5719ee822cb43"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlas.h",
+        "sha256": "6714bba9cbd4dcb6197470c5cb43f99f785ff6670590ccdddf14a0ee424964fa"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasDocks.cpp",
+        "sha256": "5f7cb1fc6778c5268680e7cf4d5204611cd4995e2ff49bde890d44c77cd22889"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaCargo.cpp",
+        "sha256": "dde0fe40e4b76b38b069adc62938952ab1825f53e979a84457c55ef5c1862a72"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaCargoTests.cpp",
+        "sha256": "3fb1b854de9fc117a02e0849d1f55e22ec5d1098903268b002dd5766efbdfe49"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaExtractionTour.inl",
+        "sha256": "2ac0ca40167eef7553a2fcb2bf5c9e1f12a09b542905c8a57c362ec5ab34b6db"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaForest.cpp",
+        "sha256": "3802fd1a536ea33e08faea51c41479c7c403255053c4b7a8d12afa16f58068a3"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaForester.cpp",
+        "sha256": "5341c9884c14ea9d2fdaa6e0321a33b745fdf7fcef1970bfa7a366ac1ef0faf4"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLanding.cpp",
+        "sha256": "e8e30dc1119eb4b127991623c2237e7275e006ef615f5e19243fc6228df21615"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLanding.h",
+        "sha256": "6a7f7ed02f2e581bc0deb60c80eb398a0fe72c54f2d02b23c410972a6ad424b4"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLandingScene.cpp",
+        "sha256": "ecdb214053b2e75fd3c51f1ba804ed033c51d6675f92409b0dafc139f2106c75"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLandingTour.inl",
+        "sha256": "d0b375587a7ce22d8b854e5d8aa8575f61ddb111980e9eed802b59bec40030b0"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLandingViews.cpp",
+        "sha256": "a19995429d995b9c8e8eb92024720292e183179191ec2e67fbe74f8c429f6c55"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaOrbitBattle.h",
+        "sha256": "c48c870fe675b4fe00ad5550b0f49695b6f67828321914afcc0d645bf488223f"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaOrbitWaves.cpp",
+        "sha256": "b01d287f1956d97dca781b032d24a743d8532789a07425caf0b457113e9a42c1"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaOrbitWaveTests.cpp",
+        "sha256": "9fca36510c63060946fa4ddbdc8c9a2246093880ae6a0b066e66b14982b940f1"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaStronghold.h",
+        "sha256": "dfa6e2e70a6b0a9b438b67d37e7bd133cb07bf9eb7d4ad90472d195abceeb584"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaWalkerBattle.cpp",
+        "sha256": "3c724440c877de59676f601ae028b5e4f26b843b4b5f585e8383047215e550f3"
+      }
+    ],
+    "tools": [
+      {
+        "file": "scripts/ship-art-review/fighter_arena.py",
+        "sha256": "00eeaf84ed993a3bd6d37b8bed60fdc8b1e4794561178b3894738e2df02be394"
+      },
+      {
+        "file": "scripts/ship-art-review/extraction_film.py",
+        "sha256": "918c70cecaa0c381513ff535aa3ba533041819cfca3d568b34dd0c1992ef2b4f"
+      },
+      {
+        "file": "scripts/tests/test_landing_film.py",
+        "sha256": "563c601a71d32e5019aea22e038c37b72d877ac1ccfbcedf3c97179f1d966ed8"
+      }
+    ]
+  },
+  "package": {
+    "file": ".runtime/arena67/buildDO/Windows/Aquila.exe",
+    "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+  },
+  "build": {
+    "file": ".runtime/arena67/packageDO.log",
+    "sha256": "a4dda2473dc1f3af5cd19385dd05a1150b42fba4494368eb619f929ec460cd0a"
+  },
+  "binary": {
+    "file": ".runtime/arena67/buildDO/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "e23895d6d2e625f86c79c35ef99a1c6b6eff45c189cee2c7ce1423c750ec6a13"
+  },
+  "runs": [
+    {
+      "folder": ".runtime/fighter-arena/20261222T120138.923294Z",
+      "build": "DO",
+      "manifest": {
+        "file": ".runtime/arena67/srcDO.json",
+        "sha256": "b4c2770482ff9ea7206765042e852a1e60c79e384f064fb07ae715c60966bfbc"
+      },
+      "frames": 0,
+      "action": "automation",
+      "checks": {
+        "Cargo": "Success",
+        "Fabrication": "Success",
+        "OrbitWaves": "Success",
+        "Shipyard": "Success"
+      },
+      "passed": true,
+      "proof": [
+        "Fleet risk | first 0 | last hull 0 | logs 4 | tick 2452",
+        "Fleet risk | first 1 | last hull 0 | logs 4 | tick 2503",
+        "Fleet verified | two pads | both recall orders | 4 then 12 logs | early jump | reloaded"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T120138.923294Z/game.log",
+        "sha256": "a27d0f2101a1d4fe9721a2212c5301a1dc1e9e30099fa3eb28ee6703197481c9"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T120138.923294Z/result.json",
+        "sha256": "7fbb111752266ddced42eceb1b391573b1fecb832438a797545226ee56a19e2b"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T120216.955977Z",
+      "build": "DO",
+      "manifest": {
+        "file": ".runtime/arena67/srcDO.json",
+        "sha256": "b4c2770482ff9ea7206765042e852a1e60c79e384f064fb07ae715c60966bfbc"
+      },
+      "frames": 2460,
+      "action": "fleet",
+      "checks": {
+        "Extraction": "Success"
+      },
+      "passed": true,
+      "proof": [
+        "Forest terrain | danger 1 | kind 0 | trees 189 | dry 21382.11 m2",
+        "Forest fleet | Blue 4 in orbit | Gold active | wave 2 | reloaded",
+        "Forest fleet | Blue 4 Gold 8 | 12 logs | wave 4 | 0 guards | hulls 300 267",
+        "Forest fleet | 12 sealed | 0 iron | port reload",
+        "Landing verified | 2166 frames | 10 crates | 0 guards",
+        "Timber opened | 2460 frames | 10 crates | 12 Pine | stock 24 | sealed 9",
+        "Extraction filmed | 2460 frames | 10 crates | 0 ore | grade 1 | stock 24 | sealed 9"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T120216.955977Z/game.log",
+        "sha256": "75ee39b8ef81f48c15103839cd83b891e07cd73e13b4db3cb8b78a7d24fb552a"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T120216.955977Z/result.json",
+        "sha256": "fbd965ba7fa9dbb4d6d6a291d3397247508f2025e7e3f35b699d8df64c0eb8f0"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T120841.307523Z",
+      "build": "DO",
+      "manifest": {
+        "file": ".runtime/arena67/srcDO.json",
+        "sha256": "b4c2770482ff9ea7206765042e852a1e60c79e384f064fb07ae715c60966bfbc"
+      },
+      "frames": 3993,
+      "action": "trip",
+      "checks": {
+        "Extraction": "Success"
+      },
+      "passed": true,
+      "proof": [
+        "Extraction filmed | 3633 frames | 8 crates | 6 ore | grade 1 | stock 18 | sealed 7"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T120841.307523Z/game.log",
+        "sha256": "d7d0d3663b6d29423df8274668af3cf7efea750970614beede7ed1a477d372b4"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T120841.307523Z/result.json",
+        "sha256": "f76516601d5121f0e4d808434cabb011d8346d0a2e7cb50e93ef63d344163353"
+      }
+    }
+  ],
+  "films": {
+    "fleet": {
+      "file": ".runtime/fighter-arena/20261222T120216.955977Z/Aquila-Fleet.mp4",
+      "sha256": "1c999d25337fecc0e1841e39b3143225bda5d0ac4b3a70324b45a90ed4ef82f7",
+      "poster": {
+        "file": ".runtime/fighter-arena/20261222T120216.955977Z/frames/Loop0043.png",
+        "sha256": "e0912a93523572c49e9dcc0f6d62ad8313a79679bc0061a0b4e01617a1efb8a9"
+      },
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "82.000000",
+        "nb_read_frames": "2460",
+        "bytes": 84069360,
+        "stops": {
+          "fleet": 0,
+          "guards": 136,
+          "ramps": 200,
+          "trail": 290,
+          "cut": 430,
+          "gold": 563,
+          "returning": 739,
+          "load": 840,
+          "decision": 970,
+          "lift": 1060,
+          "orbit": 1250,
+          "road": 1430,
+          "second": 1680,
+          "lastCall": 1870,
+          "secondLift": 1915,
+          "home": 2105,
+          "treasure": 2201,
+          "reveal": 2298
+        }
+      },
+      "marks": [
+        [
+          "fleet",
+          "Two ships at one forest"
+        ],
+        [
+          "guards",
+          "Split the guards"
+        ],
+        [
+          "ramps",
+          "Four harvesters"
+        ],
+        [
+          "trail",
+          "Separate trails"
+        ],
+        [
+          "cut",
+          "Blue cuts near the shore"
+        ],
+        [
+          "gold",
+          "Gold loads timber"
+        ],
+        [
+          "returning",
+          "Back to both ships"
+        ],
+        [
+          "load",
+          "Stow the logs"
+        ],
+        [
+          "decision",
+          "Both holds ready"
+        ],
+        [
+          "lift",
+          "Call Blue back"
+        ],
+        [
+          "orbit",
+          "Gold keeps cutting"
+        ],
+        [
+          "road",
+          "Defend the road"
+        ],
+        [
+          "second",
+          "A second load"
+        ],
+        [
+          "lastCall",
+          "Eight logs on Gold"
+        ],
+        [
+          "secondLift",
+          "Call Gold back"
+        ],
+        [
+          "home",
+          "Twelve logs sealed"
+        ],
+        [
+          "treasure",
+          "Treasure Room"
+        ],
+        [
+          "reveal",
+          "Open the haul"
+        ]
+      ],
+      "receipt": {
+        "file": "Docs/Testing/fleet-review-20261222T120216.955977Z.ledger-record.json",
+        "sha256": "ee1ef60a16b14710169db4848a9007676654ba17c0cf615a83445ed57c4c453c"
+      }
+    },
+    "trip": {
+      "file": ".runtime/fighter-arena/20261222T120841.307523Z/Aquila-Extraction.mp4",
+      "sha256": "c50e29cbd83a52d175a03b3575face077529232d436ea552e410721e0ebb82fc",
+      "poster": {
+        "file": ".runtime/fighter-arena/20261222T120841.307523Z/frames/Loop1150.png",
+        "sha256": "4e9ac65263995d5494ad8c60130887a07d8a47e0229f6336456e2fc5b1eb0bc4"
+      },
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "121.100000",
+        "nb_read_frames": "3633",
+        "bytes": 140510193,
+        "stops": {
+          "menu": 0,
+          "universe": 44,
+          "filters": 84,
+          "galaxy": 277,
+          "planet": 414,
+          "base": 549,
+          "loadout": 669,
+          "fitting": 873,
+          "combat": 1011,
+          "salvage": 1455,
+          "fast": 1539,
+          "repairs": 1563,
+          "haul": 1750,
+          "extract": 1757,
+          "return": 1918,
+          "flyport": 1919,
+          "pier": 2016,
+          "relay": 2196,
+          "modules": 2407,
+          "recycler": 2547,
+          "ready": 2614,
+          "collect": 2669,
+          "corvette": 2933,
+          "gantry": 3061,
+          "dockend": 3338,
+          "treasure": 3374,
+          "reveal": 3471
+        }
+      },
+      "marks": [
+        [
+          "menu",
+          "PvE Extraction"
+        ],
+        [
+          "filters",
+          "Speed and blast radius"
+        ],
+        [
+          "galaxy",
+          "Danger one"
+        ],
+        [
+          "planet",
+          "Choose a planet"
+        ],
+        [
+          "base",
+          "Found a base and fit a cutter"
+        ],
+        [
+          "fitting",
+          "Fit the cutter"
+        ],
+        [
+          "combat",
+          "Wave one"
+        ],
+        [
+          "salvage",
+          "Gather the wrecks"
+        ],
+        [
+          "repairs",
+          "Service the ship"
+        ],
+        [
+          "extract",
+          "Jump home"
+        ],
+        [
+          "flyport",
+          "Free flight"
+        ],
+        [
+          "pier",
+          "Service pier"
+        ],
+        [
+          "relay",
+          "Freight dock"
+        ],
+        [
+          "modules",
+          "Recovered modules"
+        ],
+        [
+          "recycler",
+          "Install the recycler"
+        ],
+        [
+          "ready",
+          "One minute later"
+        ],
+        [
+          "collect",
+          "Collect supplies"
+        ],
+        [
+          "corvette",
+          "Shipyard"
+        ],
+        [
+          "gantry",
+          "Inspect the ship"
+        ],
+        [
+          "treasure",
+          "Treasure Room"
+        ],
+        [
+          "reveal",
+          "Open the crate"
+        ]
+      ],
+      "receipt": {
+        "file": "Docs/Testing/fleet-review-20261222T120841.307523Z.ledger-record.json",
+        "sha256": "562da3330f0f6b677a3255e5ee14685813fbe89ea5bcc91a2c9ef8669575e39e"
+      }
+    }
+  },
+  "settings": {
+    "galaxy": 1433,
+    "planet": 1,
+    "system": 264,
+    "danger": 1,
+    "tier": 3,
+    "walkers": [
+      "Siege",
+      "Flight"
+    ],
+    "guards": 6,
+    "harvestersPerShip": 2,
+    "logsPerTrip": 4,
+    "blueRecall": 1170,
+    "goldRecall": 2025,
+    "rate": 30
+  },
+  "campaign": "Fresh isolated campaign. The review starts with enough progress and supplies to build a research battleship. One landing against real ground and orbital opposition. Both crews deliver one sealed haul. The reveal and both recalls were reloaded. Separate full trip with shortened waits.",
+  "combat": "Separate ground comparison without orbital attackers or auto-collection. At Danger 1 all six guards split between two ships. Recall one at 1170. Jump with 4, recall the other at 2025 to recover 12, or leave it for the third load. Tested both orders.",
+  "scope": "Existing hull access at one local base. No individual purchases, extra stations, new endgame or new materials. Initial crew size, key bindings and slot booking are provisional.",
+  "timing": {
+    "startUTC": "2026-12-22T11:47:31.680Z",
+    "combatMilliseconds": 29176,
+    "captureRuleTestsMilliseconds": 939,
+    "combinedScriptMilliseconds": 56852,
+    "elapsedMilliseconds": 2164494,
+    "sharePercent": 2.63,
+    "notes": "Includes package verification, evidence checks, report playback, receipt comparison and startup checks. Builds, filming, encoding and inventory tracked separately. Notify at five percent per change."
+  },
+  "localVerification": {
+    "round": 136,
+    "reportFilesMatchedOverHTTP": 4,
+    "videoRangeRequestsPassed": 2,
+    "fleetChapterTargetsPassed": 18,
+    "tripChapterTargetsPassed": 21,
+    "filmsInLocalLedgerBySHA256": 2,
+    "temporaryFilesThisRound": 6459,
+    "temporaryBytesThisRound": 12411857249,
+    "inventoryMissingOrReplaced": 0,
+    "inventoryUnclassified": 0,
+    "startupCheck": "Only the pre-existing ShipHulls guide link to the missing AI_Concept_Exploration_Generator.md download failed."
+  },
+  "limits": [
+    "Manual controls",
+    "Speaker playback",
+    "Long runs",
+    "Android",
+    "All system dangers and walker combinations"
+  ],
+  "protection": "Checked both original simulator wins and both real journals for every launch. Separate review profiles. No input injection. Local only."
+}

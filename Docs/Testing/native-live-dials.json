@@ -1,0 +1,1278 @@
+{
+  "round": 141,
+  "timing": {
+    "startUTC": "2026-12-22T22:51:22.092Z",
+    "combinedScriptMilliseconds": 43812,
+    "elapsedMilliseconds": 2534356,
+    "sharePercent": 1.73,
+    "notes": "Cumulative through startup, evidence, ledger, playback and source checks including reruns. Builds, review walkthroughs, encoding and recording inventory counted separately."
+  },
+  "localVerification": {
+    "shortcuts": [
+      {
+        "name": "Extraction",
+        "previous": "D96D1F22B8162F2D5F44F6C2827E387B1B01C4B843186DFA7845A18F363CA571",
+        "backup": "D:\\OtherProjects\\AquilaCodeDark\\.runtime\\arena67\\round141-history-original.lnk",
+        "hash": "322B62BC88938FD23DBC072152A6C6E090FA8EFF338A05D001801A05B96E76DA",
+        "arguments": "-3.14 -B -X utf8 \"D:\\OtherProjects\\AquilaCodeDark\\scripts\\ship-art-review\\fighter_arena.py\" --game \"C:\\AquilaLocal\\Unreal141\\buildDW\\Windows\\Aquila.exe\" --mode Menu --history"
+      },
+      {
+        "name": "Forest Practice",
+        "previous": "B36168CCAB421ED34C84325982A66C0B6A82E2DDA22FEA6F0F9FA9154D3A6284",
+        "backup": "D:\\OtherProjects\\AquilaCodeDark\\.runtime\\arena67\\round141-practice-original.lnk",
+        "hash": "CD2B5E411D3D8D2A3A3427586F9D81DE22D92E8523B420DC7B3A033DEFD934BE",
+        "arguments": "-3.14 -B -X utf8 \"D:\\OtherProjects\\AquilaCodeDark\\scripts\\ship-art-review\\fighter_arena.py\" --game \"C:\\AquilaLocal\\Unreal141\\buildDW\\Windows\\Aquila.exe\" --mode Menu --practice"
+      }
+    ],
+    "campaignBuild": "DW",
+    "practiceBuild": "DW",
+    "registeredTemporary": 6461,
+    "inventoryPaths": 184740,
+    "capturePaths": 6455,
+    "inventoryMissing": 0,
+    "inventoryUnclassified": 0,
+    "playbackCopies": 4,
+    "matchedChapterLinks": 44,
+    "playback": "Two films and two posters matched by SHA-256. Byte ranges served. Local report identical over HTTP. No Paseo browser host connected to open the report.",
+    "ledger": "Each local movie hash matched the project with file state ok.",
+    "receipts": [
+      "Docs/Testing/live-dials-review-20261222T230905.605208Z.ledger-record.json",
+      "Docs/Testing/live-dials-review-20261222T231640.908582Z.ledger-record.json"
+    ],
+    "viewedFrames": {
+      "fleet": [
+        94,
+        281,
+        644,
+        720,
+        787,
+        1030,
+        1140,
+        1243,
+        1360,
+        1470,
+        1567,
+        1690,
+        1800,
+        1912
+      ],
+      "trip": [
+        1150,
+        1570,
+        2652,
+        2917,
+        3500
+      ]
+    },
+    "observations": "Wave two countdown at 9.5 s with the saved twelve-second lead, hidden on the three-second comparison and visible again at 4.8 s. The guard caption reads 1 GUARD before the last recall. The trip shows the repair preview, collection, corvette and treasure.",
+    "scratch": "Removed the verified compiler scratch and project duplicate on C. Receipt in .runtime/arena67/project141-cleanup.json. Retained the runnable build, all local frames, films and playback copies.",
+    "startup": "One pre-existing missing download linked from the ship guide."
+  },
+  "utc": "2026-12-22T23:31:10.395068+00:00",
+  "engine": "Epic Games Launcher Unreal 5.9.0 CL 61469031",
+  "buildTag": "DW",
+  "previousCampaignShortcut": "DU",
+  "previousPracticeShortcut": "DU",
+  "source": {
+    "manifest": {
+      "file": ".runtime/arena67/srcDW.json",
+      "sha256": "cde99ba4cf4e0e715012dde3a0cbda6da74cf749ae7e3322695fdab3f9a2bb99"
+    },
+    "changes": [
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlas.cpp",
+        "sha256": "48633277ad770b203e0ac35a8c0b7beede6b847b3d3fe3016353fbf0d849433f"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlas.h",
+        "sha256": "b758127cfca0acc5e0304d06a991067aab7e136a2204b05d70175f4041c9ba92"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasContact.cpp",
+        "sha256": "0a8880d3165a92ac294005e758affa71955e36b6cd583b4b1438adfe8031683d"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasDockFlight.cpp",
+        "sha256": "1f5240a5a883e8bfd9a83b36afa06e4612716c6ed8ba3bb87c05a876d2da757f"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasDocks.cpp",
+        "sha256": "dd8b57dd6768903798d9218f07ee76822ee4f0236e1cc16bc95d333134ce818d"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasHolograms.cpp",
+        "sha256": "d6c1a563ff4ae125dcff1d1510fee12313cd739c82adeb79548d73dfda13aecf"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasInlays.cpp",
+        "sha256": "dae61c13843df7e898e2a2426109d54fcd277f621e9f8f977e8df263d1a9a5d6"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasInstruments.cpp",
+        "sha256": "1cfc0d32c4fe80630a8ffb97792fc296d4ad75e2586b286ca17afed6e74a3acd"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaBoarding.cpp",
+        "sha256": "dbe23d4603a8cb3f60b10fe2c283bd0fde73a5b2129c32ad8aa3956591a0d295"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaBoardingCamera.cpp",
+        "sha256": "16ecc8fabe43e2037e6f24a5006f10dee450ea08ed2f648ae890bb5e44212514"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaCarrierStoresVisuals.cpp",
+        "sha256": "a9d8d78b06b62f74ee711e1ba575a287734c31d1e0e469656b1795741439d136"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaCombatVisuals.cpp",
+        "sha256": "b2517e806eb2a5caf87fcd2901160fbcc0957c0b650c24933b82a473c6916ca7"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaCoreView.cpp",
+        "sha256": "440e160235a331a4c728429b3925d9a56d89be917c0cd0d48e4099d65208309d"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaDeltaBridge.cpp",
+        "sha256": "59627c3e1bdfc047ae47fada2b990939bd5914ce33e8be737352700877e7842b"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaExtractionTests.cpp",
+        "sha256": "5a693b8b2d5c5cf63bd3b2cc81c743d415756efbc00615e18bf8c5d68e53a8d6"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaExtractionTour.inl",
+        "sha256": "e2096d9384a41678d08b38d9fe5636499195058b02375984e290a84408252bc8"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaFerry.h",
+        "sha256": "5b93fe35b0cb9886e5969aaf4d7535a5c1f30c8d0de654c1b4d5c939777774cc"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaForester.cpp",
+        "sha256": "d390ddc6622ce078785bcf29e7cacdbcaa46fe81528fec450f031a3d3d81c09f"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaGameMode.cpp",
+        "sha256": "6779885cee7ba6572195ad5717bced4fdc2d453fe9731a5cb168ef2d2ca28933"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaHangarFlight.cpp",
+        "sha256": "6457d8730750ad537c608f6532478b24425c893ff168481af877b3f129b204b9"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLandingViews.cpp",
+        "sha256": "394f0a9ba9eec0b32b3ed322c6a388abcc292285a874b724bca7ae4c952a080e"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaMovieNight.cpp",
+        "sha256": "604a58608ebc3a97b21a5202f8bd82c1bcfe524040afee4a04c17834302f7b96"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaObserverCamera.cpp",
+        "sha256": "16a09bc901944fef4c8a012e678a4e5818fc44b4fc5da880eaa9b27e9eb27691"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaOrbitStage.cpp",
+        "sha256": "2d3adea184dfea5a9f8d973bb82fbb2b2c66182e0f210493644efb69bcbc6184"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaStronghold.h",
+        "sha256": "36d129671da2026a8edb7d0c612f62fd544fd4db705d762302cfeec6f1bc30c9"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaTreasureManifest.cpp",
+        "sha256": "30f9bfe70b3cceabde643f70d007f63970597c38c495893e2a90baf2cd544ef9"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaTreasurePanels.cpp",
+        "sha256": "449e43660def142b2cb103ab75866ae062cb470674562f63ca02d938e5eda29d"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaWalkingCamera.cpp",
+        "sha256": "31a3ab1d137f15c0681574f8ce9ec0f0861f0abea4e30bfc2e24fcb8ece1d080"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaWorkshop.cpp",
+        "sha256": "b03ec69515ea2024402f3e6234014528c80a5cf1a5724d467ef2bab20815bba9"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaCameraClearance.h",
+        "sha256": "5ae06c02f42743f803b66d3214c5f542d96f9539898495a523ec22ae9d20cc0a"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaTune.cpp",
+        "sha256": "d0e2719ffefd187b65fc4770f95e04add5c0b6a5c5de083a6bcd5e4319aada41"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaTune.h",
+        "sha256": "9e0198f2641b77717dc42c57a43552ac070f70ce3f3ba2b1c5514c54fa4f51fd"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaTuneBank.h",
+        "sha256": "e95524c99b89b5a176b36c6a68f629cfb89bdf2302bd9993d8af5d9d5dcb7dcc"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaTuneCombat.inl",
+        "sha256": "e2227b918e2ef86c8f4652d113362daa5a9ba4345aada3133b22af9017c23673"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaTuneContact.inl",
+        "sha256": "73cc76cd59f053a290eb1d58d58ea6380828c20897cbc84888ecb3e30d95f7bb"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaTuneController.cpp",
+        "sha256": "acb4a0836e73f817278f9e909f705e85c32485be005b31e2f917e425965a4226"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaTuneController.h",
+        "sha256": "d0dd3fcdb3fb5aa2a3635cf05963ac2f77b82094671132d156c56f7c7c202aa1"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaTuneRows.inl",
+        "sha256": "6abf0fe84a1203d6201a95c43ce07d3e57a53033602b0fdbea57b73c30ff9f9a"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaTuneTests.cpp",
+        "sha256": "0624be0c22bb7e212fc4b0123a954ce46d101a2b6506154358c629a7d3cbaae5"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaTuneTravel.inl",
+        "sha256": "a6349994891d72c8d8c350bd590bd42337fb61470c93e57f7ec704a673325189"
+      }
+    ],
+    "scripts": [
+      {
+        "file": "scripts/ship-art-review/fighter_arena.py",
+        "sha256": "aaeab54bef9c2b2d8505a53040deccc163ad7790ed264ed64137cbaff53495ed"
+      },
+      {
+        "file": "scripts/ship-art-review/extraction_film.py",
+        "sha256": "fe77de0356da7e1d8f3b983688570a05436e7729cd05a261c6fb2fab7a8f849c"
+      }
+    ]
+  },
+  "package": {
+    "file": "C:/AquilaLocal/Unreal141/buildDW/Windows/Aquila.exe",
+    "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+  },
+  "binary": {
+    "file": "C:/AquilaLocal/Unreal141/buildDW/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "5259e4923d1595477800119035a6adfe616093497680a0c405a56cac744e2f2f"
+  },
+  "build": {
+    "file": ".runtime/arena67/packageDW.log",
+    "sha256": "ddbaa6447ed2e1ead591bf4eff92f121925245c7232034ca6d8fee5d2ad46ffc"
+  },
+  "runs": [
+    {
+      "action": "fleet",
+      "folder": ".runtime/fighter-arena/20261222T230905.605208Z",
+      "build": "DW",
+      "manifest": {
+        "file": ".runtime/arena67/srcDW.json",
+        "sha256": "cde99ba4cf4e0e715012dde3a0cbda6da74cf749ae7e3322695fdab3f9a2bb99"
+      },
+      "frames": 2460,
+      "capture": "C:/AquilaLocal/Unreal141/captures/20261222T230905.605208Z",
+      "checks": {
+        "Extraction": "Success"
+      },
+      "proof": [
+        "Forest terrain | danger 1 | kind 0 | trees 189 | dry 21382.11 m2",
+        "Live dials | frame 60 | panel 1 | Extraction | GroundAlarm | 3.00 | gate 90 | slot 0 | stock 0",
+        "Live dials | frame 210 | panel 1 | Extraction | GroundAlarm | 12.00 | gate 360 | slot 0 | stock 0",
+        "Live dials | frame 260 | panel 1 | Extraction | GroundAlarm | 3.00 | gate 90 | slot 0 | stock 0",
+        "Live dials | frame 345 | panel 1 | Extraction | GroundAlarm | 12.00 | gate 360 | slot 0 | stock 0",
+        "Live dials | frame 430 | panel 1 | Extraction | GroundAlarm | 12.00 | gate 360 | slot 1 | stock 0",
+        "Live dials | frame 530 | panel 1 | Extraction | GroundAlarm | 3.00 | gate 90 | slot 1 | stock 0",
+        "Live dials | frame 610 | panel 1 | Extraction | GroundAlarm | 12.00 | gate 360 | slot 1 | stock 0",
+        "Live dials | frame 685 | panel 1 | Extraction | GroundAlarm | 3.00 | gate 90 | slot 1 | stock 1",
+        "Live dials | frame 755 | panel 1 | Extraction | GroundAlarm | 12.00 | gate 360 | slot 1 | stock 0",
+        "Live dials | frame 815 | panel 0 | Extraction | GroundAlarm | 12.00 | gate 360 | slot 1 | stock 0",
+        "Live dials | frame 1000 | panel 1 | Movement | MoveBoardingBuffer | 150.00 | gate 360 | slot 1 | stock 0",
+        "Live dials | frame 1105 | panel 1 | Travel | MoveFerryLead | 250.00 | gate 360 | slot 1 | stock 0",
+        "Live dials | frame 1210 | panel 1 | Orbit | OrbitReady | 350.00 | gate 360 | slot 1 | stock 0",
+        "Forest fleet | Blue 4 in orbit | Gold active | wave 2 | reloaded",
+        "Live dials | frame 1315 | panel 1 | Combat | FightImpactSize | 100.00 | gate 360 | slot 1 | stock 0",
+        "Live dials | frame 1420 | panel 1 | Replay | FightPassLead | 1300.00 | gate 360 | slot 1 | stock 0",
+        "Live dials | frame 1525 | panel 1 | Signals | CallCueVolume | 100.00 | gate 360 | slot 1 | stock 0",
+        "Live dials | frame 1630 | panel 1 | Contact | CallGestureLead | 180.00 | gate 360 | slot 1 | stock 0",
+        "Live dials | frame 1735 | panel 1 | Stations | PortSweep | 950.00 | gate 360 | slot 1 | stock 0",
+        "Live dials | frame 1860 | panel 0 | Extraction | GroundAlarm | 3.00 | gate 90 | slot 1 | stock 0",
+        "Forest fleet | Blue 4 Gold 8 | 12 logs | wave 4 | 0 guards | hulls 300 267",
+        "Forest fleet | 12 sealed | 0 iron | port reload",
+        "Timber opened | 2460 frames | 10 crates | 12 Cedar | stock 22 | sealed 9",
+        "Extraction award | GRAY | IRON | 8",
+        "Extraction award | GREEN | IRON | 14",
+        "Extraction filmed | 2460 frames | 10 crates | 0 ore | grade 1 | stock 22 | sealed 9"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T230905.605208Z/game.log",
+        "sha256": "ce3c13a514ae5dd3f2f2c553d4366bfc0b71fc84fa3d58276ba6e50c09bb8ac9"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T230905.605208Z/result.json",
+        "sha256": "6d551793fa02320da55d9996ff73f1d2a2953206e9dd664dacec0d29f07a8b60"
+      },
+      "before": {
+        "file": ".runtime/fighter-arena/20261222T230905.605208Z/before.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      },
+      "after": {
+        "file": ".runtime/fighter-arena/20261222T230905.605208Z/after.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      }
+    },
+    {
+      "action": "trip",
+      "folder": ".runtime/fighter-arena/20261222T231640.908582Z",
+      "build": "DW",
+      "manifest": {
+        "file": ".runtime/arena67/srcDW.json",
+        "sha256": "cde99ba4cf4e0e715012dde3a0cbda6da74cf749ae7e3322695fdab3f9a2bb99"
+      },
+      "frames": 3993,
+      "capture": "C:/AquilaLocal/Unreal141/captures/20261222T231640.908582Z",
+      "checks": {
+        "Extraction": "Success"
+      },
+      "proof": [
+        "Chart flight | 180 frames",
+        "Chart flight | 360 frames",
+        "Extraction clear | frames 443 | hull 100.0 shield 89.3 wing 0.0 | cargo 3 field 2",
+        "Extraction home | 8 crates 6 ore | 25 supplies | 5 green",
+        "Module collection | 25 to 26 supplies | 70.28 real seconds | 8 sealed",
+        "Extraction award | GRAY | NUTRIENTS | 10",
+        "Extraction award | GREEN | IRON | 14",
+        "Extraction filmed | 3633 frames | 8 crates | 6 ore | grade 1 | stock 24 | sealed 7"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T231640.908582Z/game.log",
+        "sha256": "9e3e21d9bccb3a2d8c9f877ac24d545d12dfa376f617778730c2df72ed4e6a2f"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T231640.908582Z/result.json",
+        "sha256": "440b458512fdeb345a139e746095575b9df2f904c05ad77b281565ee571d2b1d"
+      },
+      "before": {
+        "file": ".runtime/fighter-arena/20261222T231640.908582Z/before.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      },
+      "after": {
+        "file": ".runtime/fighter-arena/20261222T231640.908582Z/after.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      }
+    },
+    {
+      "action": "combat, economy and game dials",
+      "folder": ".runtime/fighter-arena/20261222T232941.534883Z",
+      "build": "DW",
+      "manifest": {
+        "file": ".runtime/arena67/srcDW.json",
+        "sha256": "cde99ba4cf4e0e715012dde3a0cbda6da74cf749ae7e3322695fdab3f9a2bb99"
+      },
+      "frames": 0,
+      "capture": null,
+      "checks": {
+        "BattleRecord": "Success",
+        "Cargo": "Success",
+        "CarrierHelm": "Success",
+        "CarrierSightlines": "Success",
+        "CarrierStores": "Success",
+        "Fabrication": "Success",
+        "FighterArena": "Success",
+        "FighterRoutes": "Success",
+        "FighterSwarm": "Success",
+        "FighterWings": "Success",
+        "GameDials": "Success",
+        "OrbitBattle": "Success",
+        "OrbitWaves": "Success",
+        "ShipMind": "Success",
+        "Shipyard": "Success"
+      },
+      "proof": [],
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T232941.534883Z/game.log",
+        "sha256": "58afd3f68122dc074babec0e3c5fd17a2c3724ce8f993ffd4cc79e891fb167f8"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T232941.534883Z/result.json",
+        "sha256": "c5eff44e093787498d45c8bccff89492b4d88bfd7fd80a56d297706d27b10119"
+      },
+      "before": {
+        "file": ".runtime/fighter-arena/20261222T232941.534883Z/before.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      },
+      "after": {
+        "file": ".runtime/fighter-arena/20261222T232941.534883Z/after.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      }
+    }
+  ],
+  "films": {
+    "fleet": {
+      "file": "C:/AquilaLocal/Unreal141/captures/20261222T230905.605208Z/Aquila-Fleet.mp4",
+      "sha256": "5e46490c09eecb9d92884bc07a6125209d262fd27e0614755879311be15bb6d5",
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "82.000000",
+        "nb_read_frames": "2460",
+        "bytes": 80925576,
+        "stops": {
+          "fleet": 0,
+          "guards": 136,
+          "ramps": 200,
+          "trail": 290,
+          "cut": 430,
+          "gold": 563,
+          "returning": 739,
+          "load": 840,
+          "decision": 970,
+          "lift": 1060,
+          "orbit": 1250,
+          "road": 1430,
+          "second": 1680,
+          "lastCall": 1870,
+          "secondLift": 1915,
+          "home": 2105,
+          "treasure": 2201,
+          "reveal": 2298,
+          "dial60": 60,
+          "dial120": 120,
+          "dial260": 260,
+          "dial345": 345,
+          "dial430": 430,
+          "dial530": 530,
+          "dial610": 610,
+          "dial685": 685,
+          "dial755": 755,
+          "dial815": 815,
+          "dial1000": 1000,
+          "dial1105": 1105,
+          "dial1210": 1210,
+          "dial1315": 1315,
+          "dial1420": 1420,
+          "dial1525": 1525,
+          "dial1630": 1630,
+          "dial1735": 1735
+        }
+      },
+      "poster": {
+        "file": ".runtime/fighter-arena/20261222T230905.605208Z/Loop0644.png",
+        "sha256": "b14fef672bb5819ab0c59c003954b68130d7d27e68b2e9e88d135797de11cc30"
+      },
+      "marks": [
+        [
+          "fleet",
+          "Two crews at Salt Reach"
+        ],
+        [
+          "dial60",
+          "Open game dials"
+        ],
+        [
+          "dial120",
+          "Raise the warning"
+        ],
+        [
+          "dial260",
+          "Compare one dial"
+        ],
+        [
+          "dial345",
+          "Restore the trial"
+        ],
+        [
+          "dial430",
+          "Save setup 1"
+        ],
+        [
+          "dial530",
+          "Reset this group"
+        ],
+        [
+          "dial610",
+          "Load setup 1"
+        ],
+        [
+          "dial685",
+          "Compare all"
+        ],
+        [
+          "dial755",
+          "Resume live"
+        ],
+        [
+          "dial815",
+          "Hide the panel"
+        ],
+        [
+          "dial1000",
+          "Movement"
+        ],
+        [
+          "dial1105",
+          "Travel"
+        ],
+        [
+          "dial1210",
+          "Orbit"
+        ],
+        [
+          "dial1315",
+          "Combat"
+        ],
+        [
+          "dial1420",
+          "Replay"
+        ],
+        [
+          "dial1525",
+          "Signals"
+        ],
+        [
+          "dial1630",
+          "Contact"
+        ],
+        [
+          "dial1735",
+          "Stations"
+        ],
+        [
+          "lastCall",
+          "Gold's last pickup"
+        ],
+        [
+          "secondLift",
+          "Gold lifts off"
+        ],
+        [
+          "home",
+          "Twelve logs sealed"
+        ],
+        [
+          "reveal",
+          "Open the haul"
+        ]
+      ]
+    },
+    "trip": {
+      "file": "C:/AquilaLocal/Unreal141/captures/20261222T231640.908582Z/Aquila-Extraction.mp4",
+      "sha256": "c6766cc7ff6e40212690359dd8268b4641ab891079622f537ddd1288ab4bbb75",
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "121.100000",
+        "nb_read_frames": "3633",
+        "bytes": 140508034,
+        "stops": {
+          "menu": 0,
+          "universe": 44,
+          "filters": 84,
+          "galaxy": 277,
+          "planet": 414,
+          "base": 549,
+          "loadout": 669,
+          "fitting": 873,
+          "combat": 1011,
+          "salvage": 1455,
+          "fast": 1539,
+          "repairs": 1563,
+          "haul": 1750,
+          "extract": 1757,
+          "return": 1918,
+          "flyport": 1919,
+          "pier": 2016,
+          "relay": 2196,
+          "modules": 2407,
+          "recycler": 2547,
+          "ready": 2614,
+          "collect": 2669,
+          "corvette": 2933,
+          "gantry": 3061,
+          "dockend": 3338,
+          "treasure": 3374,
+          "reveal": 3471
+        }
+      },
+      "poster": {
+        "file": ".runtime/fighter-arena/20261222T231640.908582Z/Loop1150.png",
+        "sha256": "5d7da3cd67c57d5c8ac0ae24b8c72acff8bcbe143cafd77d0599fffbc62747f3"
+      },
+      "marks": [
+        [
+          "menu",
+          "PvE Extraction"
+        ],
+        [
+          "filters",
+          "Speed and blast radius"
+        ],
+        [
+          "galaxy",
+          "Danger one"
+        ],
+        [
+          "planet",
+          "Choose a planet"
+        ],
+        [
+          "base",
+          "Found a base and fit a cutter"
+        ],
+        [
+          "fitting",
+          "Fit the cutter"
+        ],
+        [
+          "combat",
+          "Wave one"
+        ],
+        [
+          "salvage",
+          "Gather the wrecks"
+        ],
+        [
+          "repairs",
+          "Service the ship"
+        ],
+        [
+          "extract",
+          "Jump home"
+        ],
+        [
+          "flyport",
+          "Free flight"
+        ],
+        [
+          "pier",
+          "Service pier"
+        ],
+        [
+          "relay",
+          "Freight dock"
+        ],
+        [
+          "modules",
+          "Recovered modules"
+        ],
+        [
+          "recycler",
+          "Install the recycler"
+        ],
+        [
+          "ready",
+          "One minute later"
+        ],
+        [
+          "collect",
+          "Collect supplies"
+        ],
+        [
+          "corvette",
+          "Shipyard"
+        ],
+        [
+          "gantry",
+          "Inspect the ship"
+        ],
+        [
+          "treasure",
+          "Treasure Room"
+        ],
+        [
+          "reveal",
+          "Open the crate"
+        ]
+      ]
+    }
+  },
+  "dials": [
+    {
+      "key": "GroundAlarm",
+      "group": "Extraction",
+      "label": "Gate warning",
+      "hint": "Campaign only. Warn this early on the ground and at the gate.",
+      "unit": "s",
+      "minimum": 0.0,
+      "maximum": 12.0,
+      "step": 0.5,
+      "default": 3.0
+    },
+    {
+      "key": "GroundBuffer",
+      "group": "Extraction",
+      "label": "Early recall",
+      "hint": "Campaign only. How early the next recall can wait for cargo.",
+      "unit": "ms",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "step": 100.0,
+      "default": 200.0
+    },
+    {
+      "key": "GroundImpact",
+      "group": "Extraction",
+      "label": "Impact detail",
+      "hint": "Campaign only. Set chips and sparks from ground hits.",
+      "unit": "%",
+      "minimum": 0.0,
+      "maximum": 250.0,
+      "step": 10.0,
+      "default": 100.0
+    },
+    {
+      "key": "GroundRadius",
+      "group": "Extraction",
+      "label": "Threat radius",
+      "hint": "Alert when a raider nears a dropship outside the view.",
+      "unit": "m",
+      "minimum": 18.0,
+      "maximum": 108.0,
+      "step": 5.0,
+      "default": 63.0
+    },
+    {
+      "key": "GroundLift",
+      "group": "Extraction",
+      "label": "Climb framing",
+      "hint": "Look ahead when following a ship away from the landing.",
+      "unit": "%",
+      "minimum": 0.0,
+      "maximum": 150.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "GroundLook",
+      "group": "Extraction",
+      "label": "Free look speed",
+      "hint": "Right drag to turn in a free view on the surface.",
+      "unit": "%",
+      "minimum": 25.0,
+      "maximum": 200.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "OrbitAlarm",
+      "group": "Orbit",
+      "label": "Wave warning",
+      "hint": "How early the orbital clock changes to amber.",
+      "unit": "s",
+      "minimum": 1.0,
+      "maximum": 6.0,
+      "step": 1.0,
+      "default": 5.0
+    },
+    {
+      "key": "OrbitReady",
+      "group": "Orbit",
+      "label": "Reload preview",
+      "hint": "Show gun readiness this early beside each health bar.",
+      "unit": "ms",
+      "minimum": 50.0,
+      "maximum": 950.0,
+      "step": 50.0,
+      "default": 350.0
+    },
+    {
+      "key": "OrbitDiamond",
+      "group": "Orbit",
+      "label": "Gun marker size",
+      "hint": "Size of the diamonds beside orbital health bars.",
+      "unit": "%",
+      "minimum": 50.0,
+      "maximum": 150.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "OrbitJump",
+      "group": "Orbit",
+      "label": "Jump signal height",
+      "hint": "Height of the light columns around the departing ship.",
+      "unit": "%",
+      "minimum": 0.0,
+      "maximum": 150.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "PortSweep",
+      "group": "Stations",
+      "label": "Inspection glint",
+      "hint": "Ring sweep on the charts, at port and in the Treasure Room.",
+      "unit": "ms",
+      "minimum": 250.0,
+      "maximum": 2000.0,
+      "step": 50.0,
+      "default": 950.0
+    },
+    {
+      "key": "PortApproach",
+      "group": "Stations",
+      "label": "Chart arrival time",
+      "hint": "Time to ease into a new galaxy or star chart.",
+      "unit": "%",
+      "minimum": 25.0,
+      "maximum": 175.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "PortPulse",
+      "group": "Stations",
+      "label": "Core pulse",
+      "hint": "How much the center of the AI core expands and contracts.",
+      "unit": "%",
+      "minimum": 0.0,
+      "maximum": 175.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "PortPress",
+      "group": "Stations",
+      "label": "Press lights",
+      "hint": "Height of the progress lights on robot and magazine presses.",
+      "unit": "%",
+      "minimum": 50.0,
+      "maximum": 125.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "PortEase",
+      "group": "Stations",
+      "label": "Cargo shuttle easing",
+      "hint": "How gently the Treasure Room shuttle approaches each stop.",
+      "unit": "%",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "MoveBoardingBuffer",
+      "group": "Movement",
+      "label": "Boarding buffer",
+      "hint": "How early F can wait at a lift or parked shuttle entrance.",
+      "unit": "ms",
+      "minimum": 0.0,
+      "maximum": 300.0,
+      "step": 25.0,
+      "default": 150.0
+    },
+    {
+      "key": "MoveCameraRecovery",
+      "group": "Movement",
+      "label": "Camera recovery",
+      "hint": "Higher brings the walking or shuttle view back out faster.",
+      "unit": "1/s",
+      "minimum": 2.0,
+      "maximum": 24.0,
+      "step": 1.0,
+      "default": 11.0
+    },
+    {
+      "key": "MoveRobotLead",
+      "group": "Movement",
+      "label": "Robot corner preview",
+      "hint": "How far before a turn the survey robot starts looking ahead.",
+      "unit": "cm",
+      "minimum": 0.0,
+      "maximum": 390.0,
+      "step": 15.0,
+      "default": 195.0
+    },
+    {
+      "key": "MoveRobotResponse",
+      "group": "Movement",
+      "label": "Robot gaze response",
+      "hint": "Higher turns the survey robot's sensor toward its aim faster.",
+      "unit": "1/s",
+      "minimum": 2.0,
+      "maximum": 20.0,
+      "step": 1.0,
+      "default": 8.0
+    },
+    {
+      "key": "MoveMouseLook",
+      "group": "Movement",
+      "label": "Mouse sensitivity",
+      "hint": "Mouse turning speed on foot and in carrier survey views.",
+      "unit": "%",
+      "minimum": 25.0,
+      "maximum": 200.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "MoveZoomStep",
+      "group": "Movement",
+      "label": "Wheel zoom step",
+      "hint": "Size of each zoom change in boarding and survey views.",
+      "unit": "%",
+      "minimum": 5.0,
+      "maximum": 35.0,
+      "step": 5.0,
+      "default": 15.0
+    },
+    {
+      "key": "MoveTaxiLead",
+      "group": "Travel",
+      "label": "Shuttle camera lead",
+      "hint": "How far the chase view looks ahead while taxiing.",
+      "unit": "ms",
+      "minimum": 0.0,
+      "maximum": 500.0,
+      "step": 20.0,
+      "default": 340.0
+    },
+    {
+      "key": "MoveTaxiResponse",
+      "group": "Travel",
+      "label": "Shuttle response",
+      "hint": "Higher shifts the chase view faster after changing direction.",
+      "unit": "1/s",
+      "minimum": 2.0,
+      "maximum": 20.0,
+      "step": 1.0,
+      "default": 7.0
+    },
+    {
+      "key": "MoveFerryLead",
+      "group": "Travel",
+      "label": "Ferry camera lead",
+      "hint": "How far ahead to frame the boat on both crossings.",
+      "unit": "ms",
+      "minimum": 0.0,
+      "maximum": 500.0,
+      "step": 25.0,
+      "default": 250.0
+    },
+    {
+      "key": "MoveEscortLead",
+      "group": "Travel",
+      "label": "Escort camera lead",
+      "hint": "Look along a fighter's course in manual follow view.",
+      "unit": "%",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "step": 2.0,
+      "default": 0.0
+    },
+    {
+      "key": "MoveDockFlight",
+      "group": "Travel",
+      "label": "Dock camera travel",
+      "hint": "Time for a full camera move between open station decks.",
+      "unit": "ms",
+      "minimum": 640.0,
+      "maximum": 2320.0,
+      "step": 80.0,
+      "default": 1920.0
+    },
+    {
+      "key": "FightImpactSize",
+      "group": "Combat",
+      "label": "Impact size",
+      "hint": "Size of shield, armor and hull hits on ships and fighters.",
+      "unit": "%",
+      "minimum": 50.0,
+      "maximum": 150.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "FightSparkReach",
+      "group": "Combat",
+      "label": "Spark travel",
+      "hint": "How far sparks fly from ships and fighters after a hit.",
+      "unit": "%",
+      "minimum": 25.0,
+      "maximum": 175.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "FightChargeLead",
+      "group": "Combat",
+      "label": "Fighter gun glow",
+      "hint": "How early the next gun glows before a new burst.",
+      "unit": "ms",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "step": 20.0,
+      "default": 420.0
+    },
+    {
+      "key": "FightStripLead",
+      "group": "Combat",
+      "label": "Reload lights",
+      "hint": "How early arena turret lights start counting down.",
+      "unit": "ms",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "step": 50.0,
+      "default": 700.0
+    },
+    {
+      "key": "FightPathWidth",
+      "group": "Combat",
+      "label": "Flight path width",
+      "hint": "Thickness of fighter paths in the wide arena view.",
+      "unit": "%",
+      "minimum": 25.0,
+      "maximum": 200.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "FightBridgeHold",
+      "group": "Combat",
+      "label": "Bridge hit report",
+      "hint": "How long the bridge display names the side that was hit.",
+      "unit": "ms",
+      "minimum": 600.0,
+      "maximum": 2000.0,
+      "step": 100.0,
+      "default": 1700.0
+    },
+    {
+      "key": "FightArenaHold",
+      "group": "Replay",
+      "label": "Fighter camera hold",
+      "hint": "Normal wait before Movie Night changes the arena view.",
+      "unit": "ms",
+      "minimum": 1600.0,
+      "maximum": 5200.0,
+      "step": 200.0,
+      "default": 2800.0
+    },
+    {
+      "key": "FightCarrierHold",
+      "group": "Replay",
+      "label": "Carrier camera hold",
+      "hint": "Normal wait before Movie Night changes the carrier view.",
+      "unit": "ms",
+      "minimum": 2000.0,
+      "maximum": 6800.0,
+      "step": 200.0,
+      "default": 3800.0
+    },
+    {
+      "key": "FightPassLead",
+      "group": "Replay",
+      "label": "Close pass lead",
+      "hint": "How early Movie Night looks for a close fighter pass.",
+      "unit": "ms",
+      "minimum": 200.0,
+      "maximum": 2400.0,
+      "step": 100.0,
+      "default": 1300.0
+    },
+    {
+      "key": "FightIncomingLead",
+      "group": "Replay",
+      "label": "Incoming fire lead",
+      "hint": "How far ahead Movie Night checks for incoming rounds.",
+      "unit": "ms",
+      "minimum": 300.0,
+      "maximum": 2400.0,
+      "step": 100.0,
+      "default": 1300.0
+    },
+    {
+      "key": "FightDeckHold",
+      "group": "Replay",
+      "label": "Deck blast delay",
+      "hint": "Time to avoid turret views after a blast on that ship.",
+      "unit": "ms",
+      "minimum": 250.0,
+      "maximum": 2000.0,
+      "step": 50.0,
+      "default": 1250.0
+    },
+    {
+      "key": "FightTravel",
+      "group": "Replay",
+      "label": "Camera travel",
+      "hint": "How far Movie Night moves in or out during a shot.",
+      "unit": "%",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "CallCueVolume",
+      "group": "Signals",
+      "label": "Beacon volume",
+      "hint": "How loud rescue and raider trail beeps sound.",
+      "unit": "%",
+      "minimum": 0.0,
+      "maximum": 150.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "CallMineVolume",
+      "group": "Signals",
+      "label": "Mine volume",
+      "hint": "Volume of the mine alarm, blast and escape chime.",
+      "unit": "%",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "CallStereo",
+      "group": "Signals",
+      "label": "Stereo width",
+      "hint": "How far signals pan toward a target. Zero centers them.",
+      "unit": "%",
+      "minimum": 0.0,
+      "maximum": 96.0,
+      "step": 2.0,
+      "default": 66.0
+    },
+    {
+      "key": "CallMinePeak",
+      "group": "Signals",
+      "label": "Mine alarm pitch",
+      "hint": "Peak pitch of the rising alarm inside the blast ring.",
+      "unit": "Hz",
+      "minimum": 680.0,
+      "maximum": 1280.0,
+      "step": 20.0,
+      "default": 880.0
+    },
+    {
+      "key": "CallLowAir",
+      "group": "Signals",
+      "label": "Low air warning",
+      "hint": "Seconds of air left when rescue lights and beeps warn you.",
+      "unit": "s",
+      "minimum": 3.0,
+      "maximum": 12.0,
+      "step": 1.0,
+      "default": 5.0
+    },
+    {
+      "key": "CallVoiceVolume",
+      "group": "Signals",
+      "label": "Meeting voices",
+      "hint": "Voice volume for the next exchange with a settlement.",
+      "unit": "%",
+      "minimum": 20.0,
+      "maximum": 100.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "CallGestureSize",
+      "group": "Contact",
+      "label": "Hand gestures",
+      "hint": "How far both speakers reach during a line.",
+      "unit": "%",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "CallGestureLead",
+      "group": "Contact",
+      "label": "Gesture lead",
+      "hint": "How early the next speaker prepares a hand gesture.",
+      "unit": "ms",
+      "minimum": 0.0,
+      "maximum": 300.0,
+      "step": 20.0,
+      "default": 180.0
+    },
+    {
+      "key": "CallGestureSettle",
+      "group": "Contact",
+      "label": "Hand settling",
+      "hint": "How long a hand takes to settle after a line.",
+      "unit": "ms",
+      "minimum": 0.0,
+      "maximum": 700.0,
+      "step": 20.0,
+      "default": 400.0
+    },
+    {
+      "key": "CallFace",
+      "group": "Contact",
+      "label": "Speech movement",
+      "hint": "How strongly mouths and the core grille react to speech.",
+      "unit": "%",
+      "minimum": 0.0,
+      "maximum": 150.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "CallListenerDim",
+      "group": "Contact",
+      "label": "Listener dimming",
+      "hint": "How much the silent hologram dims during the other voice.",
+      "unit": "%",
+      "minimum": 0.0,
+      "maximum": 45.0,
+      "step": 5.0,
+      "default": 15.0
+    },
+    {
+      "key": "CallCutLead",
+      "group": "Contact",
+      "label": "Reply camera lead",
+      "hint": "How early a deal cuts to the speaker about to answer.",
+      "unit": "ms",
+      "minimum": 0.0,
+      "maximum": 240.0,
+      "step": 20.0,
+      "default": 60.0
+    }
+  ],
+  "tourProfile": {
+    "file": "C:/AquilaLocal/Unreal141/captures/20261222T230905.605208Z/GameDials/game-dials.json",
+    "sha256": "963056739a96c81ea191977c073ccb1ed37472294ee6cf0ce5296fbb34408ce0"
+  },
+  "comparison": {
+    "baseline": {
+      "file": "Docs/Testing/native-systems.json",
+      "sha256": "27810a984ac903c04708fe03fa25bfc13d853179f14fdd945f7a26a93a11f41a"
+    },
+    "sameGameplayStops": true,
+    "sameShipHulls": true,
+    "sameFirstFight": true,
+    "lootMayVary": true
+  },
+  "encodingNote": "The warning adjustment starts at frame 120. Its log entry records completion at frame 210. Corrected the chapter check before encoding the same frames.",
+  "earlyStops": {
+    "compile": {
+      "file": ".runtime/arena67/packageDV.log",
+      "sha256": "7325526b102c4ea0f701936aeed4c8435640d14f23c8b2f679704dfb1593ad57"
+    },
+    "reason": "Local marker radius name shadowed a global symbol. Renamed before rebuilding."
+  },
+  "protection": "Both journals and both original simulator wins checked before and after. No input injection. Only isolated saves. Local only.",
+  "scope": "Fifty live Windows controls. The ten Forest Practice controls remain separate. Review tour uses the real controller and game with an isolated settings folder.",
+  "limits": [
+    "No manual keyboard, mouse, camera comfort, speakers, long sessions or Android check.",
+    "Shorter waits in the full trip.",
+    "The film shows nine groups and changes the gate lead. It does not demonstrate the effect of every setting."
+  ]
+}

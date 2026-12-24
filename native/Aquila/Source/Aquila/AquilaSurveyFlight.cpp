@@ -134,8 +134,11 @@ FString AAquilaBoardingBay::SurveyHint(FVector WalkerLocation,bool bSeated) cons
     if (SurveyLeg==ESurveyLeg::Sampling)
     {
         if (BuoyRange<=0.) return TEXT("Survey buoy    /    Acquiring signal");
-        if (SurveyClock<SampleSeconds) return FString::Printf(TEXT("Sampling survey buoy    /    Range %.1f m"),BuoyRange);
-        return TEXT("Range recorded    /    Turning home");
+        if (SurveyClock<SampleSeconds)
+            return FString::Printf(TEXT("Sampling    /    Range %.1f m    /    Turn in %d s"),BuoyRange,
+                FMath::CeilToInt32(SampleSeconds-SurveyClock));
+        return FString::Printf(TEXT("Range recorded    /    Turning home    /    %d s"),
+            FMath::CeilToInt32(SampleSeconds+TurnSeconds-SurveyClock));
     }
     if (SurveyLeg==ESurveyLeg::Inbound)
         return FString::Printf(TEXT("Returning to %s    /    Berth 01"),bDeltaTree?TEXT("Delta Tree"):TEXT("Glacier Tongue"));

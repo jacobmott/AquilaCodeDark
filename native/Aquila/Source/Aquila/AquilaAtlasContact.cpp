@@ -2,10 +2,23 @@
 #include "AquilaExchange.h"
 #include "AquilaFlightPawn.h"
 #include "AquilaOrbitStage.h"
+#include "AquilaTune.h"
 #include "Components/AudioComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "ProceduralMeshComponent.h"
 #include "Sound/SoundWaveProcedural.h"
+
+namespace AquilaContact
+{
+    // Pan short bridge signals relative to the ship in the player's current
+    // view. Keep both channels audible and leave the spoken mix untouched.
+    static FVector2D Bearing(const FRotator& View,FVector Offset)
+    {
+        const double Width=AquilaTune::Get(AquilaTune::CallStereo)*.01;
+        const double Pan=Width*View.UnrotateVector(Offset.GetSafeNormal()).Y;
+        return {FMath::Sqrt(1.-Pan),FMath::Sqrt(1.+Pan)};
+    }
+}
 
 void AAquilaAtlas::CloseChannel()
 {
@@ -47,6 +60,7 @@ bool AAquilaAtlas::ContactOrder(int32 Key)
             B.Ambush=FAquilaOrbitBattle::EAmbush::Armed;
             SaveRun();
         }
+        else if (B.Assisting() || B.Tracking()) BeaconTone();
     }
     else if (Key==ProposeSplit && Call==ECall::Greeting && B.CanShare())
     {
@@ -359,8 +373,12 @@ void AAquilaAtlas::BeaconTone()
     const auto& B=Yard.Battle;
     const bool Safe=B.Rescue==FAquilaOrbitBattle::ERescue::Aboard || B.HasCache();
     const bool Lost=B.Rescue==FAquilaOrbitBattle::ERescue::Missed;
+    const FVector Target=B.Tracking() ? B.SignalPoint() :
+        B.Assisting() && !B.InReach() ? B.Lifeboat() : B.Flagship;
+    const FVector2D Gains=AquilaContact::Bearing(Look,Target-B.Flagship)*(AquilaTune::Get(AquilaTune::CallCueVolume)*.01);
     constexpr int32 Rate=22050;
-    const int32 Notes=Safe ? 3 : B.Tracking() ? 1 : Lost || B.AirLeft<=150 ? 2 : 1;
+    const bool LowAir=B.AirLeft<=30*AquilaTune::Get(AquilaTune::CallLowAir);
+    const int32 Notes=Safe ? 3 : B.Tracking() ? 1 : Lost || LowAir ? 2 : 1;
     const int32 Span=Rate/(Safe || Lost ? 4 : 6);
     TArray<int16> Stereo;
     Stereo.Reserve(Notes*Span*2);
@@ -374,9 +392,9 @@ void AAquilaAtlas::BeaconTone()
         {
             const double Envelope=FMath::Sin(UE_PI*I/Span);
             const double Phase=UE_TWO_PI*I*Hz/Rate;
-            const int16 V=int16(4600.*Envelope*Envelope*(FMath::Sin(Phase)+.23*FMath::Sin(Phase*2.)));
-            Stereo.Add(V);
-            Stereo.Add(V);
+            const double V=4600.*Envelope*Envelope*(FMath::Sin(Phase)+.23*FMath::Sin(Phase*2.));
+            Stereo.Add(int16(V*Gains.X));
+            Stereo.Add(int16(V*Gains.Y));
         }
     }
     PlayRadio(Stereo,Rate);
@@ -387,6 +405,10 @@ void AAquilaAtlas::MineTone()
 {
     const auto& B=Yard.Battle;
     const bool Burst=!B.Armed();
+    const bool Evaded=B.Ambush==FAquilaOrbitBattle::EAmbush::Evaded;
+    const FVector Target=Burst ? B.MineCenter() : B.Exposed() ? B.SafePoint() : B.Flagship;
+    const FVector2D Gains=AquilaContact::Bearing(Look,Target-B.Flagship)*(AquilaTune::Get(AquilaTune::CallMineVolume)*.01);
+    const double Hz=B.Exposed() ? double(AquilaTune::Get(AquilaTune::CallMinePeak))-B.Fuse() : 392.;
     constexpr int32 Rate=22050;
     const int32 Span=Burst ? Rate : Rate/6;
     TArray<int16> Stereo;
@@ -402,14 +424,26 @@ void AAquilaAtlas::MineTone()
             Bass=.91*Bass+.09*Noise.FRandRange(-1.f,1.f);
             Sample=FMath::Min(1.,T*200.)*FMath::Exp(-5.*T)*
                 (.48*FMath::Sin(UE_TWO_PI*(97.-49.*T)*T)+Bass);
+            // Hear the distant detonation on the minefield side. A rising
+            // pair confirms a clean escape instead of repeating the hit sound.
+            if (Evaded)
+            {
+                Sample*=.24;
+                const double Beat=T-.18;
+                if (Beat>0. && Beat<.48)
+                {
+                    const double Note=Beat<.24 ? Beat : Beat-.24;
+                    Sample+=.29*FMath::Square(FMath::Sin(UE_PI*Note/.24))*
+                        FMath::Sin(UE_TWO_PI*(Beat<.24 ? 523.25 : 784.)*Note);
+                }
+            }
         }
         else
         {
-            const double Hz=B.Exposed() ? 880.-B.Fuse() : 392.;
             Sample=.35*FMath::Square(FMath::Sin(UE_PI*I/Span))*FMath::Sin(UE_TWO_PI*Hz*T);
         }
-        Stereo.Add(int16(Sample*15000.));
-        Stereo.Add(int16(Sample*12500.));
+        Stereo.Add(int16(Sample*13750.*Gains.X));
+        Stereo.Add(int16(Sample*13750.*Gains.Y));
     }
     PlayRadio(Stereo,Rate);
     ChannelAudio->StopDelayed(float(Span)/Rate);
@@ -433,6 +467,9 @@ void AAquilaAtlas::PlayRadio(const TArray<int16>& Stereo,int32 Rate)
     Wave->Duration=float(Stereo.Num())/(Rate*2);
     Wave->bLooping=false;
     Wave->QueueAudio(reinterpret_cast<const uint8*>(Stereo.GetData()),Stereo.Num()*sizeof(int16));
+    // The same channel carries beacons, ferry engines and the ocean between
+    // conversations. Reset its voice gain before any of those sounds start.
+    ChannelAudio->SetVolumeMultiplier(Call==ECall::Closed ? 1.f : AquilaTune::Get(AquilaTune::CallVoiceVolume)*.01f);
     ChannelAudio->SetSound(Wave);
     ChannelAudio->Play();
 }

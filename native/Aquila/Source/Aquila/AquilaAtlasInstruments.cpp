@@ -1,4 +1,5 @@
 #include "AquilaAtlas.h"
+#include "AquilaTune.h"
 #include "AquilaGameMode.h"
 #include "AquilaOrbitStage.h"
 #include "Components/InstancedStaticMeshComponent.h"
@@ -168,8 +169,11 @@ void AAquilaAtlas::DrawResults(FString Hint)
         if (Wide)
         {
             const auto& V=Dossier.Traits;
-            return FString::Printf(TEXT("%s / %s\nSpeed %d  Radius %d  Density %d\nKinetic %d  Blast %d  Shield %d"),
+            FString Summary=FString::Printf(TEXT("%s / %s\nSpeed %d  Radius %d  Density %d\nKinetic %d  Blast %d  Shield %d"),
                 *AquilaAtlas::Region(ID),*Class,V[0],V[1],V[2],V[3],V[4],V[5]);
+            if (bCampaign)
+                if (const auto* Base=Yard.Bases.Find(ID)) Summary+=TEXT("\n")+Base->FleetBrief();
+            return Summary;
         }
         const int32 SystemId=Sector*AquilaAtlas::Stars+ID;
         const int32 Danger=AquilaAtlas::Risk(Region,SystemId);
@@ -221,7 +225,7 @@ void AAquilaAtlas::DrawResults(FString Hint)
 void AAquilaAtlas::ChartFlight(float Seconds)
 {
     if (!ChartReady() || Approach<=0.f || Warp>0.f) return;
-    Approach=FMath::Max(0.f,Approach-Seconds/(Plane==Universe ? 2.95f : 1.8f));
+    Approach=FMath::Max(0.f,Approach-Seconds/((Plane==Universe ? 2.95f : 1.8f)*float(AquilaTune::Scale(AquilaTune::PortApproach))));
     const double Ease=FMath::SmoothStep(0.,1.,double(Approach));
     const double Sign=Plane==Universe ? 1. : -1.;
     Eye=AquilaNavigation::Mooring+FVector(-980.*Ease,-730.*Ease*Sign,268.*Ease);

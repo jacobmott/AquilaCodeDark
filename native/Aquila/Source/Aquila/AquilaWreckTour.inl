@@ -87,7 +87,7 @@
             if (N==100)
             {
                 if (!Order(A::WreckSignal) || R->Region!=TourGalaxy || R->Star!=TourStar || R->Planet!=1 ||
-                    !ViewPort(A::Construction) || !Order(A::BuildHull) || !Order(A::Shift) || !Order(A::Shift) ||
+                    !ViewPort(A::Construction) || !BuildCutter() || !Order(A::Shift) || !Order(A::Shift) ||
                     Y.Bases[TourGalaxy].Stock!=8 || Y.Bases[TourGalaxy].Berths[0][0]!=2) return Fail(TEXT("Replacement"));
                 Chapter=TEXT("rebuild");
             }

@@ -25,6 +25,10 @@ constexpr uint32 WithFerry=0x43595141; // AQYC
 constexpr uint32 WithIron=0x44595141; // AQYD wraps the port format only until the iron delivery is acknowledged.
 constexpr uint32 WithExtraIron=0x45595141; // AQYE for amounts that could not fit a single run.
 constexpr uint32 WithTimber=0x46595141; // AQYF only while a forest delivery awaits acknowledgment.
+constexpr uint32 WithWoodKind=0x47595141; // AQYG for a pending delivery other than pine.
+constexpr uint32 WithSealedWood=0x48595141; // AQYH records danger without identifying the timber.
+constexpr uint32 WithOrders=0x49595141; // AQYI wraps any current port format inside the optional cargo receipt.
+constexpr uint32 WithTimberRun=0x4A595141; // AQYJ wraps the unchanged port only while Kestrel is away.
 uint32 IronHeader(const int32 (&Delivered)[FAquilaCargo::Tiers],int32 Iron)
 {
     // Preserve the exact older format whenever its one-iron-per-crate rule fits.
@@ -43,6 +47,8 @@ bool FAquilaShipyard::Valid() const
 {
     using namespace AquilaShipyard;
     if (!ValidRecovery()) return false;
+    if (TimberRun.Active() && (bActive || DeliveryId.IsValid() || CrewTicket.IsValid() ||
+        !TimberRun.Valid() || !Bases.Contains(TimberRun.Port))) return false;
     if (Days<0 || Days>2 || (Days ? (From==To || !Bases.Contains(From) || !Bases.Contains(To)) :
         (From!=INDEX_NONE || To!=INDEX_NONE))) return false;
     if (bActive ? (!Battle.bRaid || !Bases.Contains(Battle.World.Galaxy) || Serial<1 ||
@@ -109,7 +115,7 @@ bool FAquilaShipyard::Valid() const
             for (const auto& Mount:B.Retrofitted)
                 if (!Cutters.Contains(Mount.Key) || !B.CanFit(Mount.Value,Tech)) return false;
         }
-        if (Deployed && Battle.Kit!=B.Kit(Serial)) return false;
+        if (Deployed && (Battle.Kit!=B.Kit(Serial) || Battle.bHarvester!=B.bHarvester)) return false;
         TSet<int32> Ids;
         for (int32 I=0; I<4; ++I)
         {
@@ -122,6 +128,22 @@ bool FAquilaShipyard::Valid() const
         }
         if (B.Docked()+int32(Deployed)>MaxFleet ||
             int64(B.Losses)+B.Docked()+int32(Deployed)!=B.NextSerial-1) return false;
+        if (B.OrderTier==INDEX_NONE)
+        {
+            if (B.ReadyAt) return false;
+        }
+        else
+        {
+            const int32 Duration=OrderSeconds(B.OrderTier);
+            if (!Duration || !FMath::IsFinite(B.ReadyAt) || B.ReadyAt<=Duration || B.ReadyAt>FDateTime::MaxValue().ToUnixTimestamp()) return false;
+            if (B.OrderTier==HarvesterTier)
+            {
+                if (B.bHarvester) return false;
+            }
+            // Reserve a berth alongside a deployed ship, even while that ship is away.
+            else if (B.OrderTier>B.Unlocked+1 || (B.OrderTier>B.Unlocked && B.Secured<OrderPrice(B.OrderTier)) ||
+                B.NextSerial==MAX_int32 || B.Docked()+int32(Deployed)>=MaxFleet) return false;
+        }
         if (!Deployed)
         {
             if (B.Docked() && !B.Fleet[B.Fit.Tier]) return false;
@@ -152,8 +174,9 @@ bool FAquilaShipyard::Valid() const
         if (N<0 || N>65) return false;
         Count+=N;
     }
-    if ((DeliveryIron || DeliveryTimber) && (!DeliveryId.IsValid() || bLastLost ||
-        !FAquilaCargo::FitsHarvest(Delivery,DeliveryIron,DeliveryTimber))) return false;
+    if ((DeliveryIron || DeliveryTimber || DeliveryWoodKind || DeliveryForestDanger) &&
+        (!DeliveryId.IsValid() || bLastLost ||
+        !FAquilaCargo::FitsHarvest(Delivery,DeliveryIron,DeliveryTimber,DeliveryWoodKind,DeliveryForestDanger))) return false;
     if (CrewTicket.IsValid())
     {
         if (bActive)
@@ -257,8 +280,10 @@ bool FAquilaShipyard::Serialize(FArchive& Ar)
     bool AnyDepot=Battle.Trace!=FAquilaOrbitBattle::ETrace::None;
     bool AnyRebuild=Battle.Supplied();
     bool AnyFerry=false;
+    bool AnyOrders=false;
     for (const auto& Pair:Bases)
     {
+        AnyOrders|=Pair.Value.bHarvester || Pair.Value.OrderTier!=INDEX_NONE;
         AnyKits|=!Pair.Value.Retrofitted.IsEmpty();
         AnyPlans|=Pair.Value.Plans!=0;
         AnyRescue|=Pair.Value.Rescued!=0;
@@ -273,18 +298,47 @@ bool FAquilaShipyard::Serialize(FArchive& Ar)
         AnyPlans ? AquilaShipyard::WithPlans : AnyKits ? AquilaShipyard::WithKits :
         !Wrecks.IsEmpty() ? AquilaShipyard::WithWrecks : !Visits.IsEmpty() ? AquilaShipyard::WithVisits :
         CrewTicket.IsValid() ? AquilaShipyard::WithCrew : AquilaShipyard::Magic;
+    uint32 PortTag=Tag;
+    if (AnyOrders) Tag=AquilaShipyard::WithOrders;
     uint8 Active=uint8(bActive),Lost=uint8(bLastLost);
     int32 Count=Bases.Num();
-    uint32 Header=DeliveryTimber ? AquilaShipyard::WithTimber :
+    uint32 Header=DeliveryForestDanger ? AquilaShipyard::WithSealedWood :
+        DeliveryWoodKind ? AquilaShipyard::WithWoodKind : DeliveryTimber ? AquilaShipyard::WithTimber :
         DeliveryIron ? AquilaShipyard::IronHeader(Delivery,DeliveryIron) : Tag;
+    if (TimberRun.Active()) Header=AquilaShipyard::WithTimberRun;
     Ar << Header << Revision << Parent << Active << Serial << From << To << Days << DeliveryId;
-    if (Header==AquilaShipyard::WithIron || Header==AquilaShipyard::WithExtraIron || Header==AquilaShipyard::WithTimber)
+    const bool Sealed=Header==AquilaShipyard::WithSealedWood;
+    const bool Wood=Sealed || Header==AquilaShipyard::WithTimber || Header==AquilaShipyard::WithWoodKind;
+    if (Header==AquilaShipyard::WithTimberRun)
     {
-        int32& Amount=Header==AquilaShipyard::WithTimber ? DeliveryTimber : DeliveryIron;
+        auto& Run=TimberRun;
+        Ar << Tag << Run.Receipt << Run.Port << Run.Star << Run.Planet << Run.Site << Run.Gear << Run.Job << Run.Seconds;
+        if (Ar.IsError() || !Run.Valid() || Active || DeliveryId.IsValid() || Tag==AquilaShipyard::LegacyMagic) return false;
+    }
+    else if (Header==AquilaShipyard::WithIron || Header==AquilaShipyard::WithExtraIron || Wood)
+    {
+        int32& Amount=Wood ? DeliveryTimber : DeliveryIron;
         Ar << Tag << Amount;
         if (Ar.IsError() || Amount<1 || Active || !DeliveryId.IsValid()) return false;
+        if (Sealed)
+        {
+            Ar << DeliveryForestDanger;
+            if (Ar.IsError() || DeliveryForestDanger<1 || DeliveryForestDanger>5) return false;
+        }
+        else if (Header==AquilaShipyard::WithWoodKind)
+        {
+            Ar << DeliveryWoodKind;
+            if (Ar.IsError() || DeliveryWoodKind<=0 || DeliveryWoodKind>=AquilaWood::Count) return false;
+        }
     }
     else Tag=Header;
+    const bool HasOrders=Tag==AquilaShipyard::WithOrders;
+    if (HasOrders)
+    {
+        Ar << PortTag;
+        if (Ar.IsError() || PortTag==AquilaShipyard::LegacyMagic) return false;
+        Tag=PortTag;
+    }
     for (auto& N : Delivery) Ar << N;
     if (DeliveryIron && Header!=AquilaShipyard::IronHeader(Delivery,DeliveryIron)) return false;
     Ar << LastGalaxy << LastSerial << LastTier << LastHaul << LastGain << Lost << Count;
@@ -305,8 +359,8 @@ bool FAquilaShipyard::Serialize(FArchive& Ar)
     bLastLost=Lost!=0;
 
     // No generic array deserialization. Bound each count before allocation.
-    auto Record=[&Ar,Legacy,HasKits,HasPlans,HasRescue,HasWarning,HasDepot,HasRebuild,HasFerry,
-        &AnyKits,&AnyPlans,&AnyRescue,&AnyWarning,&AnyDepot,&AnyRebuild,&AnyFerry](int32 G,FAquilaBase& B)
+    auto Record=[&Ar,Legacy,HasKits,HasPlans,HasRescue,HasWarning,HasDepot,HasRebuild,HasFerry,HasOrders,
+        &AnyKits,&AnyPlans,&AnyRescue,&AnyWarning,&AnyDepot,&AnyRebuild,&AnyFerry,&AnyOrders](int32 G,FAquilaBase& B)
     {
         Ar << B.Stock << B.City << B.Unlocked << B.Losses << B.Trips << B.Secured << B.NextSerial << B.Fit.Tier;
         for (auto& N : B.Fit.Gear) Ar << N;
@@ -321,6 +375,14 @@ bool FAquilaShipyard::Serialize(FArchive& Ar)
         // Older yards start with empty slots, keeping the original revision
         // and parent checksums intact until the next ordinary save.
         if (!Legacy) Ar << B.Recovered << B.Installed << B.StoredSeconds << B.RunningSince;
+        if (HasOrders)
+        {
+            uint8 Owned=uint8(B.bHarvester);
+            Ar << B.OrderTier << B.ReadyAt << Owned;
+            if (Ar.IsError() || Owned>1) return false;
+            B.bHarvester=Owned!=0;
+            AnyOrders|=B.bHarvester || B.OrderTier!=INDEX_NONE;
+        }
         if (HasKits)
         {
             if (HasPlans)
@@ -396,6 +458,7 @@ bool FAquilaShipyard::Serialize(FArchive& Ar)
         Ar << Key;
         if (!Record(Key,Pair.Value)) return false;
     }
+    if (HasOrders!=AnyOrders) return false;
     if (HasPlans)
     {
         uint8 Design=uint8(PendingDesign);

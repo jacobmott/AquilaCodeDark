@@ -1,6 +1,8 @@
 #include "AquilaFlightPawn.h"
 #include "AquilaCrewArt.h"
 #include "AquilaGameMode.h"
+#include "AquilaInspection.h"
+#include "AquilaTune.h"
 #include "Camera/CameraComponent.h"
 #include "Components/PrimitiveComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -35,13 +37,16 @@ void AAquilaFlightPawn::Follow(EAquilaCameraTarget Target)
 void AAquilaFlightPawn::ReleaseFollow()
 {
     if (CameraTarget == EAquilaCameraTarget::Free) return;
-    if (CarrierMount!=INDEX_NONE || CarrierContact!=INDEX_NONE)
+    const bool Escort=CameraTarget==EAquilaCameraTarget::DeltaFighter || CameraTarget==EAquilaCameraTarget::GlacierFighter;
+    if (CarrierMount!=INDEX_NONE || CarrierContact!=INDEX_NONE || (Escort && PreviousEscortEye.IsSet()))
     {
-        // Release to the eye's current location, including its offset from the subject.
+        // A hull can shorten the escort orbit. Start free flight at the actual
+        // swept eye and bearing, never the point behind the blocking plate.
         ObserverOrigin+=Camera->GetRelativeLocation()/ExteriorScale;
         OrbitYaw=Camera->GetRelativeRotation().Yaw;
         OrbitPitch=-Camera->GetRelativeRotation().Pitch;
         CameraTarget=EAquilaCameraTarget::Free;
+        PreviousEscortEye.Reset();
         ClearCarrierLens();
     }
     else FrameFreeView(ObserverOrigin);
@@ -218,7 +223,19 @@ void AAquilaFlightPawn::UpdateCamera()
                 CameraEye=FMath::Lerp(Start,CameraEye,Travel);
             }
             PreviousEscortEye=CameraEye;
-            Camera->SetRelativeLocationAndRotation((CameraEye-ObserverOrigin)*ExteriorScale,(ObserverOrigin-CameraEye).Rotation());
+            FVector ToFighter=ObserverOrigin-CameraEye;
+            const double Lead=AquilaTune::Get(AquilaTune::MoveEscortLead)/100.;
+            if (Lead>0. && !bMovieNight && !AquilaInspection::ReducedMotion() && Fighter.bExposed &&
+                Fighter.Leg!=EAquilaEscortLeg::Launching && Fighter.LandingAt<0.)
+            {
+                // Shift only the aim, never the swept eye, orbit pivot or ship.
+                // The flight model limits turn rate. Keep its heading continuous
+                // through head-on passes by projecting after scaling velocity.
+                const FVector Course=Fighter.Velocity.GetClampedToMaxSize(900.)/900.;
+                const double Span=ToFighter.Size()*FMath::Tan(FMath::DegreesToRadians(Camera->FieldOfView*.5));
+                ToFighter+=FVector::VectorPlaneProject(Course,ToFighter.GetSafeNormal())*(Span*Lead);
+            }
+            Camera->SetRelativeLocationAndRotation((CameraEye-ObserverOrigin)*ExteriorScale,ToFighter.Rotation());
             return;
         }
     }

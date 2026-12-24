@@ -115,14 +115,14 @@ void AAquilaAtlas::IslandCamera()
     {
         if (Still) Frame({-8.,-119.,24.},{69.,-119.,4.});
         else if (FerryTime<29.6) Frame(Boat+FVector(.4,.3,3.24),{69.,-59.,2.4});
-        else if (FerryTime<35.4) Frame(Boat+FVector(-17.,22.,10.),Boat+FVector(3.,-5.,3.));
+        else if (FerryTime<35.4) Frame(Boat+FVector(-17.,22.,10.),Boat+AquilaFerry::CameraLead(FerryTime)+FVector(3.,-5.,3.));
         else Frame(Boat+FVector(2.,-3.8,7.2),{89.,-181.,11.});
     }
     else if (Passage==EPassage::Returning)
     {
         if (Still) Frame({-8.,-119.,24.},{69.,-119.,4.});
         else if (FerryTime<6.5) Frame(Boat+FVector(-1.4,1.,3.22),{66.,-59.,4.});
-        else Frame(Boat+FVector(18.,-19.,9.),Boat+FVector(-2.,7.,3.5));
+        else Frame(Boat+FVector(18.,-19.,9.),Boat+AquilaFerry::CameraLead(FerryTime)+FVector(-2.,7.,3.5));
     }
     else if (IslandView==6) Frame({57.,-208.,10.},{69.,-194.,1.4});
     else if (IslandView==1) Frame({67.,-160.46,3.1},{91.,-161.,5.2});

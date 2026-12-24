@@ -1,5 +1,76 @@
 # Game and website direction
 
+## Standing orders
+
+**Jake’s direction, December 24, 2026.** You play the AI core. A central part of growing an empire is deciding how your forces act when you are somewhere else. Give the player places in the world to inspect, change and understand the behavior of armies, individual units, ships and weapons. A decision worth making repeatedly should be a candidate for a standing order. Units handle movement, aim and execution themselves. Keep sensible defaults so a larger fleet does not demand more micromanagement.
+
+### Extraction commitments
+
+**Dropship names, round 163.** Reserve gold for the resource. Call the two-stripe dropship **Kestrel**. Introduce it as “the dropship Kestrel” before using the name alone. Blue is unchanged. The [local exercises](../Docs/Plans/PVE_EXTRACTION.md#before-launch) and new Windows controls use Kestrel. Earlier recordings call it Gold.
+
+**Prototype workflow, round 166.** Jake likes trying an interaction in a quick local playable browser demo, iterating together and then building the accepted version in Unreal. Use this for uncertain interactions when useful. The [Kestrel contract](../Docs/Plans/PVE_EXTRACTION.md#kestrel-in-unreal) carries the deck decisions into a real campaign delivery. Keep trial tuning and save behavior explicit. Browser approval proves the concept only.
+
+**Jake’s rule, December 24, after round 161.** The skill is preparing an army for a specific mission. Choose the star system and planet. Equip the expedition using only what it can take along. Set behavior and departure conditions before giving the launch order. Allow free changes until that deliberate action. Show the effective plan and the stakes first.
+
+At launch, freeze the destination, equipment and orders for that expedition. Units can adapt under those orders. The AI core can observe from other views. No mid-mission retasking, resupply from home, manual recall, extra-trip commands or changes through live dials. Changing a fleet default later cannot affect a deployed unit. Keep committed orders through save and resume. Open planning again after recovery or loss.
+
+Apply this to extraction across space and ground, including logging, mining and both crews. Keep rehearsal and developer tuning separate. [Local example and Windows differences](../Docs/Plans/PVE_EXTRACTION.md#before-launch). This rule supersedes earlier proposals for live intervention during extraction.
+
+**Return orders, round 168.** In [the mining exercise](../Docs/Plans/PVE_EXTRACTION.md#the-last-cut), the core sets a last load before launch. Compare when the ship clears danger with when the attack reaches it. A full hold and a closed ramp still leave cargo exposed. Both mines use a shortened browser clock. Windows mining keeps its existing pickup orders pending review.
+
+**First visit, round 169.** Jake asked what the prototype expected him to do. The short and tall stacks stand for orders to leave after two or three trips. Whether the bench explains that on its own remains open. No approval yet to move this interaction into Unreal.
+
+### Giving orders through play
+
+Jake’s clarification after round 159. Aim for the strategic depth of managing an empire in a Civilization or real-time strategy game. Make the act of configuring behavior part of play. A player should be able to enter a place, do something there, see what changed and later recognize that decision in the field. Avoid long menus, walls of checkboxes and chores repeated for every launch. Jake’s box dropping into a hole illustrates a physical choice. The box, hole and any dexterity challenge are optional examples.
+
+**Example to try.** Move two floating guard models alongside a harvester. Move the harvester and both follow. Leave one at the ramp and move the harvester again. One guard holds the ramp while the other follows. The placement tells the squad what to protect. The player can see the cost of splitting the escort. On the real landing, let them sit back and recognize the same behavior without repeating the order at each tree.
+
+At design and review, check the whole interaction. What does the player do in the room? How does the world confirm the choice? What will the player see later if the order works? Make choices easy to inspect, undo and reuse before launch. Offer an accessible alternative to dragging or chasing objects. Keep clear warnings and exact values available while watching.
+
+**First playable experiment, round 161.** [One guard and two jobs](../Docs/Plans/FEATURE_DIALS.md#one-guard-and-two-jobs) uses one drone. Place it with the logger or Gold. It acknowledges the order and acts on its own during the same attack. Try both placements before deciding whether this interaction belongs elsewhere. Local report only. No campaign order or save change.
+
+### Proposed first visit
+
+Start with the [existing walker orders on the fitting deck](../native/Aquila/README.md#salt-reach-on-windows). Before launch, choose the walker itself. Put a miniature dropship under its protection. Let the walker turn its gun and play out a short attack in open space above the deck. Switch the order and repeat the same attack. Show what gets through when the gun turns away from the road. Keep the player free to inspect the formation from another angle.
+
+At [Salt Reach](../Docs/Plans/FEATURE_DIALS.md#guard-targeting-at-salt-reach), favoring drones saved Gold three hits. All six guards still fell. **Protect the dropship** and **preserve the squad** are different intentions. A second order could tell surviving guards to fall back toward Gold in pairs when Blue lifts. Rehearse what happens if Gold has already left. Guard retreat and this rehearsal are proposals.
+
+### Apply across the game
+
+| Place to try | Player decision | What to watch |
+| --- | --- | --- |
+| Landing deck | Which threats should the squad engage first? When should it fall back? | The walker tracks the flanker. Guards move in pairs while their partners cover them. |
+| Hangar | Should fighters escort returning transports or pursue attackers? | Fighters take positions beside a returning ship or break formation in pursuit. |
+| Fleet anchorage | How far may escorts stray from the flagship? | The formation spreads, then turns back at the chosen distance. |
+| Weapons bay | Which targets justify spending scarce rounds? | A fitted turret tracks a light contact, holds fire, then fires on armor. |
+
+**Proposed controls.** Start with one order for the group. Allow exceptions for a squad, ship or weapon. Show the effective order, who inherits it, when it starts and how to restore the group default. Distinguish a standing order from an override for one expedition. Pair clear intent with exact thresholds where they matter. A player can set an engagement range. Practice-only changes to enemy waves or gun strength stay separate. The current [four-second pickup prompt and independent crew recalls](interface-direction.md#blue-and-gold-pickup) describe the existing Windows build. For committed missions, choose each crew’s return rule at the fitting deck.
+
+**Design and review.** [Can the game world itself communicate what the player needs to know?](interface-direction.md#diegetic-design-check) Use the equipment, crew and rehearsal to show cause and effect. Keep readable names, values and timely warnings when the view falls short. Can the player predict the next action before launch and recognize it later while muted or watching another ship? No flat menu on a wall. Preserve the clear bridge and on-demand command panel.
+
+**Status.** The direction is agreed. Locations, inheritance, triggers and controls above are design proposals. Existing walker roles apply to one expedition. Guard priority remains in Forest Practice. No new room or campaign rule shipped in round 159. The physical AI core room remains deferred.
+
+References for this pass include [PlayCraft’s physical controls](https://playcraft.space/gallery/patterns/diegetic-controls/), [Hypercho’s diegetic UI](https://hypercho.com/dictionary/games/diegetic-ui) and [Utility AI](https://hypercho.com/dictionary/games/utility-ai). Use target weighting for preferences. A firm restriction such as holding fire needs an explicit check.
+
+## Campaign direction
+
+**Empire growth, December 22, 2026.** Jake’s main goal is [growing an empire](../Docs/Plans/PVE_EXTRACTION.md#growing-an-empire). Expand into more star systems and galaxies. Build stations and a separate armada in each galaxy. Faster fleet growth and upgrades open harder operations. Leave the endgame undecided. The first [two-ship operation](../Docs/Plans/PVE_EXTRACTION.md#two-dropships-at-one-forest) uses one forest, a shared defense and independent pickup orders.
+
+**Guard cover, December 22, 2026.** Compare the same walker orders and pickup choice at different mines. The first use for opened wood is [timber barricades](../Docs/Plans/PVE_EXTRACTION.md#timber-barricades). The guards can shoot over them. Keep the dropship vulnerable while the drill works and during the climb.
+
+**Mine defense, December 22, 2026.** Jake approved extending the logging defense and extraction choices to [mountain mining](../Docs/Plans/PVE_EXTRACTION.md#iron-from-the-mountain). Keep the guard fight visible while the miner works. Allow an early pickup or the risk of another trip. A lost dropship costs the iron aboard. The flagship can still escape with cargo already in orbit.
+
+**Campaign logging, December 22, 2026.** Jake approved the Treasure Room reveal and bringing larger forestry crews and waves into the campaign. The chart shows forest size. Roll one species for the recovered haul and preserve it through reload until opening. The first version uses the current hull to set crew size. Mining still uses a single worker. Fleet purchases remain future work.
+
+**Timber reveal, December 22, 2026.** The player sees the logs accumulate during a harvest. Keep the kind of wood hidden until the player opens the recovered cargo aboard the main ship in the [Treasure Room](../Docs/Plans/TREASURE_ROOM.md#opening-a-timber-haul). This replaces the advance identification in the forest survey.
+
+**Defense during extraction, December 22, 2026.** Jake likes seeing the army fight behind the harvesters. [Larger dropships](../Docs/Plans/PVE_EXTRACTION.md#defending-a-larger-harvest) should launch workers in parallel. Make the local enemy stronghold scale with system danger. Escalating waves threaten forest and mine operations. Staying for more can cost the dropship and everything aboard.
+
+**Forest progression, December 21, 2026.** The [smallest forest](../Docs/Plans/PVE_EXTRACTION.md#forest-size-and-wood-rarity) belongs to a Danger 1 system. Raise forest area and wood rarity with system danger.
+
+**Visible cargo and work sites, December 21, 2026.** Let the player see what the ship carries. A few stored items can represent a larger quantity. [Logging at Salt Reach](../Docs/Plans/PVE_EXTRACTION.md#loading-timber-at-a-forest-landing) shows the smallest operation, one dropship and one forester making repeat trips. Larger operations will add robots and ships. Keep the shoreline visible and the settlement in the distance on the logging approach.
+
 The player primarily observes and rides along. Crew members go to their destinations automatically. Keep manual character controls available as an optional override. On the two carriers, the first on-foot assignment runs through the crew airlock to the branch junction or lift lobby. The player controls the camera throughout. Jake accepted this behavior in play. [Playable assignment](../Docs/Testing/native-automatic-crew-walk.json) · [Playtest feedback](../Docs/Testing/native-automatic-crew-walk-feedback.json).
 
 Discussion began 2026-11-15 UTC (2026-11-14 local). The owner subsequently approved the shared world and glass interface build.

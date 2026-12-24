@@ -15,9 +15,10 @@ From the Aquila Code Dark repository root, in PowerShell:
 pwsh -NoProfile -File scripts/native.ps1 -Action Check
 pwsh -NoProfile -File scripts/native.ps1 -Action Build
 pwsh -NoProfile -File scripts/native.ps1 -Action Prepare
-pwsh -NoProfile -File scripts/native.ps1 -Action Test
 pwsh -NoProfile -File scripts/native.ps1 -Action Run
 ```
+
+**Optional broad editor suite** — `pwsh -NoProfile -File scripts/native.ps1 -Action Test`. Use [targeted checks](../../knowledge/development.md#choosing-checks-without-extra-launches) for routine changes. Compare shipyard framing in the required full playthrough. No separate preview launch needed.
 
 `Prepare` builds the hulls and fitting sockets, four turret meshes, six defense models, three ammunition models and their materials. The wrapper uses Blender on the path or at the standard Blender 5.2 installation. With local proportion studies it exports those hulls. The original loft recipes can also rebuild their geometry.
 
@@ -163,6 +164,48 @@ Delta Tree opens fire on its own, even while you are still downstairs. Watch rou
 
 Start **Aquila – Extraction** from Windows Start. Click the central jump gate for **PvE Extraction**. Hover over the circled **i** for a name or instruction. This mode uses the same star charts as Star Atlas, with a separate fleet and real-time waves. **Star Atlas** still opens the original patrol sandbox. Use one game window at a time for the local profile.
 
+#### Kestrel timber contracts
+
+At a founded base press **K**, or choose the floating survey robot at the station. These short contracts come with the dropship Kestrel, one logger, one guard and one equipment mount. You can change your plan up to launch.
+
+1. Choose **1** for Verim’s Kedom 4 or **2** for Iodoth’s Thalsir 3. The second bomber can destroy an unprotected dropship.
+2. Drag the guard to the logger or Kestrel. You can also tap the drone, then tap a vehicle, or press **1** or **2**. It fires at a practice target beside its post. Tap the center dock to clear its order.
+3. Choose **A** for armor or **C** for the cargo rack. Armor stops one hit and leaves room for three logs. The extended rack holds five. Watch the plates on the engines or the two extra bays on the roof.
+4. After practice fire, look for the attacker your guard cannot stop. Follow its path to the exposed vehicle. An arc shows where armor absorbs the hit. A cross marks a loss. Check the warning at the lever. On Thalsir 3, **A** protects the hull or **2** moves the guard to the ramp. A lost logger leaves two logs aboard. A lost dropship returns nothing.
+5. The globe or **Esc** returns to the chart and clears the draft. Tap or pull the separate left lever, or press **Enter**, to commit. The lever still works with a dangerous plan.
+6. Drag empty space to orbit and press **Home** to center. During flight **Esc** leaves for the menu and saves the locked run. Return to PvE Extraction to resume. At the result, **Enter** starts planning again and **Esc** returns to base.
+7. A safe load earns one sealed crate. Open the Timber Crate in the Treasure Room to learn the wood type. Use the current build for active contracts and new cargo saves. Older packages cannot read those records.
+
+This contract has its own equipment. It does not consume a fleet hull or grant one on completion. Existing open expeditions, mining, crew recall and practice remain independent.
+
+#### Game dials on Windows
+
+Open **Aquila – Extraction** or **Aquila – Forest Practice** from Windows Start. Press **F10** or **Insert** to open or hide the game dials. Play continues, including enemy waves. You can set them in the menu first. Voiced orbital meetings close the panel automatically.
+
+1. Choose a group or use **Page Up** and **Page Down**. Pick a row with **Up** or **Down**. Drag a bar, turn the wheel over a row, or press **Left** or **Right**. Hold **Shift** with **Left** or **Right** for five steps. Use the keyboard when a camera captures the mouse.
+2. The amber tick marks the default. The handle stays on your trial value. Use **Q** or the row's button to switch that dial between trial and default. **End** or **Compare all** switches the entire panel to defaults. Use the same control to return. Editing resumes live settings.
+3. **Backspace** or right-click resets a row. **Shift + Backspace** resets the group. **Shift + 1**, **2** or **3** stores the whole live setup in that slot. Press the number alone to load it. Shift-click also saves. An empty slot has no effect.
+4. Hide the panel to give those keys back to the game. **Esc** closes the panel first. Your dials stay active. Personal setups and current values save locally. **Session only** means the existing settings file could not be safely updated.
+
+For example, in **Extraction**, raise **Gate warning** to twelve seconds. Follow a crew and press **Q** before the next wave. The warning returns to three seconds. No enemy moves sooner. Forest Practice has its own ten dials for the landing, including its own warning, early orders and hit detail. Hide the game dials before using its number keys.
+
+[All nine groups and when changes take effect](../../Docs/Plans/FEATURE_DIALS.md#game-dials-in-normal-play)
+
+**Combat and delivery cues**
+
+The [game-wide technique review](../../Docs/Plans/FEATURE_DIALS.md#game-wide-review) explains where these cues apply. Use the current **Aquila – Extraction** menu for this build. Earlier standalone shortcuts keep their original builds.
+
+See the [guide by player action](../../Docs/Plans/HYPERCHO_COVERAGE.md) for the workshop, rescue, carrier and walking changes.
+
+* Compare the next hull goal on the chart and at the station. Check a fitting before ordering to see its effect on the entire loadout. Freight shows stock at both ends of the trip.
+* During a break, check whether repairs can finish before the next wave. On the ground, compare the predicted return with the next wave before calling a crew. A lead still leaves you exposed to enemies already on the field.
+* In the workshop, check remaining parts or shortages before ordering a replacement. In the Treasure Room, only eligible supplies count toward the vacuum kit. Sealed timber still hides its species.
+
+* During defended logging or mining, the gate signals three seconds before its next wave. A bearing points to the most urgent threatened ship outside your view. **AT RISK** means an enemy is close. **HIT** means damage landed. Watch the tool or switch back to the pads with **1**.
+* **J** calls the main ship and **N** calls Kestrel in the fleet. A recall up to 0.2 seconds before a legal pickup waits for that pickup. Loss, departure or leaving the game cancels a pending order. Only issued orders enter the save. **N** at the mine still orders another load.
+* In orbital combat a diamond closes beside the health gauge when a battery finishes reloading. It can be ready without a target. Amber marks on the overhead clock count down the final five seconds before the next wave.
+* In the shipyard a build shows what will remain or how much more it needs. The workshop shows the time until handoff. The Treasure Room shuttle counts down each stage of a trip.
+
 **Flying through the charts**. On arrival the camera glides past the instruments. Right drag to look around. Use **WASD** to fly, **Q / E** to descend or rise, **Left Shift** to boost. Scroll toward or away from the pointer. The instruments stay behind as you fly. **Home** or middle click returns you to them. Look behind you for more destinations.
 
 **Scouting**. Click a glowing instrument to set a minimum. Its teeth show the current setting. Gold lights meet every selected limit. The count covers all 2,048 galaxies, then the current sector's 1,024 stars. Click a light to travel directly, even to a dim destination. **Prev** and **Next** or the left and right arrows move the sight through the results. Click the dish above the jump gate to face the current result. **Warp** or **Enter** travels to that marked result. **Clear filters** affects the current layer only.
@@ -185,6 +228,24 @@ Select a planet on the chart or on the curved sample rack. Compare ore per trip,
 
 Build each class to unlock the following one. Opening a box does not erase the local record. **Expand** costs ten supplies per level. It adds a bay and grows the city. Level three equips the galaxy's weapon. With two bases, cycle the destination beside **Send 4**. Sending costs six supplies including fuel. The other base receives four after two expeditions or work shifts. A fitted freight relay cuts this to one for new departures. Freight never counts toward local ship unlocks.
 
+#### Ordering ships on Windows
+
+1. At a base press **6** or open **Shipyard**. Look for five models floating above the open floor. Choose a ship or tracked harvester. Hover a model for its price. Locked hulls still allow inspection.
+2. Your model glides past the edge and grows to full size. The camera follows it into orbit. Reduced motion goes straight to a steady full-size view. Read the rail along the keel. Click the ship to go straight to Pax. Click the rail or use **F** or **Esc** to return to the shop. **Left / Right** changes subjects during the orbit or at the workshop. **F** at the workshop repeats the orbit.
+3. Click Pax or press **H** to step closer. A clamped slip shows price, build time and remaining stock. **Back** or **Esc** cancels the quote. Click the raised handle or press **Enter** to pay. The handle drops while the crew works.
+4. Watch construction or leave. Each galaxy can build one order at a time. The clock keeps running while the game is closed. Cutters take 6 seconds, corvettes 8, frigates 10 and research battleships 12.
+5. If browsing, press **H** to view an existing order. At **Ready**, use the handle or **Enter** to collect. A new ship becomes active. **Browse** leaves a paid order running.
+
+Click the floating station ring or press **1** to return. Use the work crate for supplies and the truss for expansion. The ship wheel selects a docked class or cycles ships of that class. The service wrench opens fitting if that class is absent or you picked the harvester.
+
+The cutter spans 226 metres, corvette 322, frigate 552 and research battleship 1,280. The harvester measures 5.5 m. Two yellow 20 m service ships accompany each choice. They fly farther behind the harvester. The physical ruler turns in perspective with the ship.
+
+Manual flight takes over the camera. **6** returns to the workshop. **F10**, **Travel**, **Ship flyby** sets the duration from 5 to 15 seconds. Reduced motion holds a still view and skips the step forward. [Open workshop, five orbits and both orders](../../Docs/Testing/native-pax-workshop.json).
+
+An extra harvester costs four supplies and takes five seconds. Once collected, it stays with this galaxy’s base. **J** now sends two machines with a cutter or three with a corvette or frigate. The research battleship already sends three. **L** still orders one. **U** still sends two dropships with two machines each. Keep cargo space open for the return.
+
+Earlier builds cannot read a save with a pending order or purchased harvester. **F10** or **Insert** opens **Stations** for welding sparks. Reduced motion turns the sparks off. [Local checks](../../Docs/Testing/native-shipbuilder.json).
+
 #### Cutter trials on Windows
 
 Found a base and select a cutter. Use **T** at the station or the wrench above the right side of the fitting ring. Practice is free. You can test both designs anywhere. Hover over the wrench’s circled **i** to check local availability.
@@ -201,7 +262,7 @@ Silk increases pursuit and waypoint speed by 85%. The ice shield recharges while
 Losing a ship in **PvE Extraction** leaves a signal at its planet. The highest-grade sealed crate aboard survives. An empty ship leaves a gray crate of scrap. You lose the hull, fitted gear, ore and robots. The loss itself pays nothing.
 
 1. On the universe chart, press **R** or choose the tug in the gold rings. It leads to the oldest outstanding wreck. On a galaxy chart the search stays in that galaxy. Surveying a system also marks planets with wrecks. Following the signal takes you to the dock without launching.
-2. Select a spare or build a replacement. The wrench in construction adds two supplies per shift when stock is below eight. Inspect the launch gate to check the lost ship’s class, number and crate grade.
+2. Select a spare or build a replacement. Select **Work** in construction to add two supplies per shift when stock is below eight. Inspect the launch gate to check the lost ship’s class, number and crate grade.
 3. In orbit, press **R** or choose the overhead tug. One free slot is required. A loaded shuttle finishes its current trip before heading to your wreck. Ordinary salvage operates separately on the same shuttle.
 4. Wait for the light under the tug to turn green. Jump safely to bank the crate. Leaving before docking keeps the signal for a later trip. If the shuttle falls, its replacement retries.
 
@@ -326,7 +387,7 @@ The route survives a reload. Bell progress lasts for this visit. The ride spends
 
 #### Salt Reach on Windows
 
-In **PvE Extraction**, select an ocean planet with a contested mine. Choose a danger-one system for a first visit. In the local yard, take at least one pack of fighter stores and leave room for two crates.
+In **PvE Extraction**, select an ocean planet with a contested mine. Choose a danger-one system for a first visit. In the local yard, take at least one pack of fighter stores. Leave three cargo spaces for a full logging run or two for the mine.
 
 **Before launch**, press **G** at the base or select the robot on the fitting deck. Choose a pad below each walker or use the left and right arrow keys to cycle the 8 m and 6.2 m frames respectively. Inspect a circled **i** to read the order without selecting it. The green mark shows the choice.
 
@@ -348,6 +409,7 @@ Use **G**, **Escape** or the central return arrow to go back to fitting. Dismiss
 | **Tab** | Cycle through surviving infantry, walkers and drones. A lost feed follows another survivor if available. |
 | **5** / **6** | Mine / city approach |
 | **7** / **8** | Follow the 8 m or 6.2 m walker after it exits the dropship. |
+| **L** | Send the [forester](#forest-on-windows) in the first ten seconds. Switch between the chase and tool cameras. |
 | **M** | Dispatch the [iron miner](#mountain-mine-on-windows) in the first ten seconds. Press again to switch cameras. |
 | **N** | During the return countdown, send the miner back for a second load. Hold 24 seconds longer. |
 | **Z** / **C** | Set the followed walker to siege artillery or close assault. Flying walkers land first. |
@@ -363,24 +425,69 @@ Use orders in follow or optics view. Either walker can take any of the three job
 
 Scout controls also work while watching a rifle robot. The scouts launch on their own. The smaller walker’s scout dives at an enemy after scouting. Press **B** before impact to save it. Press **R** after docking to send a scout out again. A spent scout is gone for the trip.
 
-Orbital combat continues. Hold the site through the dropship’s return, about 40 seconds. A win adds up to two crates to free spaces in the ship’s hold. Jump home alive to keep them. One deployment per trip. Saving and exiting from orbit resumes on the bridge. Older builds cannot read a trip saved after a landing order.
+Orbital combat continues. Hold the site through the dropship’s return. The guards alone need 40 seconds and can bring two crates. Logging and a second mining run take longer. Jump home alive to keep the cargo. One deployment per trip. Saving and exiting from orbit resumes on the bridge. Older builds cannot read a trip saved after a landing order.
 
 #### Forest on Windows
 
-1. In PvE Extraction, visit a contested ocean mine at Salt Reach. Try danger one. Pack fighter stores and leave two cargo spaces.
-2. Press **G** in orbit to send the guards. Press **L** on the surface within ten seconds to send the forester. It shares the dropship with the guards. **M** picks the [miner](#mountain-mine-on-windows) instead. The first worker selected keeps the berth.
-3. Press **L** again to switch between the tracking camera and the robot’s saw or rack. Follow a walker with **7** or **8**. **G** switches between the ground and orbit. On the surface, **L** returns to the forester.
-4. Hold the road until pickup at 40 seconds. Jump home alive. Each ground crate that fits carries one timber. The sealed crates keep their own rewards. With the shuttle docked, select **Stock** in the Treasure Room to see your timber.
+Inspect an ocean planet for its forest area relative to Danger 1. Harder systems have larger forests and better chances of [rare wood](../../Docs/Plans/PVE_EXTRACTION.md#forest-size-and-wood-rarity). A familiar shoreline can yield different wood on your next visit. Even the starter forest can yield cedar. Only Danger 5 can yield starwood.
 
-One tree per landing. Timber has no recipe yet. Use the updated build to resume forest saves. [Windows checks](../../Docs/Testing/native-forest.json).
+Above Danger 1, larger ships equip forest guards with extra armor. The corvette adds 5% health, the frigate 15% and the research battleship 20%. At Danger 5, try the battleship with **Assault** on the first walker and **Auto** on the second. You still need to defend the ship in orbit.
+
+1. In PvE Extraction, visit a contested ocean mine at Salt Reach. Try danger one with siege and flight orders. Pack fighter stores and leave three cargo spaces for a full load.
+2. Press **G** in orbit to send the guards. Within ten seconds on the surface, press **L** for one forester, **J** for a larger crew, **U** for [two dropships](#two-dropships-on-windows) or **M** for the [miner](#mountain-mine-on-windows). The first operation selected keeps the berth.
+3. Press **L** again to switch between the tracking camera and the robot’s saw or rack. Follow a walker with **7** or **8**. **G** switches between the ground and orbit. On the surface, **L** returns to the forester.
+4. Each harvester brings back two logs per trip. By default **J** sends two harvesters on a corvette or frigate and three on a research battleship. [Buying another machine](#ordering-ships-on-windows) gives smaller ships an extra harvester, up to three. Stronger waves arrive from a nearby stronghold. After unloading, press **J** during the four-second recall prompt to lift off. You can also recall from orbit. Otherwise the crew goes back for more. Pickup follows the last load automatically.
+5. Defend the dropship until it clears the landing. Jump home after the timber reaches orbit. A lost dropship costs its entire load. The ship in orbit can keep fighting.
+6. Enter the [Treasure Room](#treasure-room) from dispatch. Select **Open Timber Crate**. The name and quantity appear alongside the usual rewards. **Stock** now includes those logs. Existing stock and earlier pending deliveries keep their old values.
+
+Single harvester timing with **L**
+
+| Free spaces at dispatch | Trees | Time from guard order | Timber |
+| --- | --- | --- | --- |
+| 1 | 1 | 43 seconds | 2 |
+| 2 | 2 | 73 seconds | 4 |
+| 3 or more | 3 | 103 seconds | 6 |
+
+The ship sets the target once. Incoming salvage and ordered wreck recovery already count against the available space. A full hold prevents dispatch. An early jump, a lost road or a destroyed ship costs the whole load. [Older forest saves](../../Docs/Testing/native-forest.json) finish their original single trip. Use the new build for [repeat logging saves](../../Docs/Testing/native-repeat-logging.json).
+
+#### Forest practice on Windows
+
+Open **Aquila – Forest Practice** from Windows Start. This separate development mode opens paused at Salt Reach, Danger 1. Two dropships, four foresters, six guards. No space fight, spending, cargo rewards or progress. Settings live outside the campaign. Normal play still starts with **Aquila – Extraction**.
+
+1. Press **Space** to play or pause. Compare **1** (original) and **2** (earlier Kestrel). Press **R** after picking a setup to repeat the same landing. The previous result stays above the action during a new run.
+2. Try **3** for a gate warning and impact marks, **4** for guard priority, **5** for faster crews or **6** for quicker waves. **7** gives manual recall with one second of early orders. **P** switches automatic recalls. **J** calls Blue and **N** calls Kestrel. In automatic mode Blue waits three seconds after one load. Kestrel waits the selected delay after two. A missed window sends the crew back out.
+3. Drag a bar or choose with **Up/Down** and adjust with **Left/Right**. Hold **Shift** for larger steps. **Q** switches just the selected dial to its original value and back. **Backspace** restores the original setup. **Shift + 8, 9 or 0** stores a personal setup. Press its number to recall it.
+4. **F1–F8** show the pads, gate, Blue, Kestrel, saw, guard, road and wall. **Y** places practice cover during the first ten seconds. **Z** slows to one quarter speed, **X** runs four times faster, **H** hides the dial panel and **Esc** exits.
+
+The [technique notes](../../Docs/Plans/FEATURE_DIALS.md) explain when each change applies. The guarded launcher uses `--mode Menu --practice` without history. The isolated film uses `--mode Menu --test Aquila.Windows.ForestPractice` with its own settings.
+
+#### Two dropships on Windows
+
+1. Build the research battleship at the local home base. Pack fighter stores and keep at least four cargo spaces free. Six spaces let each ship make three trips.
+2. At contested Salt Reach, press **G** in orbit and **U** within ten seconds on the surface. Give the order before touchdown to watch both ships land and three guards leave each ramp.
+3. Blue has a single roof stripe and Kestrel has two. Each sends two harvesters. **U** follows the crews in turn. **L** switches between the crew and its cutting tools. **1** shows both pads. **7** and **8** follow the walkers. Use **Y** in the opening ten seconds for [timber cover](#timber-barricades-on-windows).
+4. During the four-second pickup prompt, press **J** for Blue or **N** for Kestrel. You can call either or both from the surface or orbit. Recalling Blue leaves Kestrel’s camera alone. An early press can show **Recall queued**. Only **Recall accepted** means the ship is leaving on your order. Look for the deck robot raising its arms and backing into the bay. Without a recall, each crew keeps working until its last trip.
+5. The ramp folds before **Airborne**. The dropship can still take hits. In orbit, follow the separate markers on the pilot’s armrests. Only **In orbit** counts as a recovered load. Losing the other ship cannot cost you those logs. Defend the flagship and jump home. **Open Timber Crate** in the Treasure Room reveals the recovered wood from both crews.
+
+#### Timber barricades on Windows
+
+1. Bring a forest haul home. In the Treasure Room, choose **Open Timber Crate** until you have four loose logs. Sealed logs cannot pay for cover.
+2. At a contested landing, press **G** in orbit. Press **Y** on the surface during the first ten seconds. The first order spends four logs on a reusable kit, starting with pine and working up to starwood. Future landings need only the order.
+3. Choose the worker within the same ten seconds. **M** sends the drill, **L** sends one forester and **J** sends a larger logging crew on a suitable hull. The cover order works before or after choosing a worker.
+4. Press **Y** again to inspect the walls, alternating between flanks. **M** or **L** returns to the deployed worker. The two percentages show how much of each wall remains.
+
+Each wall stops low shots aimed at the infantry behind it. Overhead fire, flanking drones and attacks on the dropship can get through. A broken wall stays down for that fight. The kit survives extraction or defeat. Use this build or later once you buy it.
 
 #### Mountain mine on Windows
 
-1. In PvE Extraction, choose an ocean world with a contested mine. Pack one set of fighter stores and leave two spaces free. Try danger one.
+1. In PvE Extraction, choose an ocean world with a contested mine. Pack one set of fighter stores. Leave one or two cargo spaces for iron. Try Danger 1 with Siege and Flight.
 2. In orbit, press **G** to send the guards. Press **M** during the first ten seconds of descent. The miner rides on the same dropship. It waits for the squad to clear the ramp.
 3. Follow the miner into the mountain. Press **M** to alternate between the exterior camera and the cutter’s view. **7** or **8** follows a walker. **G** switches between orbit and the surface. On the surface, **M** returns to an active miner. Changing views leaves both fights running.
-4. When the first bin fills, stay on any surface camera for the countdown. Let it expire for the usual 40-second landing. Press **N** for another trip. The same guards face four new attackers. They keep their damage and any scouts they have left. The dropship waits another 24 seconds at no extra cost in fighter stores.
-5. Hold the mine until the dropship returns to orbit. Jump home alive. Each ground crate that fits adds one iron per load. One free slot can bring back two iron on a second run. Two slots can bring back four. Two iron pay for a [fighter magazine](#fighter-workshop-on-windows). The crates stay sealed. A lost fight, full hold, early jump or destroyed ship costs both loads.
+4. Watch the miner reverse into the bay. A magnetic hoist moves the ore into a lit bin. The same guards keep their damage and face stronger waves from the stronghold.
+5. Press **N** on any surface camera as the tray fills or during unloading to order another trip. Each trip adds 28 seconds. Three trips maximum. During the four seconds after either of the first two unloads, press **J** from the ground or orbit to recall the dropship. This cancels any queued trip. With no pending order the dropship leaves automatically.
+6. Cover the climb until the iron reaches orbit, then jump home. Each reserved space brings one iron per trip. Two spaces can bring back two, four or six iron. The crates stay sealed. Two iron pay for a [fighter magazine](#fighter-workshop-on-windows). An early jump or losing the dropship costs the whole mine haul. The flagship can still leave with its other cargo after a dropship loss.
+
+Higher system danger brings reinforcements sooner. A corvette delays heavy reinforcements by eight seconds, a frigate by sixteen and a research battleship by twenty-four. Existing mine saves finish under their original rules.
 
 Skipping **M** keeps the earlier guard trip. Keep older builds away from saves with a second order or extra iron awaiting delivery. [First load](../../Docs/Testing/native-mountain-mine.json) · [Second load](../../Docs/Testing/native-second-load.json).
 

@@ -1,5 +1,6 @@
 #if WITH_DEV_AUTOMATION_TESTS && PLATFORM_WINDOWS
 #include "AquilaAtlas.h"
+#include "AquilaWood.h"
 #include "AquilaExchange.h"
 #include "AquilaFerry.h"
 #include "AquilaRefitTrial.h"
@@ -15,6 +16,7 @@
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "AquilaFlightPawn.h"
+#include "AquilaTuneController.h"
 #include "AquilaGameMode.h"
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
@@ -108,6 +110,70 @@ class FAquilaRaidWalk : public IAutomationLatentCommand
         }
         return false;
     }
+    bool BuildCutter()
+    {
+        auto& R=*Pawn.Atlas;
+        if (!Order(A::Catalog) || !Order(A::Consult) || !Order(A::PlaceOrder)) return false;
+        const double Ready=R.Yard.Bases.FindChecked(R.Region).ReadyAt;
+        if (!Ready) return false;
+        R.ReviewClock=double(Ready);
+        R.Draw();
+        const bool Done=Order(A::Handover);
+        R.ReviewClock=0.;
+        return Done;
+    }
+    bool BuilderPreview()
+    {
+        if (Mode.bCargoFault || ++Frames>700) return Fail(TEXT("Builder preview timeout or save fault"));
+        if (Wait>0) { --Wait; return false; }
+        if (Phase==0)
+        {
+            if (!Mode.LoadCargo() || InVault() || !DispatchRay(A::Expedition)) return Fail(TEXT("Fresh shipyard"));
+            ++Phase;
+            return false;
+        }
+        auto* R=Pawn.Atlas.Get();
+        if (!R || R->bPortFault) return Fail(TEXT("Yard chart"));
+        if (!R->ChartReady()) return false;
+        R->Focus=INDEX_NONE;
+        switch (Phase++)
+        {
+        case 1:
+            if (!R->Yard.Found(0)) return Fail(TEXT("New port"));
+            R->DockAt(0,0,0);
+            R->VisitDeck(A::Construction,true);
+            R->ReviewClock=double(FDateTime::UtcNow().ToUnixTimestamp());
+            R->Draw();
+            break;
+        case 2:
+            if (!Order(A::Catalog+1)) return Fail(TEXT("Display corvette"));
+            break;
+        case 3:
+            if (!Order(A::EndPass) || !Order(A::Catalog+2)) return Fail(TEXT("Display frigate"));
+            break;
+        case 4:
+            if (!Order(A::EndPass) || !Order(A::Catalog+3)) return Fail(TEXT("Display battleship"));
+            Wait=4;
+            return false;
+        case 5: break;
+        case 6:
+            if (R->HullPass<0.) return Fail(TEXT("Display outside inspection"));
+            R->InspectHull(4.f);
+            R->Draw();
+            break;
+        case 7:
+            R->InspectHull(8.f);
+            R->Draw();
+            if (R->HullPass>=0. || !Order(A::Catalog+4) || !Order(A::Consult)) return Fail(TEXT("Machine bay"));
+            break;
+        default:
+            UE_LOG(LogTemp,Display,TEXT("Builder preview verified"));
+            return true;
+        }
+        FilmFrame();
+        Wait=4;
+        return false;
+    }
     bool ViewPort(int32 Index)
     {
         auto& R=*Pawn.Atlas;
@@ -126,7 +192,7 @@ class FAquilaRaidWalk : public IAutomationLatentCommand
             R.FlyDock(2.4f);
             R.Draw();
         }
-        return R.Deck==Index && !R.TextCount && !R.PlateCount;
+        return R.Deck==Index && (Index==A::Construction ? R.TextCount>=10 : R.TextCount==0) && !R.PlateCount;
     }
     bool Station()
     {
@@ -228,6 +294,7 @@ class FAquilaRaidWalk : public IAutomationLatentCommand
     }
 #include "AquilaExtractionTour.inl"
 #include "AquilaLandingTour.inl"
+#include "AquilaCrewTrial.inl"
 #include "AquilaContactTour.inl"
 #include "AquilaWreckTour.inl"
 #include "AquilaRefitTour.inl"
@@ -242,6 +309,7 @@ public:
         if (FParse::Param(FCommandLine::Get(),TEXT("AquilaWreckReview"))) return ReviewWreck();
         if (FParse::Param(FCommandLine::Get(),TEXT("AquilaContactReview"))) return ReviewContact();
         if (FParse::Param(FCommandLine::Get(),TEXT("AquilaLandingReview"))) return ReviewGround();
+        if (FParse::Param(FCommandLine::Get(),TEXT("AquilaBuilderPreview"))) return BuilderPreview();
         if (FParse::Param(FCommandLine::Get(),TEXT("AquilaExtractionTour"))) return Fly();
         if (Phase==2 && Pawn.Atlas && !Pawn.Atlas->ChartReady()) return false;
         if (++Frames>2600) return Fail(TEXT("Route timeout"));
@@ -577,7 +645,7 @@ public:
             break;
         case 23: Capture(TEXT("loss")); break;
         case 24:
-            if (!ViewPort(A::Construction) || !Order(A::Shift) || !Order(A::BuildHull) || Y.Bases[1].Berths[0][0]!=2 ||
+            if (!ViewPort(A::Construction) || !Order(A::Shift) || !BuildCutter() || Y.Bases[1].Berths[0][0]!=2 ||
                 !ViewPort(A::Navigation) || !Order(A::Menu)) return Fail(TEXT("Rebuild"));
             Pawn.EnterAtlas(true);
             if (Y.Bases.Num()!=2 || Y.Bases[1].Docked()!=1 || Y.Bases[1].Losses!=1 || InVault()!=Boxes ||

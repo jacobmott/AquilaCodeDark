@@ -1,4 +1,5 @@
 #include "AquilaAtlas.h"
+#include "AquilaTune.h"
 #include "ProceduralMeshComponent.h"
 #include "AquilaInspection.h"
 #include "AquilaOrbitStage.h"
@@ -234,7 +235,7 @@ void AAquilaAtlas::ShowReading()
     }
     if (NearIndex!=INDEX_NONE || Reading!=INDEX_NONE) bInvite=false;
     ApproachMark=NearIndex;
-    const double Progress=(Time-LightStart)/AquilaInspection::Duration;
+    const double Progress=(Time-LightStart)/(AquilaTune::Get(AquilaTune::PortSweep)/1000.);
     if (Progress>=1. || Progress<0. || AquilaInspection::ReducedMotion()) LightIndex=INDEX_NONE;
     for (int32 I=0; I<Inlays.Num(); ++I)
         DrawMark(I,Reading==I,LightIndex==I ? Progress : -1.);

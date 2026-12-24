@@ -1,0 +1,43 @@
+{
+  "round": 130,
+  "reviewRound": 129,
+  "scope": "Jake confirmed watching the larger dropship trial in chat on December 22. Only that review and its unused frames.",
+  "completedUTC": "2026-12-22T07:35:42.779953+00:00",
+  "source": "Docs/Testing/native-crew-trial.json",
+  "inventoryBeforeSHA256": "5cbb59d19c221b66344eaa5c1390bb98aa15aab44b48545325b66224e0794c80",
+  "reviewPlanSHA256": "4a12f7d63dba50bd1ec0739f28017539585fd82a21f1c69e4b179b0e711e9d00",
+  "retainedRecordsSHA256": "2d1aa5d14c9377860cb4038e539d612125bd66d64482b482aff83cdfc921396b",
+  "inventoryAfterSHA256": "b2512fdcd347c02e05ac6e0fd5dffccda998c33eec6e407181b863ea8978db2b",
+  "receipts": {
+    "batches": 17,
+    "digest": "fe49a1fef0044c663a7a2f2ada2f7eddd2d588b1188a581da41bd9b8ac161848"
+  },
+  "removedFiles": 4812,
+  "removedBytes": 9415957987,
+  "removed": {
+    "frames": {
+      "files": 4810,
+      "bytes": 9074431735
+    },
+    "recordingAndPlayback": {
+      "files": 2,
+      "bytes": 341526252
+    }
+  },
+  "after": {
+    "paths": 139441,
+    "distinctContents": 88683,
+    "distinctFiles": 139331,
+    "bytesCountingHardLinksOnce": 221618517514,
+    "unclassified": 0,
+    "temporary": 139406,
+    "keep": 35
+  },
+  "unexpectedMissing": 0,
+  "checks": [
+    "Checked prior complete inventory, current labels and fresh fingerprints of all 4,814 files. Inspected links and usage. No shared, tracked or retained file selected.",
+    "Rebuilt with the proposed paths absent. Kept the still, trial results and original test evidence. Verified prior frame timing and gameplay outcomes before review.",
+    "Verified identity, modification time and single link on every removal. Preserved local receipts and labels.",
+    "After cleanup, normal rebuild and local HTTP checks passed for round 130, the prior still, and both preceding films. The refreshed inventory matches retained paths, contents and labels."
+  ]
+}

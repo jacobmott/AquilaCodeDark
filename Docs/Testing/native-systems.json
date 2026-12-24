@@ -1,0 +1,1092 @@
+{
+  "round": 140,
+  "timing": {
+    "startUTC": "2026-12-22T21:29:20.123Z",
+    "combinedScriptMilliseconds": 55569,
+    "elapsedMilliseconds": 3548882,
+    "sharePercent": 1.57,
+    "notes": "Cumulative through startup, evidence, ledger, playback and source checks including reruns. Includes 26 seconds conservatively for the early capture guard failure. Builds, review walkthroughs, encoding and recording inventory counted separately."
+  },
+  "localVerification": {
+    "shortcuts": [
+      {
+        "name": "Extraction",
+        "previous": "4D0FBD71AD3EAE49F90BCB6BA38962A164750FFA54BE8AA25A7E819FE26F71C9",
+        "backup": "D:\\OtherProjects\\AquilaCodeDark\\.runtime\\arena67\\round140-history-original.lnk",
+        "hash": "D96D1F22B8162F2D5F44F6C2827E387B1B01C4B843186DFA7845A18F363CA571",
+        "arguments": "-3.14 -B -X utf8 \"D:\\OtherProjects\\AquilaCodeDark\\scripts\\ship-art-review\\fighter_arena.py\" --game \"C:\\AquilaLocal\\Unreal140\\buildDU\\Windows\\Aquila.exe\" --mode Menu --history"
+      },
+      {
+        "name": "Forest Practice",
+        "previous": "5D0AB2D672AA4D4F9B4E26408F47FA57BB2E37D1DEAD5DA624A1BB36F1168809",
+        "backup": "D:\\OtherProjects\\AquilaCodeDark\\.runtime\\arena67\\round140-practice-original.lnk",
+        "hash": "B36168CCAB421ED34C84325982A66C0B6A82E2DDA22FEA6F0F9FA9154D3A6284",
+        "arguments": "-3.14 -B -X utf8 \"D:\\OtherProjects\\AquilaCodeDark\\scripts\\ship-art-review\\fighter_arena.py\" --game \"C:\\AquilaLocal\\Unreal140\\buildDU\\Windows\\Aquila.exe\" --mode Menu --practice"
+      }
+    ],
+    "campaignBuild": "DU",
+    "practiceBuild": "DU",
+    "registeredTemporary": 11886,
+    "inventoryPaths": 184734,
+    "capturePaths": 11867,
+    "inventoryMissing": 0,
+    "inventoryUnclassified": 0,
+    "playbackCopies": 11,
+    "matchedChapterLinks": 77,
+    "playback": "Four films, four posters and three detail views matched by SHA-256. Byte ranges served. Paseo snapshot confirmed round 140.",
+    "ledger": "Each local movie hash matched the project with file state ok.",
+    "viewedFrames": {
+      "first": [
+        447,
+        710,
+        885,
+        924,
+        1150,
+        1520,
+        1570,
+        2235,
+        2424,
+        2602,
+        2652,
+        2917,
+        3500
+      ],
+      "shop": [
+        139,
+        287,
+        918,
+        977,
+        1075,
+        1160,
+        1400
+      ],
+      "fleet": [
+        660,
+        918,
+        979,
+        1100,
+        1884,
+        1885,
+        1899,
+        1900,
+        1914
+      ],
+      "trip": [
+        1030,
+        1570,
+        2652,
+        2917,
+        3500
+      ],
+      "previousTrip139": [
+        1570
+      ]
+    },
+    "observations": "See Docs/Plans/HYPERCHO_COVERAGE.md. At 1884, 1899 and 1914 the forecast changed from 0.5 s before to level to 0.5 s after wave four. The existing guard caption still uses a plural at one. The repeat trip shows 1 pack and 92.9 s after a repair. The workshop rebuild preview showed four iron for the hauler after rebuilding the scout.",
+    "scratch": "Duplicate staging and two matched compiler copies from round 139 and this round's input copy plus compiler scratch removed after verification. Logs and cleanup receipts under .runtime/arena67. Original builds and all films retained.",
+    "startup": "One pre-existing missing download linked from the ship guide."
+  },
+  "utc": "2026-12-22T22:25:18.727001+00:00",
+  "engine": "Epic Games Launcher Unreal 5.9.0 CL 61469031",
+  "buildTag": "DU",
+  "previousCampaignShortcut": "DR",
+  "previousPracticeShortcut": "DQ",
+  "source": {
+    "manifest": {
+      "file": ".runtime/arena67/srcDU.json",
+      "sha256": "3911ebf5550cfc5f3f6b9c6885412554029a3c7e5d59b7cdfd8780632ec7bffd"
+    },
+    "changes": [
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasBerths.cpp",
+        "sha256": "f70d830413e7a3a802b9723e0dedc763cb19318bb19ede11e48306fc222e5429"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasContact.cpp",
+        "sha256": "331077b376bd06d47c402436edd606d9d191525465734698eb045cc2212519b6"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasDockFlight.cpp",
+        "sha256": "05e015a40e12f5e607b2b1a9e2c912db3e2953a7af191e29f1634bc72f92a5b9"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasDocks.cpp",
+        "sha256": "c316e94b117d43467ca9f080bb5b16d34906e8cf11d68124680649bcbb48c57e"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasHolograms.cpp",
+        "sha256": "39736a8a4278201e4baba043849b77a96839b5ab956cf576f1ab45dda121be9e"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasInstruments.cpp",
+        "sha256": "b292442f6f8c2298e78e87dbabc20286817c31dfed38514f9a0abcdfb1c82520"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasModules.cpp",
+        "sha256": "62dc29413019311a509d4423268f11820a4efbaba48f22f7c9ae37dbe10f0a5f"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasSearch.cpp",
+        "sha256": "d4d3949f72147d430ccaa1e875d9b6acb5b735f7b46aaad3507c6886e648b567"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaBoarding.cpp",
+        "sha256": "6765bc967f6751d8ba8cc3196e803b6c82c6ec981956dd19f4db1231246dc93f"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaBoarding.h",
+        "sha256": "a1b2a5ae066417dc72a6f0c8d890f3b6709b09ef5086106e809cdc90bae7b1bd"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaBoardingBay.h",
+        "sha256": "b8ca423b2e92dc29b49428db351e78858777b4bbd27d1e665b49ab4f6c1975b5"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaBoardingCamera.cpp",
+        "sha256": "847abdd1fc3367603e29c7131e2f2e727c4d4d907e9c15ab025343c66a31eb92"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaBridgePractice.cpp",
+        "sha256": "b9b0865898bf65fa39d4077ea5b81cbce6c016d54a7c03f14c6cec49338b1080"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaCargo.cpp",
+        "sha256": "aed2bcfbd9d0ea91f2810ac62511fe5f7e9bcab709d7f962e881924d73154aa8"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaCargo.h",
+        "sha256": "f1477933172584508c17f3f6d5beb94418e90b3590d022ca7560fcecaa30adf1"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaCarrierStores.cpp",
+        "sha256": "db545d950242e1b62461fc8d66b7256b0864a06a03f1c14f88dd3a8ad88518bc"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaCarrierStores.h",
+        "sha256": "04843427beb89912292938a3c9b00c6cf6fae45a12cd4b02b9d6fb52a156d12b"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaCarrierStoresVisuals.cpp",
+        "sha256": "3afa7be17d3df47f7a686168b9d51262dbbace932dafb2cdf0ce26fe907f2d23"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaCombatVisuals.cpp",
+        "sha256": "6d29ba886c00c32a16f34fe30046775573e4ea9051e90196e5de6e7d043f2c7f"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaCoreView.cpp",
+        "sha256": "e5f8e9dc433c6b44becef19ca00ca6c43907caa7f60e6107a6722090f8ca3a55"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaDeltaBridge.cpp",
+        "sha256": "92400b12ffce6e080ae5b8ee6c7de510fc58cc09f68387e35e0d1ad4f7fa1b9b"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaFabrication.cpp",
+        "sha256": "7be013f990033f9282622de76fa6127b8c81c8751bdfacd7b931e0fbc6c5cc59"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaFerry.h",
+        "sha256": "7bec4592d1740c516e14a5a9f9365f71ce582c3caafc42c7a50d5414b4292bcd"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaFerryVisit.cpp",
+        "sha256": "3da6df667a77a2aab535cbebd3f717749f53091103e2418f8cdbf6e732da589d"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaForester.cpp",
+        "sha256": "f8c8851ddc4cfb0746ec8ea089c72242a9dabc6738db7aa437d75521ba8f5505"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaGlacierBridge.cpp",
+        "sha256": "5014f46c8ef9ac4744c0c6677982d9705c4f08f8cf493a08f0123ca8916bf3ba"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaHangarFlight.cpp",
+        "sha256": "45028e429f1523b3d4dcb784fb18c67d7b1e870bb5c4aae748c27954f5f48678"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaIslands.cpp",
+        "sha256": "b5fce10d2e21dc4c99e73340662f6ebc1883c3f725b0465770ee5db96463f865"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLanding.cpp",
+        "sha256": "2624d8a8f5a3100c985fc540a667f59e47d59e147891f80c4ad9467003fae1da"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLanding.h",
+        "sha256": "065e82905e8c01b54c3730eb8d9a5579cb3e7a74e9a4c37c8ddbc1c9c89fc2b0"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaMovieNight.cpp",
+        "sha256": "21b3cb028e170188983dd512d21aa05bd23009f138d5c47188afa6bffb1f55e8"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaObserverCamera.cpp",
+        "sha256": "b85cd18f86623a0081a6b215dd951a1ecc48de6f6d89169d69c92e19fbb28829"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaOrbitBattle.h",
+        "sha256": "ea2de96b03e88dc285d325515e931269aa767d7601489a7ee4ac43faae95cb59"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaOrbitWaves.cpp",
+        "sha256": "5095bf13cfc7b275966403d7925901be0cf94be887cc4f89236c2813a4baa458"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaOrbitWaveTests.cpp",
+        "sha256": "bbe34cd3347dc942a9c7083eb27ffb3963d74c9287006b99be286155011ccae8"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaShipyard.cpp",
+        "sha256": "cf3536d72f56fab24a37a1ec4ac07ee19cbd558b6d98564b44ba0dcc99ac7e39"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaShipyard.h",
+        "sha256": "d7328ddf770c2e06517684b016098853214cd31c2c2fda223e5338bcb71cf6a1"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaShipyardTests.cpp",
+        "sha256": "5c1a2bd2a304be94327bd6ada12556029112f831e4cbd32baf517c72b226d4f3"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaSimulatorUI.cpp",
+        "sha256": "cc339128d2ddee5def7714d843117606c3af5d1c4d63e847c40fb0e391bead7d"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaSurveyFlight.cpp",
+        "sha256": "0358b3d56111abb77a85eeaabdbca2bdcd91bb8f4882a39a17dbfc60ccb2e5f3"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaTreasureManifest.cpp",
+        "sha256": "3eceffd0dbeb80ba41f2da17fe79fddc9cec490e37cbc70d57444b59757a1e03"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaWalkingCamera.cpp",
+        "sha256": "bc6a31618e3fb2a6b9aa2165ea4077e9da95b2c16e86523d72bcf4924b71ccf4"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaWingConsole.cpp",
+        "sha256": "2a168bbbb8c6025d51c9e2aba80ffbcb7e93362bbac3e1d983d5445b9fc7f036"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaWorkshop.cpp",
+        "sha256": "55e5694e8d4f99e97d2bad3bc60f08de0328fe3549330d5825f5404f16986894"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaPracticeHUD.cpp",
+        "sha256": "77fda911bc26eeeceeec0f9e362d202f799076d5a0424e4659f1617820c11c08"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaCameraClearance.h",
+        "sha256": "f5f14645742985d858a39ca1dddc6b412cf2c7f8bc2555673c3d8492862e0175"
+      }
+    ],
+    "scripts": [
+      {
+        "file": "scripts/ship-art-review/fighter_arena.py",
+        "sha256": "dffe308b5db766a9fe535e2764d9786a75d7787e2b0631d63641c115e3343650"
+      },
+      {
+        "file": "scripts/ship-art-review/extraction_film.py",
+        "sha256": "d5d666325e4c8a79eb235497b199141f86e2c49e9c7d6d52e21fb5f664659e1b"
+      }
+    ]
+  },
+  "package": {
+    "file": "C:/AquilaLocal/Unreal140/buildDU/Windows/Aquila.exe",
+    "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+  },
+  "binary": {
+    "file": "C:/AquilaLocal/Unreal140/buildDU/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "f6c194362133c2f5d488a22df7ea03a43f3547345f6770df3f8aaa93d2bd82ce"
+  },
+  "build": {
+    "file": ".runtime/arena67/packageDU.log",
+    "sha256": "50a502c1fb8ddc6a54467de6d1ad4ab6d8d64ec913451ca9020e052138cd58b6"
+  },
+  "initialBuild": {
+    "package": {
+      "file": "C:/AquilaLocal/Unreal140/buildDT/Windows/Aquila.exe",
+      "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+    },
+    "binary": {
+      "file": "C:/AquilaLocal/Unreal140/buildDT/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "sha256": "b8565be6e84a555a7ca367c0a93ecb6b5a1ff8714cb73f56e4cba3ef98eee634"
+    },
+    "build": {
+      "file": ".runtime/arena67/packageDT.log",
+      "sha256": "dd21c8ce1ebbc11a477b638fd5f2cbfdd3a4a6b595a3d38339f532e18f81b523"
+    }
+  },
+  "runs": [
+    {
+      "action": "first",
+      "folder": ".runtime/fighter-arena/20261222T214644.146438Z",
+      "build": "DT",
+      "manifest": {
+        "file": ".runtime/arena67/srcDT.json",
+        "sha256": "395add6153373a4cc1bb4ab2feb65e314f3901995ef249d1597c451c8a83b671"
+      },
+      "frames": 3993,
+      "capture": "C:/AquilaLocal/Unreal140/captures/20261222T214644.146438Z",
+      "checks": {
+        "Extraction": "Success"
+      },
+      "proof": [
+        "Chart flight | 180 frames",
+        "Chart flight | 360 frames",
+        "Extraction clear | frames 443 | hull 100.0 shield 89.3 wing 0.0 | cargo 3 field 2",
+        "Extraction home | 8 crates 6 ore | 25 supplies | 5 green",
+        "Extraction award | GRAY | TITANIUM | 6",
+        "Extraction award | GREEN | TITANIUM | 12",
+        "Extraction filmed | 3633 frames | 8 crates | 6 ore | grade 1 | stock 18 | sealed 7"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T214644.146438Z/game.log",
+        "sha256": "f6a52df8b5e2bd9d31109307a77cd95b5403622dd0d1d39a30f5195359c86d81"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T214644.146438Z/result.json",
+        "sha256": "43d12ae2fccb4bb6ab1bd347b6a6e41a77ec5251ffdd61cfa06caf04268a9a20"
+      },
+      "before": {
+        "file": ".runtime/fighter-arena/20261222T214644.146438Z/before.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      },
+      "after": {
+        "file": ".runtime/fighter-arena/20261222T214644.146438Z/after.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      }
+    },
+    {
+      "action": "shop",
+      "folder": ".runtime/fighter-arena/20261222T215900.978421Z",
+      "build": "DT",
+      "manifest": {
+        "file": ".runtime/arena67/srcDT.json",
+        "sha256": "395add6153373a4cc1bb4ab2feb65e314f3901995ef249d1597c451c8a83b671"
+      },
+      "frames": 1421,
+      "capture": "C:/AquilaLocal/Unreal140/captures/20261222T215900.978421Z",
+      "checks": {
+        "Workshop": "Success"
+      },
+      "proof": [
+        "Workshop mark | core | 0",
+        "Workshop mark | mill | 78",
+        "Workshop mark | iron | 163",
+        "Workshop mark | press | 253",
+        "Workshop mark | drive | 347",
+        "Workshop mark | carry | 409",
+        "Workshop mark | handoff | 475",
+        "Workshop mark | loaded | 522",
+        "Workshop mark | armed | 645",
+        "Workshop mark | combat | 687",
+        "Workshop mark | fire | 787",
+        "Workshop mark | loss | 822",
+        "Workshop mark | scout | 878",
+        "Workshop mark | assembly | 1047",
+        "Workshop mark | hauler | 1120",
+        "Workshop mark | rebuild | 1289",
+        "Workshop mark | restored | 1361",
+        "Workshop verified | 1421 frames | danger 5 | ship lost | two replacements | 11 units spent"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T215900.978421Z/game.log",
+        "sha256": "6801ea267124351700f2ed953ec1f4861833203e559d61af5dd1f3c3db560121"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T215900.978421Z/result.json",
+        "sha256": "6c09a0d6ad03d993c9d66301fde5a117de0efb1067d585650114a2dcc3eb15c9"
+      },
+      "before": {
+        "file": ".runtime/fighter-arena/20261222T215900.978421Z/before.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      },
+      "after": {
+        "file": ".runtime/fighter-arena/20261222T215900.978421Z/after.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      }
+    },
+    {
+      "action": "fleet",
+      "folder": ".runtime/fighter-arena/20261222T220502.678636Z",
+      "build": "DU",
+      "manifest": {
+        "file": ".runtime/arena67/srcDU.json",
+        "sha256": "3911ebf5550cfc5f3f6b9c6885412554029a3c7e5d59b7cdfd8780632ec7bffd"
+      },
+      "frames": 2460,
+      "capture": "C:/AquilaLocal/Unreal140/captures/20261222T220502.678636Z",
+      "checks": {
+        "Extraction": "Success"
+      },
+      "proof": [
+        "Forest terrain | danger 1 | kind 0 | trees 189 | dry 21382.11 m2",
+        "Forest fleet | Blue 4 in orbit | Gold active | wave 2 | reloaded",
+        "Forest fleet | Blue 4 Gold 8 | 12 logs | wave 4 | 0 guards | hulls 300 267",
+        "Forest fleet | 12 sealed | 0 iron | port reload",
+        "Timber opened | 2460 frames | 10 crates | 12 Pine | stock 19 | sealed 9",
+        "Extraction award | GRAY | NUTRIENTS | 7",
+        "Extraction award | GREEN | WATER | 12",
+        "Extraction filmed | 2460 frames | 10 crates | 0 ore | grade 1 | stock 19 | sealed 9"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T220502.678636Z/game.log",
+        "sha256": "5356ab9e333169a488030c71f6c5e66ef74194f09dffdb91469f1b5790d6253f"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T220502.678636Z/result.json",
+        "sha256": "0a427d9cbe86d971df90b472fe87f6525b2988aa9c2a24259fd169595a212d84"
+      },
+      "before": {
+        "file": ".runtime/fighter-arena/20261222T220502.678636Z/before.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      },
+      "after": {
+        "file": ".runtime/fighter-arena/20261222T220502.678636Z/after.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      }
+    },
+    {
+      "action": "trip",
+      "folder": ".runtime/fighter-arena/20261222T221220.513528Z",
+      "build": "DU",
+      "manifest": {
+        "file": ".runtime/arena67/srcDU.json",
+        "sha256": "3911ebf5550cfc5f3f6b9c6885412554029a3c7e5d59b7cdfd8780632ec7bffd"
+      },
+      "frames": 3993,
+      "capture": "C:/AquilaLocal/Unreal140/captures/20261222T221220.513528Z",
+      "checks": {
+        "Extraction": "Success"
+      },
+      "proof": [
+        "Chart flight | 180 frames",
+        "Chart flight | 360 frames",
+        "Extraction clear | frames 443 | hull 100.0 shield 89.3 wing 0.0 | cargo 3 field 2",
+        "Extraction home | 8 crates 6 ore | 25 supplies | 5 green",
+        "Extraction award | GRAY | WATER | 10",
+        "Extraction award | GREEN | TITANIUM | 11",
+        "Extraction filmed | 3633 frames | 8 crates | 6 ore | grade 1 | stock 21 | sealed 7"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T221220.513528Z/game.log",
+        "sha256": "7a3ed1efbcd638de97d321b6d8fd1bede06f37682a078c5faaa593b481b6926c"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T221220.513528Z/result.json",
+        "sha256": "ff840e20c5e6d38f38bc36cf08a96a753fe093dc46e9fd30ceec264ed74d7aeb"
+      },
+      "before": {
+        "file": ".runtime/fighter-arena/20261222T221220.513528Z/before.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      },
+      "after": {
+        "file": ".runtime/fighter-arena/20261222T221220.513528Z/after.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      }
+    },
+    {
+      "action": "combat and economy",
+      "folder": ".runtime/fighter-arena/20261222T222430.010913Z",
+      "build": "DU",
+      "manifest": {
+        "file": ".runtime/arena67/srcDU.json",
+        "sha256": "3911ebf5550cfc5f3f6b9c6885412554029a3c7e5d59b7cdfd8780632ec7bffd"
+      },
+      "frames": 0,
+      "capture": null,
+      "checks": {
+        "BattleRecord": "Success",
+        "Cargo": "Success",
+        "CarrierHelm": "Success",
+        "CarrierSightlines": "Success",
+        "CarrierStores": "Success",
+        "Fabrication": "Success",
+        "FighterArena": "Success",
+        "FighterRoutes": "Success",
+        "FighterSwarm": "Success",
+        "FighterWings": "Success",
+        "OrbitBattle": "Success",
+        "OrbitWaves": "Success",
+        "ShipMind": "Success",
+        "Shipyard": "Success"
+      },
+      "proof": [],
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T222430.010913Z/game.log",
+        "sha256": "082b0f2f51924a0e01848f4c894ad7b06c0787ad3341cf0cc70dafe8ca6eb1d1"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T222430.010913Z/result.json",
+        "sha256": "3544ffd09f99ac9cd8ff2e91ecc0aa04b50634bfa40a77f3dd8ec5fb3757697b"
+      },
+      "before": {
+        "file": ".runtime/fighter-arena/20261222T222430.010913Z/before.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      },
+      "after": {
+        "file": ".runtime/fighter-arena/20261222T222430.010913Z/after.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      }
+    }
+  ],
+  "films": {
+    "first": {
+      "file": ".runtime/fighter-arena/20261222T214644.146438Z/Aquila-Extraction.mp4",
+      "sha256": "9b9d9bbda8828cc74a3cc4719bceee5ffa4c763f225fa3bc8ec5e31c4d748b72",
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "121.100000",
+        "nb_read_frames": "3633",
+        "bytes": 139831661,
+        "stops": {
+          "menu": 0,
+          "universe": 44,
+          "filters": 84,
+          "galaxy": 277,
+          "planet": 414,
+          "base": 549,
+          "loadout": 669,
+          "fitting": 873,
+          "combat": 1011,
+          "salvage": 1455,
+          "fast": 1539,
+          "repairs": 1563,
+          "haul": 1750,
+          "extract": 1757,
+          "return": 1918,
+          "flyport": 1919,
+          "pier": 2016,
+          "relay": 2196,
+          "modules": 2407,
+          "recycler": 2547,
+          "ready": 2614,
+          "collect": 2669,
+          "corvette": 2933,
+          "gantry": 3061,
+          "dockend": 3338,
+          "treasure": 3374,
+          "reveal": 3471
+        }
+      },
+      "poster": {
+        "file": ".runtime/fighter-arena/20261222T214644.146438Z/Loop1570.png",
+        "sha256": "323244b32fb7fae1e928b2e2750a425fbc37fed378410ce894e9d069b02b0a95"
+      },
+      "marks": [
+        [
+          "menu",
+          "PvE Extraction"
+        ],
+        [
+          "filters",
+          "Speed and blast radius"
+        ],
+        [
+          "galaxy",
+          "Danger one"
+        ],
+        [
+          "planet",
+          "Choose a planet"
+        ],
+        [
+          "base",
+          "Found a base and fit a cutter"
+        ],
+        [
+          "fitting",
+          "Fit the cutter"
+        ],
+        [
+          "combat",
+          "Wave one"
+        ],
+        [
+          "salvage",
+          "Gather the wrecks"
+        ],
+        [
+          "repairs",
+          "Service the ship"
+        ],
+        [
+          "extract",
+          "Jump home"
+        ],
+        [
+          "flyport",
+          "Free flight"
+        ],
+        [
+          "pier",
+          "Service pier"
+        ],
+        [
+          "relay",
+          "Freight dock"
+        ],
+        [
+          "modules",
+          "Recovered modules"
+        ],
+        [
+          "recycler",
+          "Install the recycler"
+        ],
+        [
+          "ready",
+          "One minute later"
+        ],
+        [
+          "collect",
+          "Collect supplies"
+        ],
+        [
+          "corvette",
+          "Shipyard"
+        ],
+        [
+          "gantry",
+          "Inspect the ship"
+        ],
+        [
+          "treasure",
+          "Treasure Room"
+        ],
+        [
+          "reveal",
+          "Open the crate"
+        ]
+      ],
+      "receipt": {
+        "file": "Docs/Testing/systems-review-20261222T214644.146438Z.ledger-record.json",
+        "sha256": "cb381a5916422cf7509b4a6b1c3cf27d5700ba73e9e3804faa7c8a505776e0ae"
+      }
+    },
+    "shop": {
+      "file": ".runtime/fighter-arena/20261222T215900.978421Z/Aquila-Workshop.mp4",
+      "sha256": "4458ab1df74a483c0d4f4e2bdbcc001de475ac89f308e6238f9491d7985efcb0",
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "47.366667",
+        "nb_read_frames": "1421",
+        "bytes": 26111964,
+        "stops": {
+          "core": 0,
+          "mill": 78,
+          "iron": 163,
+          "press": 253,
+          "drive": 347,
+          "carry": 409,
+          "handoff": 475,
+          "loaded": 522,
+          "armed": 645,
+          "combat": 687,
+          "fire": 787,
+          "loss": 822,
+          "scout": 878,
+          "assembly": 1047,
+          "hauler": 1120,
+          "rebuild": 1289,
+          "restored": 1361
+        }
+      },
+      "poster": {
+        "file": ".runtime/fighter-arena/20261222T215900.978421Z/Mill0918.png",
+        "sha256": "783d78cbcc717b50965a52e7003de54d43ffe4113a9689f2f55964f1850914b6"
+      },
+      "marks": [
+        [
+          "core",
+          "Robot presses"
+        ],
+        [
+          "mill",
+          "Workshop"
+        ],
+        [
+          "iron",
+          "Iron from the hold"
+        ],
+        [
+          "press",
+          "Cut the magazine"
+        ],
+        [
+          "drive",
+          "Collect"
+        ],
+        [
+          "carry",
+          "Delivery"
+        ],
+        [
+          "handoff",
+          "Fighter jack"
+        ],
+        [
+          "loaded",
+          "Loaded"
+        ],
+        [
+          "armed",
+          "Assign crew"
+        ],
+        [
+          "combat",
+          "Danger five"
+        ],
+        [
+          "fire",
+          "Engagement"
+        ],
+        [
+          "loss",
+          "Ship lost"
+        ],
+        [
+          "scout",
+          "Scout recipe"
+        ],
+        [
+          "assembly",
+          "Scout press"
+        ],
+        [
+          "hauler",
+          "Hauler recipe"
+        ],
+        [
+          "rebuild",
+          "Hauler press"
+        ],
+        [
+          "restored",
+          "Both robots back"
+        ]
+      ],
+      "receipt": {
+        "file": "Docs/Testing/systems-review-20261222T215900.978421Z.ledger-record.json",
+        "sha256": "2f6b3576b74f1bec104857a36577a292d98fa9a38d4ccc361c2017fa7079235e"
+      }
+    },
+    "fleet": {
+      "file": ".runtime/fighter-arena/20261222T220502.678636Z/Aquila-Fleet.mp4",
+      "sha256": "ebb507bcb63de9d208a248899b6ba9d839d217dc051274fabf4414b5bee46721",
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "82.000000",
+        "nb_read_frames": "2460",
+        "bytes": 87928450,
+        "stops": {
+          "fleet": 0,
+          "guards": 136,
+          "ramps": 200,
+          "trail": 290,
+          "cut": 430,
+          "gold": 563,
+          "returning": 739,
+          "load": 840,
+          "decision": 970,
+          "lift": 1060,
+          "orbit": 1250,
+          "road": 1430,
+          "second": 1680,
+          "lastCall": 1870,
+          "secondLift": 1915,
+          "home": 2105,
+          "treasure": 2201,
+          "reveal": 2298
+        }
+      },
+      "poster": {
+        "file": ".runtime/fighter-arena/20261222T220502.678636Z/Loop1100.png",
+        "sha256": "5f7c13b884d27b63d4b4070c88ac4c881f60d15c768e6e64aec5e010b7845a79"
+      },
+      "marks": [
+        [
+          "fleet",
+          "Two ships at one forest"
+        ],
+        [
+          "guards",
+          "Split the guards"
+        ],
+        [
+          "ramps",
+          "Four harvesters"
+        ],
+        [
+          "trail",
+          "Separate trails"
+        ],
+        [
+          "cut",
+          "Blue cuts near the shore"
+        ],
+        [
+          "gold",
+          "Gold loads timber"
+        ],
+        [
+          "returning",
+          "Back to both ships"
+        ],
+        [
+          "load",
+          "Stow the logs"
+        ],
+        [
+          "decision",
+          "Both holds ready"
+        ],
+        [
+          "lift",
+          "Call Blue back"
+        ],
+        [
+          "orbit",
+          "Gold keeps cutting"
+        ],
+        [
+          "road",
+          "Defend the road"
+        ],
+        [
+          "second",
+          "A second load"
+        ],
+        [
+          "lastCall",
+          "Eight logs on Gold"
+        ],
+        [
+          "secondLift",
+          "Call Gold back"
+        ],
+        [
+          "home",
+          "Twelve logs sealed"
+        ],
+        [
+          "treasure",
+          "Treasure Room"
+        ],
+        [
+          "reveal",
+          "Open the haul"
+        ]
+      ],
+      "receipt": {
+        "file": "Docs/Testing/systems-review-20261222T220502.678636Z.ledger-record.json",
+        "sha256": "5c9e133acbaaad3e731d4664ac888d5de806536ad570d3f5f5d42a33b925f448"
+      }
+    },
+    "trip": {
+      "file": ".runtime/fighter-arena/20261222T221220.513528Z/Aquila-Extraction.mp4",
+      "sha256": "f7d0bdda4947a89cf025d1c7bcfae9c2c4d6ef5b468bef3a595ad6624e4c7f8a",
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "121.100000",
+        "nb_read_frames": "3633",
+        "bytes": 140357391,
+        "stops": {
+          "menu": 0,
+          "universe": 44,
+          "filters": 84,
+          "galaxy": 277,
+          "planet": 414,
+          "base": 549,
+          "loadout": 669,
+          "fitting": 873,
+          "combat": 1011,
+          "salvage": 1455,
+          "fast": 1539,
+          "repairs": 1563,
+          "haul": 1750,
+          "extract": 1757,
+          "return": 1918,
+          "flyport": 1919,
+          "pier": 2016,
+          "relay": 2196,
+          "modules": 2407,
+          "recycler": 2547,
+          "ready": 2614,
+          "collect": 2669,
+          "corvette": 2933,
+          "gantry": 3061,
+          "dockend": 3338,
+          "treasure": 3374,
+          "reveal": 3471
+        }
+      },
+      "poster": {
+        "file": ".runtime/fighter-arena/20261222T221220.513528Z/Loop1570.png",
+        "sha256": "dc985e25f59f3ed7ec43d57bf1a421797860e921281cd31395f9d7e3e1ab3e0a"
+      },
+      "marks": [
+        [
+          "menu",
+          "PvE Extraction"
+        ],
+        [
+          "filters",
+          "Speed and blast radius"
+        ],
+        [
+          "galaxy",
+          "Danger one"
+        ],
+        [
+          "planet",
+          "Choose a planet"
+        ],
+        [
+          "base",
+          "Found a base and fit a cutter"
+        ],
+        [
+          "fitting",
+          "Fit the cutter"
+        ],
+        [
+          "combat",
+          "Wave one"
+        ],
+        [
+          "salvage",
+          "Gather the wrecks"
+        ],
+        [
+          "repairs",
+          "Service the ship"
+        ],
+        [
+          "extract",
+          "Jump home"
+        ],
+        [
+          "flyport",
+          "Free flight"
+        ],
+        [
+          "pier",
+          "Service pier"
+        ],
+        [
+          "relay",
+          "Freight dock"
+        ],
+        [
+          "modules",
+          "Recovered modules"
+        ],
+        [
+          "recycler",
+          "Install the recycler"
+        ],
+        [
+          "ready",
+          "One minute later"
+        ],
+        [
+          "collect",
+          "Collect supplies"
+        ],
+        [
+          "corvette",
+          "Shipyard"
+        ],
+        [
+          "gantry",
+          "Inspect the ship"
+        ],
+        [
+          "treasure",
+          "Treasure Room"
+        ],
+        [
+          "reveal",
+          "Open the crate"
+        ]
+      ],
+      "receipt": {
+        "file": "Docs/Testing/systems-review-20261222T221220.513528Z.ledger-record.json",
+        "sha256": "05d72f768307515bae288c8ee9cfa3802f6d76b63df60e3add48c7d9926d36c8"
+      }
+    }
+  },
+  "forecasts": [
+    {
+      "file": "C:/AquilaLocal/Unreal140/captures/20261222T220502.678636Z/frames/Loop1884.png",
+      "sha256": "34dd0c81e9008b3cdb6eec95e5d61ee99e41e2f4dbea859a01526f39e1284bdd",
+      "caption": "Half a second ahead",
+      "frame": 1884,
+      "tick": 1995
+    },
+    {
+      "file": "C:/AquilaLocal/Unreal140/captures/20261222T220502.678636Z/frames/Loop1899.png",
+      "sha256": "9f79a452461327c4afc66544eceb797218178c8c563ac0ba49a0fb83a8cd88e7",
+      "caption": "At the opening",
+      "frame": 1899,
+      "tick": 2010
+    },
+    {
+      "file": "C:/AquilaLocal/Unreal140/captures/20261222T220502.678636Z/frames/Loop1914.png",
+      "sha256": "5ee4d9cf085481268c3379ed37da45d488aecfa0ef0e4fa4e0d36c5d29d48bb8",
+      "caption": "Half a second behind",
+      "frame": 1914,
+      "tick": 2025
+    }
+  ],
+  "comparison": {
+    "baseline": {
+      "file": "Docs/Testing/native-techniques.json",
+      "sha256": "82b57123f374150ad029f462f4c249cc15ece3bcd257cf3b6d117f7e848fc8cf"
+    },
+    "sameStops": true,
+    "lootMayVary": true
+  },
+  "earlyStops": {
+    "compile": {
+      "file": ".runtime/arena67/packageDS.log",
+      "sha256": "6863ad150dfb39e431eb7cb37a7a47d7d4244f0511761f876186df4b2cd3f667"
+    },
+    "capture": {
+      "file": ".runtime/fighter-arena/20261222T214540.378203Z/game.log",
+      "sha256": "d8d50c9e66bfd3d383d622e78a5cc2c495f9b707d264b9158a340008f0790fc6"
+    },
+    "result": {
+      "file": ".runtime/fighter-arena/20261222T214540.378203Z/result.json",
+      "sha256": "c0e960d0534a2d24fec62102776cce1498c8bd0b996e183a44cc4e672e498b0c"
+    },
+    "reason": "Corrected integer format at compile time. The first capture request failed the isolated profile check. Kept profile and frames together, leaving the guard intact. No frames from that attempt."
+  },
+  "protection": "Both journals and both original simulator wins checked before and after. No input injection. Only isolated saves. Local only.",
+  "scope": "Native Windows player actions in Docs/Plans/HYPERCHO_COVERAGE.md. Guard scoring and timer multipliers stay in practice. The first trip and the workshop preceded the repair display and singular count fixes.",
+  "limits": [
+    "Manual controls, camera comfort, live audio, extended play and Android untested.",
+    "Shorter waits in the trips.",
+    "Only full trip, workshop and two-ship landing rendered this pass. No claim that every branch in the review appeared in these films."
+  ]
+}

@@ -1,0 +1,1148 @@
+{
+  "round": 145,
+  "timing": {
+    "startUTC": "2026-12-23T01:31:35.065Z",
+    "combinedScriptMilliseconds": 88285,
+    "elapsedMilliseconds": 2612255,
+    "sharePercent": 3.38,
+    "notes": "Includes the isolated six-frame preview, the isolated game dial checks, source, evidence, startup, ledger and playback checks including reruns. Builds, requested full trip, encoding and inventory separate."
+  },
+  "localVerification": {
+    "shortcuts": [
+      {
+        "name": "Extraction",
+        "previous": "061515E8C4E34D30D5FDF7D1C93C4E5DC4E374CA73963C43FC9B1F28238BD135",
+        "backup": "D:\\OtherProjects\\AquilaCodeDark\\.runtime\\arena67\\round145-history-original.lnk",
+        "hash": "6296164EDBEC7F2790AF21952939820555556E9B985198EB657EE57D3D0BB9FD",
+        "arguments": "-3.14 -B -X utf8 \"D:\\OtherProjects\\AquilaCodeDark\\scripts\\ship-art-review\\fighter_arena.py\" --game \"C:\\AquilaLocal\\Unreal145\\buildEA\\Windows\\Aquila.exe\" --mode Menu --history"
+      },
+      {
+        "name": "Forest Practice",
+        "previous": "5598DC4BA93EF9088CA28FDC1085A6085079F0441F1C57FF9019A399D3DC4D87",
+        "backup": "D:\\OtherProjects\\AquilaCodeDark\\.runtime\\arena67\\round145-practice-original.lnk",
+        "hash": "FA8373238161DB9B1B4437872199C1DA26A47F0837D232468952FDB53DC9A01D",
+        "arguments": "-3.14 -B -X utf8 \"D:\\OtherProjects\\AquilaCodeDark\\scripts\\ship-art-review\\fighter_arena.py\" --game \"C:\\AquilaLocal\\Unreal145\\buildEA\\Windows\\Aquila.exe\" --mode Menu --practice"
+      }
+    ],
+    "campaignBuild": "EA",
+    "practiceBuild": "EA",
+    "registeredTemporary": 5416,
+    "inventoryPaths": 48902,
+    "capturePaths": 5410,
+    "inventoryMissing": 0,
+    "inventoryUnclassified": 0,
+    "playbackCopies": 4,
+    "matchedChapterLinks": 39,
+    "playback": "Both films and posters matched by SHA-256. HTTP byte ranges supported. Report identical over HTTP. Round 145 open in the Paseo workspace and confirmed by snapshot.",
+    "ledger": "Both movie checksums matched this project with file state ok after the service scan. The Capture page showed connected roots and a general repository intake notice.",
+    "receipts": [
+      "Docs/Testing/open-yard-review-20261223T015351.243248Z-yard.ledger-record.json",
+      "Docs/Testing/open-yard-review-20261223T015351.243248Z-trip.ledger-record.json"
+    ],
+    "viewedFrames": {
+      "preview": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "trip": [
+        1150,
+        2925,
+        3015,
+        3070,
+        3166,
+        3213,
+        3325,
+        3430,
+        3467,
+        4001,
+        4105,
+        4280,
+        4955
+      ]
+    },
+    "observations": "The 1,280 m battleship fits behind Pax including the antenna. Close views pass the engines, upper deck and bow, then return to the same selection. Two 20 m work vessels accompany the corvette assembly. After pickup the port shows 14 supplies and two docked ships.",
+    "scratch": "Removed 8,511,942,814 bytes of intermediate files and copied project on C after checking the packages. Receipt in .runtime/arena67/project145-cleanup.json. Preserved the DZ preview build and EA live build, frames, movies and playback copies.",
+    "startup": "One pre-existing missing download linked from the ship guide."
+  },
+  "utc": "2026-12-23T02:12:50.125568+00:00",
+  "engine": "Epic Games Launcher Unreal 5.9.0 CL 61469031",
+  "buildTag": "EA",
+  "previousCampaignShortcut": "DY",
+  "previousPracticeShortcut": "DY",
+  "source": {
+    "manifest": {
+      "file": ".runtime/arena67/srcEA.json",
+      "sha256": "0da34205999ea965cc59acf78fe8082242357cb8142a5b780155103ed59f273a"
+    },
+    "changes": [
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlas.cpp",
+        "sha256": "4e30e5981411017d100b7fb399dd15d9b252b901b2c88c30f9601fd6f8188350"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlas.h",
+        "sha256": "c6f716f2c7944074754315f0bbe63865c7bef0d11ca3dd04984920df8a7acc75"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasDockFlight.cpp",
+        "sha256": "4a58225a737f34ddb46edc4867fd014cbe0962bb0ce744cb5aadc386bfe11b48"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaExtractionTests.cpp",
+        "sha256": "8cd28c719e756bbf2eae55d5e030c7cf6aa6941edbeca7b414bc3180e02119f3"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaExtractionTour.inl",
+        "sha256": "fd1807a51945dfe746dc8b32e8d95a9393f002d9d7edb0fa6a4cb6d86f7a086c"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaTune.cpp",
+        "sha256": "c6b9e8c15184dcedcd43907d39c600587271eb964c4026883f8898d544ec0900"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaTuneTests.cpp",
+        "sha256": "5257edd65eb132257e28b99eb24379c95c74f8d8f2e830896e73c4c76f6c1645"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaTuneTravel.inl",
+        "sha256": "7e4197e30949212e014fe3d859a39bd9f508599b302a86724fbaa78726524dd0"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasFoundry.cpp",
+        "sha256": "68fb71ba2aa5f1fe8f540509c349842d29c4caf0afc17f0851be0cb4e4a17aaf"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaShipwright.cpp",
+        "sha256": "ae487a1245d8adc501d972fefcd32b8d459c0fd67f434ca0da6c9889d1a49ccb"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaShipwright.h",
+        "sha256": "758e1b1fd7d97b87a1e46915421f3afce46e1d7b5efa6e6f1f5eaf790f46840a"
+      }
+    ],
+    "scripts": [
+      {
+        "file": "scripts/ship-art-review/fighter_arena.py",
+        "sha256": "96debf08c4cc56730cdc5225ec52d6a54c45e68f5d61449c79a0cff3a1d34f03"
+      },
+      {
+        "file": "scripts/ship-art-review/extraction_film.py",
+        "sha256": "175d78d131d882e71a8ad3256a56d1e1d4219b7d88ee1c7414e6aa21cbedcae4"
+      }
+    ]
+  },
+  "package": {
+    "file": "C:/AquilaLocal/Unreal145/buildEA/Windows/Aquila.exe",
+    "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+  },
+  "binary": {
+    "file": "C:/AquilaLocal/Unreal145/buildEA/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "bfe847061b8196eeb8c77f9e827072d9a6ba66d7d633df566f6db427fd3301c9"
+  },
+  "build": {
+    "file": ".runtime/arena67/packageEA.log",
+    "sha256": "5ca73cf1053b09ace953a3bbb2e3da26f1433b233c5b4b1d240d8a25ad15aa3d"
+  },
+  "runs": [
+    {
+      "action": "first preview",
+      "folder": ".runtime/fighter-arena/20261223T014730.557155Z",
+      "build": "DZ",
+      "manifest": {
+        "file": ".runtime/arena67/srcDZ.json",
+        "sha256": "5da13a8cb493297823ebc3e53743e45e6971c4837f95488cbb390b81e563c139"
+      },
+      "frames": 6,
+      "capture": "C:/AquilaLocal/Unreal145/captures/20261223T014730.557155Z",
+      "checks": {
+        "Extraction": "Success"
+      },
+      "proof": [
+        "Builder preview verified"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261223T014730.557155Z/game.log",
+        "sha256": "bca7b93f9b55b0b4919fcb5bfde7c745d6bc0a6ab9c0f9f80d782d4f94ef83e1"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261223T014730.557155Z/result.json",
+        "sha256": "0f9696300a28c64c42f81d5f5ea3d22d8fec0c1fa4dd46f51709760c09514fd1"
+      },
+      "before": {
+        "file": ".runtime/fighter-arena/20261223T014730.557155Z/before.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      },
+      "after": {
+        "file": ".runtime/fighter-arena/20261223T014730.557155Z/after.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      }
+    },
+    {
+      "action": "fresh expedition",
+      "folder": ".runtime/fighter-arena/20261223T015351.243248Z",
+      "build": "EA",
+      "manifest": {
+        "file": ".runtime/arena67/srcEA.json",
+        "sha256": "0da34205999ea965cc59acf78fe8082242357cb8142a5b780155103ed59f273a"
+      },
+      "frames": 5402,
+      "capture": "C:/AquilaLocal/Unreal145/captures/20261223T015351.243248Z",
+      "checks": {
+        "Extraction": "Success"
+      },
+      "proof": [
+        "Chart flight | 180 frames",
+        "Chart flight | 360 frames",
+        "Extraction clear | frames 443 | hull 100.0 shield 89.3 wing 0.0 | cargo 3 field 2",
+        "Extraction home | 8 crates 6 ore | 25 supplies | 5 green",
+        "Module collection | 25 to 26 supplies | 69.89 real seconds | 8 sealed",
+        "Open shipyard | length 226 322 552 1280 m | flyby returned to Pax",
+        "Shipbuilder | harvester and corvette | 14 supplies left | 8 sealed",
+        "Extraction award | GRAY | WATER | 10",
+        "Extraction award | GREEN | IRON | 14",
+        "Extraction filmed | 5042 frames | 8 crates | 6 ore | grade 1 | stock 24 | sealed 7"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261223T015351.243248Z/game.log",
+        "sha256": "e0e80ca622d711d20477bc4927cc8234cf140b4812b7fc9b2ad38ab32a2bd45f"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261223T015351.243248Z/result.json",
+        "sha256": "59faece1647b56f32efb8328f36b859375a9b0fc9fbc6e1d80a82c3a84e5c4a1"
+      },
+      "before": {
+        "file": ".runtime/fighter-arena/20261223T015351.243248Z/before.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      },
+      "after": {
+        "file": ".runtime/fighter-arena/20261223T015351.243248Z/after.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      }
+    },
+    {
+      "action": "Game dials and setup migration",
+      "folder": ".runtime/fighter-arena/20261223T021105.762776Z",
+      "build": "EA",
+      "manifest": {
+        "file": ".runtime/arena67/srcEA.json",
+        "sha256": "0da34205999ea965cc59acf78fe8082242357cb8142a5b780155103ed59f273a"
+      },
+      "frames": 0,
+      "capture": null,
+      "checks": {
+        "GameDials": "Success"
+      },
+      "proof": [],
+      "log": {
+        "file": ".runtime/fighter-arena/20261223T021105.762776Z/game.log",
+        "sha256": "61c553937c718aa0cc06c0ad827e4c7748aec1803acc4a54da7dd9c7f9fbef75"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261223T021105.762776Z/result.json",
+        "sha256": "cf8c037f2a47e73ed463016c6f2b090fa2003b4144a0406f6247c48585fbfe00"
+      },
+      "before": {
+        "file": ".runtime/fighter-arena/20261223T021105.762776Z/before.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      },
+      "after": {
+        "file": ".runtime/fighter-arena/20261223T021105.762776Z/after.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      }
+    }
+  ],
+  "films": {
+    "yard": {
+      "file": "C:/AquilaLocal/Unreal145/captures/20261223T015351.243248Z/Aquila-Shipyard.mp4",
+      "sha256": "971a16f156d2fbb93d45995fce832131c4ad6c0c97624069e2c6ffea239af5e3",
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "48.733333",
+        "nb_read_frames": "1462",
+        "bytes": 28873035,
+        "stops": {
+          "yard": 0,
+          "escort": 75,
+          "frigate": 150,
+          "flagship": 225,
+          "flyby": 300,
+          "machine": 585,
+          "weld": 720,
+          "keel": 1080,
+          "corvette": 1350,
+          "hull": 1001
+        }
+      },
+      "poster": {
+        "file": ".runtime/fighter-arena/20261223T015351.243248Z/Loop3166.png",
+        "sha256": "6ae804e714fb8f781be36ad0fcc122b0c360f7b1bd04de6e6e3e8a522d78ef08"
+      },
+      "marks": [
+        [
+          "yard",
+          "226 m cutter"
+        ],
+        [
+          "escort",
+          "322 m corvette"
+        ],
+        [
+          "frigate",
+          "552 m frigate"
+        ],
+        [
+          "flagship",
+          "1,280 m battleship"
+        ],
+        [
+          "flyby",
+          "Stern to bow"
+        ],
+        [
+          "machine",
+          "Harvester"
+        ],
+        [
+          "weld",
+          "Machine bay"
+        ],
+        [
+          "hull",
+          "Corvette quote"
+        ],
+        [
+          "keel",
+          "Assemble in orbit"
+        ],
+        [
+          "corvette",
+          "Take delivery"
+        ]
+      ]
+    },
+    "trip": {
+      "file": "C:/AquilaLocal/Unreal145/captures/20261223T015351.243248Z/Aquila-Extraction.mp4",
+      "sha256": "37d559fffa6f4004d0c8981c2d878bdeb2b70b9085fa7cf00e2840824a15aef6",
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "168.066667",
+        "nb_read_frames": "5042",
+        "bytes": 166635908,
+        "stops": {
+          "menu": 0,
+          "universe": 44,
+          "filters": 84,
+          "galaxy": 277,
+          "planet": 414,
+          "base": 549,
+          "loadout": 669,
+          "fitting": 873,
+          "combat": 1011,
+          "salvage": 1455,
+          "fast": 1539,
+          "repairs": 1563,
+          "haul": 1750,
+          "extract": 1757,
+          "return": 1918,
+          "flyport": 1919,
+          "pier": 2016,
+          "relay": 2196,
+          "modules": 2407,
+          "recycler": 2547,
+          "ready": 2614,
+          "collect": 2669,
+          "yard": 2905,
+          "escort": 2980,
+          "frigate": 3055,
+          "flagship": 3130,
+          "flyby": 3205,
+          "machine": 3490,
+          "weld": 3625,
+          "keel": 3985,
+          "corvette": 4255,
+          "gantry": 4470,
+          "dockend": 4747,
+          "treasure": 4783,
+          "reveal": 4880
+        }
+      },
+      "poster": {
+        "file": ".runtime/fighter-arena/20261223T015351.243248Z/Loop1150.png",
+        "sha256": "7a59e65ccc26c5ae73f034cf0ee678c0bcf49d7fb22200b0c9522ce7f75e3fc2"
+      },
+      "marks": [
+        [
+          "menu",
+          "PvE Extraction"
+        ],
+        [
+          "filters",
+          "Speed and blast radius"
+        ],
+        [
+          "galaxy",
+          "Danger one"
+        ],
+        [
+          "planet",
+          "Choose a planet"
+        ],
+        [
+          "base",
+          "Found a base and fit a cutter"
+        ],
+        [
+          "fitting",
+          "Fit the cutter"
+        ],
+        [
+          "combat",
+          "Wave one"
+        ],
+        [
+          "salvage",
+          "Gather the wrecks"
+        ],
+        [
+          "repairs",
+          "Service the ship"
+        ],
+        [
+          "extract",
+          "Jump home"
+        ],
+        [
+          "flyport",
+          "Free flight"
+        ],
+        [
+          "pier",
+          "Service pier"
+        ],
+        [
+          "relay",
+          "Freight dock"
+        ],
+        [
+          "modules",
+          "Recovered modules"
+        ],
+        [
+          "recycler",
+          "Install the recycler"
+        ],
+        [
+          "ready",
+          "One minute later"
+        ],
+        [
+          "collect",
+          "Collect supplies"
+        ],
+        [
+          "yard",
+          "Meet Pax"
+        ],
+        [
+          "escort",
+          "Corvette"
+        ],
+        [
+          "frigate",
+          "Frigate"
+        ],
+        [
+          "flagship",
+          "Research battleship"
+        ],
+        [
+          "flyby",
+          "Fly past the battleship"
+        ],
+        [
+          "machine",
+          "Harvester quote"
+        ],
+        [
+          "weld",
+          "Build the harvester"
+        ],
+        [
+          "keel",
+          "Build the corvette"
+        ],
+        [
+          "corvette",
+          "Take delivery"
+        ],
+        [
+          "gantry",
+          "Inspect the ship"
+        ],
+        [
+          "treasure",
+          "Treasure Room"
+        ],
+        [
+          "reveal",
+          "Open the crate"
+        ]
+      ]
+    }
+  },
+  "dials": [
+    {
+      "key": "GroundAlarm",
+      "group": "Extraction",
+      "label": "Gate warning",
+      "hint": "Campaign only. Warn this early on the ground and at the gate.",
+      "unit": "s",
+      "minimum": 0.0,
+      "maximum": 12.0,
+      "step": 0.5,
+      "default": 3.0
+    },
+    {
+      "key": "GroundBuffer",
+      "group": "Extraction",
+      "label": "Early recall",
+      "hint": "Campaign only. How early the next recall can wait for cargo.",
+      "unit": "ms",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "step": 100.0,
+      "default": 200.0
+    },
+    {
+      "key": "GroundImpact",
+      "group": "Extraction",
+      "label": "Impact detail",
+      "hint": "Campaign only. Set chips and sparks from ground hits.",
+      "unit": "%",
+      "minimum": 0.0,
+      "maximum": 250.0,
+      "step": 10.0,
+      "default": 100.0
+    },
+    {
+      "key": "GroundRadius",
+      "group": "Extraction",
+      "label": "Threat radius",
+      "hint": "Alert when a raider nears a dropship outside the view.",
+      "unit": "m",
+      "minimum": 18.0,
+      "maximum": 108.0,
+      "step": 5.0,
+      "default": 63.0
+    },
+    {
+      "key": "GroundLift",
+      "group": "Extraction",
+      "label": "Climb framing",
+      "hint": "Look ahead when following a ship away from the landing.",
+      "unit": "%",
+      "minimum": 0.0,
+      "maximum": 150.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "GroundLook",
+      "group": "Extraction",
+      "label": "Free look speed",
+      "hint": "Right drag to turn in a free view on the surface.",
+      "unit": "%",
+      "minimum": 25.0,
+      "maximum": 200.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "OrbitAlarm",
+      "group": "Orbit",
+      "label": "Wave warning",
+      "hint": "How early the orbital clock changes to amber.",
+      "unit": "s",
+      "minimum": 1.0,
+      "maximum": 6.0,
+      "step": 1.0,
+      "default": 5.0
+    },
+    {
+      "key": "OrbitReady",
+      "group": "Orbit",
+      "label": "Reload preview",
+      "hint": "Show gun readiness this early beside each health bar.",
+      "unit": "ms",
+      "minimum": 50.0,
+      "maximum": 950.0,
+      "step": 50.0,
+      "default": 350.0
+    },
+    {
+      "key": "OrbitDiamond",
+      "group": "Orbit",
+      "label": "Gun marker size",
+      "hint": "Size of the diamonds beside orbital health bars.",
+      "unit": "%",
+      "minimum": 50.0,
+      "maximum": 150.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "OrbitJump",
+      "group": "Orbit",
+      "label": "Jump signal height",
+      "hint": "Height of the light columns around the departing ship.",
+      "unit": "%",
+      "minimum": 0.0,
+      "maximum": 150.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "PortSweep",
+      "group": "Stations",
+      "label": "Inspection glint",
+      "hint": "Ring sweep on the charts, at port and in the Treasure Room.",
+      "unit": "ms",
+      "minimum": 250.0,
+      "maximum": 2000.0,
+      "step": 50.0,
+      "default": 950.0
+    },
+    {
+      "key": "PortApproach",
+      "group": "Stations",
+      "label": "Chart arrival time",
+      "hint": "Time to ease into a new galaxy or star chart.",
+      "unit": "%",
+      "minimum": 25.0,
+      "maximum": 175.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "PortPulse",
+      "group": "Stations",
+      "label": "Core pulse",
+      "hint": "How much the center of the AI core expands and contracts.",
+      "unit": "%",
+      "minimum": 0.0,
+      "maximum": 175.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "PortPress",
+      "group": "Stations",
+      "label": "Press lights",
+      "hint": "Height of the progress lights on robot and magazine presses.",
+      "unit": "%",
+      "minimum": 50.0,
+      "maximum": 125.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "PortEase",
+      "group": "Stations",
+      "label": "Cargo shuttle easing",
+      "hint": "How gently the Treasure Room shuttle approaches each stop.",
+      "unit": "%",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "PortWeld",
+      "group": "Stations",
+      "label": "Welding sparks",
+      "hint": "Set the brightness and sparks at the shipbuilder's tools.",
+      "unit": "%",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "MoveBoardingBuffer",
+      "group": "Movement",
+      "label": "Boarding buffer",
+      "hint": "How early F can wait at a lift or parked shuttle entrance.",
+      "unit": "ms",
+      "minimum": 0.0,
+      "maximum": 300.0,
+      "step": 25.0,
+      "default": 150.0
+    },
+    {
+      "key": "MoveCameraRecovery",
+      "group": "Movement",
+      "label": "Camera recovery",
+      "hint": "Higher brings the walking or shuttle view back out faster.",
+      "unit": "1/s",
+      "minimum": 2.0,
+      "maximum": 24.0,
+      "step": 1.0,
+      "default": 11.0
+    },
+    {
+      "key": "MoveRobotLead",
+      "group": "Movement",
+      "label": "Robot corner preview",
+      "hint": "How far before a turn the survey robot starts looking ahead.",
+      "unit": "cm",
+      "minimum": 0.0,
+      "maximum": 390.0,
+      "step": 15.0,
+      "default": 195.0
+    },
+    {
+      "key": "MoveRobotResponse",
+      "group": "Movement",
+      "label": "Robot gaze response",
+      "hint": "Higher turns the survey robot's sensor toward its aim faster.",
+      "unit": "1/s",
+      "minimum": 2.0,
+      "maximum": 20.0,
+      "step": 1.0,
+      "default": 8.0
+    },
+    {
+      "key": "MoveMouseLook",
+      "group": "Movement",
+      "label": "Mouse sensitivity",
+      "hint": "Mouse turning speed on foot and in carrier survey views.",
+      "unit": "%",
+      "minimum": 25.0,
+      "maximum": 200.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "MoveZoomStep",
+      "group": "Movement",
+      "label": "Wheel zoom step",
+      "hint": "Size of each zoom change in boarding and survey views.",
+      "unit": "%",
+      "minimum": 5.0,
+      "maximum": 35.0,
+      "step": 5.0,
+      "default": 15.0
+    },
+    {
+      "key": "MoveTaxiLead",
+      "group": "Travel",
+      "label": "Shuttle camera lead",
+      "hint": "How far the chase view looks ahead while taxiing.",
+      "unit": "ms",
+      "minimum": 0.0,
+      "maximum": 500.0,
+      "step": 20.0,
+      "default": 340.0
+    },
+    {
+      "key": "MoveTaxiResponse",
+      "group": "Travel",
+      "label": "Shuttle response",
+      "hint": "Higher shifts the chase view faster after changing direction.",
+      "unit": "1/s",
+      "minimum": 2.0,
+      "maximum": 20.0,
+      "step": 1.0,
+      "default": 7.0
+    },
+    {
+      "key": "MoveFerryLead",
+      "group": "Travel",
+      "label": "Ferry camera lead",
+      "hint": "How far ahead to frame the boat on both crossings.",
+      "unit": "ms",
+      "minimum": 0.0,
+      "maximum": 500.0,
+      "step": 25.0,
+      "default": 250.0
+    },
+    {
+      "key": "MoveEscortLead",
+      "group": "Travel",
+      "label": "Escort camera lead",
+      "hint": "Look along a fighter's course in manual follow view.",
+      "unit": "%",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "step": 2.0,
+      "default": 0.0
+    },
+    {
+      "key": "MoveDockFlight",
+      "group": "Travel",
+      "label": "Dock camera travel",
+      "hint": "Time for a full camera move between open station decks.",
+      "unit": "ms",
+      "minimum": 640.0,
+      "maximum": 2320.0,
+      "step": 80.0,
+      "default": 1920.0
+    },
+    {
+      "key": "PortFlyby",
+      "group": "Travel",
+      "label": "Ship flyby",
+      "hint": "Seconds to travel from stern to bow outside the shipyard.",
+      "unit": "s",
+      "minimum": 5.0,
+      "maximum": 15.0,
+      "step": 1.0,
+      "default": 8.0
+    },
+    {
+      "key": "FightImpactSize",
+      "group": "Combat",
+      "label": "Impact size",
+      "hint": "Size of shield, armor and hull hits on ships and fighters.",
+      "unit": "%",
+      "minimum": 50.0,
+      "maximum": 150.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "FightSparkReach",
+      "group": "Combat",
+      "label": "Spark travel",
+      "hint": "How far sparks fly from ships and fighters after a hit.",
+      "unit": "%",
+      "minimum": 25.0,
+      "maximum": 175.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "FightChargeLead",
+      "group": "Combat",
+      "label": "Fighter gun glow",
+      "hint": "How early the next gun glows before a new burst.",
+      "unit": "ms",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "step": 20.0,
+      "default": 420.0
+    },
+    {
+      "key": "FightStripLead",
+      "group": "Combat",
+      "label": "Reload lights",
+      "hint": "How early arena turret lights start counting down.",
+      "unit": "ms",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "step": 50.0,
+      "default": 700.0
+    },
+    {
+      "key": "FightPathWidth",
+      "group": "Combat",
+      "label": "Flight path width",
+      "hint": "Thickness of fighter paths in the wide arena view.",
+      "unit": "%",
+      "minimum": 25.0,
+      "maximum": 200.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "FightBridgeHold",
+      "group": "Combat",
+      "label": "Bridge hit report",
+      "hint": "How long the bridge display names the side that was hit.",
+      "unit": "ms",
+      "minimum": 600.0,
+      "maximum": 2000.0,
+      "step": 100.0,
+      "default": 1700.0
+    },
+    {
+      "key": "FightArenaHold",
+      "group": "Replay",
+      "label": "Fighter camera hold",
+      "hint": "Normal wait before Movie Night changes the arena view.",
+      "unit": "ms",
+      "minimum": 1600.0,
+      "maximum": 5200.0,
+      "step": 200.0,
+      "default": 2800.0
+    },
+    {
+      "key": "FightCarrierHold",
+      "group": "Replay",
+      "label": "Carrier camera hold",
+      "hint": "Normal wait before Movie Night changes the carrier view.",
+      "unit": "ms",
+      "minimum": 2000.0,
+      "maximum": 6800.0,
+      "step": 200.0,
+      "default": 3800.0
+    },
+    {
+      "key": "FightPassLead",
+      "group": "Replay",
+      "label": "Close pass lead",
+      "hint": "How early Movie Night looks for a close fighter pass.",
+      "unit": "ms",
+      "minimum": 200.0,
+      "maximum": 2400.0,
+      "step": 100.0,
+      "default": 1300.0
+    },
+    {
+      "key": "FightIncomingLead",
+      "group": "Replay",
+      "label": "Incoming fire lead",
+      "hint": "How far ahead Movie Night checks for incoming rounds.",
+      "unit": "ms",
+      "minimum": 300.0,
+      "maximum": 2400.0,
+      "step": 100.0,
+      "default": 1300.0
+    },
+    {
+      "key": "FightDeckHold",
+      "group": "Replay",
+      "label": "Deck blast delay",
+      "hint": "Time to avoid turret views after a blast on that ship.",
+      "unit": "ms",
+      "minimum": 250.0,
+      "maximum": 2000.0,
+      "step": 50.0,
+      "default": 1250.0
+    },
+    {
+      "key": "FightTravel",
+      "group": "Replay",
+      "label": "Camera travel",
+      "hint": "How far Movie Night moves in or out during a shot.",
+      "unit": "%",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "CallCueVolume",
+      "group": "Signals",
+      "label": "Beacon volume",
+      "hint": "How loud rescue and raider trail beeps sound.",
+      "unit": "%",
+      "minimum": 0.0,
+      "maximum": 150.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "CallMineVolume",
+      "group": "Signals",
+      "label": "Mine volume",
+      "hint": "Volume of the mine alarm, blast and escape chime.",
+      "unit": "%",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "CallStereo",
+      "group": "Signals",
+      "label": "Stereo width",
+      "hint": "How far signals pan toward a target. Zero centers them.",
+      "unit": "%",
+      "minimum": 0.0,
+      "maximum": 96.0,
+      "step": 2.0,
+      "default": 66.0
+    },
+    {
+      "key": "CallMinePeak",
+      "group": "Signals",
+      "label": "Mine alarm pitch",
+      "hint": "Peak pitch of the rising alarm inside the blast ring.",
+      "unit": "Hz",
+      "minimum": 680.0,
+      "maximum": 1280.0,
+      "step": 20.0,
+      "default": 880.0
+    },
+    {
+      "key": "CallLowAir",
+      "group": "Signals",
+      "label": "Low air warning",
+      "hint": "Seconds of air left when rescue lights and beeps warn you.",
+      "unit": "s",
+      "minimum": 3.0,
+      "maximum": 12.0,
+      "step": 1.0,
+      "default": 5.0
+    },
+    {
+      "key": "CallVoiceVolume",
+      "group": "Signals",
+      "label": "Meeting voices",
+      "hint": "Voice volume for the next exchange with a settlement.",
+      "unit": "%",
+      "minimum": 20.0,
+      "maximum": 100.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "CallGestureSize",
+      "group": "Contact",
+      "label": "Hand gestures",
+      "hint": "How far both speakers reach during a line.",
+      "unit": "%",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "CallGestureLead",
+      "group": "Contact",
+      "label": "Gesture lead",
+      "hint": "How early the next speaker prepares a hand gesture.",
+      "unit": "ms",
+      "minimum": 0.0,
+      "maximum": 300.0,
+      "step": 20.0,
+      "default": 180.0
+    },
+    {
+      "key": "CallGestureSettle",
+      "group": "Contact",
+      "label": "Hand settling",
+      "hint": "How long a hand takes to settle after a line.",
+      "unit": "ms",
+      "minimum": 0.0,
+      "maximum": 700.0,
+      "step": 20.0,
+      "default": 400.0
+    },
+    {
+      "key": "CallFace",
+      "group": "Contact",
+      "label": "Speech movement",
+      "hint": "How strongly mouths and the core grille react to speech.",
+      "unit": "%",
+      "minimum": 0.0,
+      "maximum": 150.0,
+      "step": 5.0,
+      "default": 100.0
+    },
+    {
+      "key": "CallListenerDim",
+      "group": "Contact",
+      "label": "Listener dimming",
+      "hint": "How much the silent hologram dims during the other voice.",
+      "unit": "%",
+      "minimum": 0.0,
+      "maximum": 45.0,
+      "step": 5.0,
+      "default": 15.0
+    },
+    {
+      "key": "CallCutLead",
+      "group": "Contact",
+      "label": "Reply camera lead",
+      "hint": "How early a deal cuts to the speaker about to answer.",
+      "unit": "ms",
+      "minimum": 0.0,
+      "maximum": 240.0,
+      "step": 20.0,
+      "default": 60.0
+    }
+  ],
+  "shipyardFirstFrame": 2905,
+  "orders": [
+    {
+      "model": "Cutter",
+      "supplies": 4,
+      "seconds": 6
+    },
+    {
+      "model": "Corvette",
+      "supplies": 8,
+      "seconds": 8
+    },
+    {
+      "model": "Frigate",
+      "supplies": 16,
+      "seconds": 10
+    },
+    {
+      "model": "Research battleship",
+      "supplies": 30,
+      "seconds": 12
+    },
+    {
+      "model": "Harvester",
+      "supplies": 4,
+      "seconds": 5
+    }
+  ],
+  "beforePolish": {
+    "package": {
+      "file": "C:/AquilaLocal/Unreal145/buildDZ/Windows/Aquila.exe",
+      "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+    },
+    "binary": {
+      "file": "C:/AquilaLocal/Unreal145/buildDZ/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "sha256": "bb5ca9bca2df56321e467638c6cffff8d4cb7bb048a2e3e60c2d4030e2adaaca"
+    },
+    "build": {
+      "file": ".runtime/arena67/packageDZ.log",
+      "sha256": "cb0cd85ec6b3a7416ea220543845333527e473afe273e88b5c00d7450cd23695"
+    },
+    "reason": "First preview showed little headroom above the mast and a forward tender near the edge. Moved the two largest berths, brought the tender inward and grouped flyby time with the other Travel settings."
+  },
+  "metres": {
+    "cutter": 226,
+    "corvette": 322,
+    "frigate": 552,
+    "researchBattleship": 1280,
+    "tender": 20
+  },
+  "sightLines": {
+    "berthDistances": [
+      297,
+      384,
+      650,
+      1275
+    ],
+    "counterMetres": 5.35,
+    "fovDegrees": 74,
+    "flybySeconds": 8
+  },
+  "protection": "Both journals and both original simulator wins checked before and after. No input injection. Only isolated saves. Local only.",
+  "scope": "Full-size ships behind Pax, fixed length tenders, an external inspection pass and a travel dial. No price, save or power changes.",
+  "limits": [
+    "No manual keyboard, mouse, camera comfort, speakers, long sessions or Android check.",
+    "Shorter waits in the full trip. Shipyard review follows 30 fps film time. The live game uses UTC.",
+    "The film shows a complete battleship pass, and purchases the harvester and corvette.",
+    "Previous builds cannot load a pending order or acquired harvester."
+  ]
+}

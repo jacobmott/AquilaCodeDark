@@ -16,7 +16,7 @@ struct Miner
     FVector At;
     FQuat Face;
     double Travel,Reach,Spin;
-    explicit Miner(int32 Tick,bool Second)
+    explicit Miner(int32 Tick,int32 Trip,bool Defended)
     {
         auto Progress=[](double U)
         {
@@ -29,7 +29,7 @@ struct Miner
         At={-43.+FMath::Min(20.,Travel)+Bend*FMath::Sin(Angle),
             -4.65-Bend*(1.-FMath::Cos(Angle))-FMath::Max(0.,Travel-20.-Arc),
             .12+.035*(1.-FMath::SmoothStep(11.,19.,Travel))};
-        Reach=(Second ? 1.59 : 1.)*(FMath::SmoothStep(553.,589.,double(Tick))-FMath::SmoothStep(686.,716.,double(Tick)));
+        Reach=(1.+Trip*(Defended ? .45 : .59))*(FMath::SmoothStep(553.,589.,double(Tick))-FMath::SmoothStep(686.,716.,double(Tick)));
         Spin=FMath::Clamp(Tick-553.,0.,161.)*.39;
     }
     FVector Local(double X,double Y,double Z) const { return At+Face.RotateVector({X,Y,Z}); }
@@ -79,11 +79,13 @@ static void Lining(Draw Part)
     Part(Pearl,{-16.,-23.65,5.69},{2.7,.23,.14},FQuat::Identity);
 }
 
-static void IronFace(Draw Part,int32 Tick,bool Quiet,bool Second)
+static void IronFace(Draw Part,int32 Tick,bool Quiet,int32 Trip,bool Defended,bool Lost)
 {
-    // Keep the first socket in the rock. The second stroke reaches through it.
-    const double Depth=(Second ? 1. : 0.)+FMath::SmoothStep(586.,683.,double(Tick));
-    const double Contact=-52.67-(Second ? .57 : 0.);
+    // The seam ends at Y=-54. Leave enough stone behind each socket for
+    // three strokes without putting the final contact behind the terrain.
+    const double Cut=FMath::SmoothStep(586.,683.,double(Tick));
+    const double Depth=Trip+Cut;
+    const double Contact=-52.67-Trip*(Defended ? .45 : .57);
     FRandomStream Scatter(1809);
     for (int32 K=0;K<86;++K)
     {
@@ -93,7 +95,7 @@ static void IronFace(Draw Part,int32 Tick,bool Quiet,bool Second)
         const bool Vein=FMath::Abs(Z-1.89-.51*X)<.8;
         const double Bite=Depth*
             (1.-FMath::SmoothStep(.46,1.68,FVector2D(X,Z-1.84).Size()));
-        const FVector P(-16.+X,-53.69+Thickness*.42-Bite*.65,Z);
+        const FVector P(-16.+X,-53.69+Thickness*.42-Bite*(Defended ? .46 : .65),Z);
         const FQuat Tilt=FRotator(21.+K*7.,K*14.,38.+K*3.).Quaternion();
         Part(Vein ? Steel : K%2 ? Slate : Dark,P,{1.04,Thickness,1.2},Tilt);
         if (Vein)
@@ -104,12 +106,13 @@ static void IronFace(Draw Part,int32 Tick,bool Quiet,bool Second)
                     {.56-.05*I,.22,.085+.028*(K%3)},Ore);
         }
     }
-    Part(Dark,{-16.,-53.37-Depth*.57,1.92},{1.72,1.18,1.7},FQuat::Identity);
+    Part(Dark,{-16.,-53.37-Depth*(Defended ? .40 : .57),1.92},{1.72,1.18,1.7},FQuat::Identity);
+    if (Lost) return;
     if (Tick>=585 && Tick<=686)
         for (int32 I=0;I<12;++I)
         {
             const double A=UE_DOUBLE_PI*I/6.;
-            Part(I%3 ? Amber : Lamp,{-16.+.39*FMath::Cos(A),Contact-(Depth-int32(Second))*.22,1.93+.39*FMath::Sin(A)},
+            Part(I%3 ? Amber : Lamp,{-16.+.39*FMath::Cos(A),Contact-Cut*.22,1.93+.39*FMath::Sin(A)},
                 {.14,.19,.094},FQuat(FVector::RightVector,-A));
         }
     if (Tick<585 || Tick>686 || Quiet) return;
@@ -118,16 +121,118 @@ static void IronFace(Draw Part,int32 Tick,bool Quiet,bool Second)
     {
         const double Age=((Tick-585+I*5)%16)/30.;
         if (Age>(Tick-585)/30.) continue;
-        const double A=I*5.21+(Tick-int32(Age*30.))*.35;
+        const double A=I*5.21+(Tick-int32(Age*30.))*.35+(Defended ? Trip*.83 : 0.);
         const FVector V(4.37*FMath::Sin(A),2.2+I%4,4.22*FMath::Cos(A));
-        const FVector P=FVector(-16.,Contact-.05,1.96)+V*Age-FVector(0.,0.,4.9*Age*Age);
+        const FVector P=FVector(-16.,Contact-.05-(Defended ? Cut*.22 : 0.),1.96)+V*Age-FVector(0.,0.,4.9*Age*Age);
         if (P.Z>.2) Part(I%3 ? Lamp : Steel,P,{.135,.046,.043},V.ToOrientationQuat());
     }
 }
 
+// The bogie docks under a transverse magnetic hoist. These are deck metres
+// relative to its parked wheels. Both the transfer and the camera ride the ship.
+static const FVector Dock(5.,-4.65,.155);
+static constexpr double TrayX=-.84, BinY=2.94;
+
+struct Hoist
+{
+    int32 Tick,Trip;
+    double Slide,Height;
+    Hoist(int32 K,int32 Index) : Tick(K),Trip(Index)
+    {
+        auto Lift=[K](double A,double B){ return FMath::SmoothStep(A,B,double(K)); };
+        // Reach the tray after the rover stops. Lift clear of the side rails
+        // before crossing and release over the bin while the head is still.
+        Slide=BinY*(Lift(969.,989.)-Lift(992.,1010.));
+        Height=3.74-1.24*Lift(951.,962.)+1.15*Lift(963.,972.)
+            -.74*Lift(982.,989.)+.83*Lift(992.,1006.);
+    }
+
+    static FVector Seat(int32 Load,int32 I)
+    {
+        return {TrayX+.36*(I%4-1.5),BinY+.36*(I/4-1.5),.72+.38*Load+.027*((I+Load)%3)};
+    }
+
+    // Carry the same sixteen fragments from the belt through to their final
+    // berths. Different release times and fall distances break up the pile.
+    FVector Carry(FVector Ore,int32 I,double& Fall) const
+    {
+        if (Tick<960) return Ore;
+        const double Release=989.+(5*I)%3;
+        if (Tick<Release)
+        {
+            const FVector Held(Ore.X,Ore.Y+Slide,Height-.35);
+            return FMath::Lerp(Ore,Held,FMath::SmoothStep(960.,963.,double(Tick)));
+        }
+        const FVector Start(Ore.X,Ore.Y+BinY,2.56),End=Seat(Trip,I);
+        const double Time=(Tick-Release)/30.;
+        Fall=FMath::Min(1.,4.9*Time*Time/(Start.Z-End.Z));
+        return FMath::Lerp(Start,End,Fall);
+    }
+};
+
+static void OrePiece(Draw Part,FVector P,int32 I,int32 Trip,double Roll)
+{
+    const FQuat Q=FRotator(18.*I,32.*I,Roll).Quaternion();
+    Part(I%4 ? Alloy : Steel,P,{.328,.361,.336},Q);
+    if ((I+Trip)%3==0)
+        Part(Amber,P+Q.RotateVector({-.165,0.,0.}),{.022,.281,.043},Q);
+}
+
+static double Tumble(int32 Trip,int32 I) { return (I%2 ? -1. : 1.)*(43.+Trip*19.+I*3.); }
+
+static void Hold(Draw Part,const Hoist& H,int32 Loaded)
+{
+    const FQuat Flat=FQuat::Identity;
+    const FVector C(TrayX,BinY,0.);
+    // Open inspection slots expose each layer of ore. The three lamps on
+    // the aft frame change only when the corresponding load is committed.
+    Part(Slate,C+FVector(0.,0.,.185),{2.16,2.13,.55},Flat);
+    Part(Steel,C+FVector(0.,0.,.45),{2.02,2.02,.09},Flat);
+    for (double S : {-1.,1.})
+    {
+        Part(Steel,C+FVector(0.,S*.968,.99),{2.07,.108,1.34},Flat);
+        Part(Alloy,C+FVector(0.,S*.974,1.69),{2.19,.17,.13},Flat);
+        Part(Lamp,C+FVector(0.,S*.907,1.57),{1.84,.034,.056},Flat);
+        Part(Alloy,C+FVector(S*.985,0.,1.69),{.142,1.86,.13},Flat);
+        Part(Amber,C+FVector(S*1.061,0.,1.69),{.018,1.68,.034},Flat);
+        Part(Ice,C+FVector(S*1.091,0.,.281),{.023,1.5,.071},Flat);
+        for (double Side : {-1.,1.})
+        {
+            Part(Slate,C+FVector(S*.98,Side*.94,.87),{.214,.223,1.77},Flat);
+            Part(Steel,C+FVector(S*.985,Side*.31,1.015),{.068,.059,1.23},Flat);
+        }
+        for (int32 J=0;J<3;++J)
+        {
+            const int32 Light=J<Loaded ? Mint : J==H.Trip && H.Tick>=960 ? Amber : Steel;
+            Part(Light,C+FVector(-1.093,S*.94,.674+J*.39),{.03,.133,.236},Flat);
+        }
+    }
+    for (int32 J=0;J<Loaded;++J)
+    for (int32 I=0;I<16;++I)
+        OrePiece(Part,Hoist::Seat(J,I),I,J,91.+Tumble(J,I));
+
+    // Twin bridge rails suspended from the lander's roof. The telescoping
+    // posts stay directly over the two pickup shoes throughout the crossing.
+    const int32 Signal=H.Tick>=960 && H.Tick<992 ? Amber : Ice;
+    for (double S : {-1.,1.})
+    {
+        const double X=TrayX+.49*S;
+        for (double Y : {-1.22,4.17})
+            Part(Steel,{X,Y,6.59},{.19,.23,4.32},Flat);
+        Part(Slate,{X,BinY*.5,4.57},{.25,5.69,.32},Flat);
+        Part(Alloy,{X,BinY*.5,4.401},{.32,5.69,.058},Flat);
+        Part(Steel,{X,H.Slide,4.28},{.39,.81,.23},Flat);
+        Part(Alloy,{X,H.Slide,(4.18+H.Height)*.5},{.123,.2,4.18-H.Height},Flat);
+        Part(Slate,{X,H.Slide,H.Height},{.29,1.37,.22},Flat);
+        Part(Signal,{X+.156*S,H.Slide,H.Height},{.033,1.18,.086},Flat);
+        Part(Steel,{TrayX,H.Slide+.41*S,H.Height},{1.22,.19,.132},Flat);
+    }
+    Part(Dark,{TrayX,H.Slide,H.Height-.084},{1.16,1.18,.097},Flat);
+}
+
 // All dimensions relative to the bogie, in metres. The bit, collar and
 // telescoping ram share one axis with the hole in the rock.
-static void Rover(Draw Part,const Miner& M,int32 Tick)
+static void Rover(Draw Part,const Miner& M,int32 Tick,const Hoist* H=nullptr)
 {
     auto Box=[&](int32 Paint,FVector P,FVector Size,FQuat Q=FQuat::Identity)
     {
@@ -184,7 +289,7 @@ static void Rover(Draw Part,const Miner& M,int32 Tick)
     Box(Steel,{-1.64,0.,1.66},{.14,1.55,.62});
     Box(Dark,{-1.721,0.,1.68},{.039,1.24,.21});
     for (int32 I=0;I<8;++I)
-        Box(Tick>596+I*10 ? Mint : Ice,{-1.746,I*.145-.51,1.68},{.039,.106,.135});
+        Box(Tick>596+I*10 && (!H || Tick<962+I) ? Mint : Ice,{-1.746,I*.145-.51,1.68},{.039,.106,.135});
     const double Stroke=.98*M.Reach;
     Box(Slate,{1.46+Stroke*.5,0.,1.81},{.68+Stroke,.57,.59});
     const FQuat Spin(FVector::ForwardVector,M.Spin);
@@ -201,6 +306,7 @@ static void Rover(Draw Part,const Miner& M,int32 Tick)
     }
 
     // A covered belt feeds the open bin from the cutter housing.
+    if (H && Tick>=FAquilaLanding::MineStow) return;
     for (int32 I=0;I<16;++I)
     {
         if (Tick<595+I*5) break;
@@ -208,7 +314,13 @@ static void Rover(Draw Part,const Miner& M,int32 Tick)
         const double X=-.36-.321*(I%4),Y=-.448+.293*(I/4);
         const FVector P=FMath::Lerp(FVector(-.07,Y*.5,2.24),FVector(X,Y,1.92+.13*(I%3)),U)
             +FVector(0.,0.,.96*U*(1.-U));
-        Box(I%4 ? Alloy : Steel,P,{.328,.361,.336},FRotator(18.*I,32.*I,91.*U).Quaternion());
+        if (H)
+        {
+            double Fall=0.;
+            const FVector Ore=H->Carry(P,I,Fall);
+            OrePiece(Box,Ore,I,H->Trip,91.*U+Fall*Tumble(H->Trip,I));
+        }
+        else Box(I%4 ? Alloy : Steel,P,{.328,.361,.336},FRotator(18.*I,32.*I,91.*U).Quaternion());
     }
 }
 }
@@ -219,7 +331,7 @@ bool AAquilaAtlas::FollowMiner()
     if (!bGround || bVisiting || !Yard.bActive || bPortFault || Battle.Landing.Tick>=Battle.Landing.FinishTick()) return false;
     if (!Battle.bDrilling)
     {
-        if (!Battle.StartDrill()) return false;
+        if (!Battle.StartDefendedMine()) return false;
         SaveRun();
         if (bPortFault) return false;
     }
@@ -241,9 +353,23 @@ void AAquilaAtlas::DrawIronMine()
     const auto Part=[this](int32 Paint,FVector P,FVector Size,FQuat Q){ Metal(Paint,P,Size,Q); };
     Lining(Part);
     const int32 K=L.MinerTick();
-    const bool Second=K!=L.Tick;
-    IronFace(Part,K,AquilaInspection::ReducedMotion(),Second);
-    if (K>=310 && K<1010) Rover(Part,Miner(K,Second),K);
+    const bool Defended=L.DefendedMine();
+    const int32 Trip=Defended ? L.MineIndex() : int32(K!=L.Tick);
+    IronFace(Part,K,AquilaInspection::ReducedMotion(),Trip,Defended,L.bTransportLost);
+    if (L.bTransportLost) return;
+    if (Defended)
+    {
+        if (L.Ramp()<=0. || L.Tick>=L.FinishTick()) return;
+        const FVector Base=L.Ship()+AquilaIron::Dock;
+        auto Bay=[&](int32 Paint,FVector P,FVector Size,FQuat Q){ Part(Paint,Base+P,Size,Q); };
+        const Hoist H(K,Trip);
+        AquilaIron::Hold(Bay,H,L.StowedLoads());
+        Miner Machine(K,Trip,true);
+        if (K<=310 || K>=960) Machine.At=Base;
+        Rover(Part,Machine,K,&H);
+        return;
+    }
+    if (K>=310 && K<1010) Rover(Part,Miner(K,Trip,false),K);
 
     // Keep the decision visible from any live guard or miner feed.
     if (L.Tick<L.SecondOpen || L.Tick>(L.bSecondRun ? 1030 : L.SecondClose) ||
@@ -269,14 +395,26 @@ void AAquilaAtlas::DrawIronMine()
 
 void AAquilaAtlas::MinerCamera()
 {
-    const int32 K=Yard.Battle.Landing.MinerTick();
-    const AquilaIron::Miner M(K,K!=Yard.Battle.Landing.Tick);
+    const auto& L=Yard.Battle.Landing;
+    const int32 K=L.MinerTick();
+    const bool Defended=L.DefendedMine();
+    const AquilaIron::Miner M(K,Defended ? L.MineIndex() : int32(K!=L.Tick),Defended);
     auto Point=[&](FVector From,FVector To)
     {
         Eye=From;
         Look=(To-From).Rotation();
     };
-    if (GroundLens==EGroundLens::Cutter)
+    if (Defended && K>=948)
+    {
+        // Look through the open side of the bin from inside the aft hold.
+        const FVector Base=L.Ship()+AquilaIron::Dock;
+        const double Track=AquilaInspection::ReducedMotion() ? .5 : FMath::SmoothStep(958.,1007.,double(K));
+        if (GroundLens==EGroundLens::Cutter)
+            Point(Base+FVector(-5.21,.17+1.61*Track,3.86),Base+FVector(-.84,.79+1.42*Track,2.03-.69*Track));
+        else
+            Point(Base+FVector(-6.49+.51*Track,1.72,4.34),Base+FVector(-.38,1.17+.51*Track,1.65-.21*Track));
+    }
+    else if (GroundLens==EGroundLens::Cutter)
     {
         if (K<716) Point(M.Local(.89,0.,2.59),M.Local(4.89,0.,1.55));
         else Point(M.Local(-1.83,0.,1.71),M.Local(-6.,0.,1.17));

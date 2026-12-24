@@ -1,0 +1,579 @@
+{
+  "round": 129,
+  "utc": "2026-12-22T06:26:06.678468+00:00",
+  "engine": "Epic Games Launcher Unreal 5.9.0 CL 61469031",
+  "buildTag": "DD",
+  "playingBuild": "CZ",
+  "source": {
+    "manifest": {
+      "file": ".runtime/arena67/srcDD.json",
+      "sha256": "c263536ff6b29c8dde664f288253764721d3be9d5238c5f7c2b158b1776a21fb"
+    },
+    "changes": [
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaCrewTrial.inl",
+        "sha256": "7a12f2b9e39d2443841de4d021f745b30a0fcf29a09f6ee8b09fdebad99d11f9"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaExtractionTests.cpp",
+        "sha256": "455fdf2d0e5fefd9d9e25dee37941c86f277507b0fc61c70d30bea58b16173c4"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaForest.cpp",
+        "sha256": "53875d8770c42d4633d3e2c435fe800111727f9f556ee8f803501349e32d6293"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaForester.cpp",
+        "sha256": "865574aac820bb042890dc417f6526a0656bae19a16b2a342b582b5d9fae003e"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLanding.cpp",
+        "sha256": "b5e5fe8d8d5e7a01c7189da12f60affd02f2fbd9d13ecaa5a50a75528afb1875"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLanding.h",
+        "sha256": "4661e2abfe7e0502f62c75dba00306a684733f963de2669f2cb0ee5529a2aad0"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLandingCraft.h",
+        "sha256": "dd01315733b4b49b708cd4a8c860f1f7d8236bdbb5108c4a34179ac78aa06385"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLandingScene.cpp",
+        "sha256": "4fcaebb35fc15ba2f8a6a7f12d1d20a6905c44159d9cf84188f314d9ea3f10e6"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLandingTour.inl",
+        "sha256": "30b8e22349e8662bfabb59291dcc494d7e7dd9b6b28c1294e9b20106fa52997e"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaStronghold.h",
+        "sha256": "7983a03448eb6fb1085aa15dec3a0d48a7737747a5db7e123990cb404b981f8a"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaWalkerBattle.cpp",
+        "sha256": "62f4c7f56dab0b40ff8661a6125aca4e56a70fe4241193660410bc9b3ef5931b"
+      }
+    ],
+    "tools": [
+      {
+        "file": "scripts/ship-art-review/fighter_arena.py",
+        "sha256": "2309dadbab41ccb7d61be11dd260da7a676ba3e85aba6c32a66e1cbd9de916be"
+      },
+      {
+        "file": "scripts/ship-art-review/landing_film.py",
+        "sha256": "21817a576d51df95ce3c7080a0068e78643e140ecf0afa6b7677710aae40ffbe"
+      },
+      {
+        "file": "scripts/ship-art-review/crew_film.py",
+        "sha256": "eed004d2dddb863cc3605a79684ddbdf8c0b203f2762368f0544e72553044ac1"
+      },
+      {
+        "file": "scripts/tests/test_landing_film.py",
+        "sha256": "9e40464ab3a5dd298a9e8e5c87eee753460b8463842935e628cbdb50c5eced78"
+      }
+    ]
+  },
+  "builds": [
+    {
+      "file": ".runtime/arena67/packageDC.log",
+      "sha256": "0fe5c1f24dda5263bc4f808fef94fba128bff9551f8da04e2e5dc0932b0fe611"
+    },
+    {
+      "file": ".runtime/arena67/packageDD.log",
+      "sha256": "3eced712172c68d3448c4233db737c7fa164738ae9373f343c51e75aa74c13b7"
+    }
+  ],
+  "binary": {
+    "file": ".runtime/arena67/buildDD/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "9ba9d5b22f0551516f1319b05fd6cb6849109eadd2c5dfc7dfafbfc8b7f9edfc"
+  },
+  "package": {
+    "file": ".runtime/arena67/buildDD/Windows/Aquila.exe",
+    "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+  },
+  "runs": [
+    {
+      "folder": ".runtime/fighter-arena/20261222T060703.245491Z",
+      "build": "DC",
+      "manifest": {
+        "file": ".runtime/arena67/srcDC.json",
+        "sha256": "1461b815daa244b3506c00a3be1b579b4671a3871ea341eb982a6d8c634977a3"
+      },
+      "frames": 2163,
+      "test": "Windows.Extraction",
+      "passed": true,
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T060703.245491Z/game.log",
+        "sha256": "3cec2060bcfb01f3d3fe0f08866af3d73775414d733149f2dc84bc161f640a0b"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T060703.245491Z/result.json",
+        "sha256": "d1a8e7d59a4782cdaa1fac87002e522bb46bffa0a370ed43d3eb5e4a32d5d412"
+      },
+      "trial": {
+        "cases": [
+          {
+            "danger": 2,
+            "machines": 2,
+            "first": 4,
+            "second": 0,
+            "stayed": 0,
+            "waves": 3,
+            "lost": 1372,
+            "guards": 0
+          },
+          {
+            "danger": 2,
+            "machines": 3,
+            "first": 6,
+            "second": 0,
+            "stayed": 0,
+            "waves": 3,
+            "lost": 1367,
+            "guards": 0
+          },
+          {
+            "danger": 3,
+            "machines": 2,
+            "first": 4,
+            "second": 0,
+            "stayed": 0,
+            "waves": 3,
+            "lost": 1431,
+            "guards": 0
+          },
+          {
+            "danger": 3,
+            "machines": 3,
+            "first": 6,
+            "second": 0,
+            "stayed": 0,
+            "waves": 3,
+            "lost": 1430,
+            "guards": 0
+          },
+          {
+            "danger": 1,
+            "machines": 2,
+            "first": 4,
+            "second": 0,
+            "stayed": 0,
+            "waves": 3,
+            "lost": 1766,
+            "guards": 2
+          },
+          {
+            "danger": 1,
+            "machines": 3,
+            "first": 6,
+            "second": 0,
+            "stayed": 0,
+            "waves": 3,
+            "lost": 1766,
+            "guards": 2
+          },
+          {
+            "danger": 4,
+            "machines": 2,
+            "first": 0,
+            "second": 0,
+            "stayed": 0,
+            "waves": 2,
+            "lost": 1130,
+            "guards": 0
+          },
+          {
+            "danger": 4,
+            "machines": 3,
+            "first": 0,
+            "second": 0,
+            "stayed": 0,
+            "waves": 2,
+            "lost": 1132,
+            "guards": 0
+          },
+          {
+            "danger": 5,
+            "machines": 2,
+            "first": 0,
+            "second": 0,
+            "stayed": 0,
+            "waves": 2,
+            "lost": 1106,
+            "guards": 0
+          },
+          {
+            "danger": 5,
+            "machines": 3,
+            "first": 0,
+            "second": 0,
+            "stayed": 0,
+            "waves": 2,
+            "lost": 1106,
+            "guards": 0
+          }
+        ],
+        "danger": 2,
+        "wood": "Cedar",
+        "decision": 1110,
+        "loss": 1367,
+        "stops": {
+          "twins": 0,
+          "twinGate": 127,
+          "twoTrees": 232,
+          "twoCranes": 376,
+          "fourLogs": 497,
+          "heavy": 557,
+          "stronghold": 694,
+          "threeGates": 789,
+          "lanes": 890,
+          "threeTrees": 963,
+          "defend": 1107,
+          "haul": 1245,
+          "threeCranes": 1378,
+          "choice": 1500,
+          "leave": 1529,
+          "stay": 1718,
+          "reinforce": 1851,
+          "breach": 1913,
+          "lost": 2073
+        },
+        "firstWave": 2,
+        "lastWave": 3,
+        "guards": 0,
+        "hull": 252
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T061711.098633Z",
+      "build": "DD",
+      "manifest": {
+        "file": ".runtime/arena67/srcDD.json",
+        "sha256": "c263536ff6b29c8dde664f288253764721d3be9d5238c5f7c2b158b1776a21fb"
+      },
+      "frames": 2648,
+      "test": "Windows.Extraction",
+      "passed": true,
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T061711.098633Z/game.log",
+        "sha256": "641de51225d65c7c706c52219eccf481ce8e840fc47857f133e8bc9e68b321f4"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T061711.098633Z/result.json",
+        "sha256": "aee5bbe2f24eaa86500d90f7780e4587bb8829ea58b7d23dd0e292e413060359"
+      },
+      "trial": {
+        "cases": [
+          {
+            "danger": 2,
+            "machines": 2,
+            "first": 4,
+            "second": 8,
+            "stayed": 0,
+            "waves": 4,
+            "lost": 2184,
+            "guards": 4
+          },
+          {
+            "danger": 2,
+            "machines": 3,
+            "first": 6,
+            "second": 12,
+            "stayed": 0,
+            "waves": 4,
+            "lost": 2183,
+            "guards": 4
+          },
+          {
+            "danger": 3,
+            "machines": 2,
+            "first": 4,
+            "second": 0,
+            "stayed": 0,
+            "waves": 4,
+            "lost": 2068,
+            "guards": 5
+          },
+          {
+            "danger": 3,
+            "machines": 3,
+            "first": 6,
+            "second": 0,
+            "stayed": 0,
+            "waves": 4,
+            "lost": 2066,
+            "guards": 5
+          },
+          {
+            "danger": 1,
+            "machines": 2,
+            "first": 4,
+            "second": 8,
+            "stayed": 0,
+            "waves": 4,
+            "lost": 2411,
+            "guards": 4
+          },
+          {
+            "danger": 1,
+            "machines": 3,
+            "first": 6,
+            "second": 12,
+            "stayed": 0,
+            "waves": 4,
+            "lost": 2412,
+            "guards": 4
+          },
+          {
+            "danger": 4,
+            "machines": 2,
+            "first": 4,
+            "second": 0,
+            "stayed": 0,
+            "waves": 4,
+            "lost": 1899,
+            "guards": 5
+          },
+          {
+            "danger": 4,
+            "machines": 3,
+            "first": 6,
+            "second": 0,
+            "stayed": 0,
+            "waves": 4,
+            "lost": 1897,
+            "guards": 5
+          },
+          {
+            "danger": 5,
+            "machines": 2,
+            "first": 4,
+            "second": 0,
+            "stayed": 0,
+            "waves": 3,
+            "lost": 1754,
+            "guards": 4
+          },
+          {
+            "danger": 5,
+            "machines": 3,
+            "first": 6,
+            "second": 0,
+            "stayed": 0,
+            "waves": 3,
+            "lost": 1754,
+            "guards": 4
+          }
+        ],
+        "danger": 2,
+        "wood": "Cedar",
+        "decision": 1150,
+        "loss": 2183,
+        "stops": {
+          "twins": 0,
+          "twinGate": 127,
+          "twoTrees": 232,
+          "twoCranes": 376,
+          "fourLogs": 497,
+          "heavy": 557,
+          "stronghold": 694,
+          "threeGates": 789,
+          "lanes": 890,
+          "threeTrees": 963,
+          "defend": 1107,
+          "haul": 1245,
+          "threeCranes": 1378,
+          "choice": 1500,
+          "leave": 1569,
+          "stay": 1758,
+          "nextCut": 1891,
+          "reinforce": 2031,
+          "again": 2136,
+          "secondExit": 2237,
+          "lastStand": 2426,
+          "breach": 2492,
+          "lost": 2558
+        },
+        "firstWave": 2,
+        "lastWave": 4,
+        "guards": 4,
+        "hull": 300
+      }
+    }
+  ],
+  "clip": {
+    "file": ".runtime/fighter-arena/20261222T061711.098633Z/Aquila-Crew.mp4",
+    "sha256": "0b5360c786f0b23a073c84b9d00481d40af5dccb5331a08b4554e59d0021a92b",
+    "stream": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "88.266667",
+      "nb_read_frames": "2648",
+      "bytes": 170763126,
+      "stops": {
+        "twins": 0,
+        "twinGate": 127,
+        "twoTrees": 232,
+        "twoCranes": 376,
+        "fourLogs": 497,
+        "heavy": 557,
+        "stronghold": 694,
+        "threeGates": 789,
+        "lanes": 890,
+        "threeTrees": 963,
+        "defend": 1107,
+        "haul": 1245,
+        "threeCranes": 1378,
+        "choice": 1500,
+        "leave": 1569,
+        "stay": 1758,
+        "nextCut": 1891,
+        "reinforce": 2031,
+        "again": 2136,
+        "secondExit": 2237,
+        "lastStand": 2426,
+        "breach": 2492,
+        "lost": 2558
+      },
+      "chapters": [
+        {
+          "start_time": "0.000000",
+          "end_time": "12.533000",
+          "tags": {
+            "title": "Pine landing"
+          }
+        },
+        {
+          "start_time": "12.533000",
+          "end_time": "18.567000",
+          "tags": {
+            "title": "Loading side by side"
+          }
+        },
+        {
+          "start_time": "18.567000",
+          "end_time": "32.100000",
+          "tags": {
+            "title": "Cedar / Heavy transport"
+          }
+        },
+        {
+          "start_time": "32.100000",
+          "end_time": "50.000000",
+          "tags": {
+            "title": "Three trees at once"
+          }
+        },
+        {
+          "start_time": "50.000000",
+          "end_time": "52.300000",
+          "tags": {
+            "title": "Leave or stay?"
+          }
+        },
+        {
+          "start_time": "52.300000",
+          "end_time": "58.600000",
+          "tags": {
+            "title": "Lift with six logs"
+          }
+        },
+        {
+          "start_time": "58.600000",
+          "end_time": "74.567000",
+          "tags": {
+            "title": "Same landing / Stay"
+          }
+        },
+        {
+          "start_time": "74.567000",
+          "end_time": "80.867000",
+          "tags": {
+            "title": "Lift with twelve logs"
+          }
+        },
+        {
+          "start_time": "80.867000",
+          "end_time": "83.067000",
+          "tags": {
+            "title": "Stay for a third load"
+          }
+        },
+        {
+          "start_time": "83.067000",
+          "end_time": "85.267000",
+          "tags": {
+            "title": "Dropship under fire"
+          }
+        },
+        {
+          "start_time": "85.267000",
+          "end_time": "88.267000",
+          "tags": {
+            "title": "Ship and cargo lost"
+          }
+        }
+      ]
+    },
+    "metadata": {
+      "file": ".runtime/fighter-arena/20261222T061711.098633Z/crew.json",
+      "sha256": "a8dc66aa58c5a57c14ea926b9cbfd659ceb53a635cb4fb747f7fe9dd2addb840"
+    },
+    "poster": {
+      "file": ".runtime/fighter-arena/20261222T061711.098633Z/frames/Crew1044.png",
+      "sha256": "eae17228ca4102b2b7e2dd532d0da2f193c3dbe3699458bbefa957093cdde05d"
+    }
+  },
+  "orders": [
+    "Siege and Flight with cutter",
+    "Auto pair with corvette",
+    "Auto pair with research battleship",
+    "Assault and Auto with research battleship",
+    "Assault and Auto with research battleship"
+  ],
+  "settings": {
+    "windows": [
+      [
+        1080,
+        1199
+      ],
+      [
+        1980,
+        2099
+      ]
+    ],
+    "recallAt": [
+      1150,
+      2050
+    ],
+    "ticksPerSecond": 30,
+    "startingHull": 300,
+    "secondDecision": {
+      "tick": 2050,
+      "wave": 3,
+      "guards": 0,
+      "hull": 216,
+      "logs": 12
+    }
+  },
+  "lastLiftSample": {
+    "tick": 2239,
+    "hp": 48,
+    "maxHP": 300
+  },
+  "notes": "First run gave no safe second load. Delayed reinforcements and eased the first patrol. Second run forks the cedar landing after one and two loads. Counts are recovered logs. Zero means the ship was lost or could not make that pickup. Guard counts in cases are at first recall. The film skips time between shots.",
+  "postflight": "Extra process check after first take flagged an editor for FC3AutoSetupTest. Verified unrelated executable and project before the next build. Rechecked guarded final launch.",
+  "protection": "Both journals and both original simulator wins unchanged. No injected input. No live campaign writes.",
+  "limits": "Separate ground trial. No orbital opposition, mines, upgrade purchases or campaign losses. One guard setup per danger level. No manual play, endurance or fresh full campaign pass for this prototype. Silent.",
+  "testScripts": {
+    "suite": "scripts.tests.test_landing_film",
+    "passed": 14,
+    "runs": 2,
+    "elapsedMs": 4058
+  }
+}

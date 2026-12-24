@@ -1,0 +1,279 @@
+{
+  "round": 166,
+  "utc": "2026-12-24T10:24:51.321124+00:00",
+  "engine": "Epic Games Launcher 5.9.0 CL 61469031",
+  "build": "EU",
+  "files": [
+    "native/Aquila/Source/Aquila/AquilaAtlas.cpp",
+    "native/Aquila/Source/Aquila/AquilaAtlas.h",
+    "native/Aquila/Source/Aquila/AquilaAtlasBerths.cpp",
+    "native/Aquila/Source/Aquila/AquilaAtlasCampaign.cpp",
+    "native/Aquila/Source/Aquila/AquilaAtlasControls.cpp",
+    "native/Aquila/Source/Aquila/AquilaAtlasDocks.cpp",
+    "native/Aquila/Source/Aquila/AquilaAtlasModules.cpp",
+    "native/Aquila/Source/Aquila/AquilaCargo.cpp",
+    "native/Aquila/Source/Aquila/AquilaCargoTests.cpp",
+    "native/Aquila/Source/Aquila/AquilaExtractionTour.inl",
+    "native/Aquila/Source/Aquila/AquilaForester.cpp",
+    "native/Aquila/Source/Aquila/AquilaOrbitWaves.cpp",
+    "native/Aquila/Source/Aquila/AquilaShipyard.cpp",
+    "native/Aquila/Source/Aquila/AquilaShipyard.h",
+    "native/Aquila/Source/Aquila/AquilaShipyardStorage.cpp",
+    "native/Aquila/Source/Aquila/AquilaPracticeDials.cpp",
+    "native/Aquila/Source/Aquila/AquilaPracticeHUD.cpp",
+    "native/Aquila/Source/Aquila/AquilaPracticeWalk.inl",
+    "native/Aquila/Source/Aquila/AquilaKestrel.cpp",
+    "native/Aquila/Source/Aquila/AquilaKestrel.h",
+    "native/Aquila/Source/Aquila/AquilaKestrelArt.inl"
+  ],
+  "package": {
+    "C:\\AquilaLocal\\Unreal166\\buildEU\\Windows\\Aquila.exe": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0",
+    "C:\\AquilaLocal\\Unreal166\\buildEU\\Windows\\Aquila\\Binaries\\Win64\\Aquila.exe": "20f8a3ebe4cc2b729e74454d9c999776155330786c37101fdb0a76dcb3d4a6e4",
+    "D:\\OtherProjects\\AquilaCodeDark\\.runtime\\arena67\\packageEU.log": "5f1173605598bf1001c0a3d54d3999c010628e02dc68921de9fb99605ea525d4",
+    "D:\\OtherProjects\\AquilaCodeDark\\.runtime\\arena67\\srcEU.json": "c9a9cef62e3aa4e338e45fae2cac3ffbcc2904d2e16243e6e5ae3f9771800867"
+  },
+  "attempts": {
+    "ES": "Include-order error and an invalid renamed color in the practice view. No game launched.",
+    "ET": {
+      "run": ".runtime/fighter-arena/20261224T093548.179838Z",
+      "result": "Full trip passed. 6824 frames plus 360 camera frames. Kedom saved and resumed at 7.2 s. Opened five pine logs. Lake hid second caption line."
+    },
+    "EU": "Shortened the lake, cleared lever lettering, spaced the world controls and gave the camera more room. Rebuilt and repackaged. Repeated full trip."
+  },
+  "frames": {
+    "full": 6824,
+    "flight": 360,
+    "firstRoot": "C:/AquilaLocal/Unreal166/captures/20261224T093548.179838Z",
+    "observed": {
+      "5330": "Separate planet labels and base key",
+      "5582": "Armored Kestrel and ramp guard shooting",
+      "5766": "Expanded rack, logger escort firing",
+      "5995": "Two inbound raiders. Both caption lines clear.",
+      "6210": "Loading the final cut",
+      "6351": "Five safe. Refit and base choices.",
+      "6812": "Crate open, +5 pine"
+    }
+  },
+  "capture": "C:/AquilaLocal/Unreal166/captures/20261224T100022.279231Z",
+  "recording": ".runtime/fighter-arena/20261224T100022.279231Z",
+  "observations": [
+    "Chart flight | 180 frames",
+    "Chart flight | 360 frames",
+    "Extraction launch | Xanen | Alneth 000108 | planet Iovos 2 | Xanen silk | 7 supplies out",
+    "Extraction home | 8 crates 6 ore | 25 supplies | 5 green",
+    "Kestrel resumed | 7.200 seconds | Kedom | rack | escort",
+    "Kestrel safe | 5 sealed logs | 1083 frames",
+    "Timber opened | 6824 frames | 9 crates | 5 Pine | stock 20 | sealed 8",
+    "Extraction filmed | 6824 frames | 9 crates | 6 ore | grade 1 | stock 20 | sealed 8"
+  ],
+  "safeguards": {
+    "revision": 151681,
+    "parent": 151680,
+    "desktopFiles": 3,
+    "profiles": "Isolated user, duel, campaign, cargo and shipyard folders. Both journals and both original simulator wins matched before and after. No injected input."
+  },
+  "films": {
+    "trip": {
+      "file": "C:/AquilaLocal/Unreal166/captures/20261224T100022.279231Z/Aquila-Extraction.mp4",
+      "sha256": "ebc29022dd9707333c675a1a4ca2f610f418d7b7bf86b83b27c85e5b69564502",
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "avg_frame_rate": "30/1",
+        "duration": "227.466667",
+        "nb_frames": "6824",
+        "bytes": 237129852,
+        "stops": {
+          "menu": 0,
+          "universe": 44,
+          "filters": 84,
+          "galaxy": 277,
+          "planet": 414,
+          "base": 549,
+          "loadout": 669,
+          "fitting": 873,
+          "combat": 1011,
+          "salvage": 1455,
+          "fast": 1539,
+          "repairs": 1563,
+          "haul": 1750,
+          "extract": 1757,
+          "return": 1918,
+          "flyport": 1919,
+          "pier": 2016,
+          "relay": 2196,
+          "modules": 2407,
+          "recycler": 2547,
+          "ready": 2614,
+          "collect": 2669,
+          "yard": 2905,
+          "cutter": 2953,
+          "escort": 3208,
+          "frigate": 3463,
+          "flagship": 3718,
+          "flyby": 3808,
+          "machine": 3990,
+          "weld": 4325,
+          "keel": 4685,
+          "corvette": 4955,
+          "gantry": 5170,
+          "kestrel": 5308,
+          "timberrun": 5845,
+          "dockend": 6529,
+          "treasure": 6565,
+          "reveal": 6662
+        }
+      },
+      "marks": [
+        [
+          "menu",
+          "PvE Extraction"
+        ],
+        [
+          "planet",
+          "Choose a planet"
+        ],
+        [
+          "combat",
+          "Wave one"
+        ],
+        [
+          "extract",
+          "Jump home"
+        ],
+        [
+          "yard",
+          "Meet Pax"
+        ],
+        [
+          "gantry",
+          "Inspect the ship"
+        ],
+        [
+          "kestrel",
+          "Fit Kestrel and post the guard"
+        ],
+        [
+          "timberrun",
+          "Watch the timber run"
+        ],
+        [
+          "treasure",
+          "Treasure Room"
+        ],
+        [
+          "reveal",
+          "Open the crate"
+        ]
+      ],
+      "poster": {
+        "file": "C:/AquilaLocal/Unreal166/captures/20261224T100022.279231Z/Kestrel-trip.png",
+        "sha256": "75606a53ae36684fa4d6a99057ce99539939f1a76c65b79c0cfad34d457f6b66",
+        "frame": 5766
+      }
+    },
+    "deck": {
+      "file": "C:/AquilaLocal/Unreal166/captures/20261224T100022.279231Z/Aquila-Kestrel.mp4",
+      "sha256": "da87e3c6ba6f26ecb70878486c526342d1b8adde6e27111c73da9cc9e5c47a6a",
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "avg_frame_rate": "30/1",
+        "duration": "44.533333",
+        "nb_frames": "1336",
+        "bytes": 42157751,
+        "stops": {
+          "kestrel": 0,
+          "armor": 124,
+          "ramp": 214,
+          "rack": 333,
+          "escort": 397,
+          "timberrun": 537,
+          "treasure": 1077,
+          "reveal": 1174
+        }
+      },
+      "marks": [
+        [
+          "kestrel",
+          "World"
+        ],
+        [
+          "armor",
+          "Armor"
+        ],
+        [
+          "ramp",
+          "Cover Kestrel"
+        ],
+        [
+          "rack",
+          "Cargo rack"
+        ],
+        [
+          "escort",
+          "Cover logger"
+        ],
+        [
+          "timberrun",
+          "Launch"
+        ],
+        [
+          "treasure",
+          "Treasure Room"
+        ],
+        [
+          "reveal",
+          "Open"
+        ]
+      ],
+      "poster": {
+        "file": "C:/AquilaLocal/Unreal166/captures/20261224T100022.279231Z/Kestrel-deck.png",
+        "sha256": "2f8a4ef93b2f90f2aff4ad81457387280d78100a4140ca80bbe2f1e0f22b467c",
+        "frame": 5582
+      }
+    }
+  },
+  "windowsShortcuts": [
+    {
+      "name": "Extraction",
+      "path": "C:\\Users\\jacob\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Aquila – Extraction.lnk",
+      "previous": "F5A8363A7C2FF076E8E39AEB0496A411310A0AB911E5725A68B103E76F460B4C",
+      "backup": "D:\\OtherProjects\\AquilaCodeDark\\.runtime\\arena67\\round166-history-original.lnk",
+      "arguments": "-3.14 -B -X utf8 \"D:\\OtherProjects\\AquilaCodeDark\\scripts\\ship-art-review\\fighter_arena.py\" --game \"C:\\AquilaLocal\\Unreal166\\buildEU\\Windows\\Aquila.exe\" --mode Menu --history",
+      "hash": "AADF2A4C2D6BC404C842FC8E332EEA9DB8899008933DC8AC002D536CD7ADEC53"
+    },
+    {
+      "name": "Forest Practice",
+      "path": "C:\\Users\\jacob\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Aquila – Forest Practice.lnk",
+      "previous": "57498A906BF4F643EA217084B67B4340CB8AF42B80BD46D139E55F63EE886AA7",
+      "backup": "D:\\OtherProjects\\AquilaCodeDark\\.runtime\\arena67\\round166-practice-original.lnk",
+      "arguments": "-3.14 -B -X utf8 \"D:\\OtherProjects\\AquilaCodeDark\\scripts\\ship-art-review\\fighter_arena.py\" --game \"C:\\AquilaLocal\\Unreal166\\buildEU\\Windows\\Aquila.exe\" --mode Menu --practice",
+      "hash": "E16984E9C3A0E38B8CCA1A6563FD618406F8C0C52842A41837BD7A93BFE83E9A"
+    }
+  ],
+  "timing": {
+    "startUTC": "2026-12-24T09:13:36Z",
+    "combinedScriptMilliseconds": 0,
+    "notes": "No separate automated test scripts. Required recording uses the guarded extraction tour. Builds, capture, encoding and recording inventory remain separate."
+  },
+  "limits": "Short timber contracts from a founded base. Equipment supplied per mission. Other expeditions retain live orders. Recorded through in-game orders at 30 fps with shorter expedition waits. Only Kedom 4 with the cargo rack and logger escort flown. No manual control, reduced-motion, Android, long-run or speaker checks.",
+  "localStorage": {
+    "captureRoot": "C:/AquilaLocal/Unreal166/captures",
+    "inventory": "C:/AquilaLocal/Unreal166/captures/.runtime/recordings/inventory.json",
+    "paths": 14372,
+    "missingOrReplaced": 0,
+    "unclassified": 0,
+    "retention": "Keep both takes, the two movies, their posters and the report copies until Jake has watched them.",
+    "scratch": "C:/AquilaLocal/Unreal166/project",
+    "scratchInventory": ".runtime/arena67/project166-cleanup.json",
+    "scratchBytes": 8520443948,
+    "scratchDisposition": "Automatic approval review blocked removing the staging folder by policy. Verified copies remain. Keep both sibling packages and the recordings. Recheck ownership and dependencies before any future cleanup."
+  },
+  "evidence": [
+    "native/Aquila/README.md#kestrel-timber-contracts",
+    "Docs/Plans/PVE_EXTRACTION.md#kestrel-in-unreal"
+  ]
+}

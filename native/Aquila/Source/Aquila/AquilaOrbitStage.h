@@ -55,6 +55,7 @@ private:
     friend class FAquilaCoreWalk;
     friend struct FAquilaConsole;
     friend class AAquilaAtlas;
+    friend struct FAquilaShipwrightArt;
     void DrawCity(int32 City,float Seconds);
     void DrawPier(float Seconds,bool Freight);
     void DrawHorizon(const FVector& Eye,const FAquilaAtlasWorld& World);

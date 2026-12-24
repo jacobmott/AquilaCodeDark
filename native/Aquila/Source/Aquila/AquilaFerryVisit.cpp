@@ -42,7 +42,7 @@ void AAquilaAtlas::FerryCamera()
     else if (T<7.6)
     {
         if (Still) FrameBoat({13.,-84.,15.},{69.,-109.,3.});
-        else FrameBoat(Boat+FVector(-17.,17.,5.5),Boat+FVector(0.,1.,2.8));
+        else FrameBoat(Boat+FVector(-17.,17.,5.5),Boat+AquilaFerry::CameraLead(T)+FVector(0.,1.,2.8));
     }
     else if (T<11.5)
     {

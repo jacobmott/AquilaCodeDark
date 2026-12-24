@@ -332,7 +332,9 @@ void AAquilaFlightPawn::CarrierConsole(FAquilaConsole& C)
     { StopMovieNight(); WatchCarrier(INDEX_NONE); return; }
     FString Result=G->ReplayFinished() ? TEXT("Watch again") : G->bPaused ? TEXT("Resume") : TEXT("Pause");
     Result+=FString::Printf(TEXT("\n%.1f s"),Duel.BattleTime);
-    if (Duel.Hull<=0. || Duel.EnemyHull<=0.)
+    if (Duel.CoreFailing(false) || Duel.CoreFailing(true))
+        Result+=TEXT("\nCore failure in progress");
+    else if (Duel.Hull<=0. || Duel.EnemyHull<=0.)
         Result+=Duel.Hull>0. ? TEXT("\nDelta Tree wins") : Duel.EnemyHull>0. ? TEXT("\nGlacier Tongue wins") : TEXT("\nBoth ships lost");
     else if (Duel.bArmorBlocked && Duel.bEnemyArmorBlocked) Result+=TEXT("\nArmor stalemate");
     if (!G->HistoryStatus.IsEmpty()) Result+=TEXT("\n")+G->HistoryStatus;
@@ -370,14 +372,28 @@ void AAquilaFlightPawn::CarrierConsole(FAquilaConsole& C)
             const auto& Store=F.Stores[Side];
             Course+=FString::Printf(TEXT("\n%.0f m/s\n%s"),F.Drives[Side].Velocity.Size(),
                 F.Drives[Side].bPowered ? *F.Helms[Side].Description() : TEXT("Engines cut"));
-            if (Store.CoreFailing()) Belt+=TEXT("\nCore failing");
+            if (Store.CoreFailing())
+            {
+                const double Remaining=FMath::Max(0.,Store.BreakupAt-Duel.BattleTime);
+                const FString Warning=FString::Printf(TEXT("Core failure · %.1f s"),FMath::CeilToInt(Remaining*10.)*.1);
+                Course=Name+TEXT("\n")+Warning;
+                Belt+=TEXT("\n")+Warning;
+            }
+            else if (Stats->HelmReports[Side].HullHit.Recent(Duel.BattleTime,3.))
+                Belt+=FString::Printf(TEXT("\n%s hull hit"),*SideTitle(Stats->HelmReports[Side].HullHit.Side));
             if (Fit.ReinforcedSide!=EAquilaHullSide::None)
                 Belt+=FString::Printf(TEXT("\n%s belt %s"),*SideTitle(Fit.ReinforcedSide),Guard.BeltCondition());
             if (Fit.bReservePlates) Belt+=FString::Printf(TEXT("\n%d spare plates"),Guard.SpareCount-Guard.PlatesUsed);
             if (Duel.BattleTime-Guard.LastPlateAt<5.)
                 Belt+=FString::Printf(TEXT("\n%s plate deployed"),AquilaArmorSections::Name(Guard.LastPlateSide));
-            if (Fit.bShieldRecharger && Hull>0.) Field+=Duel.BattleTime-Guard.LastPulse<1.5 ?
-                TEXT("\nShield pulse") : Shield<100. ? TEXT("\nRecharging") : TEXT("\nRecharger ready");
+            if (Fit.bShield && Fit.bShieldRecharger && Hull>0.)
+            {
+                if (Duel.BattleTime-Guard.LastPulse<1.5) Field+=TEXT("\nShield pulse");
+                else if (Shield>=100.) Field+=TEXT("\nRecharger ready");
+                // The rate changes under fire. Show stored charge, never an assumed time to full.
+                else Field+=FString::Printf(TEXT("\nNext pulse · %d%% charged"),
+                    FMath::Clamp(FMath::FloorToInt32(100.*Guard.Charging/Guard.PulseSize),0,99));
+            }
             if (Fit.bEchoDecoys) Field+=FString::Printf(TEXT("\n%d decoys"),Store.DecoyCapacity-Store.DecoysUsed);
             if (Duel.BattleTime-Store.LastDecoyHit<3.) Field+=TEXT("\nDecoy drew a seeker");
             if (Fit.bEscort) Course+=TEXT("\n")+Store.Status(Fit.EmbarkedFighters());
@@ -385,7 +401,7 @@ void AAquilaFlightPawn::CarrierConsole(FAquilaConsole& C)
         if (C.Key(Base,X,3,D::Hull0+Side+2,Course,Watch==Side) && Cameras && Hull>0.)
         { StopMovieNight(); WatchCarrier(Side); return; }
         C.Key(Base+1,X,2,D::Shield,Field,false,Shield*.01);
-        C.Key(Base+2,X,1,K::Plates,Belt,false,Hull*.01);
+        C.Key(Base+2,X,1,Duel.CoreFailing(Side!=0) ? K::Stop : K::Plates,Belt,false,Hull*.01);
         if (Stats && !Compact)
         {
             const auto& Shots=Stats->Shots[Side];
@@ -407,7 +423,18 @@ void AAquilaFlightPawn::CarrierConsole(FAquilaConsole& C)
         {
             Gun+=FString::Printf(TEXT("\nMount %02d\n%s"),CarrierMount+1,WeaponName(F->Weapon));
             if (!CarrierGunOnline()) Gun+=TEXT("\nDisabled");
-            else if (Duel.Guns[Watch].Deployment<1.) Gun+=TEXT("\nRetracted");
+            else if (AquilaHulls::Layout(Watch==1).bRetractable && Duel.Guns[Watch].Deployment<1.)
+                Gun+=TEXT("\nRetracted");
+            else
+            {
+                const int32 Item=Rack->At(CarrierMount);
+                const double Left=Duel.Guns[Watch].Clock[Item];
+                const auto* Sight=Stats ? &Stats->HelmReports[Watch].Guns[CarrierMount] : nullptr;
+                if (Sight && Sight->At>=0. && !Sight->bClear && Duel.BattleTime-Sight->At<.15)
+                    Gun+=TEXT("\nLine of fire blocked");
+                else if (Left>0.) Gun+=FString::Printf(TEXT("\nReload %.1f s"),FMath::CeilToInt(Left*10.)*.1);
+                else Gun+=TEXT("\nReload complete");
+            }
         }
         if (Rack && Rack->Installed() && C.Key(3033,5,-1,K::Gun,Gun,Mounted))
         { StopMovieNight(); CycleCarrierMount(1); return; }
@@ -480,7 +507,20 @@ void AAquilaFlightPawn::CarrierConsole(FAquilaConsole& C)
         }
         const bool Glacier=CameraTarget==EAquilaCameraTarget::GlacierFighter;
         const bool Delta=CameraTarget==EAquilaCameraTarget::DeltaFighter;
-        if (C.Key(3052,Watch==INDEX_NONE ? 5 : 4,-2,D::Fighter,Glacier ? TEXT("Leave fighter view") : Delta ? TEXT("Watch Glacier fighter") : TEXT("Watch Delta fighter"),Glacier || Delta))
+        FString Escort=Glacier ? TEXT("Leave fighter view") : Delta ? TEXT("Watch Glacier fighter") : TEXT("Watch Delta fighter");
+        if ((Delta || Glacier) && WatchedFighter>=0 && WatchedFighter<FAquilaCarrierStores::MaxFighters)
+        {
+            const auto& F=Stats->Flight->Stores[int32(Glacier)].Fighters[WatchedFighter];
+            Escort+=FString::Printf(TEXT("\n%s · Fighter %d"),Glacier ? TEXT("Glacier") : TEXT("Delta"),WatchedFighter+1);
+            if (F.Flying())
+            {
+                Escort+=FString::Printf(TEXT("\n%.0f shield · %.0f hull\n%d rounds · %d missiles"),
+                    F.Shield,F.Hull,F.ShotsLeft,F.SeekersLeft);
+                if (F.CoverTarget!=INDEX_NONE) Escort+=FString::Printf(TEXT("\nEngaging fighter %d"),F.CoverTarget+1);
+            }
+            else if (F.Leg==EAquilaEscortLeg::Destroyed) Escort+=TEXT("\nFighter lost");
+        }
+        if (C.Key(3052,Watch==INDEX_NONE ? 5 : 4,-2,D::Fighter,Escort,Glacier || Delta))
         {
             if (Glacier) FrameCarrierFlight(EAquilaCameraTarget::Free);
             else WatchEscort(Delta);

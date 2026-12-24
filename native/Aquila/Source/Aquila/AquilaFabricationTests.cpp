@@ -122,8 +122,9 @@ bool FAquilaFabricationTest::RunTest(const FString&)
         Hold.Boxes[1]==BeforeGreen+4 && Hold.CanMake(C::MagazineJob))) return false;
     const int32 MixedGrades[C::Tiers]={4,1,1};
     const int32 Salvage[C::Tiers]={4};
-    if (!TestTrue(TEXT("Two loads require matching shore crates and a surviving ship"),
-        !C::FitsHarvest(Salvage,2,0) && !C::FitsHarvest(MixedGrades,4,0) && !C::FitsHarvest(Loads,3,0) &&
+    if (!TestTrue(TEXT("Up to three iron loads require matching shore crates and a surviving ship"),
+        !C::FitsHarvest(Salvage,2,0) && !C::FitsHarvest(MixedGrades,4,0) &&
+        C::FitsHarvest(Loads,3,0) && C::FitsHarvest(Loads,6,0) && !C::FitsHarvest(Loads,5,0) &&
         Hold.StartWork(C::MagazineJob) && Hold.AdvanceWork(12.) && Hold.ToggleEscort())) return false;
     const FGuid DoublePilot=Hold.NextEscort();
     if (!TestTrue(TEXT("Crew receipt cannot replace iron already spent after the second haul"),
@@ -135,13 +136,17 @@ bool FAquilaFabricationTest::RunTest(const FString&)
     if (!TestTrue(TEXT("A workshop save before the first forest trip has no timber"),
         !Hold.Timber && Hold.AdvanceWork(12.) && Hold.ToggleEscort() && Hold.Load(Folder))) return false;
     const FGuid Logger=Hold.NextEscort();
+    const int32 TimberCrates[C::Tiers]={0,0,0,0,0,3};
+    const int32 BeforeYellow=Hold.Boxes[5];
     if (!TestTrue(TEXT("A timber receipt requires a safe ship, matching crates and no drill"),
-        Hold.Board(Logger) && !Hold.ReturnCrew(Logger,true,true,Loads,0,2) &&
-        !Hold.ReturnCrew(Logger,false,false,MixedGrades,0,2) && !Hold.ReturnCrew(Logger,false,false,Loads,1,1) &&
+        Hold.Board(Logger) && !Hold.ReturnCrew(Logger,true,true,TimberCrates,0,6,4) &&
+        !Hold.ReturnCrew(Logger,false,false,TimberCrates,0,6,1) &&
+        !Hold.ReturnCrew(Logger,false,false,MixedGrades,0,4) && !Hold.ReturnCrew(Logger,false,false,Loads,1,1) &&
         Hold.Load(Folder) && Hold.LoadState()==C::Deployed && !Hold.Timber && Hold.Boxes[1]==BeforeGreen+6 &&
-        Hold.ReturnCrew(Logger,false,false,Loads,0,2) && Hold.Load(Folder) && Hold.LoadState()==C::Empty &&
-        Hold.StartWork(C::MagazineJob) && Hold.Load(Folder) && Hold.ReturnCrew(Logger,false,false,Loads,0,2) &&
-        Hold.Order()==C::MagazineJob && !Hold.Units(0) && Hold.Timber==2 && Hold.Boxes[1]==BeforeGreen+8)) return false;
+        Hold.ReturnCrew(Logger,false,false,TimberCrates,0,6,4) && Hold.Load(Folder) && Hold.LoadState()==C::Empty &&
+        Hold.StartWork(C::MagazineJob) && Hold.Load(Folder) && Hold.ReturnCrew(Logger,false,false,TimberCrates,0,6,4) &&
+        Hold.Order()==C::MagazineJob && !Hold.Units(0) && Hold.Timber==6 && Hold.WoodUnits(4)==6 &&
+        !Hold.WoodUnits(0) && Hold.Boxes[5]==BeforeYellow+3 && Hold.Boxes[1]==BeforeGreen+6)) return false;
     UE_LOG(LogTemp,Display,TEXT("Timber crew | pending magazine | return and retry verified"));
     return true;
 }

@@ -1,5 +1,17 @@
 # Development and recovery
 
+## Test script time
+
+Jake, December 21, 2026. Time automated test scripts for each change. Include repeat runs. Compare their combined wall time with elapsed time spent on that change. Count overlapping intervals once. If the share reaches **5% or more**, tell Jake immediately. Give both times and the percentage, then discuss before running more tests. For a ten-minute change, thirty seconds reaches the threshold.
+
+Keep game builds, requested footage, encoding and recording inventory separate from this measure. The threshold concerns running automated test scripts. It does not waive launch safeguards or change the requested playthrough after a gameplay polish pass.
+
+### Choosing checks without extra launches
+
+[December 22 scope and timing audit](../Docs/Testing/native-test-audit.md). For visual shipyard changes, review the existing shipyard chapters in the required fresh trip. Skip the separate six-image preview. Keep it for a specific fresh-port defect. If the trip already answers the question, end there. The price, save and delivery checks are for changes to those systems.
+
+Choose the smallest relevant set. Group compatible checks in one isolated launch. Avoid repeating single checks already included in a group. The broad headless command, legacy browser tests, editor assets and report prototypes have separate scopes. Leave them out of routine gameplay work. Track elapsed time from the start of the change, including script startup, failures, waiting for exit and retries. The 5% stop still applies.
+
 ## Native Unreal foundation
 
 The [December 12 engine audit](../Docs/Handoffs/HANDOFF_2026-12-12_unreal.md) traced Aquila's first native build and round 383 through Epic Launcher 5.8.4. DuskForge's source upgrade had no effect on Aquila.

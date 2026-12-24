@@ -1,4 +1,5 @@
 #include "AquilaAtlas.h"
+#include "AquilaTune.h"
 #include "AquilaGameMode.h"
 #include "AquilaInspection.h"
 #include "AquilaRobotPress.h"
@@ -72,7 +73,7 @@ void AAquilaAtlas::CoreLight(FVector Center,double Radius,FQuat Face)
         const FVector B=Point(I+1,S);
         Block(Mint,FMath::Lerp(A,B,FMath::Frac(T*.62+I*.25)),FVector(.025),Turn);
     }
-    const double Pulse=.304+.017*FMath::Sin(T*2.1);
+    const double Pulse=.304+.017*AquilaTune::Scale(AquilaTune::PortPulse)*FMath::Sin(T*2.1);
     for (int32 I=0;I<3;++I)
         Block(I==0 ? White : Ice,{},FVector(Pulse*(I==0 ? .97 : 1.)),Turn*FRotator(0.,I*45.,I*30.).Quaternion());
 }
@@ -162,7 +163,7 @@ void AAquilaAtlas::DrawCore()
         const FVector Center=Base+FVector(0.,0.,61.);
         FString Hint=Freight ? TEXT("Cargo robot") : TEXT("Scout");
         if (Mode->bCargoFault) Hint+=TEXT("\nStorage unavailable. Reopen the core.");
-        else if (Rebuilding) Hint+=TEXT("\nBuilding replacement. Stock paid.");
+        else if (Rebuilding) Hint+=FString::Printf(TEXT("\nReplacement paid / %.1f s left"),Hold.WorkRemaining());
         else if (Hold.NeedsReplacement(I))
         {
             Hint+=TEXT(" lost.\nReplacement / 5 seconds.")+Hold.Recipe(I);
@@ -171,11 +172,12 @@ void AAquilaAtlas::DrawCore()
         }
         else if (Hold.CrewBusy()) Hint+=Hold.LoadState()==FAquilaCargo::Deployed ?
             TEXT("\nOn expedition. Return through the gate.") : TEXT("\nAssigned to fighter. Check the mill.");
-        else if (Busy) Hint+=TEXT("\nAssembling from your starter kit.");
+        else if (Busy) Hint+=FString::Printf(TEXT("\nStarter kit / %.1f s left"),FMath::Max(0.,(1.-Progress)*BuildSeconds));
         else if (!Built) Hint+=Freight ? TEXT("\nBuild from the loaded kit.\nBrings a sealed crate from Vale.") :
             TEXT("\nBuild from the loaded kit.\nSee through its camera and drive.");
-        else if (Away) Hint+=TEXT("\nCollecting one crate on Vale.");
-        else if (Locked) Hint+=TEXT("\nWaiting for the cargo robot.");
+        else if (Away) Hint+=FString::Printf(TEXT("\nVale / 1 sealed crate\nDocking in %.1f s"),Hold.Remaining);
+        else if (Locked) Hint+=OnJob ? FString::Printf(TEXT("\nCargo returns in %.1f s"),Hold.Remaining) :
+            FString(TEXT("\nWaiting for the cargo robot."));
         else Hint+=Freight ? TEXT("\nSend to Vale. One crate in 9 seconds.\nOpen it in the Treasure Room.") :
             TEXT("\nLink to its eye. M takes control.\nWASD drives. P changes camera.");
         Nodes.Add({Key,Center,80.,97.,Hint});
@@ -187,7 +189,11 @@ void AAquilaAtlas::DrawCore()
         for (int32 J=0; J<12; ++J)
         {
             const double Y=(J<6 ? -1. : 1.)*(23.+(J%6)*9.);
-            Metal((J%6+1)<=Phase*6.+.01 ? Edge : Alloy,Panel+Face.GetRightVector()*Y,{3.,5.,12.},Face);
+            const int32 Step=J%6;
+            const double Fill=FMath::Clamp(Phase*6.-Step,0.,1.);
+            const bool Active=(Busy || Away) && Fill>0. && Fill<1.;
+            Metal(Fill>=1. ? Edge : Active ? White : Alloy,Panel+Face.GetRightVector()*Y,
+                {3.,5.,(Active ? 6.+Fill*6. : 12.)*AquilaTune::Scale(AquilaTune::PortPress)},Face);
         }
         // The amber crate follows the shuttle timer. Only the hold can award it.
         AquilaRobotPress::Draw([&](int32 Paint,FVector P,FVector Size,FQuat Turn)

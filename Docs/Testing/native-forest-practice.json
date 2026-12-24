@@ -1,0 +1,532 @@
+{
+  "round": 138,
+  "timing": {
+    "startUTC": "2026-12-22T19:18:44.219Z",
+    "combinedScriptMilliseconds": 43832,
+    "elapsedMilliseconds": 2421752,
+    "sharePercent": 1.81,
+    "notes": "Cumulative through source, chapter, ledger, archive and startup checks, including reruns. Includes 37,954 ms guarded packaged suite and the two isolated practice assertions before filming. Game builds, walkthrough recording, encoding and inventory counted separately."
+  },
+  "localVerification": {
+    "practiceShortcut": "Aquila – Forest Practice",
+    "campaignShortcutUnchanged": true,
+    "registeredTemporary": 5441,
+    "inventoryMissing": 0,
+    "inventoryUnclassified": 0,
+    "playbackCopies": 4,
+    "matchedChapterLinks": 27,
+    "playback": "Two SHA-256 matches for films and two for posters. Byte ranges served. Paseo snapshot confirmed round 138.",
+    "ledger": "Both local movie hashes matched the project with file state ok.",
+    "startup": "One pre-existing missing download linked from the ship guide."
+  },
+  "utc": "2026-12-22T19:56:38.580427+00:00",
+  "engine": "Epic Games Launcher Unreal 5.9.0 CL 61469031",
+  "buildTag": "DQ",
+  "campaignShortcut": "DO",
+  "source": {
+    "manifest": {
+      "file": ".runtime/arena67/srcDQ.json",
+      "sha256": "a0a59828622f7f00079d2e0808e88b67dcb94e45a20c68000308281f1ec61020"
+    },
+    "changes": [
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlas.h",
+        "sha256": "adc2d036ba5358cc9e98ae7257899e9523da3392bebbba4965557e566ff1501a"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaFlightPawn.cpp",
+        "sha256": "fa5c5add8dfdd168b5e31f7334a8c1c041ff18f79fadc480684123f5afa4db62"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaFlightPawn.h",
+        "sha256": "12ac5afe843ff791909f12627185677c091aa4f3d62e0bd4f20420b35ecf356e"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaForester.cpp",
+        "sha256": "03e9ae5ab5258e44736faaafb1e20803da97c55f046b9a650f4e45eb13b40ea5"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaGameMode.cpp",
+        "sha256": "1320a59d9294939917b2f8f5c9e81b32f2b6ef644a33c3a16741b3fc71e893cd"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLanding.cpp",
+        "sha256": "7368cacfc268a37a27b1d4ddaf1a50cae52842d34b0fa764c4651f741ef7c621"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLanding.h",
+        "sha256": "cb50e1c05e92bd8c8248f08f308fb164b1e289baaed7b7e69b29ed2bb23fac2c"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLandingViews.cpp",
+        "sha256": "3cee0d2b4e9aa289afeacec441b79305fafcf414b41872e79065fde4fdec5bcb"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaStronghold.h",
+        "sha256": "88c54d70aef11e86a97d0d5fe049af18733a22881e02873b1b1a9e900991588f"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaWalkerBattle.cpp",
+        "sha256": "3b44c23c72bf6219b7a55365f6f14fec9449379d872832be4df97450ac8776e7"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaPracticeDials.cpp",
+        "sha256": "35ea2a404cc32397573ea3711722b2f85ffcdc60face9734f6879faf0ce6bb5e"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaPracticeDials.h",
+        "sha256": "9667698f68a2849bb760307ca966aef9511e192d6bf488c9c84cfc5902531571"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaPracticeHUD.cpp",
+        "sha256": "3de995ccde0a504928bd8846cc9dbe36d0758eb53d0a64ef7c534eebc75f9944"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaPracticeHUD.h",
+        "sha256": "9434132c29834760daae159ebf7ef9cb98852842e143b0e86d4ae65a17210f95"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaPracticeWalk.inl",
+        "sha256": "d2fad8aac32282b446bb8ad8c9ffb9cfdb81eb405a3e9263b766703c7bb8c107"
+      }
+    ],
+    "scripts": [
+      {
+        "file": "scripts/ship-art-review/fighter_arena.py",
+        "sha256": "0cb0d423e3ddc8e82fe6c8b360d8958fdc6586743a4b962602de7738ce1553b7"
+      },
+      {
+        "file": "scripts/ship-art-review/extraction_film.py",
+        "sha256": "6a05f94a8cb986c4f3bf44237d8f43259c6913b1d1e82452fbad13648a8aef02"
+      }
+    ]
+  },
+  "package": {
+    "file": ".runtime/arena67/buildDQ/Windows/Aquila.exe",
+    "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+  },
+  "binary": {
+    "file": ".runtime/arena67/buildDQ/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "6e5f573484b15fe4bde897a0dffb03db4abcaa1186952eb70cb88104176890d0"
+  },
+  "build": {
+    "file": ".runtime/arena67/packageDQ.log",
+    "sha256": "3219f9f41882ec0dc76d87a079e8d64da5e84a79faead4ec6c71df9da2a19994"
+  },
+  "runs": [
+    {
+      "action": "initial framing",
+      "folder": ".runtime/fighter-arena/20261222T193337.387619Z",
+      "build": "DP",
+      "manifest": {
+        "file": ".runtime/arena67/srcDP.json",
+        "sha256": "96c30ef06fe8cafd6bdeb6e5eae5dfb030a2281ef7cf9a57989a30d8a1ffc436"
+      },
+      "frames": 673,
+      "checks": {
+        "ForestPractice": "Success"
+      },
+      "proof": [
+        "Practice result | Run 2    /    12 logs    0 guards    hull 300 + 267    73.83 s | wave 4 | redirected 0 | ticks 2215 | adjustments 0",
+        "Practice result | Run 3    /    12 logs    0 guards    hull 300 + 278    72.83 s | wave 3 | redirected 0 | ticks 2185 | adjustments 0",
+        "Forest dials verified | 2215 vs 2185 | 12 logs | early Gold held | bypass and personal slot restored",
+        "Practice shot | 0 | 93 | Forest practice   /   Two ships and six guards",
+        "Practice cut | 183 | wave 1 | redirects 0 | logs 0",
+        "Practice shot | 91 | 937 | Advance warning   /   Watch the gate",
+        "Practice cut | 1089 | wave 2 | redirects 0 | logs 0",
+        "Practice shot | 244 | 1025 | Gold   /   Call before the rack fills",
+        "Practice cut | 1140 | wave 2 | redirects 0 | logs 0",
+        "Practice shot | 360 | 1280 | Guard priority   /   Watch the flanking drones",
+        "Practice cut | 1412 | wave 3 | redirects 3 | logs 4",
+        "Practice shot | 493 | 2156 | Original   /   Gold clears on wave four",
+        "Practice result | Run 5    /    12 logs    0 guards    hull 300 + 267    73.83 s | wave 4 | redirected 0 | ticks 2215 | adjustments 0",
+        "Practice cut | 2215 | wave 4 | redirects 0 | logs 12",
+        "Practice shot | 583 | 2126 | Early call   /   Gold clears on wave three",
+        "Practice result | Run 6    /    12 logs    0 guards    hull 300 + 278    72.83 s | wave 3 | redirected 0 | ticks 2185 | adjustments 0",
+        "Practice cut | 2185 | wave 3 | redirects 0 | logs 12",
+        "Forest practice filmed | 673 frames | 6 setups"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T193337.387619Z/game.log",
+        "sha256": "28a88d17d1db806c21ee51eaf2b8a07b3ecf8ab8fbe8d0d713f71391b5bbab38"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T193337.387619Z/result.json",
+        "sha256": "cf24c6b4a00dc94f14cf12155794a7abde0e077f97278549130b5877fe8b90bb"
+      },
+      "before": {
+        "file": ".runtime/fighter-arena/20261222T193337.387619Z/before.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      },
+      "after": {
+        "file": ".runtime/fighter-arena/20261222T193337.387619Z/after.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      }
+    },
+    {
+      "action": "practice",
+      "folder": ".runtime/fighter-arena/20261222T193907.537114Z",
+      "build": "DQ",
+      "manifest": {
+        "file": ".runtime/arena67/srcDQ.json",
+        "sha256": "a0a59828622f7f00079d2e0808e88b67dcb94e45a20c68000308281f1ec61020"
+      },
+      "frames": 769,
+      "checks": {
+        "ForestPractice": "Success"
+      },
+      "proof": [
+        "Practice result | Run 2    /    12 logs    0 guards    hull 300 + 267    73.83 s | wave 4 | redirected 0 | ticks 2215 | adjustments 0",
+        "Practice result | Run 3    /    12 logs    0 guards    hull 300 + 278    72.83 s | wave 3 | redirected 0 | ticks 2185 | adjustments 0",
+        "Forest dials verified | 2215 vs 2185 | 12 logs | early Gold held | bypass and personal slot restored",
+        "Practice shot | 0 | 93 | Forest practice   /   Two ships and six guards",
+        "Practice cut | 183 | wave 1 | redirects 0 | logs 0",
+        "Practice shot | 91 | 937 | Advance warning   /   Watch the gate",
+        "Practice cut | 1089 | wave 2 | redirects 0 | logs 0",
+        "Practice shot | 244 | 1025 | Gold   /   Call before the rack fills",
+        "Practice cut | 1140 | wave 2 | redirects 0 | logs 0",
+        "Practice shot | 360 | 1280 | Guard priority   /   Watch the flanking drones",
+        "Practice cut | 1412 | wave 3 | redirects 3 | logs 4",
+        "Practice shot | 493 | 2110 | Original   /   Gold clears on wave four",
+        "Practice result | Run 5    /    12 logs    0 guards    hull 300 + 267    73.83 s | wave 4 | redirected 0 | ticks 2215 | adjustments 0",
+        "Practice cut | 2215 | wave 4 | redirects 0 | logs 12",
+        "Practice shot | 631 | 2080 | Early call   /   Gold clears on wave three",
+        "Practice result | Run 6    /    12 logs    0 guards    hull 300 + 278    72.83 s | wave 3 | redirected 0 | ticks 2185 | adjustments 0",
+        "Practice cut | 2185 | wave 3 | redirects 0 | logs 12",
+        "Forest practice filmed | 769 frames | 6 setups"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T193907.537114Z/game.log",
+        "sha256": "60fd06ae57fb39c1090240f6cc6bb6d333a18f01544e1b0bdb9cd9eb4b6831a8"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T193907.537114Z/result.json",
+        "sha256": "d889d3abbea7795090098761db6a536ccab519f950126c643fa409a095e16c0b"
+      },
+      "before": {
+        "file": ".runtime/fighter-arena/20261222T193907.537114Z/before.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      },
+      "after": {
+        "file": ".runtime/fighter-arena/20261222T193907.537114Z/after.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      }
+    },
+    {
+      "action": "trip",
+      "folder": ".runtime/fighter-arena/20261222T194124.895132Z",
+      "build": "DQ",
+      "manifest": {
+        "file": ".runtime/arena67/srcDQ.json",
+        "sha256": "a0a59828622f7f00079d2e0808e88b67dcb94e45a20c68000308281f1ec61020"
+      },
+      "frames": 3993,
+      "checks": {
+        "Extraction": "Success"
+      },
+      "proof": [
+        "Chart flight | 180 frames",
+        "Chart flight | 360 frames",
+        "Extraction clear | frames 443 | hull 100.0 shield 89.3 wing 0.0 | cargo 3 field 2",
+        "Extraction home | 8 crates 6 ore | 25 supplies | 5 green",
+        "Extraction award | GRAY | TITANIUM | 6",
+        "Extraction award | GREEN | COPPER | 15",
+        "Extraction filmed | 3633 frames | 8 crates | 6 ore | grade 1 | stock 21 | sealed 7"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T194124.895132Z/game.log",
+        "sha256": "c6983a3cfd492ad951ae649b7a3bf591f2fca1128e06798f25dd170ada25259e"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T194124.895132Z/result.json",
+        "sha256": "c5452f1aecd893bf2246638a305f1779937d9ef24908bd9148bb532d580e47fe"
+      },
+      "before": {
+        "file": ".runtime/fighter-arena/20261222T194124.895132Z/before.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      },
+      "after": {
+        "file": ".runtime/fighter-arena/20261222T194124.895132Z/after.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      }
+    },
+    {
+      "action": "automation",
+      "folder": ".runtime/fighter-arena/20261222T195544.912465Z",
+      "build": "DQ",
+      "manifest": {
+        "file": ".runtime/arena67/srcDQ.json",
+        "sha256": "a0a59828622f7f00079d2e0808e88b67dcb94e45a20c68000308281f1ec61020"
+      },
+      "frames": 0,
+      "checks": {
+        "Cargo": "Success",
+        "Fabrication": "Success",
+        "OrbitWaves": "Success",
+        "Shipyard": "Success"
+      },
+      "proof": [],
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T195544.912465Z/game.log",
+        "sha256": "d04f8a65b61d702d3844e73009527c1a35493fb71b54e551582507b290b3d801"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T195544.912465Z/result.json",
+        "sha256": "3b77e1ff485df143e44309d9e9f1a7afa733d07f9da7b30cfd9d87169f09e0ba"
+      },
+      "before": {
+        "file": ".runtime/fighter-arena/20261222T195544.912465Z/before.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      },
+      "after": {
+        "file": ".runtime/fighter-arena/20261222T195544.912465Z/after.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      }
+    }
+  ],
+  "films": {
+    "practice": {
+      "file": ".runtime/fighter-arena/20261222T193907.537114Z/Aquila-Practice.mp4",
+      "sha256": "d8579ea0f80fc13cb9f63b446960d39c57686129cb278142a663f8fea5a135c0",
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "25.633333",
+        "nb_read_frames": "769",
+        "bytes": 21841981,
+        "stops": {
+          "start": 0,
+          "signal": 91,
+          "buffer": 244,
+          "guard": 360,
+          "original": 493,
+          "early": 631
+        }
+      },
+      "poster": {
+        "file": ".runtime/fighter-arena/20261222T193907.537114Z/frames/Dials0117.png",
+        "sha256": "173defecb1d892fa94f1393ba58f1ea8d213d0328139738a104f05202134fa98"
+      },
+      "marks": [
+        [
+          "start",
+          "Two ships"
+        ],
+        [
+          "signal",
+          "Watch the gate"
+        ],
+        [
+          "buffer",
+          "Early Gold order"
+        ],
+        [
+          "guard",
+          "Drone defense"
+        ],
+        [
+          "original",
+          "Original timing"
+        ],
+        [
+          "early",
+          "Call one second earlier"
+        ]
+      ],
+      "receipt": {
+        "file": "Docs/Testing/practice-review-20261222T193907.537114Z.ledger-record.json",
+        "sha256": "e65346c745eccf8c040e03da5aa0bded2286340f8f376808e349a09a4858eef7"
+      }
+    },
+    "trip": {
+      "file": ".runtime/fighter-arena/20261222T194124.895132Z/Aquila-Extraction.mp4",
+      "sha256": "8b44e978065110086474f5d8965008052d7f4975044d91fe59bf8bebdd02f06e",
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "121.100000",
+        "nb_read_frames": "3633",
+        "bytes": 140515792,
+        "stops": {
+          "menu": 0,
+          "universe": 44,
+          "filters": 84,
+          "galaxy": 277,
+          "planet": 414,
+          "base": 549,
+          "loadout": 669,
+          "fitting": 873,
+          "combat": 1011,
+          "salvage": 1455,
+          "fast": 1539,
+          "repairs": 1563,
+          "haul": 1750,
+          "extract": 1757,
+          "return": 1918,
+          "flyport": 1919,
+          "pier": 2016,
+          "relay": 2196,
+          "modules": 2407,
+          "recycler": 2547,
+          "ready": 2614,
+          "collect": 2669,
+          "corvette": 2933,
+          "gantry": 3061,
+          "dockend": 3338,
+          "treasure": 3374,
+          "reveal": 3471
+        }
+      },
+      "poster": {
+        "file": ".runtime/fighter-arena/20261222T194124.895132Z/frames/Loop1150.png",
+        "sha256": "4e9ac65263995d5494ad8c60130887a07d8a47e0229f6336456e2fc5b1eb0bc4"
+      },
+      "marks": [
+        [
+          "menu",
+          "PvE Extraction"
+        ],
+        [
+          "filters",
+          "Speed and blast radius"
+        ],
+        [
+          "galaxy",
+          "Danger one"
+        ],
+        [
+          "planet",
+          "Choose a planet"
+        ],
+        [
+          "base",
+          "Found a base and fit a cutter"
+        ],
+        [
+          "fitting",
+          "Fit the cutter"
+        ],
+        [
+          "combat",
+          "Wave one"
+        ],
+        [
+          "salvage",
+          "Gather the wrecks"
+        ],
+        [
+          "repairs",
+          "Service the ship"
+        ],
+        [
+          "extract",
+          "Jump home"
+        ],
+        [
+          "flyport",
+          "Free flight"
+        ],
+        [
+          "pier",
+          "Service pier"
+        ],
+        [
+          "relay",
+          "Freight dock"
+        ],
+        [
+          "modules",
+          "Recovered modules"
+        ],
+        [
+          "recycler",
+          "Install the recycler"
+        ],
+        [
+          "ready",
+          "One minute later"
+        ],
+        [
+          "collect",
+          "Collect supplies"
+        ],
+        [
+          "corvette",
+          "Shipyard"
+        ],
+        [
+          "gantry",
+          "Inspect the ship"
+        ],
+        [
+          "treasure",
+          "Treasure Room"
+        ],
+        [
+          "reveal",
+          "Open the crate"
+        ]
+      ],
+      "receipt": {
+        "file": "Docs/Testing/practice-review-20261222T194124.895132Z.ledger-record.json",
+        "sha256": "b96776132f9cec956cde92853786b0a181a6a2194c3339d6a98d091e73b3b90f"
+      }
+    }
+  },
+  "settings": {
+    "dials": 10,
+    "builtIn": 7,
+    "personal": 3,
+    "isolated": {
+      "file": ".runtime/fighter-arena/20261222T193907.537114Z/ForestDials/forest-dials.json",
+      "sha256": "c129da40f38bc46b3eabb9e1a823022c77e3ea9560c6f69e6c280d4a7ae3cbfc"
+    }
+  },
+  "practice": {
+    "danger": 1,
+    "hz": 30,
+    "roles": [
+      "Siege",
+      "Flight"
+    ],
+    "blueOrder": 1170,
+    "blueReturn": 1360,
+    "logs": 12,
+    "guardsLeft": 0,
+    "goldComparisons": [
+      {
+        "setup": "Stock",
+        "goldOrder": 2025,
+        "arrival": 2215,
+        "wave": 4,
+        "hull": 267
+      },
+      {
+        "setup": "Earlier",
+        "goldOrder": 1995,
+        "arrival": 2185,
+        "wave": 3,
+        "hull": 278
+      }
+    ],
+    "heldOrder": "Gold only. First stow tick 1080. Rejected at 1049. Held from 1050.",
+    "droneShot": "3 redirects by tick 1412 at guard priority 300%, fire 145%, wave pace 150%. Multiple factors changed."
+  },
+  "protection": "Both journals and both original simulator wins checked before and after. No input injection. Only isolated saves. Local only.",
+  "framing": "First 673 frames kept as a local draft. Original pads shot lost sight of Gold. Changed the two practice crew cameras to follow liftoff. Two unrelated Duskforge processes detected after captures were identified separately. Rechecked protection before the next launch.",
+  "limits": [
+    "No campaign dials or rewards in practice",
+    "Manual mouse and keyboard play",
+    "Speakers",
+    "Long sessions",
+    "Android",
+    "Other danger levels in practice",
+    "Shorter waits in the full trip"
+  ]
+}

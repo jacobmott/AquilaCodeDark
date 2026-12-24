@@ -41,6 +41,9 @@ public:
 
 private:
     friend class AAquilaFlightPawn;
+    friend class AAquilaPracticeHUD;
+    friend class AAquilaTuneController;
+    friend class FAquilaPracticeWalk;
     friend class FAquilaConsoleWalk;
     friend class FAquilaServiceWalk;
     friend class FAquilaRobotTour;
@@ -49,7 +52,7 @@ private:
     friend struct FAquilaConsole;
     friend class FAquilaAtlasWalk;
     friend class FAquilaRaidWalk;
-    enum class EGroundLens { Lander, Field, Chase, Sensor, Mine, City, Free, Miner, Cutter };
+    enum class EGroundLens { Lander, Field, Chase, Sensor, Mine, City, Free, Miner, Cutter, Cover };
     static constexpr int32 SendGuards=260;
     enum EContactOrder { HailMine=261, ProposeSplit, SignSplit, EndCall, ProposeDesign, ProposeRescue,
         ApproachPod, EvadeMines, ProposeDepot=290, TrackSignal, ProposeRebuild, ProposeVisit };
@@ -121,13 +124,25 @@ private:
     FVector OrbitEye=FVector::ZeroVector;
     FRotator OrbitLook=FRotator::ZeroRotator;
     int32 Watched=0;
+    int32 ForestSide=0;
     double Arm=11.,Pan=0.,ChaseTilt=0.;
     UPROPERTY() TObjectPtr<UProceduralMeshComponent> Coast;
     UPROPERTY() TObjectPtr<UProceduralMeshComponent> MineTerrain;
     UPROPERTY() TObjectPtr<UProceduralMeshComponent> ForestTerrain;
+    FIntVector4 ForestAddress=FIntVector4(-1,-1,-1,-1);
     void BuildForest();
     void DrawForester();
-    bool FollowForester();
+    bool FollowForester(bool Larger=false);
+    bool GuardCover();
+    void DrawGuardCoverOrder();
+    bool FollowFleet();
+    bool RecallDropship(int32 Side=0);
+    // Local input only. The campaign records the order at pickup, never the key press.
+    int32 HeldRecall[2]={};
+    bool ReadRecallInput(APlayerController& PC);
+    void TickWithRecalls(float Seconds);
+    void DrawFleetOrders();
+    void DrawHarvestOrders();
     void ForesterCamera();
     void BuildMineTerrain();
     void DrawIronMine();
@@ -159,6 +174,7 @@ private:
     UPROPERTY() TObjectPtr<AAquilaGameMode> Mode;
     UPROPERTY() TObjectPtr<AAquilaOrbitStage> Stage;
     UPROPERTY() TObjectPtr<UMaterialInterface> Projector;
+    UPROPERTY() TObjectPtr<UMaterialInterface> PickupInk;
     UPROPERTY() TArray<TObjectPtr<UTexture2D>> Maps;
     UPROPERTY() TArray<TObjectPtr<UInstancedStaticMeshComponent>> Swarms;
     UPROPERTY() TArray<TObjectPtr<UProceduralMeshComponent>> Plates;
@@ -172,7 +188,7 @@ private:
     int32 ResultIndex=INDEX_NONE;
     float TurningTime=0.f, Approach=0.f;
     void ChartFlight(float Seconds);
-    void WriteAt(FVector At,FQuat Facing,const FString& Text,double Height,FColor Tint);
+    void WriteAt(FVector At,FQuat Facing,const FString& Text,double Height,FColor Tint,bool bUnlit=false);
     void Beacon(int32 Key,FVector At,double Radius,const FString& Name,const FString& Hint,int32 Symbol,bool On=false);
     void Compass();
     void Armillary(FVector At,double Radius,FLinearColor Hue,double Seed,bool Active);
@@ -205,6 +221,21 @@ private:
     FString Message;
 
     FAquilaShipyard Yard;
+    static constexpr int32 TimberDeck=327;
+    FAquilaKestrelDeck Kestrel;
+    void OpenKestrel();
+    void KestrelOrder(int32 Slot);
+    void KestrelInput(APlayerController& PC);
+    void AdvanceKestrel(double Seconds);
+    void DrawKestrel();
+    void DrawKestrelTable();
+    void DrawKestrelRaider(FVector At,FQuat Turn,double Size);
+    void DrawExposedSide();
+    void DrawKestrelField();
+    void DrawKestrelRoutes();
+    void DrawKestrelBrief();
+    void PoseKestrel();
+    int32 PickKestrel(FVector Ray) const;
     bool bCampaign=false, bPortFault=false;
     int32 FreightTarget=INDEX_NONE, HomePort=INDEX_NONE;
     float SinceCheckpoint=0.f;
@@ -245,7 +276,31 @@ private:
     void RefitOrder(int32 Key);
     void RefitInput(APlayerController& PC);
     void DrawTrial();
+    enum EFoundryKey { Catalog=310, Consult=315, PlaceOrder, Handover, DismissQuote, FlyPast, EndPass };
+    static FVector FoundryEye() { return {570.,-1150.,545.}; }
+    static FVector FoundryAim() { return FoundryEye()+FRotator(-14.,-35.,0.).Vector()*1000.; }
+    static FQuat FoundryView() { return (FoundryAim()-FoundryEye()).ToOrientationQuat(); }
+    int32 DisplayTier=0, QuotedTier=INDEX_NONE;
+    double SpeakingUntil=0., DeskLean=0.;
+    double HullPass=-1., LaunchClock=0.;
+    FQuat SampleHeading=FQuat::Identity;
+    void FloatType(FVector At,FQuat Facing,const FString& Text,double Height,FColor Tint);
+    void InspectHull(float Seconds);
+    static FQuat YardHeading() { return FRotator(0.,-35.,0.).Quaternion(); }
+    static constexpr double GalleryStep=.96;
+    static FVector ShopFloor() { return FoundryEye()+YardHeading().RotateVector(FVector(GalleryStep,0.,-3.12)); }
+    void DrawCatalog(const FAquilaBase& Base,int32 SecondsLeft);
+    void DrawWorkshop(const FAquilaBase& Base);
+    void DrawContract(const FAquilaBase& Base,double Progress,int32 Remaining);
+    void DrawShowroom(const FAquilaBase& Base,int32 SecondsLeft,double Completion);
+    // Review clocks use film time in isolated automation only.
+#if WITH_DEV_AUTOMATION_TESTS
+    double ReviewClock=0.;
+#endif
+    double FoundryClock() const;
+    bool FoundryOrder(int32 Key);
     void DrawConstruction(const FAquilaBase& Base);
+    void DrawMooring(bool Machine,double Progress);
     void DrawServices(const FAquilaBase* Base);
     void DrawDockLights(FVector At,double R,int32 Material,double Phase);
     void DrawTank(const FAquilaBase& Base,int64 Now);

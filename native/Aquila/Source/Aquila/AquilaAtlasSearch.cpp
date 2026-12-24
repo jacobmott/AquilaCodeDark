@@ -1,4 +1,5 @@
 #include "AquilaAtlas.h"
+#include "AquilaWood.h"
 #include "AquilaGameMode.h"
 #include "AquilaOrbitStage.h"
 
@@ -107,7 +108,8 @@ void AAquilaAtlas::DrawSurvey()
             (bCampaign && Body.HasColony() ? TEXT("\n")+Yard.MineBrief(Body) : FString());
         const FString Yield=FString::Printf(TEXT("%d ore per trip / %s"),Body.OrePerTrip,*Body.Resource);
         const auto* W=bCampaign ? Yard.WreckAt(Body) : nullptr;
-        const FString Tip=Title+TEXT("\n")+Yield+TEXT("\nSelect to inspect")+
+        const FString Tip=Title+TEXT("\n")+Yield+
+            (bCampaign && Body.HasColony() ? TEXT("\n")+AquilaWood::Survey(Body) : FString())+TEXT("\nSelect to inspect")+
             (W ? TEXT("\n")+W->Label() : FString());
         const auto& Globe=Marks[I];
         // Each sphere has a survey fitting embedded at a fixed latitude.
@@ -173,6 +175,14 @@ void AAquilaAtlas::Details()
     Beacon(INDEX_NONE,Origin+FVector(1160,584,-153),53.,Yield,bCampaign ? TEXT("First delivery after 30 seconds") :
         TEXT("Return shuttle exposed to fire"),D::Crate,Chosen);
     if (Chosen)
-        Beacon(Explore,Origin+FVector(1300,705,-339),84.,Body.Name,
-            bCampaign ? TEXT("Plan expedition at the local base") : TEXT("Explore orbit with carrier, escort and shuttle"),D::Gate,true);
+    {
+        FString Route=bCampaign ? TEXT("Plan expedition at the local base") : TEXT("Explore orbit with carrier, escort and shuttle");
+        if (bCampaign)
+        {
+            if (const auto* Base=Yard.Bases.Find(Region)) Route=Base->FleetBrief();
+            else Route=TEXT("Found a base / Start with a cutter");
+            if (Body.HasColony()) Route+=TEXT("\n")+AquilaWood::Survey(Body);
+        }
+        Beacon(Explore,Origin+FVector(1300,705,-339),84.,Body.Name,Route,D::Gate,true);
+    }
 }

@@ -21,7 +21,10 @@ FString FAquilaCargo::Recipe(int32 Part) const
     for (int32 I=0;I<3;++I)
     {
         const int32 Cost=Recipes[Part].Need[I];
-        if (Cost) Result+=FString::Printf(TEXT("\n%s  %d needed / %d held"),Resource(I),Cost,Units(I));
+        if (!Cost) continue;
+        const int32 Left=Units(I)-Cost;
+        Result+=Left>=0 ? FString::Printf(TEXT("\n%s  %d used / %d left"),Resource(I),Cost,Left) :
+            FString::Printf(TEXT("\n%s  %d held / need %d more"),Resource(I),Units(I),-Left);
     }
     return Result;
 }
@@ -60,6 +63,11 @@ bool FAquilaCargo::StartWork(int32 Part)
     }
     Next.Work=Part;
     return Commit(Next);
+}
+
+double FAquilaCargo::WorkRemaining() const
+{
+    return Work==INDEX_NONE ? 0. : FMath::Max(0.,Recipes[Work].Seconds-Elapsed);
 }
 
 double FAquilaCargo::Progress() const
@@ -114,7 +122,8 @@ bool FAquilaCargo::Board(FGuid Ticket)
     return Commit(Next);
 }
 
-bool FAquilaCargo::ReturnCrew(FGuid Ticket,bool ScoutLost,bool ShipLost,const int32 (&Delivered)[Tiers],int32 Iron,int32 Wood)
+bool FAquilaCargo::ReturnCrew(FGuid Ticket,bool ScoutLost,bool ShipLost,const int32 (&Delivered)[Tiers],
+    int32 Iron,int32 Wood,int32 WoodKind,int32 ForestDanger)
 {
     if (!Ticket.IsValid()) return false;
     if (Recovered.Contains(Ticket)) return true;
@@ -125,5 +134,5 @@ bool FAquilaCargo::ReturnCrew(FGuid Ticket,bool ScoutLost,bool ShipLost,const in
     Next.Lost=ShipLost ? 3 : ScoutLost ? 1 : 0;
     Next.Robots&=~Next.Lost;
     Next.Recovered.Add(Ticket);
-    return Next.AddManifest(Delivered,Iron,Wood,true,ShipLost) && Commit(Next);
+    return Next.AddManifest(Delivered,Ticket,Iron,Wood,WoodKind,ForestDanger,true,ShipLost) && Commit(Next);
 }

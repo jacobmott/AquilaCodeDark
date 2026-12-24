@@ -16,6 +16,7 @@ struct FAquilaFighterImpact
 struct FAquilaFighter
 {
     static constexpr double FullShield=12., FullHull=20.;
+    static constexpr double RechargeDelay=8.;
     static constexpr int32 Magazine=120, SeekerCapacity=4;
     EAquilaEscortLeg Leg=EAquilaEscortLeg::Berthed;
     double LegStarted=0., NextLaunch=12., LandingAt=-1., NextShot=0., NextEcho=0.;

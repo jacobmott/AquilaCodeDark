@@ -1,0 +1,244 @@
+{
+  "round": 142,
+  "through": 141,
+  "completedUTC": "2026-12-23T00:18:32.568233+00:00",
+  "scope": "Jake confirmed watching all current Aquila Unreal walkthroughs. Only verified review files and three regenerable compiler headers. Other projects, original assets, game builds and separate disk review preserved.",
+  "reviewPlan": "e67c5aa4d48451422723982738e8ef5366ef663345a7cdfa6e20754f48985144",
+  "inventories": {
+    "d": {
+      "before": {
+        "paths": 184740,
+        "distinctContents": 110305,
+        "distinctFiles": 184630,
+        "bytesCountingHardLinksOnce": 303557845070,
+        "unclassified": 0,
+        "temporary": 184705,
+        "keep": 35
+      },
+      "after": {
+        "paths": 48890,
+        "distinctContents": 37418,
+        "distinctFiles": 48780,
+        "bytesCountingHardLinksOnce": 58867678789,
+        "unclassified": 0,
+        "temporary": 48855,
+        "keep": 35
+      },
+      "retired": {
+        "paths": 259245,
+        "bytes": 463709680436
+      },
+      "inventoryBefore": "77881059c9b2dc7bec06d639b2d76b6e67c16c665fa9d87e5f2dec99c05c8923",
+      "inventoryAfter": "43e53c0b3a39e6bb2dab4924103b024b5fcc75b03ef171ab6f458026fc701c9c",
+      "removed": {
+        "count": 135850,
+        "bytes": 244690166281,
+        "freeBefore": 40558714880,
+        "freeAfter": 286727081984,
+        "receipts": 136,
+        "receiptHash": "60e7e2458dffd00f5f9f6725a1f3a76c8261071ff8c4027755519ef3dddcff1a"
+      },
+      "types": {
+        "frame": {
+          "count": 135702,
+          "bytes": 232367794192
+        },
+        "intermediate": {
+          "count": 14,
+          "bytes": 225979919
+        },
+        "movie": {
+          "count": 66,
+          "bytes": 5937479280
+        },
+        "playback": {
+          "count": 68,
+          "bytes": 6158912890
+        }
+      },
+      "missingOrReplaced": 0
+    },
+    "c140": {
+      "before": {
+        "paths": 11867,
+        "distinctContents": 9017,
+        "distinctFiles": 11867,
+        "bytesCountingHardLinksOnce": 20913502076,
+        "unclassified": 0,
+        "temporary": 11867,
+        "keep": 0
+      },
+      "after": {
+        "paths": 13,
+        "distinctContents": 10,
+        "distinctFiles": 13,
+        "bytesCountingHardLinksOnce": 21671232,
+        "unclassified": 0,
+        "temporary": 13,
+        "keep": 0
+      },
+      "retired": {
+        "paths": 11854,
+        "bytes": 20891830844
+      },
+      "inventoryBefore": "7597c57b8ea66f49445d0834d94db9e94ac53ea5f5698f4e21ce5af2f4ac29ad",
+      "inventoryAfter": "ebd05e2c4f3280acba36e37ff8bcb3dede62909ad4702146527779e9227e2e9d",
+      "removed": {
+        "count": 11854,
+        "bytes": 20891830844,
+        "freeBefore": 694634450944,
+        "freeAfter": 715546976256,
+        "receipts": 12,
+        "receiptHash": "1a3d710d64113107ea935ed8230404628e4b8f03f31325bd8b31bf68a7ecddff"
+      },
+      "types": {
+        "frame": {
+          "count": 11854,
+          "bytes": 20891830844
+        }
+      },
+      "missingOrReplaced": 0
+    },
+    "c141": {
+      "before": {
+        "paths": 6455,
+        "distinctContents": 6455,
+        "distinctFiles": 6455,
+        "bytesCountingHardLinksOnce": 11672905466,
+        "unclassified": 0,
+        "temporary": 6455,
+        "keep": 0
+      },
+      "after": {
+        "paths": 6,
+        "distinctContents": 6,
+        "distinctFiles": 6,
+        "bytesCountingHardLinksOnce": 10412350,
+        "unclassified": 0,
+        "temporary": 6,
+        "keep": 0
+      },
+      "retired": {
+        "paths": 6449,
+        "bytes": 11662493116
+      },
+      "inventoryBefore": "81ebb46b85d6194efcb70da509f7ec22c02f095a8d5a6f92175b9d47e103a133",
+      "inventoryAfter": "7592c75f1156615ee7cf3d7ff0d818370e0710319ed0d0f4d30e0be3747b6ff4",
+      "removed": {
+        "count": 6449,
+        "bytes": 11662493116,
+        "freeBefore": 715546976256,
+        "freeAfter": 727220772864,
+        "receipts": 7,
+        "receiptHash": "06b38cc28210e69c4f8d7bd9ac27997efd34619328aad737bb2a4abb909c0e3f"
+      },
+      "types": {
+        "frame": {
+          "count": 6447,
+          "bytes": 11441059506
+        },
+        "movie": {
+          "count": 2,
+          "bytes": 221433610
+        }
+      },
+      "missingOrReplaced": 0
+    }
+  },
+  "compilation": {
+    "files": 3,
+    "bytes": 5026021232,
+    "localReceipt": "8ddeb59ed0cad6941b732f34ba297f574affe3a1e081226dbfb21c87803df431"
+  },
+  "mediaBytes": 277244490241,
+  "totalBytes": 282270511473,
+  "sequences": 80,
+  "runs": 57,
+  "preservedFrames": {
+    "d": 278,
+    "c140": 13,
+    "c141": 6
+  },
+  "preservedHistoryFiles": 251,
+  "historyDigest": "5c1e616c8bcd67be5b5bc0a18a628985e077aab2ce004d9fabde90def461fab2",
+  "preview": {
+    "builder": "519608f17ce21c44116c211cff7a4e5506b5f91c955c5a6b83fc8d10fca209b2",
+    "removed": [
+      "r106-choir.mp4",
+      "r106-extraction.mp4",
+      "r106-mera.mp4",
+      "r106-station.mp4",
+      "r107-extraction.mp4",
+      "r107-rescue.mp4",
+      "r107-station.mp4",
+      "r108-extraction.mp4",
+      "r108-station.mp4",
+      "r108-warning.mp4",
+      "r109-depot.mp4",
+      "r109-extraction.mp4",
+      "r109-station.mp4",
+      "r110-extraction.mp4",
+      "r110-rebuild.mp4",
+      "r110-station.mp4",
+      "r111-extraction.mp4",
+      "r111-station.mp4",
+      "r111-waterfront.mp4",
+      "r112-extraction.mp4",
+      "r112-ferry.mp4",
+      "r112-station.mp4",
+      "r113-extraction.mp4",
+      "r113-islands.mp4",
+      "r113-station.mp4",
+      "r114-extraction.mp4",
+      "r114-observatory.mp4",
+      "r114-station.mp4",
+      "r119-extraction.mp4",
+      "r119-mine.mp4",
+      "r119-station.mp4",
+      "r120-extraction.mp4",
+      "r120-mine.mp4",
+      "r120-station.mp4",
+      "r121-extraction.mp4",
+      "r121-forest.mp4",
+      "r121-station.mp4",
+      "r125-extraction.mp4",
+      "r125-forest.mp4",
+      "r125-station.mp4",
+      "r127-extraction.mp4",
+      "r127-station.mp4",
+      "r128-forests.mp4",
+      "r131-extraction.mp4",
+      "r131-timber.mp4",
+      "r132-breach.mp4",
+      "r132-extraction.mp4",
+      "r132-mine.mp4",
+      "r134-1cover.mp4",
+      "r134-1early.mp4",
+      "r134-1stay.mp4",
+      "r134-3cover.mp4",
+      "r134-3early.mp4",
+      "r134-3stay.mp4",
+      "r134-comparison.mp4",
+      "r134-trip.mp4",
+      "r136-fleet.mp4",
+      "r136-trip.mp4",
+      "r138-practice.mp4",
+      "r138-trip.mp4",
+      "r139-fleet.mp4",
+      "r139-trip.mp4",
+      "r140-first.mp4",
+      "r140-fleet.mp4",
+      "r140-shop.mp4",
+      "r140-trip.mp4",
+      "r141-fleet.mp4",
+      "r141-trip.mp4"
+    ],
+    "stills": 68,
+    "dryRun": "8c57a4539e75222fb442849066721a6bcabe030a83781651d636056165770c62"
+  },
+  "checks": [
+    "Fresh fingerprints in all three inventories. Temporary, single-link files only. Prior labels kept.",
+    "All 68 local report video range requests matched before removal. Rebuild without selected files retained all 68 posters.",
+    "After removal all remaining path hashes, link counts and retention labels matched. Historical events and results unchanged. No launches."
+  ]
+}

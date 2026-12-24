@@ -2,6 +2,7 @@
 
 #include "GameFramework/Character.h"
 #include "GameFramework/HUD.h"
+#include "AquilaCameraClearance.h"
 #include "AquilaBoarding.generated.h"
 
 class AAquilaBoardingBay;
@@ -101,6 +102,11 @@ private:
     void ZoomCamera(double Factor);
     void MainMenu();
     void UseLift();
+    void CheckApproach();
+    bool AtLift(FVector Location) const;
+    enum class EApproach { None, Lift, Shuttle };
+    EApproach PendingApproach=EApproach::None;
+    double ApproachDeadline=0.;
     void StartLiftRide();
     void TargetDrone();
     void FireTurret();
@@ -132,6 +138,7 @@ private:
     FRotator FollowLook=FRotator::ZeroRotator, DeckLook=FRotator::ZeroRotator;
     FRotator WalkLook=FRotator(-12.,0.,0.);
     double WalkRange=420.;
+    FAquilaCameraClearance WalkClearance;
     UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> RobotParts;
     FVector RobotLast=FVector::ZeroVector;
     double RobotPhase=0.,RobotGaze=0.;

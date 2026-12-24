@@ -1,6 +1,8 @@
 #include "AquilaGameMode.h"
 #include "AquilaFlightPawn.h"
 #include "AquilaBoarding.h"
+#include "AquilaPracticeHUD.h"
+#include "AquilaTuneController.h"
 #include "Components/SkyLightComponent.h"
 #include "Engine/TextureCube.h"
 #include "Kismet/GameplayStatics.h"
@@ -31,6 +33,14 @@ void AAquilaGameMode::InitGame(const FString& MapName, const FString& Options, F
     bRobotSurvey=bScoutLink || TravelMode==TEXT("RobotSurvey");
     if (!TravelMode.IsEmpty()) Mode = bRobotSurvey ? FString(TEXT("Boarding")) : TravelMode;
     const bool bDesktop = PLATFORM_WINDOWS && !FParse::Param(Args, TEXT("AquilaTouchUI"));
+#if PLATFORM_WINDOWS && !UE_BUILD_SHIPPING
+    if (bDesktop) PlayerControllerClass=AAquilaTuneController::StaticClass();
+    if (bDesktop && Mode==TEXT("Menu") && bHasDirectory && FParse::Param(Args,TEXT("AquilaForestPractice")))
+    {
+        HUDClass=AAquilaPracticeHUD::StaticClass();
+        return; // No personal archive, campaign or shipyard for this play window.
+    }
+#endif
     if (bDesktop)
     {
         WingDirectory=FPaths::ProjectSavedDir()/TEXT("Simulator/NextDuel");

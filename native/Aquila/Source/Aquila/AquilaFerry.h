@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "AquilaTune.h"
 
 // Metres and seconds. One clock drives the hull, boarding deck, people and sound.
 // The bow meets the same level apron for both towns.
@@ -22,6 +23,13 @@ inline FVector Hull(double T,bool Still)
     const double D=Travel(T);
     const double Bob=Still ? 0. : .105*FMath::Sin(2.32*T)*FMath::SmoothStep(0.,.16,D*(1.-D));
     return {BeamX,BerthY-90.*D,Bob};
+}
+// Predict along the actual eased route. Keep the horizon level as the boat bobs.
+inline FVector CameraLead(double T)
+{
+    const double Seconds=AquilaTune::Get(AquilaTune::MoveFerryLead)/1000.;
+    const double Ahead=90.*(Travel(T)-Travel(T+Seconds));
+    return FVector(0.,Ahead,0.);
 }
 inline double Passage(double T,int32 Person)
 {

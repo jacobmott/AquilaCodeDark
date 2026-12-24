@@ -5,6 +5,7 @@ Read only the matching guide. Links are conditional reads, not automatic imports
 | Task | Read |
 | --- | --- |
 | Continue an existing task | [Current checkpoints](../HANDOFF.md), then its selected handoff and newest report inbox |
+| Design, change or review any game feature | [Shared question](../AGENTS.md#game-features) and [game-wide review](Plans/FEATURE_DIALS.md#game-wide-review), including the [diegetic design check](../knowledge/interface-direction.md#diegetic-design-check) |
 | Run, build or restore the game | [Development and recovery](../knowledge/development.md) |
 | Native Unreal build, play or saves | [Native foundation](../native/Aquila/README.md), [approved milestone](Plans/NATIVE_FOUNDATION.md) |
 | Business, store accounts or address privacy | [Saved publishing reference](../knowledge/publishing-business.md); follow evidence links only as needed |

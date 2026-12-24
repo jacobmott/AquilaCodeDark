@@ -65,23 +65,61 @@ struct FAquilaOrbitBattle
     int32 ShoreCargo=0;
     // The dropship has one tool berth. A rig shares the returning shore crates.
     static constexpr int32 DrillDeadline=300;
+    static constexpr int32 FleetLogsPerCrate=4;
     bool bDrilling=false, bLogging=false;
+    // The shipyard lends its extra machine to this sortie. The solo order
+    // always brings one machine and the two-ship order still uses two per pad.
+    bool bHarvester=false;
+    static int32 CrewForHull(int32 Tier,bool Extra)
+    {
+        const int32 Standard=Tier==3 ? 3 : Tier>=1 ? 2 : 1;
+        return FMath::Min(3,Standard+int32(Extra));
+    }
+    int32 ConvoySize() const { return CrewForHull(Fit.Tier,bHarvester); }
+    // Distinguish original timber runs on the same coordinates during replay.
+    bool bForestSurvey=false;
+    int32 ForestKind() const;
     bool ToolBerthOpen() const;
+    bool CanDeployCover() const;
+    bool DeployCover();
     bool StartDrill();
+    bool StartDefendedMine();
     bool StartLogging();
-    int32 HarvestedTimber() const { return bLogging && !bLost && Landing.bWon ? ShoreCargo : 0; }
+    bool StartConvoy();
+    bool StartFleet();
+    bool RecallConvoy(int32 Side=0);
+    int32 HarvestedTimber() const
+    {
+        if (!bLogging || bLost) return 0;
+        // A fleet can jump with the first ship's cargo while its partner is still on the road.
+        if (Landing.Fleet()) return FleetLogsPerCrate*ShoreCargo;
+        if (!Landing.bWon || Landing.bTransportLost) return 0;
+        return ShoreCargo*(Landing.TimberLoads ? 2*Landing.Harvesters : 1);
+    }
     bool CanOrderSecondRun() const;
     bool OrderSecondRun();
     int32 DrilledIron() const
     {
-        return bDrilling && !bLost && Landing.bWon ? ShoreCargo*(Landing.bSecondRun ? 2 : 1) : 0;
+        if (!bDrilling || bLost || !Landing.bWon || Landing.bTransportLost) return 0;
+        return ShoreCargo*(Landing.DefendedMine() ? Landing.StowedLoads() : Landing.bSecondRun ? 2 : 1);
     }
     // One marked hull per sortie. The shipyard owns its identity and grade.
     enum class ERecovery : uint8 { None, Ready, Ordered, Inbound, Aboard };
     ERecovery Recovery=ERecovery::None;
     int32 RecoveryGrade=INDEX_NONE;
     static FVector BeaconPosition() { return FVector(-340.,-85.,480.); }
-    int32 FreeSlots() const { return Fit.Capacity()-Landed-Payload-int32(Recovery==ERecovery::Ordered); }
+    int32 FreeSlots() const
+    {
+        int32 Reserved=0;
+        if (Landing.Fleet())
+        {
+            for (int32 Side=0;Side<2;++Side)
+                if (Landing.LiftExposed(Side)) Reserved+=Landing.Lift(Side).TimberLoads;
+        }
+        else if (!Landing.bTransportLost && Landing.Tick<Landing.FinishTick())
+            Reserved=Landing.TimberLoads+Landing.MineSlots;
+        return Fit.Capacity()-Landed-Payload-int32(Recovery==ERecovery::Ordered)-Reserved;
+    }
     bool OrderRecovery();
     bool RecoveryValid(int32 Grade) const;
     // The skiff crew boards through the airlock. Cargo slots and the salvage tug stay independent.
@@ -125,6 +163,12 @@ struct FAquilaOrbitBattle
     bool DeployGuards();
     void BeginRaid(const FAquilaAtlasWorld& Site,const FAquilaRaidFit& Loadout);
     void Extract();
+    enum class EService { Unavailable, Combat, Late, NoPack, Full, Ready };
+    static constexpr int32 ServiceTicks=600;
+    EService ServiceState(int32 Index) const;
+    int32 ServiceBudget() const;
+    FString ServiceMargin() const;
+    int32 Magazine() const { return 22+Fit.Tier*4; }
     void Service(int32 Index);
     void SkipBreak();
     static FString Forecast(int32 Danger,int32 Number);
@@ -147,6 +191,7 @@ struct FAquilaOrbitBattle
     int32 Threats() const;
     int32 Unclaimed() const;
     int32 ShuttleLoad() const { return Payload; }
+    float BatteryWait() const { return FMath::Max(0.f,Cooldown); }
 
 private:
     double Time=0., Remainder=0., RaidClock=0.;
@@ -159,7 +204,6 @@ private:
 
     bool Departing() const { return bAway || bLost || bExtracted || EscapeLeft>0.f; }
     bool Locked() const { return Departing() || Incoming(); }
-    int32 Magazine() const { return 22+Fit.Tier*4; }
     int32 WingSize() const { return 1+Fit.Tier/2; }
     void OpenWave();
     void RaidStep();

@@ -1,5 +1,6 @@
 #include "AquilaBoarding.h"
 #include "AquilaBoardingBay.h"
+#include "AquilaTune.h"
 #include "SAquilaMouseLook.h"
 #include "Camera/CameraTypes.h"
 #include "Components/PrimitiveComponent.h"
@@ -166,6 +167,8 @@ void AAquilaBoardingWalker::ZoomCamera(double Factor)
     if (SurveyView==ESurveyView::Walking)
     {
         WalkRange=FMath::Clamp(WalkRange*Factor,150.,1000.);
+        // Explicit zoom takes precedence over any old obstruction recovery.
+        WalkClearance={};
         return;
     }
     if (SurveyView==ESurveyView::Shuttle)
@@ -202,6 +205,7 @@ void AAquilaBoardingWalker::CenterCamera()
     {
     case ESurveyView::Walking:
         WalkLook=FRotator(-12.,GetActorRotation().Yaw,0.);
+        WalkClearance={};
         break;
     case ESurveyView::Shuttle:
         LastOutsideEye.Reset();
@@ -428,6 +432,7 @@ void AAquilaBoardingWalker::FollowPeregrine()
 
 void AAquilaBoardingWalker::DragSpectator(FVector2D Delta,FKey Button)
 {
+    Delta*=AquilaTune::Get(AquilaTune::MoveMouseLook)/100.;
     SpectatorRotation.Yaw=FRotator::NormalizeAxis(SpectatorRotation.Yaw+Delta.X*.375);
     SpectatorRotation.Pitch=TiltDetachedView(SpectatorRotation.Pitch,-Delta.Y*.3);
 }

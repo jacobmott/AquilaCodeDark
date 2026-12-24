@@ -1,0 +1,495 @@
+{
+  "beforePolish": {
+    "buildTag": "EG",
+    "package": {
+      "file": "C:/AquilaLocal/Unreal150/buildEG/Windows/Aquila.exe",
+      "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+    },
+    "binary": {
+      "file": "C:/AquilaLocal/Unreal150/buildEG/Windows/Aquila/Binaries/Win64/Aquila.exe",
+      "sha256": "d1f4e8859e4effef807104fac96ae7d3afa36145b81add67f7eadd7c03e82a8f"
+    },
+    "build": {
+      "file": ".runtime/arena67/packageEG.log",
+      "sha256": "410e8b17a072fe99c686ba6f17ae160254d5c96340901d7e078e404a9ac7fd6e"
+    },
+    "yard": {
+      "file": "C:/AquilaLocal/Unreal150/captures/20261223T055537.460369Z/Aquila-Shipyard.mp4",
+      "sha256": "ec88264e82d34ba8a9dd9be51cd2f2ccf9a7475723a50ce2da510231ff0d77e1"
+    },
+    "trip": {
+      "file": "C:/AquilaLocal/Unreal150/captures/20261223T055537.460369Z/Aquila-Extraction.mp4",
+      "sha256": "34729130ac35917ad907c12a7660d540ae10fd3760b8051e53b559f356bcb2da"
+    },
+    "reason": "Pax covered part of the machine label. Adjusted the sightline and shelf backing."
+  },
+  "round": 150,
+  "localVerification": {
+    "shortcuts": [
+      {
+        "name": "Extraction",
+        "previous": "BABB0256FE6321FD801664175BA0E08E61761DA50901FF460C6071BAFA8B0E65",
+        "backup": "D:\\OtherProjects\\AquilaCodeDark\\.runtime\\arena67\\round150-history-original.lnk",
+        "hash": "1DE5991137DC69F62E74A26F65E91DC3E234518C831CFC3F10C415639ECC1ED3",
+        "arguments": "-3.14 -B -X utf8 \"D:\\OtherProjects\\AquilaCodeDark\\scripts\\ship-art-review\\fighter_arena.py\" --game \"C:\\AquilaLocal\\Unreal150\\buildEH\\Windows\\Aquila.exe\" --mode Menu --history"
+      },
+      {
+        "name": "Forest Practice",
+        "previous": "89F2CBF537686340A6797C5ADDA51157C579E7B5D9C67C655D37ADD3F7C53E65",
+        "backup": "D:\\OtherProjects\\AquilaCodeDark\\.runtime\\arena67\\round150-practice-original.lnk",
+        "hash": "49917B0D19ACB10C3412DA0E7DD2FD47F1478D6154FD66C46B24A3DF4F5CFD5B",
+        "arguments": "-3.14 -B -X utf8 \"D:\\OtherProjects\\AquilaCodeDark\\scripts\\ship-art-review\\fighter_arena.py\" --game \"C:\\AquilaLocal\\Unreal150\\buildEH\\Windows\\Aquila.exe\" --mode Menu --practice"
+      }
+    ],
+    "campaignBuild": "EH",
+    "practiceBuild": "EH",
+    "registeredTemporary": 12216,
+    "repositoryInventoryPaths": 48924,
+    "capturePaths": 12208,
+    "inventoryMissing": 0,
+    "inventoryUnclassified": 0,
+    "playbackCopies": 4,
+    "report": "Round 150 opened in the local Paseo browser and confirmed by snapshot. No separate playback, ledger or startup test during pause.",
+    "receipts": [
+      "Docs/Testing/pax-counter-review-20261223T061945.784742Z-yard.ledger-record.json",
+      "Docs/Testing/pax-counter-review-20261223T061945.784742Z-trip.ledger-record.json"
+    ],
+    "viewedFrames": {
+      "beforePolish": [
+        2926,
+        2946,
+        3966,
+        4290,
+        4360,
+        4483,
+        4515,
+        4644,
+        4740,
+        4951,
+        4970
+      ],
+      "trip": [
+        2946,
+        3966,
+        4237,
+        4256,
+        4290,
+        4329,
+        4400,
+        4484,
+        4519,
+        4644,
+        4689,
+        4770,
+        4947,
+        4970,
+        5655
+      ]
+    },
+    "observations": "The first view partly hid the harvester label. The corrected view separates Pax from the nameplate. Darker backing keeps the prices clear. The lever lowers for payment and rises for collection. The quote, paid, ready and delivered states matched 26, 22 and 14 supplies. Reload confirmed both deliveries and eight sealed crates.",
+    "scratch": "Removed isolated duplicate project and build intermediates only. 4463 entries, 8514995579 bytes. Receipt in .runtime/arena67/project150-cleanup.json. Both recordings and builds retained locally."
+  },
+  "utc": "2026-12-23T06:37:48.070136+00:00",
+  "engine": "Epic Games Launcher Unreal 5.9.0 CL 61469031",
+  "buildTag": "EH",
+  "previousCampaignShortcut": "EE",
+  "previousPracticeShortcut": "EE",
+  "source": {
+    "manifest": {
+      "file": ".runtime/arena67/srcEH.json",
+      "sha256": "3c5df06f17ff28b354fcf5e8c4b0ece71ae12f01cd6e1a1122e87fcb831d5f64"
+    },
+    "changes": [
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlas.h",
+        "sha256": "b67a9464164070d6f00748dbaa1454e48bc859a1e441a4462897559cad70c8d9"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasFoundry.cpp",
+        "sha256": "fa539328d542b0dc99bf17264052f9b7605ab1605f39df63f44b15724b76b8b7"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasShowroom.cpp",
+        "sha256": "a1562cfa874593c2b210cc58e3533a6b99092a6879eec268ffa68843aa2b1eae"
+      }
+    ],
+    "scripts": [
+      {
+        "file": "scripts/ship-art-review/fighter_arena.py",
+        "sha256": "199aca36c4c264c0f2ec8fada2f36202d3e2e628890ce4ffa1e27dac8da2263f"
+      },
+      {
+        "file": "scripts/ship-art-review/extraction_film.py",
+        "sha256": "7eb882f375fe719ad34077a3a285afabc8817992079d70ecb353a7e560d25854"
+      }
+    ]
+  },
+  "package": {
+    "file": "C:/AquilaLocal/Unreal150/buildEH/Windows/Aquila.exe",
+    "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+  },
+  "binary": {
+    "file": "C:/AquilaLocal/Unreal150/buildEH/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "151a0ddb9f042649821163a54fef3eea285a0daa301b0bf5a3037182f99d347f"
+  },
+  "build": {
+    "file": ".runtime/arena67/packageEH.log",
+    "sha256": "d339ec7cfe24a43719902a1cbb7a4882ae96ec23edb31c68cee2600b7cfd8dd9"
+  },
+  "runs": [
+    {
+      "action": "fresh trip with Pax counter and two orders",
+      "folder": ".runtime/fighter-arena/20261223T061945.784742Z",
+      "build": "EH",
+      "manifest": {
+        "file": ".runtime/arena67/srcEH.json",
+        "sha256": "3c5df06f17ff28b354fcf5e8c4b0ece71ae12f01cd6e1a1122e87fcb831d5f64"
+      },
+      "frames": 6102,
+      "capture": "C:/AquilaLocal/Unreal150/captures/20261223T061945.784742Z",
+      "checks": {
+        "Extraction": "Success"
+      },
+      "proof": [
+        "Chart flight | 180 frames",
+        "Chart flight | 360 frames",
+        "Extraction clear | frames 443 | hull 100.0 shield 89.3 wing 0.0 | cargo 3 field 2",
+        "Extraction home | 8 crates 6 ore | 25 supplies | 5 green",
+        "Module collection | 25 to 26 supplies | 68.43 real seconds | 8 sealed",
+        "Open shipyard | length 226 322 552 1280 m | flyby returned to Pax",
+        "Shipbuilder | harvester and corvette | 14 supplies left | 8 sealed",
+        "Extraction award | GRAY | SILICA | 10",
+        "Extraction award | GREEN | COPPER | 14",
+        "Extraction filmed | 5742 frames | 8 crates | 6 ore | grade 1 | stock 24 | sealed 7"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261223T061945.784742Z/game.log",
+        "sha256": "5c2854a819b6ec380b09c5a6543fe6794ed9728d93dd14fa33d0ce3d2c1f69d6"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261223T061945.784742Z/result.json",
+        "sha256": "a9dde31f74dfd3c6b8d571387c2938e8bd8164e088e57af6fe5f4b6555ccd58c"
+      },
+      "before": {
+        "file": ".runtime/fighter-arena/20261223T061945.784742Z/before.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      },
+      "after": {
+        "file": ".runtime/fighter-arena/20261223T061945.784742Z/after.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      }
+    },
+    {
+      "action": "first counter trip before label correction",
+      "folder": ".runtime/fighter-arena/20261223T055537.460369Z",
+      "build": "EG",
+      "manifest": {
+        "file": ".runtime/arena67/srcEG.json",
+        "sha256": "24823d599eeace4020ceed6126bf8c05fc5eb1690ab646eeba093b6fadd1b408"
+      },
+      "frames": 6102,
+      "capture": "C:/AquilaLocal/Unreal150/captures/20261223T055537.460369Z",
+      "checks": {
+        "Extraction": "Success"
+      },
+      "proof": [
+        "Chart flight | 180 frames",
+        "Chart flight | 360 frames",
+        "Extraction clear | frames 443 | hull 100.0 shield 89.3 wing 0.0 | cargo 3 field 2",
+        "Extraction home | 8 crates 6 ore | 25 supplies | 5 green",
+        "Module collection | 25 to 26 supplies | 69.32 real seconds | 8 sealed",
+        "Open shipyard | length 226 322 552 1280 m | flyby returned to Pax",
+        "Shipbuilder | harvester and corvette | 14 supplies left | 8 sealed",
+        "Extraction award | GRAY | TITANIUM | 9",
+        "Extraction award | GREEN | NUTRIENTS | 12",
+        "Extraction filmed | 5742 frames | 8 crates | 6 ore | grade 1 | stock 21 | sealed 7"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261223T055537.460369Z/game.log",
+        "sha256": "2fc4c38b22cbc6e63895c370f76bd40b19e36588eecab48fa3f3f5d8b0c2773f"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261223T055537.460369Z/result.json",
+        "sha256": "05bc933e1075ca42504c7130da9923866f88eb5be33a312e0f646c94b119a686"
+      },
+      "before": {
+        "file": ".runtime/fighter-arena/20261223T055537.460369Z/before.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      },
+      "after": {
+        "file": ".runtime/fighter-arena/20261223T055537.460369Z/after.json",
+        "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+      }
+    }
+  ],
+  "films": {
+    "yard": {
+      "file": "C:/AquilaLocal/Unreal150/captures/20261223T061945.784742Z/Aquila-Shipyard.mp4",
+      "sha256": "e25c4c6dec5ac6850c78471a347eb6c1a5a0884d9565e2e802662d3e9e3a1b96",
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "27.866667",
+        "nb_read_frames": "836",
+        "bytes": 13912810,
+        "stops": {
+          "yard": 0,
+          "saw": 19,
+          "weld": 94,
+          "built": 252,
+          "pickup": 274,
+          "select": 330,
+          "hull": 375,
+          "keel": 454,
+          "ready": 700,
+          "corvette": 724
+        }
+      },
+      "poster": {
+        "file": ".runtime/fighter-arena/20261223T061945.784742Z/Loop4644.png",
+        "sha256": "aa221fca51bc45385ab9b552651f7a26358af4c1b07129fe27a3927d2bacf0c2"
+      },
+      "marks": [
+        [
+          "yard",
+          "Pax and the order desk"
+        ],
+        [
+          "saw",
+          "Harvester quote"
+        ],
+        [
+          "weld",
+          "Pull the lever"
+        ],
+        [
+          "built",
+          "Ready to collect"
+        ],
+        [
+          "pickup",
+          "Harvester in service"
+        ],
+        [
+          "select",
+          "Inspect the corvette"
+        ],
+        [
+          "hull",
+          "Corvette quote"
+        ],
+        [
+          "keel",
+          "Build in orbit"
+        ],
+        [
+          "ready",
+          "Ready at the berth"
+        ],
+        [
+          "corvette",
+          "Take delivery"
+        ]
+      ]
+    },
+    "trip": {
+      "file": "C:/AquilaLocal/Unreal150/captures/20261223T061945.784742Z/Aquila-Extraction.mp4",
+      "sha256": "861a3db270f401ceb29bbc11247935e6e81f08c9eb9cff0ee3d9792f8cad0207",
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "191.400000",
+        "nb_read_frames": "5742",
+        "bytes": 210182092,
+        "stops": {
+          "menu": 0,
+          "universe": 44,
+          "filters": 84,
+          "galaxy": 277,
+          "planet": 414,
+          "base": 549,
+          "loadout": 669,
+          "fitting": 873,
+          "combat": 1011,
+          "salvage": 1455,
+          "fast": 1539,
+          "repairs": 1563,
+          "haul": 1750,
+          "extract": 1757,
+          "return": 1918,
+          "flyport": 1919,
+          "pier": 2016,
+          "relay": 2196,
+          "modules": 2407,
+          "recycler": 2547,
+          "ready": 2614,
+          "collect": 2669,
+          "yard": 2905,
+          "cutter": 2953,
+          "escort": 3208,
+          "frigate": 3463,
+          "flagship": 3718,
+          "flyby": 3808,
+          "machine": 3990,
+          "weld": 4325,
+          "keel": 4685,
+          "corvette": 4955,
+          "gantry": 5170,
+          "dockend": 5447,
+          "treasure": 5483,
+          "reveal": 5580
+        }
+      },
+      "poster": {
+        "file": ".runtime/fighter-arena/20261223T061945.784742Z/Loop1150.png",
+        "sha256": "5d7da3cd67c57d5c8ac0ae24b8c72acff8bcbe143cafd77d0599fffbc62747f3"
+      },
+      "marks": [
+        [
+          "menu",
+          "PvE Extraction"
+        ],
+        [
+          "filters",
+          "Speed and blast radius"
+        ],
+        [
+          "galaxy",
+          "Danger one"
+        ],
+        [
+          "planet",
+          "Choose a planet"
+        ],
+        [
+          "base",
+          "Found a base and fit a cutter"
+        ],
+        [
+          "fitting",
+          "Fit the cutter"
+        ],
+        [
+          "combat",
+          "Wave one"
+        ],
+        [
+          "salvage",
+          "Gather the wrecks"
+        ],
+        [
+          "repairs",
+          "Service the ship"
+        ],
+        [
+          "extract",
+          "Jump home"
+        ],
+        [
+          "flyport",
+          "Free flight"
+        ],
+        [
+          "pier",
+          "Service pier"
+        ],
+        [
+          "relay",
+          "Freight dock"
+        ],
+        [
+          "modules",
+          "Recovered modules"
+        ],
+        [
+          "recycler",
+          "Install the recycler"
+        ],
+        [
+          "ready",
+          "One minute later"
+        ],
+        [
+          "collect",
+          "Collect supplies"
+        ],
+        [
+          "yard",
+          "Meet Pax"
+        ],
+        [
+          "cutter",
+          "Cutter orbit"
+        ],
+        [
+          "escort",
+          "Corvette orbit"
+        ],
+        [
+          "frigate",
+          "Frigate orbit"
+        ],
+        [
+          "flagship",
+          "Research battleship"
+        ],
+        [
+          "flyby",
+          "Across the beam"
+        ],
+        [
+          "machine",
+          "Harvester orbit"
+        ],
+        [
+          "weld",
+          "Build the harvester"
+        ],
+        [
+          "keel",
+          "Build the corvette"
+        ],
+        [
+          "corvette",
+          "Take delivery"
+        ],
+        [
+          "gantry",
+          "Inspect the ship"
+        ],
+        [
+          "treasure",
+          "Treasure Room"
+        ],
+        [
+          "reveal",
+          "Open the crate"
+        ]
+      ]
+    }
+  },
+  "shipyardFirstFrame": 2905,
+  "counterFirstFrame": 4231,
+  "previous": "native-shipyard-orbits.json",
+  "buildHistory": "EF stopped during compilation. The staged file ended before the quote and lever section. No game started. Retained its log and built the corrected source.",
+  "review": {
+    "decision": "Which local order, at what price, and when is it safe to leave?",
+    "cue": "Pax at the counter, a printed quote, a separate lever and a progress strip beside the real construction berth.",
+    "fallback": "Names, cost, balance, status, remaining time and keyboard actions. Reduced motion skips the paper feed and lever travel.",
+    "exercise": "Full expedition with a harvester and a corvette. Compare the order price against delivered stock. Post-delivery reload checks both acquisitions.",
+    "limitations": "No manual input, speakers, comfort, long run or Android check. No new locked-hull, interrupted-order, free-camera or reduced-motion test."
+  },
+  "timing": {
+    "startUTC": "2026-12-23T05:40:42.000Z",
+    "combinedScriptMilliseconds": 0,
+    "notes": "No separate automated tests. Required trip, capture, encoding, build and inventory separate."
+  },
+  "protection": "Both journals and both original simulator wins checked before and after. No input injection. Isolated saves. Local only.",
+  "scope": "Counter presentation and selection. No change to order prices, construction times, progression, file format or orbit camera."
+}

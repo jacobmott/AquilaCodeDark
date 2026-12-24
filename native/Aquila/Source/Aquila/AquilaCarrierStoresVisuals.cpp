@@ -2,6 +2,8 @@
 #include "AquilaFighterHull.h"
 #include "AquilaCrewArt.h"
 #include "AquilaEnergyVisuals.h"
+#include "AquilaInspection.h"
+#include "AquilaTune.h"
 #include "AquilaGameMode.h"
 #include "Camera/CameraComponent.h"
 #include "GameFramework/PlayerController.h"
@@ -138,6 +140,21 @@ void AAquilaFlightPawn::RenderFighter(int32 Index,bool Glacier,const FAquilaFigh
     if (!Visible) return;
     const double Unit=FAquilaCarrierStores::FighterMetre(Glacier)*ExteriorScale;
     Frame->SetRelativeTransform(FTransform(F.Attitude,(F.Position-Origin)*ExteriorScale,FVector(Unit)));
+    // A short, continuous charge at the next alternating port during the long inter-burst reload.
+    const double Remaining=F.NextShot-Now;
+    const double Lead=AquilaTune::Get(AquilaTune::FightChargeLead)/1000.;
+    if (F.Leg==EAquilaEscortLeg::OnStation && F.ShotsLeft>0 && F.LastGunShot>=0. &&
+        F.NextShot-F.LastGunShot>1. && Remaining>0. && Remaining<Lead &&
+        !(Game()->Arena ? bHideArenaHud : bHideCarrierHud) && !InWalkingRoom() && !AquilaInspection::ReducedMotion())
+    {
+        const bool Detailed=EscortIntact[Index] && EscortIntact[Index]->GetNumChildrenComponents()>0;
+        FVector Port=Detailed ? AquilaCrewArt::Flash(Glacier,F.GunShots+1) :
+            F.Attitude.UnrotateVector(F.GunPort(Glacier)-F.Position)/FAquilaCarrierStores::FighterMetre(Glacier);
+        if (!Detailed) Port.Y=-Port.Y;
+        const double Charge=FMath::SmoothStep(0.,Lead,Lead-Remaining);
+        EscortSparks->AddInstance(FTransform(F.Attitude,Frame->GetRelativeTransform().TransformPosition(Port),
+            FVector(1.15,.88,.88)*(Unit*Charge/100.)));
+    }
     const double Flash=1.-(Now-F.LastGunShot)/.105;
     if (!Wreck && Flash>0.)
     {
@@ -211,7 +228,7 @@ void AAquilaFlightPawn::RenderFighter(int32 Index,bool Glacier,const FAquilaFigh
             if (Wreck && EscortIntact[Index])
                 P=.01*Piece->GetSocketTransform(TEXT("WreckHeat"),RTS_Component).GetLocation();
             const FVector Hot=Frame->GetRelativeTransform().TransformPosition(Piece->GetRelativeTransform().TransformPositionNoScale(P));
-            const double Pulse=.8+.2*FMath::Sin(Now*12.+K);
+            const double Pulse=AquilaInspection::ReducedMotion() ? .8 : .8+.2*FMath::Sin(Now*12.+K);
             EscortSparks->AddInstance(FTransform(FQuat::Identity,Hot,FVector(1.5,.8,1.)*(Heat*Pulse*Unit*.025)));
         }
     }
@@ -232,15 +249,23 @@ void AAquilaFlightPawn::RenderFighterImpacts(int32 Index,const FAquilaFighter& F
         const float Data[]={float(Phase),float(Kind),Seed};
         EscortImpacts->SetCustomData(Item,MakeArrayView(Data));
     };
-    auto Fragments=[&](FVector Point,FVector Normal,int32 Count,double Phase,int32 Seed,bool Cool,bool Shatter)
+    const bool Still=AquilaInspection::ReducedMotion();
+    const bool ShowCues=!(InArena ? bHideArenaHud : bHideCarrierHud) && !InWalkingRoom() && !Still;
+    const double ImpactSize=AquilaTune::Get(AquilaTune::FightImpactSize)/100.;
+    const double Reach=AquilaTune::Get(AquilaTune::FightSparkReach)/100.;
+    const double TravelScale=Still ? .32*FMath::Min(1.,Reach) : Reach;
+    auto Fragments=[&](FVector Point,FVector Normal,int32 Count,double Phase,int32 Seed,bool Cool,bool Shatter,bool Skim=false)
     {
         FRandomStream Random(Seed);
         auto* Batch=Cool ? DefensiveBolts.Get() : EscortSparks.Get();
-        for (int32 K=0; K<Count; ++K)
+        const int32 Pieces=Still ? FMath::Max(1,Count/3) : Count;
+        for (int32 K=0; K<Pieces; ++K)
         {
-            const FVector Ray=(Random.VRand()+Normal*(Cool ? .45 : 1.12)).GetSafeNormal();
-            const double Gap=(Shatter ? 71. : 18.)*Random.FRandRange(.45f,1.f)*Phase*(1.-.32*Phase);
-            const double Span=(Shatter ? 6. : 3.)*(1.-Phase)*Random.FRandRange(.6f,1.f);
+            const FVector Scatter=Random.VRand();
+            const FVector Ray=Skim ? AquilaEnergy::ArmorSpark(Normal,Scatter) :
+                (Scatter+Normal*(Cool ? .45 : 1.12)).GetSafeNormal();
+            const double Gap=(Shatter ? 71. : 18.)*Random.FRandRange(.45f,1.f)*Phase*(1.-.32*Phase)*TravelScale;
+            const double Span=(Shatter ? 6. : Skim ? 4.5 : 3.)*(1.-Phase)*Random.FRandRange(.6f,1.f);
             Batch->AddInstance(FTransform(Pose.GetRotation()*Ray.Rotation().Quaternion(),
                 Pose.TransformPosition(Point+Ray*Gap),FVector(1.,.15,.15)*(Span*Scale)));
         }
@@ -253,10 +278,10 @@ void AAquilaFlightPawn::RenderFighterImpacts(int32 Index,const FAquilaFighter& F
         if (Phase<0. || Phase>=1.) continue;
         const int32 Seed=Index*7919+FMath::RoundToInt(B.At*120.)+int32(B.Kind);
         const FVector Normal=B.Local.GetSafeNormal(UE_SMALL_NUMBER,FVector::UpVector);
-        const double Width=(Blue ? 20. : Gold ? 12. : 17.)*(1.-.62*FMath::Exp(-9.*Phase));
+        const double Width=(Blue ? 20. : Gold ? 12. : 17.)*(1.-.62*FMath::Exp(-9.*Phase))*ImpactSize;
         const double Depth=Width*(Blue ? .68 : Gold ? .74 : 1.12);
         Cloud(B.Local+Normal*(Depth*(.13+.1*Phase)),Normal,Width,Depth,B.Kind,Phase,Seed%24);
-        Fragments(B.Local,Normal,Gold ? 6 : 9,Phase,Seed,Blue,false);
+        Fragments(B.Local,Normal,Gold ? 6 : 9,Phase,Seed,Blue,false,Gold && ShowCues);
     }
     if (!Breakup) return;
 
@@ -371,6 +396,20 @@ void AAquilaFlightPawn::RenderArenaEquipment(int32 Side,int32 Index)
         const double Slide=.47*Flash*Flash;
         Part(Light,M.Base+Up*.46,FVector(2.42,2.42,.22));
         Part(ArenaPods,Center,FVector(2.48,2.26,1.51),Facing);
+        // Only the first two strips move earlier. The third always means reloaded.
+        const auto& Pilot=A.Pilot(Side);
+        const bool Loaded=Echo ? Pilot.SeekersLeft>0 : M.Shots<FAquilaArenaMount::Pulses;
+        if (Loaded && !bHideArenaHud && !InWalkingRoom() && !AquilaInspection::ReducedMotion() && A.Engaged())
+        {
+            const double Left=(Echo ? FMath::Max(M.Next,Pilot.NextEcho) : M.Next)-A.Time;
+            const double Lead=AquilaTune::Get(AquilaTune::FightStripLead)/1000.;
+            for (int32 Strip=0; Strip<3; ++Strip)
+            {
+                if (Left>(2-Strip)*.5*Lead) break;
+                const FVector Position=Center+Facing.GetAxisZ()*.79+M.Aim*((Strip-1)*.55);
+                Part(Echo ? EchoLights.Get() : Light,Position,FVector(.32,1.46,.18),Facing);
+            }
+        }
         for (int32 K=0; K<(Echo ? 2 : 1); ++K)
         {
             const FVector P=Center+Across*(Echo ? (K ? -.57 : .57) : 0.)-M.Aim*Slide;
@@ -501,13 +540,15 @@ void AAquilaFlightPawn::RenderCarrierStores(const FVector& Origin)
         if (C.BattleTime<Stores->DecoyUntil && Stores->LastDecoyHit<Stores->DecoyUntil-7.)
         {
             const double Age=C.BattleTime-(Stores->DecoyUntil-7.);
-            const double Scatter=FMath::Clamp(Age/.9,0.,1.);
+            const bool Still=AquilaInspection::ReducedMotion();
+            const double Scatter=FMath::SmoothStep(0.,.9,Age);
             const FVector Echo=(FMath::Lerp(Center,Stores->DecoyPosition,Scatter)-Origin)*ExteriorScale;
             for (int32 I=0;I<11;++I)
             {
-                const double A=I*2.4+Age*.65;
-                const FVector Ray(FMath::Cos(A),FMath::Sin(A),.72*FMath::Sin(I*3.7+Age*.4));
-                const double Flicker=.65+.35*FMath::Sin(Age*8.+I);
+                const double Clock=Still ? 0. : Age;
+                const double A=I*2.4+Clock*.65;
+                const FVector Ray(FMath::Cos(A),FMath::Sin(A),.72*FMath::Sin(I*3.7+Clock*.4));
+                const double Flicker=Still ? .72 : .65+.35*FMath::Sin(Clock*8.+I);
                 EchoLights->AddInstance(FTransform(Ray.Rotation(),Echo+Ray*(12.+Scatter*55.),FVector(18.,6.,6.)*(Flicker/100.)));
             }
         }
@@ -569,6 +610,7 @@ void AAquilaFlightPawn::RenderCarrierStores(const FVector& Origin)
         }
         if (ArenaView==INDEX_NONE && bArenaPaths)
         {
+            const double WidthScale=AquilaTune::Get(AquilaTune::FightPathWidth)/100.;
             for (int32 Side=0; Side<2; ++Side)
             {
                 const auto& F=Arena->Pilot(Side);
@@ -579,8 +621,12 @@ void AAquilaFlightPawn::RenderCarrierStores(const FVector& Origin)
                     const FVector Point=Arena->Trail[Side][I];
                     const double Gap=FVector::Dist(Point,F.Position)/Arena->Unit;
                     if (Gap<26. || (I && Point==Arena->Trail[Side][I-1])) continue;
+                    // Short dashes follow sampled flight, independent of the nose during a bank.
+                    const FVector Segment=(I ? Arena->Trail[Side][I-1] : F.Position)-Point;
                     const double Size=Arena->Unit*ExteriorScale*(1.55-.085*I);
-                    Dots->AddInstance(FTransform(FQuat::Identity,(Point-Origin)*ExteriorScale,FVector(Size/100.)));
+                    const double Span=FMath::Clamp(Segment.Size()*ExteriorScale*.54,Size,Size*4.);
+                    Dots->AddInstance(FTransform(Segment.Rotation(),(Point-Origin)*ExteriorScale,
+                        FVector(Span,Size*WidthScale,Size*WidthScale)/100.));
                 }
             }
         }
@@ -611,5 +657,12 @@ void AAquilaFlightPawn::RenderCarrierStores(const FVector& Origin)
         const FVector Point=(R.Position-Origin)*ExteriorScale;
         const double Length=FMath::Min(37.,R.Velocity.Size()*R.Age*ExteriorScale);
         SeekerLights->AddInstance(FTransform(Forward.Rotation(),Point-Forward*(Length*.5),FVector(Length,6.5,6.5)/100.));
+        if (R.bDrawnToDecoy && !bHideCarrierHud && !InWalkingRoom() && Length>15.)
+        {
+            // The seeker stays identifiable. Twin violet bands tie it to the decoy that took its lock.
+            for (double T : {.56,.84})
+                EchoLights->AddInstance(FTransform(Forward.Rotation(),Point-Forward*(Length*T),
+                    FVector(.036,.116,.116)));
+        }
     }
 }

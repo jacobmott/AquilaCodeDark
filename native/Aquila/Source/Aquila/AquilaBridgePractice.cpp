@@ -157,8 +157,19 @@ void AAquilaBoardingBay::Tick(float Seconds)
             RechargeAt=0.;
         }
     }
-    if (DroneShield()!=Previous)
-        StationReadout->SetText(FText::FromString(FString::Printf(TEXT("01   /   SHIELD  %d%%"),DroneShield())));
+    if (!bManualBridge || bLocked)
+    {
+        // Auto and single-shot practice share the actual cannon clock.
+        const double Left=Training.Guns[0].Clock[0];
+        FString State;
+        if (!DroneShield())
+            State=bManualBridge ? TEXT("RELOCK") : FString::Printf(TEXT("RESET %.1fs"),
+                FMath::CeilToInt(FMath::Max(0.,RechargeAt-Training.BattleTime)*10.)*.1);
+        else if (Left>0.) State=FString::Printf(TEXT("LOAD %.1fs"),FMath::CeilToInt(Left*10.)*.1);
+        else State=TEXT("READY");
+        const FString Reading=FString::Printf(TEXT("01  /  %d%%  /  %s"),DroneShield(),*State);
+        if (StationReadout->Text.ToString()!=Reading) StationReadout->SetText(FText::FromString(Reading));
+    }
     FVector Eye=Center*100.;
     FRotator ViewRotation;
     if (auto* PC=GetWorld()->GetFirstPlayerController()) PC->GetPlayerViewPoint(Eye,ViewRotation);

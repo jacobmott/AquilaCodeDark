@@ -1,0 +1,714 @@
+{
+  "round": 154,
+  "report": {
+    "round": 154,
+    "local": "http://127.0.0.1:8984/",
+    "sourceQuestion": "aquila-unreal-r153-next",
+    "response": "In chat, compare one harvester with two. No open question.",
+    "movies": [
+      "media/r154-campaign.mp4",
+      "media/r154-matched.mp4"
+    ],
+    "review": "Paseo snapshot showed round 154. Playback and poster hashes match the masters. Sampled exported frames at 8.9, 18.5 and 37.4 seconds from normal orders and 31.6 and 37.4 seconds from matching waves.",
+    "records": [
+      "harvester-comparison-20261223T095333.001682Z-campaign.ledger-record.json",
+      "harvester-comparison-20261223T095333.001682Z-matched.ledger-record.json"
+    ]
+  },
+  "storage": {
+    "removed": "C:/AquilaLocal/Unreal154/project",
+    "receipt": ".runtime/arena67/project154-cleanup.json",
+    "removedBytes": 8515922588,
+    "capturePaths": 2827,
+    "workspacePathsBeforeReport": 48944,
+    "workspacePathsAfterReport": 48948,
+    "missingOrReplaced": 0,
+    "unclassified": 0,
+    "retention": "Keep all three takes, both comparisons and report files until Jake finishes watching. Local package retained."
+  },
+  "utc": "2026-12-23T10:05:41.372618+00:00",
+  "engine": "Epic Launcher Unreal 5.9.0 CL 61469031",
+  "sourceBuild": "EM",
+  "captureOnly": "EN",
+  "manifest": {
+    "file": "D:/OtherProjects/AquilaCodeDark/.runtime/arena67/srcEN.json",
+    "sha256": "c3e3c45e1c8f6f9c4fcc3b042e0ac04acce0cf2146ae08586d2ca3335b165cc9"
+  },
+  "original": {
+    "file": "D:/OtherProjects/AquilaCodeDark/.runtime/arena67/srcEM.json",
+    "sha256": "1415355359f2dc85c500ddbbfb397ef9378788cc4ca53d7284124ffdcf7571fa"
+  },
+  "package": {
+    "file": "C:/AquilaLocal/Unreal154/buildEN/Windows/Aquila.exe",
+    "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+  },
+  "binary": {
+    "file": "C:/AquilaLocal/Unreal154/buildEN/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "10f57b55f31118937ec6c48ee323d0b78f6064491c28772fdb794d870bccdb97"
+  },
+  "build": {
+    "file": "D:/OtherProjects/AquilaCodeDark/.runtime/arena67/packageEN.log",
+    "sha256": "e8a10345762516dc6647abc3518500221b4947ddb58f1109b8bd977f7967b733"
+  },
+  "cameraAndControl": [
+    {
+      "file": "D:/OtherProjects/AquilaCodeDark/.runtime/arena67/field154EN/AquilaCrewTrial.inl",
+      "sha256": "68b751693ae29298d024e19cdbf5694d951274754c0d81a72b443b6ed74aeb4c"
+    },
+    {
+      "file": "D:/OtherProjects/AquilaCodeDark/.runtime/arena67/field154EN/AquilaLanding.h",
+      "sha256": "213165dcbe5b4d80ca6dad574d9caa85726f172390de28605a37ad4bb793bb8b"
+    }
+  ],
+  "launchedWith": {
+    "file": "scripts/ship-art-review/fighter_arena.py",
+    "sha256": "199aca36c4c264c0f2ec8fada2f36202d3e2e628890ce4ffa1e27dac8da2263f"
+  },
+  "method": "Offscreen crew film with direct game orders, one run per condition. In the isolated build the capture route replaces the five-planet crew reel. Its local launcher checks all three field takes instead of the old reel. No change to campaign code, saves, shortcuts, dials or prices in the shared project.",
+  "setup": "Salt Reach, Xanen, system 264 planet 1, Danger 1. Fresh isolated shipyard per take. Stock cutter 1, Siege and Flight, six guards. Eight of ten spaces prefilled for the comparison. No additional orbital harvesting or salvage, no timber walls. Pair bought via Commission for 4 supplies, collected after a simulated 5 seconds, loaded back from disk and launched.",
+  "orders": "One loads twice then departs automatically. Two get recall immediately at the first four logs. Time is the landing clock, excluding setup and jump. Orbit and jump recorded separately. No treasure claim or banked campaign reward.",
+  "control": "Only the third take enables convoy defense on the solo order in the disposable build. It uses the same enemy schedule, ship targeting and victory rule as the pair. The single harvester still needs both loads. That combination is unavailable in the normal campaign.",
+  "timings": {
+    "meaning": "Seconds from descent. Liftoff derived from PickupTick passing 1060 in the ship movement function. Remaining figures from game events. Solo auto pickup, pair immediate recall.",
+    "fourLogs": [
+      66.0,
+      36.0,
+      66.0
+    ],
+    "firstAirborneTick": [
+      2051,
+      1131,
+      2051
+    ],
+    "firstAirborneSeconds": [
+      68.36666666666666,
+      37.7,
+      68.36666666666666
+    ],
+    "orbitTick": [
+      2190,
+      1270,
+      2190
+    ],
+    "differenceSeconds": 30.666666666666668,
+    "thirdWaveTick": 1870
+  },
+  "agreement": {
+    "metrics": "Guard count and summed health, enemy count, unit array length, wave number and transport health at the same sampled ticks before the pair exits.",
+    "count": 635,
+    "identical": true
+  },
+  "clock": "30 ticks per simulated second, recorded every two ticks, presented at 30 fps. Headings, clocks and counters are editorial. The faster side holds its final frame while the other finishes.",
+  "frames": 2825,
+  "capture": "C:/AquilaLocal/Unreal154/captures/20261223T095333.001682Z",
+  "log": {
+    "file": ".runtime/fighter-arena/20261223T095333.001682Z/game.log",
+    "sha256": "9541ee1f1245f37ac69e8a60ed3bb539a6541837d9de85ae74c9dff1b4234d22"
+  },
+  "result": {
+    "file": ".runtime/fighter-arena/20261223T095333.001682Z/result.json",
+    "sha256": "aed3573028c917521beadcc59eef8a4c0ac5732e1920dacb351479801cc175b9"
+  },
+  "before": {
+    "file": ".runtime/fighter-arena/20261223T095333.001682Z/before.json",
+    "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+  },
+  "after": {
+    "file": ".runtime/fighter-arena/20261223T095333.001682Z/after.json",
+    "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+  },
+  "runs": [
+    {
+      "order": "Single",
+      "normalRules": true,
+      "firstFrame": 0,
+      "lastFrame": 1094,
+      "opening": {
+        "take": 0,
+        "frame": 0,
+        "tick": 1,
+        "crew": 1,
+        "wave": 1,
+        "units": 12,
+        "enemies": 6,
+        "guards": 6,
+        "guard_hp": 760,
+        "hull": 300,
+        "aboard": 0,
+        "safe": 0,
+        "recall": 0,
+        "cutter": 100.0,
+        "orbit_wave": 1
+      },
+      "transitions": [
+        {
+          "take": 0,
+          "frame": 480,
+          "tick": 960,
+          "crew": 1,
+          "wave": 1,
+          "units": 16,
+          "enemies": 4,
+          "guards": 6,
+          "guard_hp": 263,
+          "hull": 300,
+          "aboard": 0,
+          "safe": 0,
+          "recall": 0,
+          "cutter": 100.0,
+          "orbit_wave": 1
+        },
+        {
+          "take": 0,
+          "frame": 540,
+          "tick": 1080,
+          "crew": 1,
+          "wave": 1,
+          "units": 16,
+          "enemies": 1,
+          "guards": 6,
+          "guard_hp": 213,
+          "hull": 300,
+          "aboard": 2,
+          "safe": 0,
+          "recall": 0,
+          "cutter": 100.0,
+          "orbit_wave": 1
+        },
+        {
+          "take": 0,
+          "frame": 990,
+          "tick": 1980,
+          "crew": 1,
+          "wave": 1,
+          "units": 16,
+          "enemies": 0,
+          "guards": 6,
+          "guard_hp": 213,
+          "hull": 300,
+          "aboard": 4,
+          "safe": 0,
+          "recall": 0,
+          "cutter": 100.0,
+          "orbit_wave": 1
+        }
+      ],
+      "atFourLogsTick": 1980,
+      "recallTick": null,
+      "finish": {
+        "take": 0,
+        "frame": 1095,
+        "tick": 2190,
+        "crew": 1,
+        "wave": 1,
+        "units": 16,
+        "enemies": 0,
+        "guards": 6,
+        "guard_hp": 213,
+        "hull": 300,
+        "aboard": 4,
+        "safe": 4,
+        "recall": 0,
+        "cutter": 100.0,
+        "orbit_wave": 1
+      },
+      "dropshipDamage": 0,
+      "elapsedSeconds": 73.0
+    },
+    {
+      "order": "Purchased pair",
+      "normalRules": true,
+      "firstFrame": 1095,
+      "lastFrame": 1729,
+      "opening": {
+        "take": 1,
+        "frame": 1095,
+        "tick": 1,
+        "crew": 2,
+        "wave": 1,
+        "units": 12,
+        "enemies": 6,
+        "guards": 6,
+        "guard_hp": 760,
+        "hull": 300,
+        "aboard": 0,
+        "safe": 0,
+        "recall": 0,
+        "cutter": 100.0,
+        "orbit_wave": 1
+      },
+      "transitions": [
+        {
+          "take": 1,
+          "frame": 1615,
+          "tick": 1040,
+          "crew": 2,
+          "wave": 2,
+          "units": 16,
+          "enemies": 4,
+          "guards": 6,
+          "guard_hp": 263,
+          "hull": 300,
+          "aboard": 0,
+          "safe": 0,
+          "recall": 0,
+          "cutter": 100.0,
+          "orbit_wave": 1
+        },
+        {
+          "take": 1,
+          "frame": 1635,
+          "tick": 1080,
+          "crew": 2,
+          "wave": 2,
+          "units": 16,
+          "enemies": 4,
+          "guards": 6,
+          "guard_hp": 253,
+          "hull": 300,
+          "aboard": 4,
+          "safe": 0,
+          "recall": 0,
+          "cutter": 100.0,
+          "orbit_wave": 1
+        },
+        {
+          "take": 1,
+          "frame": 1635,
+          "tick": 1080,
+          "crew": 2,
+          "wave": 2,
+          "units": 16,
+          "enemies": 4,
+          "guards": 6,
+          "guard_hp": 253,
+          "hull": 300,
+          "aboard": 4,
+          "safe": 0,
+          "recall": 1080,
+          "cutter": 100.0,
+          "orbit_wave": 1
+        },
+        {
+          "take": 1,
+          "frame": 1641,
+          "tick": 1092,
+          "crew": 2,
+          "wave": 2,
+          "units": 16,
+          "enemies": 4,
+          "guards": 5,
+          "guard_hp": 242,
+          "hull": 300,
+          "aboard": 4,
+          "safe": 0,
+          "recall": 1080,
+          "cutter": 100.0,
+          "orbit_wave": 1
+        },
+        {
+          "take": 1,
+          "frame": 1670,
+          "tick": 1150,
+          "crew": 2,
+          "wave": 2,
+          "units": 16,
+          "enemies": 2,
+          "guards": 4,
+          "guard_hp": 188,
+          "hull": 300,
+          "aboard": 4,
+          "safe": 0,
+          "recall": 1080,
+          "cutter": 100.0,
+          "orbit_wave": 1
+        }
+      ],
+      "atFourLogsTick": 1080,
+      "recallTick": 1080,
+      "finish": {
+        "take": 1,
+        "frame": 1730,
+        "tick": 1270,
+        "crew": 2,
+        "wave": 2,
+        "units": 16,
+        "enemies": 0,
+        "guards": 4,
+        "guard_hp": 179,
+        "hull": 300,
+        "aboard": 4,
+        "safe": 4,
+        "recall": 1080,
+        "cutter": 100.0,
+        "orbit_wave": 1
+      },
+      "dropshipDamage": 0,
+      "elapsedSeconds": 42.333333333333336
+    },
+    {
+      "order": "Single under the same waves, experimental",
+      "normalRules": false,
+      "firstFrame": 1730,
+      "lastFrame": 2824,
+      "opening": {
+        "take": 2,
+        "frame": 1730,
+        "tick": 1,
+        "crew": 1,
+        "wave": 1,
+        "units": 12,
+        "enemies": 6,
+        "guards": 6,
+        "guard_hp": 760,
+        "hull": 300,
+        "aboard": 0,
+        "safe": 0,
+        "recall": 0,
+        "cutter": 100.0,
+        "orbit_wave": 1
+      },
+      "transitions": [
+        {
+          "take": 2,
+          "frame": 2250,
+          "tick": 1040,
+          "crew": 1,
+          "wave": 2,
+          "units": 16,
+          "enemies": 4,
+          "guards": 6,
+          "guard_hp": 263,
+          "hull": 300,
+          "aboard": 0,
+          "safe": 0,
+          "recall": 0,
+          "cutter": 100.0,
+          "orbit_wave": 1
+        },
+        {
+          "take": 2,
+          "frame": 2270,
+          "tick": 1080,
+          "crew": 1,
+          "wave": 2,
+          "units": 16,
+          "enemies": 4,
+          "guards": 6,
+          "guard_hp": 253,
+          "hull": 300,
+          "aboard": 2,
+          "safe": 0,
+          "recall": 0,
+          "cutter": 100.0,
+          "orbit_wave": 1
+        },
+        {
+          "take": 2,
+          "frame": 2276,
+          "tick": 1092,
+          "crew": 1,
+          "wave": 2,
+          "units": 16,
+          "enemies": 4,
+          "guards": 5,
+          "guard_hp": 242,
+          "hull": 300,
+          "aboard": 2,
+          "safe": 0,
+          "recall": 0,
+          "cutter": 100.0,
+          "orbit_wave": 1
+        },
+        {
+          "take": 2,
+          "frame": 2305,
+          "tick": 1150,
+          "crew": 1,
+          "wave": 2,
+          "units": 16,
+          "enemies": 2,
+          "guards": 4,
+          "guard_hp": 188,
+          "hull": 300,
+          "aboard": 2,
+          "safe": 0,
+          "recall": 0,
+          "cutter": 100.0,
+          "orbit_wave": 1
+        },
+        {
+          "take": 2,
+          "frame": 2665,
+          "tick": 1870,
+          "crew": 1,
+          "wave": 3,
+          "units": 21,
+          "enemies": 5,
+          "guards": 4,
+          "guard_hp": 179,
+          "hull": 300,
+          "aboard": 2,
+          "safe": 0,
+          "recall": 0,
+          "cutter": 100.0,
+          "orbit_wave": 1
+        },
+        {
+          "take": 2,
+          "frame": 2700,
+          "tick": 1941,
+          "crew": 1,
+          "wave": 3,
+          "units": 21,
+          "enemies": 5,
+          "guards": 3,
+          "guard_hp": 156,
+          "hull": 300,
+          "aboard": 2,
+          "safe": 0,
+          "recall": 0,
+          "cutter": 100.0,
+          "orbit_wave": 1
+        },
+        {
+          "take": 2,
+          "frame": 2713,
+          "tick": 1966,
+          "crew": 1,
+          "wave": 3,
+          "units": 21,
+          "enemies": 5,
+          "guards": 2,
+          "guard_hp": 128,
+          "hull": 300,
+          "aboard": 2,
+          "safe": 0,
+          "recall": 0,
+          "cutter": 100.0,
+          "orbit_wave": 1
+        },
+        {
+          "take": 2,
+          "frame": 2720,
+          "tick": 1980,
+          "crew": 1,
+          "wave": 3,
+          "units": 21,
+          "enemies": 5,
+          "guards": 2,
+          "guard_hp": 116,
+          "hull": 300,
+          "aboard": 4,
+          "safe": 0,
+          "recall": 0,
+          "cutter": 100.0,
+          "orbit_wave": 1
+        },
+        {
+          "take": 2,
+          "frame": 2735,
+          "tick": 2011,
+          "crew": 1,
+          "wave": 3,
+          "units": 21,
+          "enemies": 5,
+          "guards": 1,
+          "guard_hp": 74,
+          "hull": 300,
+          "aboard": 4,
+          "safe": 0,
+          "recall": 0,
+          "cutter": 100.0,
+          "orbit_wave": 1
+        },
+        {
+          "take": 2,
+          "frame": 2765,
+          "tick": 2070,
+          "crew": 1,
+          "wave": 3,
+          "units": 21,
+          "enemies": 4,
+          "guards": 0,
+          "guard_hp": 0,
+          "hull": 300,
+          "aboard": 4,
+          "safe": 0,
+          "recall": 0,
+          "cutter": 100.0,
+          "orbit_wave": 1
+        }
+      ],
+      "atFourLogsTick": 1980,
+      "recallTick": null,
+      "finish": {
+        "take": 2,
+        "frame": 2825,
+        "tick": 2190,
+        "crew": 1,
+        "wave": 3,
+        "units": 21,
+        "enemies": 3,
+        "guards": 0,
+        "guard_hp": 0,
+        "hull": 278,
+        "aboard": 4,
+        "safe": 4,
+        "recall": 0,
+        "cutter": 100.0,
+        "orbit_wave": 1
+      },
+      "dropshipDamage": 22,
+      "elapsedSeconds": 73.0
+    }
+  ],
+  "summary": [
+    "Field start | 0 | frame 0 | 1433/264/1 | risk 1 | cutter 1 | paid 0 | preloaded 8 of 10 | crew 1 | guards 6 | hull 300 | waves 0",
+    "Field orbit | 0 | 1095 | 2190 | 1 | 1 | 16 | 0 | 6 | 213 | 300 | 4 | 4 | 0 | 100.00 | 1",
+    "Field outcome | 0 | lost cutter 0 | lost lift 0 | loss tick 0 | won 1 | cargo 2",
+    "Field jump | 0 | escaped 1 | lost 0 | timber 4",
+    "Field start | 1 | frame 1095 | 1433/264/1 | risk 1 | cutter 1 | paid 1 | preloaded 8 of 10 | crew 2 | guards 6 | hull 300 | waves 1",
+    "Field recall | 1 | 1635 | 1080 | 2 | 2 | 16 | 4 | 6 | 253 | 300 | 4 | 0 | 1080 | 100.00 | 1",
+    "Field orbit | 1 | 1730 | 1270 | 2 | 2 | 16 | 0 | 4 | 179 | 300 | 4 | 4 | 1080 | 100.00 | 1",
+    "Field outcome | 1 | lost cutter 0 | lost lift 0 | loss tick 0 | won 1 | cargo 1",
+    "Field jump | 1 | escaped 1 | lost 0 | timber 4",
+    "Field start | 2 | frame 1730 | 1433/264/1 | risk 1 | cutter 1 | paid 0 | preloaded 8 of 10 | crew 1 | guards 6 | hull 300 | waves 1",
+    "Field orbit | 2 | 2825 | 2190 | 1 | 3 | 21 | 3 | 0 | 0 | 278 | 4 | 4 | 0 | 100.00 | 1",
+    "Field outcome | 2 | lost cutter 0 | lost lift 0 | loss tick 0 | won 1 | cargo 2",
+    "Field jump | 2 | escaped 1 | lost 0 | timber 4",
+    "Field complete | 2825 frames | 3 crews"
+  ],
+  "films": {
+    "campaign": {
+      "file": "C:/AquilaLocal/Unreal154/captures/20261223T095333.001682Z/Aquila-campaign-harvest.mp4",
+      "sha256": "58c2919cc9db28c3d80a9c47b2d45aef35db687768f01b09b0fd0fd8249535bb",
+      "stream": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 792,
+        "avg_frame_rate": "30/1",
+        "duration": "39.300000",
+        "nb_read_frames": "1179"
+      },
+      "poster": {
+        "file": ".runtime/fighter-arena/20261223T095333.001682Z/campaign.png",
+        "sha256": "0356746baddaefcbcce2dc4c4284fbddb8a8a18f7632ec4625cb2ab1d39200c9"
+      },
+      "marks": [
+        [
+          0,
+          "Drop"
+        ],
+        [
+          4.4,
+          "Ramps"
+        ],
+        [
+          8.1,
+          "Trees"
+        ],
+        [
+          10.6,
+          "Guard line"
+        ],
+        [
+          16.1,
+          "Unload"
+        ],
+        [
+          18.0,
+          "Pair recalled"
+        ],
+        [
+          21.2,
+          "Two machines clear"
+        ],
+        [
+          24.0,
+          "Second trip"
+        ],
+        [
+          31.2,
+          "Return"
+        ],
+        [
+          33.0,
+          "Second load"
+        ],
+        [
+          36.5,
+          "Result"
+        ]
+      ]
+    },
+    "matched": {
+      "file": "C:/AquilaLocal/Unreal154/captures/20261223T095333.001682Z/Aquila-matched-harvest.mp4",
+      "sha256": "1597cef0114f15573419d55f21ae628a824b826d5ffbbd5319f5f36715424e20",
+      "stream": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 792,
+        "avg_frame_rate": "30/1",
+        "duration": "39.300000",
+        "nb_read_frames": "1179"
+      },
+      "poster": {
+        "file": ".runtime/fighter-arena/20261223T095333.001682Z/matched.png",
+        "sha256": "e80f0ff860d8fc29d9a65598d75cda6cbb8922565e3cce38bf125c7ca9ca9abd"
+      },
+      "marks": [
+        [
+          0,
+          "Drop"
+        ],
+        [
+          4.4,
+          "Ramps"
+        ],
+        [
+          8.1,
+          "Trees"
+        ],
+        [
+          10.6,
+          "Guard line"
+        ],
+        [
+          16.1,
+          "Unload"
+        ],
+        [
+          18.0,
+          "Pair recalled"
+        ],
+        [
+          21.2,
+          "Two machines clear"
+        ],
+        [
+          24.0,
+          "Second trip"
+        ],
+        [
+          31.2,
+          "Third wave"
+        ],
+        [
+          33.0,
+          "Second load"
+        ],
+        [
+          36.5,
+          "Result"
+        ]
+      ]
+    }
+  },
+  "verification": "Both journals and both original wins checked before and after. No input injection. No manual controls, sound playback, higher dangers, longer operations, Android or separate regression tests.",
+  "timing": {
+    "startUTC": "2026-12-23T09:39:56Z",
+    "combinedScriptMilliseconds": 0,
+    "notes": "Requested gameplay footage only. No separate test scripts. Build, footage, encoding and inventory tracked outside script time."
+  }
+}

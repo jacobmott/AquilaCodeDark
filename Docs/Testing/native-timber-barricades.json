@@ -1,0 +1,1044 @@
+{
+  "round": 134,
+  "utc": "2026-12-22T11:27:14.637177+00:00",
+  "engine": "Epic Games Launcher Unreal 5.9.0 CL 61469031",
+  "buildTag": "DM",
+  "previousPlayable": "DJ",
+  "source": {
+    "manifest": {
+      "file": ".runtime/arena67/srcDM.json",
+      "sha256": "596b1380d6dcbce2ccc1d04cb8843b2d9ff37f1f0e16ccd7c374f95465fcb8aa"
+    },
+    "changes": [
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlas.h",
+        "sha256": "d076838ddfc0f601f3df1c483d403dde3e009938df7037fb15f8d972e67fc5e9"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasCampaign.cpp",
+        "sha256": "11da45fcbd37d31d792429737022da90c1e610ee77d5d44837f5ee44d91bd2a6"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasDocks.cpp",
+        "sha256": "326876cc0370494d0479b5a26ffd32f8ade08ebdbbbf073da9158b3da0ed8398"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaCargo.cpp",
+        "sha256": "58fba96dce0f2d4df4039760a1b2e985865a84a52e284aa461f97850fe8b8c08"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaCargo.h",
+        "sha256": "942431f15dac0cf6d833526c6e042d3289d48f8b1c8526ec65314fd53e7018bd"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaCargoTests.cpp",
+        "sha256": "417684fcbcd78e999d545b3640cf44dc0feb3da19c87c02e0fe57a89bc84ae9d"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaForester.cpp",
+        "sha256": "36926080e7d1b38d7bf014b1de4e5f887751b79b47c24cb889074cfda0a875e5"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLanding.cpp",
+        "sha256": "360d4811a48cefca0dbe3af5a1af0c1cde79e901bf9a4dff39b1b8f75c4a9ec8"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLanding.h",
+        "sha256": "3874dff48d4a5e6706bf2d447fb780b94ba9e3747324308f3cb9569243e7817c"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLandingScene.cpp",
+        "sha256": "dd4ffac27ed7227e8dbe0043afca26deec374f9d1525befc200857206dc68051"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLandingTour.inl",
+        "sha256": "533bf272393dcb1e41097a4ed95b928073133f007162824bf78c763d24c2d4fd"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLandingViews.cpp",
+        "sha256": "61b305d6ad40b1d13df22d6bc61ada79d754297253cc2794da8fb7c4dc84ac9b"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaOrbitBattle.h",
+        "sha256": "4ffd6c70bf9ff38b9fdda962ea3303d1c830013e66999d61e1b33259ca9644d6"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaOrbitWaves.cpp",
+        "sha256": "b251388ba93acd7af8594d5bfba0b25efbd6d22fa9267e40f6df3cb4b68867c0"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaOrbitWaveTests.cpp",
+        "sha256": "6e2dbca6e20a2043b33dd2cabd9741d2581e8256b7e1e891fa9fa31f81b9cb09"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaTimberCover.h",
+        "sha256": "e142449a0cf17b449918b371b7df70770739e44310c68d94cf3801b114701067"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaWalkerBattle.cpp",
+        "sha256": "91b087f79c9cd331c3f5727ad66f78de5e395598b0c4bc29cf31cf6937772fd5"
+      }
+    ],
+    "tools": [
+      {
+        "file": "scripts/ship-art-review/fighter_arena.py",
+        "sha256": "4b72e9b26bb7c32d10a6eb18fead71ca1873a3dc727c88fe12a0f6d24a5d8eb5"
+      },
+      {
+        "file": "scripts/ship-art-review/landing_film.py",
+        "sha256": "298e44f7762f0a0ed71d19e2dbd8b49e77e25e4d4b912f327299519c3cea8e7f"
+      },
+      {
+        "file": "scripts/tests/test_landing_film.py",
+        "sha256": "b2af42cb98ac62a6a4aa3f51370ac630ce6a04ebe999ff9c2e9f8fcdd96bad61"
+      }
+    ]
+  },
+  "builds": [
+    {
+      "file": ".runtime/arena67/packageDK.log",
+      "sha256": "d2a0ab6e86911ba43091cd3be64a4ba92c1ddc35577e42c9cb1490198b884df1"
+    },
+    {
+      "file": ".runtime/arena67/packageDL.log",
+      "sha256": "2693c732863fefaf1166d33bc3f9df231f8a76e3e4e5ecf13e22fd9f2c0cd4b9"
+    },
+    {
+      "file": ".runtime/arena67/packageDM.log",
+      "sha256": "418d14a1674bd088ffbce2c071e3d8cd08862bf4420501a3d9ed01a60ec231ab"
+    }
+  ],
+  "package": {
+    "file": ".runtime/arena67/buildDM/Windows/Aquila.exe",
+    "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+  },
+  "binary": {
+    "file": ".runtime/arena67/buildDM/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "63121f883a6ba135dffe519c294c3e6f24191effab09c4a734055577d829816d"
+  },
+  "runs": [
+    {
+      "folder": ".runtime/fighter-arena/20261222T103936.146454Z",
+      "build": "DK",
+      "manifest": {
+        "file": ".runtime/arena67/srcDK.json",
+        "sha256": "f2718f77541e2a4432fbed340408edf18d1282fdd86bb6250a0add689520f280"
+      },
+      "frames": 1101,
+      "action": "3stay",
+      "checks": {
+        "Extraction": "Success"
+      },
+      "passed": true,
+      "proof": [
+        "Mine comparison | danger 3 | star 282 | hull 3 | Siege Flight | delay 720",
+        "Mine fork | tick 1920 | wave 2 | guards 5 | hull 300 | iron 4 | orders 1090 1550",
+        "Mine outcome | tick 2828 | wave 4 | guards 0 | hull 0 | iron 0 | lost 2738 | recall 0",
+        "Mine delivered | 0 iron | 22 crates | reloaded",
+        "Landing verified | 1101 frames | 22 crates | 0 guards"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T103936.146454Z/game.log",
+        "sha256": "a9d0d92171f4fd6bf99e030e849263646d2adfab3b9ed879307188f860c51a20"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T103936.146454Z/result.json",
+        "sha256": "8ac861a5d53ef70118c8cad8753b73ff339d4d6ecb616f2b188ff8a307c22349"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T104253.615016Z",
+      "build": "DK",
+      "manifest": {
+        "file": ".runtime/arena67/srcDK.json",
+        "sha256": "f2718f77541e2a4432fbed340408edf18d1282fdd86bb6250a0add689520f280"
+      },
+      "frames": 1273,
+      "action": "1stay",
+      "checks": {
+        "Extraction": "Success"
+      },
+      "passed": true,
+      "proof": [
+        "Mine comparison | danger 1 | star 264 | hull 3 | Siege Flight | delay 720",
+        "Mine fork | tick 1920 | wave 2 | guards 4 | hull 300 | iron 4 | orders 1090 1550",
+        "Mine outcome | tick 3000 | wave 4 | guards 0 | hull 256 | iron 6 | lost 0 | recall 0",
+        "Mine delivered | 6 iron | 10 crates | reloaded",
+        "Landing verified | 1273 frames | 10 crates | 0 guards"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T104253.615016Z/game.log",
+        "sha256": "80a0590184a769bfe1425a63c86da1b79cc538048232ce23d84e7c3dc01e52ba"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T104253.615016Z/result.json",
+        "sha256": "e7f242997872b843d6b46356cebd67e8b5e0120000059159c66a71e2cd42e08e"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T104711.954867Z",
+      "build": "DK",
+      "manifest": {
+        "file": ".runtime/arena67/srcDK.json",
+        "sha256": "f2718f77541e2a4432fbed340408edf18d1282fdd86bb6250a0add689520f280"
+      },
+      "frames": 383,
+      "action": "3early",
+      "checks": {
+        "Extraction": "Success"
+      },
+      "passed": true,
+      "proof": [
+        "Mine comparison | danger 3 | star 282 | hull 3 | Siege Flight | delay 720",
+        "Mine fork | tick 1920 | wave 2 | guards 5 | hull 300 | iron 4 | orders 1090 1550",
+        "Mine outcome | tick 2110 | wave 2 | guards 5 | hull 300 | iron 4 | lost 0 | recall 1920",
+        "Mine delivered | 4 iron | 22 crates | reloaded",
+        "Landing verified | 383 frames | 22 crates | 5 guards"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T104711.954867Z/game.log",
+        "sha256": "3724cff25c0a2d460e22fff10063098318e043ecb2c82267b13b72dd072c7e00"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T104711.954867Z/result.json",
+        "sha256": "a13ca96e86f62c69f752d78ce947d92d54057f03c80d889539d2ec68fe2f5bf3"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T104906.468260Z",
+      "build": "DK",
+      "manifest": {
+        "file": ".runtime/arena67/srcDK.json",
+        "sha256": "f2718f77541e2a4432fbed340408edf18d1282fdd86bb6250a0add689520f280"
+      },
+      "frames": 383,
+      "action": "1early",
+      "checks": {
+        "Extraction": "Success"
+      },
+      "passed": true,
+      "proof": [
+        "Mine comparison | danger 1 | star 264 | hull 3 | Siege Flight | delay 720",
+        "Mine fork | tick 1920 | wave 2 | guards 4 | hull 300 | iron 4 | orders 1090 1550",
+        "Mine outcome | tick 2110 | wave 2 | guards 4 | hull 300 | iron 4 | lost 0 | recall 1920",
+        "Mine delivered | 4 iron | 9 crates | reloaded",
+        "Landing verified | 383 frames | 9 crates | 4 guards"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T104906.468260Z/game.log",
+        "sha256": "b5ca00e1b8eb5bfdde1b78d92260591b7fa33515742adbe0aea696d03f5320a0"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T104906.468260Z/result.json",
+        "sha256": "357a99aad45c40fd94a6a8e705efea631ea34b58513a7e6d4409499587a5e387"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T105434.406826Z",
+      "build": "DL",
+      "manifest": {
+        "file": ".runtime/arena67/srcDL.json",
+        "sha256": "24044250405369211df8f9220d5bb3c365718377a2ed523b85db29734a81ac0b"
+      },
+      "frames": 0,
+      "action": "automation",
+      "checks": {
+        "Cargo": "Success",
+        "Fabrication": "Success",
+        "OrbitWaves": "Success",
+        "Shipyard": "Success"
+      },
+      "passed": true,
+      "proof": [
+        "Guard cover | 4 open logs | cheapest first | stale purchase | sealed haul | reload verified",
+        "Timber cover | D1 | cover 0 | infantry at 1090 67 | stopped 0 | guards 0 | hull 256 | trips 3 | iron 6",
+        "Timber cover | D1 | cover 1 | infantry at 1090 159 | stopped 96 | guards 3 | hull 300 | trips 3 | iron 6",
+        "Timber cover | D3 | cover 0 | infantry at 1090 31 | stopped 0 | guards 0 | hull 0 | trips 3 | iron 0",
+        "Timber cover | D3 | cover 1 | infantry at 1090 127 | stopped 96 | guards 0 | hull 0 | trips 3 | iron 0"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T105434.406826Z/game.log",
+        "sha256": "6efacd2495d62978ed4bd178e275f2026547cc9ec4fc8ac2ed0ff890312a59ca"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T105434.406826Z/result.json",
+        "sha256": "50c79b34a31e21888f3af3830f37c20af2bbf13626f049874cd51a57569de6c4"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T105505.457947Z",
+      "build": "DL",
+      "manifest": {
+        "file": ".runtime/arena67/srcDL.json",
+        "sha256": "24044250405369211df8f9220d5bb3c365718377a2ed523b85db29734a81ac0b"
+      },
+      "frames": 1749,
+      "action": "first-wall-take",
+      "checks": {
+        "Extraction": "Success"
+      },
+      "passed": true,
+      "proof": [
+        "Mine wood | 3 harvesters | 6 sealed | opened 6 | starting iron 0",
+        "Mine comparison | danger 3 | star 282 | hull 3 | Siege Flight | delay 720",
+        "Mine fork | tick 1920 | wave 2 | guards 5 | hull 300 | iron 4 | orders 1090 1550",
+        "Mine cover | issued 230 | timber 2 | blocked 96 | walls 0 0",
+        "Mine outcome | tick 2876 | wave 4 | guards 0 | hull 0 | iron 0 | lost 2786 | recall 0",
+        "Mine delivered | 0 iron | 22 crates | reloaded",
+        "Landing verified | 1749 frames | 22 crates | 0 guards"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T105505.457947Z/game.log",
+        "sha256": "069c2af9e21b5d535bda903419a27076f64c650c811e9630f87dca658863ffcc"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T105505.457947Z/result.json",
+        "sha256": "61391dc759b3e5244577349eec9c05629e1983169783ffce5b6012c368a595bc"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T110305.588764Z",
+      "build": "DM",
+      "manifest": {
+        "file": ".runtime/arena67/srcDM.json",
+        "sha256": "596b1380d6dcbce2ccc1d04cb8843b2d9ff37f1f0e16ccd7c374f95465fcb8aa"
+      },
+      "frames": 1749,
+      "action": "3cover",
+      "checks": {
+        "Extraction": "Success"
+      },
+      "passed": true,
+      "proof": [
+        "Mine wood | 3 harvesters | 6 sealed | opened 6 | starting iron 0",
+        "Mine comparison | danger 3 | star 282 | hull 3 | Siege Flight | delay 720",
+        "Mine fork | tick 1920 | wave 2 | guards 5 | hull 300 | iron 4 | orders 1090 1550",
+        "Mine cover | issued 230 | timber 2 | blocked 96 | walls 0 0",
+        "Mine outcome | tick 2876 | wave 4 | guards 0 | hull 0 | iron 0 | lost 2786 | recall 0",
+        "Mine delivered | 0 iron | 22 crates | reloaded",
+        "Landing verified | 1749 frames | 22 crates | 0 guards"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T110305.588764Z/game.log",
+        "sha256": "c4045d10c7ace1692d65babd3da526274d0839ed9ebbc0d36bdcd3fe7db582cf"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T110305.588764Z/result.json",
+        "sha256": "6d6905cfa147f1c937930cf74fc2926ae1a46ac392b13fbdcea32dbfa7e7603f"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T110809.920038Z",
+      "build": "DM",
+      "manifest": {
+        "file": ".runtime/arena67/srcDM.json",
+        "sha256": "596b1380d6dcbce2ccc1d04cb8843b2d9ff37f1f0e16ccd7c374f95465fcb8aa"
+      },
+      "frames": 1873,
+      "action": "1cover",
+      "checks": {
+        "Extraction": "Success"
+      },
+      "passed": true,
+      "proof": [
+        "Mine wood | 3 harvesters | 6 sealed | opened 6 | starting iron 0",
+        "Mine comparison | danger 1 | star 264 | hull 3 | Siege Flight | delay 720",
+        "Mine fork | tick 1920 | wave 2 | guards 4 | hull 300 | iron 4 | orders 1090 1550",
+        "Mine cover | issued 230 | timber 2 | blocked 96 | walls 0 0",
+        "Mine outcome | tick 3000 | wave 4 | guards 3 | hull 300 | iron 6 | lost 0 | recall 0",
+        "Mine delivered | 6 iron | 10 crates | reloaded",
+        "Landing verified | 1873 frames | 10 crates | 3 guards"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T110809.920038Z/game.log",
+        "sha256": "da190219225173ef8b7f5d7adea61aaf6a4366f0baec5a399f85873b90c52e3a"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T110809.920038Z/result.json",
+        "sha256": "0bc44f3731e0d2a12510fc99191c09d44691882e9ab844e9fa6db6288b02de5e"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T111245.016145Z",
+      "build": "DM",
+      "manifest": {
+        "file": ".runtime/arena67/srcDM.json",
+        "sha256": "596b1380d6dcbce2ccc1d04cb8843b2d9ff37f1f0e16ccd7c374f95465fcb8aa"
+      },
+      "frames": 3993,
+      "action": "trip",
+      "checks": {
+        "Extraction": "Success"
+      },
+      "passed": true,
+      "proof": [
+        "Extraction filmed | 3633 frames | 8 crates | 6 ore | grade 1 | stock 18 | sealed 7"
+      ],
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T111245.016145Z/game.log",
+        "sha256": "2de8141961d5d4b99269ef79de2d130b3009589083da7b8512aa0c897e8938e5"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T111245.016145Z/result.json",
+        "sha256": "5a61f2d25f118268e440e3764f82d99d5e41b4d4602576bd975f82640e0b0b56"
+      }
+    }
+  ],
+  "films": {
+    "comparison": {
+      "file": ".runtime/arena67/mine-pair-20261222T105300.415038Z/Aquila-Two-Mines.mp4",
+      "sha256": "7a00f218481b80013ca7779da7c7d6740881d8b46f12c7c39d6eb1ff23b2f8a0",
+      "poster": {
+        "file": ".runtime/arena67/mine-pair-20261222T105300.415038Z/poster.png",
+        "sha256": "b982d944cdf742ca90f48ae325e1444fb768c4c21794dd0f88aaed0b1102e555"
+      },
+      "stream": {
+        "codec_name": "h264",
+        "width": 2624,
+        "height": 936,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "50.800000",
+        "nb_read_frames": "1524",
+        "bytes": 58123053,
+        "stops": {
+          "second": 0,
+          "recall": 132,
+          "repeat": 383,
+          "gate": 803,
+          "drill": 1083,
+          "breach": 1201,
+          "home": 1463
+        }
+      },
+      "marks": [
+        [
+          "second",
+          "Second load"
+        ],
+        [
+          "recall",
+          "Call both ships back"
+        ],
+        [
+          "repeat",
+          "Stay for more"
+        ],
+        [
+          "gate",
+          "Watch the two gates"
+        ],
+        [
+          "drill",
+          "Last delivery"
+        ],
+        [
+          "breach",
+          "Wave four"
+        ],
+        [
+          "home",
+          "Compare receipts"
+        ]
+      ]
+    },
+    "3stay": {
+      "file": ".runtime/fighter-arena/20261222T103936.146454Z/Aquila-Breach.mp4",
+      "sha256": "3769ed6d8a0603a15ee9820c39858db2ac080a12b0127cf6fdeb607aaa360800",
+      "poster": {
+        "file": ".runtime/fighter-arena/20261222T103936.146454Z/frames/Loop0953.png",
+        "sha256": "812880ecba5d4314fca22317f30854b35f962d8f1e6cf763f695b60fcdc5f1d4"
+      },
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "36.700000",
+        "nb_read_frames": "1101",
+        "bytes": 35834051,
+        "stops": {
+          "second": 0,
+          "choice": 62,
+          "third": 182,
+          "thirdCut": 392,
+          "gateRush": 552,
+          "line": 702,
+          "lastBin": 832,
+          "wreck": 950,
+          "finalLift": 982,
+          "home": 1040
+        }
+      },
+      "marks": [
+        [
+          "second",
+          "Second delivery"
+        ],
+        [
+          "choice",
+          "Four iron aboard"
+        ],
+        [
+          "third",
+          "One more trip"
+        ],
+        [
+          "thirdCut",
+          "Cut deeper"
+        ],
+        [
+          "gateRush",
+          "Heavy wave"
+        ],
+        [
+          "line",
+          "Guard line"
+        ],
+        [
+          "lastBin",
+          "Last load"
+        ],
+        [
+          "wreck",
+          "Dropship lost"
+        ],
+        [
+          "finalLift",
+          "Smoke over the pad"
+        ],
+        [
+          "home",
+          "Back at port"
+        ]
+      ]
+    },
+    "1stay": {
+      "file": ".runtime/fighter-arena/20261222T104253.615016Z/Aquila-Mine.mp4",
+      "sha256": "ed18ccb212f5e01f5211bf0cb3d4e338a6f55cde61aac5845bbcf94e9b0d74ac",
+      "poster": {
+        "file": ".runtime/fighter-arena/20261222T104253.615016Z/frames/Loop1100.png",
+        "sha256": "fa8dac07db716012d3b74fed81fb0dc24f83cfa80c0373027e7f46dda7cabc2e"
+      },
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "42.433333",
+        "nb_read_frames": "1273",
+        "bytes": 38518502,
+        "stops": {
+          "second": 0,
+          "choice": 62,
+          "third": 182,
+          "thirdCut": 392,
+          "gateRush": 552,
+          "line": 702,
+          "lastBin": 832,
+          "finalLift": 982,
+          "home": 1212
+        }
+      },
+      "marks": [
+        [
+          "second",
+          "Second delivery"
+        ],
+        [
+          "choice",
+          "Four iron aboard"
+        ],
+        [
+          "third",
+          "One more trip"
+        ],
+        [
+          "thirdCut",
+          "Cut deeper"
+        ],
+        [
+          "gateRush",
+          "Heavy wave"
+        ],
+        [
+          "line",
+          "Guard line"
+        ],
+        [
+          "lastBin",
+          "Last load"
+        ],
+        [
+          "finalLift",
+          "Fight through liftoff"
+        ],
+        [
+          "home",
+          "Back at port"
+        ]
+      ]
+    },
+    "3early": {
+      "file": ".runtime/fighter-arena/20261222T104711.954867Z/Aquila-Mine.mp4",
+      "sha256": "18e9e79ff95e0d82254f4cb675deb30f6f8964907e3605303cdfdcc4fd17acbf",
+      "poster": {
+        "file": ".runtime/fighter-arena/20261222T104711.954867Z/frames/Loop0248.png",
+        "sha256": "c77e81f7a7f8c04a671fd6786f8e33c876ac4184a6842b2970ead43fbd5a1f50"
+      },
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "12.766667",
+        "nb_read_frames": "383",
+        "bytes": 9065985,
+        "stops": {
+          "second": 0,
+          "choice": 62,
+          "lift": 132,
+          "home": 322
+        }
+      },
+      "marks": [
+        [
+          "second",
+          "Second delivery"
+        ],
+        [
+          "choice",
+          "Four iron aboard"
+        ],
+        [
+          "lift",
+          "Early pickup"
+        ],
+        [
+          "home",
+          "Back at port"
+        ]
+      ]
+    },
+    "1early": {
+      "file": ".runtime/fighter-arena/20261222T104906.468260Z/Aquila-Mine.mp4",
+      "sha256": "72c11754ba0550d7a72c72775e477d435372f213f91f0b2befb78b72b2eca912",
+      "poster": {
+        "file": ".runtime/fighter-arena/20261222T104906.468260Z/frames/Loop0255.png",
+        "sha256": "2ef85eab4f30c0a9b11860931b25b4caee14d923e578db96d8040aee38fbd39a"
+      },
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "12.766667",
+        "nb_read_frames": "383",
+        "bytes": 9019970,
+        "stops": {
+          "second": 0,
+          "choice": 62,
+          "lift": 132,
+          "home": 322
+        }
+      },
+      "marks": [
+        [
+          "second",
+          "Second delivery"
+        ],
+        [
+          "choice",
+          "Four iron aboard"
+        ],
+        [
+          "lift",
+          "Early pickup"
+        ],
+        [
+          "home",
+          "Back at port"
+        ]
+      ]
+    },
+    "3cover": {
+      "file": ".runtime/fighter-arena/20261222T110305.588764Z/Aquila-Breach.mp4",
+      "sha256": "b0df6480d26e3a9dcaf2f92b4034ecc514531efde4c5803c54b1351b02eaad7e",
+      "poster": {
+        "file": ".runtime/fighter-arena/20261222T110305.588764Z/frames/Loop0336.png",
+        "sha256": "a7ba71fd4973514282415b88da5683525c8978c49450bf0b6c2148b0ec330bc0"
+      },
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "58.300000",
+        "nb_read_frames": "1749",
+        "bytes": 55856233,
+        "stops": {
+          "approach": 0,
+          "barricades": 120,
+          "reinforce": 200,
+          "incoming": 260,
+          "opposite": 430,
+          "second": 600,
+          "choice": 662,
+          "third": 782,
+          "thirdCut": 992,
+          "gateRush": 1152,
+          "line": 1302,
+          "lastBin": 1432,
+          "finalLift": 1582,
+          "wreck": 1598,
+          "home": 1688
+        }
+      },
+      "marks": [
+        [
+          "approach",
+          "Six logs available"
+        ],
+        [
+          "barricades",
+          "Raise both walls"
+        ],
+        [
+          "reinforce",
+          "Guard view"
+        ],
+        [
+          "incoming",
+          "Incoming fire"
+        ],
+        [
+          "opposite",
+          "Other flank"
+        ],
+        [
+          "second",
+          "Second delivery"
+        ],
+        [
+          "choice",
+          "Four iron aboard"
+        ],
+        [
+          "third",
+          "One more trip"
+        ],
+        [
+          "thirdCut",
+          "Cut deeper"
+        ],
+        [
+          "gateRush",
+          "Heavy wave"
+        ],
+        [
+          "line",
+          "Guard line"
+        ],
+        [
+          "lastBin",
+          "Last load"
+        ],
+        [
+          "finalLift",
+          "Fight through liftoff"
+        ],
+        [
+          "wreck",
+          "Dropship lost"
+        ],
+        [
+          "home",
+          "Back at port"
+        ]
+      ]
+    },
+    "1cover": {
+      "file": ".runtime/fighter-arena/20261222T110809.920038Z/Aquila-Mine.mp4",
+      "sha256": "ab9042d1bbc80f037e4642579e7eb25bcda17748da27f8e3f166cb1d83fa8f25",
+      "poster": {
+        "file": ".runtime/fighter-arena/20261222T110809.920038Z/frames/Loop0438.png",
+        "sha256": "46d8fb07c05874f60cd8fbe737e49e738bbea76ce1ca13b5b6a56d757964188e"
+      },
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "62.433333",
+        "nb_read_frames": "1873",
+        "bytes": 57397057,
+        "stops": {
+          "approach": 0,
+          "barricades": 120,
+          "reinforce": 200,
+          "incoming": 260,
+          "opposite": 430,
+          "second": 600,
+          "choice": 662,
+          "third": 782,
+          "thirdCut": 992,
+          "gateRush": 1152,
+          "line": 1302,
+          "lastBin": 1432,
+          "finalLift": 1582,
+          "home": 1812
+        }
+      },
+      "marks": [
+        [
+          "approach",
+          "Six logs available"
+        ],
+        [
+          "barricades",
+          "Raise both walls"
+        ],
+        [
+          "reinforce",
+          "Guard view"
+        ],
+        [
+          "incoming",
+          "Incoming fire"
+        ],
+        [
+          "opposite",
+          "Other flank"
+        ],
+        [
+          "second",
+          "Second delivery"
+        ],
+        [
+          "choice",
+          "Four iron aboard"
+        ],
+        [
+          "third",
+          "One more trip"
+        ],
+        [
+          "thirdCut",
+          "Cut deeper"
+        ],
+        [
+          "gateRush",
+          "Heavy wave"
+        ],
+        [
+          "line",
+          "Guard line"
+        ],
+        [
+          "lastBin",
+          "Last load"
+        ],
+        [
+          "finalLift",
+          "Fight through liftoff"
+        ],
+        [
+          "home",
+          "Back at port"
+        ]
+      ]
+    },
+    "trip": {
+      "file": ".runtime/fighter-arena/20261222T111245.016145Z/Aquila-Extraction.mp4",
+      "sha256": "a2d504009de373c170112715a59d617d520a7df0693d2667514be9bc22f329e2",
+      "poster": {
+        "file": ".runtime/fighter-arena/20261222T111245.016145Z/frames/Loop1150.png",
+        "sha256": "23afa70112f03e4492e38a19d300c9dc7f96ff126d788b86a12d6e901def1c98"
+      },
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "121.100000",
+        "nb_read_frames": "3633",
+        "bytes": 140567745,
+        "stops": {
+          "menu": 0,
+          "universe": 44,
+          "filters": 84,
+          "galaxy": 277,
+          "planet": 414,
+          "base": 549,
+          "loadout": 669,
+          "fitting": 873,
+          "combat": 1011,
+          "salvage": 1455,
+          "fast": 1539,
+          "repairs": 1563,
+          "haul": 1750,
+          "extract": 1757,
+          "return": 1918,
+          "flyport": 1919,
+          "pier": 2016,
+          "relay": 2196,
+          "modules": 2407,
+          "recycler": 2547,
+          "ready": 2614,
+          "collect": 2669,
+          "corvette": 2933,
+          "gantry": 3061,
+          "dockend": 3338,
+          "treasure": 3374,
+          "reveal": 3471
+        }
+      },
+      "marks": [
+        [
+          "menu",
+          "PvE Extraction"
+        ],
+        [
+          "filters",
+          "Speed and blast radius"
+        ],
+        [
+          "galaxy",
+          "Danger one"
+        ],
+        [
+          "planet",
+          "Choose a planet"
+        ],
+        [
+          "base",
+          "Found a base and fit a cutter"
+        ],
+        [
+          "fitting",
+          "Fit the cutter"
+        ],
+        [
+          "combat",
+          "Wave one"
+        ],
+        [
+          "salvage",
+          "Gather the wrecks"
+        ],
+        [
+          "repairs",
+          "Service the ship"
+        ],
+        [
+          "extract",
+          "Jump home"
+        ],
+        [
+          "flyport",
+          "Free flight"
+        ],
+        [
+          "pier",
+          "Service pier"
+        ],
+        [
+          "relay",
+          "Freight dock"
+        ],
+        [
+          "modules",
+          "Recovered modules"
+        ],
+        [
+          "recycler",
+          "Install the recycler"
+        ],
+        [
+          "ready",
+          "One minute later"
+        ],
+        [
+          "collect",
+          "Collect supplies"
+        ],
+        [
+          "corvette",
+          "Shipyard"
+        ],
+        [
+          "gantry",
+          "Inspect the ship"
+        ],
+        [
+          "treasure",
+          "Treasure Room"
+        ],
+        [
+          "reveal",
+          "Open the crate"
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "galaxy": 1433,
+    "planet": 1,
+    "systems": {
+      "264": 1,
+      "282": 3
+    },
+    "tier": 3,
+    "walkers": [
+      "Siege",
+      "Flight"
+    ],
+    "orders": [
+      1090,
+      1550
+    ],
+    "recall": 1920,
+    "coverOrder": 230,
+    "woodCost": 4,
+    "wallHealth": 48,
+    "rate": 30
+  },
+  "comparison": "Two fresh flights per danger. A third flight at each site uses the kit. The isolated yard starts with the means to build the battleship. Normal ground defenders and orbital waves. The forest opener runs as a separate battle in memory with orbital collection off and passes the returned six logs through a sealed receipt before the mine.",
+  "edit": "Both pickups start at tick 1788. Stay replays from tick 1920. Hold the last Danger 3 wreck frame for 172 frames. Show both home ports together. All other clips keep their own chapters. The wall view cuts from the opening battle to the second delivery. Shortened waits on the full trip.",
+  "corrections": "DL showed dark lettering in shadow. DM puts the wall readout on a light backing and keeps it visible through the first fight. Kept the first take for review.",
+  "timing": {
+    "throughUTC": "2026-12-22T11:34:42.473Z",
+    "elapsedMilliseconds": 3795989,
+    "scriptMillisecondsIncludingReportChecks": 28799,
+    "startUTC": "2026-12-22T10:31:26.484Z",
+    "combatMilliseconds": 22786,
+    "captureRuleTestsMilliseconds": 841,
+    "notes": "Time for automated gameplay and capture rule scripts. Review recordings, builds, encoding and inventory tracked separately. Notify at five percent per change."
+  },
+  "localVerification": {
+    "reportPlaybackHashes": 16,
+    "browserChapterTargets": 84,
+    "embeddedChapterTimes": 84,
+    "moviesMatchedByDigestInLocalLedger": 8,
+    "temporaryReviewFiles": 12529,
+    "temporaryReviewBytes": 20619587869,
+    "inventoryMissingOrReplaced": 0,
+    "inventoryUnclassified": 0
+  },
+  "limits": [
+    "Manual controls",
+    "Speaker playback",
+    "Long runs",
+    "Android",
+    "Other mine danger levels",
+    "Campaign balance across all guard orders"
+  ],
+  "protection": "Preflight before each launch, both original simulator wins, both journals, private review profiles. No injected input or external publication."
+}

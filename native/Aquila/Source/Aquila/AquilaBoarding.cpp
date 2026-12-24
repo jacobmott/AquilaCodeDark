@@ -1,4 +1,5 @@
 #include "AquilaBoarding.h"
+#include "AquilaTune.h"
 #include "Camera/PlayerCameraManager.h"
 #include "AquilaBoardingBay.h"
 #include "AquilaBridgeLayout.h"
@@ -26,6 +27,11 @@ constexpr float BoardingWalkMultiplier = 5.f;
 constexpr double BoardingMouseMultiplier = 3.;
 constexpr double OnFootLook = .28 * BoardingMouseMultiplier;
 constexpr double ExteriorLook = .35 * BoardingMouseMultiplier;
+
+double BoardingZoomFactor()
+{
+    return 1.+AquilaTune::Get(AquilaTune::MoveZoomStep)/100.;
+}
 }
 
 AAquilaBoardingWalker::AAquilaBoardingWalker()
@@ -152,6 +158,8 @@ void AAquilaBoardingWalker::RestartBoarding()
 
 void AAquilaBoardingWalker::ResetRamp()
 {
+    PendingApproach=EApproach::None;
+    WalkClearance={};
     bManualWalk=false;
     CrewWaypoints.Reset();
     ManualFootsteps.Reset();
@@ -336,8 +344,8 @@ void AAquilaBoardingWalker::SetOrbitFrame(bool bBerth,bool bResetZoom)
     }
     if (bResetZoom) OrbitRadius=Radius;
 }
-void AAquilaBoardingWalker::ZoomIn() { ZoomCamera(1./1.15); }
-void AAquilaBoardingWalker::ZoomOut() { ZoomCamera(1.15); }
+void AAquilaBoardingWalker::ZoomIn() { ZoomCamera(1./BoardingZoomFactor()); }
+void AAquilaBoardingWalker::ZoomOut() { ZoomCamera(BoardingZoomFactor()); }
 void AAquilaBoardingWalker::MainMenu()
 {
     if (auto* Viewport = GetWorld()->GetGameViewport())
@@ -364,7 +372,14 @@ void AAquilaBoardingWalker::Tick(float Seconds)
     float DX = 0, DY = 0;
     if (DuelHost && DuelHost->InWalkingRoom() && FApp::IsUnattended()) return;
     const bool ReadLook=!bOffscreen || bReviewCameraInput;
-    if (ReadLook) PC->GetInputMouseDelta(DX,DY);
+    if (ReadLook)
+    {
+        PC->GetInputMouseDelta(DX,DY);
+        const float Gain=AquilaTune::Get(AquilaTune::MoveMouseLook)/100.f;
+        DX*=Gain;
+        DY*=Gain;
+    }
+    if (PendingApproach!=EApproach::None) CheckApproach();
     if (HasHangar())
     {
         const bool Manual=!HasSurveyFlight() && !bExterior && !bOffscreen;
@@ -534,13 +549,19 @@ FString AAquilaBoardingWalker::LocationName() const
 
 bool AAquilaBoardingWalker::InLift() const
 {
+    return AtLift(GetActorLocation());
+}
+
+bool AAquilaBoardingWalker::AtLift(FVector Location) const
+{
     if (!IsDeltaTree()) return false;
-    const FVector Delta=GetActorLocation()/100.-AquilaBridge::CarPosition(LiftProgress);
+    const FVector Delta=Location/100.-AquilaBridge::CarPosition(LiftProgress);
     return FMath::Abs(Delta.X)<3.02 && FMath::Abs(Delta.Y)<2.71 && Delta.Z>.4 && Delta.Z<2.4;
 }
 
 void AAquilaBoardingWalker::UseLift()
 {
+    PendingApproach=EApproach::None;
     if (SpectatorLook || ParkedCameraTarget) return;
     if (!bExterior && !bRiding && HasSurveyFlight() && Bay->IsShuttleParked() &&
         (bAboardShuttle || Bay->CanBoardSurvey(GetActorLocation())))
@@ -550,8 +571,39 @@ void AAquilaBoardingWalker::UseLift()
     }
     if (bHangarOverview || (HasSurveyFlight() && (bAboardShuttle || (SurveyView!=ESurveyView::Personal && SurveyView!=ESurveyView::Walking)))) return;
     if (!bExterior && !bRiding && HasHangar() && Bay->UseHangar(GetActorLocation())) { SyncHangarPilot(); return; }
-    if (bExterior || bRiding || !InLift()) return;
-    StartLiftRide();
+    if (bExterior || bRiding) return;
+    if (InLift()) { StartLiftRide(); return; }
+    if (bAboardShuttle || (HasSurveyFlight() && !bManualWalk) || !GetCharacterMovement()->IsMovingOnGround()) return;
+
+    // Remember an early F only when approaching this specific entrance.
+    // Prediction selects the target. The real position still decides entry.
+    // Changing the dial only affects a new press. A queued entry keeps its deadline.
+    const double Grace=AquilaTune::Get(AquilaTune::MoveBoardingBuffer)/1000.;
+    if (Grace<=0.) return;
+    const FVector Ahead=GetActorLocation()+GetVelocity()*Grace;
+    if (AtLift(Ahead)) PendingApproach=EApproach::Lift;
+    else if (HasHangar() && (HasSurveyFlight() ? Bay->CanBoardSurvey(Ahead) : Bay->CanReboard(Ahead)))
+        PendingApproach=EApproach::Shuttle;
+    if (PendingApproach!=EApproach::None) ApproachDeadline=GetWorld()->GetTimeSeconds()+Grace;
+}
+
+void AAquilaBoardingWalker::CheckApproach()
+{
+    if (GetWorld()->GetTimeSeconds()>ApproachDeadline || bAboardShuttle || bRiding || bExterior || SpectatorLook ||
+        bHangarOverview || ParkedCameraTarget || !GetCharacterMovement()->IsMovingOnGround() ||
+        (HasSurveyFlight() && (!bManualWalk || (SurveyView!=ESurveyView::Personal && SurveyView!=ESurveyView::Walking))))
+    {
+        PendingApproach=EApproach::None;
+        return;
+    }
+    if (PendingApproach==EApproach::Lift)
+    {
+        if (!InLift()) return;
+        PendingApproach=EApproach::None;
+        StartLiftRide();
+    }
+    else if (HasHangar() && (HasSurveyFlight() ? Bay->CanBoardSurvey(GetActorLocation()) : Bay->CanReboard(GetActorLocation())))
+        UseLift();
 }
 
 void AAquilaBoardingWalker::StartLiftRide()
@@ -615,6 +667,18 @@ int32 AAquilaBoardingWalker::ShieldReading() const { return IsDeltaTree() ? Bay-
 FString AAquilaBoardingWalker::BoardingHint() const
 {
     if (SpectatorLook) return TEXT("Click a ship to follow    /    Home  Peregrine    /    Tab  Carrier    /    G  Previous view");
+    // A local lift prompt takes precedence over the generic remote-drive hint.
+    if (!bExterior && !bAboardShuttle && !bHangarOverview &&
+        (SurveyView==ESurveyView::Walking || SurveyView==ESurveyView::Personal))
+    {
+        if (bRiding)
+        {
+            const double Remaining=(bGoingUp ? 1.-LiftProgress : LiftProgress)*AquilaBridge::RideSeconds;
+            return FString::Printf(TEXT("Lift to %s    /    %d s"),bGoingUp ? TEXT("Command deck") : TEXT("Junction 01"),
+                FMath::CeilToInt32(Remaining));
+        }
+        if (InLift()) return LiftProgress==0 ? TEXT("F   Ride to Command deck") : TEXT("Move to bridge    /    F   Return to junction");
+    }
     if (HasSurveyFlight() && !bExterior && !bAboardShuttle &&
         (SurveyView==ESurveyView::Walking || SurveyView==ESurveyView::Personal))
         return CrewWalkHint();
@@ -628,8 +692,6 @@ FString AAquilaBoardingWalker::BoardingHint() const
     if (IsWatchingBridge()) return FString();
     if (IsDroneView()) return TEXT("Tab   Return to tactical station");
     if (bExterior) return TEXT("");
-    if (bRiding) return bGoingUp ? TEXT("Lift to Command deck") : TEXT("Lift to Junction 01");
-    if (InLift()) return LiftProgress==0 ? TEXT("F   Ride to Command deck") : TEXT("Move to bridge    /    F   Return to junction");
     if (bManualBridge && AtTactical())
     {
         if (!Bay->DroneLocked()) return TEXT("T   Lock training drone");

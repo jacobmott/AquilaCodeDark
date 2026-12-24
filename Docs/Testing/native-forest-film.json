@@ -1,0 +1,220 @@
+{
+  "round": 128,
+  "utc": "2026-12-22T05:07:33.691054+00:00",
+  "engine": "Epic Games Launcher Unreal 5.9.0 CL 61469031",
+  "buildTag": "DB",
+  "playingBuild": "CZ",
+  "source": {
+    "manifest": {
+      "file": ".runtime/arena67/srcDB.json",
+      "sha256": "8c1013741b0742f8c20e6202d14618ed6231c1f17e3f8970f10839e36c71aa9e"
+    },
+    "changes": [
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLandingTour.inl",
+        "sha256": "90c8da694e8c3778bd682cc1a779279f98e3f615a0eb8555bc56e74b8c19035f"
+      }
+    ],
+    "tools": [
+      {
+        "file": "scripts/ship-art-review/fighter_arena.py",
+        "sha256": "62cab367d07ca76fa1abc06785eb6e23830fab9cebb3b186b7b71a392d9ad344"
+      },
+      {
+        "file": "scripts/ship-art-review/landing_film.py",
+        "sha256": "b99bdfb09cedc92d70ae86ea959c529308a6e27ae7758312e67ecb3daa18779b"
+      },
+      {
+        "file": "scripts/ship-art-review/forest_film.py",
+        "sha256": "2ca7003ea92bff2f7b44719a1522257343b85d4e1acadf77511bc9e7036e6432"
+      },
+      {
+        "file": "scripts/tests/test_landing_film.py",
+        "sha256": "a55b7f450f906556af91100a4bce326e8924b56efb617f7a62d15c81c0c5a21a"
+      }
+    ]
+  },
+  "builds": [
+    {
+      "file": ".runtime/arena67/packageDA.log",
+      "sha256": "836af03e49c46789838cb43ddcbe5b8109b90e602936c1e0166dcf8d183d6421"
+    },
+    {
+      "file": ".runtime/arena67/packageDB.log",
+      "sha256": "01ce915f162f344003fff993926ea0a04beeacbd939a77521004e89868308251"
+    }
+  ],
+  "binary": {
+    "file": ".runtime/arena67/buildDB/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "8cca38f0922c447002f1fb5361b9da694675a8a79bc112f9e093eec6dc3d4c09"
+  },
+  "package": {
+    "file": ".runtime/arena67/buildDB/Windows/Aquila.exe",
+    "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+  },
+  "survey": {
+    "file": "Docs/Testing/native-forest-scale.json",
+    "sha256": "3bc8729c17bfab404a884e4b7f64954c34aa07c2339e4a65f416ca1df2187f18"
+  },
+  "runs": [
+    {
+      "folder": ".runtime/fighter-arena/20261222T045620.382683Z",
+      "frames": 3000,
+      "test": "Windows.Extraction",
+      "passed": true,
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T045620.382683Z/game.log",
+        "sha256": "1bdbd13813f334621b2973d96090e698d7482a2e96231dc15c0891d292ea3d21"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T045620.382683Z/result.json",
+        "sha256": "ace7f9ef9c7062a75196ae522862da4068c706a533b52134f721721e68c59cb7"
+      }
+    }
+  ],
+  "sites": [
+    {
+      "danger": 1,
+      "system": 4,
+      "planet": 3,
+      "wood": "Pine",
+      "trees": 332,
+      "squareMetres": 21389.12
+    },
+    {
+      "danger": 2,
+      "system": 5,
+      "planet": 2,
+      "wood": "Cedar",
+      "trees": 506,
+      "squareMetres": 32567.75
+    },
+    {
+      "danger": 3,
+      "system": 9,
+      "planet": 4,
+      "wood": "Redwood",
+      "trees": 677,
+      "squareMetres": 42783.92
+    },
+    {
+      "danger": 4,
+      "system": 3,
+      "planet": 4,
+      "wood": "Silverwood",
+      "trees": 1082,
+      "squareMetres": 64557.29
+    },
+    {
+      "danger": 5,
+      "system": 1,
+      "planet": 0,
+      "wood": "Starwood",
+      "trees": 1433,
+      "squareMetres": 87759.98
+    }
+  ],
+  "clip": {
+    "file": ".runtime/fighter-arena/20261222T045620.382683Z/Aquila-Forests.mp4",
+    "sha256": "6fac03ba96c25ce1399317cb7a832bd34b12dd27979ae2210bdab1dd8f504bb8",
+    "stream": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "100.000000",
+      "nb_read_frames": "3000",
+      "bytes": 174394644,
+      "stops": {
+        "pine": 0,
+        "cedar": 600,
+        "redwood": 1200,
+        "silverwood": 1800,
+        "starwood": 2400
+      },
+      "chapters": [
+        {
+          "start_time": "0.000000",
+          "end_time": "20.000000",
+          "tags": {
+            "title": "Danger 1 / Pine"
+          }
+        },
+        {
+          "start_time": "20.000000",
+          "end_time": "40.000000",
+          "tags": {
+            "title": "Danger 2 / Cedar"
+          }
+        },
+        {
+          "start_time": "40.000000",
+          "end_time": "60.000000",
+          "tags": {
+            "title": "Danger 3 / Redwood"
+          }
+        },
+        {
+          "start_time": "60.000000",
+          "end_time": "80.000000",
+          "tags": {
+            "title": "Danger 4 / Silverwood"
+          }
+        },
+        {
+          "start_time": "80.000000",
+          "end_time": "100.000000",
+          "tags": {
+            "title": "Danger 5 / Starwood"
+          }
+        }
+      ]
+    },
+    "metadata": {
+      "file": ".runtime/fighter-arena/20261222T045620.382683Z/forest.json",
+      "sha256": "68043d0166ccbf065fa0266930453f5dd959dee534c5bb99e43792a7af1a0556"
+    },
+    "poster": {
+      "file": ".runtime/fighter-arena/20261222T045620.382683Z/frames/Stand2485.png",
+      "sha256": "8da1b97f5ddb72a5a21b91d42aa06de4e0985d354405a6a6a9eb8a5b35820836"
+    }
+  },
+  "cuts": [
+    {
+      "frame": 0,
+      "landingTick": 35,
+      "lens": "Overhead"
+    },
+    {
+      "frame": 75,
+      "landingTick": 110,
+      "lens": "Dropship"
+    },
+    {
+      "frame": 165,
+      "landingTick": 405,
+      "lens": "Forester"
+    },
+    {
+      "frame": 380,
+      "landingTick": 789,
+      "lens": "Cargo"
+    },
+    {
+      "frame": 445,
+      "landingTick": 975,
+      "lens": "Unload"
+    }
+  ],
+  "notes": "Capture-only package. Resolved a shadowed camera variable before packaging. Camera cuts skip intermediate ticks. Each shot advances at 30 ticks per second. Captions show the surveyed dry land and background trees.",
+  "postflight": "After the game closed, the extra process check flagged a different editor. Confirmed FC3AutoSetupTest outside Aquila, then rechecked engine, package, both journals and both simulator victories.",
+  "protection": "Guarded isolated profile. Both journals and both original simulator wins unchanged. No injected input.",
+  "limits": "Staged survey. No travel, payout or campaign progress. Audio off. No gameplay change.",
+  "testScripts": {
+    "suite": "scripts.tests.test_landing_film",
+    "passed": 13,
+    "elapsedMs": 792
+  }
+}

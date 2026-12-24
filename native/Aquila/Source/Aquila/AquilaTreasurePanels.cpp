@@ -1,4 +1,5 @@
 #include "AquilaTreasureRoom.h"
+#include "AquilaTune.h"
 #include "AquilaInspection.h"
 #include "AquilaGameMode.h"
 #include "Components/StaticMeshComponent.h"
@@ -192,6 +193,14 @@ void AAquilaTreasureRoom::BuildPanels()
 
     // The lid carries the seal's readout. The pulse is inset on its actual diamond latch.
     Engrave(SealInfo,Lock,FTransform(Front,FVector(-.091,0,0)),.119);
+    // Keep the freight tag under the inspection plate. Every forest has the same seal.
+    TimberSeal=BridgeFrame(CrateLid,{-1.07,0,.13});
+    Part({.018,0,0},{.052,.946,.218},Bronze,false,FRotator::ZeroRotator,BoxShape,TimberSeal);
+    Part({-.009,0,0},{.006,.91,.19},Window,false,FRotator::ZeroRotator,BoxShape,TimberSeal);
+    for (double S : {-1.,1.})
+        Part({-.014,.422*S,0},{.004,.022,.128},Amber,false,FRotator::ZeroRotator,BoxShape,TimberSeal);
+    Sign(TEXT("TIMBER"),{-.016,0,0},.151,FColor(255,219,132),180.,TimberSeal);
+    TimberSeal->SetVisibility(false,true);
     auto* SealFace=Reader(SealInfo,CrateLid,FTransform(Front,FVector(-1.087,0,.13)),.972,.241);
     SealLabel=Sign(TEXT(""),{.013,0,0},.082,FColor::White,0.,SealFace);
     SealFace->SetVisibility(false,true);
@@ -287,7 +296,7 @@ bool AAquilaTreasureRoom::Review(int32 Mark,bool Click)
 
 void AAquilaTreasureRoom::Approach(int32 Index,float Seconds)
 {
-    constexpr float Duration=float(AquilaInspection::Duration);
+    const float Duration=AquilaTune::Get(AquilaTune::PortSweep)/1000.f;
     if (Index!=Nearby) RimAge=0.f;
     Nearby=Index;
     // One shared glint follows the nearest moving socket. Never rotate the glyph.

@@ -1,5 +1,6 @@
 #include "AquilaBoarding.h"
 #include "AquilaDeckRobot.h"
+#include "AquilaTune.h"
 #include "Camera/CameraTypes.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -75,12 +76,28 @@ void AAquilaBoardingWalker::UpdateWalkingBody(float Seconds)
     const FVector Here=GetActorLocation();
     const FVector Travel=Here-RobotLast;
     RobotLast=Here;
-    if (bAboardShuttle || bRiding || !RobotParts[0]->IsVisible()) return;
+    if (bAboardShuttle || bRiding || RobotParts.IsEmpty() || !RobotParts[0]->IsVisible()) return;
     const double Distance=Travel.Size2D();
-    const double Bearing=Distance>.01 ? FMath::FindDeltaAngleDegrees(GetActorRotation().Yaw,Travel.Rotation().Yaw) : 0.;
-    const double Gaze=FMath::FInterpTo(RobotGaze,FMath::Clamp(Bearing,-28.,28.),Seconds,5.);
+    const double Ahead=FVector::DotProduct(Travel,GetActorForwardVector());
+    const double Across=FVector::DotProduct(Travel,GetActorRightVector());
+    // Rolling backward should not flip the sensor between the two yaw stops.
+    double Bearing=Distance>.01 ? FMath::RadiansToDegrees(FMath::Atan2(Across,FMath::Abs(Ahead))) : 0.;
+    const double Preview=AquilaTune::Get(AquilaTune::MoveRobotLead);
+    if (Preview>0. && !bManualWalk && ManualFootsteps.IsEmpty() && CrewWaypoints.Num()>1)
+    {
+        const FVector2D Corner=CrewWaypoints.Last();
+        // Crew walk consumes a waypoint 40 cm from its center.
+        const double Anticipation=1.-FMath::SmoothStep(40.,40.+Preview,(Corner-FVector2D(Here)).Size());
+        const FVector Exit(CrewWaypoints[CrewWaypoints.Num()-2]-Corner,0.);
+        const double Next=FMath::FindDeltaAngleDegrees(GetActorRotation().Yaw,Exit.Rotation().Yaw);
+        Bearing=FMath::Lerp(Bearing,FMath::Clamp(Next,-28.,28.),Anticipation);
+    }
+    const double Target=FMath::Clamp(Bearing,-28.,28.);
+    const double Rate=AquilaTune::Get(AquilaTune::MoveRobotResponse);
+    const double Gaze=FMath::IsNearlyEqual(RobotGaze,Target,.01) ? Target :
+        FMath::Lerp(RobotGaze,Target,1.-FMath::Exp(-Rate*Seconds));
     if (Distance>.001 || RobotGaze!=Gaze)
-        MoveSurveyRobot(FVector::DotProduct(Travel,GetActorForwardVector()),Gaze);
+        MoveSurveyRobot(Ahead,Gaze);
 }
 
 #if WITH_DEV_AUTOMATION_TESTS
@@ -153,6 +170,7 @@ void AAquilaBoardingWalker::ToggleWalkingCamera()
     ParkedCameraTarget=nullptr;
     LastOutsideEye.Reset();
     LastHangarEye.Reset();
+    WalkClearance={};
     SurveyView=ESurveyView::Walking;
 }
 
@@ -165,9 +183,12 @@ void AAquilaBoardingWalker::CalcWalkingCamera(FMinimalViewInfo& View)
     FHitResult Hit;
     const bool Contact=GetWorld()->SweepSingleByChannel(Hit,Focus,Focus+Back*WalkRange,FQuat::Identity,
         ECC_Camera,FCollisionShape::MakeSphere(22.),Query);
-    const double Range=Contact ? FMath::Max(0.,double(Hit.Distance)-2.) : WalkRange;
+    const double Safe=Contact ? FMath::Max(0.,double(Hit.Distance)-2.)/WalkRange : 1.;
+    const double Range=WalkRange*WalkClearance.Resolve(Safe,GetWorld()->GetTimeSeconds());
     View.Location=Focus+Back*Range;
     View.Rotation=WalkLook;
     View.FOV=66.;
-    ShowSurveyRobot(!bAboardShuttle && Range>48.);
+    // Avoid flicker when a wall leaves the lens on the edge of the shell.
+    const bool Showing=!RobotParts.IsEmpty() && RobotParts[0]->IsVisible();
+    ShowSurveyRobot(!bAboardShuttle && Range>(Showing ? 48. : 56.));
 }

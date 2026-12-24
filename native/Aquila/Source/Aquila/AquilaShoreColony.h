@@ -7,7 +7,7 @@
 namespace AquilaShoreArt
 {
 template<typename T>
-void Colony(T&& Part,double Time)
+void Colony(T&& Part,double Time,bool bForest=false,bool bMineGate=false)
 {
     using namespace AquilaOrbitArt;
     auto Box=[&](int32 Paint,FVector P,FVector Size)
@@ -94,7 +94,9 @@ void Colony(T&& Part,double Time)
 
     // A brine pump on a tapered trestle. The walking beam, counterweights and
     // polished rod share one crank angle. Each pushrod follows both pivots.
-    const FVector Rig(7.,-21.,0.);
+    // On logging trips the salt works sit on the inland end of the road.
+    // Keep the pad, both batteries and the fighting lanes in place.
+    const FVector Rig=bForest ? FVector(87.,-1.,0.) : FVector(7.,-21.,0.);
     const FQuat Mount=FRotator(0.,-21.,0.).Quaternion();
     auto Point=[&](FVector P){ return Rig+Mount.RotateVector(P); };
     auto Plate=[&](int32 Paint,FVector P,FVector Size)
@@ -188,7 +190,8 @@ void Colony(T&& Part,double Time)
 
     // Ceramic smelter. An open cage surrounds a glowing crucible. The three
     // exhaust stacks sit behind it so that the radial louvers read from the road.
-    const FVector Site(62.,28.,0.);
+    // Leave room for the north gate tower without moving the mine rig.
+    const FVector Site=bForest ? FVector(97.,45.,0.) : bMineGate ? FVector(66.,41.,0.) : FVector(62.,28.,0.);
     const FVector Pot=Site+FVector(-2.21,-1.48,0.);
     Drum(Slate,Site+FVector(0.,0.,.52),17.3,1.04);
     Drum(Dark,Pot+FVector(0.,0.,4.12),9.4,7.78);
@@ -239,6 +242,10 @@ void Colony(T&& Part,double Time)
 
     // Three tiers of windbreaks along the saltern. The tallest are split by
     // a through-slot. Smaller leached-white terraces step toward the coast.
+    // Compress the inland district to fit the existing shelf of dry land.
+    const double Scale=bForest ? .62 : 1.;
+    const FVector Offset=bForest ? FVector(61.,24.,0.) : FVector::ZeroVector;
+    const auto District=[&](FVector P){ return Offset+P*Scale; };
     for (int32 Row=0;Row<3;++Row)
     {
         for (int32 I=0;I<10;++I)
@@ -250,7 +257,7 @@ void Colony(T&& Part,double Time)
             const FVector Lot(99.+14.7*Row+(Seed%3-1)*.92,(I-4.5)*16.4+(Row-1)*3.38,0.);
             auto Tier=[&](int32 Paint,double X,double Y,double Z,FVector Size)
             {
-                Box(Paint,Lot+FVector(X,Y,Z),Size);
+                Box(Paint,District(Lot+FVector(X,Y,Z)),Size*Scale);
             };
             const int32 Panels=Seed%3 ? Steel : Alloy;
             const int32 Strip=Seed%5 ? Ice : Lamp;
@@ -270,7 +277,7 @@ void Colony(T&& Part,double Time)
                     Tier(Panels,0.,Wing,Height*.974,{7.63,W*.39,Height*.052});
                     Tier(Strip,-3.71,Wing,Height*.91,{.38,W*.165,.28});
                     Tier(Strip,-.17,Wing+W*S*.18,Height*.7,{4.13,.16,.24});
-                    Rod(Alloy,Lot+FVector(-4.,Wing,Height*.72),Lot+FVector(-4.,-Wing,H*.49),.49);
+                    Rod(Alloy,District(Lot+FVector(-4.,Wing,Height*.72)),District(Lot+FVector(-4.,-Wing,H*.49)),.49*Scale);
                 }
                 Tier(Steel,.13,0.,H*.741,{4.33,W*.77,.94});
                 Tier(Pearl,-2.13,0.,H*.742,{.26,W*.27,.24});
@@ -306,10 +313,10 @@ void Colony(T&& Part,double Time)
     for (int32 I=0;I<9;++I)
     {
         if (I==2 || I==6) continue;
-        const FVector Bridge(113.7,16.4*(I-4.),5.62);
-        Box(Dark,Bridge,{3.75,14.,2.51});
-        Box(Alloy,Bridge+FVector(0.,0.,1.26),{4.21,14.,.57});
-        Box(Lamp,Bridge+FVector(-1.9,0.,.41),{.27,13.,.23});
+        const FVector Bridge=District({113.7,16.4*(I-4.),5.62});
+        Box(Dark,Bridge,FVector(3.75,14.,2.51)*Scale);
+        Box(Alloy,Bridge+FVector(0.,0.,1.26)*Scale,FVector(4.21,14.,.57)*Scale);
+        Box(Lamp,Bridge+FVector(-1.9,0.,.41)*Scale,FVector(.27,13.,.23)*Scale);
     }
 }
 }

@@ -128,7 +128,7 @@ FVector FAquilaFighter::GunPort(bool Glacier) const
 
 void FAquilaFighter::Recharge(double Now,double Seconds,double Capacity)
 {
-    if (Shield<Capacity && Now-LastPressure>=8.)
+    if (Shield<Capacity && Now-LastPressure>=RechargeDelay)
         Shield=FMath::Min(Capacity,Shield+3.*Seconds);
 }
 

@@ -1,0 +1,13 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Unreal round 169. You play the AI core.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-12-12_unreal.md in full.
+Report http://127.0.0.1:8984/?agentreport=1&paseoAgent=754e875d-a393-4b36-aa1d-b3a6765f79d2
+Last inbox read reports/aquila-unreal/inbox/20261222T191815Z.json. No live question.
+Windows build EX. Kestrel timber contracts lock orders before launch. Open expeditions still allow live orders.
+Browser mine http://127.0.0.1:8984/media/mine/index.html. Jake found the first choice unclear. The stacks order two or three trips.
+Four prepared flights checked. Manual controls and browser reload unverified. No mining contract in Unreal yet.
+Wait for Jake to choose whether to clarify the browser demo, move the order into Unreal or change focus.
+Game closed. No build or capture running. Local report running. Epic Launcher 5.9 only.
+Check both journals and both original wins before launch. Never inject input. Fresh full trip after gameplay polish.
+Round 146 crossed 5%. Jake notified. Keep extra test scripts paused. Read Docs/Testing/native-test-audit.md.
+Preserve 159 earlier changes and separate disk review work. No further publication authority. Keep builds, assets and unwatched footage local.
+Do not start any of this. Read, say where things stand, then wait.

@@ -1,4 +1,5 @@
 #include "AquilaTreasureRoom.h"
+#include "Components/TextRenderComponent.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "ProceduralMeshComponent.h"
 #include <initializer_list>
@@ -81,6 +82,81 @@ struct FStone
         Cut(Root,Tip-Root,Sides,{{0.,0.},{H*.16,.82*Radius,2,.21},{H*.32,Radius,4},
             {H*.68,.94*Radius,2},{H*.77,.86*Radius,4,.15},{H*.99,.075*Radius,4,.48},
             {H,0.,6}});
+    }
+
+    void Bundle(bool Pair)
+    {
+        // Tilt the cut ends towards the deck entrance. This orthonormal frame also
+        // keeps both retaining bands tangent to the trunks.
+        const FVector Along=FVector(.48,.87,.12).GetSafeNormal();
+        const FVector Across=FVector::CrossProduct(FVector::UpVector,Along).GetSafeNormal();
+        const FVector Up=FVector::CrossProduct(Along,Across);
+        const FVector Logs[]={Across*.176-Up*.12,Up*.185,-Across*.176-Up*.12};
+        auto Spoke=[&](double A) { return Across*FMath::Cos(A)+Up*FMath::Sin(A); };
+        auto Quad=[&](int32 Finish,FVector A,FVector B,FVector C,FVector D)
+        {
+            Faces[Finish].Triangle(A,B,C);
+            Faces[Finish].Triangle(A,C,D);
+        };
+        for (int32 N=0;N<3;++N)
+        {
+            if (Pair && N==1) continue;
+            const double Half=.689+.023*N;
+            const FVector Center=Logs[N]+Along*(.026-.031*N);
+            // Raised, slightly twisted lengths of bark. The cut shares the exact
+            // outline of the final strip, with the growth rings offset from its pith.
+            auto Edge=[&](int32 I,double T,double Radius)
+            {
+                const double A=I*UE_DOUBLE_TWO_PI/32.+.63*N+.085*T;
+                const double Ridge=.012*FMath::Sin(11.*A+N)+.007*FMath::Cos(4.*A);
+                const FVector Pith=Spoke(N*2.15)*.017*(1.-Radius);
+                return Center+Along*(T*Half)+Pith+Spoke(A)*(Radius*(.166+Ridge));
+            };
+            for (int32 I=0;I<32;++I)
+            {
+                constexpr int32 Bark[]={2,1,3,0,1,2,3,1,0,2,1};
+                for (int32 K=0;K<4;++K)
+                {
+                    const double A=-1.+K*.5,B=A+.5;
+                    const int32 Shade=Bark[(I+3*N)%11];
+                    Quad((I+K+N)%9 ? Shade : 1,Edge(I,A,1.),Edge(I+1,A,1.),Edge(I+1,B,1.),Edge(I,B,1.));
+                }
+                for (int32 End : {-1,1})
+                {
+                    const int32 J=I+End;
+                    constexpr double Ring[]={1.,.89,.79,.66,.57,.43,.34,.17,.1,0.};
+                    constexpr int32 Tone[]={0,6,5,4,5,4,5,4,5};
+                    for (int32 K=0;K<UE_ARRAY_COUNT(Tone);++K)
+                    {
+                        const double A=Ring[K],B=Ring[K+1];
+                        const bool Split=K<4 && I==(6+N*11)%32;
+                        Quad(Split ? 1 : Tone[K],Edge(I,End,A),Edge(J,End,A),Edge(J,End,B),Edge(I,End,B));
+                    }
+                }
+            }
+        }
+        // Sweep a beveled strap along the outside arcs, with straight runs between them.
+        const int32 Arc=Pair ? 18 : 12;
+        const int32 Steps=(Arc+1)*(Pair ? 2 : 3);
+        for (double S : {-1.,1.})
+        {
+            auto Strap=[&](int32 I,const FSection& Section)
+            {
+                const int32 Corner=(I%Steps)/(Arc+1);
+                const double A=(Corner*Arc+I%(Arc+1)-9)*UE_DOUBLE_PI/18.;
+                return Logs[Pair ? Corner*2 : Corner]+Spoke(A)*Section.Radius+Along*(S*.43+Section.Z);
+            };
+            constexpr FSection Profile[]={{-.047,.164},{-.047,.185,7},{-.036,.196,9},
+                {-.023,.196,8},{-.017,.196,9},{.017,.196,7},{.023,.196,9},
+                {.036,.196,8},{.047,.185,9},{.047,.164,7},{-.047,.164,7}};
+            for (int32 I=0;I<Steps;++I)
+            for (int32 K=1;K<UE_ARRAY_COUNT(Profile);++K)
+            {
+                const auto& A=Profile[K-1];
+                const auto& B=Profile[K];
+                Quad(B.Finish,Strap(I,A),Strap(I+1,A),Strap(I+1,B),Strap(I,B));
+            }
+        }
     }
 
     void Shape(int32 Type)
@@ -200,6 +276,49 @@ struct FStone
         }
     }
 };
+}
+
+void AAquilaTreasureRoom::RevealTimber(int32 Kind,int32 Count)
+{
+    // A partial first trip can bring back just two logs. Otherwise show a sample of three.
+    using namespace AquilaRelics;
+    if (!TimberBundle || bTimberPair!=(Count==2))
+    {
+        if (TimberBundle) TimberBundle->DestroyComponent();
+        bTimberPair=Count==2;
+        TimberBundle=NewObject<UProceduralMeshComponent>(this);
+        TimberBundle->SetupAttachment(TimberRack);
+        TimberBundle->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        TimberBundle->SetGenerateOverlapEvents(false);
+        TimberBundle->SetCastShadow(false);
+        TimberBundle->SetCanEverAffectNavigation(false);
+        FStone Stack;
+        Stack.Bundle(bTimberPair);
+        for (int32 I=0;I<UE_ARRAY_COUNT(Stack.Faces);++I)
+        {
+            const auto& Face=Stack.Faces[I];
+            TimberBundle->CreateMeshSection_LinearColor(I,Face.Vertices,Face.Indices,Face.Normals,{},{},{},false);
+            auto* Mat=UMaterialInstanceDynamic::Create(Stripe->Parent,TimberBundle);
+            Mat->SetScalarParameterValue(TEXT("Glow"),1.f);
+            TimberBundle->SetMaterial(I,Mat);
+        }
+        TimberBundle->RegisterComponent();
+    }
+    struct FPigment { FLinearColor Bark, Grain; };
+    static const FPigment Wood[AquilaWood::Count]={
+        {{.32f,.135f,.04f},{1.f,.61f,.27f}}, {{.44f,.134f,.032f},{1.f,.48f,.19f}},
+        {{.416f,.042f,.025f},{1.f,.33f,.12f}}, {{.6f,.7f,.75f},{.55f,.96f,.98f}},
+        {{.16f,.044f,.35f},{.81f,.45f,1.f}}};
+    const auto& W=Wood[Kind];
+    const FLinearColor Palette[]={W.Bark*.15f,W.Bark*.47f,W.Bark*.84f,W.Bark*1.33f,
+        W.Grain*.35f,W.Grain*.85f,W.Grain*1.36f,FLinearColor(.038f,.054f,.074f),
+        FLinearColor(.47f,.25f,.094f),FLinearColor(1.52f,.9f,.35f)};
+    for (int32 I=0;I<UE_ARRAY_COUNT(Palette);++I)
+        CastChecked<UMaterialInstanceDynamic>(TimberBundle->GetMaterial(I))->SetVectorParameterValue(TEXT("Color"),Palette[I]);
+    TimberLabel->SetText(FText::FromString(FString::Printf(TEXT("+%d  %s"),Count,AquilaWood::Name(Kind)).ToUpper()));
+    TimberLabel->SetWorldSize(16.9f);
+    const double Width=TimberLabel->GetTextLocalSize().Y;
+    if (Width>146.) TimberLabel->SetWorldSize(float(16.9*146./Width));
 }
 
 void AAquilaTreasureRoom::Sculpt(int32 Type,int32 Grade,USceneComponent* Pivot)

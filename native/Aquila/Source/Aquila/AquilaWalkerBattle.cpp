@@ -8,6 +8,39 @@ using Mode=EAquilaScoutMode;
 
 constexpr int32 FirstReserve=12, Counterattack=960;
 constexpr Role Reserves[]={Role::Drone,Role::Drone,Role::Walker,Role::Infantry};
+// The convoy has its own predictable pressure curve. Each gate opening is
+// earlier on more dangerous worlds. The opening squad is wave one.
+constexpr int32 GateTicks[]={1040,1870,2200,2490,2730,2950};
+constexpr int32 GateAdvance[]={20,115,110,105,100,95};
+static_assert(UE_ARRAY_COUNT(GateAdvance)==UE_ARRAY_COUNT(GateTicks));
+
+static void OpenGate(FAquilaLanding& L)
+{
+    ++L.Wave;
+    L.LastWaveTick=L.Tick;
+    // Let the first patrol probe the line. On the next wave the gate sends
+    // more armor, and flankers go straight for the waiting ship.
+    const int32 Count=L.Wave==2 ? 4 : FMath::Min(8,L.Wave+2+(L.Difficulty-1)/2);
+    const int32 Strength=L.Wave==2 ? 29+2*(L.Difficulty-1) : 57+7*(L.Difficulty-1)+17*(L.Wave-3);
+    for (int32 I=0;I<Count;++I)
+    {
+        auto& U=L.Units.AddDefaulted_GetRef();
+        U.bEnemy=true;
+        U.ArrivalTick=L.Tick;
+        U.Lane=-11.+22.*I/(Count-1);
+        U.At=FVector(65.,U.Lane,0.);
+        U.Yaw=180.;
+        const bool Flank=!I || I==Count-1;
+        U.Role=Flank ? Role::Drone : I==Count/2 || (Count>=7 && I==1) ? Role::Walker : Role::Infantry;
+        U.Size=Flank ? .68 : .78;
+        if (U.Heavy()) U.MountRole(Job::Assault);
+        const int32 Armor=U.Heavy() ? 228 : Flank ? 82 : 92;
+        U.HP=Armor*Strength/100;
+        // The first patrol engages the guards. Later patrols send fast
+        // flanking drones through the line while the walkers pin it down.
+        U.bBreach=Flank && (L.Wave>=4 || (L.Wave==3 && !I));
+    }
+}
 
 static FVector Body(const FAquilaGroundUnit& U)
 {
@@ -21,7 +54,18 @@ static void SetScout(FAquilaScout& Pod,Mode Next)
     Pod.bLaunched=true;
 }
 
-static void Move(FAquilaGroundUnit& U,int32 I,int32 Tick)
+// Left flankers take the wide approach. If their target cleared the road or
+// went down, they turn on the remaining lift without gaining another shot.
+static int32 BreachPad(const FAquilaLanding& L,const FAquilaGroundUnit& U,int32 I)
+{
+    if (!U.bBreach) return INDEX_NONE;
+    if (!L.Fleet()) return L.bTransportLost ? INDEX_NONE : 0;
+    const int32 Preferred=(U.ArrivalTick ? U.Lane<0. : I<9) ? 1 : 0;
+    if (L.LiftExposed(Preferred)) return Preferred;
+    return L.LiftExposed(1-Preferred) ? 1-Preferred : INDEX_NONE;
+}
+
+static void Move(FAquilaGroundUnit& U,int32 I,int32 Tick,bool HasCover=false,int32 FleetTick=0,int32 Pad=INDEX_NONE)
 {
     if (!U.HP)
     {
@@ -36,10 +80,11 @@ static void Move(FAquilaGroundUnit& U,int32 I,int32 Tick)
     }
     const bool Drone=U.Role==Role::Drone;
     const bool Reserve=I>=FirstReserve;
-    const int32 Age=Tick-(Reserve ? Counterattack : U.bEnemy ? 240 : 236+39*(I/2));
+    const int32 Launch=236+39*(I/2);
+    const int32 Age=Tick-(U.ArrivalTick ? U.ArrivalTick : Reserve ? Counterattack : U.bEnemy ? 240 : Launch);
     if (!U.bEnemy && Age<0) return;
     U.bVisible=true;
-    const FVector Before=U.At;
+    FVector Before=U.At;
     const double Side=(U.bEnemy && !Reserve ? I<9 : I%2==0) ? -1. : 1.;
     const double Dir=U.bEnemy ? -1. : 1.;
     if (U.Heavy())
@@ -72,28 +117,61 @@ static void Move(FAquilaGroundUnit& U,int32 I,int32 Tick)
         const double Stop=U.bSiege ? -6.5 : 6.9;
         const double Goal=FMath::Lerp(Stop,3.+4.5*FMath::Cos(Arc),Lift);
         const double Speed=Lift>0. ? .39 : U.bSiege ? .204 : .231;
-        if (Age>0) U.At.X+=FMath::Clamp((U.bEnemy ? 19.-Goal : Goal)-U.At.X,-Speed,Speed);
+        if (Age>0) U.At.X+=FMath::Clamp((U.bBreach ? -18. : U.bEnemy ? 19.-Goal : Goal)-U.At.X,-Speed,Speed);
         // The reserve walker uses the centre lane between the two original wrecks.
-        U.At.Y=Reserve ? 0. : Side*(3.7+3.3*(U.bEnemy ? 1. : FMath::SmoothStep(-28.,-14.,U.At.X))+Lift*2.*FMath::Sin(Arc));
+        U.At.Y=U.ArrivalTick ? U.Lane : Reserve ? 0. : Side*(3.7+3.3*(U.bEnemy ? 1. : FMath::SmoothStep(-28.,-14.,U.At.X))+Lift*2.*FMath::Sin(Arc));
         U.Bank=Lift*12.*FMath::Sin(Arc);
     }
     else
     {
         const double Stop=Drone ? -.4 : 2.;
         const double Travel=FMath::Max(0,Age)*(Drone ? .245 : .169);
-        const double X=U.bEnemy ? FMath::Max(19.-Stop,65.-Travel) : FMath::Min(Stop,-34.84+Travel);
+        const double X=U.bBreach ? FMath::Max(-18.,Before.X-(Drone ? .245 : .169)) :
+            U.bEnemy ? FMath::Max(19.-Stop,65.-Travel) : FMath::Min(Stop,-34.84+Travel);
         const double Fan=U.bEnemy ? 1. : FMath::SmoothStep(-31.,-14.,X);
         U.At.X=X;
-        U.At.Y=Side*(Reserve ? (Drone ? 6. : 9.8) : FMath::Lerp(3.6,Drone ? 2.6 : 12.5,Fan));
+        U.At.Y=U.ArrivalTick ? U.Lane : Side*(Reserve ? (Drone ? 6. : 9.8) : FMath::Lerp(3.6,Drone ? 2.6 : 12.5,Fan));
         if (Drone)
         {
             const double Rise=U.bEnemy ? 1. : FMath::SmoothStep(7.,72.,double(Age));
             const double Phase=Tick*.038+Side*1.4+(U.bEnemy ? UE_DOUBLE_PI : 0.);
-            U.At.X+=Dir*Rise*2.3*FMath::Cos(Phase*.84);
+            if (!U.bBreach) U.At.X+=Dir*Rise*2.3*FMath::Cos(Phase*.84);
             U.At.Y+=Side*Rise*1.4*FMath::Sin(Phase);
             U.At.Z=.5+Rise*(8.2+1.2*FMath::Sin(Phase*1.13));
             U.Bank=16.*Rise*Side*FMath::Sin(Phase);
         }
+    }
+    // One guard of each class rides the second ship. Late orders never
+    // move an already visible guard across the road. Both groups converge
+    // on their usual firing lanes, including the two infantry barricades.
+    if (FleetTick && !U.bEnemy && I%2==0 && FleetTick<Launch)
+    {
+        const double Door=FAquilaLanding::PadOffset(1).Y+(U.Heavy() ? 3.7 : 3.6);
+        U.At.Y=FMath::Lerp(Door,U.At.Y,FMath::SmoothStep(-30.,-8.,U.At.X));
+        if (!Age) Before.Y=U.At.Y;
+    }
+    // Ground pursuers pass through the central gap after the guards fall.
+    // The remains of a broken stack still occupy its lane.
+    if (HasCover && U.bBreach && !Drone)
+    {
+        const double Across=FMath::Abs(U.At.X-FAquilaLanding::CoverBase(0).X);
+        const double Clear=FMath::Clamp(U.At.Y,-7.4,7.4);
+        U.At.Y=FMath::Lerp(Clear,U.At.Y,FMath::SmoothStep(2.5,9.,Across));
+    }
+    if (FleetTick && U.bBreach && Pad==INDEX_NONE)
+    {
+        U.At.X=Before.X;
+        U.At.Y=Before.Y;
+    }
+    else if (FleetTick && U.bBreach)
+    {
+        // Drones peel off early. Ground attackers turn only once past the
+        // stacks. Limit lateral motion even if a recall changes their target.
+        const double Turn=Drone ? 1.-FMath::SmoothStep(5.,55.,U.At.X) :
+            1.-FMath::SmoothStep(-18.,-2.,U.At.X);
+        const double Lane=FMath::Lerp(U.At.Y,FAquilaLanding::PadOffset(Pad).Y*.8+U.At.Y*.35,Turn);
+        const double Speed=Drone ? .24 : U.Heavy() ? .20 : .16;
+        U.At.Y=Before.Y+FMath::Clamp(Lane-Before.Y,-Speed,Speed);
     }
     const FVector Delta=U.At-Before;
     const double Step=Delta.Size2D();
@@ -102,10 +180,16 @@ static void Move(FAquilaGroundUnit& U,int32 I,int32 Tick)
     if (!U.bEnemy && U.At.X<-14. && Step>.001) U.Yaw=Delta.Rotation().Yaw;
 }
 
-static int32 Pick(const TArray<FAquilaGroundUnit>& Units,const FAquilaGroundUnit& U)
+static double GunRange(const FAquilaGroundUnit& U)
 {
-    int32 Choice=INDEX_NONE;
-    double Best=1.e12;
+    return U.Role==Role::Infantry ? 38. : U.Role==Role::Drone ? 54. : 49.;
+}
+
+static int32 Pick(const TArray<FAquilaGroundUnit>& Units,const FAquilaGroundUnit& U,
+    int32 Priority=0,int32* Switches=nullptr)
+{
+    int32 Choice=INDEX_NONE,Interceptor=INDEX_NONE;
+    double Best=1.e12,BestIntercept=1.e12;
     for (int32 J=0;J<Units.Num();++J)
     {
         const auto& V=Units[J];
@@ -113,6 +197,19 @@ static int32 Pick(const TArray<FAquilaGroundUnit>& Units,const FAquilaGroundUnit
         const FVector Gap=Body(V)-Body(U);
         const double Score=Gap.SizeSquared()+5.*Gap.Y*Gap.Y+(U.Role==V.Role ? 0. : 800.);
         if (Score<Best) { Best=Score; Choice=J; }
+        if (Priority<=0 || !V.bBreach || V.Role!=Role::Drone) continue;
+        if (!(U.bSiege && U.Flight==0.) && Gap.SizeSquared()>FMath::Square(GunRange(U))) continue;
+        // Value threats by progress from the gate to the pad. A small lock
+        // bonus keeps a turret from oscillating between two close scores.
+        const double Progress=FMath::Clamp((65.-V.At.X)/83.,0.,1.);
+        const double Urgency=1.+2.*Progress+(U.Target==J ? .2 : 0.);
+        const double Cost=Score/(1.+Priority*.01*Urgency);
+        if (Cost<BestIntercept) { BestIntercept=Cost; Interceptor=J; }
+    }
+    if (BestIntercept<Best)
+    {
+        if (Switches && Interceptor!=Choice && Interceptor!=U.Target) ++*Switches;
+        return Interceptor;
     }
     return Choice;
 }
@@ -123,6 +220,45 @@ static bool Aim(FAquilaGroundUnit& U,FVector End,double Extra=0.)
     U.Yaw+=FMath::Clamp(Turn,-5.,5.);
     U.Pitch=(End-U.Pivot()).Rotation().Pitch+Extra;
     return FMath::Abs(Turn)<=5.;
+}
+
+static int32 InfantryCover(FAquilaLanding& L,FAquilaGroundUnit& Gun,int32 Damage)
+{
+    if (!L.CoverTick || L.Tick-L.CoverTick<L.CoverRise || !Gun.bEnemy ||
+        L.Units[Gun.Target].Role!=Role::Infantry) return Damage;
+    // Intersect the actual muzzle-to-torso segment with the hostile face.
+    // Shots over the top, from behind or through the central gap miss both.
+    const FVector Start=Gun.Muzzle();
+    const double Face=L.CoverBase(0).X+.5*L.CoverDepth;
+    if (Start.X<=Face || Gun.Impact.X>=Face) return Damage;
+    const FVector Stop=FMath::Lerp(Start,Gun.Impact,(Start.X-Face)/(Start.X-Gun.Impact.X));
+    const int32 Side=Stop.Y>0. ? 1 : 0;
+    if (Stop.Z<0. || Stop.Z>L.CoverHeight || FMath::Abs(Stop.Y-L.CoverBase(Side).Y)>.5*L.CoverWidth ||
+        !L.CoverHP[Side]) return Damage;
+    // Spend durability in firing order, so the breaking volley cannot absorb
+    // more than the wood left on this side. Excess damage reaches the guard.
+    const int32 Blocked=FMath::Min(Damage,L.CoverHP[Side]);
+    L.CoverHP[Side]-=Blocked;
+    L.CoverHit[Side]=9;
+    Gun.Impact=L.CoverImpact[Side]=Stop;
+    return Damage-Blocked;
+}
+
+static int32 AttackTransport(FAquilaGroundUnit& U,FAquilaLanding& L,int32 Pad)
+{
+    U.Target=INDEX_NONE;
+    U.Swing=0;
+    auto& Craft=L.Lift(Pad);
+    const double Center=-4.*(Craft.Harvesters-1);
+    const double Side=U.At.Y<L.PadOffset(Pad).Y+Center ? -1. : 1.;
+    const bool Air=U.Role==Role::Drone;
+    const FVector Goal=L.Ship(Pad)+FVector(14.,Center+(Air ? 0. : 9.*Side),Air ? 9.8 : 4.5);
+    const double Range=Air ? 43. : U.Heavy() ? 33. : 30.;
+    if (!Aim(U,Goal) || U.Cool || FVector::DistSquared(Body(U),Goal)>Range*Range) return 0;
+    U.Cool=U.Heavy() ? 29 : Air ? 18 : 16;
+    U.Flash=6;
+    U.Impact=Craft.TransportImpact=Goal;
+    return (U.Heavy() ? 18 : Air ? 10 : 6)+L.Difficulty;
 }
 
 static void Support(FAquilaGroundUnit& U,const TArray<FAquilaGroundUnit>& Units,int32 Tick,int32* Damage)
@@ -253,7 +389,7 @@ void FAquilaLanding::DeployWalkers(int32 Danger,const FAquilaLandingPlan& Plan)
 bool FAquilaLanding::Command(int32 Slot,EAquilaWalkerOrder Job)
 {
     using Mode=EAquilaScoutMode;
-    if (!bWalkers || Tick>=FinishTick() || Orders.Num()>=128 || !Units.IsValidIndex(Slot)) return false;
+    if (!bWalkers || !AnyExposed() || Orders.Num()>=128 || !Units.IsValidIndex(Slot)) return false;
     auto& U=Units[Slot];
     if (U.bEnemy || !U.HP || !U.bVisible) return false;
     if (!U.Heavy() && (U.Role!=EAquilaGroundRole::Infantry || Job<=EAquilaWalkerOrder::Flight)) return false;
@@ -279,12 +415,32 @@ bool FAquilaLanding::Command(int32 Slot,EAquilaWalkerOrder Job)
     return true;
 }
 
+int32 FAquilaLanding::NextWaveTick() const
+{
+    if (!Defended() || !AnyExposed() || Wave<1 || Wave>int32(UE_ARRAY_COUNT(AquilaWalkers::GateTicks)))
+        return INDEX_NONE;
+    const int32 Cover=DefendedMine() && Wave>=2 ? MineCoverTicks : 0;
+    const int32 Due=AquilaWalkers::GateTicks[Wave-1]-AquilaWalkers::GateAdvance[Wave-1]*(Difficulty-1)+Cover;
+    if (!Practice.bActive) return Due;
+    // Apply the new rate to time still left. Crossing a gate must never skip a wave.
+    const int32 Rate=FMath::Max(1,Practice.WavePace);
+    return Tick+(FMath::Max(0,Due*100-Practice.WaveClock)+Rate-1)/Rate;
+}
+
 void FAquilaLanding::WalkerStep()
 {
     using namespace AquilaWalkers;
+    const bool Crew=Defended();
+    if (TransportHit) --TransportHit;
+    if (Wing.TransportHit) --Wing.TransportHit;
+    for (int32& Flash : CoverHit) if (Flash>0) --Flash;
     // Append instead of reviving the first wave. Shell targets, fallen units,
     // spent scouts and the surviving guards all keep their original slots.
-    if (bSecondRun && Tick==Counterattack)
+    if (Crew)
+    {
+        if (Tick==NextWaveTick()) OpenGate(*this);
+    }
+    else if ((bSecondRun || TimberLoads>1) && Tick==Counterattack)
     {
         for (Role Kind : Reserves)
         {
@@ -295,7 +451,7 @@ void FAquilaLanding::WalkerStep()
             U.Yaw=180.;
             U.Size=U.Heavy() ? 1. : Kind==Role::Drone ? .68 : .78;
             const int32 Armor=U.Heavy() ? 228 : Kind==Role::Drone ? 82 : 92;
-            // A light pursuit patrol at every mine. Danger already determines
+            // A light pursuit patrol on a repeat trip. Danger already determines
             // how much of the squad survives the first fight to face it.
             U.HP=Armor*37/100;
             if (U.Heavy()) U.MountRole(Job::Assault);
@@ -303,6 +459,8 @@ void FAquilaLanding::WalkerStep()
     }
     TArray<int32,TInlineAllocator<FirstReserve+UE_ARRAY_COUNT(Reserves)>> Damage;
     Damage.SetNumZeroed(Units.Num());
+    const bool Overrun=Crew && (Fleet() ? AnyExposed() : !bTransportLost) && Tick>=Counterattack && !FriendlyAlive();
+    int32 HullDamage[2]={};
     for (int32 I=0;I<Units.Num();++I)
     {
         auto& U=Units[I];
@@ -310,8 +468,9 @@ void FAquilaLanding::WalkerStep()
         if (U.Hit>0) --U.Hit;
         if (U.Cool>0) --U.Cool;
         if (U.Swing && ++U.Swing>36) U.Swing=0;
-        Move(U,I,Tick);
-        if (I>=FirstReserve && Tick==Counterattack) U.Run=U.Pace=0.;
+        if (Overrun && U.bEnemy && !U.bSiege) U.bBreach=true;
+        Move(U,I,Tick,CoverTick>0,FleetTick,BreachPad(*this,U,I));
+        if (I>=FirstReserve && Tick==(Crew ? U.ArrivalTick : Counterattack)) U.Run=U.Pace=0.;
     }
     for (auto& F : Forts)
     {
@@ -356,11 +515,19 @@ void FAquilaLanding::WalkerStep()
         if (!U.bVisible) continue;
         if (U.Heavy() || U.Role==Role::Infantry) Support(U,Units,Tick,Damage.GetData());
         if (!U.HP || (!U.bEnemy && U.At.X<-20.) || Tick<342) continue;
-        U.Target=Pick(Units,U);
-        if (U.ModeTicks || (U.Flight>0. && U.Flight<.94)) continue;
+        if (U.bBreach)
+        {
+            const int32 Pad=BreachPad(*this,U,I);
+            if (Pad!=INDEX_NONE) HullDamage[Pad]+=AttackTransport(U,*this,Pad);
+            continue;
+        }
         const auto& Fort=Forts[U.bEnemy ? 0 : 1];
         const bool Cannon=U.bSiege && U.Flight==0.;
         const bool Bombard=Cannon && Fort.HP>0 && (U.Scout.bSpotted || Tick>=482);
+        const bool Changing=U.ModeTicks || (U.Flight>0. && U.Flight<.94);
+        const bool Protect=Practice.bActive && !U.bEnemy && !Changing && !Bombard && !U.Swing && AnyExposed();
+        U.Target=Protect ? Pick(Units,U,Practice.Threat,&Practice.Retargets) : Pick(Units,U);
+        if (Changing) continue;
         if (U.Target==INDEX_NONE && !Bombard) { U.Pitch*=.89; continue; }
         const FVector Goal=Bombard ? Fort.At+FVector(U.bEnemy ? 2.6 : -2.6,0.,3.3) : Body(Units[U.Target]);
         const double Distance=FVector::Dist(Body(U),Goal);
@@ -386,17 +553,24 @@ void FAquilaLanding::WalkerStep()
             Round.To=Goal;
             Round.Target=Bombard ? INDEX_NONE : U.Target;
             Round.bEnemy=U.bEnemy;
+            U.Impact=Goal;
             U.Cool=48;
         }
         else
         {
             const bool Foot=U.Role==Role::Infantry;
             const bool Air=U.Role==Role::Drone;
-            if (Distance>(Foot ? 38. : Air ? 54. : 49.)) continue;
+            if (Distance>GunRange(U)) continue;
             U.Cool=Foot ? 13 : Air ? 18 : U.Flight>0. ? 10 : 8;
-            Damage[U.Target]+=Foot ? 4 : Air ? 5 : 7;
+            U.Impact=Goal;
+            Damage[U.Target]+=InfantryCover(*this,U,Foot ? 4 : Air ? 5 : 7);
         }
-        U.Impact=Goal;
+        // A dial change never cancels the reload already in progress.
+        if (Practice.bActive && !U.bEnemy)
+        {
+            const int32 Rate=FMath::Clamp(Practice.Fire,25,300);
+            U.Cool=(100*U.Cool+Rate/2)/Rate;
+        }
         U.Flash=6;
     }
     for (int32 I=0;I<Units.Num();++I)
@@ -409,5 +583,20 @@ void FAquilaLanding::WalkerStep()
     }
     for (auto& U : Units)
         if (!U.HP || (U.Target!=INDEX_NONE && !Units[U.Target].HP)) U.Target=INDEX_NONE;
-    if (Tick==FinishTick()) bWon=FriendlyAlive()>0 && !EnemyAlive();
+    for (int32 Pad=0;Pad<2;++Pad)
+    {
+        if (!HullDamage[Pad]) continue;
+        auto& Craft=Lift(Pad);
+        Craft.TransportHit=9;
+        Craft.TransportHP=FMath::Max(0,Craft.TransportHP-HullDamage[Pad]);
+        if (!Craft.TransportHP)
+        {
+            Craft.bTransportLost=true;
+            Craft.TransportLostTick=Tick;
+        }
+    }
+    // Escaping the stronghold depends on clearing the field alive, even if
+    // more attackers remain. Destruction during the climb still costs all cargo.
+    if (Tick==FinishTick())
+        bWon=Fleet() ? LiftRecovered(0) || LiftRecovered(1) : Crew ? !bTransportLost : FriendlyAlive()>0 && !EnemyAlive();
 }

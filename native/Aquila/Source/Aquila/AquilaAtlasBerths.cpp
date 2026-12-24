@@ -1,4 +1,5 @@
 #include "AquilaAtlas.h"
+#include "AquilaWood.h"
 #include "AquilaGameMode.h"
 #include "AquilaOrbitStage.h"
 
@@ -19,8 +20,14 @@ void AAquilaAtlas::DrawServices(const FAquilaBase* Base)
         {
             const double A=(I-2)*.456+.089*FMath::Sin(Time*.59);
             const FVector At(-925.*FMath::Cos(A),925.*FMath::Sin(A),136.+47.*FMath::Cos(2.*A+Time*.91));
-            DockProp(Visit+Views[I],Kinds[I],At,106.,Names[I]);
+            FString Info=Names[I];
+            if (Views[I]==Construction) Info+=TEXT("\n")+Base->FleetBrief();
+            else if (Views[I]==Outfitting && Base->Docked())
+                Info+=FString::Printf(TEXT("\n%s / %d crates\nLoad %d / %s"),FAquilaRaidFit::Name(Base->Fit.Tier),
+                    Base->Fit.Capacity(),Base->Fit.Cost(),*Base->StockAfter(Base->Fit.Cost()));
+            DockProp(Visit+Views[I],Kinds[I],At,106.,Info);
         }
+        DockProp(TimberDeck,DockModels::SurveyRobot,{-919.,-318.,-71.},86.,TEXT("K   /   Dropship Kestrel\nTimber missions"));
         DockProp(ExitDeck,DockModels::Return,{-919.,0.,-94.},54.,TEXT("Station"));
         return;
     }
@@ -45,7 +52,7 @@ void AAquilaAtlas::DrawFitting(const FAquilaBase& Base)
     {
         const FString Brief=TEXT("Walker orders  [G]\n")+Draft.Summary()+
             (F.Gear[0] ? TEXT("\nDeployment affects trust.") : TEXT("\nPack fighter stores to deploy."))+
-            TEXT("\n")+Yard.MineBrief(World);
+            TEXT("\n")+Yard.MineBrief(World)+TEXT("\n")+AquilaWood::Survey(World)+AquilaWood::Protection(World,F.Tier);
         DockProp(Visit+Muster,DockModels::SurveyRobot,{-289.,-350.,556.},71.,Brief,Draft.Custom());
     }
     const bool Ready=Base.Fleet[F.Tier]>0;
@@ -65,17 +72,27 @@ void AAquilaAtlas::DrawFitting(const FAquilaBase& Base)
     {
         const double A=(I-2)*.393;
         const FVector P(-500.*FMath::Cos(A),557.*FMath::Sin(A),256.+8.*FMath::Cos(A+Time*.72));
-        const FString Name=F.Bays()==Base.Bays() ?
-            FString::Printf(TEXT("%s  %d  /  Full"),Names[I],F.Gear[I]) :
-            FString::Printf(TEXT("%s  %d  /  Costs %d"),Names[I],F.Gear[I],I ? 1 : 2);
+        FAquilaRaidFit Added=F;
+        ++Added.Gear[I];
+        const bool Space=F.Bays()<Base.Bays();
+        FString Name=FString::Printf(TEXT("%s  %d"),Names[I],F.Gear[I]);
+        if (!Space) Name+=TEXT("  /  Full\nUnload gear or expand the yard");
+        else
+        {
+            Name+=FString::Printf(TEXT("  /  Costs %d\nLoad %d  /  %s"),Added.Cost()-F.Cost(),Added.Cost(),*Base.StockAfter(Added.Cost()));
+            if (I==4) Name+=FString::Printf(TEXT("\nCapacity %d to %d crates"),F.Capacity(),Added.Capacity());
+        }
         // Metal feet and coloured bay lamps keep each tool distinct against the truss.
         if (OpenTime>.5f) Stage->Shape(Dark,P-FVector(0.,0.,65.),{102.,106.,12.},FRotator(0.,45.,0.).Quaternion());
-        DockProp(Pack+I,Kinds[I],P,74.,Name,true);
+        DockProp(Pack+I,Kinds[I],P,74.,Name,Space && Added.Cost()<=Base.Stock);
         if (F.Gear[I])
         {
             // Extend a pull handle in front of the shelf and cant it toward the aisle.
             const FVector Grip=P-FVector(98.*FMath::Cos(A),-98.*FMath::Sin(A),52.);
-            DockProp(Unpack+I,DockModels::Minus,Grip,33.,FString(TEXT("Unload  "))+Names[I]);
+            FAquilaRaidFit Removed=F;
+            --Removed.Gear[I];
+            DockProp(Unpack+I,DockModels::Minus,Grip,33.,FString::Printf(TEXT("Unload  %s\nLoad %d  /  %s"),Names[I],
+                Removed.Cost(),*Base.StockAfter(Removed.Cost())));
             if (OpenTime>.7f)
             {
                 for (double Side : {-1.,1.})
@@ -112,32 +129,4 @@ void AAquilaAtlas::DrawFitting(const FAquilaBase& Base)
     }
     else DockProp(Visit+Construction,DockModels::Tower,{0.,0.,412.},123.,TEXT("Build ship"));
     DockProp(ExitDeck,DockModels::Return,{-256.,-542.,581.},59.,TEXT("Station"));
-}
-
-void AAquilaAtlas::DrawConstruction(const FAquilaBase& Base)
-{
-    const FVector C(-297.,-823.,200.),Right(-.477,.879,0.);
-    auto Site=[&](double X,double Z)
-    {
-        return C+Right*X+FVector(.879,.477,0.)*(X*X*.00085)+FVector(0.,0.,Z);
-    };
-    for (int32 I=0; I<4; ++I)
-    {
-        const double S=(I-1.5)*213.;
-        const int32 Price=FAquilaRaidFit::Price(I);
-        const bool Unlocked=I<=Base.Unlocked || (I==Base.Unlocked+1 && Base.Secured>=Price);
-        const bool Docked=Base.Fleet[I]>0;
-        const TCHAR* Hull=FAquilaRaidFit::Name(I);
-        const FString Name=Docked ? FString::Printf(TEXT("%s  %d  /  x%d"),Hull,Base.Berths[I][0],Base.Fleet[I]) :
-            Unlocked ? FString(Hull) : I>Base.Unlocked+1 ? FString(TEXT("Build previous class")) :
-            FString::Printf(TEXT("%s  /  %d more crates"),Hull,Price-Base.Secured);
-        DockProp(Docked ? SelectHull+I : Inspect+I,DockModels::Hull0+I,Site(S,13.),96.,Name,Docked && Base.Fit.Tier==I);
-        if (Unlocked)
-            DockProp(BuildHull+I,DockModels::Add,Site(S,-119.),44.,
-                FString::Printf(TEXT("Build  %d  /  Stock %d"),Price,Base.Stock),Base.Stock>=Price);
-    }
-    if (Base.City<3) DockProp(Growth,DockModels::Tower,Site(-239.,213.),70.,
-        FString::Printf(TEXT("Expand  10  /  Stock %d"),Base.Stock),Base.Stock>=10);
-    DockProp(Shift,DockModels::Wrench,Site(5.,205.),65.,Base.Stock<8 ? TEXT("Work  +2") : TEXT("Work one shift"),Base.Stock<8 || Yard.Days);
-    DockProp(ExitDeck,DockModels::Return,Site(256.,203.),62.,TEXT("Station"));
 }

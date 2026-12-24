@@ -1,7 +1,10 @@
 #include "AquilaBoardingBay.h"
 #include "AquilaBridgeLayout.h"
+#include "AquilaInspection.h"
+#include "AquilaTune.h"
 #include "Components/BoxComponent.h"
 #include "Components/SceneComponent.h"
+#include "Components/TextRenderComponent.h"
 #include "Materials/MaterialInstanceDynamic.h"
 
 USceneComponent* AAquilaBoardingBay::BridgeFrame(USceneComponent* Parent,FVector Position)
@@ -157,18 +160,49 @@ void AAquilaBoardingBay::UpdateDuelInstruments(const FAquilaCampaign& Duel)
 {
     // Reflected light on the window sill identifies a hit on this ship, even when the bow hides the contact.
     const FLinearColor Idle(.008f,.03f,.045f);
-    const int32 Latest=Duel.Impacts.FindLastByPredicate([this](const FAquilaImpact& Hit) {
-        return Hit.bTargetEnemy==!bDeltaTree && (Hit.bShield || Hit.bHull || Hit.bBlocked) && Hit.Age<.58;
-    });
-    FLinearColor Light=Idle;
-    if (Latest!=INDEX_NONE)
+    // A shield graze must not mask a breach in the same volley. Newer hits win ties.
+    const FAquilaImpact* Focus=nullptr;
+    int32 Priority=0;
+    const double Hold=AquilaTune::Get(AquilaTune::FightBridgeHold)/1000.;
+    for (const auto& Hit : Duel.Impacts)
     {
-        const auto& Hit=Duel.Impacts[Latest];
-        const float Pulse=FMath::Square(1.f-float(Hit.Age/.58));
-        const FLinearColor Strike=Hit.bShield ? FLinearColor(.05f,2.8f,4.2f) : FLinearColor(4.f,.8f,.07f);
+        if (Hit.bTargetEnemy==bDeltaTree || Hit.Age>Hold) continue;
+        const int32 Severity=Hit.bHull ? 3 : Hit.bBlocked ? 2 : Hit.bShield ? 1 : 0;
+        if (!Severity) continue;
+        const int32 Rank=Severity+(Hit.Age<.58 ? 3 : 0);
+        if (Rank>Priority || (Focus && Rank==Priority && Hit.Age<Focus->Age))
+        {
+            Focus=&Hit;
+            Priority=Rank;
+        }
+    }
+    FLinearColor Light=Idle;
+    const bool Failure=Duel.CoreFailing(!bDeltaTree);
+    if (Failure) Light=FLinearColor(1.8f,.075f,.025f);
+    else if (Focus && Focus->Age<.58)
+    {
+        const float Pulse=AquilaInspection::ReducedMotion() ? .18f : FMath::Square(1.f-float(Focus->Age/.58));
+        const FLinearColor Strike=Focus->bHull ? FLinearColor(4.f,.29f,.04f) :
+            Focus->bBlocked ? FLinearColor(2.7f,1.3f,.07f) : FLinearColor(.05f,2.8f,4.2f);
         Light=FMath::Lerp(Idle,Strike,Pulse);
     }
     Materials[ImpactRail]->SetVectorParameterValue(TEXT("Color"),Light);
+    if (!StationReadout) return;
+    FString Reading;
+    if (Failure)
+    {
+        const double Left=Duel.DuelStats->Flight->Stores[int32(!bDeltaTree)].BreakupAt-Duel.BattleTime;
+        Reading=FString::Printf(TEXT("CORE FAILURE  %.1fs"),FMath::CeilToInt(FMath::Max(0.,Left)*10.)*.1);
+    }
+    else if (Focus)
+    {
+        const auto Side=AquilaArmorSections::FromContact(Focus->LocalContact);
+        Reading=FString::Printf(TEXT("%s  /  %s"),Side==EAquilaHullSide::None ? TEXT("SHIP") : AquilaArmorSections::Name(Side),
+            Focus->bHull ? TEXT("HULL HIT") : Focus->bBlocked ? TEXT("BLOCKED") : TEXT("SHIELD HIT"));
+    }
+    else Reading=FString::Printf(TEXT("SHIELD %.0f  /  HULL %.0f"),bDeltaTree ? Duel.Shield : Duel.EnemyShield,
+        bDeltaTree ? Duel.Hull : Duel.EnemyHull);
+    if (StationReadout->Text.ToString()!=Reading) StationReadout->SetText(FText::FromString(Reading));
 }
 
 void AAquilaBoardingBay::SetLift(double Progress,bool bTravelling)

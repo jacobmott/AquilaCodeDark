@@ -1,5 +1,7 @@
 #include "AquilaFlightPawn.h"
 #include "AquilaGameMode.h"
+#include "AquilaInspection.h"
+#include "AquilaTune.h"
 
 namespace AquilaMovie
 {
@@ -29,7 +31,8 @@ FShot ArenaShot(const FAquilaFighterArena& A,FShot Current,double Age,double Sin
     if (!A.Engaged()) return {EView::Wide,TEXT("Final exchange")};
     const FVector P=A.Pilot(1).Position-A.Pilot(0).Position;
     const FVector V=A.Pilot(1).Velocity-A.Pilot(0).Velocity;
-    const double Closest=FMath::Clamp(-(P|V)/FMath::Max(1.,V.SizeSquared()),0.,1.3);
+    const double LookAhead=AquilaTune::Get(AquilaTune::FightPassLead)/1000.;
+    const double Closest=FMath::Clamp(-(P|V)/FMath::Max(1.,V.SizeSquared()),0.,LookAhead);
     const bool Merge=(P+V*Closest).SizeSquared()<FMath::Square(152.*A.Unit);
     // A firing solution clears the muzzle. The eye sits farther back and needs
     // space on its own side of the cockpit, especially after a crossing.
@@ -46,7 +49,7 @@ FShot ArenaShot(const FAquilaFighterArena& A,FShot Current,double Age,double Sin
         (A.Pilot(Current.Side).Forward | (Current.Side ? -P : P).GetSafeNormal())<.82;
     if (Merge && (Age>=1.6 || LostGun || LostNose || Current.View==EView::Wide))
         return {EView::Wide,TEXT("Close pass")};
-    if (Age<2.8 && !LostGun && !LostNose) return Current;
+    if (Age<AquilaTune::Get(AquilaTune::FightArenaHold)/1000. && !LostGun && !LostNose) return Current;
     const int32 Other=Current.Side==0 ? 1 : 0;
     // Give the viewer time outside between two fast onboard shots.
     if (SinceGun>6. && Current.View!=EView::Turret && Current.View!=EView::Pilot && !Merge)
@@ -104,12 +107,14 @@ bool DeckUnderFire(const FAquilaCampaign& C,int32 Side)
 {
     // An armor blast can engulf a shoulder camera for several seconds.
     // Stay outside the defending ship until the local effects clear.
-    return C.Impacts.ContainsByPredicate([Side](const FAquilaImpact& Hit){
-        return int32(Hit.bTargetEnemy)==Side && !Hit.bShield && Hit.Age<1.25;
+    const double Delay=AquilaTune::Get(AquilaTune::FightDeckHold)/1000.;
+    return C.Impacts.ContainsByPredicate([Side,Delay](const FAquilaImpact& Hit){
+        return int32(Hit.bTargetEnemy)==Side && !Hit.bShield && Hit.Age<Delay;
     });
 }
 
-FShot CarrierShot(const FAquilaCampaign& C,FShot Current,double Age,double SinceGun,double SinceEscort,bool Lost)
+FShot CarrierShot(const FAquilaCampaign& C,FShot Current,double Age,double SinceGun,double SinceEscort,bool Lost,
+    FVector& ApproachSide)
 {
     for (int32 Side=0; Side<2; ++Side)
         if (C.CoreFailing(Side!=0)) return {EView::Breakup,TEXT("Core failing"),Side};
@@ -117,7 +122,7 @@ FShot CarrierShot(const FAquilaCampaign& C,FShot Current,double Age,double Since
         return {EView::Breakup,TEXT("Wreckage"),Current.View==EView::Breakup ? Current.Side : C.Wrecks[0] ? 0 : 1};
     if (Current.View==EView::Turret && DeckUnderFire(C,Current.Side))
         return {EView::Impact,TEXT("Deck under fire"),Current.Side};
-    if (Age<3.8 && !Lost) return Current;
+    if (Age<AquilaTune::Get(AquilaTune::FightCarrierHold)/1000. && !Lost) return Current;
     const int32 Other=Current.Side==0 ? 1 : 0;
     const auto& Flight=C.DuelStats->Flight;
     if (Flight && SinceEscort>15.)
@@ -143,7 +148,7 @@ FShot CarrierShot(const FAquilaCampaign& C,FShot Current,double Age,double Since
     {
         // A closing round can still miss or be intercepted. Anticipate the
         // approach without rolling the simulation forward or guessing damage.
-        double Soonest=1.3;
+        double Soonest=AquilaTune::Get(AquilaTune::FightIncomingLead)/1000.;
         int32 Incoming=INDEX_NONE;
         for (const auto& Round : C.Rounds)
         {
@@ -157,6 +162,7 @@ FShot CarrierShot(const FAquilaCampaign& C,FShot Current,double Age,double Since
             {
                 Soonest=Approach;
                 Incoming=Side;
+                ApproachSide=P.GetSafeNormal();
             }
         }
         if (Incoming!=INDEX_NONE) return {EView::Impact,TEXT("Incoming fire"),Incoming};
@@ -166,8 +172,13 @@ FShot CarrierShot(const FAquilaCampaign& C,FShot Current,double Age,double Since
             if (Hit.Age>.55 || Hit.bDestroyed) continue;
             if (!Best || (Hit.bHull && !Best->bHull) || (Hit.bHull==Best->bHull && Hit.Age<Best->Age)) Best=&Hit;
         }
-        if (Best) return {EView::Impact,Best->bHull ? TEXT("Hull hit") : Best->bShield ? TEXT("Shield hit") :
-            TEXT("Armor hit"),int32(Best->bTargetEnemy)};
+        if (Best)
+        {
+            ApproachSide=C.HullFacing(Best->bTargetEnemy).RotateVector(
+                Best->SurfaceNormal.GetSafeNormal(UE_SMALL_NUMBER,Best->LocalContact.GetSafeNormal()));
+            return {EView::Impact,Best->bHull ? TEXT("Hull hit") : Best->bBlocked ? TEXT("Armor hit") :
+                TEXT("Shield hit"),int32(Best->bTargetEnemy)};
+        }
     }
     if (!Lost && Current.View==EView::Track && Age<7.) return Current;
     if (Current.View==EView::Track) return {EView::Wide,TEXT("Both carriers")};
@@ -216,8 +227,9 @@ void AAquilaFlightPawn::DirectMovieNight()
     const bool LostGun=MovieShot.View==EView::Turret && !A && !CarrierGunOnline();
     const bool LostEscort=MovieShot.View==EView::Escort && (!C.DuelStats || !C.DuelStats->Flight ||
         !C.DuelStats->Flight->Stores[MovieShot.Side].Fighters[MovieShot.Slot].Flying());
+    FVector ApproachSide=FVector::ZeroVector;
     const auto Next=A ? AquilaMovie::ArenaShot(*A,MovieShot,Age,Now-MovieLastGun) :
-        AquilaMovie::CarrierShot(C,MovieShot,Age,Now-MovieLastGun,Now-MovieLastEscort,LostGun || LostEscort);
+        AquilaMovie::CarrierShot(C,MovieShot,Age,Now-MovieLastGun,Now-MovieLastEscort,LostGun || LostEscort,ApproachSide);
     const int32 Side=Next.Side;
     const bool Cut=Start || Next.View!=MovieShot.View || Side!=MovieShot.Side || Next.Slot!=MovieShot.Slot;
     MovieShot=Next;
@@ -230,7 +242,8 @@ void AAquilaFlightPawn::DirectMovieNight()
         UE_LOG(LogTemp,Display,TEXT("Movie Night | %.3f | view %s | reason %s | side %d | slot %d | cut %d"),
             Now,AquilaMovie::ViewName(Next.View),Next.Reason,Side,Next.Slot,MovieNightCuts);
     }
-    const double Move=FMath::SmoothStep(0.,A ? 3. : 4.,Now-MovieCutAt);
+    const double Travel=AquilaInspection::ReducedMotion() ? 0. : AquilaTune::Get(AquilaTune::FightTravel)/100.;
+    const double Move=Travel*FMath::SmoothStep(0.,A ? 3. : 4.,Now-MovieCutAt);
     if (A)
     {
         if (Cut)
@@ -265,8 +278,12 @@ void AAquilaFlightPawn::DirectMovieNight()
             FVector Across=(Side ? C.ShipPosition : C.EnemyPosition)-Focus;
             if (C.CoreFailing(Side!=0))
                 Across=C.HullFacing(Side!=0).RotateVector(C.DuelStats->Flight->Stores[Side].BreachNormal);
-            OrbitYaw=FRotator::NormalizeAxis(Across.Rotation().Yaw+143.);
-            OrbitPitch=24.f;
+            // Frame the incoming round or the side that was hit. Freeze this bearing
+            // for the whole shot so crossing volleys cannot whip the camera around.
+            else if (!ApproachSide.IsNearlyZero()) Across=ApproachSide;
+            const FRotator Bearing=Across.Rotation();
+            OrbitYaw=FRotator::NormalizeAxis(Bearing.Yaw+143.);
+            OrbitPitch=FMath::Clamp(24.+Bearing.Pitch*.72,-46.,61.);
         }
         OrbitDistance=Next.View==EView::Breakup ? 1920.+1070.*Move : 1900.-360.*Move;
         FrameFreeView(Wreck ? Wreck->Origin+Wreck->Velocity*Wreck->Age : Focus);

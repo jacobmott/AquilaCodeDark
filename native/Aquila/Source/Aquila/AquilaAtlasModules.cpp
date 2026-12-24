@@ -1,4 +1,5 @@
 #include "AquilaAtlas.h"
+#include "AquilaInspection.h"
 #include "AquilaGameMode.h"
 #include "AquilaOrbitStage.h"
 
@@ -6,6 +7,7 @@ namespace DockArt=AquilaDockArt;
 
 void AAquilaAtlas::DrawDockLights(FVector At,double R,int32 Material,double Phase)
 {
+    if (AquilaInspection::ReducedMotion()) Phase=0.;
     auto Edge=[&](double A){return At+FVector(FMath::Cos(A)*R,FMath::Sin(A)*R,0.);};
     for (int32 I=0; I<24; ++I)
     {
@@ -47,13 +49,14 @@ void AAquilaAtlas::DockTarget(int32 Key,FVector At,double Radius,const FString& 
 
 void AAquilaAtlas::DockProp(int32 Key,int32 Kind,FVector At,double Radius,const FString& Hint,bool Lit)
 {
-    const double Open=FMath::SmoothStep(0.,1.,double(OpenTime));
+    const bool Still=AquilaInspection::ReducedMotion();
+    const double Open=Still ? 1. : FMath::SmoothStep(0.,1.,double(OpenTime));
     if (Open<.01) return;
     At.Z-=Radius*1.2*(1.-Open);
-    At.Z+=Radius*.045*FMath::Sin(Time*1.7+Key);
+    if (!Still) At.Z+=Radius*.045*FMath::Sin(Time*1.7+Key);
     const bool Hover=Focus==Key;
     const double R=Radius*Open;
-    const double Spin=Kind==DockArt::Add || Kind==DockArt::Minus || Kind==DockArt::Return ? 0. :
+    const double Spin=Still || Kind==DockArt::Add || Kind==DockArt::Minus || Kind==DockArt::Return ? 0. :
         FMath::Sin(Time*.74+Key)*12.;
     Stage->Prop(Kind,At,R,Spin,Lit || Hover);
     // The tool and its control shoe share the same pose. Highlighting never moves the target.
@@ -79,6 +82,16 @@ void AAquilaAtlas::DrawPort()
     if (!Stage) return;
     const FAquilaBase* Base=Yard.Bases.Find(Region);
     Stage->YardEye=Eye;
+    if (Base && Deck==Construction && (HullPass>=0. || (Course<=0.f && bAutoFrame)) && !bPortFault && !Mode->bCargoFault)
+    {
+        // Keep one uninterrupted planetary horizon from the open floor to the berth.
+        const auto World=AquilaAtlas::Describe(Region,Star,Planet);
+        Stage->StartFrame(World,Time,Eye);
+        Stage->DrawHorizon(Eye,World);
+        DrawConstruction(*Base);
+        Stage->FinishFrame();
+        return;
+    }
     Stage->RenderYard(AquilaAtlas::Describe(Region,Star,Planet),Base,Time);
     if (Base) DrawTank(*Base,FDateTime::UtcNow().ToUnixTimestamp());
     if (bPortFault || Mode->bCargoFault)
@@ -87,6 +100,7 @@ void AAquilaAtlas::DrawPort()
         return;
     }
     if (Base && Deck==Muster) { DrawMuster(); return; }
+    if (Base && Deck==Construction) { DrawConstruction(*Base); return; }
     // Keep the other districts reachable when a spectator flies away from a close camera.
     if (Deck==ApproachView || (!bAutoFrame && Base && Deck!=Concourse))
     {
@@ -122,6 +136,18 @@ void AAquilaAtlas::DrawPort()
         }
         if (Deck!=Logistics) DockTarget(Visit+Logistics,{-676.,411.,40.},126.,TEXT("Freight"));
         if (Deck!=Construction) DockTarget(Visit+Construction,{97.,-655.,107.},183.,TEXT("Shipyard"));
+        if (Deck==ApproachView)
+        {
+            DockProp(TimberDeck,DockArt::SurveyRobot,{-734.,278.,214.},73.,TEXT("K   /   Dropship Kestrel\nTimber missions"));
+            // A stamped K on the stand, with the normal inspection seal for the contract name.
+            if (OpenTime>.78f)
+            {
+                Stage->Shape(AquilaOrbitArt::Slate,{-780.,277.,139.},{11.,65.,51.});
+                Stage->Segment(AquilaOrbitArt::Mint,{-787.,266.,123.},{-787.,266.,155.},5.);
+                for (double Side : {-1.,1.})
+                    Stage->Segment(AquilaOrbitArt::Mint,{-787.,266.,139.},{-787.,290.,139.+16.*Side},5.);
+            }
+        }
         if (Deck!=Navigation) DockTarget(Visit+Navigation,{97.,655.,107.},183.,TEXT("Charts"));
         for (int32 I=0; I<16; ++I)
         {
@@ -168,7 +194,6 @@ void AAquilaAtlas::DrawPort()
     {
         if (Deck==Industry || Deck==Logistics) DrawModules(*Base);
         if (Deck==Outfitting) DrawFitting(*Base);
-        if (Deck==Construction) DrawConstruction(*Base);
     }
 }
 
@@ -205,13 +230,14 @@ void AAquilaAtlas::DrawTank(const FAquilaBase& Base,int64 Now)
     Stage->Shape(Ready ? Mint : Dark,Foot+FVector(0.,0.,210.),{62.,63.,6.});
     if (Ready)
     {
-        const FVector Cargo=Foot+FVector(0.,0.,247.+6.*FMath::Sin(Time*2.));
-        Stage->Prop(DockArt::Crate,Cargo,40.,Time*37.,true);
+        const double Motion=AquilaInspection::ReducedMotion() ? 0. : Time;
+        const FVector Cargo=Foot+FVector(0.,0.,247.+6.*FMath::Sin(Motion*2.));
+        Stage->Prop(DockArt::Crate,Cargo,40.,Motion*37.,true);
         if (Deck==Industry && !bPortFault && !Mode->bCargoFault) Nodes.Add({CashSupply,Cargo,40.,40.,TEXT("Collect")});
     }
-    if (Discharge>0.f)
+    if (Discharge>0.f && !AquilaInspection::ReducedMotion())
     {
-        const double U=1.-Discharge;
+        const double U=FMath::SmoothStep(0.,1.,1.-Discharge);
         const FVector Load=FMath::Lerp(Foot+FVector(0,0,247),FVector(-160.,-30.,-30.),U);
         Stage->Prop(DockArt::Crate,Load+FVector(0.,0.,FMath::Sin(U*UE_DOUBLE_PI)*163.),31.,Time*60.,true);
     }
@@ -226,7 +252,8 @@ void AAquilaAtlas::DrawModules(const FAquilaBase& Base)
     const int32 Key=Owned ? (Relay ? FitRelay : FitRecycler) : EmptySocket;
     FString Tip= !Owned ? (Relay ? TEXT("Needs blue cargo") : TEXT("Needs green cargo")) :
         On ? (Relay ? TEXT("Store relay") : TEXT("Store recycler")) : (Relay ? TEXT("Install relay") : TEXT("Install recycler"));
-    if (Owned) Tip+=Relay ? TEXT("\n2 shifts to 1") : TEXT("\n1 supply per minute");
+    if (Owned) Tip+=Relay ? (On ? TEXT("\nFuture trips take 2 shifts") : TEXT("\nFuture trips take 1 shift")) :
+        (On ? TEXT("\nPauses production / keeps stock") : TEXT("\n1 supply per minute"));
     if (On)
     {
         DockTarget(Key,Mount,103.,Tip);
@@ -241,9 +268,13 @@ void AAquilaAtlas::DrawModules(const FAquilaBase& Base)
     {
         const int32 Seconds=Base.Production(FDateTime::UtcNow().ToUnixTimestamp());
         const int32 Count=Seconds/AquilaShipyard::SecondsPerSupply;
-        const FString Meter=Count ? FString::Printf(TEXT("Collect %d   /   Stock %d"),Count,Base.Stock) :
-            On ? FString::Printf(TEXT("Next  %d s   /   Stock %d"),60-Seconds%60,Base.Stock) :
-            FString::Printf(TEXT("Paused   /   Stock %d"),Base.Stock);
+        const int32 Period=AquilaShipyard::SecondsPerSupply;
+        FString Meter=Count ? FString::Printf(TEXT("Collect %d  /  %d after"),Count,Base.Stock+Count) :
+            FString::Printf(TEXT("Stock %d"),Base.Stock);
+        if (Base.Stock>AquilaShipyard::MaxStock-Count) Meter=TEXT("Make room in local stock");
+        if (Seconds>=AquilaShipyard::BufferSeconds) Meter+=TEXT("\nTank full / production stopped");
+        else if (On) Meter+=FString::Printf(TEXT("\nNext supply in %d s"),Period-Seconds%Period);
+        else Meter+=TEXT("\nProduction paused");
         DockTarget(Count ? CashSupply : Tank,{-767.,-260.,89.},77.,Meter);
         DockSeal(Count ? CashSupply : Tank,{-813.,-276.,89.},24.,Meter,203.,14.);
         for (double Z : {27.,150.}) Nodes.Add({Count ? CashSupply : Tank,{-767.,-260.,Z},50.,50.,Meter});
@@ -259,9 +290,13 @@ void AAquilaAtlas::DrawModules(const FAquilaBase& Base)
         }
         else if (FreightTarget!=INDEX_NONE)
         {
-            DockProp(PortNext,DockArt::Planetary,{-781.,188.,143.},55.,AquilaAtlas::Region(FreightTarget));
+            const auto& Target=Yard.Bases.FindChecked(FreightTarget);
+            DockProp(PortNext,DockArt::Planetary,{-781.,188.,143.},55.,
+                AquilaAtlas::Region(FreightTarget)+TEXT("\n")+Target.FleetBrief());
             DockProp(Freight,DockArt::Tug,{-868.,234.,44.},66.,
-                On ? TEXT("Send 4 for 6  /  1 shift") : TEXT("Send 4 for 6  /  2 shifts"));
+                FString::Printf(TEXT("Send 4 / 2 fuel / %d shift%s\nHere / %s\n%s / %d to %d"),Base.FreightShifts(),
+                    On ? TEXT("") : TEXT("s"),*Base.StockAfter(6),*AquilaAtlas::Region(FreightTarget),Target.Stock,Target.Stock+4),
+                Base.Stock>=6 && Target.Stock<=AquilaShipyard::MaxStock-4);
         }
         else DockProp(FreightInfo,DockArt::Tug,{-823.,178.,81.},75.,TEXT("Needs another base"),false);
         DockProp(ExitDeck,DockArt::Return,{-915.,525.,17.},40.,TEXT("Station"));

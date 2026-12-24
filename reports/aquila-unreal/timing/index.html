@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aquila · Salt Reach timing drill</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<main>
+<header><div><small>AQUILA &nbsp; / &nbsp; SALT REACH</small><h1>Beat wave four</h1></div>
+<div class="controls">
+<button id="restart" title="Restart with these settings (R)">Restart</button>
+<select id="rate" aria-label="Playback speed"><option value=".25">¼×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+<button id="play" class="primary">Play</button></div></header>
+<p class="intro">Get 12 logs into orbit before the gate opens. This timing drill skips damage and rewards.</p>
+<div class="sets" id="sets" aria-label="Dial setups"></div>
+<div class="columns">
+<section class="map">
+<div class="readout"><span>WAVE <b id="wave">1</b></span><span>GATE <b id="gate">2.67 s</b></span><span>ORBIT <b id="haul">0 logs</b></span></div>
+<canvas width="1200" height="616" role="img" aria-label="Two forest crews working beside the lake. Enemy waves enter from the right."></canvas>
+<div class="ships">
+<button id="blue" class="ship"><strong>J &nbsp; Recall Blue</strong><span></span></button>
+<button id="gold" class="ship"><strong>N &nbsp; Recall Gold</strong><span></span></button>
+</div>
+<div class="line"><label><input type="checkbox" id="auto" checked> Auto recall</label><button id="jump">Skip to next pickup</button></div>
+<div id="result" role="status"></div>
+<div id="previous"></div>
+</section>
+<section class="knobs">
+<div class="line"><small>BEHAVIOR DIALS</small><button id="reset">Reset all</button></div>
+<div id="dials"></div>
+<div id="card"><div class="line"><strong id="selected"></strong><button id="toggle">Bypass</button></div><p id="watch"></p></div>
+</section>
+</div>
+<footer>
+<div class="line"><label>Save to <select id="slot" aria-label="Save slot"><option>8</option><option>9</option><option>0</option></select></label>
+<button id="save">Save setup</button><button id="undo" disabled>Undo</button><button id="export">Copy settings</button></div>
+<div id="note" role="status">Saved setups stay in this browser.</div>
+<p><b>Arrows</b> select and tune · <b>Q</b> bypass · <b>Z</b> slow · <b>R</b> restart · <b>1–0</b> load · <b>Space</b> pause or play</p>
+</footer>
+<details><summary>How to play</summary>
+<p>Start with Auto recall. Blue leaves after one load. Gold waits for two. Change a dial and replay.</p>
+<p>For manual orders, turn Auto recall off. Press J or N when that ship’s pickup opens.</p>
+<p>Each crew brings four logs per trip. The third load leaves automatically. A tie misses the goal.</p>
+<p>Only the drill ends at wave four. In the game, both ships can still survive the fight.</p>
+<p>At the original speeds, Gold can leave 1.5 seconds after its second load and miss by half a second.</p>
+<p>The clock starts at 32 seconds. Gate times and crew times use the 30 Hz Danger 1 landing.</p>
+<p>Speeds cover 10–400% here. Bypass restores the starting value. Restart keeps your dials. Loading a setup restarts the clock.</p>
+</details>
+</main>
+<script src="clock.js"></script><script src="chart.js"></script><script src="panel.js"></script>
+</body></html>

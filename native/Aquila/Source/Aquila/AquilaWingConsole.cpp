@@ -78,8 +78,11 @@ void AAquilaFlightPawn::FighterConsole(FAquilaConsole& C)
         const auto& Pilot=A.Pilot(Side);
         const auto& Fit=A.Loadout.Side[Side];
         const bool Followed=ArenaView==Side;
-        const FString Score=FString::Printf(TEXT("Follow %s  [%d]\n%d hits in %d shots\n%d missiles left"),Team,Side+2,
-            Wing.GunFighterHits+Wing.SeekerHits+A.PulseHits(Side),Pilot.GunShots+Wing.SeekersLaunched+A.PulseShots(Side),Pilot.SeekersLeft);
+        FString Score=FString::Printf(TEXT("Follow %s  [%d]\n%d hits in %d shots\n%d nose rounds · %d missiles"),Team,Side+2,
+            Wing.GunFighterHits+Wing.SeekerHits+A.PulseHits(Side),Pilot.GunShots+Wing.SeekersLaunched+A.PulseShots(Side),
+            Pilot.ShotsLeft,Pilot.SeekersLeft);
+        if (A.Engaged() && Pilot.SeekersLeft && Pilot.NextEcho>A.Time)
+            Score+=FString::Printf(TEXT("\nEcho reload %.1f s"),FMath::CeilToInt((Pilot.NextEcho-A.Time)*10.)*.1);
         if (C.Key(Base,X,3,D::Fighter,Score,Followed))
         {
             StopMovieNight();
@@ -89,9 +92,15 @@ void AAquilaFlightPawn::FighterConsole(FAquilaConsole& C)
         auto Gauge=[&](int32 Id,int32 Kind,const TCHAR* Label,double Value,double Capacity)
         {
             const double Ratio=Capacity>0. ? FMath::Clamp(Value/Capacity,0.,1.) : 0.;
-            const FString Tip=Capacity>0. ?
+            FString Tip=Capacity>0. ?
                 FString::Printf(TEXT("%s %s\n%.0f%% · %.1f of %.0f"),Team,Label,100.*Ratio,Ratio*Capacity,Capacity) :
                 FString::Printf(TEXT("%s %s\nNone fitted"),Team,Label);
+            if (Id==1 && A.Engaged() && Value<Capacity)
+            {
+                const double Quiet=Pilot.LastPressure+FAquilaFighter::RechargeDelay-A.Time;
+                Tip+=Quiet>0. ? FString::Printf(TEXT("\nRecharge in %.1f s"),FMath::CeilToInt(Quiet*10.)*.1) :
+                    FString(TEXT("\nRecharging"));
+            }
             C.Key(Base+Id,X,3-Id,Kind,Tip,Followed,Ratio);
         };
         Gauge(1,D::Shield,TEXT("shield"),Pilot.Shield,Fit.Shield());
@@ -107,9 +116,17 @@ void AAquilaFlightPawn::FighterConsole(FAquilaConsole& C)
             const int32 Remaining=Echo ? Pilot.SeekersLeft : Capacity-Mount.Shots;
             const bool Firing=Pilot.Flying() && Mount.Online() && A.Time-Mount.Last<.4;
             const bool Watching=Followed && ArenaLens==EAquilaArenaLens::Turret && ArenaSlot==Slot;
-            const TCHAR* State=!Pilot.Flying() ? TEXT("Lost") : !Mount.Online() ? TEXT("Offline") :
-                Firing ? TEXT("Firing") : Remaining ? TEXT("Ready") : TEXT("Empty");
-            const FString Tip=FString::Printf(TEXT("%s · %s\n%s · %s\n%d %s%s"),Team,WingSocket(Side,Slot),WingWeapon(Type),State,
+            // The nose and all Echo launchers spend the same magazine and share its lockout.
+            const double Left=(Echo ? FMath::Max(Mount.Next,Pilot.NextEcho) : Mount.Next)-A.Time;
+            FString State;
+            if (!Pilot.Flying()) State=TEXT("Lost");
+            else if (!Mount.Online()) State=TEXT("Offline");
+            else if (!Remaining) State=TEXT("Empty");
+            else if (!A.Engaged()) State=TEXT("Standing down");
+            else if (Left>0.) State=FString::Printf(TEXT("Reload %.1f s"),FMath::CeilToInt(Left*10.)*.1);
+            else if (FVector::Dist(Pilot.Position,A.Pilot(1-Side).Position)>A.PulseRange*A.Unit) State=TEXT("Out of range");
+            else State=Mount.TrackedFighter==INDEX_NONE ? TEXT("Seeking aim") : TEXT("Ready");
+            const FString Tip=FString::Printf(TEXT("%s · %s\n%s · %s\n%d %s%s"),Team,WingSocket(Side,Slot),WingWeapon(Type),*State,
                 Remaining,Echo ? TEXT("shared") : TEXT("shots left"),Pilot.Flying() ? TEXT("\nTurret camera  [T]") : TEXT(""));
             if (C.Key(Base+4+Slot,X,-1-Slot,Mount.Online() ? WingPart(Type) : int32(K::Stop),Tip,Watching || Firing,
                 Mount.Online() ? double(Remaining)/Capacity : 0.) && Pilot.Flying())

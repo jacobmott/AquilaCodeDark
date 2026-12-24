@@ -149,11 +149,92 @@ void Soldier(T&& Part,bool Enemy,double Time,double Pace,double AimPitch,bool Fi
     }
 }
 
+constexpr double TransportScale=1.88, BayPitch=8.;
+inline int32 GateLight(int32 Bay)
+{
+    return Bay==0 ? AquilaOrbitArt::Ice : Bay==1 ? AquilaOrbitArt::Amber : AquilaOrbitArt::Mint;
+}
+
+// A deck marshal rides the guard ramp. The combat squad can still be
+// fighting outside, so these crew members belong to the ship, not Units.
 template<typename T>
-void Lander(T&& Part,double Time,double Ramp,double Thrust)
+void Marshal(T&& Emit,int32 Side,int32 Signal,double Time,int32 Pickup,double Ramp,bool Answer,bool Still)
+{
+    using namespace AquilaOrbitArt;
+    const double Age=double(Pickup)-1010.;
+    const double Out=FMath::SmoothStep(460.,528.,Time);
+    const double Back=FMath::SmoothStep(3.,27.,Age);
+    const double Travel=-6.7+10.6*Out*(1.-Back);
+    const double Tilt=Travel>0. ? 90.*(1.-Ramp)*FMath::SmoothStep(0.,1.6,Travel) : 0.;
+    const FQuat Track=FRotator(Tilt,0.,0.).Quaternion();
+    const double S=Side ? -1. : 1.;
+    const FVector Hinge(7.*TransportScale,4.1,.185);
+    const FVector Feet=Hinge+FRotator(Travel>0. ? 90.*(1.-Ramp) : 0.,0.,0.).RotateVector({Travel,0.,0.});
+    auto Part=[&](int32 Paint,FVector P,FVector Size,FQuat Q=FQuat::Identity)
+    {
+        Emit(Paint,Feet+Track.RotateVector(P),Size,Track*Q);
+    };
+    auto Link=[&](int32 Paint,FVector A,FVector B,double D)
+    {
+        const FVector V=B-A;
+        Part(Paint,(A+B)*.5,{V.Size(),D,D},V.ToOrientationQuat());
+    };
+    const double Raise=Answer ? (Still ? 1. : FMath::SmoothStep(-1.,6.,Age))*(1.-FMath::SmoothStep(20.,33.,Age)) : 0.;
+    const double Nod=Still ? 0. : Raise*FMath::Sin(FMath::Clamp(Age/14.,0.,1.)*UE_DOUBLE_PI);
+    const int32 Baton=Answer && Age<=28. ? White : Signal;
+    for (double Y : {-1.,1.})
+    {
+        Part(Dark,{0.,Y*.69,.46},{2.13,.52,.89});
+        for (int32 I=-1;I<=1;++I)
+        {
+            const FVector Axle(.7*I,Y*.69,.45);
+            const FQuat Wheel(FVector::RightVector,Travel/.4);
+            Part(Steel,Axle,{.66,.63,.66},Wheel);
+            Part(Alloy,Axle+FVector(0.,Y*.32,0.),{.42,.065,.14},Wheel);
+        }
+        Part(Alloy,{0.,Y*.68,.98},{2.18,.63,.18});
+        Part(Signal,{1.08,Y*.68,1.},{.09,.51,.11});
+        const FVector Joint(0.,Y*.8,2.2);
+        const FVector Elbow(.32+.31*Raise,Y*(1.02+.52*Raise),1.68+.69*Raise);
+        const FVector Tip=Elbow+FVector(.56-.35*Raise,Y*(.19+.25*Raise),.04+1.32*Raise);
+        Part(Steel,Joint,{.58,.52,.53});
+        Link(Alloy,Joint,Elbow,.28);
+        Part(Dark,Elbow,FVector(.39));
+        Link(Steel,Elbow,Tip,.26);
+        Link(Baton,FMath::Lerp(Elbow,Tip,.25),Tip,.29);
+    }
+    Part(Slate,{0.,0.,.85},{1.61,1.14,1.13});
+    Part(Steel,{0.,0.,1.49},{.74,.85,.65});
+    Part(Alloy,{0.,0.,2.02},{1.13,1.39,.96});
+    Part(Dark,{.58,0.,2.06},{.07,1.21,.66});
+    for (int32 I=0;I<=Side;++I)
+        Part(Signal,{.64,(I-.5*Side)*.43,2.06},{.09,.23,.54});
+    const FQuat Head=FRotator(-13.*Nod,S*22.*(1.-Raise),0.).Quaternion();
+    auto Eye=[&](int32 Paint,FVector At,FVector Size)
+    {
+        Part(Paint,FVector(.1,0.,2.95)+Head.RotateVector(At),Size,Head);
+    };
+    Eye(Slate,{0.,0.,0.},{1.24,1.71,.87});
+    Eye(Alloy,{0.,0.,.43},{1.33,1.79,.19});
+    Eye(Dark,{.63,0.,0.},{.14,1.48,.59});
+    Eye(Baton,{.72,0.,.01},{.08,1.21,.28});
+}
+
+template<typename T>
+void Lander(T&& Emit,double Time,double Ramp,double Thrust,int32 Harvesters=1)
 {
     using namespace AquilaOrbitArt;
     const double Power=FMath::Clamp(Thrust,0.,1.);
+    // Insert bays on the forest side only. The guard ramp and the road
+    // stay aligned even when the port engine beam moves two bays outward.
+    constexpr double Pitch=BayPitch/TransportScale;
+    const double Extra=(Harvesters-1)*Pitch;
+    double OffsetY=0.;
+    auto Part=[&](int32 Paint,FVector At,FVector Size,FQuat Q)
+    {
+        At.Y+=OffsetY;
+        Emit(Paint,At,Size,Q);
+    };
     auto Box=[&](int32 Paint,FVector At,FVector Size,FRotator Tilt=FRotator::ZeroRotator)
     {
         Part(Paint,At,Size,Tilt.Quaternion());
@@ -164,21 +245,23 @@ void Lander(T&& Part,double Time,double Ramp,double Thrust)
         Part(Paint,(A+B)*.5,FVector(Span.Size(),Gauge,Gauge),Span.ToOrientationQuat());
     };
     // Open-ended hangar. The inner walls stay outside both tracks at y = +/-2.8.
-    Box(Slate,{-.5,0.,.017},{15.,8.54,.034});
-    Box(Dark,{-7.29,0.,2.69},{2.09,9.23,5.38});
-    Box(Steel,{-6.22,0.,2.46},{.25,7.971,4.49});
-    Box(Slate,{-.72,0.,5.172},{15.53,9.88,.92});
-    Box(Steel,{-.82,0.,5.697},{13.56,8.994,.441});
+    OffsetY=-Extra*.5;
+    Box(Slate,{-.5,0.,.017},{15.,8.54+Extra,.034});
+    Box(Dark,{-7.29,0.,2.69},{2.09,9.23+Extra,5.38});
+    Box(Steel,{-6.22,0.,2.46},{.25,7.971+Extra,4.49});
+    Box(Slate,{-.72,0.,5.172},{15.53,9.88+Extra,.92});
+    Box(Steel,{-.82,0.,5.697},{13.56,8.994+Extra,.441});
     Box(Dark,{-.15,0.,5.967},{9.465,2.163,.427});
     for (int32 I=0;I<7;++I)
         Box(Steel,{-4.01+I*.73,0.,6.208},{.424,1.975,.113},FRotator(-12.,0.,0.));
     // A chamfered visor over the open bay.
-    Box(Alloy,{6.626,0.,5.45},{1.38,9.33,.756},FRotator(-24.,0.,0.));
-    Box(Slate,{7.246,0.,5.176},{.267,7.913,.579},FRotator(-24.,0.,0.));
-    Box(Ice,{7.408,0.,5.134},{.069,3.792,.101},FRotator(-24.,0.,0.));
-    Box(Dark,{-8.362,0.,2.729},{.276,7.071,2.749});
+    Box(Alloy,{6.626,0.,5.45},{1.38,9.33+Extra,.756},FRotator(-24.,0.,0.));
+    Box(Slate,{7.246,0.,5.176},{.267,7.913+Extra,.579},FRotator(-24.,0.,0.));
+    if (Harvesters==1) Box(Ice,{7.408,0.,5.134},{.069,3.792,.101},FRotator(-24.,0.,0.));
+    Box(Dark,{-8.362,0.,2.729},{.276,7.071+Extra,2.749});
     for (double S : {-1.,1.})
     {
+        OffsetY=S<0. ? -Extra : 0.;
         Box(Slate,{-8.416,2.68*S,2.7},{.21,2.28,4.18});
         Box(Steel,{-8.536,2.68*S,2.7},{.08,1.94,3.83});
         for (int32 I=0;I<6;++I)
@@ -188,6 +271,7 @@ void Lander(T&& Part,double Time,double Ramp,double Thrust)
     }
 
     // Off-centre sensor bridge. Its long sloping cheek meets the port wing.
+    OffsetY=-Extra;
     Box(Slate,{.886,-2.371,6.171},{7.57,2.83,1.022});
     Box(Steel,{3.748,-2.371,6.625},{2.321,2.877,.784},FRotator(-24.,0.,0.));
     Box(Dark,{.816,-2.371,6.987},{4.367,2.647,1.061});
@@ -202,6 +286,7 @@ void Lander(T&& Part,double Time,double Ramp,double Thrust)
     Box(Steel,{-1.211,-2.81,8.004},{.53,.524,.781});
     Box(Slate,{-1.211,-2.81,8.739},{.104,.104,1.19});
     Box(Amber,{-1.211,-2.81,9.354},{.147,.147,.094});
+    OffsetY=0.;
     Box(Steel,{-2.461,2.509,6.105},{4.661,2.134,.608});
     Box(Dark,{-2.461,2.509,6.461},{1.621,1.621,.314},FRotator(0.,45.,0.));
     const FQuat Sweep=FRotator(0.,Time*26.,0.).Quaternion();
@@ -210,6 +295,7 @@ void Lander(T&& Part,double Time,double Ramp,double Thrust)
 
     for (double S : {-1.,1.})
     {
+        OffsetY=S<0. ? -Extra : 0.;
         Box(Dark,{-.42,4.814*S,2.465},{14.973,1.039,4.862});
         Box(Steel,{-.819,5.221*S,3.137},{15.219,.867,3.557},FRotator(0.,0.,S*8.));
         Box(Steel,{4.16,4.997*S,2.277},{6.331,1.331,3.601});
@@ -299,6 +385,60 @@ void Lander(T&& Part,double Time,double Ramp,double Thrust)
     {
         Part(Paint,Point(P),Size,Hinge);
     };
+    if (Harvesters>1)
+    {
+        // A single clear hold with a separate folding gate per loading
+        // lane. The positive-Y gate is for the guards. Keep all supports
+        // at the thresholds so the full bank of racks is visible inside.
+        for (int32 I=-1;I<Harvesters;++I)
+        {
+            OffsetY=-(I+.5)*Pitch;
+            const int32 Signal=I<0 ? White : GateLight(I);
+            Box(Signal,{7.408,0.,5.134},{.069,2.68,.101},FRotator(-24.,0.,0.));
+            Box(Steel,{-6.037,0.,2.48},{.22,2.91,2.98});
+            Box(Signal,{-5.906,0.,3.62},{.053,1.81,.089});
+            for (int32 J=0;J<5;++J)
+            {
+                const double X=-5.36+2.717*J;
+                if (I>=0 && I<Harvesters-1)
+                {
+                    Box(Steel,{X,0.,4.531},{.269,Pitch,.402});
+                    Box(White,{X,0.,4.319},{.127,1.296,.033});
+                }
+                if (I>=0) Box(Signal,{X,1.77,.041},{1.91,.069,.012});
+            }
+            if (Harvesters==3 && I>=0 && I<Harvesters-1)
+            {
+                // Ribbed service panels over the extra hold space.
+                const double Y=I ? -.25 : .25;
+                Box(Slate,{.25,Y,5.956},{9.78,2.14,.142});
+                for (int32 J=0;J<8;++J)
+                    Box(Alloy,{-3.9+J*1.16,Y,6.052},{.317,1.86,.115},FRotator(-9.,0.,0.));
+            }
+            Door(Steel,{2.5,0.,0.},{5.,Pitch-.061,.046});
+            Door(Dark,{2.5,0.,.026},{4.943,3.39,.009});
+            Door(Slate,{2.5,0.,-.026},{4.745,3.68,.008});
+            for (double S : {-1.,1.})
+            {
+                Door(Signal,{2.5,S*1.864,.031},{4.96,.077,.011});
+                Door(Amber,{2.5,S*1.864,-.031},{4.96,.078,.011});
+                for (int32 J=0;J<7;++J)
+                {
+                    Door(Slate,{.411+.69*J,.91*S,.036},{.111,1.36,.011});
+                    Door(Steel,{.411+.69*J,1.11*S,-.033},{.145,1.072,.006});
+                }
+                // One hinge drive per seam, shared by adjacent doors.
+                if (S<0. && I<Harvesters-1) continue;
+                const double Y=Pitch*.5*S;
+                Box(Steel,{6.72,Y,3.93},{.293,.204,1.63});
+                const FVector Pin=Point({2.726,Y,.087});
+                const FVector Link(6.763,Y,3.296);
+                Spar(Alloy,Link,Pin,.119);
+                Spar(Slate,Link,FMath::Lerp(Link,Pin,.474),.222);
+            }
+        }
+        return;
+    }
     Door(Steel,{2.5,0.,0.},{5.,8.49,.046});
     for (double S : {-1.,1.})
     {

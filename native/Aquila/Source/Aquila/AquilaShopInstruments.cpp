@@ -111,8 +111,10 @@ void AAquilaFlightPawn::ShopInstruments(FAquilaConsole& C)
             (W.Work<4. ? TEXT("Setting fuselage") : W.Work<9. ? TEXT("Joining wings") :
                 W.Work<12. ? TEXT("Assembly check") : W.Work<13. ? TEXT("Opening hangar") :
                 W.Work<25. ? TEXT("Moving to berth") : Busy ? TEXT("Securing cart") : TEXT("Fighter delivered"));
-        const FString Status=FString::Printf(TEXT("%s\n%s %02d\n%d%% complete\nNo parts left"),Stage,
-            Gun ? TEXT("Turret mount") : TEXT("Hangar berth"),1+(Gun ? W.MountJob : W.Job),FMath::FloorToInt32(Fill*100.));
+        const int32 Left=FMath::Max(0,FMath::CeilToInt32(W.DeliverySeconds-W.Work));
+        const FString Status=FString::Printf(TEXT("%s\n%s %02d\n%d%% complete\n%s"),Stage,
+            Gun ? TEXT("Turret mount") : TEXT("Hangar berth"),1+(Gun ? W.MountJob : W.Job),FMath::FloorToInt32(Fill*100.),
+            Busy ? *FString::Printf(TEXT("Handoff in %d s"),Left) : TEXT("No parts left"));
         C.Key(5010,0,-3,Gun ? K::Gun : D::Fighter,Status,!Busy,Fill);
         if (Drawing)
         {
@@ -120,7 +122,8 @@ void AAquilaFlightPawn::ShopInstruments(FAquilaConsole& C)
             {
                 const double X=(I-9.5)*.0104+(I<10 ? -.049 : .049);
                 const FVector Pt=C.Point({.5+X,.943},614.);
-                const int32 Coat=I+.5<=20.*Fill ? (Busy ? Accent : Mint) : Slate;
+                const int32 Coat=I+1<=20.*Fill ? (Busy ? Accent : Mint) :
+                    Busy && I==FMath::FloorToInt32(20.*Fill) ? Amber : Slate;
                 Deck.Metal(Dark,Pt,FVector(16.,11.,23.)*Span,FQuat::Identity);
                 Deck.Metal(Coat,Pt-FVector(9.,0.,0.)*Span,FVector(4.,7.,16.)*Span,FQuat::Identity);
             }

@@ -1,4 +1,5 @@
 #include "AquilaAtlas.h"
+#include "AquilaTune.h"
 #include "AquilaDeckRobot.h"
 #include "AquilaGameMode.h"
 #include "AquilaInspection.h"
@@ -70,7 +71,7 @@ void AAquilaAtlas::DrawWorkshop()
         Box(Ready || Busy ? Amber : Steel,{4.,-112.+44.*S,104.},{4.,5.,84.});
     }
     for (int32 I=0;I<12;++I)
-        Box(I+1<=P*12. ? Mint : Steel,{-10.,-145.+6.*I,166.},{5.,4.,12.});
+        Box(I+1<=P*12. ? Mint : Steel,{-10.,-145.+6.*I,166.},{5.,4.,12.*AquilaTune::Scale(AquilaTune::PortPress)});
     for (double S:{-1.,1.})
     {
         Box(Dark,{3.,-112.+S*44.,98.},{7.,17.,24.});
@@ -165,7 +166,11 @@ void AAquilaAtlas::DrawWorkshop()
     Button(CoreBack,-231.,D::Return,TEXT("Return to robot presses  [Esc]"),false);
     FString Mill=TEXT("Mill  /  12 heavy rounds");
     if (Fault) Mill+=TEXT("\nStorage unavailable.");
-    else if (Busy) Mill+=P<.2 ? TEXT("\nIron in transit.") : P<.49 ? TEXT("\nCutting the magazine.") : TEXT("\nHauler delivering.");
+    else if (Busy)
+    {
+        Mill+=P<.2 ? TEXT("\nIron in transit.") : P<.49 ? TEXT("\nCutting the magazine.") : TEXT("\nHauler delivering.");
+        Mill+=FString::Printf(TEXT("\n%.1f s until handoff"),Hold.WorkRemaining());
+    }
     else if (Loaded) Mill+=TEXT("\nMagazine issued.");
     else
     {
@@ -178,7 +183,7 @@ void AAquilaAtlas::DrawWorkshop()
     FString Ship=TEXT("Lead fighter");
     if (Fault) Ship+=TEXT("\nStorage unavailable.");
     else if (Gone) Ship+=TEXT("\nCrew deployed. Resume extraction.");
-    else if (!Loaded) Ship+=TEXT("\nNeeds a magazine.");
+    else if (!Loaded) Ship+=Busy ? FString::Printf(TEXT("\nMagazine ready in %.1f s"),Hold.WorkRemaining()) : FString(TEXT("\nNeeds a magazine."));
     else if (Armed) Ship+=TEXT("\nCrew on next launch.\nSelect to stand down.");
     else if (Hold.Job!=INDEX_NONE) Ship+=TEXT("\nWait for cargo.");
     else Ship+=TEXT("\nAssign both next launch.\nFighter loss costs scout.\nShip loss costs both.\nOne magazine per trip.");

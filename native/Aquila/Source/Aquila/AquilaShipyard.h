@@ -2,6 +2,7 @@
 
 #include "AquilaOrbitBattle.h"
 #include "AquilaRaidFit.h"
+#include "AquilaKestrel.h"
 
 namespace AquilaShipyard
 {
@@ -27,6 +28,19 @@ constexpr int32 SecondsPerSupply=60;
 constexpr int32 BufferSeconds=6*SecondsPerSupply;
 inline bool RegionValid(int32 G) { return G>=0 && G<AquilaAtlas::Galaxies; }
 inline bool TierValid(int32 T) { return T>=0 && T<4; }
+constexpr int32 HarvesterTier=4;
+inline int32 OrderPrice(int32 Tier)
+{
+    return Tier==HarvesterTier ? 4 : TierValid(Tier) ? FAquilaRaidFit::Price(Tier) : 0;
+}
+inline int32 OrderSeconds(int32 Tier)
+{
+    return Tier==HarvesterTier ? 5 : TierValid(Tier) ? 6+2*Tier : 0;
+}
+inline const TCHAR* OrderName(int32 Tier)
+{
+    return Tier==HarvesterTier ? TEXT("Harvester") : TierValid(Tier) ? FAquilaRaidFit::Name(Tier) : TEXT("");
+}
 inline FString CrateCount(int32 Count)
 {
     return Count==1 ? FString(TEXT("1 crate")) : FString::Printf(TEXT("%d crates"),Count);
@@ -41,6 +55,10 @@ struct FAquilaBase
     FAquilaRaidFit Fit;
     int32 NextSerial=2;
     TArray<int32> Berths[4]={{1},{},{},{}};
+    // Each port has one paid construction slot. Serials are assigned only at handoff.
+    int32 OrderTier=INDEX_NONE;
+    double ReadyAt=0.; // UTC Unix seconds, including time away from the game.
+    bool bHarvester=false;
     // Imported plans belong to the port. Fitted hardware belongs to one hull.
     uint8 Plans=0; // Silk = 1, Ice = 2. Local designs need no plan.
     uint8 Rescued=0; // One rescue for each trading partner at this port.
@@ -64,6 +82,10 @@ struct FAquilaBase
 
     int32 Bays() const { return 5+Fit.Tier+City; }
     int32 Docked() const { return Fleet[0]+Fleet[1]+Fleet[2]+Fleet[3]; }
+    bool HasBerth() const { return Docked()<AquilaShipyard::MaxFleet && NextSerial!=MAX_int32; }
+    FString StockAfter(int32 Spend) const;
+    FString NextHull() const;
+    FString FleetBrief() const;
 };
 
 struct FAquilaLostShip
@@ -78,6 +100,9 @@ struct FAquilaShipyard
 {
     TMap<int32,FAquilaBase> Bases;
     FAquilaOrbitBattle Battle;
+    FAquilaKestrelRun TimberRun;
+    bool DispatchTimber(int32 Port,int32 Star,int32 Planet,int32 Site,int32 Gear,int32 Job);
+    bool CloseTimber();
     bool bActive=false, bFault=false;
     int32 Serial=0;
     int32 From=INDEX_NONE, To=INDEX_NONE, Days=0;
@@ -87,11 +112,15 @@ struct FAquilaShipyard
     int32 Delivery[6]={};
     int32 DeliveryIron=0;
     int32 DeliveryTimber=0;
+    int32 DeliveryWoodKind=0;
+    int32 DeliveryForestDanger=0; // Zero for old receipts already promised a specific wood.
     FString Status;
 
     bool Load(const FString& Folder);
     bool Save();
     bool Found(int32 G);
+    bool Commission(int32 G,int32 Tier,double Now);
+    bool CollectOrder(int32 G,double Now);
     bool Build(int32 G,int32 Tier);
     bool Pick(int32 G,int32 Tier);
     bool RefitCutter(int32 G,int32 ExpectedSerial,EAquilaCutterKit Design);
@@ -145,6 +174,7 @@ private:
     bool Fail(const TCHAR* Reason);
     bool Fault();
     bool CanEdit(int32 G);
+    bool CanOrder(int32 G,int32 Tier);
     bool Commit(FAquilaShipyard& Next);
     void EndDay();
     bool Valid() const;

@@ -6,6 +6,10 @@
 
 Jake put fighting and the [main extraction loop](../Docs/Plans/PVE_EXTRACTION.md#combat-and-extraction-first) first on December 21, 2026. Keep quests occasional. The [carrier simulator](#combat-helm-in-the-windows-simulator) already supports recall. In extraction, [fighters](../native/Aquila/Source/Aquila/AquilaOrbitBattle.cpp) pursue enemies independently of the flagship's hold order. Preserve automatic targeting.
 
+## Guard targeting
+
+[Two matched landings at Salt Reach](../Docs/Plans/FEATURE_DIALS.md#guard-targeting-at-salt-reach) separated ship protection from guard survival. The existing practice dial favors drones attacking an exposed dropship. At 300% it saved Gold three hits. Neither crew kept a guard alive. No change to campaign targeting. If trying a retreat, compare the four surviving guards before wave three with the lone guard at Gold’s recall.
+
 ## Fitting the reviewed carriers
 
 **Next duel** is available after a single carrier wins a moving simulator fight, outstanding shots clear and its returning fighters land. The winner carries its wing and any open slots into the next fight. Keep numbered gaps through repeated wins. A carrier with no fighters fights alone. Each carrier has its own latest pre-service simulator save. Reopening it repeats service without changing the checkpoint. **Replay duel** starts fresh. A draw cannot continue. No campaign changes or recovery from the losing carrier. [Windows checks](../Docs/Testing/native-next-duel.json) · [How to play](../native/Aquila/README.md#next-duel-on-windows).

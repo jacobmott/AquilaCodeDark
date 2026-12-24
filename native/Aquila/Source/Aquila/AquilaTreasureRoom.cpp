@@ -95,8 +95,14 @@ void AAquilaTreasureRoom::SelectBest()
     Tier=INDEX_NONE;
     Reveal=0.f;
     Shown=0;
+    // A sealed forest haul takes precedence over even a higher-grade ordinary box.
+    const auto& Hold=Mode->Cargo;
     for (int32 I=FAquilaCargo::Tiers-1;I>=0;--I)
-        if (Mode->Cargo.Boxes[I]) { Tier=I; break; }
+    {
+        if (!Hold.Boxes[I]) continue;
+        if (Hold.SealedTimber(I)) { Tier=I; break; }
+        if (Tier==INDEX_NONE) Tier=I;
+    }
 }
 
 void AAquilaTreasureRoom::Install()
@@ -200,11 +206,11 @@ void AAquilaTreasureRoom::UpdateDeck(float Seconds)
             Refresh();
         }
     }
-    // Finish a reveal before presenting a newly delivered crate.
+    // A returning shuttle must not dismiss the haul before the player can read it.
     if (!bOpening && Job!=Hold.Job)
     {
         Job=Hold.Job;
-        SelectBest();
+        if (Reveal==0.f || !Hold.LastTimber) SelectBest();
         Refresh();
     }
     if (Hold.Job!=INDEX_NONE && !Mode->bCargoFault) ShowRoute();

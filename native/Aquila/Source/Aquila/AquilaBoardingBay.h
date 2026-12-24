@@ -2,6 +2,7 @@
 
 #include "GameFramework/Actor.h"
 #include "AquilaSimulation.h"
+#include "AquilaCameraClearance.h"
 #include "AquilaBoardingBay.generated.h"
 
 class UInstancedStaticMeshComponent;
@@ -48,7 +49,8 @@ public:
     bool UseHangar(FVector WalkerLocation);
     FTransform RampStart() const;
     FVector FlightPosition() const { return Craft * 100.; }
-    void FlightCamera(FMinimalViewInfo& View, bool bCockpit) const;
+    void FlightCamera(FMinimalViewInfo& View, bool bCockpit);
+    bool CanReboard(FVector WalkerLocation) const;
     FTransform SurveyBoardingPoint() const;
     FVector SurveySeatPosition() const;
     bool CanBoardSurvey(FVector WalkerLocation) const;
@@ -119,6 +121,8 @@ private:
     static constexpr double SurveyRange=480., ClimbStart=105.;
     EFlight Flight = EFlight::Flying;
     FVector Craft = FVector::ZeroVector, LiftStart = FVector::ZeroVector;
+    FAquilaCameraClearance ChaseClearance;
+    FVector TaxiLead=FVector::ZeroVector;
     double DoorOpening = 0., DoorDelay = 0., ManeuverTime = 0., CraftYaw = 180.;
     bool bDoorRequested = false, bCrossing = false, bOutbound = false;
     void BuildHangar();

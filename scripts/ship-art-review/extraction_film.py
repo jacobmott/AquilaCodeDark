@@ -15,6 +15,39 @@ CHAPTERS = (
     ("reveal", "Open the crate"),
 )
 
+TIMBER = (("arrival", "Heavy dropship"), ("ramps", "Three harvesters"),
+          ("cut", "Felling trees"), ("load", "Loading the racks"),
+          ("decision", "Call for pickup"), ("lift", "Liftoff under guard"),
+          ("home", "Six logs sealed"), ("treasure", "Treasure Room"), ("reveal", "Open the haul"))
+
+
+FLEET = (("fleet", "Two ships at one forest"), ("guards", "Split the guards"),
+         ("ramps", "Four harvesters"), ("trail", "Separate trails"),
+         ("cut", "Blue cuts near the shore"), ("gold", "Gold loads timber"),
+         ("returning", "Back to both ships"), ("load", "Stow the logs"),
+         ("decision", "Both holds ready"), ("lift", "Call Blue back"),
+         ("orbit", "Gold keeps cutting"), ("road", "Defend the road"),
+         ("second", "A second load"), ("lastCall", "Eight logs on Gold"),
+         ("secondLift", "Call Gold back"), ("home", "Twelve logs sealed"),
+         ("treasure", "Treasure Room"), ("reveal", "Open the haul"))
+
+
+def fleet_stops(images, log):
+    count = len(images)
+    raw = re.findall(r"Extraction stop \| (\w+) \| (\d+)", log)
+    stops = {key: int(frame) for key, frame in raw}
+    frames = list(stops.values())
+    if (not count or any(p.is_symlink() or p.name != f"Loop{i:04d}.png" for i, p in enumerate(images))
+            or [k for k, _ in raw] != [k for k, _ in FLEET] or frames[0] != 0
+            or frames != sorted(set(frames)) or frames[-1] >= count
+            or not all(event in log for event in (
+                "-AquilaFleet", "Result={Success} Name={Extraction}",
+                "Forest fleet | Blue 4 in orbit | Gold active", "Forest fleet | Blue 4 Gold 8 | 12 logs",
+                "Forest fleet | 12 sealed | 0 iron | port reload"))
+            or not re.search(rf"Timber opened \| {count} frames \| \d+ crates \| 12 \w+ \|", log)):
+        raise ValueError("Check both crews, independent recalls, recovery and sealed delivery")
+    return stops
+
 
 MODULES = (("modules", "Recovered modules"), ("recycler", "Install the recycler"),
            ("ready", "One minute later"), ("collect", "Collect supplies"))
@@ -25,10 +58,26 @@ STATION = (("flyport", "Free flight"), ("relay", "Freight dock")) + MODULES + ((
 
 def station_chapters(stops):
     tour = STATION
+    if "yard" in stops:
+        tour = tour[:-1] + (("yard", "Meet Pax"),)
+        if "cutter" in stops:
+            tour += (("cutter", "Cutter orbit"), ("escort", "Corvette orbit"), ("frigate", "Frigate orbit"),
+                     ("flagship", "Research battleship"), ("flyby", "Across the beam"))
+        elif "flyby" in stops:
+            tour += (("escort", "Corvette"), ("frigate", "Frigate"),
+                     ("flagship", "Research battleship"), ("flyby", "Fly past the battleship"))
+        tour += (("machine", "Harvester orbit" if "cutter" in stops else "Harvester quote"), ("weld", "Build the harvester"),
+                 ("keel", "Build the corvette"), ("corvette", "Take delivery"))
     if "pier" in stops:
         tour = tour[:1] + (("pier", "Service pier"),) + tour[1:]
     if "gantry" in stops:
         tour += (("gantry", "Inspect the ship"),)
+    if "rackplan" in stops:
+        tour += (("kestrel", "Armor and logger escort"), ("timberrun", "Armor under fire"),
+                 ("rackplan", "Rack and logger escort"), ("rackrun", "Exposed hull"),
+                 ("rampplan", "Rack and ramp guard"), ("ramprun", "Exposed logger"))
+    elif "kestrel" in stops:
+        tour += (("kestrel", "Fit Kestrel and post the guard"), ("timberrun", "Watch the timber run"))
     return tour
 
 
@@ -60,6 +109,19 @@ def read_stops(log, count):
     return stops
 
 
+PRACTICE = (("start", "Two ships"), ("signal", "Watch the gate"), ("buffer", "Early Gold order"),
+            ("guard", "Drone defense"), ("original", "Original timing"), ("early", "Call one second earlier"))
+
+
+def practice_stops(files, log):
+    starts = [int(i) for i in re.findall(r"Practice shot \| (\d+) \|", log)]
+    if (len(starts) != len(PRACTICE) or starts[0] != 0 or starts != sorted(set(starts)) or starts[-1] >= len(files)
+            or f"Forest practice filmed | {len(files)} frames | {len(PRACTICE)} setups" not in log
+            or any(p.name != f"Dials{i:04d}.png" or p.is_symlink() for i, p in enumerate(files))):
+        raise ValueError("Incomplete forest practice capture")
+    return {key: frame for (key, _), frame in zip(PRACTICE, starts)}
+
+
 def encode(stamp):
     if not re.fullmatch(r"\d{8}T\d{6}\.\d{6}Z", stamp):
         raise ValueError("Pass the isolated run timestamp")
@@ -67,6 +129,10 @@ def encode(stamp):
     frames = local(ROOT, folder / "frames")
     validate_result(folder / "result.json", 0)
     log = (folder / "game.log").read_text("utf8", errors="replace")
+    if "Result={Success} Name={ForestPractice} Path={Aquila.Windows.ForestPractice}" in log:
+        files = sorted(frames.glob("*.png"))
+        render(folder, "Dials", len(files), practice_stops(files, log), PRACTICE)
+        return
     if "Result={Success} Name={Extraction} Path={Aquila.Windows.Extraction}" not in log:
         raise ValueError("Expected a passed extraction run")
     files = sorted(frames.glob("*.png"))
@@ -81,6 +147,20 @@ def encode(stamp):
     if any(p.name != f"Loop{i:04d}.png" or p.is_symlink() for i, p in enumerate(files)):
         raise ValueError("Incomplete frame sequence")
     count = len(files)
+    if "-AquilaFleet" in log:
+        render(folder, "Loop", count, fleet_stops(files, log), FLEET)
+        return
+    if "Crew recovered |" in log:
+        raw = re.findall(r"Extraction stop \| (\w+) \| (\d+)", log)
+        stops = {k: int(v) for k, v in raw}
+        frames = list(stops.values())
+        if (len(raw) != len(TIMBER) or list(stops) != [k for k, _ in TIMBER] or frames[0] != 0
+                or frames != sorted(set(frames)) or frames[-1] >= count
+                or f"Timber opened | {count} frames" not in log
+                or "Crew recovered | 3 harvesters | 6 logs" not in log):
+            raise ValueError("Check crew, seal and reveal")
+        render(folder, "Loop", count, stops, TIMBER)
+        return
     stops = read_stops(log, count)
     render(folder, "Loop", count, stops, chapters(stops))
     if "flyport" in stops:
@@ -96,11 +176,24 @@ def encode(stamp):
                first=first, excerpt=True)
 
 
-def render(folder, prefix, count, stops, labels, *, first=0, excerpt=False):
+def render(folder, prefix, count, stops, labels, *, first=0, excerpt=False, frame_store=None, with_frames=False):
+    if with_frames and frame_store is None:
+        raise ValueError("Saving alongside the frames needs a verified frame store")
+    source = folder / "frames"
+    if frame_store is not None:
+        spec = json.loads((folder / "frame-store.json").read_bytes())
+        if (not frame_store.is_absolute() or frame_store.resolve() != frame_store
+                or spec != {"root": frame_store.as_posix(), "folder": folder.name}):
+            raise ValueError("Frame store must match this walkthrough")
+        source = local(frame_store, frame_store / folder.name / "frames")
+        if not source.is_dir():
+            raise ValueError("Missing walkthrough frames")
     observatory = prefix == "Call" and "dive" in stops
     islands = prefix == "Call" and "islands" in stops
     ferry = prefix == "Call" and "reunion" in stops
-    if excerpt and "robots" in stops:
+    if excerpt and "yard" in stops and "flyport" not in stops:
+        name, tag, title_text = "Shipyard", "shipyard", "Meet Pax at the shipyard"
+    elif excerpt and "robots" in stops:
         name, tag, title_text = "Robots", "robots", "Service pier"
     elif excerpt and "flyport" in stops:
         name, tag, title_text = "Station", "station", "Home port"
@@ -144,11 +237,21 @@ def render(folder, prefix, count, stops, labels, *, first=0, excerpt=False):
         name, tag, title_text = "Survey", "survey", "Robot survey"
     elif prefix == "Bay":
         name, tag, title_text = "Service", "service", "Carrier service"
+    elif prefix == "Dials":
+        name, tag, title_text = "Practice", "practice", "Forest practice"
+    elif prefix == "Loop" and "fleet" in stops:
+        name, tag, title_text = "Fleet", "fleet", "Two dropships at one forest"
+    elif prefix == "Loop" and "choice" in stops:
+        name, tag, title_text = ("Breach", "breach", "Staying for more iron") if "wreck" in stops else (
+            "Mine", "mine", "Holding the mine")
+    elif prefix == "Loop" and "decision" in stops:
+        name, tag, title_text = "Timber", "timber", "Opening the timber haul"
     elif prefix == "Loop":
         name, tag, title_text = "Extraction", "clip", "PvE Extraction"
     else:
         name, tag, title_text = "Flight", "flight", "Star flight"
-    movie = folder / f"Aquila-{name}.mp4"
+    movie = (source.parent if with_frames else folder) / f"Aquila-{name}.mp4"
+    movie_path = str(movie) if with_frames else movie.name
     metadata = folder / ("chapters.txt" if tag == "clip" else f"{tag}-chapters.txt")
     bounds = [stops[k] for k, _ in labels] + [count]
     with metadata.open("x", encoding="utf8") as out:
@@ -166,18 +269,19 @@ def render(folder, prefix, count, stops, labels, *, first=0, excerpt=False):
                         "-c:a", "aac", "-b:a", "192k"]
     subprocess.run([
         "ffmpeg", "-v", "error", "-xerror", "-nostdin", "-n", "-framerate", "30", "-start_number", str(first),
-        "-i", f"frames/{prefix}%04d.png", "-f", "ffmetadata", "-i", metadata.name, *sound_input,
+        "-i", str(source / f"{prefix}%04d.png"), "-f", "ffmetadata", "-i", metadata.name, *sound_input,
         "-map", "0:v", "-map_chapters", "1", "-frames:v", str(count), *sound_output,
         "-vf", "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p",
         "-c:v", "libx264", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
         "-crf", "15", "-preset", "fast", "-threads", "10", "-g", "30", "-movflags", "+faststart",
-        "-metadata", f"title=Aquila | {title_text}", movie.name,
+        "-metadata", f"title=Aquila | {title_text}", movie_path,
     ], check=True, **options)
-    register([movie], "temporary", f"Aquila {title_text}. Polish review from a fresh isolated profile.")
+    register([movie], "temporary", f"Aquila {title_text}. Polish review from a fresh isolated profile.",
+             root=frame_store if with_frames else ROOT)
     probe = json.loads(subprocess.check_output([
         "ffprobe", "-v", "error", "-select_streams", "v:0", "-count_frames", "-show_entries",
         "stream=width,height,codec_name,avg_frame_rate,duration,nb_read_frames,pix_fmt:chapter=start_time",
-        "-of", "json", movie.name,
+        "-of", "json", movie_path,
     ], **options))
     stream = probe["streams"][0]
     if (int(stream["nb_read_frames"]) != count or (stream["width"], stream["height"]) != (1600, 900)

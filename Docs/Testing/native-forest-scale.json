@@ -1,0 +1,1475 @@
+{
+  "round": 127,
+  "utc": "2026-12-22T03:47:07.400000+00:00",
+  "engine": "Epic Games Launcher 5.9.0 CL 61469031",
+  "runs": [
+    {
+      "folder": ".runtime/fighter-arena/20261222T025949.976966Z",
+      "test": "Stands",
+      "buildTag": "CW",
+      "frames": 36,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T025949.976966Z/game.log",
+        "sha256": "143b7661e835b0b91a21f796d5598d7b220f7ec775ca3d571f8d6e13156d4b8c"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T025949.976966Z/result.json",
+        "sha256": "a91fd038bf22279d95e6c1f8cb4223efbb98cd2f0e05dcfd7b8dfe9df4db9b73"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T030058.159769Z",
+      "test": "OrbitWaves",
+      "buildTag": "CW",
+      "frames": 0,
+      "passed": false,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T030058.159769Z/game.log",
+        "sha256": "69bac9e75cad8282bcb2d597aa5a2381c3afd131d6fcf010496f1fedbfc29749"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T030058.159769Z/result.json",
+        "sha256": "a3a655b98f5e9a4f9d26c25b3d4357f5ec5c31521dae8170613b3f0e9b0e5068"
+      },
+      "failure": "Expected 'Danger five can hold for starwood with active defense' to be true."
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T030111.664925Z",
+      "test": "Shipyard",
+      "buildTag": "CW",
+      "frames": 0,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T030111.664925Z/game.log",
+        "sha256": "53529ec63562c1fe43ca8fbe02799ba56862ffba1ff18c6d2d43ed075a995ed1"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T030111.664925Z/result.json",
+        "sha256": "360605606bc2ae7fd332f21feb3d104a76ad27cea44bca4dbb8348d594186aa9"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T030128.120526Z",
+      "test": "Cargo",
+      "buildTag": "CW",
+      "frames": 0,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T030128.120526Z/game.log",
+        "sha256": "d3f7696141879d3f81a94d84dd4cf28b8f73ce2bf2fbdef62544d5bc491f96f1"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T030128.120526Z/result.json",
+        "sha256": "3a0cb20a92edd8439f5f9512577b2325c201894651d7c813df675e31d866d7aa"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T030139.892698Z",
+      "test": "Fabrication",
+      "buildTag": "CW",
+      "frames": 0,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T030139.892698Z/game.log",
+        "sha256": "098f02f1cbe848eb5dc636e28c1725dc9012eb87772c47a9576e29126345df3f"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T030139.892698Z/result.json",
+        "sha256": "cf5127cde9e578a94d22927337195e9d1567b3ea556d0acc3d18a604b083c54f"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T030151.135439Z",
+      "test": "Forest",
+      "buildTag": "CW",
+      "frames": 43,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T030151.135439Z/game.log",
+        "sha256": "791d1579feb23a98e51f2fe889523fe9d1ee3f0929b0cb5f7abd39ee16127376"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T030151.135439Z/result.json",
+        "sha256": "e89ddea2de30fd582327e3696969bc562374ed135626075608a2af6be1dd7e2d"
+      },
+      "stops": {
+        "fitting": 0,
+        "pair": 1,
+        "swap": 2,
+        "wings": 3,
+        "brief": 4,
+        "ready": 5,
+        "orbital": 6,
+        "drop": 7,
+        "ramp": 8,
+        "chase": 9,
+        "forester": 10,
+        "turn": 11,
+        "grove": 12,
+        "clearing": 13,
+        "saw": 14,
+        "fall": 15,
+        "trim": 16,
+        "grip": 17,
+        "stack": 18,
+        "haul": 19,
+        "rack": 20,
+        "trail": 21,
+        "board": 22,
+        "unload": 23,
+        "stowed": 24,
+        "guardRoad": 25,
+        "outAgain": 26,
+        "deepTrail": 27,
+        "nextTree": 28,
+        "nextLogs": 29,
+        "nextHaul": 30,
+        "nextUnload": 31,
+        "fourLogs": 32,
+        "lastRun": 33,
+        "farGrove": 34,
+        "lastTree": 35,
+        "lastHaul": 36,
+        "lastUnload": 37,
+        "fullRack": 38,
+        "lift": 39,
+        "return": 40,
+        "jump": 41,
+        "home": 42
+      },
+      "crates": 10,
+      "survivors": 6
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T030449.847495Z",
+      "test": "OrbitWaves",
+      "buildTag": "CX",
+      "frames": 0,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T030449.847495Z/game.log",
+        "sha256": "d9626c124f103c9294aa1d6f2906934a39c47ba2520952958f6975d5c155d3de"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T030449.847495Z/result.json",
+        "sha256": "038f0dbcac9333f6571fa7b1e65a97eb70dc13cdab62fcb8bb61e954a15bdb1a"
+      },
+      "sites": [
+        {
+          "danger": 1,
+          "sample": 6512,
+          "upper": 6512,
+          "name": "Pine",
+          "targetArea": 1.0
+        },
+        {
+          "danger": 2,
+          "sample": 6659,
+          "upper": 2316,
+          "name": "Cedar",
+          "targetArea": 1.5
+        },
+        {
+          "danger": 3,
+          "sample": 6473,
+          "upper": 2900,
+          "name": "Redwood",
+          "targetArea": 2.0
+        },
+        {
+          "danger": 4,
+          "sample": 6608,
+          "upper": 3675,
+          "name": "Silverwood",
+          "targetArea": 3.0
+        },
+        {
+          "danger": 5,
+          "sample": 6516,
+          "upper": 4230,
+          "name": "Starwood",
+          "targetArea": 4.0
+        }
+      ],
+      "defense": []
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T030534.438953Z",
+      "test": "Stands",
+      "buildTag": "CX",
+      "frames": 36,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T030534.438953Z/game.log",
+        "sha256": "94f3c626396fc8f50fc7f5fcb450f3ac26d0df755e4b86ca46e65eb1f0d7b8c5"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T030534.438953Z/result.json",
+        "sha256": "56de0d89a0fcb647e3be925364d29ca2ba8bd5004a8ec89f644d733a6187e2c2"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T030933.239158Z",
+      "test": "OrbitWaves",
+      "buildTag": "CY",
+      "frames": 0,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T030933.239158Z/game.log",
+        "sha256": "956797dc3d261b40bfd9f4c76abced99e89afeb80624f601b95c91f84203bc12"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T030933.239158Z/result.json",
+        "sha256": "d300310bb0de695d5c0d8d21d54b7994ee8699df3db56bd2cf95ebf1af42b186"
+      },
+      "sites": [
+        {
+          "danger": 1,
+          "sample": 6512,
+          "upper": 6512,
+          "name": "Pine",
+          "targetArea": 1.0
+        },
+        {
+          "danger": 2,
+          "sample": 6659,
+          "upper": 2316,
+          "name": "Cedar",
+          "targetArea": 1.5
+        },
+        {
+          "danger": 3,
+          "sample": 6473,
+          "upper": 2900,
+          "name": "Redwood",
+          "targetArea": 2.0
+        },
+        {
+          "danger": 4,
+          "sample": 6608,
+          "upper": 3675,
+          "name": "Silverwood",
+          "targetArea": 3.0
+        },
+        {
+          "danger": 5,
+          "sample": 6516,
+          "upper": 4230,
+          "name": "Starwood",
+          "targetArea": 4.0
+        }
+      ],
+      "defense": [],
+      "balanceProbe": [
+        {
+          "danger": 3,
+          "percent": 0,
+          "one": 9,
+          "three": 0
+        },
+        {
+          "danger": 3,
+          "percent": 5,
+          "one": 11,
+          "three": 8
+        },
+        {
+          "danger": 3,
+          "percent": 10,
+          "one": 12,
+          "three": 8
+        },
+        {
+          "danger": 3,
+          "percent": 15,
+          "one": 14,
+          "three": 8
+        },
+        {
+          "danger": 3,
+          "percent": 20,
+          "one": 16,
+          "three": 12
+        },
+        {
+          "danger": 3,
+          "percent": 25,
+          "one": 16,
+          "three": 15
+        },
+        {
+          "danger": 3,
+          "percent": 30,
+          "one": 16,
+          "three": 16
+        },
+        {
+          "danger": 3,
+          "percent": 35,
+          "one": 16,
+          "three": 16
+        },
+        {
+          "danger": 3,
+          "percent": 40,
+          "one": 16,
+          "three": 16
+        },
+        {
+          "danger": 3,
+          "percent": 45,
+          "one": 16,
+          "three": 16
+        },
+        {
+          "danger": 3,
+          "percent": 50,
+          "one": 16,
+          "three": 16
+        },
+        {
+          "danger": 4,
+          "percent": 0,
+          "one": 2,
+          "three": 0
+        },
+        {
+          "danger": 4,
+          "percent": 5,
+          "one": 5,
+          "three": 0
+        },
+        {
+          "danger": 4,
+          "percent": 10,
+          "one": 10,
+          "three": 0
+        },
+        {
+          "danger": 4,
+          "percent": 15,
+          "one": 11,
+          "three": 2
+        },
+        {
+          "danger": 4,
+          "percent": 20,
+          "one": 11,
+          "three": 6
+        },
+        {
+          "danger": 4,
+          "percent": 25,
+          "one": 12,
+          "three": 9
+        },
+        {
+          "danger": 4,
+          "percent": 30,
+          "one": 14,
+          "three": 10
+        },
+        {
+          "danger": 4,
+          "percent": 35,
+          "one": 16,
+          "three": 14
+        },
+        {
+          "danger": 4,
+          "percent": 40,
+          "one": 16,
+          "three": 16
+        },
+        {
+          "danger": 4,
+          "percent": 45,
+          "one": 16,
+          "three": 16
+        },
+        {
+          "danger": 4,
+          "percent": 50,
+          "one": 16,
+          "three": 16
+        },
+        {
+          "danger": 5,
+          "percent": 0,
+          "one": 0,
+          "three": 0
+        },
+        {
+          "danger": 5,
+          "percent": 5,
+          "one": 4,
+          "three": 0
+        },
+        {
+          "danger": 5,
+          "percent": 10,
+          "one": 4,
+          "three": 0
+        },
+        {
+          "danger": 5,
+          "percent": 15,
+          "one": 4,
+          "three": 0
+        },
+        {
+          "danger": 5,
+          "percent": 20,
+          "one": 10,
+          "three": 6
+        },
+        {
+          "danger": 5,
+          "percent": 25,
+          "one": 11,
+          "three": 8
+        },
+        {
+          "danger": 5,
+          "percent": 30,
+          "one": 12,
+          "three": 8
+        },
+        {
+          "danger": 5,
+          "percent": 35,
+          "one": 13,
+          "three": 8
+        },
+        {
+          "danger": 5,
+          "percent": 40,
+          "one": 15,
+          "three": 11
+        },
+        {
+          "danger": 5,
+          "percent": 45,
+          "one": 16,
+          "three": 15
+        },
+        {
+          "danger": 5,
+          "percent": 50,
+          "one": 16,
+          "three": 16
+        }
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T032258.797601Z",
+      "test": "OrbitWaves",
+      "buildTag": "CZ",
+      "frames": 0,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T032258.797601Z/game.log",
+        "sha256": "aa68ffdd01850fa0d17850316ea438cb20479e799a59428e51d9d0ba07ff3f77"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T032258.797601Z/result.json",
+        "sha256": "5d4203ba84fc0afc72bde6506b2e5436fbf00e15a00580abf1bc7133d4b0b2a0"
+      },
+      "sites": [
+        {
+          "danger": 1,
+          "sample": 6512,
+          "upper": 6512,
+          "name": "Pine",
+          "targetArea": 1.0
+        },
+        {
+          "danger": 2,
+          "sample": 6659,
+          "upper": 2316,
+          "name": "Cedar",
+          "targetArea": 1.5
+        },
+        {
+          "danger": 3,
+          "sample": 6473,
+          "upper": 2900,
+          "name": "Redwood",
+          "targetArea": 2.0
+        },
+        {
+          "danger": 4,
+          "sample": 6608,
+          "upper": 3675,
+          "name": "Silverwood",
+          "targetArea": 3.0
+        },
+        {
+          "danger": 5,
+          "sample": 6516,
+          "upper": 4230,
+          "name": "Starwood",
+          "targetArea": 4.0
+        }
+      ],
+      "defense": [
+        "Starwood defense | research battleship | assault and auto | 2 guards | 6 starwood | reload"
+      ]
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T032347.919688Z",
+      "test": "Shipyard",
+      "buildTag": "CZ",
+      "frames": 0,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T032347.919688Z/game.log",
+        "sha256": "f88a7fc06c1fc4d2f9f41c18e4c0ecdc4318b7f1e627b735a000d3dda3ed8eb9"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T032347.919688Z/result.json",
+        "sha256": "3892beff69cdf1a2fb56cdf88d775d52dd10959f8707dc8fb3a9e47fc910ec97"
+      },
+      "returned": {
+        "starwood": 6,
+        "gradeFiveCrates": 3,
+        "orbitalCombat": false,
+        "ship": "Research battleship"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T032407.531542Z",
+      "test": "Stands",
+      "buildTag": "CZ",
+      "frames": 36,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T032407.531542Z/game.log",
+        "sha256": "01deb7b3f5d29d3b412cb8324abe61757689563e488d59b96e34eae12be5eb6c"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T032407.531542Z/result.json",
+        "sha256": "4330bca7a7c959a868d72e00225b34e29930c33108cc0af0422a343551629467"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T032434.209383Z",
+      "test": "Forest",
+      "buildTag": "CZ",
+      "frames": 43,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T032434.209383Z/game.log",
+        "sha256": "ac673a55eab6d88803fc652c8af960be99ff2b2e0ec43ad927521273a719e8fe"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T032434.209383Z/result.json",
+        "sha256": "16a5e7314102c67d3cc8939eba1856356bedbf3167847f59efbde9472ffa0831"
+      },
+      "stops": {
+        "fitting": 0,
+        "pair": 1,
+        "swap": 2,
+        "wings": 3,
+        "brief": 4,
+        "ready": 5,
+        "orbital": 6,
+        "drop": 7,
+        "ramp": 8,
+        "chase": 9,
+        "forester": 10,
+        "turn": 11,
+        "grove": 12,
+        "clearing": 13,
+        "saw": 14,
+        "fall": 15,
+        "trim": 16,
+        "grip": 17,
+        "stack": 18,
+        "haul": 19,
+        "rack": 20,
+        "trail": 21,
+        "board": 22,
+        "unload": 23,
+        "stowed": 24,
+        "guardRoad": 25,
+        "outAgain": 26,
+        "deepTrail": 27,
+        "nextTree": 28,
+        "nextLogs": 29,
+        "nextHaul": 30,
+        "nextUnload": 31,
+        "fourLogs": 32,
+        "lastRun": 33,
+        "farGrove": 34,
+        "lastTree": 35,
+        "lastHaul": 36,
+        "lastUnload": 37,
+        "fullRack": 38,
+        "lift": 39,
+        "return": 40,
+        "jump": 41,
+        "home": 42
+      },
+      "crates": 10,
+      "survivors": 6
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T032512.670785Z",
+      "test": "Cargo",
+      "buildTag": "CZ",
+      "frames": 0,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T032512.670785Z/game.log",
+        "sha256": "78c8f0176b4b089cbe8273802c340a4cb12b292db62590440c925305495e3385"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T032512.670785Z/result.json",
+        "sha256": "f92ebd572da1cf4eb28a835ff88fac517b9ea873fd258b8ff6f92e1e7c16d21e"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T032527.135810Z",
+      "test": "Fabrication",
+      "buildTag": "CZ",
+      "frames": 0,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T032527.135810Z/game.log",
+        "sha256": "cdb574ea4b3dc39f5e6d64cab5ce9f9fcc363f0c7c2b208e2428e8d8933ce683"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T032527.135810Z/result.json",
+        "sha256": "c80ae016ddcb58b2fe302c431a0fab70eb461a9c9587f79b93086c35c59ba447"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T032546.879009Z",
+      "test": "FullTrip",
+      "buildTag": "CZ",
+      "frames": 3993,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T032546.879009Z/game.log",
+        "sha256": "922c32303cacb3b32f67af7c28b277232734ae9687fc85bbf22a601bc7bd780f"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T032546.879009Z/result.json",
+        "sha256": "6e434703788ce1be9a85688621a5aa1dcebc14eff3a8a213413bb81a5ed60f65"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T034054.481744Z",
+      "test": "Forest",
+      "buildTag": "CZ",
+      "frames": 43,
+      "passed": true,
+      "reducedMotion": true,
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T034054.481744Z/game.log",
+        "sha256": "ba08b0d5f1125a150431ec8fa11bdbeb1a550c585a5ac3d45a93c12c8644cb2d"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T034054.481744Z/result.json",
+        "sha256": "7bb04eb8126293ae55d7b1f702f893dccc32bbaa0db2312191228c8286da2043"
+      },
+      "stops": {
+        "fitting": 0,
+        "pair": 1,
+        "swap": 2,
+        "wings": 3,
+        "brief": 4,
+        "ready": 5,
+        "orbital": 6,
+        "drop": 7,
+        "ramp": 8,
+        "chase": 9,
+        "forester": 10,
+        "turn": 11,
+        "grove": 12,
+        "clearing": 13,
+        "saw": 14,
+        "fall": 15,
+        "trim": 16,
+        "grip": 17,
+        "stack": 18,
+        "haul": 19,
+        "rack": 20,
+        "trail": 21,
+        "board": 22,
+        "unload": 23,
+        "stowed": 24,
+        "guardRoad": 25,
+        "outAgain": 26,
+        "deepTrail": 27,
+        "nextTree": 28,
+        "nextLogs": 29,
+        "nextHaul": 30,
+        "nextUnload": 31,
+        "fourLogs": 32,
+        "lastRun": 33,
+        "farGrove": 34,
+        "lastTree": 35,
+        "lastHaul": 36,
+        "lastUnload": 37,
+        "fullRack": 38,
+        "lift": 39,
+        "return": 40,
+        "jump": 41,
+        "home": 42
+      },
+      "crates": 10,
+      "survivors": 6
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T034219.089513Z",
+      "test": "Mine",
+      "buildTag": "CZ",
+      "frames": 29,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T034219.089513Z/game.log",
+        "sha256": "8b29a6d3a95eb058d5ab93d954e85f05ecdc20a82faf8ea365cd7be7f3016d15"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T034219.089513Z/result.json",
+        "sha256": "91781f1962d80377acb2877aa7b5da3d35c99bfd09911eaaac23ef7c13da0826"
+      },
+      "stops": {
+        "fitting": 0,
+        "pair": 1,
+        "swap": 2,
+        "wings": 3,
+        "brief": 4,
+        "ready": 5,
+        "orbital": 6,
+        "drop": 7,
+        "ramp": 8,
+        "chase": 9,
+        "miner": 10,
+        "turn": 11,
+        "portal": 12,
+        "enter": 13,
+        "tunnel": 14,
+        "face": 15,
+        "cut": 16,
+        "optic": 17,
+        "bin": 18,
+        "back": 19,
+        "rear": 20,
+        "loaded": 21,
+        "out": 22,
+        "daylight": 23,
+        "returning": 24,
+        "lift": 25,
+        "return": 26,
+        "jump": 27,
+        "home": 28
+      },
+      "crates": 9,
+      "survivors": 6
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T034333.843252Z",
+      "test": "Second",
+      "buildTag": "CZ",
+      "frames": 39,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T034333.843252Z/game.log",
+        "sha256": "071d961c10fa228f4ff62628b55580c86ae6091b8139e23ea68fc80c11c24484"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T034333.843252Z/result.json",
+        "sha256": "2430d048365cb1d6f265f4b7f5ecd97a3539e95418a773ebe6e58c8e92eb1d8e"
+      },
+      "stops": {
+        "fitting": 0,
+        "pair": 1,
+        "swap": 2,
+        "wings": 3,
+        "brief": 4,
+        "ready": 5,
+        "orbital": 6,
+        "drop": 7,
+        "ramp": 8,
+        "chase": 9,
+        "miner": 10,
+        "turn": 11,
+        "portal": 12,
+        "enter": 13,
+        "tunnel": 14,
+        "face": 15,
+        "cut": 16,
+        "optic": 17,
+        "bin": 18,
+        "commit": 19,
+        "back": 20,
+        "rear": 21,
+        "loaded": 22,
+        "out": 23,
+        "daylight": 24,
+        "returning": 25,
+        "counter": 26,
+        "guard": 27,
+        "again": 28,
+        "secondface": 29,
+        "secondcut": 30,
+        "secondbin": 31,
+        "secondback": 32,
+        "secondout": 33,
+        "board": 34,
+        "lift": 35,
+        "return": 36,
+        "jump": 37,
+        "home": 38
+      },
+      "crates": 9,
+      "survivors": 6
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T034441.974006Z",
+      "test": "Landing",
+      "buildTag": "CZ",
+      "frames": 19,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T034441.974006Z/game.log",
+        "sha256": "3cc4a7be7be44d8808cb81f2bd325bdd9c6fdf3f632fe9b027d93e5a13a13301"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T034441.974006Z/result.json",
+        "sha256": "12e258a6554b22fd17ea834803408de8638d2db419141bfbe5ea8d60a77dd2c1"
+      },
+      "stops": {
+        "fitting": 0,
+        "pair": 1,
+        "swap": 2,
+        "wings": 3,
+        "brief": 4,
+        "ready": 5,
+        "orbital": 6,
+        "drop": 7,
+        "ramp": 8,
+        "chase": 9,
+        "field": 10,
+        "sensor": 11,
+        "mine": 12,
+        "city": 13,
+        "flight": 14,
+        "lift": 15,
+        "return": 16,
+        "jump": 17,
+        "home": 18
+      },
+      "crates": 9,
+      "survivors": 6
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T034507.321632Z",
+      "test": "Visits",
+      "buildTag": "CZ",
+      "frames": 14,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T034507.321632Z/game.log",
+        "sha256": "d4f5a8d4bd3a70eb5489e12799647832b0fc689f022da5417bea6fed7b4fb64a"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T034507.321632Z/result.json",
+        "sha256": "48097417d1c4d023ba875b63b995c6b641d3a5d003c27d880e5f11e9e4d5ea4a"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T034551.002924Z",
+      "test": "Workshop",
+      "buildTag": "CZ",
+      "frames": 17,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T034551.002924Z/game.log",
+        "sha256": "232bbafe3c045f03f75cbfa2c27f09c8cc3040719ea8dac3f47dbfd53a6f8e32"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T034551.002924Z/result.json",
+        "sha256": "597b20c0498e441545872c0f5e209ce258198f33d7f1b8b02249d11ddedf8756"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T034618.123572Z",
+      "test": "Extraction",
+      "buildTag": "CZ",
+      "frames": 20,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T034618.123572Z/game.log",
+        "sha256": "cf4a2779e6b7515d2cc86d4bfe788b5a91f3746454af427367ac4bba51772678"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T034618.123572Z/result.json",
+        "sha256": "50880b686cf0100e46a51986d8af1eb3aef0ed3ca3b07572fef48c6058947a45"
+      }
+    },
+    {
+      "folder": ".runtime/fighter-arena/20261222T034639.671476Z",
+      "test": "TreasureRoom",
+      "buildTag": "CZ",
+      "frames": 6,
+      "passed": true,
+      "reducedMotion": false,
+      "log": {
+        "file": ".runtime/fighter-arena/20261222T034639.671476Z/game.log",
+        "sha256": "7305b9d7a5544d63276c92c871b8cdb5a41e02a28eabc9cc84fae3d26ee966ad"
+      },
+      "result": {
+        "file": ".runtime/fighter-arena/20261222T034639.671476Z/result.json",
+        "sha256": "929ca09de7935dbc500ab8e5ab1b42a54a1257d292a61ed9581cdd622d4c97c2"
+      }
+    }
+  ],
+  "buildTag": "CZ",
+  "finalRuns": 15,
+  "source": {
+    "manifest": {
+      "file": ".runtime/arena67/srcCZ.json",
+      "sha256": "383f428beb44514e0edf403b95edc72ff8bddf77073b4bfdc6c7f4a84f5c04c3"
+    },
+    "changes": [
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlas.h",
+        "sha256": "805e95fbefd145a22772edf319c1289ff572e14a2c517308f45ba3a7ecad4a8c"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasBerths.cpp",
+        "sha256": "296c2810a9cc2ac58aaffa23006978a729c5b31f37c6de592b1eb8b83d9ffd67"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasCampaign.cpp",
+        "sha256": "1c9f06f7f3e64c33f7fc59ac35bc1af4d277a1e787789bb3fe0738a4012499d2"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasData.cpp",
+        "sha256": "925eef2418dc852a90a34585f463b30b7863786ea98cfea02745b9abe56c1340"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasDocks.cpp",
+        "sha256": "86a0de20e52009fd2b25ee5409f05544f39f0ee1feeb73fac2b4e0063aafce99"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaAtlasSearch.cpp",
+        "sha256": "89950204365b122c878104433648a1b13c83e8245776cdec74157bae1f0cd479"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaCargo.cpp",
+        "sha256": "a4c06e19b3d81f92ae974e80378427d3ab82e7c814b0a52b883399ee5cc197b5"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaCargo.h",
+        "sha256": "b8af32b2ac655d830ccecf79c83ea3296238a2687bf1ece6960609835ed4a8ea"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaCargoTests.cpp",
+        "sha256": "f01a6a32a52ef51aa867d74beb2e918ba8b0b23965adda2f8c95a218c6a1e93d"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaExtractionTests.cpp",
+        "sha256": "4888ca8aebbe4456697d18643e0ea3c3ab6c851513f252c66c5d3e5f7214a49d"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaFabrication.cpp",
+        "sha256": "4c6ba0194271b90b476284ff953a1ad8dba240b0a395f22aae33d5b1111da271"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaFabricationTests.cpp",
+        "sha256": "fadef7b7efcdd1bc28c6ab605ff86b8b689083d597ffe812f2816863c42dae96"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaForest.cpp",
+        "sha256": "c92bea53aef6eb3ad5e49c9b85ad9e4fac0a19ca6d5427ba1c3cbe5724c2a0fb"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaForester.cpp",
+        "sha256": "9bff2fb1641eb3f8c55337c1a78ee6738230446217657fd69c0b6ae2c1e7a849"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLandingScene.cpp",
+        "sha256": "2264ae129ffad6151faebff0b815caa2d6ce7638179a8d5a0a1d4cda1c610e02"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLandingTour.inl",
+        "sha256": "42542d24ddc20fb81f9a802ec740777af8f291834358264c4a4de83896013720"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaLandingViews.cpp",
+        "sha256": "a19792008b6d4a1a8e9c264a81dc838f7f5c9873efb8b31f044ac248c8552ec9"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaOrbitBattle.h",
+        "sha256": "1c8fdf2e942843e89781d364037ff15b4183ade6187d7f84f0a34002cd3282d3"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaOrbitWaves.cpp",
+        "sha256": "6dd69f4aaeed7bf0ae7bf3bcc60c5ef885bf0356850a274fd89f601968bf081f"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaOrbitWaveTests.cpp",
+        "sha256": "2f56b4669fb8d8ba41143dea971a065a8bef1e951317ca4700391a4dd1691614"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaShipyard.cpp",
+        "sha256": "744974c4540d3386e8d443e483518ff2fa6243581644e126461a5cbaec7966a9"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaShipyard.h",
+        "sha256": "f601ab732832f25ed5b6bfc0d702564f945601627592ce16419210894cb4816e"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaShipyardStorage.cpp",
+        "sha256": "7b08497a3d2baa34e39d558d096a986291ced21d0863550984f9c7b3dd6975b5"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaShipyardTests.cpp",
+        "sha256": "9d147d0349650245eeabc3d3a75972e713e930cc75faef4b555e2af459f7a63b"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaTreasureManifest.cpp",
+        "sha256": "06caa49f3f6f0e1c1ec5b532024ce687725f0630082612ccc4a6b46ef5a0d8d3"
+      },
+      {
+        "file": "native/Aquila/Source/Aquila/AquilaWood.h",
+        "sha256": "5f1049e856179ea066c850eff50bbeb52181389f33befaa53029d6886b83c65a"
+      }
+    ],
+    "tools": [
+      {
+        "file": "scripts/ship-art-review/fighter_arena.py",
+        "sha256": "93c8d141fbb692a3923a63a7c71eaaca7d1919b444f0a1366e6a99e69d047b16"
+      },
+      {
+        "file": "scripts/ship-art-review/landing_film.py",
+        "sha256": "3de26c29af7f445fe58b088d1f97960fe6cfece4eb1033d87f7b54579387d028"
+      },
+      {
+        "file": "scripts/ship-art-review/extraction_film.py",
+        "sha256": "705d38f598fd3f3cb5e82bcd5fa6b013adb943559c181ff1cc97dd46e6fed14b"
+      },
+      {
+        "file": "scripts/tests/test_landing_film.py",
+        "sha256": "c07ff3f6020b0acb71452c9a45a0c42e62b6a02f5d4d7c4850fa2d0ecd375bb2"
+      }
+    ],
+    "previous": {
+      "file": "Docs/Testing/native-repeat-logging.json",
+      "sha256": "734b307f31ff9311fc006d8373179faa0f3117fc1ec3a7c37a52cd7e5c039566"
+    }
+  },
+  "binary": {
+    "file": ".runtime/arena67/buildCZ/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "f49c9de3c0bbfa34ea2713fd67e6cc5d66f85336a24d98ce45d7a31124d878d1"
+  },
+  "package": {
+    "file": ".runtime/arena67/buildCZ/Windows/Aquila.exe",
+    "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+  },
+  "buildLogs": [
+    {
+      "file": ".runtime/arena67/packageCV.log",
+      "sha256": "d163c69d383d1b96fc7a318ab208596a3ad3145e802f51fb00a23b83872cf379"
+    },
+    {
+      "file": ".runtime/arena67/packageCW.log",
+      "sha256": "daf468c1f922f1beb21f66f283d30ce16d114d8e8b1647d6482760c31fff8547"
+    },
+    {
+      "file": ".runtime/arena67/packageCX.log",
+      "sha256": "6d1bd961749475c8e8495c5b9c7589c8c76e0e5a9b608f8aaef5596bda6a1f59"
+    },
+    {
+      "file": ".runtime/arena67/packageCY.log",
+      "sha256": "4c0399b8ea820ee190a0dac899842bd4d83855069cc34b60673aef614c2173cb"
+    },
+    {
+      "file": ".runtime/arena67/packageCZ.log",
+      "sha256": "4c1e30e6a256c662e640cd8b476da5b62374b5d4f69635324cce7e8bcfdae282"
+    }
+  ],
+  "guardHealthBonusPercent": [
+    0,
+    5,
+    15,
+    20
+  ],
+  "gradeChancePercent": [
+    100,
+    35,
+    45,
+    55,
+    65
+  ],
+  "earlierPasses": "CV compile stopped on a shadowed member, fixed. CW starter crew lost the hardest fight. CX compared live orders. CY measured guard health against 16 opening pairs. Extra armor applies only to larger hulls on new logging jobs beyond danger one.",
+  "forestSurvey": [
+    {
+      "danger": 1,
+      "system": 4,
+      "planet": 3,
+      "wood": "Pine",
+      "trees": 332,
+      "squareMetres": 21389.12,
+      "views": {
+        "coast": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0000.png",
+          "sha256": "e13d4089c5002507b3b6099443dcf29583395ff96a06e9bbdaf3dd10720196db"
+        },
+        "landing": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0001.png",
+          "sha256": "2125dbedf8d2930be31cd88ff14fb900849cc2f72a5fcf6840b563dd67a8f130"
+        },
+        "tree": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0002.png",
+          "sha256": "19494d9ff684ce5de20fbfc70111a4e04a3d9327ac472e0965a8676488a3c0d6"
+        },
+        "fall": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0003.png",
+          "sha256": "1bb102df75e147bb3c411587ed6b7a4188c0d85bf31bb98ec3248b634e66d1db"
+        },
+        "haul": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0004.png",
+          "sha256": "54cc89f34fc6f7deb3d19631a14be57a9ee506d466047a0994f0a791ea30fd77"
+        },
+        "stowed": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0005.png",
+          "sha256": "f01d52663ac4875ab3773a8cb1d32819bf9a740f6e517c957522d3bbc5de19da"
+        }
+      }
+    },
+    {
+      "danger": 2,
+      "system": 5,
+      "planet": 2,
+      "wood": "Cedar",
+      "trees": 506,
+      "squareMetres": 32567.75,
+      "views": {
+        "coast": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0006.png",
+          "sha256": "9e7ab91dc0120e254e45a9f983cee7ceba89150d9b6ca3f9f49cbd65a7068025"
+        },
+        "landing": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0007.png",
+          "sha256": "67bfb39681a3f68d3b2cbc257820156f8b97d0611448f9c3da904ff03db653b6"
+        },
+        "tree": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0008.png",
+          "sha256": "807fd1be58debbece92ddbc37964c98a553fa14b5509df6200eee4433c4fa419"
+        },
+        "fall": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0009.png",
+          "sha256": "fc5ff795084d22651f31225f61311647ba323d82b72d5a120f89040cfc9cf9ed"
+        },
+        "haul": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0010.png",
+          "sha256": "81ce8af98259009fd28e6536dec532637ee92d41ca33ed2237a01b3c6587d6aa"
+        },
+        "stowed": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0011.png",
+          "sha256": "88387e7327ebb07da9d160daab086cf44b9cf92f839ff97f4ed9f9904f67720e"
+        }
+      }
+    },
+    {
+      "danger": 3,
+      "system": 9,
+      "planet": 4,
+      "wood": "Redwood",
+      "trees": 677,
+      "squareMetres": 42783.92,
+      "views": {
+        "coast": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0012.png",
+          "sha256": "5f41e94cea240e94be22fc2d703d7ca5a15b10bef0f806a73833bddcabd94f21"
+        },
+        "landing": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0013.png",
+          "sha256": "b4835f113e6d795424281d1276a45636ed2cb81dc0f0b809fd6d64e84ff3a35f"
+        },
+        "tree": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0014.png",
+          "sha256": "cb6a6907788d0090e3adf1de8f006faaf4833b9513748c1a88860804dd43c7b0"
+        },
+        "fall": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0015.png",
+          "sha256": "5109cf31a9dbba31e0d1d2d4d49f7cc12399cdc7b9c3ab083c79faada29a389c"
+        },
+        "haul": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0016.png",
+          "sha256": "2dd1c01cc9192af37dc165f649777a9ba716c621272aba998b6c138f20f7e191"
+        },
+        "stowed": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0017.png",
+          "sha256": "a614110b3bb8e8b1f520eb2095afff3d9d55e9ccc8e8dbbf6b5f1bb08b937549"
+        }
+      }
+    },
+    {
+      "danger": 4,
+      "system": 3,
+      "planet": 4,
+      "wood": "Silverwood",
+      "trees": 1082,
+      "squareMetres": 64557.29,
+      "views": {
+        "coast": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0018.png",
+          "sha256": "802433040be5b8908dde4656617ce08f879cc9b0c7ca662bf3cc876a751056eb"
+        },
+        "landing": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0019.png",
+          "sha256": "0e95c62e5ae5a0f571d044a85e3e20c72dec6e4dccfd04d36dada66061a5963e"
+        },
+        "tree": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0020.png",
+          "sha256": "44d5bceee3117bcaf0d502ab96565d72aea098ff5d88f8144c4d0172af78248f"
+        },
+        "fall": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0021.png",
+          "sha256": "7d307ea08d1e32102de263fd3099c3a49943edf44fd5f4445dd1575a942121ee"
+        },
+        "haul": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0022.png",
+          "sha256": "955dae825b233e5da4522a2a4d9b4de9765930a86a35a882838038046b8f7c8d"
+        },
+        "stowed": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0023.png",
+          "sha256": "8eb314e3a3eab580aaa674919250f544b7be1a1d35a40ae58f3cea9f29180089"
+        }
+      }
+    },
+    {
+      "danger": 5,
+      "system": 1,
+      "planet": 0,
+      "wood": "Starwood",
+      "trees": 1433,
+      "squareMetres": 87759.98,
+      "views": {
+        "coast": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0024.png",
+          "sha256": "b385e442c4eacb35d3f364578c410a85f9cb406240e9659f51c4aceafe5b1f37"
+        },
+        "landing": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0025.png",
+          "sha256": "5e49e3582c0fc044e05396e2ce0aa7f3ffd1964dceb91be2a030813eac7ae793"
+        },
+        "tree": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0026.png",
+          "sha256": "f2914fa3bd60c65850e0603aa89655de2b86d84e1898061ad65176b0b8209fe2"
+        },
+        "fall": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0027.png",
+          "sha256": "b2e5c2e09989229a9bc20287f051e50002b4266191ce77d2d4a2c02216a7e989"
+        },
+        "haul": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0028.png",
+          "sha256": "e1716c020e7497969b56a6ac13967c80fa6a27da442380f7cbee1a1e138ea46b"
+        },
+        "stowed": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0029.png",
+          "sha256": "1dcb4caf6bceb4fe3db79a78d55044a026fabab8c870737259a826c0ca2012c3"
+        }
+      }
+    },
+    {
+      "danger": 1,
+      "system": 4,
+      "planet": 3,
+      "wood": "Pine",
+      "trees": 332,
+      "squareMetres": 21389.12,
+      "views": {
+        "coast": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0030.png",
+          "sha256": "e13d4089c5002507b3b6099443dcf29583395ff96a06e9bbdaf3dd10720196db"
+        },
+        "landing": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0031.png",
+          "sha256": "07c9aa4b3a318baf74fce26acd59d163525698ac3d81e78876d7c64c666417bd"
+        },
+        "tree": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0032.png",
+          "sha256": "19494d9ff684ce5de20fbfc70111a4e04a3d9327ac472e0965a8676488a3c0d6"
+        },
+        "fall": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0033.png",
+          "sha256": "1bb102df75e147bb3c411587ed6b7a4188c0d85bf31bb98ec3248b634e66d1db"
+        },
+        "haul": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0034.png",
+          "sha256": "54cc89f34fc6f7deb3d19631a14be57a9ee506d466047a0994f0a791ea30fd77"
+        },
+        "stowed": {
+          "file": ".runtime/fighter-arena/20261222T032407.531542Z/frames/Stand0035.png",
+          "sha256": "f01d52663ac4875ab3773a8cb1d32819bf9a740f6e517c957522d3bbc5de19da"
+        }
+      }
+    }
+  ],
+  "clip": {
+    "file": ".runtime/fighter-arena/20261222T032546.879009Z/Aquila-Extraction.mp4",
+    "sha256": "893970d891addddb68e5fba5f07a9d1a54d2a56f1a44431e1697c37d0b92882a",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "121.100000",
+      "nb_read_frames": "3633",
+      "bytes": 140464122,
+      "stops": {
+        "menu": 0,
+        "universe": 44,
+        "filters": 84,
+        "galaxy": 277,
+        "planet": 414,
+        "base": 549,
+        "loadout": 669,
+        "fitting": 873,
+        "combat": 1011,
+        "salvage": 1455,
+        "fast": 1539,
+        "repairs": 1563,
+        "haul": 1750,
+        "extract": 1757,
+        "return": 1918,
+        "flyport": 1919,
+        "pier": 2016,
+        "relay": 2196,
+        "modules": 2407,
+        "recycler": 2547,
+        "ready": 2614,
+        "collect": 2669,
+        "corvette": 2933,
+        "gantry": 3061,
+        "dockend": 3338,
+        "treasure": 3374,
+        "reveal": 3471
+      }
+    },
+    "mp4Chapters": 21,
+    "poster": {
+      "file": ".runtime/fighter-arena/20261222T032546.879009Z/frames/Loop1015.png",
+      "sha256": "5c435bd8b267506432aae3bd10264878e4059031765169e1a1c3ac0d78cd3c3f"
+    }
+  },
+  "demo": {
+    "file": ".runtime/fighter-arena/20261222T032546.879009Z/Aquila-Station.mp4",
+    "sha256": "8d1f128af6929df98cf0a51b8e587bd6641f60e97808ac8c23637cf1594c107a",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "47.300000",
+      "nb_read_frames": "1419",
+      "bytes": 62235330,
+      "stops": {
+        "flyport": 0,
+        "pier": 97,
+        "relay": 277,
+        "modules": 488,
+        "recycler": 628,
+        "ready": 695,
+        "collect": 750,
+        "corvette": 1014,
+        "gantry": 1142
+      }
+    },
+    "mp4Chapters": 9,
+    "poster": {
+      "file": ".runtime/fighter-arena/20261222T032546.879009Z/frames/Loop2020.png",
+      "sha256": "d4f63ec8cd4278bd1c5db2b778c28003110ba983cb3a9fe794aa91257232e0d3"
+    }
+  },
+  "flight": {
+    "file": ".runtime/fighter-arena/20261222T032546.879009Z/Aquila-Flight.mp4",
+    "sha256": "c4d686087fd0c42296192674e66bc2af28596411397c18c75a54bc73775e46ce",
+    "stream": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 900,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "12.000000",
+      "nb_read_frames": "360",
+      "bytes": 16148813,
+      "stops": {
+        "galaxies": 0,
+        "stars": 180
+      }
+    },
+    "mp4Chapters": 2,
+    "poster": {
+      "file": ".runtime/fighter-arena/20261222T032546.879009Z/frames/Flight0184.png",
+      "sha256": "fae4581a6cca7ab6930e4368b69bb078022c7f721bc6ba25bd7f7cc375ac0bed"
+    }
+  },
+  "events": [
+    "Extraction filter | galaxy Xanen | 1433 | speed 70 blast 50 | score 94",
+    "Extraction launch | Xanen | Alneth 000108 | planet Iovos 2 | Xanen silk | 7 supplies out",
+    "Extraction clear | frames 443 | hull 100.0 shield 89.3 wing 0.0 | cargo 3 field 2",
+    "Extraction hold | 7 | ore 3 | time left 47.0",
+    "Extraction home | 8 crates 6 ore | 25 supplies | 5 green",
+    "Extraction award | GRAY | NUTRIENTS | 9",
+    "Extraction award | GREEN | COPPER | 11",
+    "Extraction filmed | 3633 frames | 8 crates | 6 ore | grade 1 | stock 20 | sealed 7"
+  ],
+  "cargo": {
+    "delivered": 8,
+    "ore": 6,
+    "opened": 1,
+    "grade": 1,
+    "sealed": 7,
+    "reloadedUnits": 20,
+    "awards": [
+      {
+        "grade": "GRAY",
+        "item": "NUTRIENTS",
+        "amount": 9
+      },
+      {
+        "grade": "GREEN",
+        "item": "COPPER",
+        "amount": 11
+      }
+    ]
+  },
+  "validation": "System danger and deterministic wood selection. Forest views are staged through the live renderer at fixed landing ticks. No payout from comparison shots. Separate cargo, crew, legacy, raid, save and retry checks.",
+  "finalAttempts": 15,
+  "protection": "Both journals and both original wins unchanged. Guarded Windows sessions with isolated profiles.",
+  "limits": "Automatic game orders on Windows. Shortened waits on the separate fresh extraction trip. Silent captures. No manual controls, physical speaker, sustained play or Android tests."
+}

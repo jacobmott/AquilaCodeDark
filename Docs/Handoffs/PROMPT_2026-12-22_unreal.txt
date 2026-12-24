@@ -1,0 +1,24 @@
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Unreal round 149. Last game round 147. Campaign and practice build EE. You play the AI core.
+Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-12-12_unreal.md in full.
+Report http://127.0.0.1:8984/?agentreport=1&paseoAgent=754e875d-a393-4b36-aa1d-b3a6765f79d2
+Last inbox read reports/aquila-unreal/inbox/20261222T191815Z.json. Round 149 awaits a gameplay choice.
+At your base press 6. Pick a floating model for an orbit. F repeats or exits. H asks Pax. Enter pays or collects.
+Four hulls and one permanent extra harvester per galaxy. First prices and times provisional. Open orders and purchased machines need build DY or newer.
+The extra machine costs four supplies. J launches two machines with a cutter or three with a corvette or frigate.
+F10 or Insert opens 52 live dials in nine groups. Q compares one, End compares all. Shift plus 1–3 saves. Hide before crew orders.
+Windows Start Aquila – Forest Practice. Ten separate practice controls, no campaign rewards or saves.
+Windows Start Aquila – Extraction. Research battleship, fighter stores, four free spaces. At contested Salt Reach press G then U within ten seconds.
+Two ships, four harvesters, six guards. U follows crews, 1 shows both pads. During pickup prompts J recalls Blue and N recalls Gold.
+Blue returned four logs while Gold cut more. Gold returned eight. Jump home and open the sealed haul in the Treasure Room.
+Round 147 filmed five orbits and both orders in a fresh trip with shorter waits. Manual controls, speakers, long runs and Android untested.
+Game closed. No Aquila build or capture running. Local report running. Ship guide still links to a missing download.
+Round 146 crossed 5%. Jake notified. Only documentation checks requested for 148. Other tests paused. Read Docs/Testing/native-test-audit.md. Use trip chapters for visuals.
+Epic Launcher 5.9 only. Check both journals and both original wins before each launch. Never inject input.
+Preserve 159 earlier changes and separate disk review work. No further publication authority. Keep builds, assets and recordings local.
+Clean disposable files. Watched Unreal walkthroughs through round 141 cleared. Keep rounds 144–147 until Jake finishes watching.
+Focus on fighting and extraction near units. Fresh full playthrough after every polish pass. Quests occasional. Navigator deferred.
+Grow stations and an armada in each galaxy. Faster upgrades for harder fights. Endgame open.
+Read Docs/Plans/FEATURE_DIALS.md for Hypercho and Combat Duel Lab. Check matching categories live before design or coding.
+Use Hypercho across existing and future play. See Docs/Plans/HYPERCHO_COVERAGE.md. Match cues to each player decision in every relevant mode.
+Practice owns experimental guard weights and timing. Boarding, camera comfort and sound need hands-on checks. Suggested next comparison is one versus two machines to four logs. Wait for Jake’s choice.
+Do not start any of this. Read, say where things stand, then wait.

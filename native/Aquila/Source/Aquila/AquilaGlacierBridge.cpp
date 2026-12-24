@@ -48,6 +48,12 @@ void AAquilaBoardingBay::GlacierCommandRoom()
         Part(Desk+FVector(0,0,1.13),{1.03,2.98,.065},Window,false,Facing);
         for (int32 J=-1; J<=1; ++J)
             Part(Desk+Facing.RotateVector(FVector(-.09,.71*J,1.176)),{.32,.53,.02},Amber,false,Facing);
+        if (bDuelDeck && Side<0.)
+        {
+            Part(Desk+Facing.RotateVector(FVector(-.54,0.,.63)),{.07,2.48,.34},Window,false,Facing);
+            StationReadout=Sign(TEXT("FIRE CONTROL"),Desk+Facing.RotateVector(FVector(-.59,0.,.63)),
+                .145,Blue,Facing.Yaw+180.);
+        }
         Lamp(Desk+FVector(0,0,3.95),Gold,540,8.);
     }
     // Put the ship's name inside the sill where it can be read while watching the other ship.

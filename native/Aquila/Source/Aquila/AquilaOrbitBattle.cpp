@@ -263,7 +263,7 @@ void FAquilaOrbitBattle::Recover()
     const bool Ordered=Recovery==ERecovery::Ordered;
     if (!bShuttle)
     {
-        if (bRaid && Landed>=Fit.Capacity()) return;
+        if (bRaid && !Ordered && FreeSlots()<=0) return;
         if (LaunchDelay>0.f || !(Ordered || (!bRaid && bHarvesting) || (bSalvaging && !Wrecks.IsEmpty()))) return;
         Shuttle=Flagship;
         ShuttleHull=100.f;
@@ -283,7 +283,7 @@ void FAquilaOrbitBattle::Recover()
     }
     const int32 Index=NearestWreck(Shuttle);
     const bool bMine=!bRaid && !Payload && bHarvesting;
-    const bool bPickUp=!Payload && bSalvaging && Index!=INDEX_NONE && (!bRaid || Landed<Fit.Capacity());
+    const bool bPickUp=!Payload && bSalvaging && Index!=INDEX_NONE && (!bRaid || FreeSlots()>0);
     const FVector Goal=bMine ? Port : bPickUp ? Wrecks[Index].Position : Flagship;
     if (!Move(Shuttle,ShuttleFacing,Goal,bMine || (Payload && bOre) ? World.MiningSpeed : 380.f)) return;
     if (bMine)
@@ -295,7 +295,7 @@ void FAquilaOrbitBattle::Recover()
     else if (bPickUp)
     {
         auto& W=Wrecks[Index];
-        Payload=FMath::Min(W.Crates,bRaid ? FMath::Min(4,Fit.Capacity()-Landed) : 4);
+        Payload=FMath::Min(W.Crates,bRaid ? FMath::Min(4,FreeSlots()) : 4);
         bOre=false;
         bHeavy=W.bLarge;
         W.Crates-=Payload;

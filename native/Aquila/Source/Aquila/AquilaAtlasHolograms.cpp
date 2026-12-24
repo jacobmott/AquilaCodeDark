@@ -3,6 +3,7 @@
 #include "AquilaInspection.h"
 #include "AquilaOrbitStage.h"
 #include "AquilaShoreRepairs.h"
+#include "AquilaTune.h"
 #include "Engine/Texture2D.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "ProceduralMeshComponent.h"
@@ -51,6 +52,7 @@ namespace AquilaProjection
         FQuat Pose=FQuat::Identity;
         FVector Camera;
         double T=0.;
+        double Intensity=1.;
         int32 Hue=0;
         void Point(FVector P,FVector Normal,double Value)
         {
@@ -63,7 +65,7 @@ namespace AquilaProjection
             if (Value>=0.) U+=.13*FMath::Pow(.5+.5*FMath::Cos(Vertex.Z*.086-T*2.1),20.);
             V.Add(Vertex);
             N.Add((Camera-Vertex).GetSafeNormal());
-            UV.Add({(Hue*256+2.+251.*FMath::Clamp(U,0.,1.))/768.,(Vertex.Z+136.)/252.});
+            UV.Add({(Hue*256+2.+251.*FMath::Clamp(U*Intensity,0.,1.))/768.,(Vertex.Z+136.)/252.});
         }
         struct FFace { double Depth; int32 A,B,C; };
         TArray<FFace> Faces;
@@ -286,9 +288,24 @@ namespace AquilaProjection
             Oval({17.84,0.,42.},{1.55,2.21,4.3},-.98);
         }
 
-        void Speaker(bool Core,bool Linked,double Speech,double Gesture,double Blink)
+        // The wrist follows the spoken phrase. Bend the elbow below and outside
+        // the chest instead of stretching the forearm as the palm reaches out.
+        static FVector ArmJoint(FVector Shoulder,FVector& Wrist,double Near)
+        {
+            constexpr double Upper=30.,Lower=34.;
+            const FVector Along=(Wrist-Shoulder).GetSafeNormal(UE_SMALL_NUMBER,FVector::ForwardVector);
+            const double Reach=FMath::Clamp((Wrist-Shoulder).Size(),Lower-Upper+.01,Lower+Upper-.01);
+            Wrist=Shoulder+Along*Reach;
+            const FVector Pole(0.,Near*.38,-1.);
+            const FVector Bend=(Pole-Along*Pole.Dot(Along)).GetSafeNormal(UE_SMALL_NUMBER,FVector::ForwardVector);
+            const double Run=(Upper*Upper-Lower*Lower+Reach*Reach)/(2.*Reach);
+            return Shoulder+Along*Run+Bend*FMath::Sqrt(FMath::Max(0.,Upper*Upper-Run*Run));
+        }
+
+        void Speaker(bool Core,bool Linked,double Speech,double Gesture,double Blink,double Listening)
         {
             Hue=Core ? 0 : Linked ? 2 : 1;
+            Intensity=1.-AquilaTune::Get(AquilaTune::CallListenerDim)*.01*Listening;
             const double Side=Core ? -1. : 1.;
             const double Breathe=FMath::Sin(1.72*T+Side);
             Origin={0.,Side*96.,4.+2.8*Breathe};
@@ -321,9 +338,10 @@ namespace AquilaProjection
             Oval(FarElbow,{8.1,8.2,8.1},.28);
             Thread(FarElbow,{23.,-Near*11.,-57.},7.,4.,.43);
             Oval({22.,-Near*7.,-56.},{4.,9.3,4.},.61,Near*.33);
-            const FVector Elbow(7.,Near*40.,-59.);
-            const FVector Hand(34.+Gesture*22.,Near*(26.+Gesture*3.),-39.+Gesture*31.);
-            Thread({0.,Near*41.,-35.},Elbow,11.,8.,.41);
+            const FVector Shoulder(0.,Near*41.,-35.);
+            FVector Hand(34.+Gesture*22.,Near*(26.+Gesture*3.),-39.+Gesture*31.);
+            const FVector Elbow=ArmJoint(Shoulder,Hand,Near);
+            Thread(Shoulder,Elbow,11.,8.,.41);
             Oval(Elbow,{8.1,8.2,8.1},.28);
             Thread(Elbow,Hand,8.,4.3,.55);
             Thread(Elbow+FVector(0.,Near*7.,0.),Hand+FVector(0.,Near*4.1,0.),.91,.42,-.9);
@@ -360,7 +378,8 @@ void AAquilaAtlas::DrawContact()
     const double TimeIn=Scene.Elapsed;
     const double ReplyAt=Scene.Sound.Reply, End=Scene.Sound.Length();
     const double Reply=TimeIn-ReplyAt;
-    const double Energy=Scene.Sound.Energy(TimeIn);
+    const double Response=AquilaTune::Get(AquilaTune::CallFace)*.01;
+    const double Energy=FMath::Min(1.,Scene.Sound.Energy(TimeIn)*(Still ? FMath::Min(1.,Response) : Response));
     const double Clock=Still ? 0. : ChannelTime;
     const auto& Site=Yard.Battle.World;
     const bool Built=Yard.Restored(Site) && Yard.Helped(Site);
@@ -379,7 +398,7 @@ void AAquilaAtlas::DrawContact()
     const bool Close=HearingTerms() && !Still && Scene.bStarted && TimeIn<End+.27;
     if (Close)
     {
-        const double Side=Reply>=-.06 ? 1. : -1.;
+        const double Side=Reply>=-AquilaTune::Get(AquilaTune::CallCutLead)*.001 ? 1. : -1.;
         const double Push=FMath::SmoothStep(0.,4.,Side>0. ? Reply : TimeIn);
         Eye={-244.+9.*Push,-Side*145.,49.};
         Target={0.,Side*93.,18.};
@@ -419,15 +438,27 @@ void AAquilaAtlas::DrawContact()
     Mesh.Camera=Eye;
     Mesh.T=Clock;
     const double Blink=Still ? 0. : FMath::Max(0.,1.-FMath::Abs(FMath::Fmod(Clock+.52,3.89)-2.1)*9.);
+    // Both figures use the same recording clock, including calls where the
+    // delegate speaks first. The reply starts lifting in the gap between lines.
+    const double Lead=AquilaTune::Get(AquilaTune::CallGestureLead)*.001;
+    const double Tail=AquilaTune::Get(AquilaTune::CallGestureSettle)*.001;
+    const double ReachScale=AquilaTune::Get(AquilaTune::CallGestureSize)*.01;
     auto Gesture=[&](double At,double Duration)
     {
         if (Still || Duration<=0.) return 0.;
-        return FMath::SmoothStep(.1,1.06,At)*(1.-FMath::SmoothStep(Duration-.76,Duration+.3,At));
+        const double Prepare=Lead>0. ? FMath::SmoothStep(-Lead,.03,At)*(1.-FMath::SmoothStep(.03,.31,At)) : 0.;
+        const double Open=FMath::SmoothStep(.03,.83,At)*(1.-FMath::SmoothStep(Duration-.64,Duration+.12,At));
+        const double Rebound=Duration+Tail*.425;
+        const double Settle=Tail>0. ? FMath::SmoothStep(Duration,Rebound,At)*(1.-FMath::SmoothStep(Rebound,Duration+Tail,At)) : 0.;
+        return ReachScale*(Open-.085*Prepare-.052*Settle);
     };
     const bool CoreSpeaking=(Reply<0.)!=Scene.bDelegateFirst;
     const double First=Gesture(TimeIn,ReplyAt),Second=Gesture(Reply,End-ReplyAt);
-    Mesh.Speaker(true,false,CoreSpeaking ? Energy : 0.,Scene.bDelegateFirst ? Second : First,0.);
-    Mesh.Speaker(false,Site.LinkedEnvoy(),CoreSpeaking ? 0. : Energy,Scene.bDelegateFirst ? First : Second,Blink);
+    const double Turn=FMath::SmoothStep(-.25,.02,Reply);
+    const double Live=Still || End<=0. ? 0. : FMath::SmoothStep(0.,.2,TimeIn)*(1.-FMath::SmoothStep(End-.24,End+.1,TimeIn));
+    const double Delegate=Scene.bDelegateFirst ? 1.-Turn : Turn;
+    Mesh.Speaker(true,false,CoreSpeaking ? Energy : 0.,Scene.bDelegateFirst ? Second : First,0.,Live*Delegate);
+    Mesh.Speaker(false,Site.LinkedEnvoy(),CoreSpeaking ? 0. : Energy,Scene.bDelegateFirst ? First : Second,Blink,Live*(1.-Delegate));
     Mesh.SortFaces();
     Projections->CreateMeshSection(0,Mesh.V,Mesh.Indices,Mesh.N,Mesh.UV,{},{},false);
     Projections->SetVisibility(true);

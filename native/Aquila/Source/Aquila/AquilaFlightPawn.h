@@ -99,6 +99,7 @@ private:
     friend class AAquilaTreasureRoom;
     friend class FAquilaTreasureWalk;
     friend class AAquilaAtlas;
+    friend class AAquilaPracticeHUD;
     friend class FAquilaAtlasWalk;
     friend class FAquilaRaidWalk;
     UPROPERTY() TObjectPtr<class AAquilaAtlas> Atlas;

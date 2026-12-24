@@ -18,6 +18,20 @@ Only visited sites get a battle simulation. The first pass reuses existing carri
 
 Jake wants the controls to look like projections you can walk through. Keep physical space around the pallet. The latch releases before the light escapes. Each material has a distinct three-dimensional shape. Color conveys grade. The top find gets the largest reveal and the last position in the sequence. Show the exact amount on each floating item. The reaction celebrates the existing roll and must never change the result.
 
+## Opening a timber haul
+
+December 22, 2026 · Round 130 · [Forest progression](PVE_EXTRACTION.md#forest-size-and-wood-rarity)
+
+Jake wants the wood itself to be a surprise. Show the harvesters carrying logs and the rack filling on the dropship. Players can count the logs they risk by staying. System danger affects their chance of finding rare wood. Keep the exact kind hidden through the survey, harvest, flight and docking.
+
+Back aboard the main ship, the player opens the recovered haul in the Treasure Room. Use the [existing crate opening](#opening-a-crate) to reveal the wood and quantity. Only then should that wood appear by name in stock. The reveal identifies the logs that survived extraction. It must never award a second copy.
+
+Round 131 · [Windows controls](../../native/Aquila/README.md#forest-on-windows). Scenery stays tied to the site. The cargo hold uses the delivery receipt and system danger for a separate roll. Even the smallest forest can yield cedar. Opening ordinary crates first or loading a saved game leaves that roll intact.
+
+Each haul travels in one of its existing forest crates. The lid shows a strapped log bundle. The room selects a timber crate first. At a given grade, hauls open in delivery order. The visible sample represents the whole load. The quantity on the plate is exact. Award the wood and normal resources together before animating the reveal. Preserve existing stock and honor pending deliveries from earlier builds.
+
+**First timber purchase, round 134.** Four logs from open crates buy [timber barricades](PVE_EXTRACTION.md#timber-barricades). The kit stays with the player. Take pine first, then cedar, redwood, silverwood and starwood as needed. Keep the last reveal as a record of the original haul even after spending some of it. The available stock reflects the purchase.
+
 ## A voyage worth watching
 
 Proposed route for the [homeworld and fleet](../../knowledge/game-direction.md#homeworld-and-fleet-exploration). A ship reaches a system short of repair stock. The bridge shows reachable worlds, required equipment and trip times. Send mining robots to the safer world now or seal them for the richer, airless one. Which resources come back remains a surprise.

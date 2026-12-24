@@ -2,6 +2,9 @@
     // when the ranking changes. Fail if a chart ray or the actual route breaks.
     static constexpr int32 TourGalaxy=1433; // Xanen
     static constexpr int32 TourStar=0x108;  // Alneth 000108
+    int32 YardFrame=0;
+    int32 KestrelFrame=0,SafeFrames=0,ContractTake=0,NextSealedLogs=0;
+    int64 YardEpoch=0;
     int32 CueFrame=0, Take=0, Pick=INDEX_NONE, Opened=INDEX_NONE, Grade=INDEX_NONE, Ore=0;
     TWeakObjectPtr<ACameraActor> Lens;
 
@@ -47,8 +50,12 @@
 
     void FilmFrame()
     {
+        if (FParse::Param(FCommandLine::Get(),TEXT("AquilaDialTour")))
+            if (auto* Controller=Cast<AAquilaTuneController>(Pawn.GetController()))
+                Controller->ReviewDials(Take);
         FScreenshotRequest::RequestScreenshot(Dir/FString::Printf(TEXT("Loop%04d.png"),Take++),true,false);
     }
+    int32 ExpectedLogs=6;
     void Mark(const TCHAR* Name)
     {
         UE_LOG(LogTemp,Display,TEXT("Extraction stop | %s | %d"),Name,Take);
@@ -61,7 +68,8 @@
     bool Fly()
     {
         using T=AAquilaTreasureRoom;
-        if (Mode.bCargoFault || ++Frames>8500) return Fail(TEXT("Capture deadline or cargo fault"));
+        const bool CompareKestrel=FParse::Param(FCommandLine::Get(),TEXT("AquilaKestrelComparison"));
+        if (Mode.bCargoFault || ++Frames>(CompareKestrel ? 10200 : 8500)) return Fail(TEXT("Capture deadline or cargo fault"));
         if (Wait>0) { --Wait; return false; }
         if (!Phase)
         {
@@ -397,14 +405,71 @@
             if (N==548 && !Fire(A::ExitDeck)) return Fail(TEXT("Return to fitting"));
             if (N==591) Hover(A::Visit+A::Construction);
             if (N==611 && !Fire(A::Visit+A::Construction)) return Fail(TEXT("Open foundry"));
-            if (Boxes>=8)
+            if (Boxes>=8 && N==663)
             {
-                if (N==663) ReadSeal(*R,A::BuildHull+1);
-                if (N==691)
+                // One second of recorded footage equals one second at the builder.
+                const int32 Step=YardFrame++;
+                if (!Step)
                 {
-                    if (!Fire(A::BuildHull+1) || Y.Bases[R->Region].Fit.Tier!=1) return Fail(TEXT("Corvette"));
-                    Mark(TEXT("corvette"));
+                    YardEpoch=FDateTime::UtcNow().ToUnixTimestamp();
+                    Mark(TEXT("yard"));
                 }
+                R->ReviewClock=double(YardEpoch)+Step/30.;
+                R->Draw();
+                // Each model starts its orbit through the same selection path.
+                // Give the eight-second pass room to return before the next one.
+                if (Step>=48 && Step<=813 && (Step-48)%255==0)
+                {
+                    const int32 ModelIndex=(Step-48)/255;
+                    if (!Fire(A::Catalog+ModelIndex) || R->HullPass<0.) return Fail(TEXT("Display ship"));
+                    const TCHAR* Names[]={TEXT("cutter"),TEXT("escort"),TEXT("frigate"),TEXT("flagship")};
+                    Mark(Names[ModelIndex]);
+                }
+                if (Step==903) Mark(TEXT("flyby"));
+                if (Step==933 && (R->HullPass<=0. || R->HullPass>=1. ||
+                    R->Nodes.ContainsByPredicate([](const auto& Part){return Part.Key==A::PlaceOrder || Part.Key==A::Handover;}) ||
+                    R->Eye.Equals(A::FoundryEye(),100.))) return Fail(TEXT("Outside camera"));
+                if (Step==1070)
+                {
+                    if (R->HullPass>=0. || !R->Eye.Equals(A::FoundryEye(),.01) || R->DisplayTier!=3)
+                        return Fail(TEXT("Return to shipbuilder"));
+                    UE_LOG(LogTemp,Display,TEXT("Open shipyard | length %.0f %.0f %.0f %.0f m | flyby returned to Pax"),
+                        AquilaDockArt::HullLength(0),AquilaDockArt::HullLength(1),AquilaDockArt::HullLength(2),AquilaDockArt::HullLength(3));
+                }
+                if (Step==1085)
+                {
+                    if (!Fire(A::Catalog+4) || R->HullPass<0.) return Fail(TEXT("Harvester"));
+                    Mark(TEXT("machine"));
+                }
+                if (Step==1345 && !Fire(A::Consult)) return Fail(TEXT("Harvester quote"));
+                if (Step==1420)
+                {
+                    if (!Fire(A::PlaceOrder) || Fire(A::Handover)) return Fail(TEXT("Build harvester"));
+                    Mark(TEXT("weld"));
+                }
+                if (Step==1600 && (!Fire(A::Handover) || !Y.Bases.FindChecked(R->Region).bHarvester))
+                    return Fail(TEXT("Pick up harvester"));
+                if (Step==1656 && !Fire(A::Catalog+1)) return Fail(TEXT("Display corvette"));
+                if (Step==1701 && !Fire(A::Consult)) return Fail(TEXT("Corvette quote"));
+                if (Step==1780)
+                {
+                    if (!Fire(A::PlaceOrder) || Fire(A::Handover)) return Fail(TEXT("Lay keel"));
+                    Mark(TEXT("keel"));
+                }
+                if (Step==2050)
+                {
+                    if (!Fire(A::Handover) || Fire(A::Handover)) return Fail(TEXT("Corvette"));
+                    FAquilaShipyard Saved;
+                    if (!Saved.Load(Mode.ShipyardDirectory()) || !Saved.Bases.Contains(R->Region))
+                        return Fail(TEXT("Reload yard"));
+                    const auto& Built=Saved.Bases.FindChecked(R->Region);
+                    if (!Built.bHarvester || Built.Fit.Tier!=1 || Built.Fleet[1]!=1 || Built.OrderTier!=INDEX_NONE ||
+                        Built.Stock!=BeforeCollection+1-12 || InVault()!=Boxes) return Fail(TEXT("Verify both deliveries"));
+                    Mark(TEXT("corvette"));
+                    UE_LOG(LogTemp,Display,TEXT("Shipbuilder | harvester and corvette | %d supplies left | %d sealed"),Built.Stock,Boxes);
+                }
+                if (Step<2109) --CueFrame;
+                else R->ReviewClock=0.;
             }
             if (N==725 && !Fire(A::ExitDeck)) return Fail(TEXT("Return with corvette"));
             if (N==792 && GantryFrame<138)
@@ -422,6 +487,84 @@
                 --CueFrame;
                 FilmFrame();
                 return false;
+            }
+            if (N==792 && !FParse::Param(FCommandLine::Get(),TEXT("AquilaForest")))
+            {
+                // A regular contract on this tour's own base. Use the same orders as a player.
+                const int32 Shot=KestrelFrame++;
+                const int32 LaunchAt=CompareKestrel ? 348 : 537;
+                const int32 Gear=CompareKestrel && !ContractTake ? 0 : 1;
+                const int32 Post=ContractTake==2 ? 1 : 0;
+                if (!Shot)
+                {
+                    if (!ContractTake) R->Choose(A::TimberDeck);
+                    else R->KestrelOrder(6); // Refit from the preceding outcome.
+                    Mark(!ContractTake ? TEXT("kestrel") : ContractTake==1 ? TEXT("rackplan") : TEXT("rampplan"));
+                }
+                if (Shot==59) R->KestrelOrder(CompareKestrel ? 1 : 0);
+                if (CompareKestrel)
+                {
+                    // Match the clock and camera. Change exactly one order between flights.
+                    if (Shot==81) R->Kestrel.Hover=4+Gear;
+                    if (Shot==104) R->KestrelOrder(4+Gear);
+                    if (Shot==132) R->Kestrel.Hover=3;
+                    if (Shot==158) R->KestrelOrder(Post);
+                }
+                else
+                {
+                    if (Shot==99) R->Kestrel.Hover=4;
+                    if (Shot==124) R->KestrelOrder(4);
+                    if (Shot==180) R->Kestrel.Hover=3;
+                    if (Shot==214) R->KestrelOrder(1);
+                    if (Shot==333) R->KestrelOrder(5);
+                    if (Shot==397) R->KestrelOrder(0);
+                }
+                if (Shot==LaunchAt-31) R->Kestrel.Hover=6;
+                if (Shot==LaunchAt)
+                {
+                    R->KestrelOrder(6);
+                    if (!Y.TimberRun.Active()) return Fail(TEXT("Kestrel launch"));
+                    Mark(!ContractTake ? TEXT("timberrun") : ContractTake==1 ? TEXT("rackrun") : TEXT("ramprun"));
+                }
+                if (Shot==LaunchAt+216 && Y.TimberRun.Active())
+                {
+                    const auto Locked=Y.TimberRun;
+                    R->SaveRun();
+                    if (R->bPortFault) return Fail(TEXT("Kestrel checkpoint"));
+                    R->OpenCampaign();
+                    if (R->bPortFault || Y.TimberRun.Receipt!=Locked.Receipt || R->Kestrel.Gear!=Gear ||
+                        R->Kestrel.Job!=Post || R->Kestrel.Site!=int32(CompareKestrel) || R->Kestrel.Elapsed!=Locked.Seconds)
+                        return Fail(TEXT("Kestrel resume"));
+                    UE_LOG(LogTemp,Display,TEXT("Kestrel resumed | %.3f seconds | %s | %s | %s"),Locked.Seconds,
+                        CompareKestrel ? TEXT("Thalsir") : TEXT("Kedom"),Gear ? TEXT("rack") : TEXT("armor"),
+                        Post ? TEXT("ramp") : TEXT("escort"));
+                }
+                if (R->Kestrel.Step==FAquilaKestrelDeck::Recovered && ++SafeFrames>=66)
+                {
+                    const int32 Delivered=R->Kestrel.Load;
+                    Boxes+=int32(Delivered>0);
+                    ExpectedLogs=CompareKestrel ? 3 : 5;
+                    if (InVault()!=Boxes || Mode.Cargo.SealedTimber(CompareKestrel ? 2 : 1)!=ExpectedLogs)
+                        return Fail(TEXT("Kestrel timber"));
+                    UE_LOG(LogTemp,Display,TEXT("Kestrel return | %d logs | wreck %d | %d sealed crates | %d frames"),
+                        Delivered,int32(R->Kestrel.Wreck),InVault(),KestrelFrame);
+                    if (CompareKestrel && ContractTake<2)
+                    {
+                        ++ContractTake;
+                        SafeFrames=KestrelFrame=0;
+                        --CueFrame;
+                        return false;
+                    }
+                    if (CompareKestrel) NextSealedLogs=Delivered;
+                    R->KestrelOrder(7);
+                }
+                else
+                {
+                    R->Draw();
+                    --CueFrame;
+                    FilmFrame();
+                    return false;
+                }
             }
             if (N==792) { R->VisitDeck(A::ApproachView,true); R->Draw(); }
             if (N==803) Hover(A::Visit+A::Navigation);
@@ -445,6 +588,7 @@
             break;
         case 11:
         {
+            const bool Forestry=SafeFrames>0 || FParse::Param(FCommandLine::Get(),TEXT("AquilaForest"));
             auto* Deck=Pawn.TreasureRoom.Get();
             if (!Deck || !Deck->Visitor) return Fail(TEXT("Treasure deck"));
             if (Deck->Loading) { CueFrame=0; return false; }
@@ -462,6 +606,9 @@
             if (N==0)
             {
                 if (InVault()!=Boxes || Mode.Cargo.Total()!=0 || Deck->Tier<0) return Fail(TEXT("Same manifest"));
+                if (Forestry && (Mode.Cargo.Timber || Mode.Cargo.SealedTimber(Deck->Tier)!=ExpectedLogs ||
+                    !Deck->TimberSeal || !Deck->TimberSeal->IsVisible() || Deck->TimberRack->IsVisible()))
+                    return Fail(TEXT("Sealed timber not ready"));
                 Mark(TEXT("treasure"));
             }
             if (N==62)
@@ -492,7 +639,8 @@
             const View Wide={{-6.1,0,1.99},{0,0,1.58},81};
             const View Latch={{-2.43,.54,1.66},{0,0,1.23},69};
             const View Center={{-4.57,0,1.91},{-.39,0,2.12},73};
-            const View Show={{-3.11,-.33,2.66},{-.39,0,2.53},68};
+            const View Show=Forestry ? View{{-3.69,.10,2.78},{-.45,0,2.61},68} :
+                View{{-3.11,-.33,2.66},{-.39,0,2.53},68};
             const auto V=N<98 ? Move(4,90,Wide,Latch) : N<164 ? Move(102,164,Latch,Center) : Move(168,236,Center,Show);
             const auto Local=Deck->GetActorTransform();
             Lens->SetActorLocationAndRotation(Local.TransformPosition(V.Eye*100.),
@@ -502,10 +650,22 @@
             if (N==259)
             {
                 if (Deck->bOpening || Deck->Shown!=Grade+1 || InVault()!=Boxes-1) return Fail(TEXT("Reveal incomplete"));
+                if (Forestry && (!Deck->TimberRack->IsVisible() || Deck->TimberSeal->IsVisible() ||
+                    Mode.Cargo.LastTimber!=ExpectedLogs || Mode.Cargo.SealedTimber(Grade)!=NextSealedLogs || Mode.Cargo.Timber!=ExpectedLogs ||
+                    Mode.Cargo.WoodUnits(Mode.Cargo.LastWoodKind)!=ExpectedLogs)) return Fail(TEXT("Timber reveal incomplete"));
+                const int32 Wood=Mode.Cargo.LastWoodKind;
                 PC->SetViewTarget(Deck->Visitor);
                 Lens->Destroy();
                 Pawn.LeaveTreasureRoom();
                 if (!Mode.LoadCargo() || Mode.Cargo.Total()!=Opened || InVault()!=Boxes-1) return Fail(TEXT("Reload rewards"));
+                if (Forestry)
+                {
+                    if (Mode.Cargo.LastWoodKind!=Wood || Mode.Cargo.Timber!=ExpectedLogs || Mode.Cargo.WoodUnits(Wood)!=ExpectedLogs ||
+                        Mode.Cargo.SealedTimber(Grade)!=NextSealedLogs) return Fail(TEXT("Timber reveal reload"));
+                    if (NextSealedLogs) UE_LOG(LogTemp,Display,TEXT("Kestrel next crate | %d logs still sealed"),Mode.Cargo.SealedTimber(Grade));
+                    UE_LOG(LogTemp,Display,TEXT("Timber opened | %d frames | %d crates | %d %s | stock %d | sealed %d"),
+                        Take,Boxes,ExpectedLogs,AquilaWood::Name(Wood),Opened,InVault());
+                }
                 for (int32 I=0;I<=Grade;++I)
                     UE_LOG(LogTemp,Display,TEXT("Extraction award | %s | %s | %d"),Mode.Cargo.Grade(I),
                         Mode.Cargo.Resource(Mode.Cargo.LastType[I]),Mode.Cargo.LastAmount[I]);

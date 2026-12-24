@@ -479,7 +479,7 @@ def gallery_players(out, turn):
         clip = media(data["file"], f"r{turn}-{key}.mp4")
         poster = media(data["poster"]["file"], f"r{turn}-{key}.png")
         if not clip:
-            if turn <= 102:
+            if turn <= 141:
                 note = f"{caption} · Temporary playback removed after review."
                 return page.figure(poster, f"{label_turn}.{number}", note) if poster else f"<p>{note}</p>"
             return f"<p>{caption} · Local video unavailable.</p>"
@@ -591,6 +591,2305 @@ def compare_extraction(out):
     intro += decide.whats_next("aquila-unreal-r70-next", "Home base and fitting are next on the polish list.",
                                short="Next pass")
     return page.entry(70, "Iovos 2 · Before and after chart polish", intro, when="2026-12-18 UTC")
+
+
+def mining_handoff():
+    result = decide.recap(
+        "The iron stacks tell the miner when to stop. That choice was unclear on the first visit.",
+        [("Your role", "As the AI core, you choose how many trips the miner makes before the dropship leaves."),
+         ("Short stack", "Two trips bring back four iron at either mine."),
+         ("Tall stack", "Three trips bring back six iron at lower danger. At higher danger the ship gets hit during liftoff."),
+         ("Globe", "Changing mines changes how soon the bomber arrives."),
+         ("Lever", "Launch locks the orders. The crew does the rest.")],
+        dict(did="Saved the Windows work and the open question about the first mining choice.",
+             why="The next session needs to know which part of the prototype was confusing.",
+             working="All four prepared browser flights reached their expected outcomes.",
+             not_working="Manual controls and browser reload remain unverified. The new order exists only in the prototype.",
+             next="Wait for your choice before changing the mine or bringing it to Windows."))
+    result += decide.info_thread(
+        "aquila-unreal-r169-save", "Saved the session handoff.",
+        body_html=(
+            '<p><a href="media/mine/index.html" target="_blank" rel="noopener">Open the local mine</a></p>'
+            '<p>The last Windows build includes the timber contract, shipyard, guard orders and practice dials. '
+            'Mining in Windows still accepts orders during the landing.</p>'
+            '<p>The game is closed. The local report stays open. Assets, recordings and playable builds stay on this computer.</p>'),
+        short="Handoff")
+    result += decide.whats_next(
+        "aquila-unreal-r169-next",
+        "My recommendation is to show the miner rehearsing each order before launch. Waiting for your choice.",
+        short="First visit")
+    return page.entry(169, "Mining orders and session handoff", result, when="2026-12-24 UTC")
+
+
+def last_cut(out):
+    # Shared Three.js build and vehicles come from escort_trial above.
+    for name in ("quarry.js", "bench.js", "sortie.js", "orders.js", "index.html"):
+        url = page.copy_media(HERE / "mine" / name, out, folder="media/mine")
+    result = decide.recap(
+        "Pick the last load before launch. The same crew can bring six iron home or lose everything during liftoff.",
+        [("Early lift", "Two trips. Four iron. Kestrel reaches orbit in 16 seconds."),
+         ("Deep cut", "Three trips. Six iron. Getting clear takes 22 seconds."),
+         ("Planet", "Tap the globe to switch mines. The last strike lands at 21 or 25 seconds."),
+         ("Warning", "Look for an arc over Kestrel or a cross where the bomber will hit."),
+         ("Orders", "The left lever locks the plan. The miner handles every trip.")],
+        dict(did="Built a playable mine in the local browser.",
+             why="You can see the price of one more trip while you can still change your mind.",
+             working="I watched four iron escape at high danger. The third load survived only at low danger.",
+             not_working="Manual controls and reload remain unverified. Windows and campaign saves stay unchanged.",
+             next="Try both stacks before choosing a planet."))
+    result += decide.info_thread(
+        "aquila-unreal-r168-mine", "Set the return order.",
+        body_html=(
+            f'<p><a href="{url}" target="_blank" rel="noopener"><strong>Play the mine full size</strong></a></p>'
+            f'<iframe loading="lazy" title="Choose the last iron load" src="{url}" '
+            'style="display:block;width:100%;height:clamp(390px,58vw,750px);border:0;border-radius:12px"></iframe>'
+            '<p>Pick either stack. Watch the clamps close and count the empty bays. '
+            'Tap the globe to change the strike time. Pull the lever when ready.</p>'
+            '<p>Press 1 for early lift, 2 for a deep cut, P to change planets and Enter to launch. '
+            'Drag to look around. Home centers the camera. Space pauses the flight. Enter resets after the outcome.</p>'
+            '<p>Watch three flights on a shortened clock. Each uses a fixed attack time. '
+            f'<a href="{url}?watch=early" target="_blank" rel="noopener">Early lift</a> · '
+            f'<a href="{url}?watch=deep" target="_blank" rel="noopener">One more trip</a> · '
+            f'<a href="{url}?watch=quiet" target="_blank" rel="noopener">Same trip at lower danger</a></p>'),
+        short="Play the mine")
+    result += decide.whats_next(
+        "aquila-unreal-r168-next", "After your review, bring the return order to Kestrel’s Windows deck.",
+        short="Mining contract")
+    return page.entry(168, "The last cut", result, when="2026-12-24 UTC")
+
+
+def thalsir_comparison(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-thalsir.json").read_bytes())
+    _, player = gallery_players(out, 167)
+
+    def show(key, number, title):
+        film = run["films"][key]
+        stops = film["stream"]["stops"]
+        duration = round(float(film["stream"]["duration"]))
+        marks = [(round(stops[k] / 30, 3), name) for k, name in film["marks"]]
+        return player(key, film, number, f"{title} · {duration // 60}:{duration % 60:02d} · Silent", marks)
+
+    result = decide.recap(
+        "The deck now shows which vehicle the guard leaves exposed before you launch.",
+        [("Armor", "The guard protected the logger. Armor absorbed the bomber hit. Three logs came home."),
+         ("Cargo rack", "Same guard order. The bomber destroyed Kestrel with two logs aboard."),
+         ("Ramp guard", "Same rack. The guard saved Kestrel but the logger fell. Two logs came home."),
+         ("Warning", "Watch the attack path at the lever. An arc means armor holds. A cross marks the vehicle you lose."),
+         ("Trade", "On Kedom 4, the lighter bomber let the same rack and escort bring home five logs.")],
+        dict(did="Kept the risk visible when you reach for the lever.",
+             why="You can still change the plan at the lever. In flight, you can only watch.",
+             working="Three flights resumed with the same orders. The wreck left the first crate intact.",
+             not_working="Manual controls, other camera angles, reduced motion, speakers and Android remain unchecked.",
+             next="I’d try a mining contract next."))
+    body = show("compare", 1, "Change the fitting, then move the guard")
+    body += (
+        "<p>First pair changes only the fitting. Second pair changes only the guard order. "
+        "The failed flight plays twice. Impacts run at half speed here.</p>"
+        "<p>In <strong>Aquila – Extraction</strong>, press <strong>K</strong> at a founded base. "
+        "Choose <strong>2</strong> for Thalsir 3. Press <strong>1</strong> for logger escort or <strong>2</strong> for ramp guard. "
+        "<strong>A</strong> fits armor. <strong>C</strong> fits the rack. "
+        "Pause before launch to see the attacker the guard misses.</p>"
+        "<h3>One fresh Windows campaign</h3>")
+    body += show("trip", 2, "From the first battle to both timber deliveries")
+    body += (
+        "<p>Full trip at normal speed with shorter waits. The first crate revealed three pine logs. Two logs stayed sealed in the next crate. "
+        "The contract supplied the ships. The wreck cost the haul. Your own fleet stayed intact.</p>"
+        "<p>Direct game orders in isolated saves. Both journals and both original wins stayed intact. "
+        "No injected input or separate test scripts.</p>")
+    result += decide.info_thread(
+        "aquila-unreal-r167-thalsir", "Watch what changes when you move one guard.",
+        body_html=body, short="Watch")
+    result += decide.whats_next(
+        "aquila-unreal-r167-next", "With your go-ahead, try choosing a deeper cut or an earlier return in a browser prototype.",
+        short="Next")
+    return page.entry(167, "Three ways to face the heavy bomber", result, when="2026-12-24 UTC")
+
+
+def kestrel_contract(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-kestrel.json").read_bytes())
+    _, player = gallery_players(out, 166)
+
+    def show(key, number, title):
+        film = run["films"][key]
+        stops = film["stream"]["stops"]
+        duration = round(float(film["stream"]["duration"]))
+        marks = [(round(stops[k] / 30, 3), name) for k, name in film["marks"]]
+        return player(key, film, number, f"{title} · {duration // 60}:{duration % 60:02d} · Silent", marks)
+
+    result = decide.recap(
+        "The dropship Kestrel flies timber contracts in Windows. At a base, press K.",
+        [("World", "Kedom 4 sends a light bomber. Thalsir 3 can destroy an exposed ship."),
+         ("Guard", "Escort the logger for a bigger haul. Guard the ramp to save the first two logs."),
+         ("Fitting", "Armor stops a hit and holds three logs. The rack holds five and leaves the hull exposed."),
+         ("Launch", "Pull the left lever. The center dock always belongs to the guard."),
+         ("Risk", "Each contract supplies its own crew and equipment. A wreck costs the haul. Your fleet stays intact.")],
+        dict(did="Built the accepted browser deck into PvE Extraction.",
+             why="Set the crew’s orders before danger starts. Watch them carry out your plan.",
+             working="Reloading at 7.2 seconds kept both orders. The crate held five pine logs.",
+             not_working="Only flew Kedom 4. Manual controls, reduced motion, long runs, speakers and Android unchecked.",
+             next="Try the heavy bomber with armor, then swap in the rack."))
+    body = show("deck", 1, "From the fitting deck to the Treasure Room")
+    body += (
+        "<p>Watch the plates close over both engines. Two log bays open when the rack replaces them. "
+        "The drone fires beside each post before settling on watch.</p>"
+        "<p>In Windows Start, open <strong>Aquila – Extraction</strong>. At a founded base, press <strong>K</strong>. "
+        "Select a planet, drag the guard to a vehicle and pick a fitting. "
+        "Or press <strong>1</strong> or <strong>2</strong> for planet, then again for logger or ramp. "
+        "<strong>A</strong> fits armor. <strong>C</strong> fits cargo. <strong>Enter</strong> launches.</p>"
+        "<p>During flight you can move the camera. Opening the campaign again resumes the same orders. "
+        "Keep using the current build for these saves. Open expeditions still take live orders.</p>"
+        "<h3>Full trip</h3>")
+    body += show("trip", 2, "Fresh campaign, combat, Pax’s yard and Kestrel")
+    body += (
+        "<p>Same flight in both videos. The shorter video skips the return through the station. "
+        "The wood type stays hidden until the crate opens.</p>"
+        "<p>Shorter expedition waits. Direct game orders in isolated saves. Both journals and both original wins stayed intact. "
+        "I fixed water covering the raid warning in the first trip. No injected input or separate test scripts.</p>")
+    result += decide.info_thread(
+        "aquila-unreal-r166-kestrel", "One drone can stop only one of the two raiders.",
+        body_html=body, short="Watch")
+    result += decide.whats_next(
+        "aquila-unreal-r166-hold", "Hands-on check still open for both guard posts and the launch lever. Further changes wait for your choice.", short="Next")
+    return page.entry(166, "Kestrel takes orders before launch", result, when="2026-12-24 UTC")
+
+
+def choice_feedback():
+    deck = "media/escort/mission.html"
+    result = decide.recap(
+        "Kestrel changes shape when you fit it. The guard shows who it protects.",
+        [("Armor", "Plates close around both engines. Lit seams stay visible. Room for three logs and protection from one hit."),
+         ("Cargo", "Two extra log bays slide out. Five logs fit, with no armor."),
+         ("Guard", "The drone fires twice at a practice target beside its assigned vehicle."),
+         ("Dock", "The center stays a guard dock. Tap it to clear the assignment."),
+         ("Launch", "The lever rises on the left when both choices are set.")],
+        dict(did="Gave each choice a visible effect on the deck.",
+             why="See the trade before committing the crew.",
+             working="Practice fire causes no damage. Launch locks the plan until return.",
+             not_working="Mouse and touch play unverified. Windows unchanged.",
+             next="Compare both setups before sending the crew."))
+    result += decide.info_thread(
+        "aquila-unreal-r165-deck", "Try the new fittings.",
+        body_html=(
+            f'<p><a href="{deck}?site=thalsir" target="_blank" rel="noopener"><strong>Open the deck full size</strong></a></p>'
+            f'<iframe loading="lazy" title="Fit Kestrel and assign its guard" src="{deck}?site=thalsir" '
+            'style="display:block;width:100%;height:clamp(390px,55vw,720px);border:0;border-radius:12px"></iframe>'
+            '<p>Watch a choice take effect. '
+            f'<a href="{deck}?demo=armor" target="_blank" rel="noopener">Armor and logger escort</a> · '
+            f'<a href="{deck}?demo=ramp" target="_blank" rel="noopener">Cargo and ramp defense</a></p>'
+            '<p>Both examples stay editable. Use A or C for gear and 1 or 2 for the guard. '
+            'Pull the left lever or press Enter to start the timber run.</p>'),
+        short="Play")
+    result += decide.whats_next(
+        "aquila-unreal-r165-next", "Try switching sides on deck. Only launch sends the crew out.", short="Before flight")
+    return page.entry(165, "See your choices take effect", result, when="2026-12-24 UTC")
+
+
+def fitting_cues():
+    deck = "media/escort/mission.html?site=thalsir"
+    result = decide.recap(
+        "Hover over the guard or a fitting to see where it can go.",
+        [("Guard", "Two paths show what the drone can protect. Tap it to keep both choices lit."),
+         ("Gear", "Armor and the cargo rack sit together beneath Kestrel."),
+         ("Mount", "Point at either fitting. Follow the light up to the same clamps on Kestrel’s roof."),
+         ("Fit", "Tap one. It moves onto the ship and the other returns to its cradle."),
+         ("Launch", "The lever appears once the guard has a job and Kestrel has a fitting.")],
+        dict(did="Linked each object to its possible destinations on the deck.",
+             why="You should know who can use a part before you fit it.",
+             working="The caption names each choice still open. Both orders lock at launch.",
+             not_working="Hands-on mouse and touch checks remain open. Windows unchanged.",
+             next="Try the deck with both decisions open."))
+    result += decide.info_thread(
+        "aquila-unreal-r164-fit", "Try Kestrel’s fitting deck.",
+        body_html=(
+            f'<p><a href="{deck}" target="_blank" rel="noopener"><strong>Play full size</strong></a></p>'
+            f'<iframe loading="lazy" title="Choose an escort and a fitting" src="{deck}" '
+            'style="display:block;width:100%;height:clamp(390px,55vw,720px);border:0;border-radius:12px"></iframe>'
+            '<p>Open with one cue lit. '
+            f'<a href="{deck}&amp;focus=guard" target="_blank" rel="noopener">Guard</a> · '
+            f'<a href="{deck}&amp;focus=armor" target="_blank" rel="noopener">Armor</a> · '
+            f'<a href="{deck}&amp;focus=cargo" target="_blank" rel="noopener">Cargo rack</a></p>'
+            '<p>Use 1 or 2 to assign the guard. A fits armor. C fits the rack. Enter launches. '
+            'Choose the small globe to change destinations before launch.</p>'),
+        short="Play")
+    result += decide.whats_next(
+        "aquila-unreal-r164-next", "Keep these cues on the fitting deck. The crew still handles the flight.", short="After launch")
+    return page.entry(164, "What goes where", result, when="2026-12-24 UTC")
+
+
+def dropship_name():
+    result = decide.recap(
+        "The dropship is now Kestrel. Gold means the resource.",
+        [("Ship", "Look above the ramp for Kestrel’s name."),
+         ("Mount", "One fitting slot on the dropship."),
+         ("Armor", "Survive a bomber hit and carry three logs."),
+         ("Cargo rack", "Carry five logs without armor."),
+         ("Guard", "Choose its assignment separately.")],
+        dict(did="Renamed the ship in both local exercises.",
+             why="A resource and a ship shared a name.",
+             working="Equipment and guard orders still lock at launch in the mission.",
+             not_working="The installed Windows build and earlier recordings still call the ship Gold.",
+             next="Use Kestrel for this ship going forward."))
+    result += decide.info_thread(
+        "aquila-unreal-r163-name", "Kestrel has one equipment mount.",
+        body_html=(
+            '<p><a href="media/escort/mission.html?plan=armor" target="_blank" rel="noopener">'
+            'Inspect Kestrel with armor fitted</a> · '
+            '<a href="media/escort/mission.html" target="_blank" rel="noopener">Choose a mission</a></p>'
+            '<p>Tap the cargo rack to replace the armor before launch.</p>'),
+        short="Fitting deck")
+    result += decide.whats_next(
+        "aquila-unreal-r163-next", "The crew’s return conditions remain the next proposed order.", short="Return orders")
+    return page.entry(163, "Dropship Kestrel", result, when="2026-12-24 UTC")
+
+
+def before_launch(out):
+    url = page.copy_media(HERE / "escort" / "mission.html", out, folder="media/escort")
+    result = decide.recap(
+        "Choose a destination. Equip Gold and assign the guard. Pull the lever. Your crew takes it from there.",
+        [("Route", "Pick a planet. One system has a heavier bomber."),
+         ("Gear", "Armor stops one hit. A cargo rack holds two more logs. Only one fits."),
+         ("Orders", "Put the guard beside the logger or Gold. Change your mind freely before launch."),
+         ("Launch", "The lever locks the plan. You can move the camera during the run."),
+         ("Return", "Only cargo reaching orbit counts here. Refit after the outcome.")],
+        dict(did="Built a second local exercise around your launch rule.",
+             why="The challenge comes from preparing the crew for this particular destination.",
+             working="The same guard and loadout stay with the crew through departure or loss.",
+             not_working="Windows still takes live commands, including recall. The exercise leaves your saves alone.",
+             next="Compare two loadouts against the same bomber."))
+    result += decide.info_thread(
+        "aquila-unreal-r162-go", "Try the mission here.",
+        body_html=(
+            f'<p><a href="{url}" target="_blank" rel="noopener"><strong>Open the mission full size</strong></a></p>'
+            '<p>Choose a planet. Place the guard. Tap armor or cargo at the front of the deck. Pull the lever.</p>'
+            f'<iframe loading="lazy" title="Prepare a timber mission" src="{url}" '
+            'style="display:block;width:100%;height:clamp(400px,55vw,720px);border:0;border-radius:12px"></iframe>'
+            '<p>With the deck focused, press 1 or 2 for the planet, then 1 or 2 for the guard. '
+            'A fits armor. C fits the cargo rack. Esc returns to the chart before launch. Enter launches. '
+            'Drag empty space to look around. After the result, Enter starts planning again.</p>'
+            f'<p><a href="{url}?plan=cargo" target="_blank" rel="noopener">Edit a prepared loadout</a> or watch two runs on Thalsir 3. '
+            'The guard escorts the logger in both. '
+            f'<a href="{url}?watch=cargo" target="_blank" rel="noopener">Cargo rack</a> · '
+            f'<a href="{url}?watch=armor" target="_blank" rel="noopener">Armor</a></p>'),
+        short="Play")
+    result += decide.info_thread(
+        "aquila-unreal-r162-rule", "Set the return rule before launch, too.",
+        body_html=(
+            "<p>This trial starts with two logs aboard. Gold takes one more cut if it can, then leaves automatically. "
+            "The crew brings only what you fitted. Losing Gold costs the entire load.</p>"
+            "<p>For the full game, give each crew its return orders before departure. "
+            "A warning during the mission should tell you what the crew is doing. "
+            "The existing Windows pickup controls still work in that build.</p>"),
+        short="Mission rules")
+    result += decide.whats_next(
+        "aquila-unreal-r162-next", "Next candidate for the fitting deck. Set the crew’s departure conditions before launch.",
+        short="Return orders")
+    return page.entry(162, "Before launch", result, when="2026-12-24 UTC")
+
+
+def escort_trial(out):
+    # Standalone miniature exercise. Serve the project's installed library locally.
+    folder = "media/escort"
+    lib = HERE.parents[1] / "node_modules/three"
+    files = ("build/three.module.js", "build/three.core.js", "examples/jsm/geometries/RoundedBoxGeometry.js",
+             "examples/jsm/utils/BufferGeometryUtils.js", "LICENSE")
+    for relative in files:
+        src = lib / relative
+        if src.is_file():
+            page.copy_media(src, out, folder=folder)
+    ready = all((out / folder / Path(f).name).is_file() for f in files)
+    for source in ("models.js", "environment.js", "fittings.js", "guidance.js", "demonstration.js", "mission.js", "flight.js", "index.html"):
+        url = page.copy_media(HERE / "escort" / source, out, folder=folder)
+    panel = (
+        f'<p><a href="{url}" target="_blank" rel="noopener"><strong>Open the deck full size</strong></a></p>'
+        '<p>Drag the hovering guard to the logger or Gold. Watch both raiders attack. Switch sides to compare.</p>'
+        f'<iframe loading="lazy" title="One guard at Salt Reach" src="{url}" '
+        'style="display:block;width:100%;height:clamp(360px,55vw,700px);border:0;border-radius:12px"></iframe>'
+        '<p>Or select the guard and tap a vehicle. Drag empty space to look around. '
+        'Press <b>1</b> for the logger, <b>2</b> for Gold, <b>R</b> to replay or <b>Esc</b> to return the guard. '
+        'Space pauses the drill. Home centers the view.</p>'
+    ) if ready else "<p>The local 3D library is unavailable on this machine.</p>"
+    result = decide.recap(
+        "Move one guard to give it a job. See what goes unprotected.",
+        [("Deck", "One logger, Gold and one guard drone."),
+         ("Escort", "Place the guard on the logger. It follows the machine into the trees."),
+         ("Ramp", "Place the guard on Gold. It stays by the ramp."),
+         ("Tradeoff", "The same two raiders attack each time. The guard can intercept one."),
+         ("Retry", "Move the drone again to change its order.")],
+        dict(did="Built a small playable exercise in this report.",
+             why="Try giving an order by arranging equipment in the world.",
+             working="The guard moves with the machine or holds its post beside Gold.",
+             not_working="The Windows campaign has no link to this exercise.",
+             next="Try both placements and judge whether this feels like commanding a unit."))
+    result += decide.question(
+        "aquila-unreal-r161-escort", "How does giving the guard an order this way feel?",
+        options=[("keep", "Keep this pattern"), ("refine", "Keep the idea, change the interaction"),
+                 ("other", "Try a different approach")], short="Try the guard",
+        why="I’d judge it by whether you can predict where the guard will go before the raiders arrive.",
+        anchors_html=panel)
+    result += decide.info_thread(
+        "aquila-unreal-r161-trial", "This is a local browser exercise with original miniatures.",
+        body_html=(
+            "<p>The rotating rings mark where the guard can go. The guard itself shows which order took effect. "
+            "The caption below the deck gives the order and outcome.</p>"
+            "<p>The attacks illustrate a choice. They do not predict campaign damage or change your saves. "
+            "The rehearsal is silent.</p>"),
+        short="About the exercise")
+    result += decide.whats_next(
+        "aquila-unreal-r161-next", "Try the deck before we apply this idea to other units.", short="Your call")
+    return page.entry(161, "One guard, two jobs", result, when="2026-12-24 UTC")
+
+
+def orders_through_play():
+    result = decide.recap(
+        "Giving an order should be part of playing Aquila. Arrange your forces, then watch them carry out the plan.",
+        [("Place", "Imagine a harvester, two guards and a dropship floating above the fitting deck."),
+         ("Escort", "Move both guards beside the harvester. It heads for the trees and they follow."),
+         ("Split", "Leave one guard at the ramp. Now only one follows the harvester."),
+         ("Risk", "The ship gets protection, but the logger has less help in the forest."),
+         ("Mission", "Watch the same choice play out on the ground while you look after the rest of your empire.")],
+        dict(did="Added the act of giving orders to the design review.",
+             why="You want the depth of managing an empire without constant small commands.",
+             working="The fitting deck already lets you choose each walker’s opening role.",
+             not_working="The proposed formation exercise is still a design example.",
+             next="On the first visit, see whether moving one guard makes the tradeoff clear."))
+    result += decide.info_thread(
+        "aquila-unreal-r160-play", "The place you leave a guard could tell it what to protect.",
+        body_html=(
+            "<p>Try moving the harvester after assigning its escort. "
+            "The escort should move with it while the ramp guard holds position. "
+            "Return a guard to the squad to undo its assignment.</p>"
+            "<p>Give the order once. Let it carry across trips until you change it. "
+            "Keep quick recall, accessible controls and clear warnings.</p>"),
+        short="One possible interaction")
+    result += decide.whats_next(
+        "aquila-unreal-r160-hold", "Direction recorded. The exact interaction stays open. No gameplay changes.", short="Design")
+    return page.entry(160, "Giving orders is part of the game", result, when="2026-12-24 UTC")
+
+
+def standing_orders():
+    result = decide.recap(
+        "You’re the AI core. You set standing orders. Your forces carry them out while you’re elsewhere.",
+        [("Army", "Give a whole force an order, then make exceptions for individual units."),
+         ("Landing deck", "Choose a walker. Put the dropship you want it to protect beside it."),
+         ("Rehearsal", "Watch the walker turn away from the road to intercept a drone. See what slips through."),
+         ("Hangar", "Decide whether fighters escort the departing crew or chase attackers."),
+         ("Weapons bay", "Tell a turret which targets deserve its last few heavy rounds.")],
+        dict(did="Recorded standing orders as a central part of playing the AI core.",
+             why="You should be able to grow an armada without aiming every gun yourself.",
+             working="You can already choose each walker’s opening role before launch.",
+             not_working="You can’t yet set lasting orders for a whole army or fleet.",
+             next="I’d start on the fitting deck with a rehearsal of Gold’s pickup."))
+    result += decide.info_thread(
+        "aquila-unreal-r159-orders", "I’d give the player two separate decisions at Salt Reach.",
+        body_html=(
+            "<p><strong>What should the walker protect?</strong> Favoring drones spared Gold three hits. "
+            "All six guards still fell.</p>"
+            "<p><strong>When should the squad fall back?</strong> Try having four survivors cover each other back to Gold when Blue lifts. "
+            "By Gold’s recall, only one remained.</p>"
+            "<p>Let the player change an order and watch the same attack unfold again. "
+            "The models should move, fire and react in open space. Keep exact values and the four-second recall warning available.</p>"
+            "<p>Design direction only. The new orders and rehearsal are proposals. Campaign unchanged.</p>"),
+        short="Standing orders")
+    result += decide.whats_next(
+        "aquila-unreal-r159-next", "First proposal for the fitting deck. Choose what to protect and watch the tradeoff before launch.", short="Fitting deck")
+    return page.entry(159, "Command through standing orders", result, when="2026-12-24 UTC")
+
+
+def guard_comparison(out):
+    data = json.loads((HERE.parents[1] / "Docs/Testing/native-guard-targeting.json").read_bytes())
+    _, player = gallery_players(out, 158)
+    clip = data["film"]
+    result = decide.recap(
+        "Giving drones higher priority saved Gold 33 hull points. All six guards fell in both fights.",
+        [("Landing", "Two dropships, four harvesters and six guards at Salt Reach."),
+         ("Change", "Only guard priority changed, from 0% to 300%."),
+         ("First difference", "At wave three, the siege walker aimed at a drone heading toward Gold."),
+         ("Cost", "The last guard fell 0.97 seconds earlier with higher priority."),
+         ("Cargo", "Blue saved four logs and Gold saved eight both times.")],
+        dict(did="Recorded the same landing twice in Forest Practice.",
+             why="The earlier comparison also changed firing speed and wave timing.",
+             working="The drone went down before it could hit Gold.",
+             not_working="The guards were already down to four when the drone appeared.",
+             next="I’d let those four start falling back before the third wave."))
+    body = player("guards", clip, 1, "Salt Reach · Two landings side by side · 0:55 · Silent", clip["marks"])
+    body += (
+        "<p><strong>Jump to Close replay.</strong> Watch the drone beside the gate. "
+        "On the right, the first shell cuts its health from 46 to 7. "
+        "It falls before reaching Gold. On the left it gets through.</p>"
+        "<table><thead><tr><th>Guard priority</th><th>Guards left</th><th>Blue hull</th><th>Gold hull</th><th>Logs in orbit</th></tr></thead>"
+        "<tbody><tr><td>Standard · 0%</td><td>0 of 6</td><td>300 of 300</td><td>267 of 300</td><td>12</td></tr>"
+        "<tr><td>Incoming drones · 300%</td><td>0 of 6</td><td>300 of 300</td><td>300 of 300</td><td>12</td></tr></tbody></table>"
+        "<p>The six small bars show individual guard health. The first minute plays at double speed, followed by real time. "
+        "The final eight seconds replay the gate at half speed.</p>"
+        "<p>Same guns, waves and recall times. No walls. "
+        "One landing per setting at Danger 1. No campaign changes or separate test scripts. "
+        "Both journals and both original wins stayed intact.</p>"
+        "<p>The existing dial uses <a href='https://hypercho.com/dictionary/games/utility-ai'>weighted target selection</a>. "
+        "It changes which enemy a guard favors while a dropship remains exposed.</p>")
+    result += decide.info_thread(
+        "aquila-unreal-r158-guard", "One change of target spared Gold three hits.",
+        body_html=body, short="Both landings")
+    result += decide.whats_next(
+        "aquila-unreal-r158-hold", "I’d try retreat before wave three. Only one guard remained at Gold’s recall. Waiting for your choice.", short="Guard retreat")
+    return page.entry(158, "Gold escapes without a hit", result, when="2026-12-24 UTC")
+
+
+def next_after_recall():
+    qid = "aquila-unreal-r157-next"
+    choices = [
+        ("priority", "Guard targeting", "Record the same landing twice. Give drones closing on the pads higher priority in the second fight."),
+        ("retreat", "Guard retreat", "Let surviving guards cover each other as they fall back and board the last ship."),
+        ("station", "A second station", "Plan where to build it, what it costs and how it supports another fleet."),
+    ]
+    result = decide.recap(
+        "Blue and Gold saved twelve logs. All six guards fell. I’d try changing which drones they shoot first.",
+        [("Place", "Use Forest Practice at Salt Reach."),
+         ("Keep", "Same landing, cover, waves, firing speed and recall orders."),
+         ("Change", "Turn up only guard priority."),
+         ("Watch", "Follow the guns as drones slip around the flank."),
+         ("Compare", "Count guards left, damage to each ship and logs in orbit.")],
+        dict(did="Checked the last pickup and the earlier guard trial.",
+             why="We need to know whether better aim choices can save guards without giving up cargo.",
+             working="The practice dial already changes which drones the guards pick.",
+             not_working="The earlier trial changed three settings together.",
+             next="Choose a comparison, a retreat order or station planning."))
+    rows = "".join(
+        f'<tr><td>{decide.pick(qid, key, label, mode="single", text=label, mine=key == "priority")}</td>'
+        f'<td>{detail}</td></tr>' for key, label, detail in choices)
+    result += decide.question(
+        qid, "What should we work on next?", options=[], short="Next step",
+        why="I’d start with guard targeting. We can try it without making the guns stronger or the waves weaker.",
+        anchors_html=(
+            "<table><thead><tr><th>Choice</th><th>What we’d do</th></tr></thead>"
+            f"<tbody>{rows}</tbody></table>"))
+    result += decide.info_thread(
+        "aquila-unreal-r157-guards", "Guards picked a different drone than usual three times during the earlier trial.",
+        body_html=(
+            "<p>They also fired faster against quicker waves. We still don’t know whether targeting alone would save anyone.</p>"
+            "<p>Design reference · <a href='https://hypercho.com/dictionary/games/utility-ai'>Hypercho on weighing targets</a>.</p>"),
+        short="Guard choices")
+    result += decide.whats_next(
+        "aquila-unreal-r157-hold", "Waiting for your choice. Scouting stays on hold. No game changes this round.", short="Your call")
+    return page.entry(157, "What comes after crew recall?", result, when="2026-12-24 UTC")
+
+
+def crew_recall(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-crew-recall.json").read_bytes())
+    _, player = gallery_players(out, 156)
+
+    def show(key, number, title):
+        film = run["films"][key]
+        stops = film["stream"]["stops"]
+        duration = round(float(film["stream"]["duration"]))
+        marks = [(round(stops[k] / 30, 3), name) for k, name in film["marks"]]
+        return player(key, film, number, f"{title} · {duration // 60}:{duration % 60:02d} · Silent", marks)
+
+    result = decide.recap(
+        "Blue answers while you watch Gold. The camera stays put until you choose another view.",
+        [("Pickup", "After unloading, you have four seconds to call a crew back if another trip remains."),
+         ("Answer", "Only the called robot raises its arms and rolls inside."),
+         ("Departure", "The ramp closes and engines flare. A hit can still cost you the entire load."),
+         ("Bridge", "One stripe for Blue, two for Gold. Each indicator follows its own dropship."),
+         ("Recovery", "Only the logs in orbit can come home when you jump.")],
+        dict(did="Separated a queued call, acceptance, liftoff and recovery.",
+             why="You can keep watching one crew while giving orders to the other.",
+             working="Blue brought four logs to orbit. Gold stayed for eight. All twelve reached the Treasure Room.",
+             not_working="Manual key timing, camera comfort, speakers and Android remain unchecked.",
+             next="Play Blue’s answer at half speed to see its deck robot board."))
+    body = show("fleet", 1, "Blue from the forest and Gold from orbit")
+    body += (
+        "<p>At <strong>0:32</strong> watch Gold’s two stripes. I called Blue with one second left, then switched cameras to see Blue’s robot board. "
+        "At <strong>1:02</strong> watch the right armrest for Gold’s second load.</p>"
+        "<p>From the ground or orbit, press <strong>J</strong> for Blue or <strong>N</strong> for Gold. "
+        "An early press can queue. Wait for acceptance. Let the window close to send that crew back for more. "
+        "A full ship leaves automatically.</p>"
+        "<p>All six guards fell covering the escape. Blue kept all 300 hull points. Gold made it back with 267. "
+        "The deck robots serve the ships. They don’t replace fallen guards.</p>"
+        "<p>The first recording showed dark captions and a ramp hiding the signal. "
+        "I fixed the lighting, let the robot clear the hinge and moved the indicators clear of the jump control.</p>"
+        "<h3>Fresh expedition</h3>")
+    body += show("trip", 2, "Combat, Pax’s shop and treasure")
+    body += (
+        "<p>Same eight crates and six ore as the previous trip. Different loot on opening. Shorter waits. Direct game orders in isolated saves. Both journals and both original wins stayed intact. "
+        "No injected input or separate test scripts.</p>"
+        "<p><a href='https://hypercho.com/dictionary/games/diegetic-ui'>In-world cues</a> informed the bridge mechanisms. "
+        "<a href='https://hypercho.com/dictionary/games/anticipation'>Anticipation</a> shaped the robot’s signal before the ramp moves.</p>")
+    result += decide.info_thread(
+        "aquila-unreal-r156-recall", "The first crew can escape while the second keeps working under fire.",
+        body_html=body, short="Crew recall")
+    result += decide.whats_next(
+        "aquila-unreal-r156-hold", "Scouting stays on hold. Further changes wait for your choice.", short="Next")
+    return page.entry(156, "Blue and Gold answer separately", result, when="2026-12-23 UTC")
+
+
+def next_after_harvest():
+    qid = "aquila-unreal-r155-next"
+    choices = [
+        ("scout", "Scout Salt Reach", "Follow a scout from the landing pad along the patrol road to the enemy stronghold."),
+        ("recall", "Blue and Gold recall", "Have the right crew answer. Show ramp closure, liftoff and safe cargo separately. Keep the four-second prompt."),
+        ("station", "A second station", "Plan where to build it and how it could support another fleet."),
+    ]
+    result = decide.recap(
+        "I’d let you scout Salt Reach from orbit before committing your guards.",
+        [("Start", "Send a scout ahead or go straight down."),
+         ("Patrol", "Watch a patrol moving along the road near the trees."),
+         ("Stronghold", "See reserves forming behind the gate that feeds the next wave."),
+         ("Choice", "One machine needs more trips. A larger crew draws waves that can destroy the dropship."),
+         ("Timing", "Scouting would finish before the ten seconds for giving orders begin.")],
+        dict(did="Checked the warnings you get in orbit and on the ground.",
+             why="You should know what the larger crew risks while you still have time to plan.",
+             working="The game already warns about waves during crew selection.",
+             not_working="You can’t scout the route from orbit yet.",
+             next="Choose scouting, crew recall or station planning."))
+    rows = "".join(
+        f'<tr><td>{decide.pick(qid, key, label, mode="single", text=label, mine=key == "scout")}</td>'
+        f'<td>{detail}</td></tr>' for key, label, detail in choices)
+    result += decide.question(
+        qid, "Which part should we work on next?", options=[], short="Next step",
+        why="I’d start with scouting. In the same fight, the second trip cost the solo crew its last four guards.",
+        anchors_html=(
+            "<table><thead><tr><th>Choice</th><th>What we’d do</th></tr></thead>"
+            f"<tbody>{rows}</tbody></table>"))
+    result += decide.info_thread(
+        "aquila-unreal-r155-scout", "The scout would show where the danger comes from without covering the bridge windows.",
+        body_html=(
+            "<p>Use the road, moving troops and gate machinery. Keep the short warning for anyone who skips the flight. "
+            "Check whether you can tell which crew risks the ship with sound off.</p>"
+            "<p>Design reference · <a href='https://hypercho.com/dictionary/games/diegetic-ui'>Hypercho on in-world cues</a>.</p>"),
+        short="Scout flight")
+    result += decide.whats_next(
+        "aquila-unreal-r155-hold", "Waiting for your choice. No game changes this round.", short="Your call")
+    return page.entry(155, "What comes after the forest comparison?", result, when="2026-12-23 UTC")
+
+
+def field_comparison(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-harvester-comparison.json").read_bytes())
+    _, player = gallery_players(out, 154)
+
+    def show(key, number, title):
+        film = run["films"][key]
+        return player(key, film, number, title + " · Double speed · Silent", film["marks"])
+
+    result = decide.recap(
+        "Pax’s second harvester brought four logs to orbit 30.7 seconds sooner. The larger crew also drew tougher enemies.",
+        [("Site", "Salt Reach on Danger 1, with the same cutter and six guards."),
+         ("Order", "I paid four supplies, collected the machine and reloaded the shipyard."),
+         ("First load", "At 36 seconds the pair had four logs aboard. One machine had two."),
+         ("Pickup", "I called the pair back immediately. The solo crew needed a second trip."),
+         ("Jump", "Both crews kept all four logs through the jump.")],
+        dict(did="Filmed both normal orders and a separate experiment with equal waves.",
+             why="Changing crew size also changes which enemies can attack the dropship.",
+             working="The pair got clear before the third wave.",
+             not_working="One run each. Instant recall leaves out human reaction time.",
+             next="Watch the second comparison to see what waiting for another load costs."))
+    body = show("campaign", 1, "Normal orders")
+    body += (
+        "<p>At <strong>0:18</strong> watch the ramps. Both crews started with two cargo spaces free. "
+        "The pair needed only one. The clock starts with the descent and stops at orbit.</p>"
+        "<table><thead><tr><th>Order</th><th>Four aboard</th><th>Orbit</th><th>Guards left</th><th>Hull left</th></tr></thead>"
+        "<tbody><tr><td>One · patrol</td><td>66 s</td><td>73 s</td><td>6 of 6</td><td>300 of 300</td></tr>"
+        "<tr><td>Two · waves</td><td>36 s</td><td>42.3 s</td><td>4 of 6</td><td>300 of 300</td></tr>"
+        "<tr><td>One · waves, experiment</td><td>66 s</td><td>73 s</td><td>0 of 6</td><td>278 of 300</td></tr></tbody></table>"
+        "<p>Normally the solo crew faces a patrol. The larger crew faces repeated attacks that can destroy the dropship. "
+        "The pair lost two guards <strong>after</strong> accepting recall.</p>"
+        "<h3>What if the solo crew faced those same waves?</h3>")
+    body += show("matched", 2, "Same stronghold on both sides")
+    body += (
+        "<p>Only the left side changes. This recording gives one harvester the same waves, ship vulnerability and escape rules. "
+        "Guard counts and health matched across all 635 shared frames. Four guards remained when the pair escaped. Wave three killed the last four solo guards. The dropship took 22 damage but kept all four logs through the jump.</p>"
+        "<p>The clocks and counters appear only in the films. The faster side freezes at orbit. "
+        "I used game orders in isolated saves. No injected input. Both journals and both original wins stayed intact. "
+        "No manual play or separate test scripts.</p>")
+    result += decide.info_thread(
+        "aquila-unreal-r154-logs", "Two harvesters made one trip. One had to go back into the forest.",
+        body_html=body, short="Four logs")
+    result += decide.whats_next(
+        "aquila-unreal-r154-wait", "I’d keep the price for now. Next I’d make the danger clear before launch. Waiting for your choice.",
+        short="Next")
+    return page.entry(154, "One harvester versus two", result, when="2026-12-23 UTC")
+
+
+def next_after_pax():
+    qid = "aquila-unreal-r153-next"
+    choices = [
+        ("harvest", "One harvester versus two", "Record two forest runs. Compare time to orbit, dropship damage and guards left when four logs are safe."),
+        ("recall", "Blue and Gold recall", "Have the right crew answer. Show departure and safe cargo separately. Keep the four-second prompt."),
+        ("stations", "A second station", "Choose where to expand and what a second station would do for your fleet in that galaxy."),
+    ]
+    result = decide.recap(
+        "I’d take Pax’s extra harvester into a forest fight. Can two machines get four logs home before the next wave?",
+        [("Goal", "Four opened logs buy two reusable barricades."),
+         ("One machine", "The guards must hold through two trips into the trees."),
+         ("Two machines", "Each brings back two logs on the first trip."),
+         ("Fair comparison", "Keep the same cutter, forest, guards and wave timing."),
+         ("Result", "Count the cargo only when the dropship reaches orbit.")],
+        dict(did="Checked what the extra machine changes for a cutter.",
+             why="A shorter fight could save guards or spare the ship another wave.",
+             working="Pax sells the machine for four supplies. The cutter can then send two together.",
+             not_working="We haven’t measured the difference in the same fight yet.",
+             next="Choose a field comparison, clearer recalls or station planning."))
+    rows = "".join(
+        f'<tr><td>{decide.pick(qid, key, label, mode="single", text=label, mine=key == "harvest")}</td>'
+        f'<td>{detail}</td></tr>' for key, label, detail in choices)
+    result += decide.question(
+        qid, "What should we work on next?", options=[], short="Next step",
+        why="I’d compare harvesters first. We can see whether the first purchase changes the fight before adjusting prices.",
+        anchors_html=(
+            "<table><thead><tr><th>Choice</th><th>What we’d do</th></tr></thead>"
+            f"<tbody>{rows}</tbody></table>"))
+    result += decide.info_thread(
+        "aquila-unreal-r153-timber", "The key moment comes when the first two logs reach the ramp.",
+        body_html=(
+            "<p>Follow the machines from the trees to the ramp. Recall each crew as soon as four logs are aboard. "
+            "The dropship can still lose the entire load on its way up.</p>"
+            "<p>Proposed comparison only. The current game and prices stay unchanged.</p>"),
+        short="Forest comparison")
+    result += decide.whats_next(
+        "aquila-unreal-r153-hold", "The next pass waits for your choice.", short="Your call")
+    return page.entry(153, "What comes after Pax’s shop?", result, when="2026-12-23 UTC")
+
+
+def floating_yard(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-floating-yard.json").read_bytes())
+    _, player = gallery_players(out, 152)
+
+    def show(key, number, title):
+        film = run["films"][key]
+        stops = film["stream"]["stops"]
+        duration = round(float(film["stream"]["duration"]))
+        marks = [(round(stops[k] / 30, 3), name) for k, name in film["marks"]]
+        return player(key, film, number, f"{title} · {duration // 60}:{duration % 60:02d} · Silent", marks)
+
+    result = decide.recap(
+        "Pax’s shop has only a floor. Pick a floating model and watch it sail over the edge, then grow.",
+        [("Shop", "Open space on every side. No walls, stands, shelves or tables."),
+         ("Choice", "Four ships and a harvester drift at different heights."),
+         ("Launch", "The model pulls back, lifts and glides past the deck lights."),
+         ("Size", "The camera follows it into orbit beside the ruler and two service ships."),
+         ("Order", "Pax sends a quote and a separate handle floating toward you.")],
+        dict(did="Gave each model a path from the shop to open space.",
+             why="You can follow your choice from miniature to full size.",
+             working="Both purchases survived a reload with fourteen supplies left.",
+             not_working="Manual aim, reduced motion, sound, long runs and Android remain unchecked.",
+             next="Watch the first launch or jump to the harvester for the smallest comparison."))
+    body = show("yard", 1, "Pax’s space shop and five launches")
+    body += (
+        "<p>Jump to <strong>Battleship launch</strong> at 0:28 to see Pax and the whole deck shrink beside the ship. "
+        "On the harvester pass, both service ships fly farther back.</p>"
+        "<p>At your base press 6. Click any model. F repeats or ends the pass. "
+        "The arrow keys change subjects. Reduced motion opens a steady full-size view.</p>"
+        "<p>Click the ship or press H for a quote. The handle or Enter pays or collects. "
+        "Use the station ring to go back, the crate for work and the truss for expansion.</p>"
+        "<h3>Fresh expedition</h3>")
+    body += show("trip", 2, "Campaign, shipyard and treasure")
+    body += (
+        "<p>The deck vanished early behind the battleship. I kept it in view as it receded. Two full trips with shorter waits. Both journals and both original wins stayed intact. No input injection or separate test scripts.</p>"
+        "<p><a href='https://hypercho.com/dictionary/games/anticipation'>Anticipation</a> informed the small pullback before launch. "
+        "<a href='https://hypercho.com/dictionary/games/easing-curves'>Easing</a> shaped the move into orbit. "
+        "<a href='https://hypercho.com/dictionary/games/scale-reference'>Scale references</a> informed keeping the edge visible as the model leaves.</p>")
+    result += decide.info_thread(
+        "aquila-unreal-r152-shop", "The model you pick stays in view from the shop to full size.",
+        body_html=body, short="Space shop")
+    result += decide.whats_next(
+        "aquila-unreal-r152-next", "Further changes wait for your take on the launch.",
+        short="Review")
+    return page.entry(152, "Pax’s floating shop", result, when="2026-12-23 UTC")
+
+
+def open_workshop(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-pax-workshop.json").read_bytes())
+    _, player = gallery_players(out, 151)
+
+    def show(key, number, title):
+        film = run["films"][key]
+        stops = film["stream"]["stops"]
+        duration = round(float(film["stream"]["duration"]))
+        marks = [(round(stops[k] / 30, 3), name) for k, name in film["marks"]]
+        return player(key, film, number, f"{title} · {duration // 60}:{duration % 60:02d} · Silent", marks)
+
+    result = decide.recap(
+        "Pax works on an open deck. You move between the floating models and his workbench.",
+        [("Aisle", "Five models float above separate stands at different depths."),
+         ("Orbit", "The ruler stays alongside the keel as you fly around the ship."),
+         ("Quote", "The stands lower as a drafting arm lifts the slip."),
+         ("Build", "The handle drops when you pay and rises when you can collect."),
+         ("Elsewhere", "Future feature reviews check whether the layout still looks flat as you move.")],
+        dict(did="Removed the two rows of controls and the menu that followed the orbit camera.",
+             why="Putting a flat layout on a wall left the same problem.",
+             working="The harvester and corvette survived a reload with fourteen supplies left.",
+             not_working="Manual aim, reading comfort, sound, long runs and Android remain unchecked.",
+             next="Judge the depth as the camera approaches Pax and returns to the aisle."))
+    body = show("yard", 1, "Pax’s workshop and five orbits")
+    body += (
+        "<p>Jump to <strong>Step over to Pax</strong> to see the camera move past the models.</p>"
+        "<p>At your base, press 6. Click a model to inspect it. Use the arrow keys to switch during the orbit. "
+        "Click the full-size ship to ask Pax. Click the ruler to return.</p>"
+        "<p>Click Pax or press H at the workshop. Read the clamped slip. Back cancels a quote. "
+        "Use the handle or Enter to confirm, then again for pickup.</p>"
+        "<p>The door leads to the station. The crate gives work and the hoist expands the yard. "
+        "Use the wheel to change ships or the wrench to open fitting.</p>"
+        "<h3>Fresh expedition</h3>")
+    body += show("trip", 2, "Campaign, workshop and treasure")
+    body += (
+        "<p>I moved the supports and lowered the parked handle after they blocked labels. Three fresh trips with shorter waits. Both journals and both original wins stayed intact. No injected inputs or separate test scripts.</p>"
+        "<p>Pax’s glove briefly crosses the distant harvester measurement. The slip and the inspection rail show the same 5.5 m.</p>"
+        "<p><a href='https://hypercho.com/dictionary/games/composition'>Composition</a> informed the sightline through the stands. "
+        "<a href='https://hypercho.com/dictionary/games/visual-clutter'>Visual clutter</a> informed clearing the view when you approach Pax. "
+        "<a href='https://playcraft.space/gallery/patterns/diegetic-controls/'>Physical controls</a> informed the winch.</p>")
+    result += decide.info_thread(
+        "aquila-unreal-r151-workshop", "The models stay on the deck when you fly outside.",
+        body_html=body, short="The workshop")
+    result += decide.whats_next(
+        "aquila-unreal-r151-next", "Further changes wait for your read on the new layout.",
+        short="Review")
+    return page.entry(151, "Pax’s open workshop", result, when="2026-12-23 UTC")
+
+
+def pax_order_desk(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-pax-counter.json").read_bytes())
+    _, player = gallery_players(out, 150)
+
+    def show(key, number, title):
+        film = run["films"][key]
+        stops = film["stream"]["stops"]
+        duration = round(float(film["stream"]["duration"]))
+        marks = [(round(stops[k] / 30, 3), name) for k, name in film["marks"]]
+        return player(key, film, number, f"{title} · {duration // 60}:{duration % 60:02d} · Silent", marks)
+
+    result = decide.recap(
+        "Pax prints a quote beneath the floating models. Check what you’ll have left and pull the lever to pay. "
+        "It locks until the order is ready.",
+        [("Browse", "The five floating models still open the outside view."),
+         ("Ask", "The dish calls Pax. You can also click him or press H."),
+         ("Check", "The ticket shows the price, time and remaining supplies."),
+         ("Build", "The strip fills beneath the ticket as the yard works."),
+         ("Collect", "The raised grip and the word Collect mark a finished order.")],
+        dict(did="Replaced the flat row of controls with tools, a ticket and an order lever.",
+             why="You wanted the yard to show what each action does.",
+             working="Both purchases survived a save and reload.",
+             not_working="Hands-on clicks, legibility from other angles and motion comfort remain open.",
+             next="Use the quote chapters to compare the two purchases."))
+    body = show("yard", 1, "Pax takes two orders")
+    body += (
+        "<table><thead><tr><th>Order</th><th>Start</th><th>Cost</th><th>Wait</th><th>Left</th></tr></thead>"
+        "<tbody><tr><td>Harvester</td><td>26 supplies</td><td>4</td><td>5 s</td><td>22</td></tr>"
+        "<tr><td>Corvette</td><td>22 supplies</td><td>8</td><td>8 s</td><td>14</td></tr></tbody></table>"
+        "<p>At your base, press 6. Choose a model. H returns to Pax with the quote. "
+        "Back cancels it. Picking a different model clears it too. "
+        "The lever and Enter confirm a valid quote. Use either again when the order says Ready.</p>"
+        "<p>The station tower takes you back. The crate handles work. The plus expands the yard. "
+        "The tug selects a docked ship. The wrench opens fitting when there’s no matching hull.</p>"
+        "<h3>Fresh expedition</h3>")
+    body += show("trip", 2, "Combat, five shipyard views, both orders and treasure")
+    body += (
+        "<p>The first build stopped because I left part of the counter out of the build copy. "
+        "I restored it before launch. In the first trip, Pax covered part of the harvester label. I moved him, darkened the shelves and repeated the trip. Both original wins and both journals stayed intact. "
+        "Shorter waits. No separate test scripts. No manual controls, speaker, long session or Android check.</p>"
+        "<p><a href='https://hypercho.com/dictionary/games/diegetic-ui'>Hypercho</a> informed the lever. "
+        "PlayCraft’s <a href='https://playcraft.space/gallery/patterns/diegetic-controls/'>controls</a> and "
+        "<a href='https://playcraft.space/gallery/patterns/diegetic-document/'>records</a> informed the counter and quote. "
+        "The labels and keyboard controls stay available without sound or color.</p>")
+    result += decide.info_thread(
+        "aquila-unreal-r150-pax", "The harvester and corvette leave fourteen supplies after pickup.",
+        body_html=body, short="Orders at Pax’s counter")
+    result += decide.whats_next(
+        "aquila-unreal-r150-next", "Next options are crew recall and comparing one harvester with two. Waiting for your choice.",
+        short="Field work")
+    return page.entry(150, "Pax’s new counter", result, when="2026-12-23 UTC")
+
+
+def next_yard_pass():
+    qid = "aquila-unreal-r149-next"
+    choices = [
+        ("counter", "Finish Pax’s counter", "Pax sets the quote beside the chosen model. A separate press confirms the order."),
+        ("recall", "Crew recall responses", "Blue or Gold answers the order. A closing ramp shows departure. The load stays at risk until orbit."),
+        ("harvest", "Compare one and two harvesters", "Race to four logs under identical waves. Compare time, hull and surviving guards."),
+    ]
+    result = decide.recap(
+        "The yard has five floating models. Picking one starts a moving view over the planet. "
+        "The counter still has a flat row of buttons. I’d finish that next.",
+        [("Game", "Round 147 is the latest playable build."),
+         ("Trip", "The harvester and corvette both arrived."),
+         ("Design", "Round 148 added a check for what players can learn from the world itself."),
+         ("Ground crews", "The recall response remains a proposal."),
+         ("Testing", "Extra test scripts remain paused.")],
+        dict(did="Reviewed how Pax shows prices and confirms orders.",
+             why="A player needs to know when looking turns into spending.",
+             working="The current game already separates inspecting, asking and paying.",
+             not_working="The order desk still looks like a menu.",
+             next="Choose the next gameplay pass."))
+    rows = "".join(
+        f'<tr><td>{decide.pick(qid, key, label, mode="single", text=label, mine=key == "counter")}</td>'
+        f'<td>{detail}</td></tr>' for key, label, detail in choices)
+    result += decide.question(
+        qid, "Which gameplay pass should we start next?", options=[], short="Next pass",
+        why="I’d finish the counter while the new ship views are fresh.",
+        anchors_html=(
+            "<table><thead><tr><th>Choice</th><th>What changes</th></tr></thead>"
+            f"<tbody>{rows}</tbody></table>"))
+    result += decide.info_thread(
+        "aquila-unreal-r149-counter", "A corvette order shows where the new design check helps.",
+        body_html=(
+            "<p>The last trip left 22 supplies after buying the harvester. "
+            "Before paying again, the player needs to know what the corvette will leave for the next expedition.</p>"
+            "<table><thead><tr><th>At the counter</th><th>Proposed response</th></tr></thead>"
+            "<tbody><tr><td>Ask Pax</td><td>Pax slides the quote under the corvette. Read 8 supplies, 8 seconds to build, 14 supplies left.</td></tr>"
+            "<tr><td>Change models</td><td>Pax withdraws the quote. Browsing costs nothing.</td></tr>"
+            "<tr><td>Confirm</td><td>The order lever locks. The first hull section moves into the berth.</td></tr></tbody></table>"
+            "<p>Keep readable prices, the keyboard shortcut and a separate confirmation. "
+            "A returning player must see the paid order without hearing Pax or recognizing a color.</p>"
+            "<p>Proposed check only. Browse a locked hull, switch back, pay once, then leave and return during construction. "
+            "No new build or playtest.</p>"
+            "<p><a href='https://hypercho.com/dictionary/games/diegetic-ui'>Hypercho</a> and "
+            "<a href='https://playcraft.space/gallery/patterns/diegetic-controls/'>PlayCraft</a> informed the lever. "
+            "<a href='https://playcraft.space/gallery/patterns/diegetic-document/'>PlayCraft’s records</a> informed the quote.</p>"),
+        short="Pax and the corvette")
+    result += decide.whats_next(
+        "aquila-unreal-r149-wait", "Gameplay changes wait for your choice.", short="Next feature")
+    return page.entry(149, "Back to the shipyard", result, when="2026-12-23 UTC")
+
+
+def world_cue_review():
+    result = decide.recap(
+        "For every new or changed game feature, ask during design and again at review, even when nobody mentions UI. "
+        "“Can the game world itself communicate what the player needs to know?”",
+        [("Start", "Identify the decision, deadline and camera view."),
+         ("Skip", "Move on if nobody needs information."),
+         ("Look", "Study one relevant example before choosing a display."),
+         ("Protect", "Keep exact numbers, accessible warnings and a fallback wherever needed."),
+         ("Review", "Record the cue, fallback and what you checked in the usual feature review.")],
+        dict(did="Added one shared rule and a short guide to the existing interface notes.",
+             why="Players need to know which ship answered even while watching the other crew.",
+             working="All three clients have a file route to the same guide.",
+             not_working="Fresh client loading and the crew response remain untested.",
+             next="Apply the rule to the next feature. No game changes this round."))
+    body = (
+        "<h3>Example request</h3><p>Let one logging crew head home while the other keeps cutting.</p>"
+        "<table><thead><tr><th>Client</th><th>Starting instructions</th></tr></thead><tbody>"
+        "<tr><td>Codex</td><td><code>AGENTS.md</code></td></tr>"
+        "<tr><td>Claude Code</td><td><code>CLAUDE.md</code> imports <code>AGENTS.md</code>.</td></tr>"
+        "<tr><td>Cursor editor and CLI</td><td>Shared root <code>AGENTS.md</code>. No keyword hook required.</td></tr>"
+        "</tbody></table>"
+        "<p>The task index routes game features to the Hypercho review. Both link to the interface guide.</p>"
+        "<h3>Pickup exercise only</h3>"
+        "<p>Follow Gold under fire. Keep Blue’s four-second prompt. Press J for Blue or N for Gold. "
+        "Only the crew whose order succeeds should answer. A queued order can still fail. "
+        "The ramp closes and engines flare during liftoff. The ship can still be hit. "
+        "Count that load aboard the flagship only when the dropship reaches orbit intact. The flagship still needs to escape.</p>"
+        "<p>Repeat from orbit, muted and looking away. Can the player identify Blue and act before time runs out? "
+        "Keep names, stripes, keys and countdowns readable without color.</p>"
+        "<h3>Files and checks</h3>"
+        "<table><thead><tr><th>Change</th><th>Files</th></tr></thead><tbody>"
+        "<tr><td>Rule and task index</td><td><code>AGENTS.md</code> · <code>Docs/TaskRoutes.md</code></td></tr>"
+        "<tr><td>Review</td><td><code>Docs/Plans/FEATURE_DIALS.md</code> · <code>Docs/Plans/HYPERCHO_COVERAGE.md</code></td></tr>"
+        "<tr><td>Guide with six references</td><td><code>knowledge/interface-direction.md</code> · Diegetic design check</td></tr>"
+        "<tr><td>Decision and restart</td><td><code>Docs/DECISIONS.md</code> · <code>HANDOFF.md</code> · Unreal checkpoint, restart prompt and archive</td></tr>"
+        "</tbody></table>"
+        "<p>All six references opened. The new links and the startup size checks passed. "
+        "The full check found one existing missing download in the ship guide. That link remains unchanged.</p>"
+        "<p>Existing chats can use this line.</p>"
+        "<pre>Reread AGENTS.md and the Diegetic design check in knowledge/interface-direction.md before continuing this feature.</pre>")
+    result += decide.info_thread(
+        "aquila-unreal-r148-design", "The shared question applies even to a request about crew behavior alone.",
+        body_html=body, short="Shared feature review")
+    result += decide.whats_next(
+        "aquila-unreal-r148-next", "The pickup exercise remains a proposal. Gameplay work waits for your choice.",
+        short="Design only")
+    return page.entry(148, "Can the world tell the player?", result, when="2026-12-23 UTC")
+
+
+def showroom_orbits(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-shipyard-orbits.json").read_bytes())
+    _, player = gallery_players(out, 147)
+
+    def show(key, number, title):
+        film = run["films"][key]
+        stops = film["stream"]["stops"]
+        duration = round(float(film["stream"]["duration"]))
+        marks = [(round(stops[k] / 30, 3), name) for k, name in film["marks"]]
+        return player(key, film, number, f"{title} · {duration // 60}:{duration % 60:02d} · Silent", marks)
+
+    result = decide.recap(
+        "Pick one of five floating models. The camera moves in and circles the full-size ship or harvester above the planet. "
+        "A ruler shows its length. The two yellow ships stay 20 metres long.",
+        [("Models", "Four ships and one harvester replace the catalog buttons."),
+         ("Camera", "Each choice starts an eight-second pass by default."),
+         ("Size", "The ruler gives the length even when you’re looking along the hull."),
+         ("Details", "Price and build time float beside the model."),
+         ("Buying", "Ask Pax for a quote before paying.")],
+        dict(did="Replaced the five shipyard buttons with floating models.",
+             why="You wanted to judge size while the camera moves around each choice.",
+             working="The full trip shows five passes, then construction and delivery of a harvester and a corvette.",
+             not_working="Manual clicks, keyboard controls and camera comfort still need hands-on review.",
+             next="The chapter buttons jump to each choice."))
+    body = show("yard", 1, "Five models over the planet")
+    body += (
+        "<p>The camera travels a 102-degree arc from the engine side toward the bow. "
+        "Two yellow service ships bank alongside each hull. They fly farther behind the 5.5 m harvester, so they look smaller despite being longer. "
+        "The ruler shows the actual length at each viewing distance.</p>"
+        "<table><thead><tr><th>Action</th><th>Control</th></tr></thead><tbody>"
+        "<tr><td>Choose</td><td>Press 6 at your base. Click a floating model or use Left and Right.</td></tr>"
+        "<tr><td>Switch</td><td>Choose another model during the pass.</td></tr>"
+        "<tr><td>Repeat or return</td><td>F starts the pass at the counter and ends it early outside.</td></tr>"
+        "<tr><td>Change speed</td><td>Press F10. In Travel, set Ship flyby to 5–15 seconds. Reduced motion holds a still view.</td></tr>"
+        "<tr><td>Buy</td><td>Press H for a quote at Pax’s counter. Enter pays. Press Enter again when ready to collect.</td></tr>"
+        "</tbody></table>"
+        "<h3>Fresh expedition</h3>")
+    body += show("trip", 2, "Combat, all five views, orders and treasure")
+    body += (
+        "<p>Both orders delivered. Fourteen supplies left and eight crates still sealed at pickup. "
+        "Shorter waits. I fixed a dark crescent on the planet and moved the service ships clear of the harvester specs. "
+        "One recording reached its 19-minute limit after delivery. I extended the full trip recording limit and started again. "
+        "Both journals and original wins stayed intact. No separate test run. "
+        "Manual controls, camera comfort, speakers, long sessions and Android remain unchecked.</p>"
+        "<p>Hypercho’s <a href='https://hypercho.com/dictionary/games/scale-reference'>scale reference</a> informed the paired service ships. "
+        "<a href='https://hypercho.com/dictionary/games/cinematic-camera'>Cinematic camera</a> informed the arc. "
+        "<a href='https://hypercho.com/dictionary/games/composition'>Composition</a> informed the floating specs.</p>")
+    result += decide.info_thread(
+        "aquila-unreal-r147-yard", "Each floating model opens its own moving view above the planet.",
+        body_html=body, short="Five automatic orbits")
+    result += decide.whats_next(
+        "aquila-unreal-r147-next", "Hands-on camera comfort remains open. Further test scripts stay paused.",
+        short="Camera comfort")
+    return page.entry(147, "Floating models and automatic orbits", result, when="2026-12-23 UTC")
+
+
+def ship_size_comparison(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-shipyard-scale.json").read_bytes())
+    _, player = gallery_players(out, 146)
+
+    def show(key, number, title):
+        film = run["films"][key]
+        stops = film["stream"]["stops"]
+        duration = round(float(film["stream"]["duration"]))
+        marks = [(round(stops[k] / 30, 3), name) for k, name in film["marks"]]
+        return player(key, film, number, f"{title} · {duration // 60}:{duration % 60:02d} · Silent", marks)
+
+    result = decide.recap(
+        "I cut the extra yard preview from routine checks. The full trip already shows all six views. "
+        "The first ten seconds below compare four ships at one berth.",
+        [("Scope", "Aquila has 96 Unreal test groups."),
+         ("This pass", "Only the preview ran before the pause."),
+         ("Time", "Script time crossed 5% during the yard preview."),
+         ("Cut", "Use the full trip for ship sizes. Save the broad suite for wider changes."),
+         ("Keep", "Every launch still protects both journals and both original wins.")],
+        dict(did="Audited the tests and put all four ships at the same distance from Pax.",
+             why="An extra launch repeated six views already in the trip.",
+             working="The fresh trip showed the size changes, flyby and delivery of both orders.",
+             not_working="The separate preview timed out before the yard. Further test scripts remain paused.",
+             next="Use the trip for visual checks. Group related checks when the rules change."))
+    body = (
+        "<h3>Where the time went</h3>"
+        "<p>Unreal listed 2,014 available tests, including engine tests. The preview selected one. "
+        "It timed out before the yard. I closed its isolated process after shutdown stalled.</p>"
+        "<table><thead><tr><th>Earlier run</th><th>Tests in one launch</th><th>Time in engine log</th></tr></thead><tbody>"
+        "<tr><td>Round 144 preview</td><td>1</td><td>30.442 s</td></tr>"
+        "<tr><td>Round 144 gameplay</td><td>15</td><td>22.674 s</td></tr>"
+        "<tr><td>Round 145 preview</td><td>1</td><td>24.431 s</td></tr></tbody></table>"
+        "<p>The alert came at 48.8 seconds of 887.5 seconds, or 5.50%. "
+        "Including shutdown, I counted 179 seconds of 1,018 seconds at that point. "
+        "No retry or further test scripts. The requested recording runs separately.</p>"
+        "<h3>What runs when</h3>"
+        "<table><thead><tr><th>Area</th><th>Count</th><th>Use</th></tr></thead><tbody>"
+        "<tr><td>Unreal</td><td>96 groups</td><td>Only the affected systems.</td></tr>"
+        "<tr><td>Tool tests</td><td>16 files</td><td>Only when that tool changes.</td></tr>"
+        "<tr><td>Browser models, interface and browser checks</td><td>32 files</td><td>Separate web work.</td></tr>"
+        "<tr><td>Report prototypes</td><td>4 files</td><td>Only when those prototypes change.</td></tr></tbody></table>"
+        "<p>Keep payment, reload and duplicate delivery checks for order changes. Group compatible checks in one launch. "
+        "I found three matching web test files in the templates. They add no Unreal runtime. No tests deleted.</p>"
+        "<h3>Ship sizes at the counter</h3>")
+    body += show("yard", 1, "Ship sizes at the counter · Cutter through battleship")
+    body += (
+        "<p>Press <b>6</b> at your base. Use <b>Left</b> and <b>Right</b> to switch ships. "
+        "The cutter spans 226 metres. The battleship spans 1,280.</p>"
+        "<p>Choose <b>5.5 m harvester</b> below the player to see it beside Pax. "
+        "The cutter stays in sight. The order card lists cargo and crew separately.</p>"
+        "<p>The yellow tender above Pax sits much closer and looks larger than the cutter. "
+        "The battleship mast touches the top edge.</p>"
+        "<h3>Full expedition</h3>")
+    body += show("trip", 2, "Fresh trip · Combat, orders and treasure")
+    body += (
+        "<p>The harvester and corvette arrived with 14 supplies left and eight crates still sealed. "
+        "Shorter waits. Both journals and original wins stayed intact. No manual play, speaker, endurance or Android check.</p>"
+        "<p>Hypercho’s <a href='https://hypercho.com/dictionary/games/scale-reference'>scale reference</a> informed the shared deck. "
+        "<a href='https://hypercho.com/dictionary/games/leading-lines'>Leading lines</a> informed the row of lights toward the berth. "
+        "Aquila supplied the measurements.</p>")
+    result += decide.info_thread(
+        "aquila-unreal-r146-yard", "I dropped the extra shipyard launch from routine checks. The full trip covers those views.",
+        body_html=body, short="Test audit and ship sizes")
+    result += decide.whats_next(
+        "aquila-unreal-r146-next", "Further automated checks stay paused. The next visual pass can use its required playthrough.",
+        short="Test scripts paused")
+    return page.entry(146, "Test audit and ship sizes", result, when="2026-12-23 UTC")
+
+
+def open_space_yard(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-open-shipyard.json").read_bytes())
+    _, player = gallery_players(out, 145)
+
+    def show(key, number, title):
+        film = run["films"][key]
+        stops = film["stream"]["stops"]
+        duration = round(float(film["stream"]["duration"]))
+        marks = [(round(stops[k] / 30, 3), name) for k, name in film["marks"]]
+        return player(key, film, number, f"{title} · {duration // 60}:{duration % 60:02d} · Silent", marks)
+
+    result = decide.recap(
+        "Pax shows each ship at full size in orbit behind him. "
+        "Watch the little service craft beside the cutter, then beside the battleship. "
+        "Press F to fly along the hull.",
+        [("Size", "The cutter spans 226 metres. The battleship spans 1,280."),
+         ("Distance", "The larger ships sit farther out in space."),
+         ("Scale", "Each yellow service craft stays 20 metres long."),
+         ("Inspection", "The camera travels from stern to bow and returns to Pax."),
+         ("Construction", "The service craft weld the hull in orbit. The harvester keeps its smaller bay.")],
+        dict(did="Moved the ships into open space behind Pax.",
+             why="You wanted to see the real size of the ship you’re buying.",
+             working="All four ships appeared. The battleship flyby returned to the counter. Both orders survived a reload.",
+             not_working="Manual controls and camera comfort still need a hands-on check.",
+             next="Compare the ships from the counter or take a closer look."))
+    body = show("yard", 1, "Ships in open space · Four hulls and a battleship flyby")
+    body += (
+        "<p>The battleship pass starts ten seconds in. Choose <b>Assemble in orbit</b> to watch the corvette come together.</p>"
+        "<h3>Try it in Extraction</h3>"
+        "<table><thead><tr><th>Action</th><th>Control</th></tr></thead><tbody>"
+        "<tr><td>Visit Pax</td><td>Press <b>6</b> at your base.</td></tr>"
+        "<tr><td>Compare ships</td><td>Click a name or use Left and Right. Locked ships appear too.</td></tr>"
+        "<tr><td>Inspect</td><td>Press <b>F</b>. Press it again or Esc to return early.</td></tr>"
+        "<tr><td>Set the pace</td><td>Press F10 and choose Travel. Ship flyby takes 5–15 seconds. Default 8. Reduced motion holds a still view.</td></tr>"
+        "<tr><td>Order</td><td>Press H for a quote. Enter confirms. Press Enter again when the order is ready.</td></tr>"
+        "</tbody></table>"
+        "<h3>Full expedition</h3>")
+    body += show("trip", 2, "Fresh trip · Combat, shipyard and treasure")
+    body += (
+        "<p>The cutter returned with eight sealed crates. The harvester and corvette cost twelve supplies together. "
+        "After pickup, 14 supplies remained. The first crate opened in the Treasure Room.</p>"
+        "<p>Shorter expedition waits. Construction follows playback time. Checks accepted both older dial formats. "
+        "Both journals and original wins stayed intact. No manual play, speaker, endurance or Android check.</p>"
+        "<p>Hypercho’s <a href='https://hypercho.com/dictionary/games/scale-reference'>scale reference</a> informed the service craft. "
+        "<a href='https://hypercho.com/dictionary/games/composition'>Composition</a> informed the low counter. "
+        "<a href='https://hypercho.com/dictionary/games/cinematic-camera'>Cinematic camera</a> informed the inspection path. Aquila supplied the hull lengths.</p>")
+    result += decide.info_thread(
+        "aquila-unreal-r145-yard", "The ships float at their original size behind Pax.", body_html=body, short="Ships in open space")
+    result += decide.whats_next(
+        "aquila-unreal-r145-next", "Next, I’d compare how quickly one harvester and two bring home four logs. Waiting for your choice.",
+        short="Next comparison")
+    return page.entry(145, "Ships in open space", result, when="2026-12-23 UTC")
+
+
+def meet_the_builder(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-shipbuilder.json").read_bytes())
+    _, player = gallery_players(out, 144)
+
+    def show(key, number, title):
+        film = run["films"][key]
+        stops = film["stream"]["stops"]
+        duration = round(float(film["stream"]["duration"]))
+        marks = [(round(stops[k] / 30, 3), name) for k, name in film["marks"]]
+        return player(key, film, number, f"{title} · {duration // 60}:{duration % 60:02d} · Silent", marks)
+
+    result = decide.recap(
+        "Meet Pax in the shipyard. Pick a model, get a price and watch the welding arms work. "
+        "You can leave and come back for pickup.",
+        [("Visit", "Press 6 at a base in Extraction."),
+         ("Browse", "Compare all four ships and the logging machine, including locked models."),
+         ("Quote", "Pax shows the cost, build time and what you’ll have left."),
+         ("Order", "Each galaxy can build one order at a time, even while you’re away."),
+         ("Collect", "Take delivery to fly the ship or send a larger crew.")],
+        dict(did="Added a working shipyard with a robot builder.",
+             why="A good haul can pay for a stronger fleet in that galaxy.",
+             working="Both purchases stayed with your fleet after reloading. All eight crates stayed sealed.",
+             not_working="Pax gestures and gives written quotes. No voice yet.",
+             next="Compare one machine and two at the same forest."))
+    body = show("yard", 1, "Meet Pax · Harvester and corvette")
+    body += (
+        "<p>Started with 26 supplies. Paid four for the extra machine and eight for the corvette. "
+        "After pickup, 14 remained. The new ship took the active berth.</p>"
+        "<h3>Try it at your base</h3>"
+        "<p>Open <b>Aquila – Extraction</b> from Windows Start. Found a base or return to one. Press <b>6</b>.</p>"
+        "<table><thead><tr><th>Action</th><th>Control</th></tr></thead><tbody>"
+        "<tr><td>Compare</td><td>Click a model or press Left or Right. Select a locked ship to see its requirements.</td></tr>"
+        "<tr><td>Get a quote</td><td>Click Pax or press H. Change models to cancel the quote.</td></tr>"
+        "<tr><td>Confirm</td><td>Choose Build or press Enter. The yard charges once.</td></tr>"
+        "<tr><td>Pick up</td><td>Return to the same base. Choose Take delivery or press Enter.</td></tr>"
+        "<tr><td>Adjust sparks</td><td>F10 opens the dials. Choose Stations, then Welding sparks. Reduced motion keeps them off.</td></tr>"
+        "</tbody></table>"
+        "<h3>First build times</h3>"
+        "<table><thead><tr><th>Model</th><th>Local supplies</th><th>Seconds</th><th>What you get</th></tr></thead><tbody>"
+        "<tr><td>Harvester</td><td>4</td><td>5</td><td>One extra machine for this galaxy, up to three per ship.</td></tr>"
+        "<tr><td>Cutter</td><td>4</td><td>6</td><td>Six cargo spaces before pods.</td></tr>"
+        "<tr><td>Corvette</td><td>8</td><td>8</td><td>Eleven cargo spaces before pods.</td></tr>"
+        "<tr><td>Frigate</td><td>16</td><td>10</td><td>Sixteen cargo spaces before pods.</td></tr>"
+        "<tr><td>Research battleship</td><td>30</td><td>12</td><td>Twenty-one cargo spaces and the two-ship landing.</td></tr>"
+        "</tbody></table>"
+        "<p>Ship prices and unlocks stay the same. Harvester price and build times are provisional. "
+        "Use this build for saves with an open order or purchased harvester. Earlier builds cannot read them.</p>"
+        "<p>Press <b>G</b> at a contested forest. Within ten seconds, <b>J</b> sends two machines with an upgraded cutter. "
+        "A corvette or frigate now sends three. <b>L</b> still sends one. <b>U</b> still sends two pairs from a research battleship.</p>"
+        "<h3>Full trip</h3>")
+    body += show("trip", 2, "Fresh start · Combat, port, shipyard and treasure")
+    body += (
+        "<p>Shorter waits on the expedition. The assembly clock follows playback time. "
+        "The trip ends at the Treasure Room. The upgraded logging crew had a separate game check.</p>"
+        "<p>Fifteen groups passed. Both journals and original victories stayed unchanged. "
+        "Manual controls, speakers, long sessions and Android remain untested.</p>"
+        "<p>Hypercho’s <a href='https://hypercho.com/dictionary/games/diegetic-ui'>physical controls</a> informed the model rail. "
+        "Its <a href='https://hypercho.com/dictionary/games/core-loop'>core loop</a> informed reinvesting a haul. "
+        "The <a href='https://hypercho.com/dictionary/games/risk-reward'>risk and reward</a> check shaped the remaining budget in each quote.</p>")
+    result += decide.info_thread(
+        "aquila-unreal-r144-yard", "Watch Pax build a harvester and a corvette at your base.",
+        body_html=body, short="Meet Pax")
+    result += decide.whats_next(
+        "aquila-unreal-r144-next", "I’d compare one harvester with two. Same cutter, forest and guards. Measure time and damage to bring home four logs.",
+        short="One saw or two")
+    return page.entry(144, "Meet Pax at the shipyard", result, when="2026-12-23 UTC")
+
+
+def next_expedition():
+    qid = "aquila-unreal-r143-expedition"
+    choices = [
+        ("yard", "Buy another harvester",
+         "Spend supplies at the local shipyard. Watch the extra machine roll down the ramp and cut its own tree."),
+        ("guards", "Test guard tactics",
+         "Repeat the same landing in Forest Practice. Compare defending the ramp with intercepting attackers near the road."),
+        ("ore", "Mine copper and silica",
+         "Choose the deposit that supplies the missing parts for a hauler or scout. Protect the drill until pickup."),
+    ]
+    result = decide.recap(
+        "I’d start with one upgrade you can see. Bring a haul home, buy another harvester, then watch both machines work together.",
+        [("Today", "Your ship determines how many harvesters you can send."),
+         ("Shipyard", "A purchase would stay with the fleet in that galaxy."),
+         ("Landing", "Each machine would work a different tree and return to the same dropship."),
+         ("Risk", "You could lift earlier with enough timber or stay for more under fire."),
+         ("Comparison", "Try the same forest with one machine and two. Compare cargo and damage at pickup.")],
+        dict(did="Checked where fleet growth could change the next expedition.",
+             why="A successful trip should help you take on a harder one.",
+             working="Two crews can harvest together and leave at different times.",
+             not_working="You cannot buy a harvester separately yet.",
+             next="Choose the next feature or practice comparison."))
+    rows = "".join(
+        f'<tr><td>{decide.pick(qid, key, label, mode="single", text=label, mine=key == "yard")}</td>'
+        f'<td>{detail}</td></tr>' for key, label, detail in choices)
+    result += decide.question(
+        qid, "What should we work on next?", options=[], short="Next expedition",
+        why="I’d pick the harvester. You could grow a crew between trips while keeping the same ship.",
+        anchors_html=(
+            "<table><thead><tr><th>Choice</th><th>What would change</th></tr></thead>"
+            f"<tbody>{rows}</tbody></table>"))
+    result += decide.info_thread(
+        "aquila-unreal-r143-ground", "Last time, both dropships got away with twelve logs between them. All six guards fell.",
+        body_html=(
+            "<p>For the upgrade, I’d measure when the crew reaches the same timber target with one machine and two. "
+            "Keep the same wave schedule and guard orders. Check whether leaving sooner saves guards or hull.</p>"
+            "<p>Hypercho’s <a href='https://hypercho.com/dictionary/games/core-loop'>core loop</a> and "
+            "<a href='https://hypercho.com/dictionary/games/risk-reward'>risk and reward</a> informed this proposal. "
+            "The purchase and comparison are Aquila ideas. No price set.</p>"),
+        short="What to compare")
+    result += decide.whats_next(
+        "aquila-unreal-r143-next", "Waiting for your choice. The Windows game still runs round 141.", short="Your call")
+    return page.entry(143, "Growing the ground crew", result, when="2026-12-23 UTC")
+
+
+def cleanup_walkthroughs():
+    record = json.loads((HERE.parents[1] / "Docs/Testing/native-review-cleanup.json").read_bytes())
+    total = record["totalBytes"] / 1e9
+    removed = record["inventories"]
+    d = (removed["d"]["removed"]["bytes"] + record["compilation"]["bytes"]) / 1e9
+    c = total - d
+    frames = sum(area["types"]["frame"]["count"] for area in removed.values())
+    body = decide.recap(
+        f"Cleared {total:.1f} GB from Aquila. Kept playable builds, saves, artwork and review notes.",
+        [("Drive D", f"Removed {d:.1f} GB including three compiler files."),
+         ("Drive C", f"Removed {c:.1f} GB of finished review footage and unused frames."),
+         ("History", "Earlier rounds keep their stills and results."),
+         ("Game", "Both Start shortcuts keep the round 141 build."),
+         ("Check", "Every remaining recording matched its label.")],
+        dict(did="Cleared watched walkthroughs through round 141 and leftover compiler files.",
+             why="You finished reviewing everything.",
+             working="Earlier reports keep their notes and results.",
+             not_working="Old playback links no longer play.",
+             next="Keep future walkthroughs until you finish watching them."))
+    body += decide.info_thread(
+        "aquila-unreal-r142-clean", f"Removed {total:.1f} GB of temporary files.",
+        body_html=(
+            f"<p>Removed 68 watched walkthroughs, their 68 playback copies, 14 intermediate exports and {frames:,} unused frames. "
+            "Kept 297 frames used by reports or test records. No unexpected recording losses.</p>"
+            "<p>Also cleared three compiler files. The next source build can recreate them.</p>"),
+        short="Cleanup")
+    body += decide.whats_next(
+        "aquila-unreal-r142-next", "Future walkthroughs stay until you finish watching them.", short="Retention")
+    return page.entry(142, "Watched walkthroughs cleared", body, when="2026-12-23 UTC")
+
+
+def live_dials(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-live-dials.json").read_bytes())
+    _, player = gallery_players(out, 141)
+
+    def show(key, number, title):
+        film = run["films"][key]
+        stops = film["stream"]["stops"]
+        duration = round(float(film["stream"]["duration"]))
+        marks = [(round(stops[k] / 30, 3), name) for k, name in film["marks"]]
+        return player(key, film, number, f"{title} · {duration // 60}:{duration % 60:02d} · Silent", marks)
+
+    result = decide.recap(
+        "Press F10 to tune 50 settings while you play. Watch the gate warning jump from three seconds to twelve. "
+        "Compare with the original timing without losing your changes. Save three setups.",
+        [("Open", "Press F10 or Insert in Extraction or Forest Practice. Waves keep coming."),
+         ("Tune", "Choose a group and drag a bar. The amber tick marks the original value."),
+         ("Compare", "Q switches one setting. End switches all 50. Press again to return."),
+         ("Save", "Hold Shift and press 1, 2 or 3. The number alone restores that setup."),
+         ("Close", "Hide the panel to give those keys back to your crew. Your settings stay active.")],
+        dict(did="Added nine groups of dials to the Windows game.",
+             why="You can try a different warning, camera or sound while the same action continues.",
+             working="The saved warning returned during the landing. Both ships escaped. A fresh trip reached the Treasure Room.",
+             not_working="Hands-on controls, camera comfort and sound still need checking.",
+             next="Try a single change during play and switch back to judge it."))
+    body = show("fleet", 1, "Live dials · Two dropships at Salt Reach")
+    body += (
+        "<p>Choose <b>Load setup 1</b>. The warning appears above the harvesters with more than nine seconds left. "
+        "<b>Compare all</b> hides it because the original warning starts at three seconds. "
+        "<b>Resume live</b> brings it back. The same wave is still coming.</p>"
+        "<p>Blue escaped with four logs and Gold with eight. Both hulls matched the previous run. All six guards fell. The sealed haul revealed twelve cedar logs at home.</p>"
+        "<h3>Try it in Windows</h3>"
+        "<p>Start <b>Aquila – Extraction</b> or <b>Aquila – Forest Practice</b>. Set dials in the menu or during play. "
+        "Choose gestures and voices before a call. The panel closes during voiced meetings.</p>"
+        "<table><thead><tr><th>Action</th><th>Control</th></tr></thead><tbody>"
+        "<tr><td>Open or hide</td><td>F10 or Insert. Escape closes the panel first.</td></tr>"
+        "<tr><td>Choose</td><td>Click a tab or use Page Up and Page Down. Up and Down select a row.</td></tr>"
+        "<tr><td>Adjust</td><td>Drag, scroll or press Left and Right. Shift plus Left or Right moves five steps.</td></tr>"
+        "<tr><td>Compare</td><td>Q for one dial. End for the whole panel. Press again to return.</td></tr>"
+        "<tr><td>Reset</td><td>Right-click or Backspace resets one dial. Shift and Backspace reset that group.</td></tr>"
+        "<tr><td>Store and recall</td><td>Shift and a number from 1 to 3 saves a setup. The number alone loads it.</td></tr>"
+        "</tbody></table>"
+        "<p>Current values save locally, separate from your campaign. A <b>Session only</b> notice means changes may last only until exit. "
+        "The ten Forest Practice dials still handle experimental combat rules. "
+        "In practice, use those for ground warnings, early orders and hit detail. Hide the main panel first.</p>"
+        "<h3>All 50 settings</h3>"
+        "<p>Hypercho supplied ideas including <a href='https://hypercho.com/dictionary/games/telegraphing'>early warnings</a>, "
+        "<a href='https://hypercho.com/dictionary/games/input-buffering'>early presses</a>, "
+        "<a href='https://hypercho.com/dictionary/games/camera-smoothing'>camera smoothing</a> and "
+        "<a href='https://hypercho.com/dictionary/games/spatial-audio'>directional sound</a>. "
+        "Combat Duel Lab inspired the comparison and preset controls. I chose the settings and ranges for Aquila.</p>")
+    for group in dict.fromkeys(d["group"] for d in run["dials"]):
+        rows = [d for d in run["dials"] if d["group"] == group]
+        body += (
+            f'<details><summary><b>{html.escape(group)} · {len(rows)}</b></summary>'
+            "<table><thead><tr><th>Dial</th><th>Effect</th><th>Default</th><th>Range</th><th>Step</th></tr></thead><tbody>")
+        for d in rows:
+            unit = html.escape(d["unit"])
+            body += (
+                f'<tr><td>{html.escape(d["label"])}</td><td>{html.escape(d["hint"])}</td>'
+                f'<td>{d["default"]:g} {unit}</td><td>{d["minimum"]:g} to {d["maximum"]:g} {unit}</td>'
+                f'<td>{d["step"]:g} {unit}</td></tr>')
+        body += "</tbody></table></details>"
+    body += "<h3>Fresh trip with original settings</h3>"
+    body += show("trip", 2, "Fight, repair, build and open a crate")
+    body += (
+        "<p>Shorter waits. First fight took 443 frames again. The crew collected one supply, then built a corvette with eighteen supplies left.</p>"
+        "<p>Fifteen groups of checks passed, including limits, comparisons, presets and protection against conflicting saves. "
+        "Both journals and both original wins stayed intact.</p>"
+        "<p>The tour changed settings directly in the running game. It shows every group and demonstrates the gate warning. "
+        "Other effects still need hands-on review. No keyboard or mouse input was sent. Long sessions and Android remain untested.</p>")
+    result += decide.info_thread(
+        "aquila-unreal-r141-dials", "F10 opens 50 live dials across the Windows game.",
+        body_html=body, short="Game dials")
+    result += decide.whats_next(
+        "aquila-unreal-r141-next", "Hands-on checks remain for controls, camera comfort and speakers. No decision needed now.",
+        short="Remaining checks")
+    return page.entry(141, "Game-wide dials", result, when="2026-12-22 UTC")
+
+
+def systems_pass(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-systems.json").read_bytes())
+    media, player = gallery_players(out, 140)
+
+    def forecast_panels():
+        views = []
+        for number, shot in enumerate(run["forecasts"], 1):
+            source = media(shot["file"], f"r140-wave-{number}.png")
+            if not source:
+                return "<p>Return forecasts unavailable here.</p>"
+            figure = page.figure(source, f"140.1{chr(64+number)}", shot["caption"])
+            # Show the live forecast at reading size. The viewer still opens the complete frame.
+            frame = '<div style="position:relative;overflow:hidden;aspect-ratio:2.6;border-radius:8px">'
+            zoom = 'position:absolute;width:350%;max-width:none;left:50%;top:50%;transform:translate(-50%,-88.4%)'
+            views.append(figure.replace("<img ", frame + f'<img style="{zoom}" ').replace("<figcaption>", "</div><figcaption>"))
+        return '<div class="grid thumbs">' + "".join(views) + "</div>"
+
+    def show(key, number, title):
+        film = run["films"][key]
+        stops = film["stream"]["stops"]
+        duration = round(float(film["stream"]["duration"]))
+        marks = [(round(stops[k] / 30, 3), name) for k, name in film["marks"]]
+        return player(key, film, number, f"{title} · {duration // 60}:{duration % 60:02d} · Silent", marks)
+
+    result = decide.recap(
+        "The first pass covered selected parts of the game. This time I followed 18 actions through Aquila. "
+        "When you’re deciding whether to stay for more wood, both crews can compare their return against the next attack.",
+        [("Landing", "See whether a ship could beat the next wave before you call it back."),
+         ("Combat", "Check how much time a repair would leave before the next attack."),
+         ("Stations", "Check what the next ship needs and how much stock a purchase would leave."),
+         ("Workshop", "See what you can rebuild with the parts on hand."),
+         ("Travel", "Boarding can remember a slightly early press while you approach the same entrance.")],
+        dict(did="Applied useful Hypercho ideas wherever I found the same problem in current Windows play.",
+             why="The same decision should have the same clues whichever ship or crew you follow.",
+             working="The crew brought home twelve logs. The workshop replaced both robots. Two fresh trips reached the Treasure Room.",
+             not_working="Several changes still need hands-on checks, especially camera movement, boarding and sound.",
+             next="Check the last step into a lift, a turn near a wall and the direction of a distress call."))
+    body = show("fleet", 1, "Two ships · Gold’s last pickup")
+    body += forecast_panels()
+    body += (
+        "<p>Choose <b>Eight logs on Gold</b>. Between 1:02.8 and 1:03.8, watch Gold lose its lead over wave four. "
+        "Blue already has four logs in orbit. Gold escaped with eight. All six guards fell. "
+        "A lead measures time. Enemies already on the ground can still hit the ship. The old guard counter still uses the plural at one.</p>"
+        "<h3>Repairs, stock and treasure</h3>")
+    body += show("trip", 2, "Final trip · Fight, repair, build and open a crate")
+    body += (
+        "<p>Choose <b>Service the ship</b>. At 0:52.3 one pack buys a repair, leaving 92.9 seconds before wave two. "
+        "At 1:28.4 the recycler offers one supply. The new total of 26 survived a reload. "
+        "At 1:37 the corvette costs eight and leaves eighteen.</p>"
+        "<h3>Replacing a lost crew</h3>")
+    body += show("shop", 3, "Workshop · Magazine, fighter loss and replacement")
+    body += (
+        "<p><b>Scout recipe</b> shows four iron left after the rebuild. <b>Hauler recipe</b> uses those four and two copper. Watch the press lights as each job advances. "
+        "The workshop run preceded the final wording fixes.</p>"
+        "<h3>How far this went</h3>"
+        "<p>Hypercho describes the techniques. I chose the timings, colors and rules for Aquila. "
+        "The ten practice dials stay separate from campaign saves. No new dials this round.</p>"
+        "<table><thead><tr><th>Dictionary idea</th><th>Where it applies</th><th>Evidence this round</th></tr></thead><tbody>"
+        "<tr><td><a href='https://hypercho.com/dictionary/games/telegraphing'>Telegraphing</a></td>"
+        "<td>Recall forecasts cover logging, mining, practice and the orbital view. Jump warnings name outstanding ships.</td>"
+        "<td>Two crews filmed. Timing checked on both sides of wave four.</td></tr>"
+        "<tr><td><a href='https://hypercho.com/dictionary/games/cooldown'>Cooldown</a></td>"
+        "<td>The repair lamp and order check the same deadline, spare parts and damage.</td>"
+        "<td>One tick left works. Zero ticks left blocks the job.</td></tr>"
+        "<tr><td><a href='https://hypercho.com/dictionary/games/risk-reward'>Risk and reward</a></td>"
+        "<td>Fittings, freight, new hulls, rescue and workshop orders show costs or risks before commitment.</td>"
+        "<td>Station and workshop filmed. Rescue and freight previews still need a look.</td></tr>"
+        "<tr><td><a href='https://hypercho.com/dictionary/games/value-hierarchy'>Visual priority</a> and "
+        "<a href='https://hypercho.com/dictionary/games/impact-effects'>impacts</a></td>"
+        "<td>Bridge damage shows the struck side. Fighter weapons distinguish a shared delay from an empty magazine. "
+        "Replay shots follow the incoming hit.</td><td>Combat checks passed. These views still need visual review.</td></tr>"
+        "<tr><td><a href='https://hypercho.com/dictionary/games/input-buffering'>Input buffering</a> and "
+        "<a href='https://hypercho.com/dictionary/games/camera-look-ahead'>camera lead</a></td>"
+        "<td>A lift or shuttle remembers a press for up to 0.15 seconds. Walking cameras pull in near walls. "
+        "Ferry and taxi views look ahead during travel.</td><td>Built. No manual control or comfort check.</td></tr>"
+        "<tr><td><a href='https://hypercho.com/dictionary/games/spatial-audio'>Spatial audio</a> and "
+        "<a href='https://hypercho.com/dictionary/games/anticipation'>anticipation</a></td>"
+        "<td>A distress call signals direction. The speaking hologram prepares each gesture and settles afterward.</td>"
+        "<td>Built. No speaker check or new conversation recording.</td></tr></tbody></table>"
+        "<h3>First trip for comparison</h3>")
+    body += show("first", 4, "Earlier trip · Before the count and timing fixes")
+    body += (
+        "<p>At 0:52.3 the first repair card used a plural for one pack. "
+        "The final build also shows a margin under a tenth of a second when only one tick remains. "
+        "Both trips used shorter waits. The first fight took 443 frames each time.</p>"
+        "<h3>Where to play</h3>"
+        "<p>Windows Start has <b>Aquila – Extraction</b> and <b>Aquila – Forest Practice</b>. "
+        "Both open the latest local build. Earlier standalone shortcuts keep their original versions.</p>"
+        "<p>Fourteen groups of combat and economy checks passed. Both journals and both original wins stayed intact. "
+        "Long sessions and Android remain untested.</p>")
+    result += decide.info_thread(
+        "aquila-unreal-r140-actions", "The first pass was selective. This pass followed 18 actions across the Windows game.",
+        body_html=body, short="How far it went")
+    result += decide.whats_next(
+        "aquila-unreal-r140-next", "Hands-on checks remain for boarding, camera comfort and sound. Future features will include older modes with the same problem.",
+        short="Remaining checks")
+    return page.entry(140, "Following 18 player actions", result, when="2026-12-22 UTC")
+
+
+def game_wide(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-techniques.json").read_bytes())
+    _, player = gallery_players(out, 139)
+
+    def show(key, number, title):
+        film = run["films"][key]
+        stops = film["stream"]["stops"]
+        duration = round(float(film["stream"]["duration"]))
+        marks = [(round(stops[k] / 30, 3), name) for k, name in film["marks"]]
+        return player(key, film, number, f"{title} · {duration // 60}:{duration % 60:02d} · Silent", marks)
+
+    result = decide.recap(
+        "I started with forest practice. I’ve now applied useful techniques to regular missions, battles, construction and deliveries. "
+        "Aquila’s shared instructions now cover future features and older parts of the game that face the same problem.",
+        [("Ground", "Gate lights warn both mining and logging crews three seconds ahead."),
+         ("Recall", "An order sent up to a fifth of a second early waits for pickup."),
+         ("Combat", "Ships, fighters and turrets give clues about when they can fire again."),
+         ("Station", "Shipbuilding shows what you’ll have left or how much more you need."),
+         ("Future work", "Each feature review now looks for other places the same technique could help.")],
+        dict(did="Applied techniques from Hypercho beyond the forest practice window.",
+             why="You should get the same warning wherever the same danger appears.",
+             working="Both dropships made it back with twelve logs between them. The next trip reached the Treasure Room.",
+             not_working="Manual early recalls still need a hands-on check. The guard targeting experiment stays in practice.",
+             next="Compare guard choices while keeping firing speed, recall timing and enemy waves steady."))
+    body = show("trip", 1, "Full trip · Orbit, salvage, construction and treasure")
+    body += (
+        "<p>Choose <b>Wave one</b>. At 0:34, watch the small diamonds beside the health bars on both sides. "
+        "A closed diamond means the gun can fire. Pause at <b>1:37</b>, before the purchase. The corvette costs eight supplies and leaves eighteen.</p>"
+        "<h3>Two ships at Salt Reach</h3>")
+    body += show("fleet", 2, "Forest defense · Blue and Gold")
+    body += (
+        "<p>Jump to <b>Stow the logs</b>. The wave countdown stays visible inside the loading bay. "
+        "Choose <b>Call Gold back</b> to follow the second ship into its climb.</p>"
+        "<h3>Where the techniques went</h3>"
+        "<p>Each link opens the Hypercho entry. The times, colors and controls are choices for Aquila.</p>"
+        "<table><thead><tr><th>Technique</th><th>In play</th></tr></thead><tbody>"
+        "<tr><td><a href='https://hypercho.com/dictionary/games/telegraphing'>Telegraphing</a></td><td>Forest and mine gates signal three seconds before an attack. "
+        "The <a href='https://hypercho.com/dictionary/games/diegetic-ui'>orbital clock</a> marks the last five seconds in amber.</td></tr>"
+        "<tr><td><a href='https://hypercho.com/dictionary/games/utility-ai'>Threat scoring</a> and <a href='https://hypercho.com/dictionary/games/off-screen-indicators'>off-screen indicators</a></td><td>An arrow points to the most urgent threatened ship outside your view. "
+        "A hit takes priority over a nearby attacker. I haven’t seen that arrow trigger in this run.</td></tr>"
+        "<tr><td><a href='https://hypercho.com/dictionary/games/input-buffering'>Input buffering</a></td><td>Call a dropship from the ground or orbit up to 0.2 seconds before pickup. "
+        "The ship still has to survive until loading finishes.</td></tr>"
+        "<tr><td><a href='https://hypercho.com/dictionary/games/camera-look-ahead'>Camera look-ahead</a></td><td>The crew camera follows a climb. The wide view stays with the pads.</td></tr>"
+        "<tr><td><a href='https://hypercho.com/dictionary/games/impact-effects'>Impact effects</a></td><td>Timber sheds chips. Armor scatters sparks along the plate. Shields ripple.</td></tr>"
+        "<tr><td><a href='https://hypercho.com/dictionary/games/cooldown'>Cooldown</a> and <a href='https://hypercho.com/dictionary/games/anticipation'>anticipation</a></td><td>A diamond closes when an orbital gun finishes reloading. Fighters light the next firing port. "
+        "Arena turrets show reload progress.</td></tr>"
+        "<tr><td><a href='https://hypercho.com/dictionary/games/risk-reward'>Risk and reward</a> and <a href='https://hypercho.com/dictionary/games/easing-curves'>easing</a></td><td>Construction previews remaining stock. Workshop orders show time to handoff. "
+        "The Treasure Room shuttle slows into stops and shows time left in each stage.</td></tr></tbody></table>"
+        "<h3>Where to play</h3>"
+        "<p>Use <b>Aquila – Extraction</b> in Windows Start for the current game. "
+        "<b>Aquila – Forest Practice</b> keeps ten adjustable dials. "
+        "Changing guard priorities could alter previously saved fights. That experiment stays separate.</p>"
+        "<h3>What I checked</h3>"
+        "<p>The full trip uses shorter waits. Both recordings match the earlier chapter times. "
+        "The first battle still ended after 443 frames with full hull and 89.3 shield. "
+        "Eight groups of combat and economy checks passed. Both journals and original wins stayed intact.</p>"
+        "<p>No manual input, speaker, long-session or Android checks. "
+        "I haven’t seen the mine, workshop, shuttle, patrol, arena or fighter changes in play yet.</p>"
+        "<h3>Other areas reviewed</h3>"
+        "<p>I kept the scouting preview, the warning before an ambush and the robot press moving with construction. "
+        "The walking camera already checks walls. Replay cameras already aim ahead of a crossing. "
+        "These are existing Aquila features. I found them in the code.</p>"
+        "<h3>Future features</h3>"
+        "<p>Look up each new problem in the live dictionary. Check older modes that share it. "
+        "For future stations, I’d preview how buying a ship affects the next upgrade. "
+        "Record what changed, what a dial could adjust and how to compare it.</p>")
+    result += decide.info_thread(
+        "aquila-unreal-r139-techniques", "Hypercho techniques now reach regular missions, combat and the shipyard.",
+        body_html=body, short="Across Aquila")
+    result += decide.whats_next(
+        "aquila-unreal-r139-next", "I’d compare guard targeting alone before changing campaign combat. Waiting for your call.",
+        short="Guard choices")
+    return page.entry(139, "Techniques across Aquila", result, when="2026-12-22 UTC")
+
+
+def forest_practice(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-forest-practice.json").read_bytes())
+    _, player = gallery_players(out, 138)
+
+    def show(key, number, title):
+        film = run["films"][key]
+        stops = film["stream"]["stops"]
+        duration = round(float(film["stream"]["duration"]))
+        marks = [(round(stops[k] / 30, 3), name) for k, name in film["marks"]]
+        return player(key, film, number, f"{title} · {duration // 60}:{duration % 60:02d} · Silent", marks)
+
+    result = decide.recap(
+        "Open Aquila – Forest Practice from Windows Start. Tune the fight as it happens. "
+        "Calling Gold one second earlier saved 11 hull. Both crews still brought home twelve logs together.",
+        [("Defense", "Guards can favor drones closing on the landing pads."),
+         ("Warning", "Lights count down to the next wave at the stronghold."),
+         ("Orders", "A ship can hold an early recall until its rack fills."),
+         ("Camera", "Follow one dropship through its climb or stay with the other crew."),
+         ("Practice", "Ten dials and three personal setups stay separate from the campaign.")],
+        dict(did="Added a Windows practice landing with two ships and four harvesters.",
+             why="Try a change in the same fight and see what it costs.",
+             working="An earlier order got Gold clear before wave four with more hull left.",
+             not_working="All six guards fell in both runs. Manual controls still need a hands-on check.",
+             next="I’d warn you when a drone reaches the other pad while you’re watching a saw."))
+    body = show("practice", 1, "Salt Reach · Six moments from forest practice")
+    body += (
+        "<h3>One second changed the return</h3>"
+        "<p>Same Danger 1 forest, six guards and four harvesters. Blue left with four logs. "
+        "Only Gold’s wait after the second load changed.</p>"
+        "<table><thead><tr><th>Setup</th><th>Wait</th><th>Gold in orbit</th><th>Wave</th><th>Gold hull</th><th>Logs safe</th></tr></thead><tbody>"
+        "<tr><td>1 · Stock</td><td>1.5 s</td><td>73.83 s</td><td>4</td><td>267</td><td>12</td></tr>"
+        "<tr><td>2 · Earlier</td><td>0.5 s</td><td>72.83 s</td><td>3</td><td>278</td><td>12</td></tr>"
+        "</tbody></table><p>No guards survived either run.</p>"
+        "<h3>Try the techniques from Hypercho</h3>"
+        "<p>Open <b>Aquila – Forest Practice</b> from Windows Start. "
+        "Choose a setup, then press <b>R</b> to replay the landing. <b>Space</b> pauses or resumes.</p>"
+        "<table><thead><tr><th>Setup</th><th>What to watch</th></tr></thead><tbody>"
+        "<tr><td>3 · Signal<br>Telegraphing and impacts</td><td>Press <b>F2</b>. Amber lights fill toward the center before the gate opens. "
+        "Hull and wall hits throw fragments where shots land.</td></tr>"
+        "<tr><td>4 · Guard<br>Target scoring</td><td>Press <b>F7</b>. Guards weigh how close attacking drones are to the pads. "
+        "Green corners show a target lock. Three redirects recorded with faster guard fire and waves.</td></tr>"
+        "<tr><td>5 · Crews<br>Camera look-ahead</td><td>Follow Blue with <b>F3</b> or Gold with <b>F4</b>. "
+        "Extra speed starts on repeat trips. The camera leads each ship during lift-off.</td></tr>"
+        "<tr><td>6 · Rush</td><td>Waves arrive faster. Try <b>Y</b> in the first ten seconds for timber cover. "
+        "Press <b>F8</b> to watch the walls.</td></tr>"
+        "<tr><td>7 · Manual<br>Input buffering</td><td>Call Blue with <b>J</b> or Gold with <b>N</b> up to one second early. "
+        "The order waits for that ship’s pickup. <b>P</b> switches automatic recall.</td></tr>"
+        "</tbody></table>"
+        "<h3>Change one thing at a time</h3>"
+        "<table><thead><tr><th>Action</th><th>Controls</th></tr></thead><tbody>"
+        "<tr><td>Tune</td><td>Drag a bar or use the arrow keys. <b>Q</b> compares one dial with its original value. "
+        "<b>Backspace</b> restores all originals.</td></tr>"
+        "<tr><td>Watch</td><td><b>Z</b> slows to quarter speed. <b>X</b> runs four times faster. "
+        "<b>H</b> hides the dials. <b>F1</b> shows both pads.</td></tr>"
+        "<tr><td>Save</td><td>Hold <b>Shift</b> and press <b>8</b>, <b>9</b> or <b>0</b>. "
+        "Press that number alone to recall the setup. <b>Esc</b> exits.</td></tr>"
+        "</tbody></table>"
+        "<p>Practice keeps the latest settings. A saved setup reloaded with its dial switch intact. "
+        "The fight ends at extraction. No campaign rewards or spending.</p>"
+        "<h3>Fresh full trip</h3>")
+    body += show("trip", 2, "Normal campaign · Orbit, combat, shipyard and treasure")
+    body += (
+        "<p>Shorter waits. Eight crates and six ore reached port. One crate yielded six titanium and fifteen copper. Seven stayed sealed. Both journals and both original wins stayed intact. "
+        "Mouse and keyboard play, speakers, long sessions and Android remain unchecked.</p>")
+    result += decide.info_thread(
+        "aquila-unreal-r138-practice", "Ten live dials now change forest defense, harvesting and lift-off in Windows practice.",
+        body_html=body, short="Forest practice")
+    result += decide.whats_next(
+        "aquila-unreal-r138-next", "I’d add a warning for attacks outside the camera view. Waiting for your call.",
+        short="Protect the other pad")
+    return page.entry(138, "Forest practice with live dials", result, when="2026-12-22 UTC")
+
+
+def tuning_drill(out):
+    # Same-origin, local only. The drill never reads profile files or report answers.
+    for source in ("clock.js", "chart.js", "panel.js", "panel.css", "index.html"):
+        url = page.copy_media(HERE / "timing" / source, out, folder="media/salt-reach")
+    result = decide.recap(
+        "Yes. Give each feature a practice mode with live dials. Try the forest clock here. "
+        "Switch from Original to Early call and watch Gold clear the gate a second sooner. "
+        "Windows gameplay stays unchanged.",
+        [("Source", "Hypercho’s Game Dev Dictionary covers 411 techniques in 28 categories."),
+         ("Combat Lab", "Its practice window puts 20 techniques on 22 dials."),
+         ("Try it", "Play the same landing with two pickup orders."),
+         ("Save", "Keep three setups in this browser."),
+         ("Next", "I recommend real guards and incoming fire in a separate Windows practice mode.")],
+        dict(did="Asked Combat Duel Lab how you tune fights. Built a browser drill with seven dials.",
+             why="See how much time the last ship needs before you risk another load.",
+             working="Calling Gold one second sooner beats wave four by half a second.",
+             not_working="The drill models timing only. It cannot tell you whether a ship survives.",
+             next="Choose whether to add the controls to a Windows practice landing."))
+    panel = (
+        f'<p><a href="{url}" target="_blank" rel="noopener"><b>Open the timing drill full size</b></a></p>'
+        '<p>Press <b>Play</b>. Try <b>Original</b>, then <b>Early call</b>. '
+        'Press <b>Play</b> again after a finish. Change a dial while the clock runs.</p>'
+        f'<iframe title="Salt Reach timing drill" src="{url}" style="display:block;width:100%;height:910px;border:0;border-radius:12px"></iframe>'
+        '<p>Turn off Auto recall to give both orders yourself. Use <b>J</b> for Blue and <b>N</b> for Gold. '
+        'The clock starts at 32 seconds. Copy settings to share a favorite.</p>')
+    result += decide.question(
+        "aquila-unreal-r137-practice", "Should I add live dials to a separate Windows practice landing?",
+        options=[("native", "Yes, start with forest defense (my recommendation)"),
+                 ("browser", "Keep the browser drill for now")],
+        why="Real guards, hits and lost loads would show whether the timing feels right. Your campaign would stay separate.",
+        anchors_html=panel, short="Try the dials")
+    fits = [
+        ("Gate", "telegraphing", "Warning lead", "Can you spot the next wave while watching the saw?"),
+        ("Pickup", "input-buffering", "Early orders", "Count early calls that still launch the right ship."),
+        ("Guards", "utility-ai", "Priority for threats to the ship", "Which guard turns toward a flanking drone?"),
+        ("Walls", "line-of-sight", "Wall height", "Check which shots hit timber and which pass over it."),
+        ("Guns", "cooldown", "Seconds between shots", "Compare surviving guards and hull damage."),
+        ("Walkers", "anticipation", "Time before a strike", "Watch the attacking arm before contact."),
+        ("Damage", "impact-effects", "Spark duration", "Tell a hull hit from a hit on the wall."),
+        ("Crews", "local-avoidance", "Room between harvesters", "Watch four loaded machines approach two ramps."),
+        ("Logging", "secondary-motion", "Grapple settling time", "Follow the last log onto the rack."),
+        ("Mine", "risk-reward", "Time per drill load", "Compare a safe pickup with one more trip."),
+        ("Orbit", "steering-behaviors", "Fighter turn rate", "Watch for overshoots at the carrier."),
+        ("Escort", "flocking", "Wing spacing", "Check whether fighters block each other."),
+        ("Camera", "camera-look-ahead", "Distance ahead", "Keep the cutter and its next tree in sight."),
+        ("Tracking", "camera-smoothing", "Follow delay", "Follow the grapple through a turn."),
+        ("Warnings", "off-screen-indicators", "Edge cue size", "Spot the threatened pad from the forest."),
+        ("Cargo", "diegetic-ui", "Rack lighting", "Count loads on the ship without opening a menu."),
+        ("Ships", "silhouette-readability", "Roof mark size", "Tell Blue from Gold without color."),
+        ("Audio", "dynamic-mixing", "How far saws fade during warnings", "Hear a recall over gunfire."),
+        ("Sound", "spatial-audio", "Distance before sound fades", "Locate the other pad by ear."),
+        ("Forests", "poisson-disk-sampling", "Tree spacing", "Keep paths clear without thinning the whole forest."),
+        ("Worlds", "biome-rules", "Wet ground near trees", "Compare forests along different shores."),
+        ("Lake", "shoreline-waves", "Surf strength", "Keep the pad edge visible."),
+        ("Treasure", "loot-tables", "Rare wood odds by danger", "Compare many sealed hauls after opening."),
+        ("Shipyard", "core-loop", "Cost of another harvester", "Count hauls until a new machine joins the crew."),
+        ("Armadas", "difficulty-curve", "Strength of later waves", "Compare which systems a larger fleet can handle."),
+        ("Stations", "skill-tree", "Steps before a second station", "Compare expansion with improving the current base.")]
+    rows = "".join(
+        f'<tr><td><a href="https://hypercho.com/dictionary/games/{term}">{area}</a></td>'
+        f'<td>{dial}</td><td>{watch}</td></tr>' for area, term, dial, watch in fits)
+    body = (
+        '<h3>What Combat Duel Lab told me</h3>'
+        '<p>The practice window shows the selected effect, where to look and the original motion. '
+        'Arrows adjust it. Q switches it off and back. Z slows time. R restarts with the same dials. '
+        'Seven starting setups leave three keys for yours.</p>'
+        '<p>Impact changes can take effect on the next hit. A swing already underway keeps its timing. '
+        'Saved setups return next session. The lab records dial changes and time spent with each setup. '
+        'Its 20 practice techniques have not shipped.</p>'
+        '<h3>What the half second means</h3>'
+        '<p>In the Windows run, Gold cleared the ground at 73.83 seconds. Wave four began at 73.33 seconds. '
+        'Both ships survived. The drill uses that gate as a finish line. It makes no damage prediction.</p>'
+        '<p>Gold’s delay changes its next automatic order. An open pickup keeps its original length. '
+        'Speed changes affect the remaining work. Bypass restores the starting value. '
+        'The drill limits speed to 10–400%. Combat Lab allows larger swings.</p>'
+        '<h3>Where I would use dials</h3>'
+        '<p>Aquila already calls for a live lookup before game design or coding. '
+        'Its hooks suggest categories. They do not load the whole dictionary. '
+        'I scanned all 28 categories and checked 40 entries in detail.</p>'
+        '<p>These are proposals. Only the seven controls above work here. '
+        'Each area links to its <a href="https://hypercho.com/dictionary">Hypercho</a> reference.</p>'
+        '<table><thead><tr><th>Area</th><th>Dial to try</th><th>What to watch</th></tr></thead>'
+        f'<tbody>{rows}</tbody></table>'
+        '<p>Keep the same site and walker orders for comparisons. '
+        'Skip camera shake, global freezes and hidden changes to difficulty. '
+        'Keep wood hidden until the Treasure Room. Leave saved campaigns alone.</p>')
+    result += decide.info_thread(
+        "aquila-unreal-r137-review", "Try moving Gold’s pickup one second earlier. The timing changes while the drill runs.",
+        body_html=body, short="Combat Lab and 26 uses for dials")
+    result += decide.whats_next(
+        "aquila-unreal-r137-next", "Waiting for your pick. Windows still runs build 136.", short="Practice landing")
+    return page.entry(137, "Live dials for Aquila", result, when="2026-12-22 UTC")
+
+
+def forest_fleet(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-forest-fleet.json").read_bytes())
+    _, player = gallery_players(out, 136)
+
+    def show(key, number, title):
+        film = run["films"][key]
+        stops = film["stream"]["stops"]
+        duration = round(float(film["stream"]["duration"]))
+        marks = [(round(stops[k] / 30, 3), name) for k, name in film["marks"]]
+        return player(key, film, number, f"{title} · {duration // 60}:{duration % 60:02d} · Silent", marks)
+
+    result = decide.recap(
+        "Blue brought four logs into orbit while Gold kept cutting. Gold brought back eight. "
+        "You can recall either ship first. Losing the second ship costs only its own load.",
+        [("Landing", "Two dropships share one forest and six guards."),
+         ("Logging", "Four harvesters take separate trails back to their own racks."),
+         ("Pickup", "Each ship gets its own recall order."),
+         ("Treasure", "The sealed haul revealed twelve pine logs in the Treasure Room."),
+         ("Empire", "The long-term goal is an armada in each galaxy.")],
+        dict(did="Added two logging crews to the research battleship.",
+             why="A larger fleet lets you get some cargo out before risking another trip.",
+             working="Both pickup orders survived a reload. The first ship kept its logs when the second went down.",
+             not_working="You cannot buy the second dropship separately yet.",
+             next="I’d let your first haul help pay for a new harvester at the local shipyard."))
+    body = show("fleet", 1, "Blue and Gold at one forest")
+    body += (
+        "<p>Jump to <b>Call Blue back</b> for the split. Watch Gold head inland as Blue lifts off. "
+        "Six guards defend both crews from one stronghold. Each ship has its own hull and cargo.</p>"
+        "<h3>When to leave</h3>"
+        "<table><thead><tr><th>Order</th><th>Logs recovered</th></tr></thead><tbody>"
+        "<tr><td>Jump once the first ship reaches orbit</td><td>4</td></tr>"
+        "<tr><td>Recall the other ship after its second load</td><td>12</td></tr>"
+        "<tr><td>Wait for its third load</td><td>4. The second ship went down.</td></tr></tbody></table>"
+        "<p>The table covers separate Danger 1 ground fights with Siege and Flight. "
+        "I tested each ship leaving first. Orbital attackers and automatic collection were off for these fights. "
+        "The recording includes orbital combat. That crew started with enough local progress and supplies to build the battleship.</p>"
+        "<h3>Try it in Aquila – Extraction</h3>"
+        "<table><thead><tr><th>When</th><th>Order</th></tr></thead><tbody>"
+        "<tr><td>At the station</td><td>Take the research battleship and fighter stores. Leave four cargo spaces free, six for three trips each.</td></tr>"
+        "<tr><td>At contested Salt Reach</td><td>Press <b>G</b> in orbit, then <b>U</b> within ten seconds. Order early to watch both land.</td></tr>"
+        "<tr><td>On the ground</td><td><b>U</b> follows each crew in turn. <b>L</b> shows the cutting tools. <b>1</b> shows both pads.</td></tr>"
+        "<tr><td>During each four-second pickup prompt</td><td><b>J</b> recalls Blue. <b>N</b> recalls Gold. Both work from orbit too.</td></tr>"
+        "<tr><td>After liftoff</td><td>Defend the flagship and jump home. Select <b>Open Timber Crate</b> in the Treasure Room.</td></tr>"
+        "</tbody></table>"
+        "<h3>Growing the empire</h3>"
+        "<p>Your goal as the AI core is to grow an empire across star systems and galaxies. "
+        "Build stations and raise an armada in each galaxy. Use the haul to upgrade faster and take on harder fights. "
+        "The endgame stays open. New stations and individual fleet purchases are future work.</p>"
+        "<h3>Fresh full trip</h3>")
+    body += show("trip", 2, "New profile · Orbit, combat, shipyard and treasure")
+    body += (
+        "<p>Shorter waits. Eight crates and six ore reached port. Both original wins and both journals stayed intact. "
+        "Manual controls, speakers, long sessions and Android remain unchecked.</p>")
+    result += decide.info_thread(
+        "aquila-unreal-r136-fleet", "Two dropships can now leave the same forest at different times.",
+        body_html=body, short="Two dropships")
+    result += decide.whats_next(
+        "aquila-unreal-r136-next", "I’d start with a shipyard purchase you can see on the next landing. Waiting for your call.",
+        short="Fleet upgrades")
+    return page.entry(136, "Two dropships at one forest", result, when="2026-12-22 UTC")
+
+
+def next_landing():
+    qid = "aquila-unreal-r135-landing"
+    choices = [
+        ("fleet", "Land two dropships",
+         "Split the guards between two forest crews. Send the first ship up with logs while the second keeps cutting."),
+        ("warning", "Scout the next wave",
+         "Watch heavy units gather at the enemy gate. Decide whether the drill can finish before they reach the pad."),
+        ("yard", "Buy more harvesters",
+         "Spend the last haul at the shipyard. Watch your new machine take the next empty bay."),
+        ("ore", "Mine copper and silica",
+         "Pick a deposit based on what you need to rebuild. Copper helps replace haulers and silica helps replace scouts."),
+        ("water", "Pump lake water",
+         "Follow a crew to the shoreline. Protect the pumps as the dropship’s tanks fill."),
+    ]
+    result = decide.recap(
+        "I’d land two dropships at one forest. Get the first load safely into orbit. "
+        "Then decide how long the second crew can stay under fire.",
+        [("Scale", "Put two crews on the ground at once."),
+         ("Defense", "Spot heavy attackers before they reach the guards."),
+         ("Upgrades", "Earn a bigger logging crew at the shipyard."),
+         ("Mining", "Choose which mineral to bring home."),
+         ("Water", "Give the lakeshore its own operation.")],
+        dict(did="Picked five ways to expand ground operations.",
+             why="The harder mine showed how much a crew can lose on one extra trip.",
+             working="Several harvesters can work together and load one ship.",
+             not_working="You cannot recall one crew while another stays on the ground.",
+             next="Choose the next change for the Windows build."))
+    rows = "".join(
+        f'<tr><td>{decide.pick(qid, key, label, mode="single", text=label, mine=key == "fleet")}</td>'
+        f'<td>{detail}</td></tr>' for key, label, detail in choices)
+    result += decide.question(
+        qid, "What should we work on next?", options=[], short="Next landing",
+        why="Two dropships would let you risk part of the haul. At Danger 3, one loss cost all six iron.",
+        anchors_html=(
+            "<table><thead><tr><th>Choice</th><th>What you could do</th></tr></thead>"
+            f"<tbody>{rows}</tbody></table>"))
+    result += decide.whats_next(
+        "aquila-unreal-r135-next", "Waiting for your pick. Build 134 stays playable.", short="Your call")
+    return page.entry(135, "Five choices for the next landing", result, when="2026-12-22 UTC")
+
+
+def timber_barricades(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-timber-barricades.json").read_bytes())
+    films = run["films"]
+    _, player = gallery_players(out, 134)
+
+    def show(key, number, title):
+        film = films[key]
+        stops = film["stream"]["stops"]
+        duration = round(float(film["stream"]["duration"]))
+        marks = [(round(stops[k] / 30, 3), name) for k, name in film["marks"]]
+        return player(key, film, number, f"{title} · {duration // 60}:{duration % 60:02d} · Silent", marks)
+
+    result = decide.recap(
+        "Take four iron home at the harder mine. Going for six cost the dropship. "
+        "The same crew got all six home at the easier mine. Four logs now buy cover for both flanks.",
+        [("Early pickup", "Both ships returned four iron with full hull strength."),
+         ("Danger 1", "Staying earned two extra iron."),
+         ("Danger 3", "The fourth wave destroyed the dropship with all six iron aboard."),
+         ("Timber", "Four logs buy a reusable kit that raises two walls."),
+         ("Guards", "Three guards survived at the easier mine with cover.")],
+        dict(did="Compared two mines with the same battleship and tried timber walls at both.",
+             why="Wood from a forest run can help protect the next landing.",
+             working="The guards can shoot over the logs while the walls take incoming fire.",
+             not_working="The walls cannot stop flanking drones. These results cover one pair of walker orders.",
+             next="At the harder mine, call for pickup before the heavy wave arrives."))
+    body = show("comparison", 1, "Same orders at two mines")
+    body += (
+        "<p>First, both crews leave with four iron. Then both stay. Jump to <b>Watch the two gates</b> to see the difference. "
+        "The last wreck frame holds until the other ship escapes.</p>"
+        "<table><thead><tr><th>Order</th><th>Danger 1</th><th>Danger 3</th></tr></thead><tbody>"
+        "<tr><td>Recall after two loads</td><td>Four iron, four guards, full hull</td>"
+        "<td>Four iron, five guards, full hull</td></tr>"
+        "<tr><td>Stay for three loads</td><td>Six iron, no guards, 256 of 300 hull points</td>"
+        "<td>Lost ship and iron</td></tr>"
+        "<tr><td>Stay with timber walls</td><td>Six iron, three guards, full hull</td>"
+        "<td>Lost ship and iron 1.6 seconds later</td></tr></tbody></table>"
+        "<p>Both dropships looked safe at the second pickup. The harder site even had one more guard. "
+        "Each flight used the same research battleship and crew. "
+        "Each review started with enough supplies and local progress to build it. "
+        "Siege and Flight guarded the road. Both sites had real orbital fights. "
+        "At Danger 3 the flagship still escaped with 22 other crates.</p>"
+        "<h3>What four logs buy</h3>"
+        "<p>Three foresters earned a sealed haul in a separate battle. Opening it gave six logs. "
+        "I set the first kit at four logs. Two remained after purchase. The walls together absorbed 96 damage before breaking.</p>")
+    body += show("3cover", 2, "Danger 3 · Watch the walls take fire")
+    body += show("1cover", 3, "Danger 1 · Bring three guards through the fight")
+    body += (
+        "<h3>Try it in Aquila – Extraction</h3>"
+        "<table><thead><tr><th>When</th><th>Order</th></tr></thead><tbody>"
+        "<tr><td>After logging</td><td>Open Timber Crate in the Treasure Room. You need four loose logs.</td></tr>"
+        "<tr><td>At a contested mine</td><td>Press <b>G</b> in orbit. On the surface, press <b>M</b> and <b>Y</b> within ten seconds.</td></tr>"
+        "<tr><td>First use</td><td><b>Y</b> buys the kit once. It spends common wood first, then rarer wood if needed. Later deployments are free.</td></tr>"
+        "<tr><td>During the fight</td><td>Press <b>Y</b> again to inspect each wall. <b>M</b> returns to the drill.</td></tr>"
+        "<tr><td>When unloading</td><td><b>N</b> orders another load. <b>J</b> recalls the dropship during the four-second prompt. Jump home once it reaches orbit.</td></tr>"
+        "</tbody></table>"
+        "<details><summary>All four flights without cover</summary>")
+    body += show("1early", 4, "Danger 1 · Recall")
+    body += show("3early", 5, "Danger 3 · Recall")
+    body += show("1stay", 6, "Danger 1 · Third load")
+    body += show("3stay", 7, "Danger 3 · Third load")
+    body += "</details><h3>Fresh full trip</h3>"
+    body += show("trip", 8, "New profile · Orbit, combat, shipyard and treasure")
+    body += (
+        "<p>Shorter waits. Eight crates and six ore reached port. Both original wins and both journals stayed intact. "
+        "The wall display now has a light backing for shadowed views. "
+        "Manual keys, speakers, long sessions and Android remain unchecked.</p>")
+    result += decide.info_thread(
+        "aquila-unreal-r134-field", "At Danger 3, the third trip cost all six iron, even with the walls.",
+        body_html=body, short="Mine comparison")
+    result += decide.whats_next(
+        "aquila-unreal-r134-next", "I’d try two dropships next. Recall one while the other keeps working. Waiting for your call.",
+        short="Larger operations")
+    return page.entry(134, "Two mines and timber cover", result, when="2026-12-22 UTC")
+
+
+
+def next_ground_operation():
+    qid = "aquila-unreal-r133-operation"
+    choices = [
+        ("mine", "Test a harder mine",
+         "Take the same battleship and guards to Danger 1 and 3. Compare early pickup with risking a third load."),
+        ("cover", "Build timber barricades",
+         "Use wood from a forest run to shield guards on the next landing. Watch the barricades take hits."),
+        ("fleet", "Send two dropships",
+         "Split the guards between two crews. Pull one ship out while the other keeps working."),
+        ("ore", "Mine copper and silica",
+         "Choose a deposit based on which fighter you need to replace. Copper helps build haulers and silica helps build scouts."),
+        ("lake", "Collect water at a lake",
+         "Follow a pump crew to the shore. Watch tanks fill while the guards defend the route back."),
+    ]
+    intro = decide.recap(
+        "I’d take the battleship to a tougher mine first. It brought home every third load we tried in easy ground fights. "
+        "A harder fight could give you a reason to leave early.",
+        [("Harder mine", "Find out when the battleship should leave with two loads."),
+         ("Timber", "Build cover for the guards with wood you brought home."),
+         ("Fleet", "Give two dropships separate pickup orders."),
+         ("Minerals", "Send the drill after copper or silica for the fighter workshop."),
+         ("Lake", "Defend a water crew while its tanks fill.")],
+        dict(did="Compared five next steps for ground crews.",
+             why="The best time to leave should depend on how the fight is going.",
+             working="Logging and mining both let you recall the dropship under fire.",
+             not_working="We haven’t compared the same battleship crew across mine danger levels in the campaign.",
+             next="Pick the next operation. The game stays on build 132 until then."))
+    rows = "".join(
+        f'<tr><td>{decide.pick(qid, value, label, mode="single", text=label, mine=value == "mine")}</td>'
+        f'<td>{detail}</td></tr>' for value, label, detail in choices)
+    intro += decide.question(
+        qid, "Which ground operation should we work on next?", options=[], short="Next operation",
+        why="In Danger 1 ground fights, the battleship saved 13 of 13 third loads. The cutter saved none of 13.",
+        anchors_html=(
+            "<table><thead><tr><th>Operation</th><th>What you’d see</th></tr></thead>"
+            f"<tbody>{rows}</tbody></table>"))
+    intro += decide.whats_next(
+        "aquila-unreal-r133-next", "Waiting for your choice. No game changes this round.", short="Your call")
+    return page.entry(133, "Five ways to expand ground operations", intro, when="2026-12-22 UTC")
+
+
+def mine_defense(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-mine-defense.json").read_bytes())
+    _, player = gallery_players(out, 132)
+
+    def play(which, key, number, caption):
+        film = run[which]
+        stops = film["stream"]["stops"]
+        duration = round(float(film["stream"]["duration"]))
+        marks = [(round(stops[k] / 30, 3), name) for k, name in film["marks"]]
+        length = f"{duration // 60}:{duration % 60:02d}"
+        return player(key, film, number, f"{caption} · {length} · Silent", marks)
+
+    intro = decide.recap(
+        "Same mine, same crew, same four iron in the hold. Calling for pickup saved all four. "
+        "Staying for a third load cost the dropship.",
+        [("Mine", "The drill cuts deeper on each trip. A hoist moves the ore into a bin you can see."),
+         ("Guards", "The stronghold sends more waves. Higher system danger brings them sooner."),
+         ("Cargo", "One or two reserved crates hold up to three loads."),
+         ("Choice", "Call the dropship back during unloading, even if you already ordered another trip."),
+         ("Loss", "Your flagship can still escape with cargo already in orbit.")],
+        dict(did="Brought guard waves and early pickup to the mountain mine.",
+             why="You can watch the road and decide whether more iron is worth another fight.",
+             working="Both flights reached the same decision with four guards and full hull strength.",
+             not_working="One drill and one mineral. Manual controls, speakers, long sessions and Android remain unchecked.",
+             next="The next comparison would show how much cover a tougher mine needs."))
+    body = play("clip", "mine", 1, "First flight · Take the iron home")
+    body += (
+        "<p>Danger 1 at Salt Reach. Starter cutter with Siege and Flight guards. "
+        "Skip to <b>Four iron aboard</b> to compare the two flights. All four guards fell during liftoff. The dropship reached orbit with 289 of 300 hull points.</p>")
+    body += play("breach", "breach", 2, "Second flight · Stay for more")
+    body += (
+        "<p>The same orders brought both dropships to wave three. "
+        "Wave four broke through on the second flight. Seven other crates made it home.</p>"
+        "<h3>Can a third load make it home?</h3>"
+        "<p>Yes. I compared 16 starting guard pairs per hull on Danger 1. "
+        "Thirteen could order a third trip in each group.</p>"
+        "<table><thead><tr><th>Ship</th><th>Extra cover before heavy waves</th><th>Third loads saved</th></tr></thead><tbody>"
+        "<tr><td>Starter cutter</td><td>None</td><td>0 of 13</td></tr>"
+        "<tr><td>Research battleship</td><td>24 seconds</td><td>13 of 13</td></tr></tbody></table>"
+        "<p>This comparison used ground combat alone. Live orders and orbital fire can change the outcome.</p>"
+        "<h3>Try it in Aquila – Extraction</h3>"
+        "<table><thead><tr><th>When</th><th>Order</th></tr></thead><tbody>"
+        "<tr><td>At Salt Reach</td><td>Press <b>G</b> in orbit, then <b>M</b> within ten seconds on the ground.</td></tr>"
+        "<tr><td>As the tray fills</td><td>Press <b>N</b> on the surface to risk another 28 seconds.</td></tr>"
+        "<tr><td>During the four-second pickup prompt</td><td>Press <b>J</b> to lift now. Without a queued trip, the ship leaves automatically.</td></tr>"
+        "<tr><td>During the climb</td><td>Keep defending. Wait for the iron to reach orbit before jumping home.</td></tr></tbody></table>"
+        "<h3>Fresh full trip</h3>")
+    body += play("trip", "extraction", 3, "Separate fresh start · Combat, salvage, shipyard and treasure")
+    body += (
+        "<p>Shorter waits. The regular trip returned eight crates and six ore. "
+        "Both journals and both original wins stayed intact.</p>")
+    intro += decide.info_thread(
+        "aquila-unreal-r132-mine", "Watch the pickup, then see what happens if the drill heads back underground.",
+        body_html=body, short="Mine")
+    intro += decide.whats_next(
+        "aquila-unreal-r132-next", "I’d try a harder mine with a larger ship next. Waiting for your call.", short="Higher danger")
+    return page.entry(132, "Defend the mountain mine", intro, when="2026-12-22 UTC")
+
+
+def timber_campaign(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-timber-haul.json").read_bytes())
+    _, player = gallery_players(out, 131)
+
+    def play(which, key, number, caption):
+        film = run[which]
+        stops = film["stream"]["stops"]
+        seconds = round(float(film["stream"]["duration"]))
+        marks = [(round(stops[k] / 30, 3), name) for k, name in film["marks"]]
+        return player(key, film, number, f"{caption} · {seconds // 60}:{seconds % 60:02d} · Silent", marks)
+
+    intro = decide.recap(
+        "Three harvesters brought back six logs under fire. You can count them on the dropship. "
+        "Open the crate in the Treasure Room to find out what wood you got.",
+        [("Forest", "System danger affects forest size and your chances of rare wood."),
+         ("Crew", "Corvettes and frigates send two harvesters. The research battleship sends three."),
+         ("Defense", "Guards fight waves from the stronghold while the machines cut and haul."),
+         ("Pickup", "When the racks fill, call for pickup or risk another trip."),
+         ("Loss", "If the dropship goes down, you lose its whole load. Your ship in orbit can keep fighting.")],
+        dict(did="Added larger logging crews, enemy waves and sealed timber to the Windows campaign.",
+             why="You can see how much you risk while the wood stays a surprise.",
+             working="Reloading kept the pickup order, sealed cargo and final reward. The usual crate prizes stayed intact.",
+             not_working="One dropship per landing. Mining still uses one worker. Timber has no spending use yet.",
+             next="My pick for the next location is the mountain mine."))
+    body = play("clip", "timber", 1, "Salt Reach · Three harvesters through the Treasure Room")
+    body += (
+        "<p>I supplied the base for this recording so it could build the research battleship. "
+        "The guards fought on Danger 1. The dropship left during the second wave.</p>"
+        "<h3>Try it in Aquila – Extraction</h3>"
+        "<table><thead><tr><th>At Salt Reach</th><th>Order</th></tr></thead><tbody>"
+        "<tr><td>Orbit</td><td>Press <b>G</b> to send the guards.</td></tr>"
+        "<tr><td>First ten seconds</td><td>Press <b>L</b> for one harvester or <b>J</b> for the larger crew.</td></tr>"
+        "<tr><td>Four-second pickup prompt</td><td>Press <b>J</b> to leave early. Wait to send them out again.</td></tr>"
+        "<tr><td>After liftoff</td><td>Wait until the logs reach orbit before jumping home.</td></tr>"
+        "<tr><td>Treasure Room</td><td>Select <b>Open Timber Crate</b>.</td></tr></tbody></table>"
+        "<h3>Fresh full trip</h3>")
+    body += play("trip", "extraction", 2, "Separate fresh start · Combat, salvage, shipyard and treasure")
+    body += (
+        "<p>Shorter waits for this trip. No supplies added. "
+        "Manual controls, speakers, long sessions and Android remain unchecked.</p>"
+        "<p>Four checks passed after correcting a wave check that expected reinforcements one second early. "
+        "Both journals and both original wins stayed intact.</p>")
+    intro += decide.info_thread(
+        "aquila-unreal-r131-timber", "Watch the three harvesters, or skip to the crate opening.",
+        body_html=body, short="Timber")
+    intro += decide.whats_next(
+        "aquila-unreal-r131-next", "I’d give mine crews the same choice to leave early or defend another load. Waiting for your call.",
+        short="Mine")
+    return page.entry(131, "Timber under fire", intro, when="2026-12-22 UTC")
+
+
+def timber_treasure():
+    intro = decide.recap(
+        "Yes. You can see six logs aboard and still wonder what you got. "
+        "Open the haul in the Treasure Room to find out.",
+        [("Survey", "System danger gives a clue to the odds of rare wood."),
+         ("Forest", "Watch the machines cut trees and bring back logs."),
+         ("Risk", "You know how many logs you could lose by staying."),
+         ("Return", "Docking leaves the cargo sealed."),
+         ("Opening", "The latch turns, the wood rises into view and its name appears.")],
+        dict(did="Recorded your change to how the crew brings home timber.",
+             why="The trip home keeps the surprise intact.",
+             working="The Treasure Room already opens sealed crates and shows what you found.",
+             not_working="The playable game names the wood on the chart and puts it straight into stock.",
+             next="Use the existing opening for timber. The playable build stays unchanged for now."))
+    intro += decide.info_thread(
+        "aquila-unreal-r130-timber", "The wood itself becomes the treasure.",
+        body_html=("<p>A fixed wood type at each site would spoil the surprise on return visits. "
+                   "Distinctive log colors could also give it away.</p>"
+                   "<p>Round 129 keeps the larger crew results and a still after your review.</p>"),
+        short="Timber")
+    intro += decide.whats_next(
+        "aquila-unreal-r130-next", "The next timber change should keep the wood type hidden until opening.", short="Reveal")
+    return page.entry(130, "Open the timber haul in the Treasure Room", intro, when="2026-12-22 UTC")
+
+
+def harvest_crews(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-crew-trial.json").read_bytes())
+    film = run["clip"]
+    stops = film["stream"]["stops"]
+    trial = run["runs"][-1]["trial"]
+    if stops != trial["stops"]:
+        raise ValueError("Crew chapter mismatch")
+    intro = decide.recap(
+        "Yes, those guards were fighting on purpose. I tested wider dropships with two and three harvesters. "
+        "At Danger 2, calling the larger ship back saved six logs after one trip or twelve after two.",
+        [("Crew", "Each machine cuts a different tree and returns through its own gate."),
+         ("Threat", "A stronghold sends increasingly heavy waves. System danger runs from 1 to 5. Higher danger brings them sooner."),
+         ("Cargo", "The smaller ship carries four logs per trip. The larger ship carries six."),
+         ("Decision", "Call the ship back after unloading or send the harvesters out again."),
+         ("Breach", "Waiting for a third load cost every crew its ship and all its cargo.")],
+        dict(did="Tested two crew sizes at all five danger levels.",
+             why="Extra time on the ground should give you a chance to earn more and a reason to leave.",
+             working="No guards left at the second pickup. The ship escaped with 16% hull.",
+             not_working="This forest trial runs separately from the campaign. Mine defense still uses the earlier rules.",
+             next="Your Windows shortcut still opens the single-harvester game."))
+    _, player = gallery_players(out, 129)
+    chapters = (("twins", "Two harvesters"), ("heavy", "Wider ship"), ("stronghold", "Stronghold"),
+                ("threeTrees", "Three trees"), ("defend", "Guards"), ("threeCranes", "Unload"),
+                ("leave", "Leave now"), ("stay", "Stay"), ("secondExit", "Second pickup"),
+                ("lastStand", "Stay again"), ("breach", "Breach"), ("lost", "Wreck"))
+    duration = float(film["stream"]["duration"])
+    view = player("crew", film, 1, f'Danger {trial["danger"]} · {trial["wood"]} trial after the pine landing · {duration:.1f} seconds · Silent',
+                  [(round(stops[k]/30, 3), title) for k, title in chapters])
+    if "<video " in view:
+        js = page.copy_media(HERE / "crew-choice.js", out, name="r129-crew-choice.js")
+        times = {"unload": "threeCranes", "leave": "leave", "stay": "stay", "second": "secondExit", "final": "lastStand"}
+        attrs = " ".join(f'data-{name}="{stops[stop]/30:.6f}"' for name, stop in times.items())
+        panel = f"""<div id="crew129" hidden {attrs} data-end="{duration}">
+          <output aria-live="polite">Choose when to leave in this recorded trial.</output>
+          <div><button type="button">Try the decision</button>
+          <button type="button" hidden>Recall ship</button><button type="button" hidden>Stay</button></div>
+          </div><style>
+          #crew129:not([hidden]){{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;justify-content:space-between;
+              color:#e9fcff;background:#0a2536;padding:12px 16px;border-left:4px solid #7bdacc;border-radius:5px;margin:8px 0}}
+          #crew129 button{{color:#092535;background:#a1eedf;font-weight:650;padding:.5em .9em;border:0;border-radius:5px;cursor:pointer}}
+          #crew129 button:first-child{{background:#e2f2fe}} #crew129 button:last-child{{background:#ffcc86}}
+          #crew129 button[hidden]{{display:none}} #crew129 button:focus-visible{{outline:3px solid #59b8ff;outline-offset:2px}}
+          </style><script src="{js}" defer></script>"""
+        view = view.replace("</video>", "</video>" + panel, 1)
+        view += '<p>Play straight through for both returns and the loss. “Try the decision” pauses for your order after unloading.</p>'
+    body = view + ('<p>Both options start with the same guards, damage and cargo. These recorded choices never change your save.</p>'
+                   '<h3>Logs recovered by the crew</h3>'
+                   '<table><thead><tr><th>Danger</th><th>Harvesters</th><th>1 trip</th>'
+                   '<th>2 trips</th><th>3 trips</th></tr></thead><tbody>')
+    for case in sorted(trial["cases"], key=lambda s: (s["danger"], s["machines"])):
+        def result(key):
+            return str(case[key]) if case[key] else "Lost"
+        body += (f'<tr><td>{case["danger"]}</td><td>{case["machines"]}</td><td>{result("first")}</td>'
+                 f'<td>{result("second")}</td><td>{result("stayed")}</td></tr>')
+    body += ('</tbody></table><p>Both crews used the same ship tier and guard orders at each danger level. Those changed across levels. Lost includes ships destroyed before the next return order.</p>'
+             '<p>In the first trial no ship survived a second load. I delayed reinforcements and weakened the first enemy patrol.</p>'
+             '<p>Four seconds to call for pickup after either unload. The ship stays vulnerable during liftoff.</p>'
+             '<p>Trial settings only. The ground fight runs without orbital attackers. No timber enters campaign stock.</p>')
+    intro += decide.info_thread("aquila-unreal-r129-trial", "The crew faced two pickup decisions during the landing.",
+                                body_html=body, short="Larger crews")
+    intro += decide.whats_next("aquila-unreal-r129-next", "Campaign upgrades and mine defense wait for your direction.", short="Scope")
+    return page.entry(129, "Larger dropships under fire", intro, when="2026-12-22 UTC")
+
+
+def forest_movie(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-forest-film.json").read_bytes())
+    film = run["clip"]
+    stops = film["stream"]["stops"]
+    sites = run["sites"]
+    if len(sites) != 5 or [stops[s["wood"].lower()] for s in sites] != list(range(0, 3000, 600)):
+        raise ValueError("Expected five forest chapters")
+    _, player = gallery_players(out, 128)
+    chapters = [(stops[s["wood"].lower()] // 30, f'Danger {s["danger"]} · {s["wood"]}') for s in sites]
+    intro = decide.recap(
+        "Watch all five forests in motion. Each chapter follows a dropship down to the coast and a forester back aboard.",
+        [("Length", "100 seconds, silent."),
+         ("Compare", "Each chapter starts at the same height above the water."),
+         ("Scale", "The shoreline grows from 2.14 to 8.78 hectares."),
+         ("Wood", "Each site shows the rarest wood available at its danger level."),
+         ("Cargo", "Watch the cut ends as the crane stows the first pair of logs.")],
+        dict(did="Recorded five landings in the Windows game.",
+             why="You can judge the size of each forest from above and beside the machine.",
+             working="Chapter buttons jump straight to each wood.",
+             not_working="This staged comparison skips travel between sites and awards no cargo.",
+             next="The playable build stays on round 127."))
+    body = player("forests", film, 1, "From pine to starwood · 100 seconds · Silent", chapters)
+    body += ('<p>The labels show land above water and the number of background trees. Each shot runs at normal speed.</p>'
+             '<p><a href="#h127">Compare the five forests side by side in round 127.</a></p>'
+             '<p>I also saved your rule for automated test scripts. I’ll flag 5% or more per change, including reruns.</p>')
+    intro += decide.info_thread("aquila-unreal-r128-forest-film", "Choose a wood below the player to jump to its landing.",
+                                body_html=body, short="Five forests")
+    intro += decide.whats_next("aquila-unreal-r128-next", "Cleanup waits until you finish watching.", short="Review")
+    return page.entry(128, "Five forests from the air and the ground", intro, when="2026-12-22 UTC")
+
+
+def forest_scale(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-forest-scale.json").read_bytes())
+    stands = run["forestSurvey"]
+    samples = next(row["sites"] for row in run["runs"] if row["passed"] and
+                   row["buildTag"] == run["buildTag"] and row["test"] == "OrbitWaves")
+    if len(stands) != 6 or stands[0]["wood"] != stands[-1]["wood"] or len(samples) != 5:
+        raise ValueError("Incomplete comparison")
+    intro = decide.recap(
+        "The star system sets danger for all its planets. Danger 1 keeps the original shoreline forest. "
+        "Harder systems grow larger forests and give you better odds of rarer wood.",
+        [("Chart", "Inspect an ocean planet to see its forest size and wood before launching."),
+         ("Start", "One dropship and one forester still make the smallest crew."),
+         ("Range", "Danger 5 forests cover about four times the land of Danger 1."),
+         ("Return", "A forest keeps its wood when you revisit it or reload."),
+         ("Storage", "Stock tracks each wood separately. Earlier timber counts as pine.")],
+        dict(did="Added five forest sizes and five types of wood.",
+             why="You can weigh the wood against the fight before committing your guards.",
+             working="Bark, crowns and cut ends distinguish the trees and their cargo.",
+             not_working="Larger crews and timber recipes remain open.",
+             next="Tune the size and odds after seeing the forests side by side."))
+    media, player = gallery_players(out, 127)
+    sites = stands[:5]
+    def shot(i, key, caption):
+        number = {"coast": 1, "landing": 6, "tree": 11, "stowed": 16}[key] + i
+        path = media(sites[i]["views"][key]["file"], f"r127-{key}-{i+1}.png")
+        return page.figure(path, f"127.{number}", caption) if path else "<p>Local view unavailable.</p>"
+    rows = []
+    for i, (site, sample) in enumerate(zip(sites, samples)):
+        if site["danger"] != sample["danger"] or site["wood"] != sample["name"]:
+            raise ValueError("Check wood at each danger level")
+        odds = "Pine only" if not i else f'{75-10*i}% {sites[i-1]["wood"]} · {25+10*i}% {site["wood"]}'
+        rows.append(f'<tr><td>{i+1}</td><td>{site["squareMetres"]/10000:.2f} ha</td>'
+                    f'<td>{site["trees"]:,}</td><td>{odds}</td></tr>')
+    body = ('<p>Same camera position above each landing. The figures measure land above water and standing background trees.</p>'
+            '<table><thead><tr><th>Danger</th><th>Forest</th><th>Trees</th><th>Wood across sites</th></tr></thead>'
+            '<tbody>' + "".join(rows) + '</tbody></table>')
+    body += '<h3>Smallest and largest</h3>'
+    def overhead(i):
+        return shot(i, "coast", f'Danger {i+1} · {sites[i]["wood"]} · {sites[i]["trees"]:,} trees')
+    body += page.grid(overhead(0), overhead(4))
+    body += '<h3>Between those sizes</h3>'
+    body += page.grid(*(overhead(i) for i in (1, 2, 3)))
+    body += '<h3>From the dropship</h3>'
+    body += page.grid(*(shot(i, "landing", f'Danger {i+1} · {s["wood"]}') for i, s in enumerate(sites)))
+    body += '<h3>From tree to rack</h3>'
+    for i, s in enumerate(sites):
+        body += page.grid(shot(i, "tree", f'{s["wood"]} · Before cutting'), shot(i, "stowed", f'{s["wood"]} · First pair aboard'))
+    body += ('<p>Each example shows the rarest wood available at that danger. The odds apply across sites. Each site keeps one kind.</p>'
+             '<p>The game rendered these comparisons at fixed points in the landing. They award no cargo.</p>'
+             f'<p>Checked {sum(s["sample"] for s in samples):,} ocean sites. Of {samples[-1]["sample"]:,} Danger 5 forests, '
+             f'{samples[-1]["upper"]:,} carried starwood.</p>'
+             '<p>I chose the wood names, size targets and odds for this first pass.</p>'
+             '<h3>Getting starwood home</h3>'
+             '<p>At Danger 5, all 16 opening pairs lost the road with starter gear. Six held with 20% more guard health.</p>'
+             '<p>I added extra guard health for new logging jobs above Danger 1. Enemy strength stays the same.</p>'
+             '<p>Corvette adds 5%, frigate 15% and research battleship 20%. The cutter gets no bonus.</p>'
+             '<p>With the battleship, Assault and Auto held through three trips. Six starwood logs survived the jump and reload.</p>'
+             '<p>That test left out orbital attackers. The separate full playthrough below includes orbital combat.</p>'
+             '<p>Open Aquila – Extraction from Windows Start. Send guards with G. Press L on the ground within ten seconds.</p>'
+             '<p><a href="#h125">Watch the earlier three-trip timber run in round 125.</a></p>'
+             f'<p>{run["finalRuns"]} Windows checks passed. Older saves, loading, delivery retries and both iron routes passed.</p>')
+    body += inspection_tours(player, run, start=21)
+    intro += decide.info_thread("aquila-unreal-r127-tiers", "The star system sets danger. The planet tells you which wood grows there.",
+                                body_html=body, short="Five forests")
+    intro += decide.whats_next("aquila-unreal-r127-next",
+                               "More workers and ships wait for your next direction.", short="Growth")
+    return page.entry(127, "Larger forests in more dangerous systems", intro, when="2026-12-22 UTC")
+
+
+def logging_scale():
+    intro = decide.recap(
+        "One dropship and one forester make up the smallest logging operation. Larger crews and fleets come later.",
+        [("Site", "Salt Reach sets the starting scale."),
+         ("Worker", "One forester can make repeated trips."),
+         ("Ship", "One dropship waits for its load."),
+         ("Capacity", "Three trips fill the current rack."),
+         ("Growth", "More machines and ships will let you run larger operations.")],
+        dict(did="Saved your direction in the logging plan.",
+             why="The size of the first crew leaves room for growth.",
+             working="The forester unloads each pair of logs before returning to the trees.",
+             not_working="Only one logging robot can work at a time today.",
+             next="Leave crew sizes and upgrade costs open for the next design pass."))
+    intro += decide.info_thread(
+        "aquila-unreal-r126-scale", "The three-trip limit applies to the current setup only.",
+        body_html='<p><a href="#h125">Round 125</a> remains the playable build. No game changes this round.</p>',
+        short="Starting scale")
+    intro += decide.whats_next(
+        "aquila-unreal-r126-next", "Larger operations wait for your next direction.", short="Growth")
+    return page.entry(126, "The smallest logging operation", intro, when="2026-12-22 UTC")
+
+
+def repeat_logging(out):
+    run = json.loads((HERE.parents[1] / "Docs/Testing/native-repeat-logging.json").read_bytes())
+    battle = next(row for row in run["runs"] if row["test"] == "ForestFilm" and row["passed"]
+                  and row["buildTag"] == run["buildTag"])
+    intro = decide.recap(
+        "The forester now unloads inside the dropship and heads back out empty. "
+        "You can watch the rack fill while the guards hold the road.",
+        [("Coast", "The forest covers about 3.6 times its old area. Salt Reach sits farther back."),
+         ("Start", "At Salt Reach, send guards with G. Press L on the ground within ten seconds."),
+         ("Space", "The ship reserves one space per pair of logs, up to three spaces."),
+         ("Fight", "A patrol attacks during the first unload if the robot has another trip to make."),
+         ("Home", "Wait for pickup and jump home alive. An early jump costs the entire load.")],
+        dict(did="Built three clearings and a rack inside the ship. The crane stows each pair of logs.",
+             why="You can see each load stay aboard when the forester leaves for another tree.",
+             working="All six guards survived. All six logs stayed in stock after a reload.",
+             not_working="One logging robot per landing. No fleet upgrades or timber recipes yet.",
+             next="Keep this run for review before expanding the crew."))
+    _, player = gallery_players(out, 125)
+    clip = run["forest"]
+    stops = clip["stream"]["stops"]
+    cues = [
+        ("fitting", "Deck"), ("pair", "Walkers"), ("swap", "Roles"), ("wings", "Air support"),
+        ("brief", "Orders"), ("ready", "Launch"), ("orbital", "Send guards"), ("drop", "Coast"),
+        ("ramp", "Ramp"), ("chase", "Guards"), ("forester", "Forester"), ("turn", "Turn"),
+        ("grove", "Trail"), ("clearing", "Clearing"), ("saw", "Saw camera"), ("fall", "First tree"),
+        ("trim", "Cut logs"), ("grip", "First log"), ("stack", "Second log"), ("haul", "Haul"),
+        ("rack", "Robot rack"), ("trail", "Return"), ("board", "Board"), ("unload", "Unload"),
+        ("stowed", "Two logs aboard"), ("guardRoad", "Patrol"), ("outAgain", "Second trip"),
+        ("deepTrail", "Past the stump"), ("nextTree", "Second tree"), ("nextLogs", "Lift logs"),
+        ("nextHaul", "Head back"), ("nextUnload", "Second unload"), ("fourLogs", "Four logs aboard"),
+        ("lastRun", "Third trip"), ("farGrove", "Far clearing"), ("lastTree", "Third tree"),
+        ("lastHaul", "Final load"), ("lastUnload", "Last unload"), ("fullRack", "Six logs aboard"),
+        ("lift", "Lift off"), ("return", "Orbit"), ("jump", "Extract"), ("home", "Home")]
+    if list(stops) != [k for k, _ in cues] or battle["timber"] != 6 or battle["survivors"] != 6:
+        raise ValueError("Check logging chapters and return receipt")
+    body = player("forest", clip, 1, f'Salt Reach · {float(clip["stream"]["duration"]):.1f} seconds · Silent',
+                  [(round(stops[k]/30, 3), label) for k, label in cues])
+    body += (f'<p>The ship brought back {battle["crates"]} sealed crates in total. Three came from the forest.</p>'
+             '<p>Open Aquila – Extraction from Windows Start. Pick a contested ocean mine at danger one. Try siege and flight orders. Bring one fighter pack.</p>'
+             '<p>One trip takes 43 seconds from the guard order. Two take 73 seconds. Three take 103 seconds. '
+             'Use L to change cameras. A full hold keeps the forester aboard.</p>'
+             f'<p>{run["finalRuns"]} Windows checks passed. Tests covered interrupted loading, older saves, cargo limits, both iron runs and delivery retries.</p>')
+    cargo = run["cargo"]
+    body += (f'<p>The separate full trip brought back {cargo["delivered"]} crates and {cargo["ore"]} ore. '
+             f'After opening one crate and reloading, {cargo["sealed"]} stayed sealed.</p>')
+    body += '<p>The films are silent. Speaker output remains untested.</p>'
+    body += inspection_tours(player, run)
+    intro += decide.info_thread("aquila-unreal-r125-logging", "Choose Unload for the first delivery. At 0:52 the empty forester leaves both logs aboard.",
+                                body_html=body, short="Three logging trips")
+    intro += decide.whats_next("aquila-unreal-r125-next",
+                               "More robots, ships and forest types can wait until you choose the next change.", short="Next")
+    return page.entry(125, "Three trips for timber", intro, when="2026-12-22 UTC")
+
+
+def forest_layout():
+    intro = decide.recap(
+        "Keep the water. Set Salt Reach farther back so the forest fills the view as the ship lands.",
+        [("Approach", "Give the forest roughly three to four times its current area."),
+         ("Shore", "Keep the water visible through the trees."),
+         ("Settlement", "The buildings stay in the distance."),
+         ("Unloading", "Leave a few logs visible aboard when the robot heads out again."),
+         ("Departure", "Keep collecting until the ship has enough timber.")],
+        dict(did="Saved your choice for the forest landing.",
+             why="You should know where the robot is headed before the ramp opens.",
+             working="The current forester cuts a tree and brings back two logs.",
+             not_working="The game still ends the job after one trip.",
+             next="Show the first load aboard while the robot goes back for more."))
+    intro += decide.info_thread(
+        "aquila-unreal-r124-layout", "The landing plan now puts the settlement behind the forest.",
+        body_html="<p>Round 121 remains the latest playable build. No game changes this round.</p>",
+        short="Forest landing")
+    intro += decide.whats_next(
+        "aquila-unreal-r124-next", "When work resumes, check the view from the ship and the logging robot on its second trip.",
+        short="Return trip")
+    return page.entry(124, "Forest first, settlement in the distance", intro, when="2026-12-22 UTC")
+
+
+def logging_direction(out):
+    intro = decide.recap(
+        "The rocking tower beside the trees pumps brine for Salt Reach. The buildings beyond it belong to the settlement. "
+        "The low gun beside the ramp defends your side. It’s there before your robots land.",
+        [("Landing", "Keep the water and give the forest three to four times its current area."),
+         ("Cargo", "Show a few logs stored aboard so you can see what the ship carries."),
+         ("Trips", "Robots unload and head back for more until the ship has enough to leave."),
+         ("Growth", "Upgrades, more foresters and more ships let you run a larger operation."),
+         ("Other sites", "Forests could offer different woods and scenery. At a mine, the mountain and cave should dominate the view.")],
+        dict(did="Matched the buildings and guns in the landing to their roles in the game.",
+             why="The forest should catch your eye first when you come for timber.",
+             working="The forester brings two logs up the ramp.",
+             not_working="Both logs stay on the robot. You never see them move into storage.",
+             next="Keep the current landing until work on repeat trips begins."))
+    clip = json.loads((HERE.parents[1] / "Docs/Testing/native-forest.json").read_bytes())["forest"]
+    _, player = gallery_players(out, 121)
+    body = player("forest", clip, 1, "Round 121 · Salt Reach · Silent",
+                  [(15.2, "Brine pump and settlement"), (22.7, "Road gun"),
+                   (39.5, "Logs on the robot"), (43.2, "Boarding"), (50.8, "Forest and water")],
+                  label_turn=123)
+    body += ("<p>On descent, look right of the ship for the moving beam. The salt works stand behind it.</p>"
+             "<p>The pump sets the scene. It supplies no timber. The guns on opposite sides of the battle fire and take damage.</p>"
+             "<p>Watch the forester board. The ramp closes before you see any logs in storage.</p>")
+    intro += decide.info_thread(
+        "aquila-unreal-r123-shore", "Salt Reach was here before the logging crew arrived.",
+        body_html=body, short="What’s beside the forest")
+    intro += decide.whats_next(
+        "aquila-unreal-r123-next",
+        "When work resumes, show the robot leaving empty while its logs stay aboard.",
+        short="Visible cargo")
+    return page.entry(123, "What’s beside the forest?", intro, when="2026-12-22 UTC")
 
 
 def surface_checkpoint():
@@ -6157,6 +8456,53 @@ def main(out):
     entry = second_load(out) + entry
     entry = forest_run(out) + entry
     entry = surface_checkpoint() + entry
+    entry = logging_direction(out) + entry
+    entry = forest_layout() + entry
+    entry = repeat_logging(out) + entry
+    entry = logging_scale() + entry
+    entry = forest_scale(out) + entry
+    entry = forest_movie(out) + entry
+    entry = harvest_crews(out) + entry
+    entry = timber_treasure() + entry
+    entry = timber_campaign(out) + entry
+    entry = mine_defense(out) + entry
+    entry = next_ground_operation() + entry
+    entry = timber_barricades(out) + entry
+    entry = next_landing() + entry
+    entry = forest_fleet(out) + entry
+    entry = tuning_drill(out) + entry
+    entry = forest_practice(out) + entry
+    entry = game_wide(out) + entry
+    entry = systems_pass(out) + entry
+    entry = live_dials(out) + entry
+    entry = cleanup_walkthroughs() + entry
+    entry = next_expedition() + entry
+    entry = meet_the_builder(out) + entry
+    entry = open_space_yard(out) + entry
+    entry = ship_size_comparison(out) + entry
+    entry = showroom_orbits(out) + entry
+    entry = world_cue_review() + entry
+    entry = next_yard_pass() + entry
+    entry = pax_order_desk(out) + entry
+    entry = open_workshop(out) + entry
+    entry = floating_yard(out) + entry
+    entry = next_after_pax() + entry
+    entry = field_comparison(out) + entry
+    entry = next_after_harvest() + entry
+    entry = crew_recall(out) + entry
+    entry = next_after_recall() + entry
+    entry = guard_comparison(out) + entry
+    entry = standing_orders() + entry
+    entry = orders_through_play() + entry
+    entry = escort_trial(out) + entry
+    entry = before_launch(out) + entry
+    entry = dropship_name() + entry
+    entry = fitting_cues() + entry
+    entry = choice_feedback() + entry
+    entry = kestrel_contract(out) + entry
+    entry = thalsir_comparison(out) + entry
+    entry = last_cut(out) + entry
+    entry = mining_handoff() + entry
     doc = page.document("Aquila Unreal version", "<main>" + entry + "</main>", "aquila-unreal", folder=HERE)
     decide.require_ok(doc, root=out)
     decide.save_questions(doc, folder=HERE)

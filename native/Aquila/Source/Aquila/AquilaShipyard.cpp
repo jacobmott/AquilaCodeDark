@@ -1,5 +1,6 @@
 #include "AquilaShipyard.h"
 #include "AquilaCargo.h"
+#include "AquilaWood.h"
 
 namespace AquilaShipyard
 {
@@ -14,6 +15,16 @@ void Select(FAquilaBase& Base,int32 Tier)
             if (Base.Fit.Gear[I]>=Base.Fit.Gear[Largest]) Largest=I;
         --Base.Fit.Gear[Largest];
     }
+}
+
+static FString DeliverHull(FAquilaBase& Base,int32 Tier)
+{
+    ++Base.Fleet[Tier];
+    const int32 Ship=Base.NextSerial++;
+    Base.Berths[Tier].Insert(Ship,0);
+    Base.Unlocked=FMath::Max(Tier,Base.Unlocked);
+    Select(Base,Tier);
+    return FString::Printf(TEXT("%s %d built. Class selected."),FAquilaRaidFit::Name(Tier),Ship);
 }
 }
 
@@ -32,7 +43,7 @@ bool FAquilaShipyard::Fault()
 bool FAquilaShipyard::CanEdit(int32 G)
 {
     if (bFault) return false;
-    if (bActive) return Fail(TEXT("Return to base first."));
+    if (bActive || TimberRun.Active()) return Fail(TEXT("Return to base first."));
     if (DeliveryId.IsValid()) return Fail(TEXT("Unload the pending cargo first."));
     if (!Bases.Contains(G)) return Fail(TEXT("Found a local shipyard first."));
     return true;
@@ -45,9 +56,32 @@ bool FAquilaShipyard::Commit(FAquilaShipyard& Next)
     return true;
 }
 
+bool FAquilaKestrelRun::Valid() const
+{
+    return Active() && Star>=0 && Star<AquilaAtlas::Stars*AquilaAtlas::Sectors &&
+        Planet>=0 && Planet<AquilaAtlas::Planets && Site>=0 && Site<2 && Gear>=0 && Gear<2 && Job>=0 && Job<2 &&
+        FMath::IsFinite(Seconds) && Seconds>=0. && Seconds<=Duration;
+}
+
+bool FAquilaShipyard::DispatchTimber(int32 Port,int32 Star,int32 Planet,int32 Site,int32 Gear,int32 Job)
+{
+    if (!CanEdit(Port)) return false;
+    FAquilaShipyard Next=*this;
+    Next.TimberRun={FGuid::NewGuid(),Port,Star,Planet,Site,Gear,Job,0.};
+    return Next.TimberRun.Valid() && Commit(Next);
+}
+
+bool FAquilaShipyard::CloseTimber()
+{
+    if (!TimberRun.Valid() || TimberRun.Seconds<FAquilaKestrelRun::Duration) return false;
+    FAquilaShipyard Next=*this;
+    Next.TimberRun={};
+    return Commit(Next);
+}
+
 bool FAquilaShipyard::Found(int32 G)
 {
-    if (bFault || bActive || DeliveryId.IsValid() || !AquilaShipyard::RegionValid(G)) return false;
+    if (bFault || bActive || TimberRun.Active() || DeliveryId.IsValid() || !AquilaShipyard::RegionValid(G)) return false;
     if (Bases.Contains(G)) return Fail(TEXT("This galaxy already has a base."));
     FAquilaShipyard Next=*this;
     Next.Bases.Add(G,FAquilaBase{});
@@ -55,24 +89,96 @@ bool FAquilaShipyard::Found(int32 G)
     return Commit(Next);
 }
 
-bool FAquilaShipyard::Build(int32 G,int32 Tier)
+FString FAquilaBase::StockAfter(int32 Spend) const
 {
-    if (!CanEdit(G) || !AquilaShipyard::TierValid(Tier)) return false;
+    return Stock>=Spend ? FString::Printf(TEXT("%d left"),Stock-Spend) :
+        FString::Printf(TEXT("Need %d more"),Spend-Stock);
+}
+
+FString FAquilaBase::NextHull() const
+{
+    if (OrderTier!=INDEX_NONE)
+        return FString::Printf(TEXT("%s on order"),AquilaShipyard::OrderName(OrderTier));
+    if (!HasBerth()) return TEXT("All berths full");
+    if (Unlocked>=3) return TEXT("All ship classes unlocked");
+    const int32 Target=Unlocked+1, Price=FAquilaRaidFit::Price(Target);
+    const TCHAR* Name=FAquilaRaidFit::Name(Target);
+    if (Secured<Price)
+        return FString::Printf(TEXT("%s / %d more %s"),Name,Price-Secured,Price-Secured==1 ? TEXT("crate") : TEXT("crates"));
+    if (Stock<Price)
+        return FString::Printf(TEXT("%s / %d more %s"),Name,Price-Stock,Price-Stock==1 ? TEXT("supply") : TEXT("supplies"));
+    return FString::Printf(TEXT("%s ready / costs %d"),Name,Price);
+}
+
+FString FAquilaBase::FleetBrief() const
+{
+    return FString::Printf(TEXT("%d docked / Supplies %d\n%s"),Docked(),Stock,*NextHull());
+}
+
+bool FAquilaShipyard::CanOrder(int32 G,int32 Tier)
+{
+    using namespace AquilaShipyard;
+    if (!CanEdit(G) || !OrderSeconds(Tier)) return false;
     const auto& B=Bases.FindChecked(G);
-    const int32 Price=FAquilaRaidFit::Price(Tier);
-    if (Tier>B.Unlocked+1) return Fail(TEXT("Build the preceding ship class first."));
-    if (Tier>B.Unlocked && B.Secured<Price) return Fail(TEXT("Secure more local crates to unlock this hull."));
+    if (B.OrderTier!=INDEX_NONE) return Fail(TEXT("Collect the current order first."));
+    const int32 Price=OrderPrice(Tier);
+    if (Tier==HarvesterTier)
+    {
+        if (B.bHarvester) return Fail(TEXT("This yard already has the extra harvester."));
+    }
+    else
+    {
+        if (Tier>B.Unlocked+1) return Fail(TEXT("Build the preceding ship class first."));
+        if (Tier>B.Unlocked && B.Secured<Price) return Fail(TEXT("Secure more local crates to unlock this hull."));
+        if (!B.HasBerth()) return Fail(TEXT("No free berths."));
+    }
     if (B.Stock<Price) return Fail(TEXT("Not enough local supplies."));
-    if (B.Docked()>=AquilaShipyard::MaxFleet || B.NextSerial==MAX_int32) return Fail(TEXT("No free berths."));
+    return true;
+}
+
+bool FAquilaShipyard::Commission(int32 G,int32 Tier,double Now)
+{
+    using namespace AquilaShipyard;
+    if (!CanOrder(G,Tier) || !FMath::IsFinite(Now) || Now<=0 || Now>FDateTime::MaxValue().ToUnixTimestamp()-OrderSeconds(Tier)) return false;
     FAquilaShipyard Next=*this;
     auto& Base=Next.Bases.FindChecked(G);
-    Base.Stock-=Price;
-    ++Base.Fleet[Tier];
-    const int32 Ship=Base.NextSerial++;
-    Base.Berths[Tier].Insert(Ship,0);
-    Base.Unlocked=FMath::Max(Tier,Base.Unlocked);
-    AquilaShipyard::Select(Base,Tier);
-    Next.Status=FString::Printf(TEXT("%s %d built. Class selected."),FAquilaRaidFit::Name(Tier),Ship);
+    Base.Stock-=OrderPrice(Tier);
+    Base.OrderTier=Tier;
+    Base.ReadyAt=Now+OrderSeconds(Tier);
+    Next.Status=FString::Printf(TEXT("%s ordered. %d supplies left."),OrderName(Tier),Base.Stock);
+    return Commit(Next);
+}
+
+bool FAquilaShipyard::CollectOrder(int32 G,double Now)
+{
+    using namespace AquilaShipyard;
+    if (!CanEdit(G) || !FMath::IsFinite(Now) || Now<=0 || Now>FDateTime::MaxValue().ToUnixTimestamp()) return false;
+    const auto& B=Bases.FindChecked(G);
+    const int32 Tier=B.OrderTier;
+    if (!OrderSeconds(Tier)) return Fail(TEXT("No order here."));
+    if (Now<B.ReadyAt) return Fail(TEXT("Construction still in progress."));
+    if (Tier==HarvesterTier ? B.bHarvester : !B.HasBerth()) return false;
+    FAquilaShipyard Next=*this;
+    auto& Base=Next.Bases.FindChecked(G);
+    Base.OrderTier=INDEX_NONE;
+    Base.ReadyAt=0;
+    if (Tier==HarvesterTier)
+    {
+        Base.bHarvester=true;
+        Next.Status=TEXT("Harvester ready for this fleet.");
+    }
+    else Next.Status=DeliverHull(Base,Tier);
+    return Commit(Next);
+}
+
+// Immediate hulls for existing scenario setup. Play uses Commission and CollectOrder.
+bool FAquilaShipyard::Build(int32 G,int32 Tier)
+{
+    if (!AquilaShipyard::TierValid(Tier) || !CanOrder(G,Tier)) return false;
+    FAquilaShipyard Next=*this;
+    auto& Base=Next.Bases.FindChecked(G);
+    Base.Stock-=AquilaShipyard::OrderPrice(Tier);
+    Next.Status=AquilaShipyard::DeliverHull(Base,Tier);
     return Commit(Next);
 }
 
@@ -248,6 +354,7 @@ bool FAquilaShipyard::Launch(const FAquilaAtlasWorld& Site,FGuid Escort,const FA
     Base.Berths[T].RemoveAt(0);
     Next.Battle.BeginRaid(AquilaAtlas::Describe(G,Site.System,Site.Planet),Base.Fit);
     Next.Battle.Kit=Base.Kit(Next.Serial);
+    Next.Battle.bHarvester=Base.bHarvester;
     if (ExpectWarning(Next.Battle.World))
         Next.Battle.Ambush=FAquilaOrbitBattle::EAmbush::Incoming;
     if (const auto* W=WreckAt(Site))
@@ -533,6 +640,9 @@ bool FAquilaShipyard::Resolve()
             Next.DeliveryId=FGuid::NewGuid();
             Next.DeliveryIron=Battle.DrilledIron();
             Next.DeliveryTimber=Battle.HarvestedTimber();
+            // Recover the forest's danger before clearing the sortie. Old
+            // single-cut saves still deliver their original pine directly.
+            Next.DeliveryForestDanger=Next.DeliveryTimber && Battle.Landing.TimberLoads ? Battle.World.Danger : 0;
             for (int32 I=0; I<6; ++I) Next.Delivery[I]=Battle.Delivered[I];
             // Salvaged hardware belongs to this port. Award it once in the
             // return transaction, independent of retries in the Treasure Room.
@@ -573,6 +683,8 @@ bool FAquilaShipyard::AckDelivery()
     Next.DeliveryId=FGuid();
     Next.DeliveryIron=0;
     Next.DeliveryTimber=0;
+    Next.DeliveryWoodKind=0;
+    Next.DeliveryForestDanger=0;
     Next.CrewTicket.Invalidate();
     Next.bScoutLost=false;
     for (auto& N : Next.Delivery) N=0;

@@ -1,6 +1,7 @@
-Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Unreal round 122. Last game build round 121. You play the AI core.
+Aquila Code Dark at D:/OtherProjects/AquilaCodeDark. Unreal round 128. Playable build 127. You play the AI core.
 Read AGENTS.md, Docs/TaskRoutes.md and Docs/Handoffs/HANDOFF_2026-12-12_unreal.md in full.
-Report http://127.0.0.1:8984/?agentreport=1&paseoAgent=775051d3-6d62-4d98-8a14-578742d72348
+Report http://127.0.0.1:8984/?agentreport=1&paseoAgent=754e875d-a393-4b36-aa1d-b3a6765f79d2
+Round 128 has the five-forest film. Track automated test scripts per change. At 5% or more, tell Jake and discuss.
 Last inbox read reports/aquila-unreal/inbox/20261213T235857Z.json. No live question.
 Windows Start Aquila – Extraction. At Salt Reach press G, then L for timber or M for iron within ten seconds. N orders a second iron load.
 Forest, mine, combat, saves, delivery and a fresh full trip checked with shorter waits. Manual controls, speakers, long runs and Android untested.
@@ -9,5 +10,7 @@ Epic Launcher 5.9 only. Check both journals and both original wins before each l
 Preserve 159 earlier changes and separate disk review work. No further publication authority. Keep builds, assets and recordings local.
 Clean disposable files. Watched walkthroughs through round 102 cleared. Keep later ones until Jake finishes watching.
 Focus on fighting and extraction near units. Fresh full playthrough after every polish pass. Quests occasional. Navigator deferred.
-Timber has no use yet. Suggested next step is timber cover for guards. Other options include more minerals, a lake or a city. Wait for Jake’s choice.
+Star system danger sets forest size and wood rarity. Danger 1 keeps the shoreline pine forest. Danger 5 covers about 4.1 times as much land.
+Wood odds and extra guard health on larger ships provisional. Starwood test isolated surface combat from orbit.
+One dropship and one forester set the smallest scale. Timber recipes, larger crews and fleets remain open. Wait for Jake’s choice.
 Do not start any of this. Read, say where things stand, then wait.

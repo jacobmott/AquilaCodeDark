@@ -1,4 +1,5 @@
 #include "AquilaFlightPawn.h"
+#include "AquilaPracticeHUD.h"
 #include "AquilaMemoryRoom.h"
 #include "AquilaTreasureRoom.h"
 #include "AquilaAtlas.h"
@@ -586,6 +587,14 @@ void AAquilaFlightPawn::RenderCampaign(float Seconds)
 void AAquilaFlightPawn::Tick(float Seconds)
 {
     Super::Tick(Seconds);
+#if PLATFORM_WINDOWS && !UE_BUILD_SHIPPING
+    if (auto* Local=Cast<APlayerController>(GetController()))
+        if (auto* PracticeHUD=Cast<AAquilaPracticeHUD>(Local->GetHUD()))
+        {
+            PracticeHUD->Advance(*this,Seconds);
+            return;
+        }
+#endif
     if (ConsoleView && ConsoleMode()!=ConsoleView) StowConsole();
     const bool WasDispatching=OnDispatchDeck();
     DispatchDeck(Seconds);

@@ -29,6 +29,11 @@ private:
     UPROPERTY() TObjectPtr<AAquilaGameMode> Mode;
     UPROPERTY() TObjectPtr<USceneComponent> CrateRoot;
     UPROPERTY() TObjectPtr<USceneComponent> CrateLid;
+    UPROPERTY() TObjectPtr<USceneComponent> TimberSeal;
+    UPROPERTY() TObjectPtr<USceneComponent> TimberRack;
+    UPROPERTY() TObjectPtr<UProceduralMeshComponent> TimberBundle;
+    UPROPERTY() TObjectPtr<UTextRenderComponent> TimberLabel;
+    bool bTimberPair=false;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> Stripe;
     UPROPERTY() TObjectPtr<UPointLightComponent> PrizeLight;
     UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> Paint;
@@ -64,6 +69,7 @@ private:
     double Elapsed=0.;
     void BuildLight();
     void Sculpt(int32 Type,int32 Grade,USceneComponent* Pivot);
+    void RevealTimber(int32 Kind,int32 Count);
     void PreparePrizes();
     void AnimateLight(float Seconds);
     UMaterialInstanceDynamic* PaintLight(UTexture2D* Pattern,FLinearColor Color);

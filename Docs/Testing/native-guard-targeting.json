@@ -1,0 +1,698 @@
+{
+  "round": 158,
+  "selected": "Jake chose guard targeting in chat after round 157. Scouting stays deferred.",
+  "report": {
+    "sourceQuestion": "aquila-unreal-r157-next",
+    "local": "http://127.0.0.1:8984/",
+    "playback": "media/r158-guards.mp4",
+    "localReview": "HTTP range returned 206. Video and poster hashes match the originals. Paseo showed round 158, the comparison player, ten chapters and no open question. Sampled exported frames separately.",
+    "ledger": "guard-priority-20261224T064658.655273Z.ledger-record.json",
+    "exportReviewSeconds": [
+      9.6,
+      34.95,
+      44.8,
+      52.4
+    ]
+  },
+  "storage": {
+    "captureInventory": 51586,
+    "newFrames": 2632,
+    "retention": "Keep frames, original, poster, report copies and source timing until Jake finishes watching. Preserve both builds and capture evidence.",
+    "scratch": "C:/AquilaLocal/Unreal158/project",
+    "scratchBytes": 8510464339,
+    "scratchInventory": ".runtime/arena67/project158-cleanup.json",
+    "scratchDisposition": "Still present. Automatic review blocked both recursive removal and narrower file removal. The scratch inventory is a size and ownership record only. Recheck before any later cleanup. Keep sibling buildER.",
+    "afterReportInventory": 51590,
+    "unclassified": 0,
+    "missingOrReplaced": 0
+  },
+  "engine": "Epic Launcher 5.9.0 CL 61469031",
+  "playableBuild": "EP",
+  "recordingOnly": "ER",
+  "source": {
+    "file": ".runtime/arena67/srcEP.json",
+    "sha256": "9d22eb4ed2e32e618218ade9945f1533549e1cbc6850f0862682883d3ad55b20"
+  },
+  "manifest": {
+    "file": ".runtime/arena67/srcER.json",
+    "sha256": "6b15a1f02b044f425cf5d31db6f2034e01ef240cc5f9d64f3414dfeeac188813"
+  },
+  "camera": {
+    "file": ".runtime/arena67/field158ER/AquilaPracticeWalk.inl",
+    "sha256": "71bd1a0ea3a3eccacf2f8c2eabf8868eaf83a852e0e6d5bbfd5980ec9805a736"
+  },
+  "captureLauncher": {
+    "file": ".runtime/arena67/field158ER/guard_film.py",
+    "sha256": "64fcf786ee208726675796503be6738bd1dcfa7757bc9235196db1426f79800d"
+  },
+  "package": {
+    "file": "C:/AquilaLocal/Unreal158/buildER/Windows/Aquila.exe",
+    "sha256": "7c28e3a8ebb1b655aced7f4446189359b5ba1a18d0f73a9edf7f51ab5b09b3b0"
+  },
+  "binary": {
+    "file": "C:/AquilaLocal/Unreal158/buildER/Windows/Aquila/Binaries/Win64/Aquila.exe",
+    "sha256": "d41828f3ad9016614424fbff10bf7b8ae7ec07058ed3a886c11e57092f275520"
+  },
+  "build": {
+    "file": ".runtime/arena67/packageER.log",
+    "sha256": "c985da9446970903082ccb124da633e74cc188b7f9d1aee5fed58a633a4c356e"
+  },
+  "buildNote": "Stopped the first isolated compilation after it ran one file at a time. Reused its intermediates with four local jobs and adjusted the recording cadence. Temporary build settings only in the disposable project. The game and shortcuts remain on EP.",
+  "method": "Only the practice camera and capture sequence differ from the playable source. No timing drill, tuning preset tour, personal saves or injected controls. Fixed 30 Hz, same practice scene twice in one Windows recording. Direct reset followed by 30 increments of the first dial only on the second landing.",
+  "site": "Salt Reach, Danger 1. Siege and Flight. Two dropships, four timber machines, six combat guards and no walls.",
+  "film": {
+    "file": ".runtime/fighter-arena/20261224T064658.655273Z/Aquila-Guard-Priority.mp4",
+    "sha256": "d9ed160f788efc42c622f40acbeee6a0202b82bae6426bbc5ac3766e5551ba07",
+    "stream": {
+      "codec_name": "h264",
+      "width": 2560,
+      "height": 1080,
+      "avg_frame_rate": "30/1",
+      "duration": "54.666667",
+      "nb_read_frames": "1640"
+    },
+    "poster": {
+      "file": ".runtime/fighter-arena/20261224T064658.655273Z/Guard-Priority.png",
+      "sha256": "f4e172e51d102ff1914979af4630306d6fec76cb76d9d840d20821cd45d69b82"
+    },
+    "marks": [
+      [
+        0,
+        "Landing"
+      ],
+      [
+        5.067,
+        "Walkers"
+      ],
+      [
+        15.3,
+        "Gate"
+      ],
+      [
+        18.93,
+        "Blue leaves"
+      ],
+      [
+        25.84,
+        "Survivors"
+      ],
+      [
+        30,
+        "Gold under attack"
+      ],
+      [
+        32.33,
+        "New target"
+      ],
+      [
+        38.2,
+        "Last guard"
+      ],
+      [
+        43.9,
+        "Outcome"
+      ],
+      [
+        46.667,
+        "Close replay"
+      ]
+    ]
+  },
+  "sourceFrames": 2632,
+  "cadence": "Alternate ticks through 1799, every tick from 1800. First 30 seconds at twice normal speed. Final view held 84 extra frames before an eight-second half-speed crop of ticks 1870 to 1989. Captions outside the two views use the logged combat state.",
+  "evidence": {
+    "game": {
+      "file": ".runtime/fighter-arena/20261224T064658.655273Z/game.log",
+      "sha256": "9ef71b9b68d0926ea60df3b81d06d80816e6a25a1c848959cddb672fe398f81f"
+    },
+    "result": {
+      "file": ".runtime/fighter-arena/20261224T064658.655273Z/result.json",
+      "sha256": "95ca5e0e10c894a7d588ba4d5944ce97ad8c105a7ce222824ae80f93c9f394bb"
+    },
+    "before": {
+      "file": ".runtime/fighter-arena/20261224T064658.655273Z/before.json",
+      "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+    },
+    "after": {
+      "file": ".runtime/fighter-arena/20261224T064658.655273Z/after.json",
+      "sha256": "b3f869da2f8a5d68dd181a98a0ee77d58d1ba695ec2448cbe25f3e1f416e92d6"
+    }
+  },
+  "protection": "Before and after both journals matched, including the original revision link. Both original simulator wins matched. Isolated settings and empty progress folders. No personal save or campaign reward.",
+  "proof": [
+    "Guard take | 0 | frame 0 | priority 0 fire 100 warning 0 effects 0 lift 100 crew 100 window 120 buffer 0 waves 100 delay 45 auto 1 cover 0",
+    "Practice lift | 0 | ordered 1170 | load 1",
+    "Practice lift | 1 | ordered 2025 | load 2",
+    "Practice result | Run 2    /    12 logs    0 guards    hull 300 + 267    73.83 s | wave 4 | redirected 0 | ticks 2215 | adjustments 0",
+    "Guard cut | 0 | frames 1316 | orders 1170 2025 | ends 1360 2215 | cover 0 | hull 300 267 | guards 0 | logs 12 | redirects 0",
+    "Guard take | 1 | frame 1316 | priority 300 fire 100 warning 0 effects 0 lift 100 crew 100 window 120 buffer 0 waves 100 delay 45 auto 1 cover 0",
+    "Practice lift | 0 | ordered 1170 | load 1",
+    "Practice lift | 1 | ordered 2025 | load 2",
+    "Practice result | Run 3    /    12 logs    0 guards    hull 300 + 300    73.83 s | wave 4 | redirected 1 | ticks 2215 | adjustments 0",
+    "Guard cut | 1 | frames 1316 | orders 1170 2025 | ends 1360 2215 | cover 0 | hull 300 300 | guards 0 | logs 12 | redirects 1",
+    "Guard comparison filmed | 2632 frames | 2 landings"
+  ],
+  "perTake": [
+    {
+      "priority": 0,
+      "frames": 1316,
+      "startFrame": 0,
+      "endFrame": 1315,
+      "wave": [
+        [
+          1,
+          1
+        ],
+        [
+          1041,
+          2
+        ],
+        [
+          1870,
+          3
+        ],
+        [
+          2200,
+          4
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          6
+        ],
+        [
+          1093,
+          5
+        ],
+        [
+          1133,
+          4
+        ],
+        [
+          1941,
+          3
+        ],
+        [
+          1974,
+          2
+        ],
+        [
+          1997,
+          1
+        ],
+        [
+          2083,
+          0
+        ]
+      ],
+      "blue": [
+        [
+          1,
+          300
+        ]
+      ],
+      "gold": [
+        [
+          1,
+          300
+        ],
+        [
+          2101,
+          289
+        ],
+        [
+          2119,
+          278
+        ],
+        [
+          2137,
+          267
+        ]
+      ],
+      "logs": [
+        [
+          1,
+          0
+        ],
+        [
+          1361,
+          4
+        ],
+        [
+          2215,
+          12
+        ]
+      ],
+      "redirects": [
+        [
+          1,
+          0
+        ]
+      ],
+      "arrivalsAndDroneHealth": [
+        [
+          1,
+          []
+        ],
+        [
+          1870,
+          [
+            [
+              16,
+              46
+            ],
+            [
+              20,
+              46
+            ]
+          ]
+        ],
+        [
+          1926,
+          [
+            [
+              16,
+              41
+            ],
+            [
+              20,
+              46
+            ]
+          ]
+        ],
+        [
+          1944,
+          [
+            [
+              16,
+              36
+            ],
+            [
+              20,
+              46
+            ]
+          ]
+        ],
+        [
+          1962,
+          [
+            [
+              16,
+              36
+            ],
+            [
+              20,
+              41
+            ]
+          ]
+        ],
+        [
+          1977,
+          [
+            [
+              16,
+              36
+            ],
+            [
+              20,
+              37
+            ]
+          ]
+        ],
+        [
+          1990,
+          [
+            [
+              16,
+              36
+            ],
+            [
+              20,
+              33
+            ]
+          ]
+        ],
+        [
+          2200,
+          [
+            [
+              16,
+              36
+            ],
+            [
+              20,
+              33
+            ],
+            [
+              21,
+              60
+            ],
+            [
+              26,
+              60
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "priority": 300,
+      "frames": 1316,
+      "startFrame": 1316,
+      "endFrame": 2631,
+      "wave": [
+        [
+          1,
+          1
+        ],
+        [
+          1041,
+          2
+        ],
+        [
+          1870,
+          3
+        ],
+        [
+          2200,
+          4
+        ]
+      ],
+      "guards": [
+        [
+          1,
+          6
+        ],
+        [
+          1093,
+          5
+        ],
+        [
+          1133,
+          4
+        ],
+        [
+          1941,
+          3
+        ],
+        [
+          1974,
+          2
+        ],
+        [
+          1997,
+          1
+        ],
+        [
+          2054,
+          0
+        ]
+      ],
+      "blue": [
+        [
+          1,
+          300
+        ]
+      ],
+      "gold": [
+        [
+          1,
+          300
+        ]
+      ],
+      "logs": [
+        [
+          1,
+          0
+        ],
+        [
+          1361,
+          4
+        ],
+        [
+          2215,
+          12
+        ]
+      ],
+      "redirects": [
+        [
+          1,
+          0
+        ],
+        [
+          1870,
+          1
+        ]
+      ],
+      "arrivalsAndDroneHealth": [
+        [
+          1,
+          []
+        ],
+        [
+          1870,
+          [
+            [
+              16,
+              46
+            ],
+            [
+              20,
+              46
+            ]
+          ]
+        ],
+        [
+          1898,
+          [
+            [
+              16,
+              7
+            ],
+            [
+              20,
+              46
+            ]
+          ]
+        ],
+        [
+          1926,
+          [
+            [
+              16,
+              2
+            ],
+            [
+              20,
+              46
+            ]
+          ]
+        ],
+        [
+          1944,
+          [
+            [
+              16,
+              0
+            ],
+            [
+              20,
+              46
+            ]
+          ]
+        ],
+        [
+          1962,
+          [
+            [
+              16,
+              0
+            ],
+            [
+              20,
+              41
+            ]
+          ]
+        ],
+        [
+          1977,
+          [
+            [
+              16,
+              0
+            ],
+            [
+              20,
+              37
+            ]
+          ]
+        ],
+        [
+          1990,
+          [
+            [
+              16,
+              0
+            ],
+            [
+              20,
+              33
+            ]
+          ]
+        ],
+        [
+          2200,
+          [
+            [
+              16,
+              0
+            ],
+            [
+              20,
+              33
+            ],
+            [
+              21,
+              60
+            ],
+            [
+              26,
+              60
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "differences": {
+    "guards": {
+      "count": 135,
+      "firstTick": 1870,
+      "lastTick": 2082
+    },
+    "drones": {
+      "count": 318,
+      "firstTick": 1898,
+      "lastTick": 2215
+    },
+    "w": {
+      "count": 0,
+      "firstTick": null,
+      "lastTick": null
+    },
+    "g": {
+      "count": 29,
+      "firstTick": 2054,
+      "lastTick": 2082
+    },
+    "b": {
+      "count": 0,
+      "firstTick": null,
+      "lastTick": null
+    },
+    "y": {
+      "count": 115,
+      "firstTick": 2101,
+      "lastTick": 2215
+    },
+    "l": {
+      "count": 0,
+      "firstTick": null,
+      "lastTick": null
+    },
+    "r": {
+      "count": 346,
+      "firstTick": 1870,
+      "lastTick": 2215
+    }
+  },
+  "fields": "Pairs give the first recorded tick and new value. Guards include HP, target index and muzzle flash. Drones are wave three and later with position, slot and HP. A redirect counts a new lock that differs from the usual target. It does not count kills.",
+  "technique": {
+    "source": "https://hypercho.com/dictionary/games/utility-ai",
+    "category": "ai-navigation",
+    "checkedUTC": "2026-12-24",
+    "card": "knowledge-hub://game-dev-reference/game-dev-dictionary",
+    "version": "sha256:7533809ee4624db8feee6d81f4cc4234b723e13d2663e3559e618ce78eaa9993",
+    "bytes": [
+      1775,
+      3801
+    ],
+    "scope": "Live lookup, generic terms only. Aquila uses its existing local scores, lock bonus and guard priority dial."
+  },
+  "timing": {
+    "startUTC": "2026-12-24T06:33:03Z",
+    "combinedScriptMilliseconds": 0,
+    "notes": "No separate test scripts. Only the requested footage through the isolated Unreal capture path. Builds, footage, safeguards, encoding and inventory are separate."
+  },
+  "limits": "One matching practice landing per setting. No campaign polish or full campaign pass. No manual controls, speakers, other danger levels, mining, long runs or Android checks.",
+  "utc": "2026-12-24T06:57:25.048797+00:00",
+  "comparison": {
+    "firstDifferentLockTick": 1870,
+    "siegeWalkerSlot": 2,
+    "ordinaryTargetSlot": 18,
+    "priorityTargetSlot": 16,
+    "ordinaryWaveThreeShots": [
+      [
+        1870,
+        18
+      ],
+      [
+        1918,
+        18
+      ],
+      [
+        1966,
+        18
+      ],
+      [
+        2014,
+        18
+      ],
+      [
+        2062,
+        17
+      ]
+    ],
+    "priorityWaveThreeShots": [
+      [
+        1871,
+        16
+      ],
+      [
+        1919,
+        16
+      ],
+      [
+        1967,
+        18
+      ],
+      [
+        2015,
+        18
+      ]
+    ],
+    "waveThreeStartHP": [
+      [
+        2,
+        34,
+        116,
+        0,
+        27,
+        0
+      ],
+      [
+        2,
+        34,
+        116,
+        0,
+        27,
+        0
+      ]
+    ],
+    "drone": "Wave three left flanker, slot 16. Priority shell fired at 1871, hit at 1898 for 39. Drone fell at 1944. With original orders it survived on 36 HP.",
+    "guards": "Five losses followed the same schedule. Last guard fell at 2083 with ordinary targeting and 2054 with pad priority, 29 ticks earlier.",
+    "outcome": "Gold avoided three hits of 11. Blue stayed at 300. Both runs recovered twelve logs. No combat guard survived.",
+    "recommendation": "Leave campaign defaults alone. Consider a fallback before wave three while four guards remain."
+  }
+}
